@@ -17064,7 +17064,7 @@
     },
     {
      "address": "0x004010e0",
-     "symbol": "?FUN_004010e0@InitialRecord@@QAEXXZ",
+     "symbol": "?ClearData@InitialRecord@@QAEXXZ",
      "size": 43
     },
     {
@@ -17074,12 +17074,12 @@
     },
     {
      "address": "0x00401130",
-     "symbol": "?FUN_00401130@RecordOwner@@QAEXXZ",
+     "symbol": "?SaveRecord@RecordOwner@@QAEXXZ",
      "size": 93
     },
     {
      "address": "0x00401190",
-     "symbol": "?FUN_00401190@Owner401190@f3m_00401190@@QAEXXZ",
+     "symbol": "?InitItem@Owner401190@f3m_00401190@@QAEXXZ",
      "size": 309
     },
     {
