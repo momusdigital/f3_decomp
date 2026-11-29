@@ -76,9 +76,9 @@ struct RecordOwner {
     int unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c;
     int unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c;
     int unk60,unk64,unk68,unk6c,unk70,unk74,unk78,unk7c;
-    void FUN_00401130();
+    void SaveRecord();
 };
-void RecordOwner::FUN_00401130() {
+void RecordOwner::SaveRecord() {
     reinterpret_cast<RecordPart*>(&unk1c)->FUN_00458e40(0x4c444f4d,0x54444f4d,0x53444f4d);
     reinterpret_cast<RecordPart*>(&unk3c)->FUN_0045b8e0(0x4e4f4349);
     reinterpret_cast<RecordPart*>(&unk48)->FUN_0044da00(0x4f43494d);
@@ -292,9 +292,9 @@ struct InitialRecord {
     float unkc4;
     int unkc8;
     void FUN_00c24b70();
-    void FUN_004010e0();
+    void ClearData();
 };
-void InitialRecord::FUN_004010e0() {
+void InitialRecord::ClearData() {
     unkc4 = 0.0f;
     unkb8 = -1;
     unkbc = 0;
@@ -22516,9 +22516,9 @@ public:
     File401190* FUN_00455470(int);
     void FUN_00407930();
     bool Deleted() {return (unsigned char)(flags >> 3) & 1;}
-    void FUN_00401190();
+    void InitItem();
 };
-void Owner401190::FUN_00401190() {
+void Owner401190::InitItem() {
     if (Deleted()) return;
     ((Part401190*)&unk88)->FUN_0045a740(this);
     ((Part401190*)&unka4)->FUN_0044ab80(this);
