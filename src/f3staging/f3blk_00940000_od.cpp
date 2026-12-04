@@ -2170,6 +2170,7 @@ void* __cdecl FUN_00942350(void *v)
 }
 
 // @f3 0x00940e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkVersionUtil::generateCppClassList
 // FUN_00940e70 = Havok 5.5.0 hkVersionUtil::generateCppClassList (hkSerialize.lib, hkVersionUtil.obj).
 // Written from the SDK headers and the library objects' debug records (the .cpp is not shipped); reduced from
 // sdk_final.cpp with hktrim.py. generateEnum (record lines 114-125) is the file-local callee from the same .cpp.

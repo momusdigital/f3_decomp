@@ -136,6 +136,7 @@ struct FUN_00cec6b0_cls
 };
 
 // @fnv 0x00cec6b0
+// Proposed name (inferred, medium confidence): InternalInertiaTensorComputer::computeInertialTensorInternal
 void FUN_00cec6b0_cls::FUN_00cec6b0(float a1, float afScale, float* p, float* pMatrix)
 {
     p[0] = m_68 / m_64;
@@ -635,6 +636,7 @@ static __declspec(noinline) void FUN_00cebfd0(S00ceccf0_Out* out, float value)
 
 // Returns 1 for invalid span, start or t; otherwise combines two FUN_00ceba60 results (for start and start-t) into out, scales by span/(a-b), and returns 0.
 // @f3 0x00972680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeSphereSurfaceMassProperties
 struct __declspec(align(16)) FUN_00971350
 {
     float m_00;

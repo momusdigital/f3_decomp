@@ -415,6 +415,7 @@ struct BvShapeReleaseView : hkpBvShape
 
 // Releases the held shape reference and the contained shape (if non-null), rewriting the object's two vtable pointers to fixed addresses around the calls.
 // @f3 0x00979e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBinaryAction::~hkpBinaryAction
 struct FUN_009316f0_cls
 {
     void FUN_009316f0();

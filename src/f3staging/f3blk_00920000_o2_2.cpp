@@ -4381,6 +4381,7 @@ void hkpCharacterProxy::FUN_00920730(const hkVector4& direction, hkpSurfaceInfoD
 }   // namespace f3m_00920730
 
 // @f3 0x00939770 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): RagdollConstraintData_400b1_400b2
 extern short DAT_0105f5d4;
 extern short DAT_0105f588;
 extern short DAT_0105f580;

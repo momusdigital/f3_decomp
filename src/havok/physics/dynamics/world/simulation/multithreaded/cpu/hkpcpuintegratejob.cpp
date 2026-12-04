@@ -2899,6 +2899,7 @@ void hkCpuIntegrateJobCaller( SceneIsland* island, JobHeader* taskHeader, FlagBy
 }
 
 // @f3 0x00a23e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): createAndAppendNewTask
 namespace f3m_00a23e70 {
 namespace f3m_00a23e70
 {

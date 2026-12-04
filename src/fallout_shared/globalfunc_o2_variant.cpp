@@ -695,6 +695,7 @@ struct Wrapper86b80
 };
 
 // @f3 0x0094dd00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMoppBvTreeShape::GetViewerStrings
 extern "C" int __cdecl FUN_00403230(char*, unsigned, const char*, ...);
 struct ExactWrapper86b80 : Wrapper86b80 { void FUN_00911090(StringArray*); };
 extern char* DAT_01169208;

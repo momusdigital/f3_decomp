@@ -2785,6 +2785,7 @@ struct AxisSweep {
 
 // Iterates sweep records matching a bitmask, appending those whose f0c value is even to the events list, growing it when full.
 // @f3 0x00991ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::reQuerySingleObject
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern void __cdecl FUN_00901f10(EventList*, int);
@@ -3130,6 +3131,7 @@ struct CacheOwner {
 
 // Fills a pool array with (item->m_14 << 4) + m_a0 per item, calls FUN_00d13950 with it and a2, then restores the pool pointer and frees the array.
 // @f3 0x009982c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::calcAabbCache
 // hkp3AxisSweep::calcAabbCache(const hkArray<hkpCollidable*>&, hkpBroadPhaseAabbCache*) const: collect the sweep
 // nodes of the given collidables into a stack-allocated local array and build the cache from them.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

@@ -1992,6 +1992,7 @@ struct FUN_00e3c5b0 : S_00e3c5b0_Base
 };
 // Initializes the base with type 0x17 and flag 4, stores f in unk3c and sets unk40 to 6.
 // @f3 0x00a72bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleMeshShape::hkpSimpleMeshShape
 FUN_00e3c5b0::FUN_00e3c5b0(float f) : S_00e3c5b0_Base(0x16)
 {
     unk3c = f;

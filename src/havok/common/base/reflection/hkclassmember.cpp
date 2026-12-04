@@ -310,6 +310,7 @@ static inline const TypeProps_d869* typeProps_d869()
 
 // For handled types, multiplies the selected type-property value or referenced class alignment by the member count; otherwise returns -1.
 // @f3 0x0093d900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkClassMember::getSizeInBytes
 int ClassMember_d869::FUN_00d86980() const
 {
     int size = -1;

@@ -4545,6 +4545,7 @@ class hkDerivedE00 : public hkMidE00
 };
 // If pvObject is non-null, placement-constructs an hkDerivedE00 at that address using iFinishing as the finish-loaded flag.
 // @f3 0x00a081d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): getVtablehkpPointToPathConstraintData
 namespace f3m_00a081d0 {
 struct FinishFlag_a081d0
 {

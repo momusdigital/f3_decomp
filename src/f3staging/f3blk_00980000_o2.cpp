@@ -461,6 +461,7 @@ void DummyLinkEdgeCaller(Edge* e)
 }   // namespace f3m_00998550
 
 // @f3 0x00981d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::removeCollisionPair
 namespace f3m_00981d00 {
 struct Ent98 {
     void* unk00;
@@ -735,6 +736,7 @@ void Arr991b60::FUN_00991b60(int offset, int group, int** remap)
 }   // namespace f3m_00991b60
 
 // @f3 0x00987bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDynamicsCpIdMgr::getAllUsedIds
 namespace f3m_00987bc0 {
 struct hkArrayUShort {
     unsigned short* m_data;
@@ -946,6 +948,7 @@ Record* FUN_00998d40(State* state, const Record* source)
 }   // namespace f3m_00998d40
 
 // @f3 0x009898a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantom::firePhantomShapeSet
 namespace f3m_009898a0 {
 namespace n9898a0 {
 struct Owner;
@@ -2076,6 +2079,7 @@ void __cdecl FUN_009886e0(World833* world, ContactPointEvent* event)
 }   // namespace f3m_009886e0
 
 // @f3 0x009889a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldCallbackUtil::firePhantomShapeSet
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d864[];
 extern const char DAT_00e32798[];
@@ -3149,6 +3153,7 @@ int O_986d20::FUN_00986d20() { return v - 0x14; }
 }   // namespace f3m_00986d20
 
 // @f3 0x00981730 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMultiThreadedSimulation::getMultithreadConfig
 namespace f3m_00981730 {
 struct Owner00981730 {
     unsigned int unk00;
@@ -3544,6 +3549,7 @@ void Obj99db10::FUN_0099db10(const n99db10::Mat* m)
 }   // namespace f3m_0099db10
 
 // @f3 0x0098ad90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulationIsland::addCallbackRequest
 namespace f3m_0098ad90 {
 namespace n98ad90 {
 struct Info { char pad[0x12]; unsigned char flags; };
@@ -3559,6 +3565,7 @@ void Obj98ad90::FUN_0098ad90(n98ad90::Body* b, unsigned char f)
 }   // namespace f3m_0098ad90
 
 // @f3 0x00981740 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMultiThreadedSimulation::setMultithreadConfig
 namespace f3m_00981740 {
 struct O_981740 { char pad[0xe8]; int v; void FUN_00981740(const int* p); };
 void O_981740::FUN_00981740(const int* p) { v = *p; }
@@ -3612,6 +3619,7 @@ void Owner349::FUN_0099da40(const Matrix349*matrix){float second=1.0f/matrix->va
 }   // namespace f3m_0099da40
 
 // @f3 0x00989b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantom::deallocateInternalArrays
 extern unsigned long DAT_010f3170;
 namespace f3m_00989b30 {
 namespace n989b30 {
@@ -3649,6 +3657,7 @@ void FUN_00989b30_c::FUN_00989b30()
 }   // namespace f3m_00989b30
 
 // @f3 0x0098a960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSmallArrayUtil::_reserve
 namespace n98a960 {
 extern unsigned long DAT_010f3170;
 struct Alloc {
@@ -4178,6 +4187,7 @@ void __cdecl FUN_009893f0(ListenerOwner* pOwner, void* arg)
 }
 
 // @f3 0x00989550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldCallbackUtil::fireIslandPostCollideCallback
 extern unsigned long DAT_0116913c;
 extern char str_00e7d95c[], str_00e32798[];
 namespace f3m_00989550 {
@@ -4790,6 +4800,7 @@ void O_99e160::FUN_0099e160(Dst_99e160* d) {
 }   // namespace f3m_0099e160
 
 // @f3 0x0098c550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpContinuousSimulation::calcContentStatistics
 extern const char DAT_00e7db0c[];extern const char DAT_00e7daf8[];extern int DAT_0116b504;
 namespace f3m_0098c550 {
 struct Tracker9855 { virtual void slot0(); virtual void slot1(); virtual void array(const char*,int,void*,int,int); virtual void value(const char*,int,int); };
@@ -5015,6 +5026,7 @@ void FUN_00988dc0(Owner* owner,Out* out){List* list=&owner->list;out->unk08=0;in
 }   // namespace f3m_00988dc0
 
 // @f3 0x0098c180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpContinuousSimulation::calcStatistics
 namespace f3m_0098c180 {
 namespace Q98C { struct Owner; struct Factory; extern char DAT_00e7dad0; struct FactoryOps { void* unk00; void (__thiscall *begin)(Factory*,void*,int,Owner*); void* unk08; void* unk0c; void* unk10; void* unk14; void (__thiscall *finish)(Factory*); }; struct OwnerOps { void* unk00; void* unk04; void (__thiscall *load)(Owner*,Factory*,int); }; struct Factory {FactoryOps* ops;}; struct Owner {OwnerOps* ops; void FUN_0098c180(Factory*);};
 void Owner::FUN_0098c180(Factory* f) { f->ops->begin(f,&DAT_00e7dad0,2,this); ops->load(this,f,0); f->ops->finish(f); } }
@@ -5045,6 +5057,7 @@ void Ownerd300::FUN_0099d300(){table=&DAT_00e3599c;if(object)object->Release();t
 }   // namespace f3m_0099d300
 
 // @f3 0x00987940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleConstraintContactMgr::Factory::createContactMgr
 namespace f3m_00987940 {
 namespace Q9879 {struct Memory {void* FUN_008f6d30(int,int);}; __declspec(dllimport) Memory* __stdcall FUN_00d9b080(int);extern int DAT_010f3170;struct Input {int unk00;int unk04;int unk08;int unk0c;signed char offset;};struct Block {int unk00;unsigned short size;unsigned short unk06;void* FUN_00987840(void*,void*,void*);};struct Owner {int unk00;int unk04;void* context;void* FUN_00987940(Input*,Input*,int);};
 void* Owner::FUN_00987940(Input* a,Input* b,int unused){void* first=(char*)a+a->offset;void* second=(char*)b+b->offset;Memory* memory=FUN_00d9b080(DAT_010f3170);Block* block=(Block*)memory->FUN_008f6d30(128,0x22);block->size=128;return block->FUN_00987840(context,first,second);} }
@@ -5062,6 +5075,7 @@ void Owner::FUN_009899e0(int value) { array.Push(value); }
 }   // namespace f3m_009899e0
 
 // @f3 0x00988c60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldCallbackUtil::fireContactPointConfirmed
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d88c[];
 extern const char DAT_00e32798[];
@@ -5484,6 +5498,7 @@ void Owner98d990::FUN_0098d990()
 }
 
 // @f3 0x00987c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleContactConstraintData::~hkpSimpleContactConstraintData
 namespace f3m_00987c10 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -5905,6 +5920,7 @@ Header* Header::FUN_0098b560(unsigned int flags){bool release=(flags&1)!=0;vtabl
 }
 
 // @f3 0x00981190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::resetCollisionInformationForEntities
 namespace f3m_00981190 {
 void __cdecl FUN_0097f1a0();
 void __cdecl InitArrayEntries(int**,int);
@@ -8308,6 +8324,7 @@ void __cdecl FUN_0098d5c0(S98d5c0_Context* context, const unsigned char** kindMa
 }   // namespace f3m_0098d5c0
 
 // @f3 0x00992dc0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkp3AxisSweep::shiftAllObjects
 namespace f3m_00992dc0 {
 namespace f3m_00992dc0 {
 
@@ -9555,6 +9572,7 @@ void Owner::FUN_0098caa0(void* node)
 }   // namespace f3m_0098caa0
 
 // @f3 0x009844e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleWorldRayCaster::castRay
 namespace f3m_009844e0 {
 extern "C" unsigned __int64 __rdtsc(void);
 
@@ -13903,6 +13921,7 @@ void __stdcall FUN_0098b5d0(void* p)
 }   // namespace f3m_0098b5d0
 
 // @f3 0x009843e0 (community match, verified in this file)
+    // Proposed name (inferred, high confidence): hkpSimpleWorldRayCaster::castRay
     extern const char str_00e7d4bc[];
 namespace f3m_009843e0 {
 extern "C" unsigned __int64 __rdtsc(void);
@@ -15954,6 +15973,7 @@ void __cdecl hkEntityAabbUtil::FUN_0099a2d0(const hkpCollisionInput* collisionIn
 }  // namespace f3m_0099a2d0
 
 // @f3 0x00997b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::calcAabbCache
 // 0x00997b90: hkp3AxisSweep::calcAabbCache(const hkAabb& aabb, char* AabbCacheOut) const of Havok 5.5.0
 // (hkpInternal, hkp3AxisSweep.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-). Collects the nodes whose boxes
 // overlap the query box into a local array (the file's force-inlined _querySingleAabb with the node query type)

@@ -16,6 +16,7 @@ struct FUN_00cd12b0_cls
 
 // Scans the entries from the last index down to 0 and calls RemovePair for each entry whose first word is zero.
 // @f3 0x00953520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkVisualDebugger::endCapture
 void FUN_00cd12b0_cls::FUN_00cd12b0() {
     for (int index = (int)m_10 - 1; index >= 0; --index)
         if (!((unsigned int*)m_iThirdValue)[index * 2])

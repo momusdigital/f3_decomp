@@ -1938,6 +1938,7 @@ struct C_d2cda0 {
     C_d2cda0* FUN_00d2cda0();
 };
 // @f3 0x00941f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuJobThreadPool::WorkerThreadData::WorkerThreadData
 struct SubA_fix { void FUN_00984a70(); };
 
 C_d2cda0* C_d2cda0::FUN_00d2cda0() {

@@ -733,6 +733,7 @@ void FUN_00952530_cls::FUN_00952530(Out* out)
 }   // namespace f3m_00952530
 
 // @f3 0x00946080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkDashpotAction::CopyMembers
 namespace f3m_00946080 {
 namespace f3m_00946080 {
 struct Vec4 {
@@ -1248,6 +1249,7 @@ CChildNode* CChildOwner::FUN_00951170(bool* pbCreated)
 }
 
 // @f3 0x00943bb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkArrayStreamWriter::hkArrayStreamWriter
 namespace f3m_00943bb0 {
 
 class hkBaseObject
@@ -5282,6 +5284,7 @@ void O_00952340::FUN_00952340(int a, int b, int c) { if (this) { T_00952340* t =
 }   // namespace f3m_00952340
 
 // @f3 0x00952360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConvexListShape::GetFirstVertex
 namespace f3m_00952360 {
 struct T_00952360 {
     virtual void t0();
@@ -5505,6 +5508,7 @@ void FUN_00942690_c::FUN_00942690(int a, int n)
 }   // namespace f3m_00942690
 
 // @f3 0x00943a00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkOstream::hkOstream
 namespace f3m_00943a00 {
 namespace n943a00 {
 struct RefObj {
@@ -5770,6 +5774,7 @@ void __cdecl FUN_00958030(Item* items,int n){for(int i=0;i<n;++i)items[i].member
 }   // namespace f3m_00958030
 
 // @f3 0x00952320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConvexListShape::GetSupportingVertex
 namespace f3m_00952320 {
 namespace task1085{
 struct Target{
@@ -5837,6 +5842,7 @@ void O_009543e0::FUN_009543e0(int a) { S_009543e0* s = *(S_009543e0**)((char*)th
 }   // namespace f3m_009543e0
 
 // @f3 0x00954310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhysicsContext::entityAddedCallback
 extern char DAT_00e32764; extern char DAT_011698e4;
 namespace f3m_00954310 {
 struct S_00954310 { void FUN_00953550(int a, void* p, void* q); };
@@ -6388,6 +6394,7 @@ p->value24=_byteswap_ulong(p->value24);
 }   // namespace f3m_00947580
 
 // @f3 0x00943480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCollisionFilter::`scalar deleting destructor'
 namespace f3m_00943480 {
 namespace f3m_00943480 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O00943480 { char pad[4]; unsigned short w; void FUN_008d34a0(); O00943480* FUN_00943480(unsigned int flags); };
@@ -7349,6 +7356,7 @@ RefObject20_b9084* Host::FUN_00950a60(int arg)
 }   // namespace f3m_00950a60
 
 // @f3 0x00952410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConvexListShape::CreateClone
 extern class _RTL_CRITICAL_SECTION DAT_010f3194;
 namespace f3m_00952410 {
 extern void (__stdcall* DAT_00d9b09c)(_RTL_CRITICAL_SECTION* pSection);
@@ -7393,6 +7401,7 @@ FUN_00ccf890_t* Owner952410::FUN_00952410(int arg)
 }   // namespace f3m_00952410
 
 // @f3 0x00952210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkAngularDashpotAction::KillCinfo
 namespace f3m_00952210 {
 struct GuardObj {
     void __thiscall FUN_0086ba60(int value);
@@ -7461,6 +7470,7 @@ void Cls::FUN_0094df30(Out* out)
 }   // namespace f3m_0094df30
 
 // @f3 0x0094d200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBallAndSocketConstraintCinfo::CreateData
 extern unsigned long DAT_010f3170;
 namespace f3m_0094d200 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -7975,6 +7985,7 @@ Blk* Owner::FUN_009468e0(bool* ok) {
 }   // namespace f3m_009468e0
 
 // @f3 0x00953940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkVisualDebugger::removeDefaultProcess
 namespace f3m_00953940 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
@@ -8763,6 +8774,7 @@ void HingeOwner::FUN_009501f0(HingeOutput* out) { FUN_0090c4a0(out); out->a.Copy
 }   // namespace f3m_009501f0
 
 // @f3 0x00943c20 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkArrayStreamWriter::clear
 namespace f3m_00943c20 {
 namespace clear943 {
 struct Array {char* data;int count;int capacity;};
@@ -9748,6 +9760,7 @@ void Constraint::FUN_00947dd0(NiStreamB3D& kStream)
 }   // namespace f3m_00947dd0
 
 // @f3 0x00954840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhysicsContext::addWorldAddedListener
 namespace f3m_00953550 {
 
 struct IntArr_954840 {
@@ -10296,6 +10309,7 @@ void ConstraintW::FUN_0094c260(NiStreamW& kStream)
 }   // namespace f3m_0094c260
 
 // @f3 0x009527b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConvexListShape::RembhkShapeRef
 namespace f3m_009527b0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace Release388{struct Ref{virtual void v0();virtual void Destroy();long refs;};struct Node{unsigned int unk00,unk04;Ref*object;};struct Collection{virtual void v0();virtual unsigned int Count();};struct Holder{
@@ -10366,6 +10380,7 @@ FUN_009476b0()throw();static void*operator new(unsigned int size){return DAT_010
 }   // namespace f3m_00947710
 
 // @f3 0x0094ca20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBallSocketChainCinfo::CreateData
 extern unsigned long DAT_010f3170;
 namespace f3m_0094ca20 {
 // FUN_0094ca20 -- lazy creation of an object from the TLS memory pool.
@@ -10825,6 +10840,7 @@ Elem948b60* Owner948b60::FUN_00948b60(bool* pb)
 }   // namespace f3m_00948b60
 
 // @f3 0x00948750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkWheelConstraintCinfo::CreateData
 extern unsigned long DAT_010f3170;
 namespace f3m_00948750 {
 extern "C" void* (__stdcall* const g_pfnTlsGetValue)(unsigned long);
@@ -10921,6 +10937,7 @@ void Obj::FUN_00944d50(Context* ctx)
 }   // namespace f3m_00944d50
 
 // @f3 0x009440c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpHavokSnapshot::load
 struct QRegObj;
 struct QNameSrc {
     const char* FUN_009b0490() const;
@@ -12100,6 +12117,7 @@ void Owner94::FUN_0094c120(Stream94* arg)
 }   // namespace f3m_0094c120
 
 // @f3 0x00944b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkPoseArray::SaveBinary
 namespace f3m_00944b90 {
 struct SizeDescriptor1996{int size;__forceinline SizeDescriptor1996(int value):size(value){}__forceinline operator int*(){return &size;}};
 namespace n944b90 {
@@ -12270,6 +12288,7 @@ void Owner::FUN_009493d0(Object* dst, void* context)
 }   // namespace f3m_009493d0
 
 // @f3 0x009441c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpHavokSnapshot::save
 extern unsigned long DAT_010f3170;
 extern const char DAT_00e7a290;
 namespace f3m_009441c0 {
@@ -12450,6 +12469,7 @@ struct Heap{void*FUN_0086b930(unsigned);};extern Heap DAT_01090a78;extern int DA
 }   // namespace f3m_00948100
 
 // @f3 0x00943ae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkOstream::hkOstream
 extern unsigned long DAT_010f3170;
 namespace f3m_00943ae0 {
 namespace f3m_943ae0 {
@@ -13240,6 +13260,7 @@ O_95bbb0* O_95bbb0::FUN_0095bbb0()
 }   // namespace f3m_0095bbb0
 
 // @f3 0x00949d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkRagdollConstraintCinfo::CreateData
 extern unsigned long DAT_010f3170;
 namespace f3m_00949d70 {
 namespace f3m_00949d70 {
@@ -13578,6 +13599,7 @@ Elem* __stdcall FUN_00941d30(Table* table, Info* info)
 }   // namespace f3m_00941d30
 
 // @f3 0x0094c1e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkHingeLimitsConstraintCinfo::CreateData
 extern unsigned long DAT_010f3170;
 namespace f3m_0094c1e0 {
 namespace f3m_0094c1e0 {
@@ -13986,6 +14008,7 @@ void Owner::FUN_00952630(Src* src)
 }   // namespace f3m_00952630
 
 // @f3 0x0094b350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPrismaticConstraintCinfo::CreateData
 namespace F3Prismatic2290 {
 struct Pool { void* FUN_008f6d30(unsigned, unsigned); };
 extern unsigned DAT_010f3170;
@@ -14018,6 +14041,7 @@ unsigned Owner::FUN_0094b350()
 }
 
 // @f3 0x00948fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStiffSpringConstraintCinfo::CreateData
 namespace F3StiffSpring2293 {
 struct Pool { void* FUN_008f6d30(unsigned, unsigned); };
 extern unsigned DAT_010f3170;
@@ -14119,6 +14143,7 @@ void C948390::FUN_00948390(n948390::FUN_009dc0f0* dst, n948390::Proc* proc)
 }   // namespace f3m_00948390
 
 // @f3 0x00947d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBreakableConstraintCinfo::CreateData
 extern unsigned long DAT_010f3170;
 extern const float DAT_00db8ea4;
 extern char DAT_00e7a880;
@@ -14348,6 +14373,7 @@ void Owner::FUN_00951ed0(Args* a) {
 }
 
 // @f3 0x00950dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConvexVerticesShape::SaveBinary
 namespace f3m_00950dc0 {
 namespace f3m_00950dc0 {
 // FUN_00950dc0 (0x00950dc0, 485 bytes): CE340Obj save-with-arrays shape (draft: CE340Obj::SaveWithArrays).
@@ -15559,6 +15585,7 @@ void bhkPlaneShape::FUN_0094ec70(NiViewerStringsArray* pStrings)
 }   // namespace f3m_0094ec70
 
 // @f3 0x00950700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCylinderShape::Init
 namespace f3m_00950700 {
 struct Vec0700 {__declspec(align(16)) float x;float y;float z;float w;
 Vec0700(const Vec0700& v){x=v.x;y=v.y;z=v.z;w=v.w;}};
@@ -17184,6 +17211,7 @@ int __cdecl FUN_0095ef20(rg::hkArray<rg::hkpEntity*>& rigidBodiesInOut, rg::hkAr
 }   // namespace f3m_0095ef20
 
 // @f3 0x00949df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkRagdollConstraintCinfo::LoadBinary
 #include <math.h>
 namespace f3m_00949df0 {
 
@@ -22966,6 +22994,7 @@ void call_pick_island()
 }   // namespace f3m_00944470
 
 // @f3 0x00943910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkOstream::operator<<
 extern const char f3c_fmt943910[];
 extern const char f3c_nullstr[];
 namespace f3m_00943910 {
@@ -23722,6 +23751,7 @@ void SkeletonPoseData::FUN_00955810()
 }   // namespace f3m_00955810
 
 // @f3 0x00944440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpHavokSnapshot::ConvertListener::`scalar deleting destructor'
 namespace f3m_00944440 {
 extern int DAT_010f3170;
 namespace d944440 {
@@ -23746,6 +23776,7 @@ Obj944440* Obj944440::FUN_00944440(unsigned int flags)
 }
 
 // @f3 0x009438c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkOstream::operator<<
 extern int DAT_00e7a098;
 extern int DAT_00e7a230;
 namespace f3m_009438c0 {

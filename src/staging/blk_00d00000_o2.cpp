@@ -204,6 +204,7 @@ class FUN_00d07910_cls
 
 // Iterates the m_98 element array backwards and calls v10(this) on each non-null element.
 // @f3 0x009897e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantom::firePhantomDeleted
 void FUN_00d07910_cls::NotifyElements() {
     for (int index = unk90 - 1; index >= 0; --index) {
         FUN_00d07910_elem** slot = &reinterpret_cast<FUN_00d07910_elem**>(unk8C)[index];

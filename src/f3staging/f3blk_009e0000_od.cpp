@@ -1019,6 +1019,7 @@ const EmsShape* ExtendedMeshShape::FUN_009e3e00(unsigned int key, void* buffer) 
 }   // namespace f3m_009e3e00
 
 // @f3 0x009fa0a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): buildJacobianFromTwistLimitAtom
 #include <math.h>
 namespace f3m_009fa0a0 {
 // Havok 5.5 bulidJacobianFromTwistLimitAtom (hkpBuildJacobianFromAtoms.cpp, static). Layouts from the Havok 5.5
@@ -2874,6 +2875,7 @@ void S9f1730_Self::FUN_009f1730(S9f1730_World* world)
 }   // namespace f3m_009f1730
 
 // @f3 0x009fac30 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): buildJacobianFromRagdollMotorAtom
 namespace f3m_009fac30 {
 // 0x009fac30: buildJacobianFromRagdollMotorAtom(const hkpRagdollMotorConstraintAtom& atom, const hkpConstraintQueryIn& in,
 // const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out) of Havok 5.5.0 (hkpConstraintSolver,

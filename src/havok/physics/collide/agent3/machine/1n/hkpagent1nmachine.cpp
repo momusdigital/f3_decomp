@@ -1948,6 +1948,7 @@ struct CollisionAgentContext
 
 // Walks the agent sectors, calling each entry's dispatcher function; for types 4, 5, 12 and 13 it first sets m_fFloatValue and zeroes the separating normal.
 // @f3 0x00a2a2d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkAgent1nMachine_InvalidateTim
 extern const float DAT_00db38b8;
 
 
@@ -2009,6 +2010,7 @@ struct Da35Stream
 
 // Iterates through Da35Stream chunks, dispatching commands via function pointers and updating float fields based on fa and fb.
 // @f3 0x00a2a3a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkAgent1nMachine_WarpTime
 void __cdecl FUN_00da35f0(Da35Stream*** container, float fa, float fb, void** holder)
 {
     Da35Stream* stream = **container;

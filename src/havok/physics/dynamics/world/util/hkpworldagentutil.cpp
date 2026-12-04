@@ -404,6 +404,7 @@ struct Owner
 void __cdecl FUN_00cc10b0(Owner* owner);
 // Calls Invoke on the interface object reached through root's displacement-indexed entry, then calls FUN_00cc10b0.
 // @f3 0x009447d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldAgentUtil::removeAgentAndItsToiEvents
 void __cdecl FUN_00944730(Owner* owner);
 
 void __cdecl FUN_00cc1160(Owner* owner)

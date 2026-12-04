@@ -434,6 +434,7 @@ hkResult hkSolverBuildJacobianConeStandIn(const hkpConeLimitConstraintAtom& atom
 }   // namespace f3m_009fa490
 
 // @f3 0x009f7fb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkTransform::setMul
 namespace f3m_009f7fb0 {
 namespace f3m_009f7fb0 {
 

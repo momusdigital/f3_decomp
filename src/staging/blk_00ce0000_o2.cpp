@@ -3172,6 +3172,7 @@ struct TargetType
 
 // Writes obj->unk24, obj->unk10 and the buffer at obj->unk20 to the stream, returning the buffer size.
 // @f3 0x00979830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkStream::SaveBinary
 unsigned int FUN_00cf0dc0(CF4BC0Stream& stream, TargetType* obj)
 {
     unsigned int size = 0;

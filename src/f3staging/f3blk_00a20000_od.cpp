@@ -3105,6 +3105,7 @@ Class* Owner::FUN_00a29960(Class* source,const char* optionalName,Converter* con
 }
 
 // @f3 0x00a21830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkJobQueue::finishJobAndGetNextJob
 // FUN_00a21830 = Havok 5.5.0 hkJobQueue::finishJobAndGetNextJob (hkBase.lib, hkJobQueue.obj; the stock release object
 // is byte-exact against the game). Finishes the old job (the queue's finish callback may create a follow-up job, which is
 // queued), then takes the next job by the thread type's query rules; with none left it releases or wakes waiting threads

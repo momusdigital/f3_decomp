@@ -6992,6 +6992,7 @@ class hkObjDC8C : public hkRefObjDC8C
 
 // Calls the hkObjDC8C destructor and, when the low bit of flags is set, frees the object via operator delete, then returns this.
 // @f3 0x0097e300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTransformShape::`scalar deleting destructor'
 extern int DAT_0126908c;
 extern int _DAT_0102e388;
 extern int vtable_hkBaseDC8C;

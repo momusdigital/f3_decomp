@@ -903,6 +903,7 @@ struct S_00e4af60_class {
 extern int DAT_010ec1fc;
 
 // @f3 0x00a0a240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStatisticsCollectorClassListener::hkStatisticsCollectorClassListener
 struct S_00e4af60_inner {
     void FUN_00922cb0();
 };
@@ -3172,6 +3173,7 @@ public:
 
 // Initializes the manager by constructing its base and default-constructing the enabled flag and slot table members.
 // @fnv 0x00e45530
+// Proposed name (inferred, high confidence): hkpGroupCollisionFilter::hkpGroupCollisionFilter
 FUN_00e45530_Manager::FUN_00e45530_Manager()
 {
 }

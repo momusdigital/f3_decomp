@@ -276,6 +276,7 @@ struct FUN_00d93140_cls
 };
 
 // @f3 0x00a26970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDynamicsCpIdMgr::newId
 void __cdecl FUN_00901f10(void* array, int sizeOfElement);
 
 unsigned int FUN_00d93140_cls::ReplaceOrAppendByte(unsigned char value)

@@ -629,6 +629,7 @@ public:
 // slot (the table keeps its order otherwise).
 // Scans the entry array backwards and removes every entry whose m_key14 equals q->m_08, compacting the array by moving the last entry into each removed slot.
 // @f3 0x0098c7e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpContinuousSimulation::removeCollisionInformationForAgent
 struct ScopeEntryOps4 {
     void FUN_00990390(ScopeEntry* last);
 };
@@ -3040,6 +3041,7 @@ struct ThisFull {
 union StepArg { Param* step; volatile unsigned int tick; };
 // Calls vcall8 on queued elements, stores the step parameters in the context, then loops items calling FUN_00d0d3f0, then FUN_00d0d8b0 and FUN_00d01650.
 // @f3 0x0098f980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpContinuousSimulation::collideInternal
 struct CurrentCtx; struct CurrentElem70;
 struct CurrentThisFull {
     int m_00; int m_04; int m_08;

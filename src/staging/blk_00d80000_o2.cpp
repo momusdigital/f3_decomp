@@ -2474,6 +2474,7 @@ struct FUN_00d86220_Class {
 };
 // Initializes the object's vtable pointer, sets m_word06 to 1, m_byte08 to 3, m_float0C to -1000000.0f, m_float10 to 1000000.0f, and m_float14/m_float18 to 0.0f.
 // @fnv 0x00d86220
+// Proposed name (inferred, high confidence): hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor
 FUN_00d86220_Class::FUN_00d86220_Class()
 {
     m_word06 = 1;

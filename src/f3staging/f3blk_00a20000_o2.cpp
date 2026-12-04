@@ -985,6 +985,7 @@ extern int volatile geomResult;
 void geomCaller() { geomResult=FUN_00a2f2b0(*geomPoint,geomVertices,geomScale); }
 
 // @f3 0x00a235a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuSolveConstraintBatchJob
 extern unsigned long hkMonitorStream_tlsIndex;
 namespace f3m_00a235a0 {
 extern "C" void _ReadWriteBarrier(void);
@@ -2120,6 +2121,7 @@ void Obj::FUN_00a292c0(int arg)
 }   // namespace f3m_00a292c0
 
 // @f3 0x00a28420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDefaultToiResourceMgr::endToiAndFreeResources
 extern unsigned long DAT_010f3170;
 namespace f3m_00a28420 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -3774,6 +3776,7 @@ void ChainMap434::FUN_00a29450(int key, int value)
 }   // namespace f3m_00a29450
 
 // @f3 0x00a22dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): deleteTaskHeaderResources
 namespace f3m_00a22dc0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex) throw();
 extern unsigned long DAT_010f3170;
@@ -4652,6 +4655,7 @@ void* Owner::FUN_00a2a090(int key) throw()
 }   // namespace f3m_00a2a090
 
 // @f3 0x00a21d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkJobQueue::finishAddAndGetNextJob
 extern unsigned long DAT_0116913c;
 namespace f3m_00a21d70 {
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long);
@@ -5076,6 +5080,7 @@ Object* Object::FUN_00a2d4d0(const Object* source){value00=source->value00;value
 }   // namespace f3m_00a2d4d0
 
 // @f3 0x00a2d400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentFlipCastCollector::addCdPoint
 namespace f3m_00a2d400 {
 namespace Transform344 {
 struct __declspec(align(16)) Vec{float x,y,z,w;};struct Input{Vec position,rotation;int first,second;};struct Output{Vec position,rotation;int first,second;};struct Child{virtual void v0();virtual void apply(const Output&);float result;};
@@ -5455,6 +5460,7 @@ void GskCache::FUN_00a3b030(const ConvexShape* shapeA, const ConvexShape* shapeB
 }   // namespace f3m_00a3b030
 
 // @f3 0x00a288a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkWin32ListDirectory
 extern unsigned long DAT_010f3170;
 extern const char DAT_00e2c5c8[];
 namespace f3m_00a288a0 {
@@ -6396,6 +6402,7 @@ finished:
 }   // namespace f3m_00a32540
 
 // @f3 0x00a27550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleCollisionResponse::solveSingleContact
 #include <math.h>
 namespace f3m_00a27550 {
 // Havok simple collision response: solve one contact between two motions (x87 build, 16-byte aligned vectors).
@@ -10208,6 +10215,7 @@ float KeepA2E9C0(const hkVec4& a, const hkVec4& b, const hkVec4& c) {
 }   // namespace f3m_00a2e9c0
 
 // @f3 0x00a2e7f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMoppLinearCastVirtualMachine::linearCast
 namespace f3m_00a2e7f0 {
 namespace f3m_00a284b0 { bool __cdecl FUN_00a284b0(int); }
 namespace N_A2D530 {

@@ -613,6 +613,7 @@ struct CAA010This
 };
 
 // @f3 0x00948000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBreakableConstraintCinfo::GetViewerStrings
 #include <intrin.h>
 extern const char DAT_00e7a8dc[],DAT_00e7a8d0[];
 char* __cdecl FUN_00847dd0(const char*,float);

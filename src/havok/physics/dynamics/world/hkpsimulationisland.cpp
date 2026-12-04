@@ -1270,6 +1270,7 @@ void FUN_00d07420_cls::FUN_00d07420(FUN_00d07420_cls* item)
 }  // namespace fnv_00d07420
 
 // @f3 0x0098b230 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSimulationIsland::isFullyConnected
 extern unsigned long DAT_010f3170;
 namespace f3m_0098b230 {
 // 0x0098b230: simulation island, "is fully connected" test over a union-find.

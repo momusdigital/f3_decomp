@@ -271,9 +271,11 @@ struct C_0092e800 { void FUN_0092e800(); };
 void C_0092e800::FUN_0092e800() { *(void**)this = (void*)&DAT_00e3726c; }
 
 struct C_0097f0f0 { void FUN_0097f0f0(); };
+// Proposed name (inferred, medium confidence): hkpSimulation::~hkpSimulation
 void C_0097f0f0::FUN_0097f0f0() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00986640 { void FUN_00986640(); };
+// Proposed name (inferred, medium confidence): hkpReportContactMgr::~hkpReportContactMgr
 void C_00986640::FUN_00986640() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_009a5e50 { void FUN_009a5e50(); };

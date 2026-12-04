@@ -138,6 +138,7 @@ class RayCaster
 };
 
 // @f3 0x00942ad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldRayCaster::castRay
 struct RayWorldCast
 {
     virtual void v00();

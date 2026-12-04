@@ -593,6 +593,7 @@ void FUN_009a46d0(SortList* list)
 }   // namespace f3m_009a46d0
 
 // @f3 0x009ad920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereShape::hkpMultiSphereShape
 extern char DAT_00e7e090;
 namespace f3m_009ad920 {
 namespace f3m_009ad920 {
@@ -3234,6 +3235,7 @@ namespace Factory427{extern unsigned long DAT_010f3170;extern int DAT_00e7eb2c;s
 }   // namespace f3m_009b7b40
 
 // @f3 0x009a7ea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTriSampledHeightFieldCollection::hkpTriSampledHeightFieldCollection
 extern const char FUN_00e7dfcc;
 extern const char FUN_00e7dfa8;
 namespace f3m_009a7ea0 {
@@ -4246,6 +4248,7 @@ Object* FUN_009b0360() {
 }
 
 // @f3 0x009a2610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleShape::hkpCapsuleShape
 extern char DAT_00e7dec4;
 namespace f3m_009a2610 {
 namespace Init9a2610 {

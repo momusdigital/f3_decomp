@@ -7853,6 +7853,7 @@ void S009f7bd0_caller()
 }   // namespace f3m_009f7bd0
 
 // @f3 0x009ee3d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexListShape::hkpConvexListShape
 namespace Init9ee3d0 {
 extern char DAT_00e35eec,DAT_00e8088c,DAT_00e80864;
 struct Object {void* volatile vtable;volatile unsigned short unk04,refs;volatile int zero,type;volatile float scalar;void* volatile table;volatile float factor;int unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40;volatile int data,count;volatile unsigned capacity;void FUN_009edf50(void*,void*);void FUN_009edc20(int);Object* FUN_009ee3d0(void*,void*);};
@@ -11836,6 +11837,7 @@ void Owner9::FUN_009e6e80(){
 }   // namespace f3m_009e6e80
 
 // @f3 0x009fc870 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): buildJacobianFromMovingSurfaceModifier
 // 0x009fc870: buildJacobianFromMovingSurfaceModifier(const hkpMovingSurfaceModifierConstraintAtom& atom,
 // hkpConstraintQueryIn& in, const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out) of Havok
 // 5.5.0 (hkpConstraintSolver, hkpBuildJacobianFromAtoms.cpp; compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-), a
@@ -17282,6 +17284,7 @@ void Caller009fc3e0(const QueryIn& in, QueryOut& out)
 }   // namespace f3m_009fc3e0
 
 // @f3 0x009f7dc0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkBallSocketConstraintComputeStabilizedRhs
 namespace f3m_009f7dc0 {
 // 0x009f7dc0: _hkBallSocketConstraintComputeStabilizedRhs of Havok 5.5.0 (hkpConstraintSolver,
 // hkpBuildJacobianFromAtoms.cpp; compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-), a file-local (static) function: the

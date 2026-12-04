@@ -340,6 +340,7 @@ struct FUN_00cfccc0_class {
 
 // Forwards all six arguments to the virtual method vf44 on the m_14 subobject.
 // @f3 0x00986cb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSimpleConstraintContactMgr::toiCollisionResponseEndCallback
 struct Target86
 {
     virtual void vf00();
@@ -399,6 +400,7 @@ struct FUN_00cfccf0_class {
 };
 // Builds a ContactRecord from the two stored contacts and inputs, dispatches it via m_0c, then processes each contact whose flag at index 0x102 is set.
 // @f3 0x009868e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpReportContactMgr::removeToiImpl
 void __cdecl FUN_00988d10(void*, ContactRecord*);
 void __cdecl FUN_009882e0(void*, ContactRecord*);
 

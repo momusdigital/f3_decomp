@@ -4061,6 +4061,7 @@ void __thiscall Obj66f60::FUN_00a66f60(Float4_66f60* first, Float4_66f60* second
 }   // namespace f3m_00a66f60
 
 // @f3 0x00a74260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstrainedSystemFilter::hkpConstrainedSystemFilter
 namespace f3m_00a74260 {
 extern void FUN_00e7bf10();
 extern void FUN_00e83d8c();
@@ -5394,6 +5395,7 @@ void Object::FUN_00a762d0(Array* out){Array* source=&owner->array;int capacity=o
 }   // namespace f3m_00a762d0
 
 // @f3 0x00a74790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPointToPathConstraintData::hkpPointToPathConstraintData
 namespace c4_00a74790 {
 
 extern void* DAT_00e84950[];
@@ -6197,6 +6199,7 @@ bool* __stdcall FUN_00a76f80(bool* pbResult, const int* bits, unsigned int bitIn
 }   // namespace f3m_00a76f80
 
 // @f3 0x00a76fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexPieceMeshShape::hkpConvexPieceMeshShape
 extern int DAT_00e852b8;
 namespace f3m_00a76fc0 {
 namespace f3m_00a76fc0c {

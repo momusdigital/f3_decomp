@@ -505,6 +505,7 @@ void native_entry_a50cd0()
 }   // namespace f3m_00a50cd0
 
 // @f3 0x00a4dfa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSerializedAgentNnEntry::hkpSerializedAgentNnEntry
 #include <intrin.h>
 extern void* DAT_00e81ac0;
 namespace f3m_00a4dfa0 {

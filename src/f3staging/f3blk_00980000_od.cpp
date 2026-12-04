@@ -202,6 +202,7 @@ void Cdfc0::FUN_0099dfc0(const hkVector4& imp)
 }   // namespace f3m_0099dfc0
 
 // @f3 0x00990ab0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkp3AxisSweep::updateNodesAfterInsert
 namespace f3m_00990ab0 {
 // hkp3AxisSweep::updateNodesAfterInsert(hkpBpNode* nodes, int numNodes, hkpBpNode& newNode): after a node's six
 // endpoints were inserted into the three sorted axes, shift every endpoint index of the other nodes that lies at or

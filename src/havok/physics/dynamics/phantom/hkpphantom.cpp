@@ -523,6 +523,7 @@ struct LS_cls {
 
 // Iterates the m_lsn array in reverse, calling phantomRemoved on each non-null entry, then calls FUN_00d07af0.
 // @f3 0x00989820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantom::firePhantomRemoved
 namespace Task1503 { struct View { int padding[35]; hkArr listeners; }; }
 static __declspec(noinline) void FUN_00989760(hkArr* arr) {
  for(int i=arr->m_iElementCount-1;i>=0;--i) {

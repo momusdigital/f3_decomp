@@ -1112,6 +1112,7 @@ struct FUN_00c7d5c0_cls
 };
 
 // @f3 0x0097db70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListShape::~hkpListShape
 extern "C" void _ReadWriteBarrier();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;

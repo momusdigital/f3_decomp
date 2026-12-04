@@ -1473,6 +1473,7 @@ struct hkQueue128
 
 // Grows the underlying element array to at least n slots, copying existing nodes and resetting the ring indices.
 // @f3 0x00a222a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQueue<hkJobQueue::JobQueueEntry>::setCapacity
 extern void* DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(void* allocator);
 struct S_00d056a0_Heap

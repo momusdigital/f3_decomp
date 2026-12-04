@@ -928,6 +928,7 @@ void __stdcall FUN_0096ae60(S96ae60_Ctrl* ctrl)
 }
 
 // @f3 0x00977e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSweptTransformUtil::warpTo
 namespace f3m_00977e70 {
 
 
@@ -11814,6 +11815,7 @@ void hkpInertiaTensorComputer::FUN_00971660(hkVector4& shift, hkReal mass, hkMat
 }  // namespace f3m_00973c80
 
 // @f3 0x0097cd50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListShape::getAabbWithChildShapesForAgent
 // 0x0097cd50: hkpListShape::getAabbWithChildShapesForAgent(const hkpCollisionInput& collisionInput, const
 // hkpAabbUtil::OffsetAabbInput& input, hkBool32 useContinuousPhysics, const hkTransform& localToWorld, hkReal
 // tolerance, hkAabb& rootAabb, hk1AxisSweep::AabbInt* aabbs, int numAabbs) const of Havok 5.5.0 (hkpCollide,
@@ -13294,6 +13296,7 @@ int hkpListShape::FUN_0097cd50( const hkpCollisionInput& collisionInput, const h
 }  // namespace f3m_0097cd50
 
 // @f3 0x00977030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSweptTransformUtil::lerp2Ha
 namespace f3m_00977030 {
 // FUN_00977030 = Havok 5.5.0 hkSweptTransformUtil::lerp2Ha (hkBase.lib, hkSweptTransformUtil.obj; the stock release
 // object is byte-exact against the game). No .cpp ships: the two statements are rebuilt from the library's line records

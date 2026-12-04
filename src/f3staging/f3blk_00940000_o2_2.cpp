@@ -9,6 +9,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009504f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCylinderShape::Init
 extern DWORD DAT_010f3170;
 extern const float DAT_00f7ad9c;
 namespace f3m_009504f0 {
@@ -329,6 +330,7 @@ void Owner::FUN_00949bf0(Node* dst, Src2* p) {
 }   // namespace f3m_00949bf0
 
 // @f3 0x00943b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkOstream::hkOstream
 #include <windows.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_00943b30 {
@@ -351,6 +353,7 @@ Object1148* Object1148::FUN_00943b30(int value) {
 }   // namespace f3m_00943b30
 
 // @f3 0x00946120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkSpringAction::LoadBinary
 #include <windows.h>
 namespace f3m_00946120 {
 extern "C" void _ReadWriteBarrier(void);
@@ -589,6 +592,7 @@ void Cls00946120::FUN_00946120(Arg* a1)
 }   // namespace f3m_00946120
 
 // @f3 0x009459c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCachingShapePhantom::Init
 namespace f3m_009459c0 {
 
 

@@ -553,6 +553,7 @@ class FUN_00e489b0 : public S00e489b0_A, public S00e489b0_B, public S00e489b0_C,
 };
 
 // @fnv 0x00e489b0
+// Proposed name (inferred, high confidence): hkpGroupFilter::hkpGroupFilter
 FUN_00e489b0::FUN_00e489b0()
 {
     m_iMode = 2;
