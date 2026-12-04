@@ -2127,6 +2127,7 @@ struct FUN_00d98390 {
 
 // Default-constructs the four hkRecordD983 entries, each initialising m_00 to 1.0f and m_04, m_10 to -1 and m_30 to 0.
 // @f3 0x005fc3f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::PathingLocation
 // Constructor of the pack's own record FUN_00d98390. The pack declares the class and this constructor,
 // so nothing is declared or redefined at file level here. unk00 holds the address of the class's
 // function table (DAT_00dc4dc0).

@@ -830,6 +830,7 @@ bool Cls_00422810::FUN_00422810() const
 }
 
 // @f3 0x0043bc60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESDataHandler::GetSound
 class TESForm
 {
 public:
@@ -14901,6 +14902,7 @@ void QThis::FUN_0042fb60()
 }
 
 // @f3 0x0043c020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESDataHandler::CheckForNiRawImageData
 #include <windows.h>
 extern const char DAT_00db95ec[];
 namespace f3m_0043c020 {
@@ -21892,6 +21894,7 @@ void Owner::FUN_0042e3f0(Ref* r) {
 }
 
 // @f3 0x0043e450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESDataHandler::CheckTexturesRecurse
 namespace f3m_0043e450 {
 struct Item { int unk00; int unk04; int unk08; };
 struct Slots {
@@ -22486,6 +22489,7 @@ void Owner9750::FUN_00429750(int key)
 }
 
 // @f3 0x0043cda0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESDataHandler::CreateFormOfType
 extern __declspec(thread) unsigned int g_uiTlsAllocState;
 extern const char DAT_00db3438[];
 extern const char DAT_00db96a0[];

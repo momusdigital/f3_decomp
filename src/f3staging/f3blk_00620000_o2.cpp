@@ -3191,6 +3191,7 @@ void ConsoleLog::FUN_0062a800(const char* apText)
 }   // namespace f3m_0062a800
 
 // @f3 0x0063d990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<int>::GetHighlightTarget
 namespace f3m_0063d990 {
 struct TileL {
     float FUN_00becf40(int id);
@@ -3308,6 +3309,7 @@ TileL* ListBoxL::FUN_0063d990(int key)
 }   // namespace f3m_0063d990
 
 // @f3 0x006380f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<TERMINAL_MENU_ITEM *>::AddItem
 struct Allocator { void* Allocate(unsigned int size); };
 extern Allocator DAT_01090a78;
 
@@ -3880,6 +3882,7 @@ bool ListView::FUN_0062e7a0() {
 }   // namespace f3m_0062e7a0
 
 // @f3 0x0063dcc0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ListBox<StartMenu::Option *>::GetTileAt
 namespace f3m_0063dcc0 {
 struct Map63dcc0 {
     void** FUN_0063dc20(unsigned int a, unsigned int b);
@@ -4654,6 +4657,7 @@ unsigned int List::FUN_0062dae0(){
 }   // namespace f3m_0062dae0
 
 // @f3 0x0063e210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<int>::Sort
 namespace f3m_0063e210 {
 struct Member63E210 { void FUN_0067cf50(int); };
 struct Owner63E210 {
@@ -4918,6 +4922,7 @@ int __cdecl FUN_00633e80() { return 0x41d; }
 }   // namespace f3m_00633e80
 
 // @f3 0x0063f590 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): HackingMenu::Grid::Grid
 namespace f3m_0063f590 {
 namespace SmallBuffers {
 struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
@@ -6466,6 +6471,7 @@ int N634DD0::Owner::FUN_00634dd0(){double sample=FUN_0061e2a0();return (int)(sam
 }   // namespace f3m_00634dd0
 
 // @f3 0x006382c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<TERMINAL_MENU_ITEM *>::Sort
 namespace f3m_006382c0 {
 struct List82c0 { void FUN_0067cf50(void*); }; struct Owner82c0 { int unk00; List82c0 list; void FUN_00637d80(); void FUN_006382c0(void*); };
 void Owner82c0::FUN_006382c0(void* value) { list.FUN_0067cf50(value); FUN_00637d80(); }
@@ -6548,6 +6554,7 @@ void Owner::FUN_006310f0(int value) {
 }   // namespace f3m_006310f0
 
 // @f3 0x0063d7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<int>::ListBox<int>
 namespace init3d7 {
 struct Heap {void* FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;
 extern void* DAT_00e04fd8[];
@@ -11948,6 +11955,7 @@ bool Selection::FUN_0062f9c0(SelectedObject* object)
 }   // namespace f3m_0062f9c0
 
 // @f3 0x0063d930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<int>::Highlight
 extern const char DAT_00e04758[];
 namespace f3m_0063d930 {
 namespace task0641 {
@@ -11980,6 +11988,7 @@ bool Owner::FUN_0063d930(SelectedObject* object)
 }   // namespace f3m_0063d930
 
 // @f3 0x006372e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<TERMINAL_MENU_ITEM *>::Highlight
 namespace f3m_006372e0 {
 // Adapted from FNV record 16157; FO3 calls and _enabled literal verified.
 namespace task0640 {
@@ -15028,6 +15037,7 @@ FUN_00633cb0::~FUN_00633cb0(){
 }
 
 // @f3 0x00638070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<TERMINAL_MENU_ITEM *>::~ListBox<TERMINAL_MENU_ITEM *>
 namespace task1623 {
 struct FUN_006c8220 { void* head; void* tail; unsigned int count; ~FUN_006c8220(); };
 struct FUN_00638070;
@@ -16320,6 +16330,7 @@ void Mnu63::FUN_0062cff0() {
 }
 
 // @f3 0x0063e040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<int>::AddItem
 namespace f3m_0063e040 {
 
 struct Heap { void* FUN_0086b930(unsigned int); };
@@ -17109,6 +17120,7 @@ void* Owner636FB0::FUN_00636fb0(unsigned key)
 }   // namespace f3m_00636fb0
 
 // @f3 0x00636250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum ActorValue::Index>::AddItem
 namespace f3m_00636250 {
 
 struct Allocator { void* FUN_0086b930(unsigned int size); };
@@ -20269,6 +20281,7 @@ FUN_00625c30::~FUN_00625c30() {
 }   // namespace f3m_00625c30
 
 // @f3 0x00637c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<TERMINAL_MENU_ITEM *>::RemoveAll
 extern char DAT_00e03f78[];
 extern bool DAT_01075a09;
 namespace f3m_00637c40 {
@@ -21946,6 +21959,7 @@ bool __cdecl FUN_006322c0(Ref322* refArg)
 }   // namespace f3m_006322c0
 
 // @f3 0x0062a2b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<T>::AddItem
 namespace n62a2b0 {
 struct Tile {
     void FUN_00bee190(unsigned int property, float value, int update);
@@ -24122,6 +24136,7 @@ void g3_Menu::FUN_00630740()
 }   // namespace f3m_00630740
 
 // @f3 0x0063de00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<int>::RemoveAll
 extern char DAT_00e03f78[];
 extern bool DAT_01075a09;
 namespace f3m_0063de00 {
@@ -32134,6 +32149,7 @@ void __cdecl FUN_00623c40()
 }
 
 // @f3 0x0062a160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<>::RemoveNode
 namespace w62a160 {
 struct HeapW { void FUN_0086ba60(void* p); };
 extern HeapW DAT_01090a78;
@@ -32876,6 +32892,7 @@ float FUN_00632910(CTile* tile, CItem* item)
 } // namespace c11
 
 // @f3 0x0063b190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::UpdateLists
 #include <stdio.h>
 #include <string.h>
 #include <stdarg.h>

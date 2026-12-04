@@ -2531,6 +2531,7 @@ void Menu::FUN_006b9f30()
 }   // namespace f3m_006b9f30
 
 // @f3 0x006a7760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DisintegrateArmorEffect::GetSaveSize
 namespace f3m_006a7760 {
 struct File67{char pad[0x80];unsigned char version;};
 unsigned short __stdcall FUN_006a1980(int arg);
@@ -3947,6 +3948,7 @@ void Owner::FUN_006bc240(){
 }
 
 // @f3 0x006a1980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActiveEffect::GetSaveSize
 namespace SerializeSizeA {
 struct Owner;
 struct Value { unsigned short (__thiscall **methods)(Value*,Owner*,int); };
@@ -4032,6 +4034,7 @@ int __cdecl FUN_006a30c0() {
 }   // namespace f3m_006a30c0
 
 // @f3 0x006a25b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActiveEffect::InitLoadGame
 namespace f3m_006a25b0 {
 namespace cleanup25 {
 struct Item;
@@ -4333,6 +4336,7 @@ void Effect6ba2::FUN_006ba260() { BaseCleanup6ba2 cleanup(this); delete script; 
 }   // namespace f3m_006ba260
 
 // @f3 0x006a5da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ChameleonEffect::Revert
 extern bool DAT_0116ef70; extern int DAT_0116efb0;
 namespace f3m_006a5da0 {
 namespace SmallMotion {
@@ -5215,6 +5219,7 @@ void Vector8d30::FUN_006a8d30(const Vector8d30* source) { x=(float)(source->x*0.
 }   // namespace f3m_006a8d30
 
 // @f3 0x006a3990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoundItemEffect::GetSaveSize
 namespace f3m_006a3990 {
 namespace SmallSize {
 struct Lookup;struct Table {
@@ -5358,6 +5363,7 @@ unsigned short Owner::FUN_006a3990(int flag) { unsigned short total=FUN_006a2f90
 }   // namespace f3m_006a3990
 
 // @f3 0x006a7c60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FrenzyEffect::CheckTarget
 namespace f3m_006a7c60 {
 struct Character;
 struct CharacterTable6a7c {
@@ -5573,6 +5579,7 @@ bool Owner6a7c::FUN_006a7c60(MagicTarget* target) {
 }   // namespace f3m_006a7c60
 
 // @f3 0x006a67c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ConcussionEffect::Update
 namespace f3m_006a67c0 {
 namespace N6A67C0 { struct Actor; struct Provider { Actor* FUN_006b6c70(); }; }
 struct Effect6A67C0 {
@@ -6103,6 +6110,7 @@ bool __cdecl FUN_006bd5c0(Object* object,int* first,int* second){
 }   // namespace f3m_006bd5c0
 
 // @f3 0x006a7e40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FrenzyEffect::Finish
 class FNV_006a7e40_Object {
 public:
     virtual void vf00() {}
@@ -11117,6 +11125,7 @@ Active* Active::FUN_006bd2c0(){Active* result=new VampirismEffect(arg28,arg08,ar
 }
 
 // @f3 0x006a6600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ConcussionEffect::CheckTarget
 namespace f3m_006a6600 {
 namespace QueryUsableActor {
 struct Actor {void** methods;};
@@ -11220,6 +11229,7 @@ namespace optionalfb0 {struct Ref {int FUN_008f9c90(int);};struct Owner {int unk
 }   // namespace f3m_006a8fb0
 
 // @f3 0x006a7130 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TurnUndeadEffect::LoadGame
 namespace f3m_006a7130 {
 namespace write130 {
 struct Context {void FUN_006db490(void*,unsigned);};extern Context* DAT_01079ca4;
@@ -11529,6 +11539,7 @@ unsigned int Owner::FUN_006ad910() {
 }   // namespace f3m_006ad910
 
 // @f3 0x006a3750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkTelekinesisListener::`scalar deleting destructor'
 namespace f3m_006a3750 {
 namespace ListenerDelete{extern void*DAT_00e01b5c[];extern void*DAT_00dcd094[];extern void*DAT_00de70e8[];struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct hkpCollisionListener{void**table;void Reset(){table=DAT_00de70e8;}};struct hkpEntityListener{void**table;void Reset(){table=DAT_00dcd094;}};struct hkpEntityActivationListener{void**table;void Reset(){table=DAT_00e01b5c;}};struct Owner:hkpCollisionListener,hkpEntityListener,hkpEntityActivationListener{Owner*FUN_006a3750(unsigned);};Owner*Owner::FUN_006a3750(unsigned flags){static_cast<hkpEntityActivationListener*>(this)->Reset();static_cast<hkpEntityListener*>(this)->Reset();static_cast<hkpCollisionListener*>(this)->Reset();if(flags&1)DAT_01090a78.FUN_0086ba60(this);return this;}}
 }   // namespace f3m_006a3750
@@ -12890,6 +12901,7 @@ bool active;unsigned char unk4d,unk4e,unk4f;void FUN_006bc930(void*,void*,void*)
 }   // namespace f3m_006a7db0
 
 // @f3 0x006a7820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DisintegrateArmorEffect::LoadGame
 namespace f3m_006a7820 {
 namespace LoadEffectOwnedObject {
 struct Manager {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c; unsigned char version;void FUN_006db490(int*,unsigned int);};extern Manager* DAT_01079ca4;
@@ -12986,6 +12998,7 @@ unsigned N6B0620::Owner::FUN_006b0620(unsigned flags){unsigned size=(unsigned sh
 }   // namespace f3m_006b0620
 
 // @f3 0x006a5c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ChameleonEffect::Revert
 namespace f3m_006a5c40 {
 namespace N6A5C40 {extern bool DAT_0116ef70;extern int DAT_0116efb0;struct Target;struct Table{
  void*unknown000;
@@ -13217,6 +13230,7 @@ void N6A5C40::Owner::FUN_006a5c40(Target*target){FUN_0078c030(target);if(DAT_011
 }   // namespace f3m_006a5c40
 
 // @f3 0x006a7d80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FrenzyEffect::LoadGame
 namespace f3m_006a7d80 {
 namespace LoadEffect{struct Reader{void FUN_006db490(void*,unsigned);};extern Reader*DAT_01079ca4;struct Owner{
 unsigned unk00;
@@ -13783,6 +13797,7 @@ unsigned short Obj::FUN_006b4900()
 }   // namespace f3m_006b4900
 
 // @f3 0x006ad260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicCaster::CreateActiveEffect
 namespace f3m_006ad260 {
 namespace n6ad260 {
 struct Obj;
@@ -13866,6 +13881,7 @@ bool Owner::FUN_006b7330(int type, int target, Form* form)
 }   // namespace f3m_006b7330
 
 // @f3 0x006a2630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActiveEffect::FinishLoadGame
 namespace n6a2630 {
 struct Ref {
     virtual void v000();
@@ -16062,6 +16078,7 @@ void Owner::FUN_006a1630(float delta,bool force) {
 }   // namespace f3m_006a1630
 
 // @f3 0x006a7ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FrenzyEffect::Start
 namespace f3m_006a7ce0 {
 struct First { void* FUN_006b6c70(); };
 struct Second { int FUN_006ad230(); };
@@ -16087,6 +16104,7 @@ void Candidate::FUN_006a7ce0() {
 }   // namespace f3m_006a7ce0
 
 // @f3 0x006a8620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LightEffect::Update
 class FNV_006a8620_Global {
 public:
     int FUN_00ae1d30(void* value);
@@ -16805,6 +16823,7 @@ void QMain::FUN_006bc300()
 }   // namespace f3m_006bc300
 
 // @f3 0x006a7730 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): SummonCreatureEffect::CheckTarget
 namespace f3m_006a7730 {
 namespace f3m_006a7730 {
 struct QActor;
@@ -16986,6 +17005,7 @@ int FUN_006b6cc0(unsigned int formID) {
 }   // namespace f3m_006b6cc0
 
 // @f3 0x006ad970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicCaster::CastSpell
 namespace f3m_006ad970 {
 class MagicItem {
 public:
@@ -17068,6 +17088,7 @@ bool Caster::FUN_006ad970(MagicItem* item, MagicTarget* target, bool flag)
 }   // namespace f3m_006ad970
 
 // @f3 0x006a5f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CommandCreatureEffect::CheckTarget
 namespace f3m_006a5f00 {
 namespace f3m_006a5f00 {
 bool __cdecl FUN_005859c0(int value, float scale);
@@ -17246,6 +17267,7 @@ void Obj6b8::FUN_006b87c0() {
 }
 
 // @f3 0x006a62c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CommandEffect::Update
 namespace f3m_006a62c0 {
 namespace F3_6a62c0 {
 struct Actor { void** vtable; }; struct First { Actor* FUN_006b6c70(); }; struct Second { void* FUN_006ad230(); }; void __cdecl FUN_006a6180(Actor*,void*);
@@ -17379,6 +17401,7 @@ Node243* Owner243::FUN_006a7460(){Node243* node=new Node243(field28,field08,fiel
 }   // namespace f3m_006a7460
 
 // @f3 0x006a5730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CalmEffect::Update
 namespace f3m_006a5730 {
 namespace State244{struct Actor244{
 virtual void v0();
@@ -19870,6 +19893,7 @@ void Object::FUN_006b9890(void* x) { FUN_006a1a10(x); DAT_01079ca4->FUN_006db460
 }
 
 // @f3 0x006a1f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActiveEffect::GetActiveEffectListSaveSize
 namespace SizeEffectRecords {
 struct Object {void** methods;};
 struct Node {Object* data;Node* next;};
@@ -22151,6 +22175,7 @@ Spawned* Owner::FUN_006bc270(){Spawned* p=new Spawned(f28,f08,f0c);p->state=stat
 }   // namespace f3m_006bc270
 
 // @f3 0x006a2240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActiveEffect::SaveGame
 namespace f3m_006a2240 {
 namespace task1262 {
 struct SaveFormBuf {void FUN_006e1830(void*,unsigned,int);void FUN_006e17a0(unsigned,unsigned);void FUN_006e17e0(void*,int);unsigned FUN_006e16c0();void FUN_006e16e0(int,unsigned);};
@@ -22327,6 +22352,7 @@ void Owner6a6d::FUN_006a6d50(Actor6a6d* actor) {
 }   // namespace f3m_006a6d50
 
 // @f3 0x006a6e20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DarknessEffect::Revert
 namespace f3m_006a6e20 {
 struct Root; struct Actor;
 struct ThreadState {
@@ -23399,6 +23425,7 @@ ValueEffect* FUN_006a7b40(Caster* a,Item* b,Effect* c) {return new ValueEffect(a
 }   // namespace f3m_006a7b40
 
 // @f3 0x006a7160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DemoralizeEffect::CheckTarget
 namespace f3m_006a7160 {
 namespace gate160 {struct Target;struct Table {
 void* unk000;
@@ -26645,6 +26672,7 @@ void Owner::FUN_006a9100() {
 }
 
 // @f3 0x006a5510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoundItemEffect::Update
 namespace f3m_006a5510 {
 struct Entry { void FUN_0040b6f0(int); };
 struct Equip { Entry* item; Entry* GetItem() { return item; } };
@@ -27109,6 +27137,7 @@ void __cdecl FUN_006a2040(Node* node, void* arg) {
 }
 
 // @f3 0x006a1a10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActiveEffect::SaveGame
 namespace f3m_006a1a10 {
 struct Writer {
     int unk00; int unk04; int unk08; int unk0c; int unk10;
@@ -28272,6 +28301,7 @@ FUN_006b8d10::FUN_006b8d10(void* owner) : ExtraData(0x33), FUN_006b75c0() {
 }   // namespace f3m_006b8d10
 
 // @f3 0x006a1e60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActiveEffect::InitLoadGame
 namespace f3m_006a1e60 {
 // Identity-only RTTI fragments; actual ancestry independently verified.
 class TESObject: public TESForm {};
@@ -28402,6 +28432,7 @@ void N6A1E60::Owner::FUN_006a1e60(void* arg){
 }   // namespace f3m_006a1e60
 
 // @f3 0x006a27e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActiveEffect::UpdateEffect
 namespace worker06_2008 {
 struct Effect;
 struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
@@ -31670,6 +31701,7 @@ FUN_006b2820::FUN_006b2820() : unk38(0) {
 }   // namespace f3m_006b2820
 
 // @f3 0x006a81a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InvisibilityEffect::Finish
 #include <string.h>
 namespace W06_2134 {struct Actor;}
 class BaseProcess {public:virtual ~BaseProcess();};
@@ -32998,6 +33030,7 @@ unsigned int __cdecl FUN_006bd420(GameSound* apSound, void* apForm, unsigned int
 }   // namespace f3m_006bd420
 
 // @f3 0x006a9ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicBallProjectile::FinishInitLoadGame
 namespace f3m_006a9ca0 {
 struct Obj; struct Result; struct Inner; struct Holder; struct Node;
 struct Obj {
@@ -35138,6 +35171,7 @@ FUN_006b2440::FUN_006b2440(int a, int b) {
 }   // namespace f3m_006b2440
 
 // @f3 0x006a0850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AbsorbEffect::Finish
 namespace f3m_006a0850 {
 namespace f3m_006a0850 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -36407,6 +36441,7 @@ void Effect6a0::FUN_006a0900()
 }   // namespace f3m_006a0900
 
 // @f3 0x006a9000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicBallProjectile::~MagicBallProjectile
 namespace DestroyMagicBall {
 struct Object {void** methods;};
 typedef void* (__thiscall *GetOwner)(Object*);
@@ -41615,6 +41650,7 @@ ClonedEffect* ActiveEffect::FUN_006a2eb0()
 }
 
 // @f3 0x006a0ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AbsorbEffect::Update
 namespace f3m_006a0ec0 {
 struct Result { char pad[0x1e]; char m_1e; };
 struct ProcessA
@@ -47010,6 +47046,7 @@ unsigned short Owner::FUN_006b3110(int first,int second){
 }   // namespace f3m_006b3110
 
 // @f3 0x006a9a80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicBallProjectile::FinishInitLoadGame
 #include <math.h>
 #include <string.h>
 extern const char DAT_00dc0a00[];
@@ -50697,6 +50734,7 @@ void Owner::FUN_006ba7d0(){
 }   // namespace f3m_006ba7d0
 
 // @f3 0x006a0e60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AbsorbEffect::Start
 namespace f3m_006a0e60 {
 namespace Small498 {
 struct State {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; unsigned flags;};
@@ -50887,6 +50925,7 @@ void MagicTarget_6b7270::FUN_006b7270(int arg)
 }
 
 // @f3 0x006a1310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActiveEffect::LoadActiveEffect
 extern const char DAT_00e09c70[];
 namespace f3m_006a1310 {
 namespace c4_006a1310 {
@@ -54832,6 +54871,7 @@ void Actor::FUN_006a9e40()
 }
 
 // @f3 0x006aa4b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): MagicFogProjectile::BuildAreaEffectGeometry
 namespace f3m_006aa4b0
 {
 extern char* DAT_00e207a8;
@@ -57774,6 +57814,7 @@ void Listener807::FUN_006a3250(Event807* pkEvent)
 }   // namespace f3m_006a3250
 
 // @f3 0x006a4280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoundItemEffect::Copy
 #include <string.h>
 struct BSString {
     char* data;
@@ -57869,6 +57910,7 @@ Clone* Clone::FUN_006a4280()
 }
 
 // @f3 0x006a1bf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActiveEffect::LoadGame
 namespace f3m_006a1bf0 {
 struct Reader {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c;
@@ -58026,6 +58068,7 @@ void Owner::FUN_006a1bf0(void* arg)
 }
 
 // @f3 0x006a23a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActiveEffect::LoadGame
 namespace f3m_006a23a0 {
 extern char DAT_00f46078;
 extern char DAT_00f460fc;
@@ -61667,6 +61710,7 @@ void Ref::FUN_006b0b80()
 }
 
 // @f3 0x006ad2b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicCaster::ExplodeRigidBody
 extern const double DAT_00db88e8;
 extern const double DAT_00dbe7c0;
 extern float DAT_00f62454;

@@ -8,6 +8,7 @@ struct FUN_00dce8d0_class
     unsigned long GetValueOrDefault(unsigned long key);
 };
 // @fnv 0x00dce8d0
+// Proposed name (inferred, high confidence): TESFullName::SetFullName
 unsigned long FUN_00dce8d0_class::GetValueOrDefault(unsigned long key)
 {
     return ((FUN_00dce8d0_class*)((char*)this + 4))->LookupHashEntry(key, 0);

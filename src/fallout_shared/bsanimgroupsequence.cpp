@@ -266,6 +266,7 @@ struct TargetClass
 };
 // Returns the result of FUN_00a31910 with a1 and the value GetStringAtOffset returns for a2 on field40.
 // @f3 0x005fd4b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::PathingLocation
 struct ArgumentObjectView6
 {
     int unk00;

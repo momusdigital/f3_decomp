@@ -476,6 +476,7 @@ int FUN_00470960(Obj470960* p1, Rec470960* p2)
 }   // namespace f3m_00470960
 
 // @f3 0x00475020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSCloneReserver::DecRefCount
 extern void* DAT_01090a78;
 namespace f3m_00475020 {
 
@@ -780,6 +781,7 @@ FUN_00469a50::~FUN_00469a50() {
 }   // namespace f3m_00469a50
 
 // @f3 0x00462020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Animation::Update
 namespace f3m_00462020 {
 
 namespace F3NativeAnimUpdate {

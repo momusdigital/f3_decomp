@@ -1088,6 +1088,7 @@ extern int DAT_010eda64;
 struct NiTMapBaseStub { void RemoveAll(); void* FUN_00e6e9f0(unsigned int); };
 extern MemoryManager g_memoryManager;
 // @fnv 0x00e6e9f0
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<unsigned int,VertexDist> >,unsigned int,VertexDist>::`scalar deleting destructor'
 void* NiTMapBaseStub::FUN_00e6e9f0(unsigned int auiFlags)
 {
 	*(void**)this = (void*)&DAT_010eda64;

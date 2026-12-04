@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0067c070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StartMenu::Option *>::GetHighlightTarget
 extern char str_00e03f9c[], str_00e04758[];
 namespace f3m_0067c070 {
 int __cdecl FUN_00bea9e0(const char*);
@@ -133,6 +134,7 @@ Task1939Tile* Task1939List::FUN_0067c070(unsigned int action)
 }   // namespace f3m_0067c070
 
 // @f3 0x00660dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<BGSNote *>::GetHighlightTarget
 extern int DAT_00e03f9c;
 extern int DAT_00e04758;
 namespace f3m_00660dc0 {

@@ -1006,6 +1006,7 @@ void FormFilter::FUN_00658b60(FormArray* out)
 }
 
 // @f3 0x00655250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<BGSPerk *>::IsSelected
 namespace f3m_00655250 {
 namespace f3_0384 {
 int __cdecl FUN_00becd70(const char*, int);
@@ -2129,6 +2130,7 @@ bool Owner::FUN_00657ec0(Form* form) {bool result=IsType(form);Node* node=Head()
 }   // namespace f3m_00657ec0
 
 // @f3 0x00645660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HUDMainMenu::HideSubtitle
 namespace f3m_00645660 {
 struct Tile6456 { void FUN_00bf11a0(int,const char*,bool); void FUN_00bee190(int,float,bool); };
 struct Menu6456 {
@@ -2912,6 +2914,7 @@ int FUN_006550f0(const Record6550* first,const Record6550* second) {
 }   // namespace f3m_006550f0
 
 // @f3 0x00657bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LoadingMenuThread::`scalar deleting destructor'
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 namespace Delete657b {
 struct Heap {void FUN_0086ba60(void*);};
@@ -3776,6 +3779,7 @@ void N640CF0::Owner::FUN_00640cf0(){name.Clear();name.FUN_00617750();tile->FUN_0
 }   // namespace f3m_00640cf0
 
 // @f3 0x006440e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Projectile::IsEditorCreated
 namespace f3m_006440e0 {
 namespace QueryUnavailable {
 struct Registry {bool FUN_0043be40(void*);};extern Registry* DAT_0106cdcc;
@@ -3999,6 +4003,7 @@ unsigned int Owner::FUN_006557c0(){unsigned int count=0;if(this){Node* node=&hea
 }   // namespace f3m_006557c0
 
 // @f3 0x00649bf0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): HUDMainMenu::AttachTileByID
 namespace f3m_00649bf0 {
 namespace indexedbf0 {struct Owner {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; unsigned values[75];void FUN_00649bf0(unsigned,unsigned);};void Owner::FUN_00649bf0(unsigned index,unsigned value){if(index-1<=0x49)values[index]=value;}
 }
@@ -4378,6 +4383,7 @@ unsigned int Owner::FUN_00655890(){static unsigned int DAT_01076998=FUN_00becd70
 }   // namespace f3m_00655890
 
 // @f3 0x006569b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<BGSPerk *>::Sort
 namespace f3m_006569b0 {
 namespace N6569B0 {struct State{int unknown00;void FUN_0067cf50(unsigned);};struct Owner{int unknown00;State state;void FUN_006565c0();void FUN_006569b0(unsigned);};}
 void N6569B0::Owner::FUN_006569b0(unsigned value){state.FUN_0067cf50(value);FUN_006565c0();}
@@ -5268,6 +5274,7 @@ void QMap::FUN_0065d600(float* __restrict out, QPt pt, float z, QConv* conv) {
 }   // namespace f3m_0065d600
 
 // @f3 0x00657950 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): LoadingMenu::ShowPlayerTiles
 namespace f3m_00657950 {
 namespace f3m_00657950 {
 struct Tile657950 {
@@ -5758,6 +5765,7 @@ void __thiscall Aux657a40::FUN_00657a40(int threshold, bool useFlag) {
 }   // namespace f3m_00657a40
 
 // @f3 0x006563c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<BGSPerk *>::Highlight
 extern char DAT_00e04758[];
 namespace f3m_006563c0 {
 namespace Task0645 {
@@ -6664,6 +6672,7 @@ void Menu65dc60::FUN_0065dc60()
 }   // namespace f3m_0065dc60
 
 // @f3 0x00655aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<BGSPerk *>::SetTotalListHeight
 extern const char nameAA[];
 extern const char nameBB[];
 namespace f3m_00655aa0 {
@@ -6933,6 +6942,7 @@ void OwnerFE::FUN_0065f6f0()
 }   // namespace f3m_0065f6f0
 
 // @f3 0x0065f8d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<BGSQuestObjective *>::SetTotalListHeight
 namespace f3m_0065f8d0 {
 namespace task1777 {
 extern float __cdecl FUN_00493010(float);
@@ -6974,6 +6984,7 @@ void OwnerFE::FUN_0065f8d0()
 }   // namespace f3m_0065f8d0
 
 // @f3 0x006567e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<BGSPerk *>::AddItem
 namespace Slot1Add65 {
 struct Tile;
 struct Created { Tile* FUN_00bfd250(); };
@@ -7057,6 +7068,7 @@ Tile* Owner::FUN_006567e0(void* data,const char* label,Node* before,void* contex
 }
 
 // @f3 0x00656420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<BGSPerk *>::RestoreListState
 namespace task1814 {
 struct Tile;
 struct Menu { virtual void v00();virtual void v04();virtual void v08();virtual void v0c();virtual void v10();virtual void Select(int,Tile*); };
@@ -8315,6 +8327,7 @@ void FUN_00657f80(){N657F80::DAT_010769b0->stopping=1;N657F80::State* state=N657
 }   // namespace f3m_00657f80
 
 // @f3 0x00655ff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<BGSPerk *>::GetHighlightTarget
 namespace f3m_00655ff0 {
 
 
@@ -8637,6 +8650,7 @@ void* __cdecl FUN_00659eb0(int a, bool b) {
 }
 
 // @f3 0x0065f300 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ListBox<StartMenu::Option *>::InitTilePosition
 namespace f3m_0065f300 {
 extern const char DAT_00e03f74[];
 extern const char DAT_00e03f60[];
@@ -8690,6 +8704,7 @@ void List::FUN_0065f300(Tile* tile)
 }
 
 // @f3 0x0065e050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MapMenu::CalculatePlayerMarkerSpace
 namespace f3m_0065e050 {
 struct Pt3 { float x; float y; float z; };
 struct Obj;
@@ -9749,6 +9764,7 @@ void __cdecl FUN_00645440(Tile* apTile, float afMeterPercent, int aeJustify, int
 }   // namespace f3m_00645440
 
 // @f3 0x00641fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HackingMenu::TerminalIO::TerminalIO
 extern unsigned DAT_00f6315c,DAT_00f63150,DAT_00f63168;
 namespace f3m_00641fc0 {
 extern "C" unsigned __cdecl strlen(const char*);
@@ -11858,6 +11874,7 @@ void HUDMainMenu::FUN_00652000()
 }
 
 // @f3 0x00647890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HUDMainMenu::UpdateBreathMeter
 namespace task2151 {
 struct Position { float x, y, z; };
 struct Process {
@@ -16202,6 +16219,7 @@ Selection* Owner::FUN_0065f160(Selection* selection, List* list) {
 }   // namespace f3m_0065f160
 
 // @f3 0x00656280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<BGSPerk *>::RemoveAll
 extern bool DAT_01075a09;
 namespace f3m_00656280 {
 
@@ -16596,6 +16614,7 @@ void NoteMenu::FUN_0065e350(NoteInput* note)
 }
 
 // @f3 0x006447b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HUDMainMenu::UpdateSneak
 namespace q6447b0 {
 struct Tile {
     void FUN_00bee190(unsigned int trait, float value, int update);
@@ -22278,6 +22297,7 @@ void HackingMenu::FUN_00642e60()
 }
 
 // @f3 0x00653d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryMenu::UpdateInventoryMenu
 namespace f3m_00653d40 {
 
 
@@ -24884,6 +24904,7 @@ Menu::~Menu(){while(firstList.count){Payload* item=firstList.RemoveHead();delete
 }   // namespace f3m_006421e0
 
 // @f3 0x00648500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HUDMainMenu::ShowMessage
 #include <string.h>
 namespace n648500 {
 struct Tile { void FUN_00bf11a0(int trait, const char* value, bool b); };

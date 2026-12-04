@@ -123,6 +123,7 @@ extern RecursiveSpinLock g_011c5f80;
 extern unsigned int DAT_011c5f84;
 extern void* DAT_011c5f58;
 // @f3 0x00471210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTPointerMap<>::DeleteItem
 void __stdcall FUN_00a638c0(void* pNode)
 {
     ((unsigned char*)pNode)[8] = 0;

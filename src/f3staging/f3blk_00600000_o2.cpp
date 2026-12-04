@@ -503,6 +503,7 @@ void* Buffer393::FUN_0060b0d0(void* oldBuffer, unsigned int newCount) {
 }
 
 // @f3 0x00603560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestOptimalLocation::PathingRequestOptimalLocation
 class FUN_00601520 {
 public:
     virtual ~FUN_00601520();
@@ -667,6 +668,7 @@ void __cdecl FUN_0061b500() {
 }
 
 // @f3 0x00603770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingSearchRayCast::PathingSearchRayCast
 extern float DAT_00f61134, DAT_00dbeb38;
 struct Member449 {
     unsigned int unk00;
@@ -1760,6 +1762,7 @@ void Builder::FUN_0060bcc0(const Point& firstPoint, const Point& secondPoint)
 }   // namespace f3m_0060bcc0
 
 // @f3 0x00600960 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathingNode::~PathingNode
 namespace f3m_00600960 {
 struct FUN_00600960Holder {
     int unk0;
@@ -1914,6 +1917,7 @@ void __stdcall FUN_00600e40(Elem36* a, Elem36* b, unsigned int n)
 }   // namespace f3m_00600e40
 
 // @f3 0x00602ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestHide::~PathingRequestHide
 namespace f3m_00602ef0 {
 class Foo {
 public:
@@ -2036,6 +2040,7 @@ bool Set06B0::FUN_006006b0(BSSimpleArray<Elem06B0*, 1024>& apArray)
 }   // namespace f3m_006006b0
 
 // @f3 0x00601da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestOptimalLocation::LoadGame
 namespace f3m_00601da0 {
 class PathingRequestClosePoint : public PathingRequest
 {
@@ -2115,6 +2120,7 @@ void AvoidArray::FUN_006017f0(unsigned int size, bool clear)
 }   // namespace f3m_006017f0
 
 // @f3 0x00601440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<PathingAvoidNode,1024>::_Allocate
 struct Allocator {
     void* Allocate(unsigned int bytes);
 };
@@ -2529,6 +2535,7 @@ void State6035b0::FUN_006035b0(State6035b0* dest) { FUN_00601080(dest); dest->un
 }   // namespace f3m_006035b0
 
 // @f3 0x00603520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestOptimalLocation::PathingRequestOptimalLocation
 namespace f3m_00603520 {
 struct Base603520 {
     Base603520();
@@ -2773,6 +2780,7 @@ Owner601de0* Owner601de0::FUN_00601de0(unsigned int flags) {
 }   // namespace f3m_00601de0
 
 // @f3 0x00601cc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestClosePoint::PathingRequestClosePoint
 extern const float DAT_00dcb248;
 extern const float DAT_00db97e0;
 extern void* DAT_00e02538;
@@ -2937,6 +2945,7 @@ void Owner6009a0::FUN_006009a0(Stream6009a0* stream) {
 }   // namespace f3m_006009a0
 
 // @f3 0x00603630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestSafeStraightLine::PathingRequestSafeStraightLine
 extern void* DAT_00e026a4;
 namespace f3m_00603630 {
 namespace match603630 {
@@ -3151,6 +3160,7 @@ void RecordOwner::FUN_00602fd0(RecordStream* stream) {
 }   // namespace f3m_00602fd0
 
 // @f3 0x006019c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingAvoidNodeArray::PathingAvoidNodeArray
 extern long DAT_0108ed80;
 extern const void* DAT_00e024e0; extern const void* DAT_00db7764; extern const void* DAT_00e02520; extern const void* DAT_00e02514;
 namespace f3m_006019c0 {
@@ -3358,6 +3368,7 @@ FUN_00601fa0_class& FUN_00601fa0_class::operator=(const FUN_00601fa0_class& src)
 }   // namespace f3m_00601fa0
 
 // @f3 0x00601d60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestOptimalLocation::SaveGame
 namespace f3m_00601d60 {
 struct NiStream {
     void Read(void* dst, unsigned size, unsigned count);
@@ -3723,6 +3734,7 @@ void Loader6030b0::FUN_006030b0(LoadBuf6030b0* buffer)
 }   // namespace f3m_006030b0
 
 // @f3 0x00602e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestHide::PathingRequestHide
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 namespace Match602e {
@@ -3866,6 +3878,7 @@ int Shell6022a0::FUN_006022a0()
 }   // namespace f3m_006022a0
 
 // @f3 0x00602f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestHide::PathingRequestHide
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 extern const char DAT_00e02608[];
@@ -4915,6 +4928,7 @@ void __cdecl FUN_006103f0(char* output, TreeLodWorld* world, int level, short ce
 }   // namespace f3m_006103f0
 
 // @f3 0x00605820 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathingSolution::FindSegmentAtFraction
 namespace f3m_00605820 {
 struct Path605{
     char pad[0x28];unsigned int count;
@@ -7249,6 +7263,7 @@ void FUN_0061deb0(int value) { SmallCounter::DAT_01175a74 -= value; SmallCounter
 }   // namespace f3m_0061deb0
 
 // @f3 0x00601cf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestClosePoint::PathingRequestClosePoint
 namespace f3m_00601cf0 {
 
 class FUN_00601cf0 : public FUN_00601520
@@ -7621,6 +7636,7 @@ void __cdecl FUN_0061a8e0(unsigned char value) {
 }   // namespace f3m_0061a8e0
 
 // @f3 0x00603800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingSearchRayCast::~PathingSearchRayCast
 namespace f3m_00603800 {
 class FUN_00603800_Cls {
 public:
@@ -8147,7 +8163,6 @@ void Owner::FUN_0061e780(int value) { unk14=value-5; if(unk14<0) unk14=(int)FUN_
 }   // namespace f3m_0061e780
 
 // @f3 0x0060b9d0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): BSScrapArray<bool,1024>::BSScrapArray<bool,1024>
 namespace f3m_0060b9d0 {
 namespace scratchb9 {
 struct Base;
@@ -8368,6 +8383,7 @@ void Queue6077::FUN_006077a0()
 }   // namespace f3m_006077a0
 
 // @f3 0x00605ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<PathingNode,1024>::_Allocate
 namespace f3m_00605ca0 {
 namespace SmallAllocate60 {struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;}
 void* __stdcall FUN_00605ca0(unsigned count) {return SmallAllocate60::DAT_01090a78.FUN_0086b930(count*60);}
@@ -10794,6 +10810,7 @@ void Owner::FUN_0061ef80(unsigned int value) {flag=(unsigned char)value;DAT_0107
 }   // namespace f3m_0061ef80
 
 // @f3 0x00605c60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<VirtualPathingNode,1024>::_Allocate
 namespace f3m_00605c60 {
 namespace N605C60 {struct Heap{void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;}
 void* __stdcall FUN_00605c60(unsigned count){return N605C60::DAT_01090a78.FUN_0086b930(count*48);}
@@ -11646,6 +11663,7 @@ void __cdecl FUN_00610520(){for(Node* node=&DAT_01075744;node;node=node->next){I
 }   // namespace f3m_00610520
 
 // @f3 0x00603720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestSafeStraightLine::PathingRequestSafeStraightLine
 namespace f3m_00603720 {
 namespace Initialize{extern void*DAT_00e026a4[];struct Owner{void**table;
 unsigned unk04;
@@ -11794,6 +11812,7 @@ namespace Cleanup6119 {extern void* DAT_00e02c98;struct Heap{void FUN_0086ba60(v
 }   // namespace f3m_00611940
 
 // @f3 0x00605cc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<PathingNode,1024>::_Reallocate
 namespace current605 {
 struct Heap { void* FUN_0086bae0(void*,unsigned); };
 extern Heap DAT_01090a78;
@@ -16657,6 +16676,7 @@ void Owner::FUN_00612090() {
 }   // namespace f3m_00612090
 
 // @f3 0x00600eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequest::PathingRequest
 namespace f3m_00600eb0 {
 namespace batch14_02 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);extern long DAT_0108ed80;
@@ -19392,6 +19412,7 @@ FUN_0060f170::FUN_0060f170(){}
 }   // namespace f3m_0060f170
 
 // @f3 0x00606700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingSolution::SaveGame
 extern long DAT_0108ed80;
 extern const void* DAT_00e024e0;
 extern const void* DAT_00db7764;
@@ -20065,6 +20086,7 @@ void FUN_0061aef0(){
 }
 
 // @f3 0x00601520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequest::PathingRequest
 extern long DAT_0108ed80;
 namespace f3m_00601520 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -29588,6 +29610,7 @@ bool Queue::FUN_00607970(Ptr& out) {
 }   // namespace f3m_00607970
 
 // @f3 0x00600aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequest::SetOrigin
 extern const double DAT_00dc8040;
 namespace f3m_00600aa0 {
 namespace task3045 {
@@ -32473,6 +32496,7 @@ void Obj::FUN_0060a610()
 }   // namespace f3m_0060a610
 
 // @f3 0x00603d70 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathingSearchRayCast::CreateCache
 namespace ns_00603d70 {
 
 struct PoolAlloc_00c25b30 {
@@ -38260,6 +38284,7 @@ bool Walker::FUN_00603ee0(const NiPoint3* from, const NiPoint3* to, NiPoint3* hi
 }   // namespace f3m_00603ee0
 
 // @f3 0x00605d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingSolution::ComputeLocationFromParameter
 namespace f3m_00605d50 {
 namespace n605d50 {
 struct Point { float x, y, z; };
@@ -38618,6 +38643,7 @@ void Owner613450::FUN_00613450()
 }
 
 // @f3 0x00606bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingSpline::ApproxLength
 #include <math.h>
 namespace f3m_00606bc0 {
 

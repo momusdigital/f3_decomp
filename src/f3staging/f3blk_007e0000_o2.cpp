@@ -14844,6 +14844,7 @@ QElem7f& QElem7f::FUN_007f1680(const QElem7f& src)
 }   // namespace f3m_007f1680
 
 // @f3 0x007e8080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::Update
 #include <math.h>
 namespace native2108 {
 void* FUN_0089eb90(unsigned);

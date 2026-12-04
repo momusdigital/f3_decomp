@@ -2757,6 +2757,7 @@ int C::FUN_005acd40() {
 }   // namespace f3m_005acd40
 
 // @f3 0x005bb560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<unsigned short,NiPointer<ObstacleData> > >,unsigned short,NiPointer<ObstacleData> >::GetNext
 namespace f3m_005bb560 {
 namespace f3m_005bb560 {
 
@@ -4040,6 +4041,7 @@ bool Tagged5acf30::FUN_005acf30(Tagged5acf30* other) {
 }   // namespace f3m_005acf30
 
 // @f3 0x005b89e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NavMesh::GetTriangleVertices
 namespace f3m_005b89e0 {
 struct Vertex89E0 { float x,y,z; };
 struct Face89E0 { unsigned short a,b,c,unk06; int unk08; int unk0C; };
@@ -8445,6 +8447,7 @@ bool Owner5a0940::FUN_005a0940(void* value){if(!collection||!value)return false;
 }   // namespace f3m_005a0940
 
 // @f3 0x005b8ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<unsigned short,NiPointer<ObstacleData> > >,unsigned short,NiPointer<ObstacleData> >::SetValue
 namespace f3m_005b8ec0 {
 class NiRefObject
 {
@@ -8809,6 +8812,7 @@ Owner5bec70& Owner5bec70::FUN_005bec70(const Owner5bec70& other){unk00=other.unk
 }   // namespace f3m_005bec70
 
 // @f3 0x005b8e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<short,1024>::_Reallocate
 extern Heap DAT_01090a78;
 namespace f3m_005b8e80 {
 struct H { void __thiscall FUN_0086bae0(int, int); };
@@ -9066,6 +9070,7 @@ void Table5bcf90::FUN_005bcf90(Node5bcf90** head, Key5bcf90* outKey, int* outVal
 }   // namespace f3m_005bcf90
 
 // @f3 0x005bd630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::GetNormal
 namespace f3m_005bd630 {
 struct NiPoint3 {
     float x;
@@ -9460,6 +9465,7 @@ void Obj5b9470::FUN_005b9470()
 }
 
 // @f3 0x005b88c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NavMesh::GetEdgeVertexIndices
 namespace f3m_005b88c0 {
 struct Pair88c0 {unsigned short first,second;};
 struct Mesh88c0 {
@@ -10842,6 +10848,7 @@ bool QMember5abe40::FUN_005abe40(QMember5abe40* other)
 }   // namespace f3m_005abe40
 
 // @f3 0x005bb420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<unsigned short,NiPointer<ObstacleData> > >,unsigned short,NiPointer<ObstacleData> >::SetAt
 namespace f3m_005bb420 {
 namespace f3m_005bb420 {
 class QRef {
@@ -10917,6 +10924,7 @@ bool Q5b::FUN_005b91b0(void* first,void* second,Owner478* owner,void* fourth,voi
 }   // namespace f3m_005b91b0
 
 // @f3 0x005b8900 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NavMesh::GetEdgeVertices
 namespace f3m_005b8900 {
 struct MeshPoint5b89 {float x,y,z;};
 struct MeshEdge5b89 {MeshPoint5b89* from;MeshPoint5b89* to;};
@@ -13911,6 +13919,7 @@ void Owner5BB0::FUN_005bb070(Token5BB0* result,Token5BB0* input) {
 }   // namespace f3m_005bb070
 
 // @f3 0x005bb760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<>::SetSize
 #include <intrin.h>
 namespace f3m_005bb760 {
 struct FUN_005bb760_cls {
@@ -14895,6 +14904,7 @@ void Node::FUN_005ae160()
 }
 
 // @f3 0x005b8960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::GetEdgeVertices
 namespace f3m_005b8960 {
 namespace f3m_005b8960 {
 struct Vec3_5b89 { unsigned int x, y, z; };
@@ -17513,6 +17523,7 @@ void Package::FUN_005a9540(PkgRef* apLinkedRef)
 }  // namespace pkg5a9540
 
 // @f3 0x005ba770 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NavMesh::GetStaticAvoidNodesForTriangle
 namespace f3m_005ba770 {
 // 0x005ba770 - 177 bytes
 // Collects pointers to entries whose +0x24 short matches the requested type
@@ -20138,6 +20149,7 @@ void FUN_005a2f20(int index, const char* name, int section, unsigned flags,
 }
 
 // @f3 0x005b8a30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::GetMatchingEdge
 namespace f3m_005b8a30 {
 extern "C" void _ReadBarrier();
 namespace NativeMeshAdjacency {
@@ -21942,6 +21954,7 @@ void Ref::FUN_005ad900(File* file) {
 }   // namespace f3m_005ad900
 
 // @f3 0x005bd6c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::GetCircumCenter
 namespace f3m_005bd6c0 {
 namespace f3m_005bd6c0 {
 struct Point { float x; float y; float z; };
@@ -21980,6 +21993,7 @@ void NavMeshGeometry::FUN_005bd6c0(Point* out, unsigned short index)
 }   // namespace f3m_005bd6c0
 
 // @f3 0x005be830 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NavMesh::RemoveTrianglesFromGrid
 #include <float.h>
 namespace f3m_005be830 {
 namespace f3m_005be830 {
@@ -26963,6 +26977,7 @@ void Owner::FUN_005a3bc0(Item* item)
 }
 
 // @f3 0x005bf8e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::CreateGrid
 #include <math.h>
 extern const float DAT_00db9568,DAT_00db7260;
 namespace f3m_005bf8e0 {
@@ -29838,6 +29853,7 @@ void __cdecl FUN_005bf670(unsigned int id)
 }
 
 // @f3 0x005ba540 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NavMesh::GetTriangleGridCells
 namespace f3m_005ba540 {
 namespace n5ba540 {
 struct NiPoint3 {
@@ -35226,6 +35242,7 @@ void TESPackage::FUN_005a6e60(unsigned int mask, void* context)
 }   // namespace f3m_005a6e60
 
 // @f3 0x005bf410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMap<FastNavMeshVertHandle,POVVertexData *>::`scalar deleting destructor'
 extern void* g_heap_005bf410;
 namespace f3m_005bf410 {
 namespace fn_005bf410 {
@@ -35269,6 +35286,7 @@ void* Target::FUN_005ab1c0(unsigned int flags) {
 }   // namespace f3m_005ab1c0
 
 // @f3 0x005ba350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::AddTriangle
 namespace f3m_005ba350 {
 namespace f3m_005ba350 {
 struct Rec16 { unsigned int a, b, c, d; };

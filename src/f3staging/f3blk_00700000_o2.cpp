@@ -3260,6 +3260,7 @@ void Cls_007198e0::FUN_007198e0(Cmd_007198e0* p1, void* p2, void* p3, void* p4, 
 }
 
 // @f3 0x00701b40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BipedAnim::PrepareBipedModel
 namespace f3m_00701b40 {
 namespace batch12_06 {
 extern "C" int __cdecl _strnicmp(const char*,const char*,unsigned);

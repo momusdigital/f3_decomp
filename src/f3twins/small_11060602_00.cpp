@@ -8,6 +8,7 @@ struct O_005cbfb0 { int u1, u2; RC_005cbfb0* sp; };
 struct P_005cbfb0 { void FUN_0086ba60(O_005cbfb0*); };
 extern P_005cbfb0 DAT_01090a78;
 
+// Proposed name (inferred, high confidence): NiTMap<unsigned int,NiPointer<ReferenceObstacleArray> >::DeleteItem
 void __stdcall FUN_005cbfb0(O_005cbfb0* o)
 {
     RC_005cbfb0** pp = &o->sp;

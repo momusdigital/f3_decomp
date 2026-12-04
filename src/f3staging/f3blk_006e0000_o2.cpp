@@ -50718,6 +50718,7 @@ void __cdecl FUN_006e3640()
 }
 
 // @f3 0x006fd3d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESHavokUtilities::AddVelocity
 namespace f3m_006fd3d0 {
 
 struct S_00a592c0_Matrix3 {

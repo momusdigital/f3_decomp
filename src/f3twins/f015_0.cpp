@@ -155,6 +155,7 @@ struct C_005e2fc0 { void FUN_005e2fc0(); };
 void C_005e2fc0::FUN_005e2fc0() { *(void**)this = (void*)&DAT_00e01b5c; }
 
 struct C_005f1130 { void FUN_005f1130(); };
+// Proposed name (inferred, high confidence): PathingLocation::~PathingLocation
 void C_005f1130::FUN_005f1130() { *(void**)this = (void*)&DAT_00dc4dc0; }
 
 struct C_00606e70 { void FUN_00606e70(); };

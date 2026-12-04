@@ -314,6 +314,7 @@ void* C_00606f50::FUN_00606f50(unsigned char f)
 }
 
 struct C_006796e0 { void* vt; void* FUN_006796e0(unsigned char f); };
+// Proposed name (inferred, high confidence): StartMenu::Option::`scalar deleting destructor'
 void* C_006796e0::FUN_006796e0(unsigned char f)
 {
     vt = &DAT_00e07ffc;

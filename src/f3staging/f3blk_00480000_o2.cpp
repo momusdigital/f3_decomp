@@ -1362,6 +1362,7 @@ FUN_00488b10();if(DAT_01079ca4->FUN_006daa00()){Record*r=DAT_01079ca4->record;un
 }
 
 // @f3 0x004804f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): InventoryChanges::LoadGame
 struct RForm {
  virtual void v0();
  virtual void v1();
@@ -7453,6 +7454,7 @@ FUN_00498980::FUN_00498980():m4c(37),m5c(37),m6c(37),m7c(37){
 }   // namespace f3m_00498980
 
 // @f3 0x00483b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::GetBestAmmo
 #include <float.h>
 extern __declspec(thread) int g_tlsMemContext;
 namespace f3m_00483b80 {
@@ -32869,6 +32871,7 @@ void S0048cf30_Owner::FUN_0048cf30(void* key)
 }
 
 // @f3 0x00488040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::GetBestArmor
 #include <float.h>
 
 struct ArmorSlot { bool FUN_00451f80(int mask, int a, int b); };

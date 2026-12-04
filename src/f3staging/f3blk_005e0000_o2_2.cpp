@@ -14,6 +14,7 @@ void __stdcall FUN_005f1350(Element5f13* buffer,unsigned count){for(unsigned i=0
 }   // namespace f3m_005f1350
 
 // @f3 0x005ecfe0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathingSolution::AddVirtualPathingNode
 #include <new>
 namespace f3m_005ecfe0 {
 

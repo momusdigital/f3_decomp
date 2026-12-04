@@ -891,6 +891,7 @@ Pair4751* Pair4751::FUN_004751a0(int first, int second, short extra)
 }
 
 // @f3 0x00477790 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTransform::Invert
 class NiPoint3
 {
 public:
@@ -2137,6 +2138,7 @@ void AFLinkRegistry::FUN_004700e0(AFLinkKey* key, int value, AFLinkTarget* targe
 }   // namespace f3m_004700e0
 
 // @f3 0x0046d790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPrimitiveSphere::SetColor
 struct ColorWords { unsigned int red, green, blue, alpha; };
 class ColorBuffer {
 public:
@@ -3179,6 +3181,7 @@ bool FUN_004784d0(BoundOwner* owner)
 }
 
 // @f3 0x0047b7b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSRenderedTexture::GetTexture
 namespace f3m_0047b7b0 {
 class RefObject_0047b7b0
 {
@@ -3897,6 +3900,7 @@ unsigned int __cdecl FUN_0047caa0(void* object) {
 }   // namespace f3m_0047caa0
 
 // @f3 0x0046c0c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiBound::operator=
 namespace f3m_0046c0c0 {
 struct FUN_0046c0c0_Obj {
     int unk00;
@@ -4429,6 +4433,7 @@ void __cdecl FUN_0046e700(int key, int amount, int** counter)
 }
 
 // @f3 0x00475710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::GetMass
 namespace f3m_00475710 {
 struct Component925 { float FUN_008f8410(); };
 struct Child925 {
@@ -5528,6 +5533,7 @@ int __cdecl FUN_0046e540()
 }
 
 // @f3 0x004652f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<NiPoint3,1024>::Insert
 namespace f3m_004652f0 {
 namespace f3m_004652f0 {
 struct Elem {
@@ -6851,6 +6857,7 @@ float FUN_004759f0(float from, float to, float* out)
 }   // namespace f3m_004759f0
 
 // @f3 0x0046c290 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSPrimitiveBox::IsInside
 namespace f3m_0046c290 {
 struct Owner_0046c290 {
     int unk00;
@@ -7201,6 +7208,7 @@ void Loader::FUN_0046fa90(int a, bool flag, int b)
 }
 
 // @f3 0x00478ce0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): SetPhaseRecurse
 struct FUN_00478ce0_Node {
     int unk00;
     FUN_00478ce0_Node* unk04;
@@ -7359,6 +7367,7 @@ float __cdecl FUN_00475910(float value){
 }   // namespace f3m_00475910
 
 // @f3 0x00470e10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::UpdateSize
 namespace f3m_00470e10 {
 struct NiAVObject
 {
@@ -7640,6 +7649,7 @@ int __cdecl FUN_00464e60(GridOwner_464e60* object, float x, float y)
 }   // namespace f3m_00464e60
 
 // @f3 0x00466a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<BSSimpleArray<NiPoint3,1024>,1024>::Insert
 namespace f3m_00466a70 {
 namespace f3m_00466a70 {
 class Element {
@@ -8181,6 +8191,7 @@ void FUN_00478620(AVObject478620* object, const Color478620* color, Material4786
 }   // namespace f3m_00478620
 
 // @f3 0x0046d230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPrimitiveBox::SetRadii
 #include <math.h>
 namespace f3m_0046d230 {
 
@@ -9178,6 +9189,7 @@ void NamedObjectSet::FUN_00470c20(NamedObject* input)
 }   // namespace f3m_00470c20
 
 // @f3 0x00460af0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Animation::StartGroup
 struct Entry460af0
 {
     int kind00;
@@ -9315,6 +9327,7 @@ void* Owner460af0::FUN_00460af0(unsigned short id, int kind)
 }
 
 // @f3 0x0046d620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPrimitiveBox::MakeMultiBoundShape
 #include <math.h>
 void* __cdecl FUN_0089eb90(unsigned int bytes);
 void __cdecl FUN_0089ec10(void* memory);
@@ -9390,6 +9403,7 @@ void __stdcall FUN_00465250(QArr* items, unsigned int count)
 }   // namespace f3m_00465250
 
 // @f3 0x0047e180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::GetObjectInList
 namespace f3m_0047e180 {
 namespace f3m_0047e180 {
 struct QForm;
@@ -9431,6 +9445,7 @@ QItem* QOwner::FUN_0047e180(int key, int unused, int formKey)
 }   // namespace f3m_0047e180
 
 // @f3 0x0047fd60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ItemChange::ItemChange
 namespace f3m_0047fd60 {
 
 struct Heap { void* FUN_0086b930(unsigned int bytes); };
@@ -9803,6 +9818,7 @@ void Owner1000::FUN_0047fd30() {
 }   // namespace f3m_0047fd30
 
 // @f3 0x00465540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<NiPoint3,1024>::`scalar deleting destructor'
 namespace f3m_00465540 {
 // FUN_00465540: scalar deleting destructor of a class with a vtable at +0,
 // handle at +4 (closed if non-null), two zeroed fields at +8/+C, and a
@@ -10922,6 +10938,7 @@ FUN_0046dc90::FUN_0046dc90(){
 }   // namespace f3m_0046dc90
 
 // @f3 0x0046c0f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSOcclusionPlane::BSOcclusionPlane
 namespace f3m_0046c0f0 {
 namespace Task1644 {
 struct FUN_00825800 {FUN_00825800();virtual ~FUN_00825800();int unk04;};
@@ -14716,6 +14733,7 @@ FUN_0046b560::FUN_0046b560()
 }   // namespace f3m_0046b560
 
 // @f3 0x0047f750 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): InventoryChanges::SaveGame
 namespace f3m_0047f750 {
 struct Item47f750 { void FUN_0047dd50(); };
 struct Obj47f750 { virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75(); virtual int GetId(); };
@@ -14940,6 +14958,7 @@ SceneObject* Owner::FUN_00471ca0(const void* enabled,ModelForm* model,unsigned i
 }
 
 // @f3 0x0046f820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<>::Insert
 #include <new>
 namespace f3m_0046f820 {
 namespace f3m_0046f820 {
@@ -16441,6 +16460,7 @@ void BipedAnim::FUN_00472ce0(Form* pForm, Model* pModel, BIPED_OBJECT eBipedObje
 }
 
 // @f3 0x00478350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RemoveEditorMarkers
 namespace n478350 {
 struct Extra_478 { int unk00, unk04, unk08; unsigned int flags; };
 struct Controller_478 {
@@ -16791,6 +16811,7 @@ int __cdecl FUN_0046e750(Node* node)
 }   // namespace f3m_0046e750
 
 // @f3 0x0046b830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDecalEmitter::Update
 // FO3 0x0046b830: decal spray task update (FNV ImpactTask::FUN_004a2d50, BGSDecalManager.cpp).
 #include <math.h>
 void SetSelectionMask(unsigned int uiIndexA, unsigned int uiIndexB, bool bSelected);
@@ -17703,6 +17724,7 @@ bool FUN_00475f70(const Rect* aTestRect, const Pt* aStartPt, const Pt* aEndPt,
 }   // namespace f3m_00475f70
 
 // @f3 0x00469ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDecalManager::AddGeometryDecalRecurse
 #include <string.h>
 
 namespace f3m_00469ce0 {
@@ -19432,6 +19454,7 @@ void FUN_00460340_cls::FUN_00460340(int a)
 }
 
 // @f3 0x00475380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiMatrix3::Inverse
 #include <math.h>
 namespace f3m_00475380 {
 
@@ -19884,6 +19907,7 @@ void Owner::FUN_004647c0(Idle* idle)
 }   // namespace f3m_004647c0
 
 // @f3 0x004712a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::Compact
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 namespace task2969 {
@@ -22493,6 +22517,7 @@ void Owner::FUN_004704a0(Object* object, bool force)
 }
 
 // @f3 0x0046b800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::AddDecal
 namespace f3m_0046b800 {
 // Records the owning object on a registry entry when it has none, then runs it.
 
@@ -25828,6 +25853,7 @@ NiAVObject* Attacher::FUN_00473ab0(NiAVObject* obj, int index, bool a3, bool a4,
 }   // namespace f3m_00473ab0
 
 // @f3 0x0047aee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GridArray::GridArray
 extern int DAT_00dc0b1c;
 namespace f3m_0047aee0 {
 namespace f3m_0047aee0 {
@@ -26288,6 +26314,7 @@ short S_004750a0::FUN_004750a0()
 }   // namespace f3m_004750a0
 
 // @f3 0x004653e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSSimpleArray<NiPoint3,1024>::Remove
 namespace f3m_004653e0 {
 namespace Small4653e0 {
 struct Element { unsigned int first, second, third; };

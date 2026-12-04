@@ -201,6 +201,7 @@ struct FUN_00c80630_holder
     void ResetHolder();
 };
 // @f3 0x0045bd00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESTexture::~TESTexture
 struct FUN_0086ba60_cls
 {
     void FUN_0086ba60(int* p);

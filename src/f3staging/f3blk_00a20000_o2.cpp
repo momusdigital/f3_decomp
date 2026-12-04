@@ -2513,6 +2513,7 @@ int FUN_00a25f60(int unused, int* value, int unused2, A25fTracker* tracker)
 }   // namespace f3m_00a25f60
 
 // @f3 0x00a25ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBroadPhase::~hkpBroadPhase
 extern void* DAT_00e8568c[];
 extern void* DAT_00dcc494[];
 namespace f3m_00a25ce0 {
