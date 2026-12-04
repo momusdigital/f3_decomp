@@ -601,6 +601,7 @@ void caller_of_FUN_00ba0230() {FUN_00ba0230(inputStream,literalCodes,distanceCod
 }   // namespace f3m_00ba0230
 
 // @f3 0x00ba26e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetSimpleBillboardGeometry
 extern unsigned char DAT_01178274;
 extern "C" char DAT_01068a60;
 namespace f3m_00ba26e0 {
@@ -2782,6 +2783,7 @@ WordVector0590& WordVector0590::FUN_00bafc60(const WordVector0590& _Right)
 }   // namespace f3m_00bafc60
 
 // @f3 0x00baf7f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<unsigned int>::_Insert_n
 namespace f3m_00baf7f0 {
 void __cdecl FUN_00401010(void* memory);
 __declspec(noreturn) void __cdecl FUN_00bc5f00();
@@ -3661,6 +3663,7 @@ void QTree::FUN_00ba4560(unsigned index, int* id, QVec3* a, QVec3* b)
 }
 
 // @f3 0x00ba5630 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<unsigned int>::_Insert_n
 namespace InsertUInt683 {
 struct Iterator { void* owner; unsigned int* ptr; };
 struct Heap { void FUN_0086ba60(void*); };
@@ -3719,6 +3722,7 @@ void UIntVector::FUN_00ba5630(Iterator where,unsigned int count,const unsigned i
 }
 
 // @f3 0x00ba14c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetTransitionValues
 #include <math.h>
 namespace f3m_00ba14c0 {
 
@@ -3811,6 +3815,7 @@ TreeNode::~TreeNode()
 }   // namespace f3m_00bab4e0
 
 // @f3 0x00ba3920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): IdvFileError::IdvFileError
 #pragma intrinsic(strlen)
 namespace f3m_00ba3920 {
 extern "C" unsigned int __cdecl strlen(const char*);
@@ -4335,6 +4340,7 @@ IdvFilename IdvFilename::FUN_00ba3c00() const
 }   // namespace f3m_00ba3c00
 
 // @f3 0x00bb5fe0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::operator=
 namespace f3m_00bb5fe0 {
 namespace Slot1VectorBB {
 struct Element {int unk00,unk04,unk08,unk0C,unk10,unk14;};
@@ -4595,6 +4601,7 @@ void Geom0a70::FUN_00bb0a70(const float* uv, short selection)
 }   // namespace f3m_00bb0a70
 
 // @f3 0x00ba2a80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::Get360BillboardGeometry
 #include <math.h>
 extern int DAT_01068af4, DAT_01068b04;
 extern const double DAT_00e31f80, DAT_00de7c38;
@@ -4993,6 +5000,7 @@ void __thiscall SelfAd00::FUN_00ba2070(OutAd00* out, float param)
 }
 
 // @f3 0x00ba23d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetLeafGeometry
 #include <math.h>
 namespace tree1967 {
 struct Vector3D {float x,y,z;};
@@ -5707,6 +5715,7 @@ void BranchLoader5b0::FUN_00bbf5b0(BinaryReader5b0* reader)
 }   // namespace f3m_00bbf5b0
 
 // @f3 0x00bb1460 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::operator=
 namespace f3m_00bb1460 {
 namespace vec16_bb1460 {
 
@@ -5787,6 +5796,7 @@ void __cdecl FUN_00bac000()
 }
 
 // @f3 0x00bba9f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::operator=
 #include <vector>
 namespace f3m_00bba9f0 {
 
@@ -6144,6 +6154,7 @@ void LeafLodBuilder::FUN_00bbf090()
 }   // namespace f3m_00bbf090
 
 // @f3 0x00bb1310 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::operator=
 #include <new>
 namespace f3m_00bb1310 {
 
@@ -6339,6 +6350,7 @@ object=new FUN_00bc4810(String(DAT_00ea7d00,153));
 }   // namespace f3m_00bbc300
 
 // @f3 0x00bafa00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<unsigned short>::_Insert_n
 namespace f3m_00bafa00 {
 namespace w_bafa00 {
 class WordVector : public std::vector<unsigned short>
@@ -6602,6 +6614,7 @@ void Grid::FUN_00ba9c60(void* owner, Strip* strip)
 }
 
 // @f3 0x00bb5d10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::operator=
 #include <vector>
 namespace f3m_00bb5d10 {
 
@@ -6790,6 +6803,7 @@ void FUN_00ba5ae0_Obj::FUN_00ba5ae0() {
 }   // namespace f3m_00ba5ae0
 
 // @f3 0x00bacd10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIdvBranch::Compute
 #include <math.h>
 #include <vector>
 extern const double DAT_00e31f80;
@@ -9835,6 +9849,7 @@ f3m_00ba3850::String __cdecl FUN_00ba3850(const f3m_00ba3850::String& left, cons
 }
 
 // @f3 0x00ba3b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::runtime_error::~runtime_error
 #include <string>
 
 namespace f3m_00ba3b70 {
@@ -14212,6 +14227,7 @@ void Vector::FUN_00bb1fd0(unsigned count,Entry value) {
 }   // namespace f3m_00bb1fd0
 
 // @f3 0x00bb36a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): CLeafGeometry::InitLods
 namespace f3m_00bb36a0 {
 namespace Group3094 {
 void FUN_00c01e8b();
@@ -15285,6 +15301,7 @@ void Vec16::FUN_00bbc520(const Elem16& val)
 }   // namespace f3m_00bbc520
 
 // @f3 0x00bba060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CFrondEngine::Parse
 #include <string>
 #include <exception>
 #include <stdexcept>
@@ -16847,6 +16864,7 @@ Vec5 Vec5::FUN_00bbd5c0(float scale)
 }   // namespace f3m_00bbd5c0
 
 // @f3 0x00ba53b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::ParseSupplementalTexCoordInfo
 namespace f3m_00ba53b0 {
 namespace S00ba53b0_ns {
 struct S00ba53b0_Leaf {
@@ -17691,6 +17709,7 @@ void GeneralTreeLoader70::FUN_00bbfd70(BinaryReader70* reader)
 }   // namespace f3m_00bbfd70
 
 // @f3 0x00ba9fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIdvBranch::ComputeBranchNormals
 #include <math.h>
 namespace f3m_00ba9fe0 {
 
@@ -18129,6 +18148,7 @@ inline void FillBab360(unsigned* dest,unsigned count,const unsigned& value) { fo
 unsigned* __stdcall FUN_00bab360(unsigned* dest,unsigned count,const unsigned& value) { FillBab360(dest,count,value);return dest+count; }
 
 // @f3 0x00ba2fa0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::runtime_error::what
 #include <string>
 namespace f3m_00ba2fa0 {
 namespace f3m_00ba2fa0 {
@@ -18389,6 +18409,7 @@ void QMesh::FUN_00bb2d40(const QMatrix& m)
 }   // namespace f3m_00bb2d40
 
 // @f3 0x00bb6e70 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::_Adjust_heap
 namespace f3m_00bb6e70 {
 struct FUN_00bb5880
 {
@@ -18795,6 +18816,7 @@ void BranchNode::FUN_00baa6d0(BranchEntry* entry, float position, float factor, 
 }
 
 // @f3 0x00ba8680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::CSpeedTreeRT
 struct W474Vec3 { float x, y, z; };
 struct W474Shape { int f00; W474Vec3 vec; int f10; float f14; };
 struct W474Ref { void* owner; W474Vec3 vec; float f10; };
@@ -20541,6 +20563,7 @@ Element* __cdecl FUN_00bb0540(Element* first, Element* last, Element* dest, Allo
 }   // namespace f3m_00bb0540
 
 // @f3 0x00bbbc90 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::_Uninit_move
 #include <vector>
 #include <memory>
 namespace f3m_00bbbc90 {
@@ -21409,6 +21432,7 @@ const float* CSpeedTreeRT::FUN_00ba6d10(int* entryCount)
 }   // namespace f3m_00ba6d10
 
 // @f3 0x00ba5c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetSeed
 #include <exception>
 namespace f3m_00ba5c50 {
 
@@ -22318,6 +22342,7 @@ void CSpeedTreeRT::FUN_00ba68f0(unsigned int startingMatrix, unsigned int matrix
 }   // namespace f3m_00ba68f0
 
 // @f3 0x00ba8fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::LoadTree
 #include <exception>
 
 extern const char DAT_00ea7bd8[], DAT_00ea7bb8[], DAT_00ea7b98[], DAT_00ea7b78[], DAT_00ea7b3c[];
@@ -22886,6 +22911,7 @@ float CSpeedTreeRT::FUN_00ba6650(float fNewStrength, float fOldStrength, float f
 }
 
 // @f3 0x00ba8c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::LoadTree
 #include <exception>
 #include <stdio.h>
 #include <stdarg.h>

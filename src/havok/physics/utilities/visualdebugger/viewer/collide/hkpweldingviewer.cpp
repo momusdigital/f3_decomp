@@ -309,6 +309,7 @@ extern "C" void* __cdecl FUN_00c85750();
 
 // Allocates a 0x2c-byte Viewer from the manager's pool, sets its size field, constructs it with arg, and returns a pointer offset by 8 or null.
 // @f3 0x009ef7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWeldingViewer::create
 #include <windows.h>
 
 extern DWORD DAT_010f3170;

@@ -2994,6 +2994,7 @@ void Owner::FUN_009d8e80(){table=&DAT_00e7ff3c;if(ref)ref->Release();for(int i=0
 }   // namespace f3m_009d8e80
 
 // @f3 0x009dda40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkGenericConstraintCinfo::CreateData
 extern int DAT_010f3170;
 namespace f3m_009dda40 {
 namespace f3m_009dda40 {
@@ -7268,6 +7269,7 @@ void InterpreterD9DD::FUN_009ddf50(hkpGenericConstraintDataScheme* scheme, const
 }   // namespace f3m_009ddf50
 
 // @f3 0x009df8b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintConstructionKit::setLinearDofWorld
 namespace f3m_009df8b0 {
 void __cdecl FUN_00901f10(void* arr, int elemSize);
 

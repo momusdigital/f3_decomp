@@ -184,6 +184,7 @@ struct FUN_00d54350_Obj
 };
 
 // @f3 0x009e1be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMoppBvTreeShapeBase::queryObb
 struct FUN_00dd1bf0_ObjF3
 {
     void __thiscall FUN_00a52bd0(void* target, int a, int b, float c, int d);

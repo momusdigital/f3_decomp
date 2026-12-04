@@ -1473,6 +1473,7 @@ class S00d653f0_Obj
 
 // Calls a1->v04 with each item's SweepTransform result and property pointer, using m_68 (or a2->FUN_00c91020() if m_68 is not positive), between v18 and v19.
 // @f3 0x009f2350 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpShapeDisplayViewer::synchronizeTransforms
 // The pack's Item carries three more dwords than this image's item, and the
 // float->vec sweep sub-object sits at 0xd0 here. ItemFix restates the image layout.
 struct CpuObject

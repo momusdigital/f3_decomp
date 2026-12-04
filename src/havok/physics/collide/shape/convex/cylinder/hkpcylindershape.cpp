@@ -72,6 +72,7 @@ struct S00d57b20_Obj {
 };
 
 // @f3 0x009e5f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCylinderShape::hkpCylinderShape
 extern char DAT_00e806bc;
 extern float DAT_01062ec8;
 

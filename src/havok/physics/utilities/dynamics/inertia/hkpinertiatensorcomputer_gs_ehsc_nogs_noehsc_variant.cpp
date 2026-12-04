@@ -603,7 +603,7 @@ inline float MaxVal(float a, float b)
 }
 
 // @f3 0x009733c0 (community match, verified in this file)
-// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::computeGeometryVolumeMassProperties
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeGeometryVolumeMassPropertiesChecked
 static __forceinline float NativeMaximum(float a, float b)
 {
     return b > a ? b : a;

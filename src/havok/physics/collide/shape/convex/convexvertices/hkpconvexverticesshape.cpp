@@ -1207,6 +1207,7 @@ struct ConvexVertsQ_d59200 : ConvexVertsQ {
 };
 
 // @f3 0x009e8020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexVerticesShape::getOriginalVertices
 struct Vector458 {
     float x, y, z, w;
     __forceinline void Set(float a, float b, float c, float d) { x=a; y=b; z=c; w=d; }

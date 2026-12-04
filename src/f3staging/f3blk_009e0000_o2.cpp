@@ -59,6 +59,7 @@ void ArrayObject::FUN_009ee170(ObjectVisitor* visitor) {
 }
 
 // @f3 0x009f26a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeDisplayViewer::removeAllGeometries
 extern int DAT_011697fc;
 namespace f3m_009f26a0 {
 void __cdecl FUN_00901e90(void* arr, int newCapacity, int elemSize);
@@ -435,6 +436,7 @@ void __cdecl FUN_009fcb10(const Source1149* source,Record1149** dest,volatile un
 }   // namespace f3m_009fcb10
 
 // @f3 0x009e5e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCylinderShape::hkpCylinderShape
 extern float DAT_01062ec8;
 extern float DAT_00de20b0;
 namespace f3m_009e5e90 {
@@ -556,6 +558,7 @@ void FUN_009e1d40_Obj::FUN_009e1d40() {
 }   // namespace f3m_009e1d40
 
 // @f3 0x009ec660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeometryUtility::createConvexGeometry
 #include <intrin.h>
 extern unsigned int DAT_010f3170;
 extern unsigned int DAT_0116913c;
@@ -753,6 +756,7 @@ void Obj::FUN_009e0590(int a, int b)
 }   // namespace f3m_009e0590
 
 // @f3 0x009ee7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkOArchive::hkOArchive
 namespace f3m_009ee7e0 {
 struct Ref9ee7e0 { int vtbl; unsigned short unk04; unsigned short refs; };
 class Base9ee7e0 {
@@ -1048,6 +1052,7 @@ Target_009f30b0* Target_009f30b0::FUN_009f30b0(int flags)
 }   // namespace f3m_009f30b0
 
 // @f3 0x009e4a80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpExtendedMeshShape::hkpExtendedMeshShape
 extern char DAT_00e8066c[];
 extern char DAT_00e80648[];
 extern char DAT_00e35eec[];
@@ -1452,6 +1457,7 @@ void FUN_009e1b90_c::FUN_009e1b90(n9e1b90::Writer* w)
 }   // namespace f3m_009e1b90
 
 // @f3 0x009e1e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppBvTreeShape::hkpMoppBvTreeShape
 namespace f3m_009e1e90 {
 struct FUN_009e1e90_Ref {
     int unk00;
@@ -1860,6 +1866,7 @@ void C9e5a70::FUN_009e5a70(n9e5a70::Vec4* out)
 }   // namespace f3m_009e5a70
 
 // @f3 0x009ef440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldSnapshotViewer::createPC
 namespace f3m_009ef440 {
 extern void* (__stdcall* const DAT_00d9b080)(unsigned int);
 struct Pool_9ef440 { void* FUN_008f6d30(int size, int kind); };
@@ -3132,6 +3139,7 @@ bool Host::FUN_009e0e20()
 }   // namespace f3m_009e0e20
 
 // @f3 0x009e2ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPlaneShape::hkpPlaneShape
 extern int DAT_00e805dc;
 namespace f3m_009e2ec0 {
 
@@ -3307,6 +3315,7 @@ void* __cdecl FUN_009f35e0(void* context){Heap* heap=(Heap*)DAT_00d9b080(DAT_010
 }   // namespace f3m_009f35e0
 
 // @f3 0x009ef400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldSnapshotViewer::createNative
 extern unsigned int DAT_010f3170;
 namespace f3m_009ef400 {
 namespace snapshot_viewer_factory {
@@ -3358,6 +3367,7 @@ O009ef200* O009ef200::FUN_009ef200(unsigned char flags) {
 }
 
 // @f3 0x009e2df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPlaneShape::hkpPlaneShape
 #include <intrin.h>
 extern int FUN_00e805dc;
 namespace f3m_009e2df0 {
@@ -3600,6 +3610,7 @@ void FUN_009f15d0::Destroy()
 }   // namespace f3m_009f15d0
 
 // @f3 0x009e1680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBallSocketChainData::hkpBallSocketChainData
 namespace f3m_009e1680 {
 namespace task1713 {
 struct Finish {int flag;};
@@ -4806,6 +4817,7 @@ int Owner::FUN_009e0360(unsigned char tag, float value)
 }   // namespace f3m_009e0360
 
 // @f3 0x009e2c60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPlaneShape::collideSpheres
 namespace f3m_009e2c60 {
 namespace f3m_009e2c60 {
 struct Plane9e { float x, y, z, w; };
@@ -5305,6 +5317,7 @@ void ConstraintDrawDetail::Viewer::FUN_009f5c10(Collidable* object, void* contex
 }   // namespace f3m_009f5c10
 
 // @f3 0x009e8750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexVerticesShape::hkpConvexVerticesShape
 namespace n9e8750 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
@@ -5561,6 +5574,7 @@ void Owner::FUN_009f40a0(Item* item)
 }   // namespace f3m_009f40a0
 
 // @f3 0x009e37e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpExtendedMeshShape::recalcAabbExtents
 namespace f3m_009e37e0 {
 extern const float DAT_00de6e60, DAT_00de731c;
 struct Transform;
@@ -5783,6 +5797,7 @@ D009f4b30* D009f4b30::FUN_009f4b30(unsigned int flags)
 }
 
 // @f3 0x009f52b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInactiveContactPointViewer::`scalar deleting destructor'
 namespace f3m_009f52b0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -6805,6 +6820,7 @@ FUN_009f50e0::FUN_009f50e0() {}
 }   // namespace f3m_009f50e0
 
 // @f3 0x009e4720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpExtendedMeshShape::hkpExtendedMeshShape
 extern unsigned int DAT_010f3170;
 extern char DAT_00e8066c[];
 extern char DAT_00e80648[];
@@ -7060,6 +7076,7 @@ Shape* Shape::FUN_009e4720(const Cinfo* cinfo)
 }   // namespace f3m_009e4720
 
 // @f3 0x009e4660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpExtendedMeshShape::hkpExtendedMeshShape
 extern char DAT_00e8066c[];
 extern char DAT_00e80648[];
 namespace f3m_009e4660 {
@@ -7315,6 +7332,7 @@ void caller(const Constraint* c, Transform* outA, Transform* outB, const Pair* p
 }   // namespace f3m_009f82f0
 
 // @f3 0x009ed4f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexTransformShape::getSupportingVertexImpl
 namespace f3m_009ed4f0 {
 namespace Support9ED4F0 {
 struct Transform;
@@ -7923,6 +7941,7 @@ void Caller_009f86b0()
 }   // namespace f3m_009f86b0
 
 // @f3 0x009e8910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexVerticesShape::hkpConvexVerticesShape
 extern char DAT_0126905c;
 namespace f3m_009e8910 {
 namespace ns_009e8910 {
@@ -8260,6 +8279,7 @@ void Owner9ed820::FUN_009ed820(Vec4* out)
 }   // namespace f3m_009ed820
 
 // @f3 0x009e2090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMoppBvTreeShapeBase::queryAabb
 namespace f3m_009e2090 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
@@ -9504,6 +9524,7 @@ void CylinderSupportShape::FUN_009e5520(const hkVector4& direction, CylinderSupp
 }   // namespace f3m_009e5520
 
 // @f3 0x009eead0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkOArchive::hkOArchive
 extern char DAT_00e808d0[];
 extern unsigned int DAT_010f3170;
 namespace f3m_009eead0 {
@@ -9607,6 +9628,7 @@ void C_9f5050::FUN_009f5050(Obj_9f5050* a)
 }   // namespace f3m_009f5050
 
 // @f3 0x009e4ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpExtendedMeshShape::addShapesSubpart
 extern double DAT_00db7de8;
 extern double DAT_00db7de8;
 extern float DAT_00de6e60;

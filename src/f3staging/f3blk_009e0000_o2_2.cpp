@@ -146,6 +146,7 @@ S9ed140_Bool S9ed140_TransformShape::FUN_009ed140(const S9ed140_RayInput& input,
 }   // namespace f3m_009ed140
 
 // @f3 0x009ec920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeometryUtility::calcObb
 extern unsigned long DAT_010f3170;
 namespace f3m_009ec920 {
 
@@ -1130,6 +1131,7 @@ Bool8 PlaneShape::FUN_009e2f90(const RayInput& input, RayOutput& results)
 }   // namespace f3m_009e2f90
 
 // @f3 0x009ea550 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): makeSphere
 #include <math.h>
 namespace f3m_009ea550 {
 // Havok 5.5 makeSphere(a, b, c, extraRadius) (hkpGeometryUtility.cpp, static). FPU hkVector4 and hkSphere as in the

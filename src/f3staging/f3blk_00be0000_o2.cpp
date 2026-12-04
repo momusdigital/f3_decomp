@@ -374,6 +374,7 @@ FUN_00bf6160::FUN_00bf6160(void* pointer,Source525* source,int first,int second)
 }
 
 // @f3 0x00be5520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign
 extern int DAT_01179468;
 extern char DAT_00ea91f8;
 extern char DAT_0117946c;

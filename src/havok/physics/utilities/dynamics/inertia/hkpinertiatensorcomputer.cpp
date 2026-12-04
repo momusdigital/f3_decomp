@@ -2977,6 +2977,7 @@ static inline float maximum(float a, float b)
 }
 // Computes volume, mass, center of mass, and inertia tensor for a Geometry, falling back to an axis-aligned box when the integrated volume is non-positive.
 // @f3 0x00973140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeGeometryVolumeMassProperties
 static __forceinline float NativeMaximum(float a, float b)
 {
     return b > a ? b : a;

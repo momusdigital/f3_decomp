@@ -227,6 +227,7 @@ struct FUN_00d68940_cls
 
 // Calls vSlot4 on the target object stored 0x14 bytes before this, passing a1+0xf0, a1+0x13 and DAT_01269010.
 // @f3 0x009f52e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexRadiusViewer::inactiveEntityMovedCallback
 extern void* DAT_01169828;
 
 void FUN_00d68940_cls::DispatchToTarget(char* pData)
