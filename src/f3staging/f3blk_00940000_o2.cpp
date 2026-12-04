@@ -4618,6 +4618,7 @@ void Obj94f320::FUN_0094f320(n94f320::Clone* dst, n94f320::Src* src)
 }   // namespace f3m_0094f320
 
 // @f3 0x0095b0c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMalleableConstraintData::isValid
 namespace f3m_0095b0c0 {
 class Object0095b0c0
 {
@@ -5750,6 +5751,7 @@ f3m_009462c0::FUN_009462c0_cls* Owner_946320::FUN_00946320(bool* pbCreated)
 }   // namespace f3m_00946320
 
 // @f3 0x00954fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaPose::accessUnsyncedPoseModelSpace
 namespace f3m_00954fc0 {
 namespace task1017 {
 struct Shared {unsigned field0,field4,field8,fieldc; int count;};
@@ -12720,6 +12722,7 @@ void CopyOwner945e::FUN_00945ea0(DestObj* dest_buf) {
 }   // namespace f3m_00945ea0
 
 // @f3 0x0095a6f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRagdollConstraintData::hkpRagdollConstraintData
 extern const float DAT_00e7c0cc,DAT_00e7c0c8,DAT_00dc3b0c,DAT_00e7c0c4,DAT_00dcf7d8;
 namespace f3m_0095a6f0 {
 namespace Rag2108 {
@@ -13487,6 +13490,7 @@ void FUN_00cc7090_class::FUN_0094aaf0(StrArr* strArr)
 }   // namespace f3m_0094aaf0
 
 // @f3 0x0095b160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMalleableConstraintData::hkpMalleableConstraintData
 extern const volatile float DAT_00db75c8;
 extern void* DAT_00e367bc[];
 namespace f3m_0095b160 {
@@ -19128,6 +19132,7 @@ const hkQsTransform& hkaPose::FUN_009550e0(int theBoneIdx) const
 }   // namespace f3m_009550e0
 
 // @f3 0x00955d90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaPose::enforceSkeletonConstraintsModelSpace
 namespace f3m_00955d90 {
 // 0x00955d90: applies the skeleton's translation locks to a pose in model space (hkaPose::
 // enforceSkeletonConstraintsModelSpace in Havok terms). After bringing the model space up to date, every bone with
@@ -19658,6 +19663,7 @@ void hkaPose::FUN_00955370() const
 }   // namespace f3m_00955370
 
 // @f3 0x009598b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRagdollConstraintData::setInBodySpace
 #include <math.h>
 namespace f3m_009598b0 {
 
@@ -21212,6 +21218,7 @@ hkBool FUN_0095d370(const Limits* limits, const hkVector4& target, hkReal gain, 
 }   // namespace f3m_0095d370
 
 // @f3 0x00958ec0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkaSkeletonUtils::enforceSkeletonConstraintsModelSpace
 namespace f3m_00958ec0 {
 // 0x00958ec0: puts the bones whose translation is locked back at their reference offset from the parent, in a pose
 // given in model space (hkaSkeletonUtils::enforceSkeletonConstraintsModelSpace in Havok terms).
@@ -23050,6 +23057,7 @@ void C953630_Outer::FUN_00953630(C953630_Arg* arg)
 }   // namespace f3m_00953630
 
 // @f3 0x0095a470 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpRagdollConstraintData::setAsymmetricConeAngle
 #include <math.h>
 namespace f3m_0095a470 {
 
@@ -23257,6 +23265,7 @@ void hkpRagdollConstraintData::FUN_0095a470(hkReal cone_min, hkReal cone_max)
 }   // namespace f3m_0095a470
 
 // @f3 0x00958900 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkaSkeletonUtils::transformModelPoseToWorldPose
 namespace f3m_00958900 {
 // 0x00958900: moves a pose from model space to world space (hkaSkeletonUtils::transformModelPoseToWorldPose in Havok
 // terms): every bone transform is multiplied on the left by the world-from-model transform. Translation and
@@ -23391,6 +23400,7 @@ void __cdecl FUN_00958900(int numTransforms, const hkQsTransform& worldFromModel
 }   // namespace f3m_00958900
 
 // @f3 0x009590a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkaSkeletonUtils::enforcePoseConstraintsModelSpace
 namespace f3m_009590a0 {
 // 0x009590a0: puts the bones whose translation is locked at the offset from the parent given by a set of local
 // space constraints, in a pose given in model space (hkaSkeletonUtils::enforcePoseConstraintsModelSpace in Havok
@@ -24425,6 +24435,7 @@ void __cdecl FUN_0095a990(Owner* a1, int a2, int a3, Target* a4, float f1, float
 }   // namespace f3m_0095a990
 
 // @f3 0x0095c070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaFootPlacementIkSolver::doFootPlacement
 // FUN_0095c070 = Havok 5.5.0 hkaFootPlacementIkSolver::doFootPlacement (hkaAnimation.lib, hkaFootPlacementIkSolver.obj).
 // Reduced from sdk_noparen.cpp with hktrim.py; SDK inline bodies hktrim left out were added back as SDK text;
 // castFoot (record lines 416-511) kept after the target as in the .cpp. See note.txt.

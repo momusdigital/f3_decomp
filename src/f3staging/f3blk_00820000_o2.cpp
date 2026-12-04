@@ -114,6 +114,7 @@ void __cdecl FUN_00824200() { delete f3m_00824200::DAT_0108ec74; f3m_00824200::D
 }   // namespace f3m_00824200
 
 // @f3 0x00829af0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiVertexColorProperty::CreateObject
 namespace f3m_00829af0 {
 void* __cdecl FUN_0089eb90(unsigned int n) throw();
 struct B00829af0 { virtual ~B00829af0(); virtual void v4(); int pad[5]; B00829af0() throw(); };
@@ -1197,6 +1198,7 @@ void ThreadedTable::FUN_00824170(const char** key, unsigned int flags)
 }   // namespace f3m_00824170
 
 // @f3 0x0082a730 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTPointerMap<char const *,unsigned short>::DeleteItem
 #include <windows.h>
 
 struct SpinLock82a730 {
@@ -1554,6 +1556,7 @@ void Owner::FUN_00839f80()
 }   // namespace f3m_00839f80
 
 // @f3 0x00836650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTexturingProperty::CreateClone
 namespace f3m_00836650 {
 namespace f3m_00836650 {
 void* __cdecl FUN_0089eb90(unsigned int size);

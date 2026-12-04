@@ -1384,6 +1384,7 @@ void Base380::FUN_008f7d50(StrArr* apStrings)
 }   // namespace f3m_008f7d50
 
 // @f3 0x008ff460 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::ForceAdd
 extern int DAT_010f2c30;
 namespace f3m_008ff460 {
 struct Value8ff460 {
@@ -5016,6 +5017,7 @@ Dst_8fda10* O_8fda10::FUN_008fda10(Dst_8fda10* d) {
 }   // namespace f3m_008fda10
 
 // @f3 0x008fe950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::GetRotation
 struct Value8fe {float x,y,z,w;Value8fe& operator=(const Value8fe& other){x=other.x;y=other.y;z=other.z;w=other.w;return *this;}};
 extern Value8fe DAT_00f7b120;
 struct Inner8fe {int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; Value8fe value;};
@@ -9308,6 +9310,7 @@ bool Owner::FUN_008ea9c0(Query* q){
 }   // namespace f3m_008ea9c0
 
 // @f3 0x008fea60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): bhkRigidBody::GetCenterOfMassInWorld
 namespace n8fea60 {
 struct V4 {
     float x;
@@ -11612,6 +11615,7 @@ void FUN_008f21f0(Object* object,Output* out){if(object){Extra* e=FUN_00424fe0(o
 }   // namespace f3m_008f21f0
 
 // @f3 0x008feaa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::GetTransform
 namespace f3m_008feaa0 {
 namespace Transform8feaa0 {
 struct Matrix {float a,b,c,d,e,f,g,h,i,j,k,l;Matrix():a(0),b(0),c(0),d(0),e(0),f(0),g(0),h(0),i(0),j(0),k(0),l(0){a=f=k=1;}};
@@ -12948,6 +12952,7 @@ float Owner::FUN_008e8970(float value, float delta)
 }   // namespace f3m_008e8970
 
 // @f3 0x008ff4c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::SetMotionType
 namespace f3m_008ff4c0 {
 namespace S008ff4c0_ns {
 struct Flags
@@ -13830,6 +13835,7 @@ FUN_008e9900* Owner::FUN_008e9dd0(unsigned char* created) {
 }   // namespace f3m_008e9dd0
 
 // @f3 0x008fe910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::GetPosition
 namespace f3m_008fe910 {
 struct C_8fe910 { int unk00; int unk04; void* unk08; Vec4_8fea20* FUN_008fe910(Vec4_8fea20* out); };
 Vec4_8fea20* C_8fe910::FUN_008fe910(Vec4_8fea20* out)

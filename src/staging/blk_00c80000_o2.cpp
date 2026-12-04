@@ -6276,6 +6276,7 @@ struct FUN_00c8b000_cls
 };
 
 // @f3 0x008fcc70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkListShape::CopyMembers
 namespace f3m_008fcc70 {
 struct ObjView8fcc70
 {
@@ -15767,6 +15768,7 @@ struct FUN_00c9a520_shell
 };
 
 // @f3 0x0090a7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkEntityListener::entityRemovedCallback
 struct NativeView1468 {
     virtual void v0();
     virtual void v1();

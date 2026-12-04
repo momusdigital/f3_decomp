@@ -395,6 +395,7 @@ void* C_00748e40::FUN_00748e40(unsigned char f)
 }
 
 struct C_007dc4a0 { void* vt; void* FUN_007dc4a0(unsigned char f); };
+// Proposed name (inferred, high confidence): CombatProcedure::`scalar deleting destructor'
 void* C_007dc4a0::FUN_007dc4a0(unsigned char f)
 {
     vt = &DAT_00e1cf84;
@@ -403,6 +404,7 @@ void* C_007dc4a0::FUN_007dc4a0(unsigned char f)
 }
 
 struct C_007f9270 { void* vt; void* FUN_007f9270(unsigned char f); };
+// Proposed name (inferred, high confidence): BSSaveDataSystemUtility::`scalar deleting destructor'
 void* C_007f9270::FUN_007f9270(unsigned char f)
 {
     vt = &DAT_00e20008;
@@ -419,6 +421,7 @@ void* C_007f9330::FUN_007f9330(unsigned char f)
 }
 
 struct C_007f93c0 { void* vt; void* FUN_007f93c0(unsigned char f); };
+// Proposed name (inferred, high confidence): BSSystemUtility::`scalar deleting destructor'
 void* C_007f93c0::FUN_007f93c0(unsigned char f)
 {
     vt = &DAT_00e20044;
@@ -427,6 +430,7 @@ void* C_007f93c0::FUN_007f93c0(unsigned char f)
 }
 
 struct C_007f9610 { void* vt; void* FUN_007f9610(unsigned char f); };
+// Proposed name (inferred, high confidence): BSSystemUtilitiesStrings::`scalar deleting destructor'
 void* C_007f9610::FUN_007f9610(unsigned char f)
 {
     vt = &DAT_00e2005c;
@@ -435,6 +439,7 @@ void* C_007f9610::FUN_007f9610(unsigned char f)
 }
 
 struct C_007f9800 { void* vt; void* FUN_007f9800(unsigned char f); };
+// Proposed name (inferred, high confidence): BSCacheDriveSystemUtility::`scalar deleting destructor'
 void* C_007f9800::FUN_007f9800(unsigned char f)
 {
     vt = &DAT_00e2006c;
@@ -451,6 +456,7 @@ void* C_007f9860::FUN_007f9860(unsigned char f)
 }
 
 struct C_007f98c0 { void* vt; void* FUN_007f98c0(unsigned char f); };
+// Proposed name (inferred, high confidence): BSDiscBootSystemUtility::`scalar deleting destructor'
 void* C_007f98c0::FUN_007f98c0(unsigned char f)
 {
     vt = &DAT_00e20098;
@@ -459,6 +465,7 @@ void* C_007f98c0::FUN_007f98c0(unsigned char f)
 }
 
 struct C_007f9960 { void* vt; void* FUN_007f9960(unsigned char f); };
+// Proposed name (inferred, high confidence): BSSysInfoSystemUtility::`scalar deleting destructor'
 void* C_007f9960::FUN_007f9960(unsigned char f)
 {
     vt = &DAT_00e200a8;

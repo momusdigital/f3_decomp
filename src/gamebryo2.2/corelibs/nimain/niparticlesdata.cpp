@@ -294,6 +294,7 @@ struct ParticlesEquality : NiParticlesData
 };
 
 // @f3 0x0085a9b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiParticlesData::IsEqual
 namespace f3m_0085a9b0 { inline bool Differs(const NiQuaternion& a, const NiQuaternion& b) { return a.w != b.w || a.x != b.x || a.y != b.y || a.z != b.z; } }
 bool ParticlesEquality::FUN_00a96a30(NiObject* apOther)
 {

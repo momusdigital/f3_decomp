@@ -86,6 +86,7 @@ void* __cdecl FUN_0089eb90(unsigned int);
 extern char DAT_00e2165c;
 
 struct S_00830700 { void* v; char pad[0x44]; int f48; void __thiscall FUN_0082f3d0(void); };
+// Proposed name (inferred, high confidence): NiSourceCubeMap::CreateObject
 void* FUN_00830700()
 {
     S_00830700* p = (S_00830700*)FUN_0089eb90(0x4c);

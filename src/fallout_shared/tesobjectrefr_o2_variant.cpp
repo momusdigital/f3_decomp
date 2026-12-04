@@ -2349,6 +2349,7 @@ struct SphereScalingMethod : bhkSphereShape
     void __thiscall FUN_00c9fea0(void* first, ArgB* second);
 };
 // @f3 0x009125b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiTriStripsShape::CopyMembers
 struct SphereScaleFieldsF3
 {
     unsigned int m_00, m_04, m_08, m_0c, m_10, m_14, m_18, m_1c;
@@ -7117,6 +7118,7 @@ struct S00ca0900_cls
 };
 
 // @f3 0x0090eca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkSphereShape::Init
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 struct S00ca0900_Pool

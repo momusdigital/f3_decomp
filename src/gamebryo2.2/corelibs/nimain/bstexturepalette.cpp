@@ -80,6 +80,7 @@ struct FUN_00a61890_stub
 void* __cdecl FindNodeByObject(const void* p);
 extern int DAT_011f4484;
 // @f3 0x00829710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTexturePalette::RemoveTexture
 bool FUN_00a61f30(const void* apTexture)
 {
     bool bres = false;

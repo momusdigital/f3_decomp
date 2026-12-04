@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008534e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiSwitchNode::DetachChildAt
 namespace f3m_008534e0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -865,6 +866,7 @@ void Owner::FUN_00845700() { table=&DAT_00e232cc; while(list.count) { Item* item
 }   // namespace f3m_00845700
 
 // @f3 0x0084d0b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiSkinPartition::Partition::IsEqual
 #include <string.h>
 namespace f3m_0084d0b0 {
 
@@ -1049,6 +1051,7 @@ void Owner::FUN_008553d0()
 }   // namespace f3m_008553d0
 
 // @f3 0x00851a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSegmentedTriShape::RenderImmediate
 namespace f3m_00851a60 {
 struct Object851a60
 {
@@ -1112,6 +1115,7 @@ Obj* Obj::FUN_00840c40() {
 }
 
 // @f3 0x00840c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiImageConverter::~NiImageConverter
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 namespace f3m_00840c70 {
 extern int DAT_00db7764;

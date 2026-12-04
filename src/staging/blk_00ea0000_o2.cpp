@@ -3736,6 +3736,7 @@ class PortBox
 
 // For axis order i0,i1,i2, moves origin to a box point and updates lineParam and sqrDistance from direction, PmE and the box extents.
 // @f3 0x00817310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Face
 static __declspec(noinline) void FUN_00eb4590(const PortBox& box, int aiAxis0, int aiAxis1, int aiAxis2,
                                               PortPoint& originRef, const PortPoint& direction, const PortPoint& PmE,
                                               float& lineParam, float& sqrDistance)

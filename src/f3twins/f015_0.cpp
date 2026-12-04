@@ -259,6 +259,7 @@ struct C_008dba10 { void FUN_008dba10(); };
 void C_008dba10::FUN_008dba10() { *(void**)this = (void*)&DAT_00e32abc; }
 
 struct C_009161d0 { void FUN_009161d0(); };
+// Proposed name (inferred, high confidence): hkBaseObject::~hkBaseObject
 void C_009161d0::FUN_009161d0() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00917200 { void FUN_00917200(); };

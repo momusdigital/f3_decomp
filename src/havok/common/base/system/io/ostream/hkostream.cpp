@@ -48,6 +48,7 @@ struct DDCC60WorldStandIn
     void FUN_00cc0480(hkReferencedObjectStandIn* pNew);
 };
 // @f3 0x007d7a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureHideFromTarget::Shutdown
 namespace f3m_007d7a60 {
 struct Listener_7d7a60
 {

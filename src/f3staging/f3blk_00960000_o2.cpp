@@ -9019,6 +9019,7 @@ void __cdecl hkpCollideTriangleUtil::FUN_0096fd30(const hkVector4* tri, PointTri
 }   // namespace f3m_0096fd30
 
 // @f3 0x00961f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollInstance::getApproxWorldFromBoneTransformAt
 // 0x00961f20: hkaRagdollInstance::getApproxWorldFromBoneTransformAt(int i, hkReal time, hkQsTransform& worldFromBoneOut)
 // const of Havok 5.5.0 (hkaRagdoll, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // The approximate world transform of bone i at a time: from the bone's rigid body (its motion's transform at that
@@ -10586,6 +10587,7 @@ void hkaRagdollInstance::FUN_00961f20( int i, hkReal time, hkQsTransform& worldF
 }  // namespace f3m_00961f20
 
 // @f3 0x00960090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaPoseMatchingUtility::computeOrientation
 #include <math.h>
 namespace f3m_00960090 {
 // 0x00960090: hkaPoseMatchingUtility::computeOrientation(const hkQsTransform* poseModelSpace, hkQuaternion& frameOut)
@@ -10766,6 +10768,7 @@ void hkaPoseMatchingUtility::FUN_00960090(const hkQsTransform* poseModelSpace, h
 }   // namespace f3m_00960090
 
 // @f3 0x00961550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollInstance::setPoseAndVelocitiesModelSpace
 // 0x00961550: hkaRagdollInstance::setPoseAndVelocitiesModelSpace(const hkQsTransform* poseModelSpaceA,
 // const hkQsTransform& worldFromModelA, const hkQsTransform* poseModelSpaceB, const hkQsTransform& worldFromModelB,
 // hkReal timestep) of Havok 5.5.0 (hkaRagdoll, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -17007,6 +17010,7 @@ void __cdecl FUN_00963fc0(hkQsTransform* transforms, const float* weights, unsig
 }   // namespace f3m_00963fc0
 
 // @f3 0x00963ba0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkaSkeletonMapperData::operator=
 namespace f3m_00963ba0 {
 namespace f3m_00963ba0 {
 

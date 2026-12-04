@@ -1982,6 +1982,7 @@ void __cdecl FUN_00866240() {
 }   // namespace f3m_00866240
 
 // @f3 0x00860800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiShadeProperty::CreateObject
 namespace f3m_00860800 {
 void* __cdecl FUN_0089eb90(unsigned int n) throw();
 struct B860800 { virtual ~B860800(); virtual void v4(); int pad[5]; B860800() throw(); };

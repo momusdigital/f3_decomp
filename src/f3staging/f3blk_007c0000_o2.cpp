@@ -3506,6 +3506,7 @@ FUN_007d7a10::FUN_007d7a10(int o) : unk04(0), unk08(0), unk0c(0), unk10(0), owne
 }   // namespace f3m_007d7a10
 
 // @f3 0x007d1d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackGrenade::CombatProcedureAttackGrenade
 struct NiPoint3 { float x, y, z; };
 extern NiPoint3 DAT_0108ec68;
 struct Tail7d1d70 { float a, b; Tail7d1d70() { a = 0.0f; b = 0.0f; } };
@@ -4719,6 +4720,7 @@ void FUN_007c7360_shell::FUN_007c7360(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace f3m_007c7360
 
 // @f3 0x007d6670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackRanged::GetTargetedPoint
 namespace f3m_007d6670 {
 namespace task0806 {
 struct FUN_009d1d30_Vec3
@@ -5208,6 +5210,7 @@ void Cls_007d9ed0::FUN_007d9ed0()
 }   // namespace f3m_007d9ed0
 
 // @f3 0x007d66f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackRanged::Disarmed
 extern char DAT_00e1d570;
 namespace f3m_007d66f0 {
 struct O_7d66f0 { int u0, u4, a8; void* ac_; void FUN_007d66f0(int x); };
@@ -8868,6 +8871,7 @@ void Cls_007c1d90::FUN_007c1d90(void* arg)
 }   // namespace f3m_007c1d90
 
 // @f3 0x007dd710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureUseCombatItem::SaveGame
 namespace f3m_007dd710 {
 namespace task0997 {
 struct Buffer { void FUN_006e17e0(void*,int); void FUN_006e1830(void*,int,int); };
@@ -10312,6 +10316,7 @@ void O_7da910::FUN_007da910() { if (b54) { FUN_007ac760(m->r->v); b54 = 0; } }
 }   // namespace f3m_007da910
 
 // @f3 0x007ddb50 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ActorMover::GetLookAtTargetPosition
 namespace f3m_007ddb50 {
 struct V3_7ddb50 { int x, y, z; };
 struct O_7ddb50 { int u0; V3_7ddb50 v; char pad[0x63]; char b73; char FUN_007ddb50(V3_7ddb50* out); };
@@ -13519,6 +13524,7 @@ void This7::FUN_007def00()
 }
 
 // @f3 0x007d1dd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackGrenade::CombatProcedureAttackGrenade
 namespace f3m_007d1dd0 {
 struct V3_7d1dd0 { float x, y, z; };
 extern V3_7d1dd0 DAT_0108ec68;
@@ -57125,6 +57131,7 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
 }
 
 // @f3 0x007da220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureHideFromTarget::CombatProcedureHideFromTarget
 extern char DAT_00e1e014[];
 namespace f3m_007da220 {
 

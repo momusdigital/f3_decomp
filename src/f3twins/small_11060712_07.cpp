@@ -215,6 +215,7 @@ public:
     float FUN_008163b0(const Point856* a,const Point856* b,float s);
 };
 // @fnv 0x00eb3640
+// Proposed name (inferred, high confidence): NiCapsuleTriIntersector::Pseudodistance
 float Native_008163b0::FUN_008163b0(const Point856* a,const Point856* b,float s) {
     Pair856 pair=source->pair;
     Triple856 tri=triple;

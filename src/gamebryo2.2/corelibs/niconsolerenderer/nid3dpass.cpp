@@ -748,6 +748,7 @@ struct S
     void* FUN_00e7fe70(unsigned int);
 };
 // @fnv 0x00e7fe70
+// Proposed name (inferred, high confidence): NiTArray<NiTexturingProperty::ShaderMap *>::`scalar deleting destructor'
 void* S::FUN_00e7fe70(unsigned int auiFlags)
 {
     void* tmp = ptr;

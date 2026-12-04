@@ -209,6 +209,7 @@ void hkQuaternion::FUN_00957110(hkReal gain, const hkVector4& from, const hkVect
 }   // namespace f3m_00957110
 
 // @f3 0x009582b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaSkeletonUtils::transformLocalPoseToWorldPose
 namespace f3m_009582b0 {
 namespace f3m_009582b0 {
 
@@ -310,6 +311,7 @@ void FUN_009582b0(int numTransforms, const short* parentIndices, const f3m_00958
 }   // namespace f3m_009582b0
 
 // @f3 0x0095b800 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQuaternion::setShortestRotation
 namespace f3m_0095b800 {
 namespace f3m_0095b800 {
 

@@ -2778,6 +2778,7 @@ class FUN_00ca4d20_cls
 
 // Copies m_90 into the arg's m_04, resets and fills its m_08 sub-list from m_98 entries, and attaches m_80 to its m_20 sub-object.
 // @f3 0x00910c50 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkNiTriStripsShape::CopyCinfo
 void FUN_00ca4d20_cls::CopyEntriesToArg(FNVArg* a1)
 {
     FNVSub2* s = &a1->m_08;
@@ -2831,6 +2832,7 @@ struct S_00ca4e10_Cls
 
 // Calls FUN_00c84e20 on out, then stores the object's v10() result minus 0x10 (or null) into out->unk04 and returns it.
 // @f3 0x00910dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBvTreeShape::CopyCinfo
 struct S_00ca4e10_Obj_V14 : S_00ca4e10_Obj
 {
     virtual char* v14();
@@ -7676,6 +7678,7 @@ struct FUN_00cbe890_cls
     unsigned char __thiscall FUN_00cbe890(void* a);
 };
 // @f3 0x0091a280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkAvoidBox::Add
 struct NativeView1474 {
     int unk00;
     int unk04;

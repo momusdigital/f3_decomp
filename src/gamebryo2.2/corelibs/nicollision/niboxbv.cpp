@@ -107,6 +107,7 @@ struct FUN_00ea7d10_shell
 };
 // Allocates a 0x40-byte clone, copies the vfptr and data payload into it, and returns it as a NiBoundingVolume, or returns 0 on failure.
 // @fnv 0x00ea7d10
+// Proposed name (inferred, high confidence): NiBoxBV::Clone
 NiBoundingVolume* FUN_00ea7d10_shell::Clone()
 {
     FUN_00ea7d10_shell* pkClone = (FUN_00ea7d10_shell*)g_memoryManager.Allocate(0x40);

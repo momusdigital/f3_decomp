@@ -677,6 +677,7 @@ struct FUN_009fa560_class
     void __thiscall FUN_009fa560();
 };
 // @fnv 0x009fa560
+// Proposed name (inferred, high confidence): CMediaSample::~CMediaSample
 void FUN_009fa560_class::FUN_009fa560()
 {
     *(int*)this = (int)&DAT_01093c9c;
@@ -1063,6 +1064,7 @@ class FUN_009f9f70_cls
 
 // Destructor that fetches the leaf callback from m_0c and invokes it with the leaf and the holder's m_0c address.
 // @fnv 0x009f9f70
+// Proposed name (inferred, high confidence): CEnumPins::~CEnumPins
 FUN_009f9f70_cls::~FUN_009f9f70_cls()
 {
     FUN_009f9f70_holder* pLeafHolder = m_0c;
@@ -1214,6 +1216,7 @@ struct FUN_009fa100_cls
 };
 
 // @fnv 0x009fa100
+// Proposed name (inferred, high confidence): CEnumMediaTypes::~CEnumMediaTypes
 void FUN_009fa100_cls::InitVTableAndInvokeCallback()
 {
     m_pVTable = DAT_01093c74;
@@ -2307,6 +2310,7 @@ class FUN_009fdc10 : public FDC10BaseFilter, public FDC10InterfaceA, public FDC1
 
 // Destructor for the filter object; the body is empty, member destructors run automatically.
 // @fnv 0x009fdc10
+// Proposed name (inferred, high confidence): CAsyncReader::~CAsyncReader
 FUN_009fdc10::~FUN_009fdc10()
 {}
 
@@ -4209,6 +4213,7 @@ struct FUN_009fc780 : RecBase
 };
 
 // @fnv 0x009fc780
+// Proposed name (inferred, high confidence): CEnumMediaTypes::CEnumMediaTypes
 FUN_009fc780::FUN_009fc780(RecOwner* owner, RecSource* src) : RecBase(owner)
 {
     m_ppVirtualMethodTable = DAT_01093c74;

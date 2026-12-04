@@ -14278,6 +14278,7 @@ void __cdecl FUN_00cb94a0(MyHost* param1, const __m128* param2, float param3)
 }  // namespace fnv_00cb94a0
 
 // @f3 0x00931b40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCollisionBox::Add
 namespace f3m_00931b40 {
 struct S00931b40_Owner;
 

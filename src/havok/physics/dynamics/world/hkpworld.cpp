@@ -603,6 +603,7 @@ struct FUN_00c97f50_Class {
     void DispatchOrQueue(void* p);
 };
 // @f3 0x009084b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::removeAction
 void FUN_00c97f50_Class::DispatchOrQueue(void* p)
 {
     if (*(unsigned int*)((char*)this + 0x84)) {
@@ -640,6 +641,7 @@ struct FUN_00c983e0_Class {
 
 // Locks the critical section, calls the second virtual method of each object in the array with the five arguments, then unlocks.
 // @f3 0x00909470 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkDebugDisplay::displayTriangle
 struct ForEachLock { void __thiscall FUN_00908a00(); };
 void FUN_00c983e0_Class::ForEachCall(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
 {
@@ -4758,7 +4760,6 @@ public:
 };
 
 // @f3 0x00909410 (community match, verified in this file)
-// Proposed name (inferred, high confidence): hkDebugDisplay::displayPoint
 struct ListenerLockStand
 {
     void __thiscall FUN_00908a00();
@@ -5524,6 +5525,7 @@ struct FUN_00d53200_class {
 
 // Reads the object's data blocks and floats from the stream, byte-swaps them when needed, and loads a referenced object for stream versions above 0x1d.
 // @f3 0x0091c8f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkLimitedHingeConstraintCinfo::LoadBinary
 struct Base1255 {void FUN_008fc580(NiStream&);hkReferencedObject* FUN_008fc6d0(NiStream&);};
 struct Data1255 {void FUN_0092b2e0(hkReferencedObject*);};
 void __cdecl FUN_008fe580(void*);
@@ -8999,6 +9001,7 @@ struct FUN_00c987e0_Cls {
 };
 // Builds a pose via FUN_00ce52e0(a1) and passes its address with a2 through a6 to FUN_00c98780 on this.
 // @f3 0x00909520 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkDebugDisplay::displayLineModelSpace
 struct FUN_009094d0_Obj {
     void FUN_009094d0(FUN_00c987e0_Pose* pose, int a2, int a3, int a4, int a5);
 };
@@ -16304,6 +16307,7 @@ struct Cls_00c98780 {
 
 // Builds two vectors from a and b with tr via FUN_00c7f7a0, then passes them with x, y and z to FUN_00c986c0.
 // @f3 0x009094d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkDebugDisplay::displayLineModelSpace
 struct __declspec(align(16)) Vec7 { __m128 q; void FUN_008d2b00(const hkTransform& tr, const hkVector4& v); };
 struct Cls7 { void FUN_00909410(Vec7* a, Vec7* b, int x, int y); };
 
