@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00540270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptRunner::EvaluateLine
 class TESForm
 {
   public:

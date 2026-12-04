@@ -1014,6 +1014,7 @@ class FUN_00401150_cls
 };
 
 // @f3 0x0041ce60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraLock::~ExtraLock
 struct FUN_0086ba60_cls
 {
     void FUN_0086ba60(void* p);

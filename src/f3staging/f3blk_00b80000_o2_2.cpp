@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b9be60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): inflate
 namespace f3m_00b9be60 {
 // Adapted for f3decomp from the published zlib 1.2.1 inflate implementation.
 // Original authors: Jean-loup Gailly and Mark Adler. This altered C++ version

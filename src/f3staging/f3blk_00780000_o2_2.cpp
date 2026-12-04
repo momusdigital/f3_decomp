@@ -9,6 +9,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00794c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::SetActorCause
 namespace f3m_00794c40 {
 
 
@@ -113,6 +114,7 @@ void __thiscall FUN_00794c40_Obj::FUN_00794c40(int value)
 }   // namespace f3m_00794c40
 
 // @f3 0x0078c970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ProcessLists::SortActorsCloseToPlayer
 namespace f3m_0078c970 {
 
 
@@ -324,6 +326,7 @@ void ActorList::FUN_0078c970()
 }   // namespace f3m_0078c970
 
 // @f3 0x00796730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatActionAttackRangedExplosive::CombatActionAttackRangedExplosive
 namespace f3m_00796730 {
 namespace task796730 {
 struct Entry { int unk00,unk04; void FUN_007bb870(int,int); };
@@ -354,6 +357,7 @@ CombatAction::CombatAction(unsigned int type) { actionType=type;descriptor=DAT_0
 }   // namespace f3m_00796180
 
 // @f3 0x00796c00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatActionAttackGrenade::CombatActionAttackGrenade
 namespace f3m_00796c00 {
 namespace task1359 {
 struct StateMap {

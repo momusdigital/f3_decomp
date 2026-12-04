@@ -330,6 +330,7 @@ class FUN_00de49b0 : public S00de49b0_Base
 };
 
 // @f3 0x00a6ac90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplaySemiCircle::hkDisplaySemiCircle
 FUN_00de49b0::FUN_00de49b0(const S00de49b0_Vec4& kC, const S00de49b0_Vec4& kA, const S00de49b0_Vec4& kB,
                            float f1, float f2, float f3, int i1)
     : S00de49b0_Base(5)

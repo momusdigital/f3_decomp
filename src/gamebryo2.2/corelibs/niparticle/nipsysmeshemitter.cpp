@@ -2978,6 +2978,7 @@ bool MeshReconstruction::FUN_00c1e080(NiSkinInstance* apSkinInstance, NiGeometry
 }
 
 // @f3 0x00577f20 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiUnitRandom
 #include <stdlib.h>
 float __cdecl FUN_00639780()
 {

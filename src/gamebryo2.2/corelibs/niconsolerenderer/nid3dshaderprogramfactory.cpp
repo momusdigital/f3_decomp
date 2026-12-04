@@ -92,6 +92,7 @@ struct FUN_00e93f30_shell
 };
 
 // @fnv 0x00e93f30
+// Proposed name (inferred, high confidence): NiD3DGeometryGroupManager::`scalar deleting destructor'
 void* __thiscall FUN_00e93f30_shell::DestroyShaderProgramFactory(unsigned int flags)
 {
     NiD3DShaderProgramFactory* self = (NiD3DShaderProgramFactory*)this;
@@ -618,6 +619,7 @@ struct FUN_00e93e00_Obj : public FUN_00e93cc0_Obj
 };
 
 // @fnv 0x00e93e00
+// Proposed name (inferred, high confidence): NiD3DShaderProgramFactory::~NiD3DShaderProgramFactory
 void FUN_00e93e00_Obj::FUN_00e93e00()
 {
     *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_010f0f70);
@@ -863,6 +865,7 @@ struct ShaderEntryOwner
 };
 // Iterates nonnull elements, searches for matching list nodes, removes matches, and passes each element to FUN_00aa10f0.
 // @f3 0x00898890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderProgramFactory::RemoveAllProgramDirectories
 struct ShaderEntryListStandIn
 {
     void __thiscall FUN_005878f0();

@@ -117,6 +117,7 @@ struct FUN_00aa14d0_cls : NiBinaryStreamBase
 };
 
 // @fnv 0x00aa14d0
+// Proposed name (inferred, high confidence): NiFile::NiFile
 FUN_00aa14d0_cls::FUN_00aa14d0_cls(const char* name, unsigned int mode, unsigned int bufSize)
 {
     FUN_00aa1b30(0);

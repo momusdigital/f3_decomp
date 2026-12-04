@@ -57,6 +57,7 @@ struct FUN_00ba1750_Class
     void* __thiscall FUN_00ba1750(char flag);
 };
 // @fnv 0x00ba1750
+// Proposed name (inferred, high confidence): ExtraTeleport::`scalar deleting destructor'
 void* __thiscall FUN_00ba1750_Class::FUN_00ba1750(char flag)
 {
     FUN_00ba12d0();
@@ -94,6 +95,7 @@ struct FUN_00ba4170_Class
     void* __thiscall FUN_00ba4170(int);
 };
 // @fnv 0x00ba4170
+// Proposed name (inferred, high confidence): ExtraScript::`scalar deleting destructor'
 void* __thiscall FUN_00ba4170_Class::FUN_00ba4170(int flag)
 {
     FUN_00ba3d30();
@@ -115,6 +117,7 @@ struct FUN_00ba46a0_Class
     FUN_00ba46a0_Class* __thiscall FUN_00ba46a0(unsigned char flags);
 };
 // @fnv 0x00ba46a0
+// Proposed name (inferred, high confidence): ExtraTresPassPackage::`scalar deleting destructor'
 FUN_00ba46a0_Class* __thiscall FUN_00ba46a0_Class::FUN_00ba46a0(unsigned char flags)
 {
     FUN_00ba4190();
@@ -139,6 +142,7 @@ struct FUN_00ba4920_Class
     void* __thiscall FUN_00ba4920(int);
 };
 // @fnv 0x00ba4920
+// Proposed name (inferred, high confidence): ExtraHeadingTarget::`scalar deleting destructor'
 void* __thiscall FUN_00ba4920_Class::FUN_00ba4920(int a)
 {
     ((FUN_00ba4480_Class*)this)->FUN_00ba4480();
@@ -196,6 +200,7 @@ struct FUN_00baa220_Class
     void* __thiscall FUN_00baa220(int flag);
 };
 // @fnv 0x00baa220
+// Proposed name (inferred, high confidence): ExtraPrimitive::`scalar deleting destructor'
 void* __thiscall FUN_00baa220_Class::FUN_00baa220(int flag)
 {
     void* r = FUN_00baa180();
@@ -384,6 +389,7 @@ struct FUN_00bb38e0_Class
 
 // Calls FUN_00bb35b0, then deletes this with size 0x108 when flags has bit 0 set, and returns this.
 // @fnv 0x00bb38e0
+// Proposed name (inferred, high confidence): BSPortal::`scalar deleting destructor'
 void* __thiscall FUN_00bb38e0_Class::FUN_00bb38e0(int flags)
 {
     FUN_00bb35b0();
@@ -476,6 +482,7 @@ struct FUN_00bb8990_Class
 };
 // Calls FUN_00bb83d0, then deallocates this via the memory manager when bit 0 of a is set, and returns this.
 // @fnv 0x00bb8990
+// Proposed name (inferred, high confidence): ExtraOcclusionPlaneRefData::`scalar deleting destructor'
 void* __thiscall FUN_00bb8990_Class::FUN_00bb8990(int aiFlags)
 {
     FUN_00bb83d0();
@@ -927,6 +934,7 @@ struct FUN_00baa140_Class
 };
 // Calls FUN_00baa0e0, frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00baa140
+// Proposed name (inferred, high confidence): BSPSysSimpleColorModifier::`scalar deleting destructor'
 FUN_00baa140_Class* FUN_00baa140_Class::FUN_00baa140(unsigned char flags)
 {
     FUN_00baa0e0();
@@ -942,6 +950,7 @@ struct FUN_00bad560_Class
 };
 // Calls FUN_00bad400, then deallocates this via g_memoryManager when flag has bit 0 set, and returns this.
 // @fnv 0x00bad560
+// Proposed name (inferred, high confidence): ExtraActorCause::`scalar deleting destructor'
 FUN_00bad560_Class* FUN_00bad560_Class::FUN_00bad560(char flag)
 {
     FUN_00bad400();
@@ -1045,6 +1054,7 @@ struct FUN_00bb3910_Class
     FUN_00bb3910_Class* __thiscall FUN_00bb3910(unsigned char a);
 };
 // @fnv 0x00bb3910
+// Proposed name (inferred, high confidence): NiD3DShaderConstantManager::`scalar deleting destructor'
 FUN_00bb3910_Class* __thiscall FUN_00bb3910_Class::FUN_00bb3910(unsigned char a)
 {
     ((FUN_00bb3790_Class*)this)->FUN_00bb3790();
@@ -1323,6 +1333,7 @@ struct FUN_00bb91e0_Class
     void* __thiscall FUN_00bb91e0(unsigned char flags);
 };
 // @fnv 0x00bb91e0
+// Proposed name (inferred, high confidence): ExtraPortalRefData::`scalar deleting destructor'
 void* __thiscall FUN_00bb91e0_Class::FUN_00bb91e0(unsigned char flags)
 {
     FUN_00bb8ea0_Class* obj = (FUN_00bb8ea0_Class*)this;
@@ -9223,6 +9234,7 @@ struct FUN_00bb83d0 : BaseEffect
     ~FUN_00bb83d0();
 };
 // @fnv 0x00bb83d0
+// Proposed name (inferred, medium confidence): ImageSpaceEffectInterface::~ImageSpaceEffectInterface
 FUN_00bb83d0::~FUN_00bb83d0()
 {
     if (DAT_01200810)
@@ -10663,6 +10675,7 @@ struct FactorySelector
     void* FUN_00baf120();
 };
 // @f3 0x00b31310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderData::GetShaderProperty
 void* __cdecl FUN_0089eb90(unsigned int size);
 void __cdecl FUN_0089ec20(void* p);
 namespace nb31310 {
@@ -13985,6 +13998,7 @@ class FUN_00bbe650_Class
 
 // Reads DAT_011f91e4 and, unless it is 0x1e0, 0x1e1, 0xe or 0xf, calls virtual slots 79 and 80 with that value and args[3], then slot 67.
 // @f3 0x00b40cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Lighting30Shader::SetupGeometryTextures
 void __thiscall FUN_00bbe650_Class::FUN_00bbe650(int* args)
 {
     int a = args[3];
@@ -14680,6 +14694,7 @@ static __forceinline void DecRefCount(RefCounted* p)
 
 // Calls Slot3c(i) on pObject's owner for each item whose FUN_00a59d30(3) result has m_1c 0x11 and equals pWanted, then decrements DAT_012003f0.
 // @f3 0x00b28530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParticleShader::Stop
 extern "C" RefCounted* _DAT_012003f4;
 
 void __cdecl FUN_00ba6290(Fn6290Object* pObject, Fn6290Result* pWanted)
@@ -17854,6 +17869,7 @@ struct BA01A0Owner
 
 // If the item's target type is 1 to 12, calls its AddWatcher with this; then calls kList.FUN_00b9efa0 with key, or FUN_00b9fcc0 with the item when key is null.
 // @f3 0x00b221a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneLight::RemoveTriGeom
 struct Target593 {void FUN_00af43d0(BA01A0Owner*) throw();};
 struct List593 : List_b9fcc0 {
     RefPtr_b9fcc0 FUN_00ab43e0(void*&);
@@ -20435,6 +20451,7 @@ __declspec(noinline) bool P368Shader::FUN_004a2020(int n)
 }
 // Selects and builds the P368PassArray for a given pass index, updating lights, distance, and blend state based on shader flags and context.
 // @f3 0x00b368e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Lighting30ShaderProperty::GetRenderPasses
 bool FUN_00530bb0();
 
 extern const float DAT_0116f248;

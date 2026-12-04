@@ -177,6 +177,7 @@ struct FUN_00a69400 : FUN_00a693e0
     void FUN_00a694a0(void*);
 };
 // @f3 0x00b1e2f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneLight::FrustumFrustumIntersection
 __forceinline int RetrySide(const NiPlane& q,const FNVVec3& p) {float d=(q.normal.x*p.x + q.normal.y*p.y + q.normal.z*p.z) - q.constant; if(d<0.0f)return 2; if(d>0.0f)return 1; return 0;}
 unsigned char __stdcall FUN_00b9c020(FNVCuboid* p1, FNVCuboid* p2)
 {

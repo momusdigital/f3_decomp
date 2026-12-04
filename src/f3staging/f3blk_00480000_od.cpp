@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00494aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterSystem::SetClipPlane
 #include <xmmintrin.h>
 struct D3DXMATRIX { float _11,_12,_13,_14,_21,_22,_23,_24,_31,_32,_33,_34,_41,_42,_43,_44; };
 struct D3DXPLANE { float a,b,c,d; };

@@ -44,6 +44,7 @@ BSFaceGenKeyframeMultiple::BSFaceGenKeyframeMultiple(BSFaceGenKeyframeMultiple* 
 }   // namespace f3m_0058a280
 
 // @f3 0x0058a8e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenManager_GetExpressionFromEmotion
 namespace f3m_0058a8e0 {
 int FUN_0058a8e0(int n)
 {
@@ -68,6 +69,7 @@ int FUN_0058a8e0(int n)
 }   // namespace f3m_0058a8e0
 
 // @f3 0x0058a210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenKeyframeMultiple::BSFaceGenKeyframeMultiple
 namespace f3m_0058a210 {
 namespace task1340 {
 struct Base {

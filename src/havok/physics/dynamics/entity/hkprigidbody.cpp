@@ -260,6 +260,7 @@ struct Owner
     void FUN_00ca85f0(unsigned int value);
 };
 // @f3 0x0090cdb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::setCenterOfMassLocal
 struct FUN_00ca85f0_Layout
 {
     char m_unk00[0x10];
@@ -511,6 +512,7 @@ struct FUN_00ca8800_Class
 extern "C" void __cdecl FUN_00ca8700(FUN_00ca8800_Class* self);
 // Calls the interface's dispatch with value, then invokes FUN_00ca8700 on this object.
 // @f3 0x0090d5f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::setPosition
 struct FUN_00ca8800_ClassOrig
 {
     int pad00, pad04, pad08, pad0c, pad10, pad14, pad18, pad1c;
@@ -663,6 +665,7 @@ struct FUN_00ca8860_cls
 
 // Calls the sub-object's Do virtual with aiFirst and aiSecond, then invokes FUN_00ca8700 on this.
 // @f3 0x0090d650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::setPositionAndRotation
 struct FUN_00ca8860_body
 {
     int unk00;
@@ -1923,6 +1926,7 @@ struct FUN_00ca90c0_cls
 };
 
 // @f3 0x0090d3e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::clone
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
 extern int DAT_0126988c;
@@ -2211,6 +2215,7 @@ struct S_00ca84b0_Entity
 
 // Sets the entity's collision shape, updating penetration depth and notifying the owning world of the change.
 // @f3 0x0090cc60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::setShape
 extern const double FUN_00de7348;
 
 struct S_00ca84b0_WorldStub
@@ -3036,6 +3041,7 @@ extern void __cdecl NotifyEntityRemoved(World* world, Entity* entity);
 
 // Processes an entity by dispatching an operation, updating the world manager, and handling post-processing callbacks based on world state.
 // @f3 0x0090d520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody
 struct ManagerFix;
 struct FlagByte
 {

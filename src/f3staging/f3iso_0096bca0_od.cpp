@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0096bca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterStateSwimming::Update
 class __declspec(align(16)) Vec4
 {
 public:

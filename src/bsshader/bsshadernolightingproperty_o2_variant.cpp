@@ -83,6 +83,7 @@ static inline int IsLighting(S_00b6fa40_Prop* p)
 }
 
 // @f3 0x00af2870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderNoLightingProperty::SetFalloffRecurse
 struct S_00826590_Obj : S_00b6fa40_Obj
 {
     S_00b6fa40_Prop* FUN_00826590(int mode);

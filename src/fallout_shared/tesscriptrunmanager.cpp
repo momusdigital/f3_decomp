@@ -664,6 +664,7 @@ bool ScriptRunner::RunScript(Script* script, TESObjectREFR* reference, ScriptLoc
 }  // namespace fnv_005e1160
 
 // @f3 0x00981330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::collideEntitiesDiscrete
 namespace f3m_00981330 {
 namespace c_00981330 {
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };

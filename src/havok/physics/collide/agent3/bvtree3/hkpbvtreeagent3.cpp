@@ -196,6 +196,7 @@ extern "C" void __cdecl FUN_00da3510(int, int);
 
 // Calls p->f6 with the type name hkBvTreeAgent3, then FUN_00d97250 with a2, a3 and p, then p->f7().
 // @f3 0x009b4b50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBvTreeAgent3::calcStatistics
 struct AgentViewD430
 {
     virtual void v0();
@@ -416,6 +417,7 @@ int FUN_00da4aa0(int a, void* b, int c, char* d, int e);
 
 // Takes 0x4000 bytes from an arena, calls FUN_00d2d4f0, FUN_00d2d4b0 and FUN_00da4aa0 between timing markers, restores the arena and returns child + 0x10.
 // @f3 0x009b5700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBvTreeAgent3::process
 extern unsigned long DAT_010f3170;
 int FUN_009b4c20(int a);
 void FUN_00a2b910(char* a, char* b, void* c, int d, char* e, int f);

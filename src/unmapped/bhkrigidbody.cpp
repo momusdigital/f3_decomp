@@ -1769,6 +1769,7 @@ struct Shell_c8da40 : public FUN_00c9d4c0_holder
 
 // Switches to memory context 0x10, calls FUN_004ee920 on uTmpnk, then calls FUN_00c9d4c0.
 // @f3 0x00752180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LowProcess::~LowProcess
 extern int DAT_00e15d9c;
 class __declspec(novtable) Base470 {
 public:
@@ -2037,6 +2038,7 @@ class SceneC8E
 };
 // Adds pkObject to the object list if it is a geometry or node, using an allocation tag scope of 0x10.
 // @f3 0x00900ad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::AddActCon
 void SceneC8E::FUN_00c8ef80(NiObjectC8E* pkObject)
 {
     if (pkObject && (reinterpret_cast<C8EC60Object*>(pkObject)->IsKindOfType(C8EC60Constraint::ms_kRTTI) || reinterpret_cast<C8EC60Object*>(pkObject)->IsKindOfType(C8EC60RefObject::ms_kRTTI)))
@@ -2113,6 +2115,7 @@ void FUN_00c88990_cls::PopAndRelease()
 
 // Recursively visits child nodes, calling FUN_00c8ec60 on the linked shape found via FUN_00653290 on each object's property when present.
 // @f3 0x00900500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::RemoveAllActionConstraints
 HavokLookup* __cdecl FUN_00424fe0(HavokObject* object);
 void __cdecl FUN_00c8ecf0(HavokObject* object)
 {
@@ -3419,6 +3422,7 @@ class Entity_c8ea : public WorldObject_c8ea
 
 // Calls FUN_00c9d4f0, swaps the rigid body's endianness unless a stream byte is 1, clamps a float to 1000, may set a type byte, and reads m_iSlotCount.
 // @f3 0x00900840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::LoadBinary
 void Entity_c8ea::FUN_00c8ea30(char* pkStream)
 {
     char* s = pkStream;
@@ -4340,6 +4344,7 @@ struct Target
 };
 // Replaces each matching object in the list with the result of FUN_00cc81c0, attached to the owner, then sets flag value 4.
 // @f3 0x00900bb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::Fix
 extern RTTI DAT_010f31fc;
 extern float DAT_00db8b4c;
 extern Obj* __cdecl FUN_0094bba0(Obj* obj, float amount);

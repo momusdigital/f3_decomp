@@ -221,6 +221,7 @@ void ChainOwner::FUN_00a6cc50(ChainInstance* apChain, Listener* apListener, int 
 }   // namespace f3m_00a6cc50
 
 // @f3 0x00a6b600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplayPlane::getWireframeGeometry
 namespace f3m_00a6b600 {
 extern void* __cdecl FUN_00901e90(void* array, unsigned int count, unsigned int size);
 
@@ -307,6 +308,7 @@ void Object::FUN_00a710b0(int arg) {
 }   // namespace f3m_00a710b0
 
 // @f3 0x00a740c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDisableEntityCollisionFilter::~hkpDisableEntityCollisionFilter
 #include <windows.h>
 extern int FUN_00e83cbc, FUN_00e83cb0, FUN_00e83c9c, FUN_00e83c90, FUN_00e83c84, FUN_00e83c6c;
 extern int FUN_00dcc494, FUN_00e32018, FUN_00e32030, FUN_00e32044, FUN_00e32024, FUN_00dcd094;
@@ -469,6 +471,7 @@ void State00a60250::FUN_00a60250(unsigned short value) {
 }   // namespace f3m_00a60250
 
 // @f3 0x00a6b500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplayPlane::hkDisplayPlane
 extern void* const DAT_00e87080[];
 namespace f3m_00a6b500 {
 
@@ -560,6 +563,7 @@ void __stdcall FUN_00a65450(int a, int b)
 }   // namespace f3m_00a65450
 
 // @f3 0x00a61170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkProcessFactory::~hkProcessFactory
 extern unsigned int DAT_010f3170;
 extern unsigned int DAT_00e86c50;
 namespace f3m_00a61170 {
@@ -723,6 +727,7 @@ void FUN_00a61800_Class::FUN_00a61800(IntArr* arr) {
 }   // namespace f3m_00a61800
 
 // @f3 0x00a705e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPairwiseCollisionFilter::isCollisionEnabled
 namespace f3m_00a705e0 {
 struct Ref_a705e0 { int unk00,unk04,unk08,unk0C; signed char unk10; };
 struct Pair_a705e0 { unsigned int first,second; };
@@ -1006,6 +1011,7 @@ int ClipPlane_a7fe10::FUN_00a7fe10(float* point, float* lo, float* hi)
 }   // namespace f3m_00a7fe10
 
 // @f3 0x00a61860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::addGeometry
 namespace f3m_00a61860 {
 namespace f3m_00a61860 {
 
@@ -1143,6 +1149,7 @@ LockHolder::LockHolder(int v) : value(v)
 }   // namespace f3m_00a62200
 
 // @f3 0x00a6f8c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSerializedDisplayRbTransforms::~hkpSerializedDisplayRbTransforms
 namespace f3m_00a6f8c0 {
 namespace f3m_00a6f8c0 {
 extern unsigned long DAT_010f3170;
@@ -1238,6 +1245,7 @@ void f3m_00a777a0::Owner::FUN_00a777a0(ReferencedObject* object)
 }   // namespace f3m_00a777a0
 
 // @f3 0x00a619f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::displayGeometry
 namespace f3m_00a619f0 {
 struct Renderer19 {
     void FUN_009ee8d0(int value);
@@ -1386,6 +1394,7 @@ void* FUN_00a65650_Owner::FUN_00a65650(FUN_00a65650_Array* param) {
 }   // namespace f3m_00a65650
 
 // @f3 0x00a6c100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplayCone::getWireframeGeometry
 namespace f3m_00a6c100 {
 namespace f3m_00a6c100 { extern void* (__stdcall* const DAT_00d9b080)(unsigned long); }
 
@@ -1757,6 +1766,7 @@ struct Owner{int unk00;Array array;void FUN_00a602b0(unsigned short,unsigned sho
 }   // namespace f3m_00a602b0
 
 // @f3 0x00a6bb60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplayCone::generateConeVertices
 #include <math.h>
 extern const double DAT_00dc0760;
 namespace f3m_00a6bb60 {
@@ -1984,6 +1994,7 @@ void hkDisplayCone::FUN_00a6bb60(hkArray<hkVector4>& conePoints)
 }   // namespace f3m_00a6bb60
 
 // @f3 0x00a72770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleMeshShape::getAabbImpl
 namespace f3m_00a72770 {
 
 
@@ -2063,6 +2074,7 @@ void S00a72770_Shape::FUN_00a72770(const void* transform, float tolerance, S00a7
 }   // namespace f3m_00a72770
 
 // @f3 0x00a61680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCommandRouter::consumeCommands
 namespace f3m_00a61680 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;                             // memory router TLS slot
@@ -2201,6 +2213,7 @@ hkBool CommandRouter::FUN_00a61680(Stream* stream)
 }   // namespace f3m_00a61680
 
 // @f3 0x00a67e10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplayBox::getWireframeGeometry
 namespace f3m_00a67e10 {
 namespace c_00a67e10 {
 
@@ -2287,6 +2300,7 @@ void Box::FUN_00a67e10(VecArray& lines)
 }   // namespace f3m_00a67e10
 
 // @f3 0x00a75dd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpLinearParametricCurve::getBinormal
 #include <math.h>
 extern float DAT_010f3380;
 extern float DAT_010f3384;
@@ -2623,6 +2637,7 @@ void FUN_00a7acf0(int link, int axis, ChainSolverState* info, VelocityPair* outp
 }   // namespace f3m_00a7acf0
 
 // @f3 0x00a75380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpLinearParametricCurve::getNearestPoint
 #include <math.h>
 extern const float DAT_00dbea4c;
 namespace f3m_00a75380 {
@@ -3233,6 +3248,7 @@ void __cdecl FUN_00a7d5c0(const ConstraintInfo& info, const hkVector4& impulse, 
 }   // namespace f3m_00a7d5c0
 
 // @f3 0x00a75860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpLinearParametricCurve::getTangent
 #include <math.h>
 namespace f3m_00a75860 {
 int __cdecl FUN_00954d20(float);
@@ -3646,6 +3662,7 @@ hkpMultiRayShape::hkpMultiRayShape(const Ray* rays, int nRays, hkReal rayPenetra
 }   // namespace f3m_00a72c90
 
 // @f3 0x00a74910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPointToPathConstraintData::setInWorldSpace
 namespace f3m_00a74910 {
 // 0x00a74910: hkpPointToPathConstraintData::setInWorldSpace(const hkTransform& slidingBodyTransform,
 // const hkTransform& referenceBodyTransform, const hkVector4& pivotWs, hkpParametricCurve* path,
@@ -3872,6 +3889,7 @@ void hkpPointToPathConstraintData::FUN_00a74910(const hkTransform& slidingBodyTr
 }   // namespace f3m_00a74910
 
 // @f3 0x00a6d020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPulleyDrawer::drawConstraint
 namespace f3m_00a6d020 {
 // 0x00a6d020: hkpPulleyDrawer::drawConstraint(hkpConstraintInstance* constraint,
 // hkDebugDisplayHandler* displayHandler, int tag) of Havok 5.5.0 (hkpUtilities, compiled with
@@ -4455,6 +4473,7 @@ void hkpPointToPlaneDrawer::FUN_00a6d890(hkpConstraintInstance* constraint, hkDe
 }   // namespace f3m_00a6d890
 
 // @f3 0x00a687a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkContactPointViewer_displayArrow
 #include <windows.h>
 #include <math.h>
 extern DWORD S687a0_tlsIndex;
@@ -4633,6 +4652,7 @@ void caller_of_S687a0() { FUN_00a687a0(g687a0_b, g687a0_a, g687a0_h, g687a0_in, 
 }   // namespace f3m_00a687a0
 
 // @f3 0x00a6ddd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWheelDrawer::drawConstraint
 namespace f3m_00a6ddd0 {
 // 0x00a6ddd0: hkpWheelDrawer::drawConstraint(hkpConstraintInstance* constraint,
 // hkDebugDisplayHandler* displayHandler, int tag) of Havok 5.5.0 (hkpUtilities, compiled with
@@ -4978,6 +4998,7 @@ void hkpWheelDrawer::FUN_00a6ddd0(hkpConstraintInstance* constraint, hkDebugDisp
 }   // namespace f3m_00a6ddd0
 
 // @f3 0x00a70cc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStiffSpringChainData::buildJacobian
 namespace f3m_00a70cc0 {
 // 0x00a70cc0: builds the Jacobians of a stiff-spring chain (Havok constraint chain): for each link it moves the
 // query's body B to body A, steps to the next chained entity (recording its velocity-accumulator offset in an inline
@@ -5126,6 +5147,7 @@ void Solver::FUN_00a70cc0(const Input& input, Output& output)
 }   // namespace f3m_00a70cc0
 
 // @f3 0x00a74b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPointToPathConstraintData::buildJacobian
 #include <math.h>
 namespace f3m_00a74b00 {
 
@@ -5381,6 +5403,7 @@ bool Self::FUN_00a61e50(Vec4* a, Vec4* b, Vec4* c, int d, int e)
 }   // namespace f3m_00a61e50
 
 // @f3 0x00a6dbd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Viewer::UpdateViewerAndDrawPointLines
 namespace f3m_00a6dbd0 {
 struct __declspec(align(16)) DbgLineVec4
 {
@@ -5875,6 +5898,7 @@ void QA32::FUN_00a6f090(QA32Body* body, QA32Disp* disp, int tag)
 }   // namespace f3m_00a6f090
 
 // @f3 0x00a75f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpLinearParametricCurve::addPoint
 namespace f3m_00a75f80 {
 
 
@@ -5963,6 +5987,7 @@ void PathLengths::FUN_00a75f80(const hkVector4& point)
 }   // namespace f3m_00a75f80
 
 // @f3 0x00a77290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexPieceMeshShape::getAabbImpl
 namespace f3m_00a77290 {
 namespace f3m_00a77290 {
 
@@ -6392,6 +6417,7 @@ void __cdecl FUN_00a798b0(S00a798b0_P1* p1, S00a798b0_Obj* obj, S00a798b0_P3* p3
 }   // namespace f3m_00a798b0
 
 // @f3 0x00a72170 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpPointToPlaneConstraintData::setInBodySpace
 #include <math.h>
 namespace f3m_00a72170 {
 
@@ -6539,6 +6565,7 @@ void PointToPlane_a72170::FUN_00a72170(const Vec_a72170& pivotA, const Vec_a7217
 }   // namespace f3m_00a72170
 
 // @f3 0x00a68b40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpContactPointViewer::drawAllContactPointsInIsland
 #include <windows.h>
 #include <math.h>
 namespace f3m_00a68b40 {

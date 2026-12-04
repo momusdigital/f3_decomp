@@ -70,6 +70,7 @@ void __cdecl FUN_0089ec10(void*, unsigned int);
 void __fastcall FUN_00aafff0(void*);
 
 struct C_00889dd0 { void* FUN_00889dd0(unsigned char f); };
+// Proposed name (inferred, high confidence): NiDX9IndexBufferManager::`scalar deleting destructor'
 void* C_00889dd0::FUN_00889dd0(unsigned char f)
 {
     FUN_008899e0(this);
@@ -78,6 +79,7 @@ void* C_00889dd0::FUN_00889dd0(unsigned char f)
 }
 
 struct C_00ab0070 { void* FUN_00ab0070(unsigned char f); };
+// Proposed name (inferred, high confidence): NiBSBoneLODController::`scalar deleting destructor'
 void* C_00ab0070::FUN_00ab0070(unsigned char f)
 {
     FUN_00aafff0(this);

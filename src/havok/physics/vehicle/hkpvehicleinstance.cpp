@@ -243,6 +243,7 @@ struct VUC_VehicleInstance
 };
 
 // @f3 0x00748fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LipTask::Cancel
 struct Obj38_7988 {
     virtual void v0();
     virtual void v1();

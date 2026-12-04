@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009154b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendController::DoHit
 struct FUN_00914ad0
 {
     float time;

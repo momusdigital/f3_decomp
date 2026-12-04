@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00455330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESForm::SavesBefore
 extern unsigned int FUN_00f4a768;
 namespace f3m_00455330 {
 struct FUN_00455330_node {

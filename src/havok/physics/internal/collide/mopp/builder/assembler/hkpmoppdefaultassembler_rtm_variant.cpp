@@ -1940,6 +1940,7 @@ static __forceinline int clampIndex(int i)
 }
 
 // @f3 0x00a87330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppDefaultAssembler::findPlanes
 extern const double DAT_00dc0ac0;
 extern const double DAT_00e88620;
 extern float __cdecl FUN_00954ba0(float);

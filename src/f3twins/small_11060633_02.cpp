@@ -87,6 +87,7 @@ struct Q_008d22c0 { void __thiscall FUN_008330a0(); };
 struct Y_008d22c0 { char pad[0x10]; unsigned flags; bool __thiscall b6() { return (flags >> 6) & 1; } };
 struct S_008d22c0 { char pad[8]; Q_008d22c0* q; int pad2; Y_008d22c0* y; void __thiscall FUN_008d22c0(int); void __thiscall FUN_008d9d50(int); };
 
+// Proposed name (inferred, high confidence): bhkCollisionObject::UpdateWorldData
 void S_008d22c0::FUN_008d22c0(int a)
 {
     if (y && y->b6()) {
@@ -105,6 +106,7 @@ struct Z_008d22f0 { char pad[416]; V3_008d22f0 v; };
 struct P_008d22f0 { char pad[8]; Z_008d22f0* z; };
 struct S_008d22f0 { char pad[0x10]; P_008d22f0* p; V3_008d22f0 __thiscall FUN_008d22f0(); };
 
+// Proposed name (inferred, high confidence): bhkCollisionObject::GetVelocity
 V3_008d22f0 S_008d22f0::FUN_008d22f0()
 {
     V3_008d22f0 r;
@@ -162,6 +164,7 @@ struct A_009f39a0 { void FUN_008f6d90(void* p, int bytes, int tag); };
 extern void* DAT_00dcc494;
 struct S_009f39a0 { void* vptr; unsigned short unk04; unsigned short pad; void* ptr; int pad2; unsigned int flags; S_009f39a0* __thiscall FUN_009f39a0(int); };
 
+// Proposed name (inferred, high confidence): hkpUserShapePhantomTypeIdentifier::`scalar deleting destructor'
 S_009f39a0* S_009f39a0::FUN_009f39a0(int f)
 {
     if (!(flags & 0x80000000)) {
@@ -234,6 +237,7 @@ extern const char DAT_00e8bbc0;
 extern const char DAT_00e8bbac;
 extern const char DAT_00e8bb90;
 
+// Proposed name (inferred, high confidence): NiParticleSDM::Shutdown
 void FUN_00aba5f0()
 {
     if (DAT_0116ebc8) {

@@ -80,6 +80,7 @@ struct FUN_00cbd4e0_shell
 };
 
 // @fnv 0x00cbd4e0
+// Proposed name (inferred, high confidence): ExtraLastFinishedSequence::`scalar deleting destructor'
 void* FUN_00cbd4e0_shell::FUN_00cbd4e0(unsigned char flag)
 {
     FUN_00cbc740();
@@ -690,6 +691,7 @@ struct StateOwner
     SmallAlignedState* FUN_00cbcad0(bool* created);
 };
 // @f3 0x0092f810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkLiquidAction::CreateCinfo
 struct MemoryManagerGlobal
 {
     void* __thiscall Allocate(unsigned int size);

@@ -98,6 +98,7 @@ bool __cdecl FUN_00525d90(const ScriptParameter* parameters, const char* scriptD
 }   // namespace f3m_00525d90
 
 // @f3 0x005306c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_AddFormToFormList_Execute
 namespace f3m_005306c0 {
 namespace f3_0310 {
 struct ScriptAddedFormHelper { void FUN_0050ab40(TESForm*); };
@@ -122,6 +123,7 @@ bool FUN_005306c0(const ScriptParameter* parameters, const char* scriptData, TES
 }   // namespace f3m_005306c0
 
 // @f3 0x0052fb80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetVATSRightAreaFree_Execute
 namespace f3m_0052fb80 {
 namespace f3_0328 {
 bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
@@ -144,6 +146,7 @@ bool __cdecl FUN_0052fb80(const ScriptParameter* parameters, const char* scriptD
 }   // namespace f3m_0052fb80
 
 // @f3 0x00524370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleCellNode
 namespace f3m_00524370 {
 namespace f3m_00524370 {
 struct Node64 { void FUN_00493f80(bool on, int a, int b); };
@@ -190,6 +193,7 @@ bool __cdecl FUN_00524370(unsigned a, unsigned b, unsigned c, unsigned d, unsign
 }   // namespace f3m_00524370
 
 // @f3 0x005357e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ModifyWaterShader
 namespace f3m_005357e0 {
 
 

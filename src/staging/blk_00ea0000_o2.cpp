@@ -48,6 +48,7 @@ struct Isect
 };
 // Calls FUN_00eae6d0, then deallocates this via _g_memoryManager if flag has bit 1 set, and returns this.
 // @fnv 0x00eaee30
+// Proposed name (inferred, high confidence): ExtraLinkedRefChildren::`scalar deleting destructor'
 Isect* Isect::FUN_00eaee30(char flag)
 {
     FUN_00eae6d0();
@@ -333,6 +334,7 @@ struct FUN_00eb6b50_Class
 
 // Calls FUN_00eb8ab0, and if bit 0 of flags is set passes this to DAT_011f6238.FUN_00aa4060; returns this as int.
 // @fnv 0x00eb6b50
+// Proposed name (inferred, high confidence): ExtraActivateRefChildren::`scalar deleting destructor'
 int __thiscall FUN_00eb6b50_Class::FUN_00eb6b50(unsigned char flags)
 {
     this->FUN_00eb8ab0();
@@ -3734,6 +3736,7 @@ class PortBox
 
 // For axis order i0,i1,i2, moves origin to a box point and updates lineParam and sqrDistance from direction, PmE and the box extents.
 // @f3 0x00817310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Face
 static __declspec(noinline) void FUN_00eb4590(const PortBox& box, int aiAxis0, int aiAxis1, int aiAxis2,
                                               PortPoint& originRef, const PortPoint& direction, const PortPoint& PmE,
                                               float& lineParam, float& sqrDistance)

@@ -416,6 +416,7 @@ struct FUN_00a43df0_cls
 
 // Decrements the referenced object's count and calls Release at zero, then calls BaseCleanup and FUN_00aa1460 when bit 0 is set.
 // @fnv 0x00a43df0
+// Proposed name (inferred, high confidence): BSRotAccumTransfInterpolator::`scalar deleting destructor'
 FUN_00a43df0_cls* FUN_00a43df0_cls::FUN_00a43df0(unsigned char acFlags)
 {
     *(volatile int*)&m_vptr = (int)&DAT_01097af4;

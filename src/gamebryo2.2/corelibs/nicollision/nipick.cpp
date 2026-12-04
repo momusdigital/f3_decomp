@@ -294,6 +294,7 @@ struct NiStreamUnreg
     static void UnregisterObjectLoader(const char*);
 };
 // @f3 0x007fbe40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiCollisionSDM::Shutdown
 // 0x007fbe40: shutdown of the collision-data stream callbacks: unregisters the loader once, clears the
 // callback pointers and frees the four callback tables.
 void __cdecl FUN_00e99260()

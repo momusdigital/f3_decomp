@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00bbdff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CTreeEngine::ParseLodInfo
 #include <string>
 #include <stdexcept>
 namespace f3m_00bbdff0 {
@@ -139,6 +140,7 @@ void f3m_00ba8140::IntList::FUN_00ba8140(const int& value)
 }   // namespace f3m_00ba8140
 
 // @f3 0x00bb21b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIndexedGeometry::CombineStrips
 #include <vector>
 #include <string.h>
 namespace f3m_00bb21b0 {

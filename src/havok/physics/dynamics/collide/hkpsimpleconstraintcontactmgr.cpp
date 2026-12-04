@@ -340,6 +340,7 @@ struct FUN_00cfccc0_class {
 
 // Forwards all six arguments to the virtual method vf44 on the m_14 subobject.
 // @f3 0x00986cb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSimpleConstraintContactMgr::toiCollisionResponseEndCallback
 struct Target86
 {
     virtual void vf00();
@@ -399,6 +400,7 @@ struct FUN_00cfccf0_class {
 };
 // Builds a ContactRecord from the two stored contacts and inputs, dispatches it via m_0c, then processes each contact whose flag at index 0x102 is set.
 // @f3 0x009868e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpReportContactMgr::removeToiImpl
 void __cdecl FUN_00988d10(void*, ContactRecord*);
 void __cdecl FUN_009882e0(void*, ContactRecord*);
 
@@ -511,6 +513,7 @@ public:
 };
 
 // @f3 0x00987260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleContactConstraintData::freeContactPoint
 struct hkpConstraintInstanceCFD2F3
 {
     char m_acUnk00[0x28];
@@ -691,6 +694,7 @@ public:
 };
 
 // @f3 0x00987380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleConstraintContactMgr::removeContactPointImpl
 struct EntityListeners1444 {
 int unk000;
 int unk004;
@@ -865,6 +869,7 @@ public:
 };
 
 // @fnv 0x00cfd450
+// Proposed name (inferred, high confidence): hkpSimpleConstraintContactMgr::Factory::Factory
 FUN_00cfd450::FUN_00cfd450(hkWorldCFD4* pkWorld)
 {
     m_pOwningWorld = pkWorld;
@@ -1494,6 +1499,7 @@ struct hkSimpleConstraintContactMgrStub
 };
 
 // @f3 0x00986f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleConstraintContactMgr::addContactPointImpl
 extern const double FUN_00dcc5a0;
 extern const double FUN_00e7d790;
 
@@ -1757,6 +1763,7 @@ struct FUN_00cfd800_mgr {
 };
 
 // @f3 0x009879c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleConstraintContactMgr::setContactPointProperties
 extern double FUN_00dcc598;
 void* FUN_00cfd800_mgr::FUN_00cfd800(const CdBodyQ& a, const CdBodyQ& b, int maxNum, ContactPropsQ* cpi)
 {
@@ -1859,6 +1866,7 @@ void __cdecl FUN_00d01850(void*, Ctx*);
 void __cdecl FUN_00d00110(Obj*, Ctx*);
 // Dispatches an event context to m0c and to two objects with m204 set; result 1 calls v8(a4[1], a9), otherwise *a8 receives the context float; returns the result.
 // @f3 0x00986e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleConstraintContactMgr::addToiImpl
 int Cls::FUN_00cfce80(int a1, int a2, int a3, int* a4, float a5, int a6, int a7, float* a8, int a9) {
     Obj* o = FUN_00cfd800(a1, a2, 7, a9);
     Obj* p = (Obj*)((unsigned)o ^ m58 ^ m5c);

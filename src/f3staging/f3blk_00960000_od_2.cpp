@@ -4,6 +4,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009604c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkRemoveTwist
 #include <math.h>
 namespace f3m_009604c0 {
 // hkRemoveTwist (Havok 5.5.0, hkaRagdoll hkaPoseMatchingUtility.cpp): a file-local function, so /O2 gives it

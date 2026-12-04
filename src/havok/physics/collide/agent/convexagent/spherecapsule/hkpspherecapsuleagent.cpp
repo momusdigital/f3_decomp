@@ -291,6 +291,7 @@ struct Group2 {
 };
 
 // @f3 0x009c80e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereCapsuleAgent::staticGetPenetrations
 extern unsigned long DAT_0116913c;
 extern const char str_00e7f2c0[];
 extern const char str_00e32798[];

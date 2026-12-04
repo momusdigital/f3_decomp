@@ -37,6 +37,7 @@ struct FUN_00e48970_struct
 };
 
 // @f3 0x00a76990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGroupFilter::disableCollisionsUsingBitfield
 void FUN_00e48970_struct::ClearMaskedBits(unsigned int auiMaskA, unsigned int auiMaskB)
 {
     int i = 0;
@@ -494,6 +495,7 @@ class GFilterE488 : public hkpGroupFilter
 
 // For each of 32 collision groups, if infoA has the bit set, OR infoB into the group mask, and if infoB has the bit set, OR infoA into it.
 // @f3 0x00a768f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGroupFilter::enableCollisionsUsingBitfield
 void GFilterE488::FUN_00e488e0(hkUint32 infoA, hkUint32 infoB) {
     for (int i = 0; i < 32; ++i) {
         hkUint32 mask = 1U << i;
@@ -553,6 +555,7 @@ class FUN_00e489b0 : public S00e489b0_A, public S00e489b0_B, public S00e489b0_C,
 };
 
 // @fnv 0x00e489b0
+// Proposed name (inferred, high confidence): hkpGroupFilter::hkpGroupFilter
 FUN_00e489b0::FUN_00e489b0()
 {
     m_iMode = 2;

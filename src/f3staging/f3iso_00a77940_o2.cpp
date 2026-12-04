@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a77940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollisionFilterList::~hkpCollisionFilterList
 struct hkBoolRet
 {
     char b;

@@ -67,6 +67,7 @@ struct FUN_00ddacd0_shell
     void __thiscall FUN_00ddacd0(ArrayPair* arrays);
 };
 // @f3 0x00a62a00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplaySerializeIStream::readGeometry
 extern "C" void __cdecl FUN_00901e90(void*,int,int);
 struct F3ArrayReader {void FUN_00a62980(void*); void FUN_00a62920(void*);};
 void __thiscall FUN_00ddacd0_shell::FUN_00ddacd0(ArrayPair* arrays)
@@ -202,6 +203,7 @@ struct hkDisplaySerializeIStream : hkIArchive
 };
 // Reads a 3-component vector (w set to 1.0f) into target->unk30 and a 4-component value that is passed to target->FUN_00cb2d90.
 // @f3 0x00a629a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplaySerializeIStream::readTransform
 struct CB2FC0Object
 {
     void FUN_00cb2d90(void* value);

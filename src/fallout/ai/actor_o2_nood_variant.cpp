@@ -277,6 +277,7 @@ struct BlendController {
     void __thiscall FUN_00c7c870();
 };
 // @f3 0x008e6d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::DoRagdollFeedback
 struct GameBlendQuat {
     __declspec(align(16)) float x; float y, z, w;
     GameBlendQuat& operator=(const GameBlendQuat& o) { x=o.x;y=o.y;z=o.z;w=o.w;return *this; }
@@ -1005,6 +1006,7 @@ struct SceneOwner {
 };
 
 // @f3 0x008e7d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::Init
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long);
 extern unsigned long DAT_010f3170;
 extern const void* DAT_00e32a2c[];
@@ -2342,6 +2344,7 @@ struct C74QsTransform {
 extern float DAT_01267c20;
 
 // @f3 0x008db970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NI2HK
 struct FUN_00837260_quat
 {
     float m_fVectorX;
@@ -2805,6 +2808,7 @@ __forceinline void EntryArray::resize(int size) {
     count=size;
 }
 // @f3 0x008e48b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::InitFootIK
 extern void* (__stdcall* const DAT_00d9b080)(unsigned int);
 extern int (__stdcall* const DAT_00d9b084)(unsigned int, void*);
 struct __declspec(align(16)) EntryScratch {
@@ -3616,6 +3620,7 @@ public:
     void FUN_00c7e9a0(NodeArg*,void*);
 };
 // @f3 0x008e83f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::bhkRagdollController
 inline void Zero83(__m128& v) { v.m128_f32[3]=0.0f; v.m128_f32[2]=0.0f; v.m128_f32[1]=0.0f; v.m128_f32[0]=0.0f; }
 inline void Identity83(__m128& v) { v.m128_f32[0]=0.0f; v.m128_f32[1]=0.0f; v.m128_f32[2]=0.0f; v.m128_f32[3]=1.0f; }
 inline void Ones83(__m128& v) { v.m128_f32[0]=1.0f; v.m128_f32[1]=1.0f; v.m128_f32[2]=1.0f; v.m128_f32[3]=1.0f; }

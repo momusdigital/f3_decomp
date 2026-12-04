@@ -86,6 +86,7 @@ struct DepthLimit
 };
 
 // @f3 0x009407f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkVersionUtil::updateToCurrentVersion
 struct FUN_00db7e70_Node
 {
     int unk00;

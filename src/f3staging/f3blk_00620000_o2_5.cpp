@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00635750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::DoGamepad
 namespace f3m_00635750 {
 namespace task1716 {
 struct TileItem
@@ -116,6 +117,7 @@ bool CharGenInputMenu::FUN_00635750(int a1, float amount)
 }   // namespace f3m_00635750
 
 // @f3 0x0062ec80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum MiscStatManager::MiscStatID>::GetHighlightTarget
 extern const char DAT_00e03f9c[],DAT_00e04758[];
 namespace f3m_0062ec80 {
 namespace Task1947 {

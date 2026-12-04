@@ -315,6 +315,7 @@ struct ViewerConstraint
     void FUN_00c8a560(BC8AD40StringArray* array);
 };
 // @f3 0x008fc920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkConstraintCinfo::GetViewerStrings
 struct C8AD40ViewerObj
 {
     virtual void slot0();
@@ -612,6 +613,7 @@ struct CAA010This
 };
 
 // @f3 0x00948000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBreakableConstraintCinfo::GetViewerStrings
 #include <intrin.h>
 extern const char DAT_00e7a8dc[],DAT_00e7a8d0[];
 char* __cdecl FUN_00847dd0(const char*,float);
@@ -664,6 +666,7 @@ void CAA010This::FUN_00caa010(CAA010Arr* array)
 
 extern const char* DAT_01268730;
 // @f3 0x004a3380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GameSettingCollection::GetViewerStrings
 extern const char DAT_00dc3b84[], DAT_00dc3b70[];
 namespace f3m_004a3380 {
 char* __cdecl FUN_00847b50(const char* name);

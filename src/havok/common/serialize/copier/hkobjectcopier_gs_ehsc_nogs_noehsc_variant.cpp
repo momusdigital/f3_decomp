@@ -506,6 +506,7 @@ static __forceinline void fixedPointerLoop(S00e03ea0_Ser*& self, char* s, S00e03
             }
 }
 // @f3 0x009b3ea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkObjectCopier::saveExtras
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
@@ -790,6 +791,7 @@ struct ZeroCopier {
     void FUN_00e03460(ZeroArchive& archive, const ZeroMember& member);
 };
 // @f3 0x009b34f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkObjectCopier::writeZero
 namespace ZeroFill {
 
 struct MemberInfo {

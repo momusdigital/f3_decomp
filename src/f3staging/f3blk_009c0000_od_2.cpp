@@ -112,6 +112,7 @@ void __cdecl FUN_009c47e0(const Body47& bodyA,const Body47& bodyB,const Input47&
 }   // namespace f3m_009c47e0
 
 // @f3 0x009d4b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageSampledHeightFieldShape::collideSpheres
 namespace f3m_009d4b00 {
 
 

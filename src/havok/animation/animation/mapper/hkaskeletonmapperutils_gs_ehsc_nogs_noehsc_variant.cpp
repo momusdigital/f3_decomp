@@ -96,6 +96,7 @@ struct hkError
 };
 extern hkError* DAT_01268360;
 // @f3 0x00964aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaSkeletonMapperUtils::lockTranslationsAutomatically
 extern const char DAT_00e7c488[];
 extern const char DAT_00e7c4ac[];
 extern const char DAT_00e7c4b8[];

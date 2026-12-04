@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x005a3a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExperiencePoints::GetExperiencePoints
 namespace f3m_005a3a70 {
 extern int DAT_00f6644c,DAT_00f66474,DAT_00f6649c,DAT_00f664c4,DAT_00f664ec;extern int __cdecl FUN_005a3980(void*,const void*,int);
 int FUN_005a3a70(unsigned choice,void* input){int result=0;switch(choice){case 0:result=FUN_005a3980(input,&DAT_00f6644c,5);break;case 1:result=FUN_005a3980(input,&DAT_00f66474,5);break;case 2:result=FUN_005a3980(input,&DAT_00f6649c,5);break;case 3:result=FUN_005a3980(input,&DAT_00f664c4,5);break;case 4:result=FUN_005a3980(input,&DAT_00f664ec,5);break;}return result;}

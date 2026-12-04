@@ -1265,6 +1265,7 @@ void FUN_00cdc9e0()
 }   // namespace f3m_00cdc9e0
 
 // @f3 0x00cdf4a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSFaceGenManager::uiMaxEGTDataSize''
 class SettingStandIn
 {
 public:
@@ -5331,6 +5332,7 @@ void __cdecl FUN_00cc8c60()
 }
 
 // @f3 0x00cd5dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConcentricLengthMaxEasy''
 #include <stdlib.h>
 namespace f3m_00cd5dc0 {
 struct Setting
@@ -7318,6 +7320,7 @@ void __cdecl FUN_00cc5360()
 }
 
 // @f3 0x00cd5e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConcentricLengthMaxHard''
 #include <stdlib.h>
 namespace f3m_00cd5e00 {
 struct Setting
@@ -7409,6 +7412,7 @@ void __cdecl FUN_00cccf80()
 }
 
 // @f3 0x00cd5c00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSweetSpotLengthMinAverage''
 class C_010732cc
 {
 public:
@@ -7573,6 +7577,7 @@ void __cdecl FUN_00cc9f80()
 }
 
 // @f3 0x00cd5c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSweetSpotLengthMinHard''
 class C0043b7f0
 {
 public:
@@ -8119,6 +8124,7 @@ void __cdecl FUN_00cce480()
 }
 
 // @f3 0x00cd5d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConcentricLengthMinVeryEasy''
 #include <stdlib.h>
 namespace f3m_00cd5d00 {
 struct Setting
@@ -9172,6 +9178,7 @@ void __cdecl FUN_00cd8e40()
 }
 
 // @f3 0x00cdf480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSFaceGenManager::uiMaxEGMDataSize''
 #include <stdlib.h>
 namespace f3m_00cdf480 {
 struct Setting
@@ -10415,6 +10422,7 @@ void __cdecl FUN_00cc1280()
 }
 
 // @f3 0x00cd5d20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConcentricLengthMinEasy''
 #include <stdlib.h>
 namespace f3m_00cd5d20 {
 struct Setting
@@ -11986,6 +11994,7 @@ void __cdecl FUN_00cd1e40()
 }
 
 // @f3 0x00cd5c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSweetSpotLengthMaxEasy''
 namespace f3m_00cd5c80 {
 class Standin_010732a8
 {
@@ -14895,6 +14904,7 @@ void __cdecl FUN_00cd40c0()
 }
 
 // @f3 0x00cd5c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSweetSpotLengthMinVeryHard''
 extern C0043b7f0 DAT_010732c0;
 extern char DAT_00df7e20[];
 namespace f3m_00cd5c40 {
@@ -16398,6 +16408,7 @@ void __cdecl FUN_00cd4960()
 }
 
 // @f3 0x00cd5e20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConcentricLengthMaxVeryHard''
 #include <stdlib.h>
 
 namespace f3m_00cd5e20 {
@@ -19280,6 +19291,7 @@ void __cdecl FUN_00cdd960()
 }
 
 // @f3 0x00cd5da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConcentricLengthMaxVeryEasy''
 #include <stdlib.h>
 
 namespace f3m_00cd5da0 {
@@ -19300,6 +19312,7 @@ void __cdecl FUN_00cd5da0()
 }
 
 // @f3 0x00cd5d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConcentricLengthMinAverage''
 #include <stdlib.h>
 
 namespace f3m_00cd5d40 {
@@ -19852,6 +19865,7 @@ void __cdecl FUN_00cc4f40()
 }
 
 // @f3 0x00cd5cc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSweetSpotLengthMaxHard''
 #include <stdlib.h>
 
 namespace f3m_00cd5cc0 {
@@ -24011,6 +24025,7 @@ void __cdecl FUN_00cc3a40()
 }
 
 // @f3 0x00cd5d60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConcentricLengthMinHard''
 #include <stdlib.h>
 
 namespace f3m_00cd5d60 {
@@ -30787,6 +30802,7 @@ void __cdecl FUN_00cc2a20()
 }
 
 // @f3 0x00cd5ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSweetSpotLengthMaxVeryHard''
 #include <stdlib.h>
 
 namespace f3m_00cd5ce0 {
@@ -30997,6 +31013,7 @@ void __cdecl FUN_00ccc260()
 }
 
 // @f3 0x00cd5de0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConcentricLengthMaxAverage''
 #include <stdlib.h>
 
 namespace f3m_00cd5de0 {
@@ -31359,6 +31376,7 @@ void __cdecl FUN_00cc0320()
 }
 
 // @f3 0x00cd5d80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConcentricLengthMinVeryHard''
 #include <stdlib.h>
 
 namespace f3m_00cd5d80 {
@@ -35103,6 +35121,7 @@ void __cdecl FUN_00cd6560()
 }
 
 // @f3 0x00cd5ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSweetSpotLengthMaxAverage''
 struct Obj_cd5ca0
 {
     int unk00;
@@ -37458,6 +37477,7 @@ void __cdecl FUN_00cc5b40()
 }
 
 // @f3 0x00cd5be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSweetSpotLengthMinEasy''
 #include <stdlib.h>
 extern SettingStandIn DAT_010732fc;
 extern const char DAT_00df7dd4[];

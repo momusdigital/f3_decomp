@@ -218,6 +218,7 @@ static __forceinline int FindEdge(EdgeArray* a, const Edge& v)
 
 // Removes edges that appear in both arrays from each, treating an edge as equal in either vertex order.
 // @f3 0x00984d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTypedBroadPhaseDispatcher::removeDuplicates
 // 0x00984d00: hkpTypedBroadPhaseDispatcher::removeDuplicates(hkArray<hkpBroadPhaseHandlePair>& newPairs,
 // hkArray<hkpBroadPhaseHandlePair>& delPairs) of Havok 5.5.0 (hkpCollide, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Removes the pairs that are in both lists from both, a pair counting as the same in either order of its handles.

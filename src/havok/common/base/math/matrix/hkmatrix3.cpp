@@ -115,6 +115,7 @@ class CMatrixOps
     unsigned char* FUN_00cd4e00(unsigned char* out, const Matrix3x4* temp, float epsilon);
 };
 // @f3 0x0091db00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCapsuleShape::Init
 class CMatrixOpsBridge
 {
   public:

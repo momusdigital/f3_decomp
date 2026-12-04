@@ -353,6 +353,7 @@ void FUN_00bc0940();
 void ClearRefObject();
 
 // @f3 0x00addd70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderManager::Reinitialize
 namespace NativeDistantLodReset {
 struct NativeRenderPool {
     void* FUN_0086b930(unsigned int size);
@@ -2405,6 +2406,7 @@ __forceinline bool IsKindOfType(NiObject* p, const NiRTTI* type)
 
 // Loads a distant LOD NIF, clones its geometry into a multi-instance buffer with instance IDs, and caches the resulting Resource under the input key.
 // @f3 0x00ad4230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DistantLODShaderProperty::GetCachedGeometry
 extern void* DAT_00db7764[];
 extern void* DAT_00e8feec[];
 struct LodResourceHeader {

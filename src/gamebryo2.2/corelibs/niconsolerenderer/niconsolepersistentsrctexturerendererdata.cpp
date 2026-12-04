@@ -248,6 +248,7 @@ struct FUN_00e8fc30_shell
 
 // Calls FUN_00e8f840, deletes this with size 0x4c when arg has bit 0 set, and returns this.
 // @fnv 0x00e8fc30
+// Proposed name (inferred, high confidence): NiUVData::`scalar deleting destructor'
 void* FUN_00e8fc30_shell::FUN_00e8fc30(int arg)
 {
     FUN_00e8f840();
@@ -269,6 +270,7 @@ struct FUN_00e90560_shell
 
 // Sets the vtable, clears DAT_0126f74c, calls FUN_00e806c0, and frees this with _delete when param1 has bit 0 set.
 // @fnv 0x00e90560
+// Proposed name (inferred, high confidence): NiDX9ErrorShader::`scalar deleting destructor'
 void* __thiscall FUN_00e90560_shell::FUN_00e90560(int aiFlags)
 {
     *(int*)this = (int)&DAT_010f0764;
@@ -381,6 +383,7 @@ struct FUN_00e8fd60_shell
 };
 
 // @fnv 0x00e8fd60
+// Proposed name (inferred, high confidence): NiDX9RenderedTextureData::NiDX9RenderedTextureData
 void* FUN_00e8fd60_shell::InitWithArgs(int aiArg1, int aiArg2, int aiArg3)
 {
     FUN_00e8a260(aiArg1, aiArg2);
@@ -908,6 +911,7 @@ struct FUN_00e91160_shell
 };
 
 // @fnv 0x00e91160
+// Proposed name (inferred, high confidence): NiDX9RenderState::`scalar deleting destructor'
 void* __thiscall FUN_00e91160_shell::FUN_00e91160(int aiFlags)
 {
     m_p = &DAT_010f088c;
@@ -969,6 +973,7 @@ struct FUN_00e91750_shell
 };
 // Sets m_pvt to DAT_010f099c, calls FUN_00a98240, and if flags has bit 1 set, deletes this with size 0x94; returns this.
 // @fnv 0x00e91750
+// Proposed name (inferred, high confidence): NiDX9PersistentSrcTextureRendererData::`scalar deleting destructor'
 void* __thiscall FUN_00e91750_shell::FUN_00e91750(int flags)
 {
     m_pvt = &DAT_010f099c;
@@ -1247,6 +1252,7 @@ struct Host00
     void* __thiscall FUN_00e8fdc0(unsigned int);
 };
 // @fnv 0x00e8fdc0
+// Proposed name (inferred, high confidence): NiDX9RenderedTextureData::`scalar deleting destructor'
 void* __thiscall Host00::FUN_00e8fdc0(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_010f02fc;
@@ -2132,6 +2138,7 @@ extern int DAT_010f0764;
 extern void* __cdecl FUN_00a5b690(const char* s);
 
 // @fnv 0x00e909e0
+// Proposed name (inferred, high confidence): NiDX9ErrorShader::NiDX9ErrorShader
 FUN_00e909e0_cls* FUN_00e909e0_cls::FUN_00e909e0()
 {
     FUN_00e818a0();
@@ -5804,6 +5811,7 @@ struct OwnerProxy
 };
 // Creates a D3D texture and optional render target from source dimensions and format, storing the result in texture and surface.
 // @f3 0x00889fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDX9RenderedTextureData::CreateSurf
 D3DMULTISAMPLE_TYPE FUN_008827c0(int);
 
 PixelProxy* OwnerProxy::FUN_00e8fe10(TextureProxy* source, int multisample)
@@ -7660,6 +7668,7 @@ static bool FnvIsPowerOfTwo(unsigned value)
 
 // Creates an FnvOutput for a source and device, resolving pixel data and texture resources while handling failures and reference counting.
 // @f3 0x0087bfe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiXenonSourceTextureData::Create
 FnvOutput* __cdecl FUN_0088a3a0(FnvSource*, FnvDevice*);
 FnvResourceManager* __cdecl FUN_00840c30();
 void __cdecl FUN_00c24b70(void*, int);

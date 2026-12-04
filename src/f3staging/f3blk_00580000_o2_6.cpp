@@ -17,6 +17,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00586fa0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSFaceGenAnimationData::SetMoodExpression
 namespace f3m_00586fa0 {
 namespace Task1723 {
 struct Heap { void* FUN_0086b930(unsigned int); }; extern Heap DAT_01090a78;

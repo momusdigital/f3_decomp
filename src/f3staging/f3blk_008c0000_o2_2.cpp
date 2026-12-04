@@ -36,6 +36,7 @@ void FUN_008d2f50(const hkVariant& source,const hkVariant& destination) {
 }   // namespace f3m_008d2ea0
 
 // @f3 0x008d3290 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQuaternion::setMul
 namespace f3m_008d3290 {
 struct __declspec(align(16)) QhkVec4 {
     float x, y, z, w;

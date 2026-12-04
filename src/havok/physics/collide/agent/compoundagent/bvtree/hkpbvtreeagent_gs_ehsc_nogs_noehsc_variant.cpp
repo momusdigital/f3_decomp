@@ -1153,6 +1153,7 @@ template <class E> struct SolMerge
     }
 };
 // @f3 0x009b8230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeAgent::prepareCollisionPartners
 // 0x009b8230: Havok 5.5.0 hkpBvTreeAgent::prepareCollisionPartners (hkpCollide.lib, hkpBvTreeAgent.obj).
 // The classes and inline definitions in namespace hk_009b8230 are the SDK's own, cut down to what this function uses;
 // hkpAgentDispatchUtil, hkAgentDispatchUtilHelper and the body are written from the SDK's unoptimized library object.

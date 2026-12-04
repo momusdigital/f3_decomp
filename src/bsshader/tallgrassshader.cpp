@@ -1809,6 +1809,7 @@ inline GrassMacro* FindGrassMacroEnd(GrassShaderDescriptor* desc)
 }
 // Builds vertex and pixel shader entries from descriptors, choosing profiles and binary names using global flags.
 // @f3 0x00b2d190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TallGrassShader::LoadShaders
 struct GrassScopeCurrent {
  GrassThreadMemory* thread;
  int previous;

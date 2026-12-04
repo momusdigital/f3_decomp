@@ -48,6 +48,7 @@ class FUN_00eae720 : public SpawnedBase
 
 // Initializes the object's fields: stores d and a, b, c, computes 1/b, and sets several float fields to g_fltDefault.
 // @fnv 0x00eae720
+// Proposed name (inferred, high confidence): NiIntersector::NiIntersector
 FUN_00eae720::FUN_00eae720(float a, float b, float c, int d)
 {
     float fDefault = g_fltDefault;

@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009b8ba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeAgent::processCollision
 namespace f3m_009b8ba0 {
 // 0x009b8ba0: bounding-volume-tree agent, process collision (x87 build of the physics library).
 // Fresh port of the FNV twin's structure with scalar (FPU) vector helpers and the older array/memory layer.
@@ -1385,6 +1386,7 @@ void FUN_009a4830_caller()
 }   // namespace f3m_009a4830
 
 // @f3 0x009bede0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListAgent::processCollision
 extern unsigned long DAT_010f3170;
 namespace f3m_009bede0 {
 namespace c_009bede0 {
@@ -1640,6 +1642,7 @@ void ListAgent::FUN_009bede0(const CdBody& bodyA, const CdBody& bodyB, const Pro
 }   // namespace f3m_009bede0
 
 // @f3 0x009a3110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplayCapsule::buildGeometry
 #include <math.h>
 namespace f3m_009a3110 {
 // 0x009a3110: display capsule, build geometry (x87 build of the visualisation library).
@@ -3547,6 +3550,7 @@ int __cdecl FUN_009aa3e0(const SolverInfo& solverInfo, const StepInfo& info, con
 }   // namespace f3m_009aa3e0
 
 // @f3 0x009b5ea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeStreamAgent::processCollision
 // 0x009b5ea0: hkpBvTreeStreamAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const
 // hkpProcessCollisionInput& input, hkpProcessCollisionOutput& output) of Havok 5.5.0 (hkpCollide,
 // hkpBvTreeStreamAgent.cpp; compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-): the bounding-volume-tree stream agent's
@@ -5204,6 +5208,7 @@ void hkpBvTreeStreamAgent::FUN_009b5ea0(const hkpCdBody& bodyA, const hkpCdBody&
 }  // namespace f3m_009b5ea0
 
 // @f3 0x009a4d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSimplexSolverSolve2d
 #include <math.h>
 namespace f3m_009a4d00 {
 namespace f3m_009a4d00 {
@@ -5642,6 +5647,7 @@ void f3m_009a4d00_call( hkSimplexSolverInfo& info, const hkpSurfaceConstraintInf
 }   // namespace f3m_009a4d00
 
 // @f3 0x009a0160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTriangleShape::weldContactPointImpl
 // 0x009a0160: Havok 5.5.0 hkpTriangleShape::weldContactPointImpl (hkpCollide.lib, hkpTriangleShape.obj).
 // Written from the SDK's hybrid records on the SDK's own FPU inline definitions; the unmodified source gives the
 // release library's 2141 bytes (hkcheck MATCH). The game's copy differs from that SDK build in one statement:
@@ -6325,6 +6331,7 @@ RETURN_ACCEPT_CONTACT_POINT_MODIFIED:
 }
 
 // @f3 0x009bbf40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpHeightFieldAgent::processCollision
 // FUN_009bbf40 = Havok 5.5.0 hkpHeightFieldAgent::processCollision (hkpCollide.lib, hkpHeightFieldAgent.obj).
 // Body reconstructed from the hybrid library object's debug records on the SDK's own inline bodies; cut with hktrim.py.
 // The member is renamed FUN_009bbf40 (the pack symbol) inside namespace f3m_009bbf40.

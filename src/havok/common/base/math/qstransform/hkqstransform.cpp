@@ -91,6 +91,7 @@ class FUN_00ce50b0_cls
 };
 
 // @f3 0x00964420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkQsTransform::copyToTransformNoScale
 void FUN_00ce50b0_cls::FUN_00ce50b0(CB2FC0Object* target)
 {
     Matrix* self = (Matrix*)this;

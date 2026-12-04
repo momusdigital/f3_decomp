@@ -120,6 +120,7 @@ struct WorkerS694a0
     void __thiscall FUN_00a694e0(NiAVObject* object);
 };
 // @f3 0x008338f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiCullingProcess::DoCulling
 struct Bound8338
 {
     float m_kCenter[3];

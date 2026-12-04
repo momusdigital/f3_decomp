@@ -295,6 +295,7 @@ class FUN_00b4ea20_cls
 };
 
 // @f3 0x00ad32f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFadeNode::UpdateSelectedDownwardPass
 extern unsigned char DAT_01067af0;
 extern int DAT_01091f04;
 void __cdecl FUN_00424d50(int* apFlag, FUN_00b4ea20_child* apChild);
@@ -738,6 +739,7 @@ struct Pt3
 
 // Checks whether the camera is within the node's fade distance, adjusted by a per-state factor, and returns true if the scaled distance is below the fade limit.
 // @f3 0x00ad2960 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSFadeNode::ShouldUpdate
 extern float DAT_01067b00;
 extern float DAT_01067b2c;
 

@@ -407,6 +407,7 @@ struct FUN_00a27430_T : Base_00a26eb0 {
     void FUN_00a27430(NiStream& stream);
 };
 // @fnv 0x00a27430
+// Proposed name (inferred, high confidence): NiBoxBV::LoadBinary
 void FUN_00a27430_T::FUN_00a27430(NiStream& stream)
 {
     Base_00a26eb0::AccumulateAnimSink(stream);
@@ -534,6 +535,7 @@ struct FUN_00a2e790_StandIn : public NiTFixedStringMap_NiAVObject___ {
 };
 
 // @fnv 0x00a2e790
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<TESObjectREFR *,bool> >,TESObjectREFR *,bool>::`scalar deleting destructor'
 void* FUN_00a2e790_StandIn::DestroyFixedStringMap(unsigned char deleting)
 {
     *(void**)this = (void*)&DAT_01096114;

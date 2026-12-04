@@ -94,6 +94,7 @@ struct GridCell {
 };
 
 // @f3 0x00a52f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppObbVirtualMachine::queryAabb
 void GridCell::FUN_00dd1da0(GridSource* a1, GridBounds* a2, int a3) {
     m30 = a1;
     m00 = a3;

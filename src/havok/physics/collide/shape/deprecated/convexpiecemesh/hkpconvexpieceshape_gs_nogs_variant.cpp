@@ -156,6 +156,7 @@ struct FNV_Owner
 };
 
 // @f3 0x00a97bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexPieceShape::getSupportingVertexImpl
 struct NativeSupportResult16
 {
     virtual void v00();

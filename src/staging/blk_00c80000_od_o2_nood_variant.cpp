@@ -805,6 +805,7 @@ class MemoryManager
 extern MemoryManager g_memoryManager;
 
 // @f3 0x009152c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendController::GetViewerStrings
 extern "C" char* __cdecl FUN_00847b50(const char*);
 extern "C" char* __cdecl FUN_00847d80(const char*, unsigned);
 struct ExactBaseCall : BaseCall { void FUN_00838420(StrArr*); };
@@ -1881,6 +1882,7 @@ __forceinline unsigned char DynamicValue(const int& m)
     return FUN_00c8cce0(const_cast<int*>(&m));
 }
 // @f3 0x008fa8d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): WeaponObject::Constrain
 #include <math.h>
 struct __declspec(align(16)) hkVector4f
 {
@@ -2476,6 +2478,7 @@ union KeyVectorStorage
     hkVector4 vector;
 };
 // @f3 0x009158c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendController::DoKnockDown
 class NativeRTTI;
 struct KnockDownNode;
 union KeyVectorStorage;

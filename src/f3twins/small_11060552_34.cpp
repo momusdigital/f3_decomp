@@ -5,6 +5,7 @@
 struct P_008e3050 { void FUN_008e3050(int); };
 extern P_008e3050 DAT_01090a78;
 
+// Proposed name (inferred, medium confidence): BSSimpleArray<bhkRagdollController::BoneTransf,1024>::_Allocate
 void __stdcall FUN_008e3050(int n)
 {
     DAT_01090a78.FUN_008e3050(n * 56);

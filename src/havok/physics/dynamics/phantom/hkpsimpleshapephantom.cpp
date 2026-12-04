@@ -289,6 +289,7 @@ class hkpSimpleShapePhantomD1F5 : public FUN_00ca9520_class
 };
 
 // @f3 0x0099e780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleShapePhantom::removeOverlappingCollidable
 void hkpSimpleShapePhantomD1F5::FUN_00d1f5a0(hkpCollidableD1F5* pkCollidable) throw()
 {
     char* self = reinterpret_cast<char*>(this);
@@ -1547,6 +1548,7 @@ struct FUN_00d1f520_Phantom : public hkpSimpleShapePhantom
 };
 // Iterates collision details and calls the dispatcher's agent2 penetration query function, breaking early when the collector reports a hit distance.
 // @f3 0x0099e870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleShapePhantom::getPenetrations
 void FUN_00d1f520_Phantom::QueryPenetrations(FUN_00d1f520_Collector& collector, const FUN_00d1f520_Input* input)
 {
     if (!input)

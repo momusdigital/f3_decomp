@@ -193,318 +193,371 @@ extern const char DAT_00ea9024;
 extern S_00430ff0 DAT_01179414;
 void __cdecl FUN_00d9a360(void);
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fAlphReduce''
 void FUN_00c85d50()
 {
     DAT_0106cbc4.FUN_00430ff0(&DAT_00db90cc, 1.0f);
     atexit(FUN_00d86cb0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fAnimationMult''
 void FUN_00c8a610()
 {
     DAT_0106de60.FUN_00430ff0(&DAT_00dbe5e8, 1.0f);
     atexit(FUN_00d87740);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniSISpecularMult''
 void FUN_00c8ca80()
 {
     DAT_0106f838.FUN_00430ff0(&DAT_00dc1c28, 1.0f);
     atexit(FUN_00d87fe0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniSIEmmisiveMult''
 void FUN_00c8cab0()
 {
     DAT_0106fba4.FUN_00430ff0(&DAT_00dc1c44, 1.0f);
     atexit(FUN_00d87ff0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fSunlightDimmer''
 void FUN_00c8cc50()
 {
     DAT_0106f698.FUN_00430ff0(&DAT_00dc1d88, 1.0f);
     atexit(FUN_00d880a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniSISpecularMultHDR''
 void FUN_00c8cdd0()
 {
     DAT_0106f978.FUN_00430ff0(&DAT_00dc1ea0, 1.0f);
     atexit(FUN_00d88120);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniSIEmmisiveMultHDR''
 void FUN_00c8ce00()
 {
     DAT_0106f9c0.FUN_00430ff0(&DAT_00dc1ec0, 1.0f);
     atexit(FUN_00d88130);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fEmissiveHDRMult''
 void FUN_00c8ce90()
 {
     DAT_0106fbb0.FUN_00430ff0(&DAT_00dc1f24, 1.0f);
     atexit(FUN_00d88160);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fUpperLUMClamp''
 void FUN_00c8cf20()
 {
     DAT_0106fbf0.FUN_00430ff0(&DAT_00dc1f7c, 1.0f);
     atexit(FUN_00d88190);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fEmissiveHDRMultInterior''
 void FUN_00c8d060()
 {
     DAT_0106fa78.FUN_00430ff0(&DAT_00dc207c, 1.0f);
     atexit(FUN_00d88200);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fUpperLUMClampInterior''
 void FUN_00c8d090()
 {
     DAT_0106f670.FUN_00430ff0(&DAT_00dc20a4, 1.0f);
     atexit(FUN_00d88210);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fTargetLUMInterior''
 void FUN_00c8d0c0()
 {
     DAT_0106f8e8.FUN_00430ff0(&DAT_00dc20cc, 1.0f);
     atexit(FUN_00d88220);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fGamma''
 void FUN_00c8d840()
 {
     DAT_0106f6d0.FUN_004913e0(&DAT_00dc2628, 1.0f);
     atexit(FUN_00d88460);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fShadowFadeTime''
 void FUN_00c8d8b0()
 {
     DAT_0106f880.FUN_00430ff0(&DAT_00dc2674, 1.0f);
     atexit(FUN_00d88490);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ATTENUATION_SETTINGS::fLinearRadiusMult''
 void FUN_00c95570()
 {
     DAT_010706f8.FUN_00430ff0(&DAT_00dc8438, 1.0f);
     atexit(FUN_00d89a30);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ATTENUATION_SETTINGS::fQuadraticRadiusMult''
 void FUN_00c955a0()
 {
     DAT_010707a4.FUN_00430ff0(&DAT_00dc845c, 1.0f);
     atexit(FUN_00d89a40);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::fGetUpTime''
 void FUN_00c9d2b0()
 {
     DAT_01072c5c.FUN_00575370(&DAT_00de7730, 1.0f);
     atexit(FUN_00d8a3f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fPopUpBackgroundOpacity''
 void FUN_00ccab20()
 {
     DAT_010732d8.FUN_00430ff0(&DAT_00df4098, 1.0f);
     atexit(FUN_00d90ac0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSTreeManager::fTreeLODExponent''
 void FUN_00cdfed0()
 {
     DAT_01073c50.FUN_00430ff0(&DAT_00dfcb44, 1.0f);
     atexit(FUN_00d949b0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSTreeManager::fCanopyShadowGrassMult''
 void FUN_00ce0040()
 {
     DAT_01073cc8.FUN_00430ff0(&DAT_00dfcc34, 1.0f);
     atexit(FUN_00d94a30);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fObstacleUpdateDeltaWhenMoving''
 void FUN_00ce4bf0()
 {
     DAT_010746cc.FUN_00430ff0(&DAT_00e01da0, 1.0f);
     atexit(FUN_00d95300);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHudOpacity''
 void FUN_00ce80d0()
 {
     DAT_01076354.FUN_004913e0(&DAT_00e05ec4, 1.0f);
     atexit(FUN_00d95b20);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fObjectLODMin''
 void FUN_00ce9c30()
 {
     DAT_010770f0.FUN_00430ff0(&DAT_00e08354, 1.0f);
     atexit(FUN_00d95f90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fItemLODMin''
 void FUN_00ce9cc0()
 {
     DAT_01077178.FUN_00430ff0(&DAT_00e08394, 1.0f);
     atexit(FUN_00d95fc0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fBlurIntensityPipboy''
 void FUN_00ceab10()
 {
     DAT_01077618.FUN_00430ff0(&DAT_00e08f3c, 1.0f);
     atexit(FUN_00d96320);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fScreenLightPulseModifier''
 void FUN_00ceb140()
 {
     DAT_010777c8.FUN_00430ff0(&DAT_00e09398, 1.0f);
     atexit(FUN_00d964a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultDistortHorizontalScale''
 void FUN_00ceb2c0()
 {
     DAT_0107778c.FUN_00430ff0(&DAT_00e094c0, 1.0f);
     atexit(FUN_00d96520);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fTermScreenLightColorR''
 void FUN_00ceb7c0()
 {
     DAT_01077910.FUN_00430ff0(&DAT_00e0986c, 1.0f);
     atexit(FUN_00d96660);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fTermScreenLightColorG''
 void FUN_00ceb7f0()
 {
     DAT_0107796c.FUN_00430ff0(&DAT_00e09890, 1.0f);
     atexit(FUN_00d96670);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fTermScreenLightColorB''
 void FUN_00ceb820()
 {
     DAT_01077900.FUN_00430ff0(&DAT_00e098b4, 1.0f);
     atexit(FUN_00d96680);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSDistortHorizontalScale''
 void FUN_00cebad0()
 {
     DAT_01077a8c.FUN_00430ff0(&DAT_00e099cc, 1.0f);
     atexit(FUN_00d966d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'FalloutAudio::fRegionLoopFadeOutTime''
 void FUN_00cf17d0()
 {
     DAT_0107906c.FUN_00430ff0(&DAT_00e0c6cc, 1.0f);
     atexit(FUN_00d96850);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutObjectMultComplex''
 void FUN_00cf4b10()
 {
     DAT_0107a2c8.FUN_00430ff0(&DAT_00e11b10, 1.0f);
     atexit(FUN_00d97200);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutItemMultComplex''
 void FUN_00cf4b40()
 {
     DAT_0107a1c0.FUN_00430ff0(&DAT_00e11b34, 1.0f);
     atexit(FUN_00d97210);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutActorMultComplex''
 void FUN_00cf4b70()
 {
     DAT_0107a40c.FUN_00430ff0(&DAT_00e11b54, 1.0f);
     atexit(FUN_00d97220);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutObjectMultCity''
 void FUN_00cf4ba0()
 {
     DAT_0107a314.FUN_00430ff0(&DAT_00e11b74, 1.0f);
     atexit(FUN_00d97230);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutItemMultCity''
 void FUN_00cf4bd0()
 {
     DAT_0107a4c8.FUN_00430ff0(&DAT_00e11b94, 1.0f);
     atexit(FUN_00d97240);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutActorMultCity''
 void FUN_00cf4c00()
 {
     DAT_0107a418.FUN_00430ff0(&DAT_00e11bb0, 1.0f);
     atexit(FUN_00d97250);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutObjectMultInterior''
 void FUN_00cf4c30()
 {
     DAT_0107a144.FUN_00430ff0(&DAT_00e11bd0, 1.0f);
     atexit(FUN_00d97260);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutItemMultInterior''
 void FUN_00cf4c60()
 {
     DAT_0107a450.FUN_00430ff0(&DAT_00e11bf4, 1.0f);
     atexit(FUN_00d97270);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutActorMultInterior''
 void FUN_00cf4c90()
 {
     DAT_0107a35c.FUN_00430ff0(&DAT_00e11c14, 1.0f);
     atexit(FUN_00d97280);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMinBloodDamage''
 void FUN_00cf5ff0()
 {
     DAT_0107ad38.FUN_00430ff0(&DAT_00e13484, 1.0f);
     atexit(FUN_00d97610);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fUpdateDelaySecondsMin''
 void FUN_00cf6190()
 {
     DAT_0107add8.FUN_00430ff0(&DAT_00e135e0, 1.0f);
     atexit(FUN_00d976d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fQuadrupedPitchMult''
 void FUN_00cf88e0()
 {
     DAT_0107b850.FUN_00430ff0(&DAT_00e17d3c, 1.0f);
     atexit(FUN_00d97930);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fCameraCasterPlayerSize''
 void FUN_00cf8c30()
 {
     DAT_0107bc48.FUN_00430ff0(&DAT_00e18a8c, 1.0f);
     atexit(FUN_00d97a20);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fUFOCamSpeedMult''
 void FUN_00cf8c60()
 {
     DAT_0107bb90.FUN_00430ff0(&DAT_00e18aac, 1.0f);
     atexit(FUN_00d97a30);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMaxAnalogRunSpeed''
 void FUN_00cf8da0()
 {
     DAT_0107bba0.FUN_00430ff0(&DAT_00e18b84, 1.0f);
     atexit(FUN_00d97aa0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fJoystickMoveFBMult''
 void FUN_00cf8e80()
 {
     DAT_0107bda0.FUN_00430ff0(&DAT_00e18c40, 1.0f);
     atexit(FUN_00d97b00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fJoystickMoveLRMult''
 void FUN_00cf8eb0()
 {
     DAT_0107bb08.FUN_00430ff0(&DAT_00e18c60, 1.0f);
     atexit(FUN_00d97b10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLowPerfNPCTargetLOSTimer''
 void FUN_00cfadf0()
 {
     DAT_0108caac.FUN_00430ff0(&DAT_00e1afa0, 1.0f);
     atexit(FUN_00d97ea0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'VATS::fVatsLightColorR''
 void FUN_00cfc820()
 {
     DAT_0108d038.FUN_00430ff0(&DAT_00e1cf28, 1.0f);
     atexit(FUN_00d97ff0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'VATS::fVatsLightColorG''
 void FUN_00cfc850()
 {
     DAT_0108d0e4.FUN_00430ff0(&DAT_00e1cf40, 1.0f);
     atexit(FUN_00d98000);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'VATS::fVatsLightColorB''
 void FUN_00cfc880()
 {
     DAT_0108d0f4.FUN_00430ff0(&DAT_00e1cf58, 1.0f);

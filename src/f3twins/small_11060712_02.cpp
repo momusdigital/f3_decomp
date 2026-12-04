@@ -120,6 +120,7 @@ struct L_00b0f980 { unsigned short m_item; L_00b0f980* m_pkNext; void FUN_00b0f4
 struct M_00b0f980 { bool FUN_00bea7b0(unsigned int uiKey, unsigned int& ruiValue) const; };
 struct C_00b0f980 { int unk00, unk04, unk08; M_00b0f980 m_kPassMap; int unk10, unk14, unk18, unk1C; unsigned int m_uiCurrentFirstPass; unsigned int m_uiCurrentLastPass; int unk28; L_00b0f980 m_kActivePassIndexList; bool FUN_00b0e710(unsigned int uiValue, int iSubBucketIndex); bool FUN_00b0f980(unsigned int& ruiPass, int iSubBucketIndex); };
 
+// Proposed name (inferred, high confidence): BSBatchRenderer::PrepareNextRenderPass_SetNextPass
 bool C_00b0f980::FUN_00b0f980(unsigned int& ruiPass, int iSubBucketIndex)
 {
     L_00b0f980* pkList = &m_kActivePassIndexList;
@@ -151,6 +152,7 @@ struct E_00b445f0 { int unk00; short unk04; unsigned char unk06; };
 struct L_00b445f0 { int unk00; E_00b445f0** m_pData; int unk08; int unk0C; int m_uiItemCount; void FUN_00b2c0b0(int, int, bool, int, int, int, int, int); };
 struct C_00b445f0 { char pad[0x3c]; L_00b445f0* m_pPassList; void FUN_00b2b740(int); L_00b445f0* FUN_00b445f0(int, int, int, int, int, int); };
 
+// Proposed name (inferred, high confidence): BoltShaderProperty::GetRenderPasses
 L_00b445f0* C_00b445f0::FUN_00b445f0(int geom, int, int, int, int, int)
 {
     FUN_00b2b740(1);
@@ -173,6 +175,7 @@ extern P_00b5a000 DAT_00f725a4;
 extern const P_00b5a000 DAT_00f725b0;
 struct C_00b5a000 { int unk[0x23]; P_00b5a000 position; void FUN_0083a590(const P_00b5a000& position, const P_00b5a000& direction); void FUN_00b5a000(unsigned int face); };
 
+// Proposed name (inferred, high confidence): BSCubeMapCamera::SetupTransformation
 void C_00b5a000::FUN_00b5a000(unsigned int face)
 {
     P_00b5a000 direction0, position0, direction1, position1, position2;
@@ -264,6 +267,7 @@ extern G00404db0* DAT_0106cdcc;
 struct B00404db0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(int); int f04; unsigned flags; int f0c; char pad10[0x48]; void FUN_00454480(B00404db0*); bool Flag14() const { return (flags >> 14) & 1; } bool GetBit(int n) const { return (flags >> n) & 1; } char FlagB() const { return (char)((flags >> 14) & 1); } };
 struct D00404db0 : B00404db0 { int f58; float f5c; int f60; int f64; int f68; char pad6c[4]; int f70; float f74; int f78; int f7c; int f80; int f84; int f88; int f8c; float f90; float f94; int f98; int f9c; int fa0; void FUN_00404c50(int*); void FUN_00404db0(B00404db0* src); };
 
+// Proposed name (inferred, high confidence): EffectSetting::Copy
 void D00404db0::FUN_00404db0(B00404db0* src)
 {
     D00404db0* d = dynamic_cast<D00404db0*>(src);

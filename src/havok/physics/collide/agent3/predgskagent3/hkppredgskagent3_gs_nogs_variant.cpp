@@ -364,6 +364,7 @@ struct SeparatingNormal
 };
 
 // @f3 0x009cc140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPredGskAgent3::sepNormal
 struct FNV_Shape13
 {
     virtual void s00();

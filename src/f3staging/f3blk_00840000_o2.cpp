@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008534e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiSwitchNode::DetachChildAt
 namespace f3m_008534e0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -129,6 +130,7 @@ void FUN_008534e0_shell::FUN_008534e0(unsigned int uiIndex, FUN_008534e0_Ptr& sp
 }   // namespace f3m_008534e0
 
 // @f3 0x00846060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTriShapeData::`scalar deleting destructor'
 void __cdecl FUN_0089e890(void* pointer);
 void __cdecl FUN_0089ec10(void* pointer, unsigned int bytes);
 struct Heap846060 { void FUN_0086ba60(void* pointer); };
@@ -167,6 +169,7 @@ Owner846060* Owner846060::FUN_00846060(unsigned int flags) {
 }
 
 // @f3 0x008557a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTriBasedGeomData::NiTriBasedGeomData
 namespace f3m_008557a0 {
 struct Base8557a0 { virtual ~Base8557a0(); virtual void v4(); int pad[15]; Base8557a0(); };
 struct FUN_008557a0 : Base8557a0 { unsigned short value; virtual ~FUN_008557a0(); FUN_008557a0(); };
@@ -206,6 +209,7 @@ unsigned int* __cdecl FUN_0085e250() {
 }   // namespace f3m_0085e250
 
 // @f3 0x00848ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBillboardNode::OnVisible
 namespace f3m_00848ed0 {
 struct P848ed0 { char pad[0xc]; int f; };
 struct O848ed0 { void FUN_00848700(int v); void FUN_0082d9f0(P848ed0* p); void FUN_00848ed0(P848ed0* p); };
@@ -737,6 +741,7 @@ void __cdecl FUN_008448e0(unsigned int uiWidth, unsigned int uiHeight, unsigned 
 }   // namespace f3m_008448e0
 
 // @f3 0x00845fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTriShapeData::~NiTriShapeData
 namespace f3m_00845fe0 {
 struct Owned845fe0 {
     void FUN_00846030();
@@ -829,6 +834,7 @@ namespace Task85bd{struct Owner;extern int DAT_00e251cc,DAT_00db7764;extern void
 }   // namespace f3m_0085bd60
 
 // @f3 0x00845ee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTriShapeData::IsEqual
 #include <string.h>
 namespace f3m_00845ee0 {
 struct ComparedBuffer {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; unsigned count;unsigned short* data;bool FUN_008557e0(ComparedBuffer*);bool FUN_00845ee0(ComparedBuffer*);};
@@ -843,6 +849,7 @@ void O8516a0::FUN_008516a0(int a,int b,int c,float d) { c8=a; cc=b; d0=c; d4=d; 
 }   // namespace f3m_008516a0
 
 // @f3 0x00845700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDevImageConverter::~NiDevImageConverter
 extern int DAT_00e232cc;
 namespace f3m_00845700 {
 namespace w845700 {
@@ -859,6 +866,7 @@ void Owner::FUN_00845700() { table=&DAT_00e232cc; while(list.count) { Item* item
 }   // namespace f3m_00845700
 
 // @f3 0x0084d0b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiSkinPartition::Partition::IsEqual
 #include <string.h>
 namespace f3m_0084d0b0 {
 
@@ -989,6 +997,7 @@ FUN_0085be90_obj* FUN_0085be90_obj::FUN_0085be90(unsigned int flags)
 }   // namespace f3m_0085be90
 
 // @f3 0x008557c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTriBasedGeomData::~NiTriBasedGeomData
 extern void* DAT_00e24c1c[];
 namespace f3m_008557c0 {
 struct CleanupObject8557c0 {
@@ -1000,6 +1009,7 @@ void CleanupObject8557c0::FUN_008557c0(){table=DAT_00e24c1c;FUN_00831f90();}
 }   // namespace f3m_008557c0
 
 // @f3 0x0084a740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiCollisionObject::~NiCollisionObject
 extern int FUN_00e23964;
 namespace f3m_0084a740 {
 namespace Dtor_0084a740
@@ -1020,6 +1030,7 @@ void Owner::FUN_0084a740()
 }   // namespace f3m_0084a740
 
 // @f3 0x008553d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTriBasedGeom::~NiTriBasedGeom
 extern int FUN_00e24a5c;
 namespace f3m_008553d0 {
 namespace Dtor_008553d0
@@ -1040,6 +1051,7 @@ void Owner::FUN_008553d0()
 }   // namespace f3m_008553d0
 
 // @f3 0x00851a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSegmentedTriShape::RenderImmediate
 namespace f3m_00851a60 {
 struct Object851a60
 {
@@ -1057,6 +1069,7 @@ void Object851a60::FUN_00851a60(int arg)
 }   // namespace f3m_00851a60
 
 // @f3 0x00851a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSegmentedTriShape::OnlyRenderImmediate
 namespace f3m_00851a70 {
 struct Object851a70
 {
@@ -1074,6 +1087,7 @@ void Object851a70::FUN_00851a70(int arg)
 }   // namespace f3m_00851a70
 
 // @f3 0x00840c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiImageConverter::NiImageConverter
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 namespace f3m_00840c40 {
 extern int DAT_00db7764;
@@ -1101,6 +1115,7 @@ Obj* Obj::FUN_00840c40() {
 }
 
 // @f3 0x00840c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiImageConverter::~NiImageConverter
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 namespace f3m_00840c70 {
 extern int DAT_00db7764;

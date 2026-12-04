@@ -272,6 +272,7 @@ void Owner160::FUN_005a22f0(){if(!InterlockedDecrement(&references)&&this){FUN_0
 }   // namespace f3m_005a22f0
 
 // @f3 0x005aff50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTempEffectDebris::BSTempEffectDebris
 #include <windows.h>
 namespace f3m_005aff50 {
 
@@ -961,6 +962,7 @@ void Obj5ae7e0::FUN_005ae7e0(int a0)
 }   // namespace f3m_005ae7e0
 
 // @f3 0x005a2490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorValue::ToArrayIndex
 namespace f3m_005a2490 {
 namespace f3m_005a2490 {
 char __cdecl FUN_005a2490(int type, int value)

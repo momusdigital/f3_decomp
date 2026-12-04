@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008269d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiAVObject::PushLocalProperties
 extern long (__stdcall *DAT_00d9b06c)(volatile long*, long, long);
 struct Obj {
     virtual void Unknown00();
@@ -99,6 +100,7 @@ void Container::FUN_008269d0(Set* source, bool allocate, Set** output) {
 }
 
 // @f3 0x00829a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiVertexColorProperty::NiVertexColorProperty
 namespace f3m_00829a60 {
 struct Base829a60 { virtual ~Base829a60(); virtual void v4(); int pad[5]; Base829a60(); };
 struct FUN_00829a60 : Base829a60 { unsigned short value; virtual ~FUN_00829a60(); FUN_00829a60(); };
@@ -112,6 +114,7 @@ void __cdecl FUN_00824200() { delete f3m_00824200::DAT_0108ec74; f3m_00824200::D
 }   // namespace f3m_00824200
 
 // @f3 0x00829af0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiVertexColorProperty::CreateObject
 namespace f3m_00829af0 {
 void* __cdecl FUN_0089eb90(unsigned int n) throw();
 struct B00829af0 { virtual ~B00829af0(); virtual void v4(); int pad[5]; B00829af0() throw(); };
@@ -288,6 +291,7 @@ FUN_008340f0::FUN_008340f0(unsigned int max,unsigned int grow):Base(max,grow) {}
 }   // namespace f3m_008340f0
 
 // @f3 0x008321d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiGeometryData::LoadBinary
 #include <string.h>
 namespace Task1100 {
 struct HeapEA0 {
@@ -708,6 +712,7 @@ void GeomEA0::FUN_008321d0(StreamEA0& kStream)
 }
 
 // @f3 0x0082c870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiStream::LoadRTTI
 #include <string.h>
 namespace f3m_0082c870 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -1025,6 +1030,7 @@ bool Reader::FUN_0082c870() {
 }   // namespace f3m_0082c870
 
 // @f3 0x00827350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiAVObject::CloneProperties
 namespace f3m_00827350 {
 
 
@@ -1192,6 +1198,7 @@ void ThreadedTable::FUN_00824170(const char** key, unsigned int flags)
 }   // namespace f3m_00824170
 
 // @f3 0x0082a730 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTPointerMap<char const *,unsigned short>::DeleteItem
 #include <windows.h>
 
 struct SpinLock82a730 {
@@ -1275,6 +1282,7 @@ Owner838e30* Owner838e30::FUN_00838e30(void* source, int count) {
 }   // namespace f3m_00838e30
 
 // @f3 0x0083a9d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiCamera::ScreenSpaceBoundBound
 namespace f3m_0083a9d0 {
 class NiPoint3
 {
@@ -1527,6 +1535,7 @@ void FUN_0083ec30(int value)
 }   // namespace f3m_0083ec30
 
 // @f3 0x00839f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiCamera::~NiCamera
 extern int FUN_00e22464;
 namespace f3m_00839f80 {
 namespace Dtor_00839f80
@@ -1547,6 +1556,7 @@ void Owner::FUN_00839f80()
 }   // namespace f3m_00839f80
 
 // @f3 0x00836650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTexturingProperty::CreateClone
 namespace f3m_00836650 {
 namespace f3m_00836650 {
 void* __cdecl FUN_0089eb90(unsigned int size);

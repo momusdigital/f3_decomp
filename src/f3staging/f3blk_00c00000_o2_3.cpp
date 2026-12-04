@@ -32,6 +32,7 @@ extern "C" void __cdecl FUN_00c164f4(void)
 }   // namespace f3m_00c164f4
 
 // @f3 0x00c09dd5 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CallCatchBlock
 namespace f3m_00c09dd5 {
 namespace f3m_00c09dd5 {
 struct EHExceptionRecord {
@@ -819,6 +820,7 @@ extern "C" MbcInfo* __cdecl FUN_00c0ce55(void)
 }   // namespace f3m_00c0ce55
 
 // @f3 0x00c0c0f3 (community match, verified in this file)
+// Proposed name (inferred, high confidence): __initptd
 namespace f3m_00c0c0f3 {
 namespace f3m_00c0c0f3 {
 struct MbcInfo { long refcount; };
@@ -1426,6 +1428,7 @@ extern "C" int __cdecl FUN_00c09f71(EHExceptionRecord* pExcept, void* pRN, Handl
 }   // namespace f3m_00c09f71
 
 // @f3 0x00c05a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): fgets
 namespace f3m_00c05a70 {
 namespace f3m_00c05a70 {
 struct FILE_ { char* _ptr; int _cnt; char* _base; int _flag; int _file; int _charbuf; int _bufsiz; char* _tmpfname; };
@@ -1520,6 +1523,7 @@ done: ;
 }   // namespace f3m_00c05a70
 
 // @f3 0x00c1d533 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _alloc_osfhnd
 namespace f3m_00c1d533 {
 namespace f3m_00c1d533 {
 struct CritSect { void* debugInfo; long lockCount; long recursionCount; void* owningThread; void* lockSemaphore; unsigned long spinCount; };
@@ -1763,6 +1767,7 @@ extern "C" __declspec(noinline) int __cdecl FUN_00c05def(void)
 }   // namespace f3m_00c05def
 
 // @f3 0x00c171d7 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _XcptFilter
 namespace f3m_00c171d7 {
 namespace f3m_00c171d7 {
 typedef void (__cdecl* _PHNDLR)(int);
@@ -1886,6 +1891,7 @@ extern "C" int __cdecl FUN_00c171d7(int signum)
 }   // namespace f3m_00c171d7
 
 // @f3 0x00c0d14c (community match, verified in this file)
+// Proposed name (inferred, high confidence): _setmbcp
 namespace f3m_00c0d14c {
 namespace f3m_00c0d14c {
 struct MbcInfo {

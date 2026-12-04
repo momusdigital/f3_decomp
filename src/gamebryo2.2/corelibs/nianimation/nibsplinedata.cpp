@@ -70,6 +70,7 @@ void __fastcall FUN_00a5d3d0(void*);
 void __cdecl FUN_00aa1460(void*, unsigned int);
 
 // @fnv 0x00a52510
+// Proposed name (inferred, high confidence): NiBSplineData::`scalar deleting destructor'
 void* __fastcall FUN_00a52510(void** pThis, int, unsigned int flags)
 {
     *pThis = &DAT_01099e54;

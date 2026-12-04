@@ -916,6 +916,7 @@ void S78ed50_Mgr::FUN_0078ed50()
 }
 
 // @f3 0x007820f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::PositionPlayer
 #include <math.h>
 
 struct Vec3_78 {

@@ -641,6 +641,7 @@ struct RagdollInstance_ce24
 
 // Initializes a RagdollInstance_ce24 with the given rigid bodies, constraints, and skeleton, and returns the instance.
 // @f3 0x00962300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollInstance::hkaRagdollInstance
 extern int DAT_00e7c38c;
 void __cdecl FUN_00901e90(void* arr, int newcap, int elemSize);
 
@@ -935,6 +936,7 @@ struct FUN_00ce2510
 
 // Sets the vtable and reference count, calls FUN_00ce22c0, and assigns m_kBoneMap from the provided array.
 // @f3 0x009623a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollInstance::hkaRagdollInstance
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall *DAT_00d9b080)(unsigned long);
 struct Codex9623Memory

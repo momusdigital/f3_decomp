@@ -1948,6 +1948,7 @@ struct CollisionAgentContext
 
 // Walks the agent sectors, calling each entry's dispatcher function; for types 4, 5, 12 and 13 it first sets m_fFloatValue and zeroes the separating normal.
 // @f3 0x00a2a2d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkAgent1nMachine_InvalidateTim
 extern const float DAT_00db38b8;
 
 
@@ -2009,6 +2010,7 @@ struct Da35Stream
 
 // Iterates through Da35Stream chunks, dispatching commands via function pointers and updating float fields based on fa and fb.
 // @f3 0x00a2a3a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkAgent1nMachine_WarpTime
 void __cdecl FUN_00da35f0(Da35Stream*** container, float fa, float fb, void** holder)
 {
     Da35Stream* stream = **container;
@@ -2143,6 +2145,7 @@ __forceinline BlockPoolHeap& fullHeap()
 
 // Iterates over all agent entries in the block pool, dispatches their destroy functions, then releases the blocks and resets the array.
 // @f3 0x00a2b5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgent1nMachine_Destroy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 
@@ -2306,6 +2309,7 @@ void __cdecl FUN_00d2cc70(void*, const void*, unsigned int);
 typedef unsigned char*(__cdecl* StreamTransform)(void*, unsigned char*, unsigned char*);
 // Walks records in the BlockPoolArray blocks, copies them into new 512-byte blocks, applies the callback to some record types, and replaces the array contents.
 // @f3 0x00a2afc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgent1nMachine_VisitAllAgents
 extern "C" void* (__stdcall* DAT_00fdf044)(unsigned long);
 
 struct ThreadStreamMemory : hkThreadMemoryF3

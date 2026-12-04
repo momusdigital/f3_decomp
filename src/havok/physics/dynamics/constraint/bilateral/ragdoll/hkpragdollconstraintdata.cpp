@@ -59,6 +59,7 @@ struct FUN_00cdf1f0
 };
 
 // @f3 0x0095a640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRagdollConstraintData::~hkpRagdollConstraintData
 extern int DAT_00e7c094;
 extern int DAT_00dcc494;
 struct Ref403 {

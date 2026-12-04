@@ -45,6 +45,7 @@ struct FUN_00c8f5a0_Class
     FUN_00c8f510* GetOrCreateRigidBodyInfo(unsigned char* wasCreated);
 };
 // @f3 0x00900f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::CreateCinfo
 struct RigidBodyInfoAllocator
 {
     void* FUN_0086b930(unsigned int size);
@@ -312,6 +313,7 @@ class FUN_00c8d960_cls
 
 // Creates Havok data, swaps endianness when not in mode 1, saves list count and item link IDs, then swaps endianness back.
 // @f3 0x008ff180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::SaveBinary
 struct DataFO3
 {
     void FUN_008fe660();

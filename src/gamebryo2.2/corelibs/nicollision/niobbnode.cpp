@@ -852,6 +852,7 @@ struct RayNodeW7_Derived : RayNodeW7
 };
 
 // @f3 0x0081bb70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiOBBNode::DivideTriangles
 void RayNodeW7_Derived::FUN_00eb8dc0(const V3* vertices, int first, int last, const int* srcIndices, int* outLeft,
                                      int* outRight, int* dstIndices)
 {

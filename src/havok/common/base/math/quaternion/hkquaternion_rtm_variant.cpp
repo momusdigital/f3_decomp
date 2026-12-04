@@ -99,6 +99,7 @@ struct LFrame
     volatile float s;
 };
 // @f3 0x009240d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkQuaternion::setAxisAngle
 #include <math.h>
 
 static inline float QuatSin9240d0(float r) { return (float)sin(r); }

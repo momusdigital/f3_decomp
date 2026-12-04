@@ -781,6 +781,7 @@ struct InspectConsumer : hkReferencedObject, InspectInputBase
     virtual void FUN_00ddbae0(unsigned char command);
 };
 // @f3 0x00a638a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkInspectProcess::consumeCommand
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace f3m_00a638a0 {
 struct A63Member {

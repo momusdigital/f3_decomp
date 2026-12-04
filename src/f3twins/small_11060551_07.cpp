@@ -55,6 +55,7 @@ void* C_0085dee0::FUN_0085dee0(unsigned char f)
 }
 
 struct C_00864e90 { void* FUN_00864e90(unsigned char); };
+// Proposed name (inferred, high confidence): NiColorExtraData::`scalar deleting destructor'
 void* C_00864e90::FUN_00864e90(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e268c4;

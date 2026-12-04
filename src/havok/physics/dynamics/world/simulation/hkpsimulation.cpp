@@ -36,6 +36,7 @@ public:
 };
 
 // @f3 0x0097f150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::stepDeltaTime
 hkUint32 SimulationDerived::FUN_00cf8730(hkReal afDeltaTime)
 {
     if (!m_uiSimulationType || m_uiSimulationType == 1)
@@ -137,6 +138,7 @@ public:
 };
 
 // @f3 0x0097f210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::reCollideAfterStepFailure
 extern "C" int* DAT_010f3400;
 extern "C" const char str_00e32798[];
 extern "C" const char str_00e7d2c8[];
@@ -603,6 +605,7 @@ struct S00cf8a40_Obj {
 };
 
 // @f3 0x0097f430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::advanceTime
 extern unsigned long DAT_0126835c;
 extern const char str_00e7d2d8[];
 extern const char str_010c41f8[];
@@ -956,6 +959,7 @@ struct SimLocal : hkpSimulation {
 };
 
 // @f3 0x0097fd30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::integrate
 struct S_0097fd30_WorldCall
 {
     int FUN_00903760();
@@ -1370,6 +1374,7 @@ struct S00cf8bc0_Sim : hkpSimulation_Derived {
 };
 // If m_uiSimulationType is non-zero, returns FUN_00cf8820(); else calls step by m_fStepDeltaTime, returning 2 if DAT_01269200 is 1, otherwise 0.
 // @f3 0x0097f630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::collide
 int S00cf8bc0_Sim::FUN_00cf8bc0()
 {
     hkReal startTime;
@@ -1696,6 +1701,7 @@ struct Context {
 };
 // Copies entity bounds to a stack buffer, runs a2->main->Proc to fill two arrays, then dispatches pairs through a2->ctx64 if the allocator check passes.
 // @f3 0x009808f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::collideEntitiesBroadPhaseDiscrete
 extern TlsFn FUN_00d9b080;
 static __forceinline void eventF3(const char* tag,TlsFn get) {
  Stream* s=(Stream*)get(DAT_0126835c); TimerEvent* p=(TimerEvent*)s->pos;
@@ -2367,6 +2373,7 @@ struct Simulation {
 };
 // Advances the simulation by one time step, integrating island entities and invoking world and island callbacks.
 // @f3 0x0097f810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::integrateInternal
 // Integrates every active simulation island for one step: sets up the solver step values, applies actions,
 // steps or solves each island, and fires the post-integrate callbacks. Timer commands are written to the
 // per-thread monitor stream along the way.
@@ -3011,6 +3018,7 @@ __forceinline void done(W* w) {
  }
 }
 // @f3 0x00980db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::collideInternal
 extern char DAT_00e7d3e4[], DAT_00e7d2e4[], DAT_00e7d3cc[];
 
 struct NativeWorldCalls { void FUN_00902550(); };

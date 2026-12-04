@@ -257,6 +257,7 @@ struct S_00e06aa0
 };
 // If the item is not flagged and this object is enabled, frees the item's two pointers through the pool and nulls them.
 // @f3 0x00a86210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppDefaultAssembler::releaseNode
 struct R2_Obj
 {
     int unk00;
@@ -2546,6 +2547,7 @@ struct FUN_00e07b90_vector
 };
 // Stores the minimum corner of bounds into result and sets result->w to a scale factor derived from the largest axis extent.
 // @f3 0x00a87650 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMoppDefaultAssembler::getScaleInfo
 static __forceinline void SetVecF3(FUN_00e07b90_vector* v, float x, float y, float z, float w)
 {
     v->x = x;
@@ -3498,6 +3500,7 @@ struct CodeCopySource : FUN_00e065f0
 
 // Writes converter-produced reference data and then source's data into destination, adjusts fixups, and returns how far destination's offset grew.
 // @f3 0x00a882d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): copyCodeAndEmbedTerminals
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 void* __cdecl FUN_009234e0(void*, const void*, int);
@@ -3745,6 +3748,7 @@ typedef void(__thiscall* Vf18Fn)(Tree*, S_00e07da0_Node*, void*) throw();
 
 // Sets up MyBounds and MyRegion state for node, then writes node data into streams via m_pAssemblerHelper if present, else calls OptimizeTree.
 // @f3 0x00a88610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppDefaultAssembler::assemble
 // Game function 00a88610 = hkpMoppDefaultAssembler::assemble (Havok 5.5.0, hkpInternal.lib, hkpMoppDefaultAssembler.obj),
 // defined under the unit's stand-in symbol Tree::FUN_00e08cc0, with the file-static function it calls,
 // copyCodeAndEmbedTerminals (FUN_00a882d0). The call at +0x3d7 passes that function's second parameter in esi:

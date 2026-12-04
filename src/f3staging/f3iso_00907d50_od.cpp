@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00907d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::getPenetrations
 extern unsigned long DAT_0116913c, DAT_010f3170;
 namespace f3m_00907d50 {
 // 0x00907d50: reports every body in the world that penetrates a given collidable

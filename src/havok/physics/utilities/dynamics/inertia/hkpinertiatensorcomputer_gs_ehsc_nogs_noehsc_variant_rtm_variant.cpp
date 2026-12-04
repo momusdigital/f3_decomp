@@ -702,6 +702,7 @@ __declspec(noinline) void Integrals159::FUN_00cec3d0(const IntegralVector159* tr
                      w * (2 * (na * m_fComponent0 + nb * m_fComponent1) + w * Pa));
 }
 // @f3 0x00972d20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InternalInertiaTensorComputer::compVolumeIntegrals
 static __forceinline void ScaleNormal159(IntegralVector159& v, const float& s)
 {
     v.x = static_cast<volatile float&>(v.x) * s;

@@ -299,6 +299,7 @@ __forceinline IterativeSweep_hkpLinearCastFunc IterativeSweep_getLinearCastFunc(
 }
 
 // @f3 0x00a3ab70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpIterativeLinearCastAgent::staticLinearCast
 // 0x00a3ab70: hkpIterativeLinearCastAgent::staticLinearCast(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
 // const hkpLinearCastCollisionInput& input, hkpCdPointCollector& collector, hkpCdPointCollector* startCollector) of
 // Havok 5.5.0 (hkpCollide, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).

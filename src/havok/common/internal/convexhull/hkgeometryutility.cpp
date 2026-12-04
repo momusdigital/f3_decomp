@@ -336,6 +336,7 @@ void __cdecl FUN_00d5beb0(S00d5c060_Result* self, char* data, int count, int fla
 
 // Allocates a buffer, copies vertex coordinates from src->m_pData into it, and passes it to FUN_00d5beb0 to produce a result.
 // @f3 0x009eb6d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkGeometryUtility::createMinBoundingSphere
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct HeapD5C0F3

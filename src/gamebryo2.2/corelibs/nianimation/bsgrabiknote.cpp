@@ -20,6 +20,7 @@ void __cdecl _delete(void* p, unsigned int size);
 
 // Calls FUN_00a44830, then frees this with _delete when flags has bit 1 set, and returns this.
 // @fnv 0x00a44360
+// Proposed name (inferred, high confidence): BSMultiBoundSphere::`scalar deleting destructor'
 void* __thiscall FUN_00a44360_shell::Destroy(unsigned int flags)
 {
     FUN_00a44830();
@@ -42,6 +43,7 @@ struct FUN_00a44310_shell
 };
 
 // @fnv 0x00a44310
+// Proposed name (inferred, high confidence): BSGrabIKNote::IsEqual
 bool FUN_00a44310_shell::Equals(const void* pOther)
 {
     if (Matches(pOther) && m_10 == *(const unsigned int*)((const char*)pOther + 0x10) &&

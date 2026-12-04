@@ -31,6 +31,7 @@ bool FUN_00452690(unsigned char type)
 }   // namespace f3m_00452690
 
 // @f3 0x0045d370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Animation::GetDelta
 namespace f3m_0045d370 {
 struct Vec3 { float x, y, z; };
 struct Mat33 { void* unk00;

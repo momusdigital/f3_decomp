@@ -1082,6 +1082,7 @@ struct MeshPSysData
 
 // For each active vertex, copies position and scale to its mesh, optionally sets rotation, then calls UpdateDownwardPass.
 // @f3 0x00ac0240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPSysMeshUpdateModifier::Update
 void __stdcall FUN_00c21080(float fTime, MeshPSysData* pkData)
 {
     float* pfRotationAngles = pkData->m_pfRotationAngles;

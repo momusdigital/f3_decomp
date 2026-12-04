@@ -168,6 +168,7 @@ struct FUN_00e10740_b
 
 // Returns 1 if the float field of p is less than the float field of q, otherwise 0.
 // @f3 0x00464d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptList::NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddHead
 #include <math.h>
 
 int __cdecl FUN_00e10740(float a, float b, float c)
@@ -4544,6 +4545,7 @@ class hkDerivedE00 : public hkMidE00
 };
 // If pvObject is non-null, placement-constructs an hkDerivedE00 at that address using iFinishing as the finish-loaded flag.
 // @f3 0x00a081d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): getVtablehkpPointToPathConstraintData
 namespace f3m_00a081d0 {
 struct FinishFlag_a081d0
 {

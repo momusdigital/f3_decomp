@@ -54,6 +54,7 @@ struct FUN_00a87290_shell
 
 // Sets the vtable, deallocates the pointer at offset 0xc4, calls FUN_00a89760 on this, and frees the object with _delete when flags has bit 0 set.
 // @fnv 0x00a87290
+// Proposed name (inferred, high confidence): BSSegmentedTriShape::`scalar deleting destructor'
 void* __thiscall FUN_00a87290_shell::FUN_00a87290(unsigned int flags)
 {
     void* old = *(void**)((char*)this + 0xc4);

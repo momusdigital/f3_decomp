@@ -376,6 +376,7 @@ __declspec(noinline) void* FUN_0085bf20()
     return &DAT_01090854;
 }
 
+// Proposed name (inferred, high confidence): NiVectorExtraData::GetRTTI
 __declspec(noinline) void* FUN_0085ded0()
 {
     return &DAT_0109087c;
@@ -436,6 +437,7 @@ __declspec(noinline) void* FUN_008b6500()
     return &DAT_01091f90;
 }
 
+// Proposed name (inferred, high confidence): NiTransformInterpolator::GetRTTI
 __declspec(noinline) void* FUN_008b9d10()
 {
     return &DAT_010926a0;
@@ -451,6 +453,7 @@ __declspec(noinline) void* FUN_008bac80()
     return &DAT_010926b4;
 }
 
+// Proposed name (inferred, high confidence): NiFloatExtraDataController::GetRTTI
 __declspec(noinline) void* FUN_008bb5f0()
 {
     return &DAT_010926bc;

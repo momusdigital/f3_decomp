@@ -190,6 +190,7 @@ float ClampAsin(float angle)
 }
 
 // @f3 0x00962880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ValidateRagdollMapping
 namespace f3m_00962880 {
 // 0x00962880: hkaSkeletonMapper::checkMapping( const hkaSkeletonMapperData& mapping ) of Havok 5.5.0 (hkaAnimation,
 // hkaSkeletonMapper.cpp; compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-), a static member: it warns when a simple mapping

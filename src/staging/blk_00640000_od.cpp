@@ -48,6 +48,7 @@ extern double DAT_01011588;
 
 // Returns a plus the product of the float setting from originalRuntimeFloatSetting289 and DAT_01011588.
 // @f3 0x00601d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequestClosePoint::CopyTo
 namespace f3m_00601d30 {
 
 namespace f3m_00601d30 {

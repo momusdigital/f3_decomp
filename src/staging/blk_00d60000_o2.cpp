@@ -64,6 +64,7 @@ struct FUN_00d68770_cls
 };
 
 // @fnv 0x00d68770
+// Proposed name (inferred, high confidence): hkpInactiveContactPointViewer::hkpInactiveContactPointViewer
 FUN_00d68770_cls* FUN_00d68770_cls::Construct(int aParam)
 {
     BaseConstruct(aParam, 0xff008000);
@@ -138,6 +139,7 @@ struct FUN_00d68840_cls
 };
 
 // @fnv 0x00d68840
+// Proposed name (inferred, high confidence): hkpActiveContactPointViewer::hkpActiveContactPointViewer
 void* FUN_00d68840_cls::Init(int aiValue)
 {
     FUN_00de29b0(aiValue, 0xff0000ff);
@@ -487,6 +489,7 @@ class hkDerivedD6A : public hkBaseD6A
 
 // Placement-constructs an hkDerivedD6A at pvObject with a finish-loaded flag built from iFinishing, if pvObject is non-null.
 // @f3 0x008e8c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterProxy::bhkCharacterProxy
 class FUN_008f7c10 {
 public:
     FUN_008f7c10();
@@ -1714,6 +1717,7 @@ class FUN_00d63370_class
 
 // Rebuilds the debug display buffer with each physics world, then passes the buffer and its length to the display handler.
 // @f3 0x009ef890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldMemoryViewer::step
 class DisplayHandlerX
 {
   public:
@@ -1797,6 +1801,7 @@ void __cdecl InitWorldMemory()
 
 extern int DAT_01268fc8;
 // @fnv 0x00d63420
+// Proposed name (inferred, high confidence): FORenderedTerminal::GetParentNodeToRender
 int __cdecl FUN_00d63420()
 {
     return DAT_01268fc8;

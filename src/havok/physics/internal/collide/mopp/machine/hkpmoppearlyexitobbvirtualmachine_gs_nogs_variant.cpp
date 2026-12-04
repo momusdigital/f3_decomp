@@ -106,6 +106,7 @@ public:
 }
 
 // @f3 0x00a9a300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppEarlyExitObbVirtualMachine::queryOBBOnTree
 void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::FUN_00e63f10(const CollisionShapeRecord* query, const unsigned char* PC)
 {
     CollisionShapeRecord newQuery;

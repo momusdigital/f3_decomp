@@ -11,6 +11,7 @@ struct S
     const char* FUN_00c8d4a0();
 };
 // @f3 0x008fec70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBodyCinfo::GetQualityTypeString
 extern char DAT_00de30f8[], DAT_00e3480c[], DAT_00e34800[], DAT_00dc85c4[];
 extern char DAT_00e1e954[], DAT_00e347f4[], DAT_00e347ec[], DAT_00e347e4[];
 struct Layout432 {

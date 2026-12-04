@@ -9612,6 +9612,7 @@ struct VelocityController
 };
 
 // @f3 0x0092b950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkForceController::ApplyForce
 extern "C" VelocityProperty* __cdecl FUN_007235f0(VelocityNode* node);
 
 struct __declspec(align(16)) Vec4f
@@ -9912,6 +9913,7 @@ NTCVt::NTCVt()
 }
 
 // @f3 0x0092b9f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkForceController::TestForce
 extern int DAT_010f33dc;
 extern float flt_00f7b22c;
 extern double dbl_00dbe5e0;
@@ -11568,6 +11570,7 @@ struct S00cbfaa0_Obj
 };
 
 // @f3 0x00943080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldRayCaster::castRaysFromSinglePoint
 struct S00cbfaa0_Slot21
 {
     virtual void vf00();
@@ -13242,6 +13245,7 @@ struct ScriptProgram : ScaleShapeData
 };
 void __cdecl FUN_00cbd9e0(float, ScriptProgram*);
 // @f3 0x0092ce00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollTemplateData::ReplaceRagdollData
 extern const float g_zeroVec_0092ce00;
 
 namespace fn_0092ce00 {
@@ -13988,6 +13992,7 @@ __declspec(noinline) void hkQuaternion::FUN_00c66320(const hkQuaternion& a, cons
 }
 
 // @f3 0x00924a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkQuaternion::decomposeRestAxis
 void hkQuaternion::FUN_00cb2ca0(const hkVector4& axis, hkQuaternion& restOut, float& angleOut) const
 {
     restOut.m_vec.x = m_vec.x;
@@ -14273,6 +14278,7 @@ void __cdecl FUN_00cb94a0(MyHost* param1, const __m128* param2, float param3)
 }  // namespace fnv_00cb94a0
 
 // @f3 0x00931b40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCollisionBox::Add
 namespace f3m_00931b40 {
 struct S00931b40_Owner;
 

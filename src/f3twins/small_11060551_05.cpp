@@ -76,6 +76,7 @@ void __fastcall FUN_009454b0(void*);
 void __fastcall FUN_00845a20(void*);
 
 struct C_008bdc20 { void* FUN_008bdc20(unsigned char f); };
+// Proposed name (inferred, high confidence): BSTreadTransfInterpolator::`scalar deleting destructor'
 void* C_008bdc20::FUN_008bdc20(unsigned char f)
 {
     FUN_008bda00(this);
@@ -84,6 +85,7 @@ void* C_008bdc20::FUN_008bdc20(unsigned char f)
 }
 
 struct C_008caa20 { void* FUN_008caa20(unsigned char f); };
+// Proposed name (inferred, high confidence): NiBSplineFloatInterpolator::`scalar deleting destructor'
 void* C_008caa20::FUN_008caa20(unsigned char f)
 {
     FUN_008d1ba0(this);
@@ -92,6 +94,7 @@ void* C_008caa20::FUN_008caa20(unsigned char f)
 }
 
 struct C_009455a0 { void* FUN_009455a0(unsigned char f); };
+// Proposed name (inferred, high confidence): bhkExtraData::`scalar deleting destructor'
 void* C_009455a0::FUN_009455a0(unsigned char f)
 {
     FUN_009454b0(this);
@@ -100,6 +103,7 @@ void* C_009455a0::FUN_009455a0(unsigned char f)
 }
 
 struct C_00ab0e60 { void* FUN_00ab0e60(unsigned char f); };
+// Proposed name (inferred, high confidence): BSBound::`scalar deleting destructor'
 void* C_00ab0e60::FUN_00ab0e60(unsigned char f)
 {
     FUN_00845a20(this);
@@ -116,6 +120,7 @@ void __fastcall FUN_00adf010(void*);
 void __fastcall FUN_008b00f0(void*);
 
 struct C_00ac0ba0 { void* FUN_00ac0ba0(unsigned char); };
+// Proposed name (inferred, high confidence): NiPSysRotationModifier::`scalar deleting destructor'
 void* C_00ac0ba0::FUN_00ac0ba0(unsigned char f)
 {
     FUN_00ac5e40(this);
@@ -124,6 +129,7 @@ void* C_00ac0ba0::FUN_00ac0ba0(unsigned char f)
 }
 
 struct C_00ac88d0 { void* FUN_00ac88d0(unsigned char); };
+// Proposed name (inferred, high confidence): NiPSysResetOnLoopCtlr::`scalar deleting destructor'
 void* C_00ac88d0::FUN_00ac88d0(unsigned char f)
 {
     FUN_00837e80(this);

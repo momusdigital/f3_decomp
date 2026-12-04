@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00640b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HackingMenu::ScrollLog
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 
 class RecursiveSpinLock

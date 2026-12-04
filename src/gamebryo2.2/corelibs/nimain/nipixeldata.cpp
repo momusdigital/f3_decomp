@@ -785,6 +785,7 @@ class NiPixelDataEq : public NiPixelData
 
 // Compares pixel format, palette, mipmap dimensions, face count, and pixel data of two NiPixelData objects, returning true only if all match.
 // @f3 0x008466c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPixelData::IsEqual
 #include <string.h>
 struct PixelBaseCmp { bool FUN_008258d0(NiObject*); };
 struct PaletteEqCall {

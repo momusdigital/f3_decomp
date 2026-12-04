@@ -4278,6 +4278,7 @@ struct DebugTableDispatcher : DispatcherReferencedObject
     void FUN_00cfc1d0();
 };
 // @f3 0x00986190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollisionDispatcher::debugPrintTable
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 namespace dispatch_debug_1585 {

@@ -9292,6 +9292,7 @@ struct Rec
     AcousticVector v60;
 };
 // @f3 0x0090ef70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkAcousticSpacePhantomCallbackShape::phantomLeaveEvent
 struct CallbackX
 {
     virtual void v00();

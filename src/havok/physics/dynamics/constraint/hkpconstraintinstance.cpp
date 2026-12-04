@@ -1126,6 +1126,7 @@ void ConstraintEnabledDispatch::FUN_00cf3db0(hkBool enabled)
 }
 
 // @f3 0x004fed10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterForm::InitializeData
 struct MemoryManager
 {
     void FUN_0086ba60(void* pointer);

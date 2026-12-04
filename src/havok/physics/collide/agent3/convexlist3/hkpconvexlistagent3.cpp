@@ -74,6 +74,7 @@ void __cdecl FUN_00d97250(void*, void*, void*);
 
 // If the flag at offset 0x0b of b is clear, calls f6 with "hkConvexListAgent3", FUN_00d97250 on b+0x10, then f7 on the agent.
 // @f3 0x009bc8c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkConvexListAgent3::calcStatistics
 struct FUN_00d32ae0_vt
 {
     virtual void f0();
@@ -744,6 +745,7 @@ struct __declspec(align(16)) FUN_00d33330_t
 };
 // Copies first, second, alpha, beta, gamma, delta, epsilon, zeta and 48 bytes of coefficients from other, and returns *this.
 // @f3 0x0046c6c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundOBB::BSMultiBoundOBB
 // Bounding box object: base object, then centre and extent, then (derived) a 3x3 orientation.
 // The served name is a member function, but the routine is the object's constructor:
 // it runs the base constructor, fills centre and extent, then the orientation.
@@ -1281,6 +1283,7 @@ class hkpConvexListLinearCastD334 : public hkpConvexListProcessorD333
 
 // Resolves shape collection sub-shapes for both bodies if needed, then delegates to the linear cast processor's process method.
 // @f3 0x009bd350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMapPointsToSubShapeContactMgr::addToiImpl
 int hkpConvexListLinearCastD334::FUN_00d334c0(const hkpCdBodyD333* apBodyA, const hkpCdBodyD333* apBodyB, int a3,
                                               int a4, float a5, int a6, hkpGskCacheD333* apCache, int a8, int a9)
 {

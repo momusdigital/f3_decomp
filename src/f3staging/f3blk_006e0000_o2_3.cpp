@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006fafc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::IsJumping
 namespace f3m_006fafc0 {
 namespace Predicate{struct State{bool FUN_0054bdd0();unsigned FUN_0054bef0();};struct Link{
 unsigned unk00;

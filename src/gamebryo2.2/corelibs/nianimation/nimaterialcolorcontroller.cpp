@@ -563,6 +563,7 @@ class NiMaterialColorControllerA4B5
 
 // Sets controller time for manager-controlled updates, then may evaluate the interpolator and update a material color channel.
 // @f3 0x008c5520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiMaterialColorController::Update
 void NiMaterialColorControllerA4B5::FUN_00a4b580(NiUpdateDataA4B5& kUpdateData)
 {
     if (GetManagerControlled())

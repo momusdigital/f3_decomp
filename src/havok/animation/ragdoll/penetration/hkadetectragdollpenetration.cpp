@@ -96,6 +96,7 @@ struct FUN_00d1fa50 : RefObj
 };
 
 // @f3 0x009a0f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaDetectRagdollPenetration::hkaDetectRagdollPenetration
 extern "C" char DAT_00e7dea4[];
 void __cdecl FUN_00901e90(void* array, int count, int elementSize);
 namespace Native923 {

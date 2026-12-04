@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0055a310 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESNPC::RandomizeFace
 namespace f3m_0055a310 {
 
 struct Keyframe {

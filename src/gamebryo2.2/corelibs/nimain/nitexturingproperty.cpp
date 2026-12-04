@@ -845,6 +845,7 @@ struct FUN_00a6abb0 : PropertyBase
 };
 
 // @f3 0x008342e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTexturingProperty::NiTexturingProperty
 NiTexture* FUN_0082f6d0(void*,const char*,void*);
 struct CtorMapArray : TexMapArrayBase {
     __declspec(noinline) void FUN_005b3880(unsigned i, NiTexturingProperty::Map* const& value)

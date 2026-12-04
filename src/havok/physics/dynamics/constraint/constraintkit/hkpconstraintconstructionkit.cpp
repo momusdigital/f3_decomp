@@ -112,6 +112,7 @@ struct FUN_00d52140_cls
 };
 
 // @f3 0x009dfce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintConstructionKit::setPivotsHelper
 int FUN_00d52140_cls::FUN_00d52140(char* a1, char* a2, const __m128* a3)
 {
     FUN_00c7f690_cls t1;
@@ -425,6 +426,7 @@ struct GeomWriter
 
 // Appends command 0x13 with a1 and a2, then a vector (sin(a3), sin(a4), 0, 0) to the buffer, updates its counters, and returns the vector's index.
 // @f3 0x009dfff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintConstructionKit::setTwistLimit
 #include <math.h>
 extern void __cdecl FUN_00901f10(void*, int);
 static __forceinline void AppendGeomCommand(hkArr<int>* commands, const int& value)

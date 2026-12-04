@@ -143,6 +143,7 @@ struct FUN_00e8aa40_Class {
 };
 
 // @fnv 0x00e8aa40
+// Proposed name (inferred, high confidence): NiDX9SourceCubeMapData::`scalar deleting destructor'
 int __thiscall FUN_00e8aa40_Class::FUN_00e8aa40(bool abFree)
 {
     *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_010efc34);
@@ -948,6 +949,7 @@ struct FUN_00e88b00_Class {
 };
 // Calls FUN_00e88b00, then deletes this with size 0x1100 if flag bit 0 is set, and returns this.
 // @fnv 0x00e88bf0
+// Proposed name (inferred, high confidence): NiD3DRenderState::`scalar deleting destructor'
 int FUN_00e88b00_Class::DestroyIfFlagged(bool abDelete)
 {
     FUN_00e88b00();
@@ -1080,6 +1082,7 @@ struct FUN_00e8ceb0_Class {
 };
 // Calls FUN_00e8ceb0, then if flag bit 0 is set frees this with operator delete, and returns this.
 // @fnv 0x00e8d200
+// Proposed name (inferred, high confidence): NiD3DShaderFactory::`scalar deleting destructor'
 void* FUN_00e8ceb0_Class::FUN_00e8d200(bool abFree)
 {
     FUN_00e8ceb0();
@@ -1535,6 +1538,7 @@ struct FUN_00e96c90_Class {
 };
 
 // @fnv 0x00e96c90
+// Proposed name (inferred, high confidence): NiD3DHLSLPixelShader::~NiD3DHLSLPixelShader
 void __thiscall FUN_00e96c90_Class::FUN_00e96c90()
 {
     m_ppVirtualMethodTable = &DAT_010f10f4;
@@ -1559,6 +1563,7 @@ struct FUN_00e97870_Class {
 };
 
 // @fnv 0x00e97870
+// Proposed name (inferred, high confidence): NiDX9ShaderConstantManager::`scalar deleting destructor'
 FUN_00e97870_Class::FUN_00e97870_Class(unsigned char flag) {
     m_ppVirtualMethodTable = &DAT_010f1550;
     FUN_00e989c0();
@@ -1732,6 +1737,7 @@ public:
 
 // Destructor that frees the owned data pointer when m_bOwnsData is set.
 // @fnv 0x00e81c00
+// Proposed name (inferred, high confidence): NiShaderConstantMapEntry::~NiShaderConstantMapEntry
 FUN_00e81c00::~FUN_00e81c00() throw()
 {
     if (m_bOwnsData)
@@ -8198,6 +8204,7 @@ struct FUN_00e8a9e0_cls {
 
 // Releases the child object through the manager, resets the vtable, runs BaseCleanup and frees this (0x6c bytes) when acFlags bit 0 is set.
 // @fnv 0x00e8a9e0
+// Proposed name (inferred, high confidence): NiDX9TextureData::`scalar deleting destructor'
 FUN_00e8a9e0_cls* FUN_00e8a9e0_cls::FUN_00e8a9e0(unsigned char acFlags)
 {
     FUN_00e8a9e0_child* pChild = m_pChildObject;
@@ -8632,6 +8639,7 @@ struct Target {
 };
 // Empties the map: removes and deletes all items, returns pooled nodes, releases object, clears both base maps and frees the bucket array.
 // @f3 0x00883ac0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9LightManager::~NiDX9LightManager
 struct F3TargetIface
 {
     void* FUN_004d4210();
@@ -9098,6 +9106,7 @@ public:
 
 // Sets the vftable, zeroes the ref count and four int members, and increments a global counter.
 // @fnv 0x00e8ead0
+// Proposed name (inferred, high confidence): NiGPUProgramCache::NiGPUProgramDesc::NiGPUProgramDesc
 FUN_00e8ead0::FUN_00e8ead0()
 {
     m_pVftable = DAT_0101dce4;
@@ -9137,6 +9146,7 @@ struct FUN_00e8f7c0_Class {
 };
 
 // @fnv 0x00e8f7c0
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<unsigned int,TESObjectREFR *> >,unsigned int,TESObjectREFR *>::`scalar deleting destructor'
 void* FUN_00e8f7c0_Class::FUN_00e8f7c0(unsigned char deleting)
 {
     m_vptr = (void*)&DAT_010f02b0;
@@ -9373,6 +9383,7 @@ struct S_00e97790_This {
 
 
 // @fnv 0x00e97790
+// Proposed name (inferred, high confidence): NiDX9ShaderConstantManager::NiDX9ShaderConstantManager
 int FUN_00e97790_Class::InitFromSource(int a, int apSource)
 {
     S_00e97790_This* pThis =
@@ -12987,6 +12998,7 @@ struct FUN_00e88b00_Class {
 
 // Releases unk74, unk10f8 and unk100's object, calls unkf8.ReleaseGlobalSlot, then sets m_vptr to DAT_0101dce4 and calls DAT_00fdf1c4 on DAT_011f4400.
 // @fnv 0x00e88b00
+// Proposed name (inferred, high confidence): NiD3DRenderState::~NiD3DRenderState
 void __thiscall FUN_00e88b00_Class::FUN_00e88b00()
 {
     S_00e88b00_AllocFn fn = (S_00e88b00_AllocFn)DAT_00fdf1c4;
@@ -15074,6 +15086,7 @@ public:
 
 // Releases all index buffers and arrays in the three maps, clears device indices, releases device resources, and destroys the maps.
 // @f3 0x008899e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDX9IndexBufferManager::~NiDX9IndexBufferManager
 void IndexBufferOwnerE8F::FUN_00e8f840()
 {
     *(void**)this = &kVtbl_NiDX9IndexBufferManager;

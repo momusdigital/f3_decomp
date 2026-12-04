@@ -2854,6 +2854,7 @@ extern const char g_D015A0TimerEnd[];
 
 // Invokes contactCallback on each non-null listener in world->m_kContactListeners, then removes null entries from the array.
 // @f3 0x009894a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldCallbackUtil::fireIslandPostIntegrateCallback
 static __declspec(noinline) void D015A0CleanupNullPointers(D015A0ListenerArray* a)
 {
     for (int i = a->m_iElementCount - 1; i >= 0; --i)
@@ -5196,6 +5197,7 @@ struct S00d01850_Owner;
 struct S00d01850_Out;
 void __cdecl FUN_00d00370(D00370Array*);
 // @f3 0x00988bb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldCallbackUtil::fireContactPointAdded
 struct FUN_00d01850_Owner
 {
     int unk000;

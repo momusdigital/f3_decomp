@@ -132,6 +132,7 @@ struct FUN_00e03120 {
 
 // Initializes the object from two int pointers and a third int, setting unk14 by comparing the second byte of the two stored ints.
 // @f3 0x009b3190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkObjectCopier::hkObjectCopier
 extern int DAT_00e7e8a0;
 FUN_00e03120::FUN_00e03120(const int* piFirst, const int* piSecond, int aiValue)
 {
@@ -333,6 +334,7 @@ struct FUN_00e04920_cls {
 
 // Calls FUN_00e036b0 and FUN_00e03ea0 with a scratch object, then returns whether the byte from ForwardValueToObject is zero.
 // @f3 0x009b4850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkObjectCopier::copyObject
 static __declspec(noinline) void FUN_009b33c0(VObj* p, int n)
 {
     FUN_00e03360_ext1(n);
@@ -458,6 +460,7 @@ struct LocalCharArray : CharArray
 
 // Gets the reader offset and, when the computed mask is nonzero, reads n minus that mask bytes into a local buffer.
 // @f3 0x009b33c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): objectCopierPadUp
 struct E3Arena {
     virtual void a00();
     virtual void a04();
@@ -573,6 +576,7 @@ extern const char str_010ea3c8[];
 
 // Calls WriteSwapped for listed type values, adjusting its integer arguments for cases 12 through 18; other values enter the diagnostic path.
 // @f3 0x009b3200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): writePodArray
 static __declspec(noinline) void FUN_00e03170(unsigned int a, unsigned int aiSize, unsigned int type, Target* apTarget, void* apData)
 {
     switch (type - 1) {

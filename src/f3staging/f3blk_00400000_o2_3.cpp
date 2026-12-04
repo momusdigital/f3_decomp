@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0040eb90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BaseExtraList::RemoveAllDefault
 namespace f3m_0040eb90 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* destination, long exchange, long comparand);
 

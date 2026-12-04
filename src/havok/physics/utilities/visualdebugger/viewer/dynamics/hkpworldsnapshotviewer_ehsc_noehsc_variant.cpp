@@ -321,6 +321,7 @@ struct FUN_00d63040_cls
 };
 
 // @f3 0x009ef520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldSnapshotViewer::step
 extern int DAT_010f3170;
 namespace q2 {
 struct Heap {

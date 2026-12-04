@@ -1088,6 +1088,7 @@ extern int DAT_010eda64;
 struct NiTMapBaseStub { void RemoveAll(); void* FUN_00e6e9f0(unsigned int); };
 extern MemoryManager g_memoryManager;
 // @fnv 0x00e6e9f0
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<unsigned int,VertexDist> >,unsigned int,VertexDist>::`scalar deleting destructor'
 void* NiTMapBaseStub::FUN_00e6e9f0(unsigned int auiFlags)
 {
 	*(void**)this = (void*)&DAT_010eda64;
@@ -1131,6 +1132,7 @@ extern int DAT_010edaa4;
 extern int DAT_010edb7c;
 struct FUN_00e6eb30_shell { void* __thiscall FUN_00e6eb30(unsigned int); };
 // @fnv 0x00e6eb30
+// Proposed name (inferred, high confidence): NiTPointerMap<NiLight *,NiDX9LightManager::LightEntry *>::`scalar deleting destructor'
 void* __thiscall FUN_00e6eb30_shell::FUN_00e6eb30(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_010edb7c;
@@ -1245,6 +1247,7 @@ void _delete(void*, unsigned int);
 struct S { void __thiscall FUN_00e75a70(); void* __thiscall FUN_00e762f0(unsigned int); };
 // Calls FUN_00e75a70, then if bit 0 of flags is set frees this with size 0xb80, and returns this.
 // @fnv 0x00e762f0
+// Proposed name (inferred, high confidence): NiDX9Renderer::`scalar deleting destructor'
 void* __thiscall S::FUN_00e762f0(unsigned int flags)
 {
     FUN_00e75a70();
@@ -1684,6 +1687,7 @@ struct FUN_00e6f840_shell {
 };
 // Copies a source surface to a destination surface via StretchRect, using explicit or full-surface rects, logging and returning false on failure.
 // @fnv 0x00e6f840
+// Proposed name (inferred, high confidence): NiDX9Renderer::Copy
 bool FUN_00e6f840_shell::CopySurface(RenderCopyData* pSource, RenderCopyData* pDest, CpRectNi* srcRect, CpRectNi* dstRect, int filter)
 {
     if (*((char*)this + 0x6fc))
@@ -3284,6 +3288,7 @@ void* __cdecl FUN_00aa13e0(unsigned int size);
 
 // Returns the cached global pointer, creating it via a factory call and helper object when unset and InitD3D9CreateFunctions succeeds.
 // @f3 0x0086eb40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9Renderer::GetSystemDesc
 extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char* name);
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);
 extern void* g_hE6EC20Module;
@@ -8562,6 +8567,7 @@ struct ConsoleRendererShaders {
 };
 
 // @f3 0x0087a230 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9Renderer::PurgeAllD3DShaders
 void __fastcall FUN_005878f0(ShaderList* pkList);
 
 void ConsoleRendererShaders::FUN_00e75380() {
@@ -11408,6 +11414,7 @@ struct FUN_00e78be0_cls {
 
 // Sets the vtable, frees each 16-byte array element's 0x1c-byte payload and the array, releases m_p10 via its vtable slot 2, then calls BaseTeardown.
 // @fnv 0x00e78be0
+// Proposed name (inferred, high confidence): NiD3DShaderDeclaration::~NiD3DShaderDeclaration
 void FUN_00e78be0_cls::FUN_00e78be0() throw()
 {
     m_vptr00 = (void*)DAT_010ee7cc;
@@ -11456,6 +11463,7 @@ struct FUN_00e79370_Info {
 };
 
 // @f3 0x0087d080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderDeclaration::Pack_UnsignedLongToFloat
 unsigned int FUN_00e79370(FUN_00e79370_Info* pkInfo)
 {
     unsigned int uiTotal = 0;
@@ -11687,6 +11695,7 @@ extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*)
 extern FUN_00a62af0_cls* DAT_011f4748;
 
 // @fnv 0x00a62af0
+// Proposed name (inferred, high confidence): NiRenderer::NiRenderer
 FUN_00a62af0_cls::FUN_00a62af0_cls() throw()
 {
     unsigned int zero = 0;
@@ -17968,6 +17977,7 @@ struct E6F310Renderer {
     E6F310Target* m_pkTarget;
 };
 // @f3 0x00874470 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9Renderer::Do_ClearBuffer
 struct FUN_00e7ce10_cls {
     unsigned char FUN_00e7ce10();
 };
@@ -21298,6 +21308,7 @@ struct PixRow_00e79760 {
 
 // Converts available 16-bit values to floats, zero-fills remaining output values, and returns the accumulated row sizes.
 // @f3 0x0087d480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderDeclaration::Pack_UnsignedShortToFloat
 unsigned int FUN_00e79760(PixRow_00e79760* r)
 {
   unsigned int total = 0;
@@ -25092,6 +25103,7 @@ struct Stream78 {
 };
 // With a source, copies bytes and zeroes following words; without one, zeroes each element, then returns accumulated element sizes.
 // @f3 0x0087cb40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderDeclaration::Pack_Float_ExtraOutsToZero
 unsigned int FUN_00e78e30(Stream78* pkInfo) {
  unsigned int uiTotalBytes=0;
  char* pucSrc=pkInfo->pucSrc;
@@ -29282,6 +29294,7 @@ struct InitRenderer {
  bool FUN_00e72e60(unsigned width,unsigned height,unsigned options,unsigned deviceWindow,unsigned focusWindow,unsigned adapterIndex,unsigned deviceChoice,unsigned p8,unsigned p9,unsigned p10,unsigned p11,unsigned p12,unsigned p13,unsigned p14);
 };
 // @f3 0x00877f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiXenonRenderer::Create
 bool InitRenderer::FUN_00e72e60(unsigned width,unsigned height,unsigned options,unsigned deviceWindow,unsigned focusWindow,unsigned adapterIndex,unsigned deviceChoice,unsigned p8,unsigned p9,unsigned p10,unsigned p11,unsigned p12,unsigned aiBackBufferCountOut,unsigned p14)
 {
  fielda98=width; fielda9c=height; fieldaa0=options; fieldaa4=deviceWindow; fieldaa8=focusWindow; fieldaac=adapterIndex;
@@ -29555,6 +29568,7 @@ struct CopyStreamData {
 };
 
 // @f3 0x0087ca60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderDeclaration::Pack_Float_DropIns
 int __cdecl FUN_00e78d50(CopyStreamData* apStreamData) {
     CopyFill zero = {};
     int total=zero.value;
@@ -31911,6 +31925,7 @@ struct LineRenderer {
     void FUN_00e70be0(LineGeometry* pkLines);
 };
 // @f3 0x00875d20 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9Renderer::Do_RenderLines
 struct LinePacketAccess : LineBufferData {
     void FUN_008890b0(unsigned int);
     void FUN_008891b0(unsigned int);
@@ -33445,6 +33460,7 @@ __forceinline void* operator new(unsigned int size, ScrAllocationTag) { return N
 
 // Locks a render target surface, copies the pixel rows into a new NiPixelData buffer, and returns it.
 // @f3 0x00874640 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9Renderer::TakeScreenShot
 extern "C" ScrDX92DBufferData* __cdecl FUN_006f3960(const NiRTTIStub*, ScrRendererData*);
 extern const char g_011f5afc_arg1[];
 

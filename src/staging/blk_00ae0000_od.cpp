@@ -3717,6 +3717,7 @@ extern int(__stdcall* DAT_00fdf138)(void*);
 
 // Returns 0 if DAT_00fdf138 returns nonzero for this->unk10, otherwise 4.
 // @f3 0x004248b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::GetLoadedFileFromMap
 class S_00aff060_Target
 {
   public:

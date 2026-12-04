@@ -255,6 +255,7 @@ struct NiMemObject_Del : public NiMemObject
 
 // Calls FUN_00a2fb70 on pThis, then deletes pThis with size 0x40 when flags has bit 1 set, and returns pThis.
 // @fnv 0x00a30280
+// Proposed name (inferred, high confidence): bhkLiquidAction::`scalar deleting destructor'
 void* __fastcall FUN_00a30280(void* pThis, int, unsigned int flags)
 {
     FUN_00a2fb70(pThis);

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0097dab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListShape::hkpListShape
 namespace f3m_0097dab0 {
 namespace list_shape_97 {
 struct Shape;

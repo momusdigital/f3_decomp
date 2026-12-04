@@ -405,6 +405,7 @@ extern "C" __declspec(dllimport) void __stdcall FUN_00fdf1c8(void* a, int b);
 
 // If m_0004 is non-null, calls FUN_00fdf1c8 with m_0004 and -1.
 // @f3 0x00430260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string<char,std::char_traits<char>,std::allocator<char> >
 namespace str_00430260 {
 struct StringX
 {

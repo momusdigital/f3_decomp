@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x007b7eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::GetTargetFiringZOffset
 namespace f3m_007b7eb0 {
 namespace task1659 {
 struct NiPoint3 {float x,y,z;};
@@ -389,6 +390,7 @@ Ref* r=ref; if(r && r->owner) r->owner->Remove(r);
 }   // namespace f3m_007b60d0
 
 // @f3 0x007b76e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpecificItemCollector::SpecificItemCollector
 namespace f3m_007b76e0 {
 namespace f3m_007b76e0
 {

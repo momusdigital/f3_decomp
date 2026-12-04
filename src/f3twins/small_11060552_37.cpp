@@ -79,6 +79,7 @@ void __fastcall FUN_00b38310(void*);
 void FUN_0089ec10(void*, int);
 
 struct C_00b38e10 { void* FUN_00b38e10(unsigned char); };
+// Proposed name (inferred, high confidence): BSDistantTreeShader::`scalar deleting destructor'
 void* C_00b38e10::FUN_00b38e10(unsigned char f)
 {
     FUN_00b38310(this);
@@ -219,6 +220,7 @@ void __fastcall FUN_00b44050(void*);
 void FUN_0089ec10(void*, int);
 
 struct C_00b445c0 { void* FUN_00b445c0(unsigned char); };
+// Proposed name (inferred, high confidence): BoltShaderProperty::`scalar deleting destructor'
 void* C_00b445c0::FUN_00b445c0(unsigned char f)
 {
     FUN_00b44050(this);
@@ -337,6 +339,7 @@ void FUN_0089ec10(void*, int);
 extern char DAT_00ea1680;
 
 struct C_00b46ee0 { void* FUN_00b46ee0(unsigned char); };
+// Proposed name (inferred, high confidence): VolumetricFogShaderProperty::`scalar deleting destructor'
 void* C_00b46ee0::FUN_00b46ee0(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00ea1680;
@@ -350,6 +353,7 @@ void* C_00b46ee0::FUN_00b46ee0(unsigned char f)
 struct O_0046c400 { bool FUN_0046c400(O_0046c400*); };
 
 struct C_00b47010 { char pad[0x60]; O_0046c400 f60; bool FUN_00b47010(C_00b47010* o); bool FUN_00882710(C_00b47010* o); };
+// Proposed name (inferred, high confidence): VolumetricFogShaderProperty::IsEqual
 bool C_00b47010::FUN_00b47010(C_00b47010* o)
 {
     if (o->f60.FUN_0046c400(&f60)) return false;
@@ -376,6 +380,7 @@ char __stdcall FUN_00aeade0(P_00b47cc0*);
 struct TB_00b47cc0 { void* FUN_00826590(int); };
 struct TC_00b47cc0 { void FUN_0058d000(void*); };
 
+// Proposed name (inferred, high confidence): ProbeAndApply
 __declspec(noinline) char __stdcall FUN_00b47cc0(P_00b47cc0* p)
 {
     char c = FUN_00aeade0(p);

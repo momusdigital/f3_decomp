@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009326c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDefaultBuiltinTypeRegistry::hkDefaultBuiltinTypeRegistry
 struct NameRegistry;
 struct NameMethods { void* preceding[9]; void (__thiscall *add)(NameRegistry*,void*); };
 struct NameRegistry { NameMethods* methods; };

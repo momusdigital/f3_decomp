@@ -493,6 +493,7 @@ struct __declspec(align(16)) PivotXform
 };
 
 // @f3 0x0095e590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): alignChildrenToConstraints
 static __declspec(noinline) bool FUN_0095e380(Obj* obj, bool reportError) throw()
 {
     return obj->inner != 0 && reportError;

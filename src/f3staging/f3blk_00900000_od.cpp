@@ -183,6 +183,7 @@ void AxisRenderer::FUN_0090a3a0(void* matrix, float scale, int mode)
 }   // namespace f3m_0090a3a0
 
 // @f3 0x00904ea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::hkpWorld
 extern "C" void _ReadWriteBarrier();
 namespace Port904ea0 {
 struct WorldCtor;

@@ -871,6 +871,7 @@ struct hkpLinkedCollidableCFEA
 void __cdecl FUN_00cfe020(void* track, hkpAgentNnEntryCFEA* entry);
 
 // @f3 0x00999390 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgentNnMachine_DestroyAgent
 void __cdecl FUN_00cfea30(void* track, hkpAgentNnEntryCFEA* entry, hkpCollisionDispatcherCFEA* dispatch, void* constraintOwner)
 {
     void __cdecl FUN_00901fb0(void* array, int elemSize, void* storage, int newCapacity);
@@ -1005,6 +1006,7 @@ void __cdecl CloneRecord(hkpAgentNnTrackCFF2* track, hkpAgentNnEntryCFF2* entry)
 
 // Clones records from the end of appendee into track while track's last sector is not full, then inserts appendee's remaining sectors into track's sector array.
 // @f3 0x009994c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgentNnMachine_AppendTrack
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;
@@ -1228,6 +1230,7 @@ struct S_cfe020_Pool
 
 // Pops an S_cfe020_Entry from the pool's stack, copies it to dest, updates the owner slot pointers, and releases the block when the pool empties.
 // @f3 0x00998ba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgentNnMachine_InternalDeallocateEntry
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;
@@ -1621,6 +1624,7 @@ void __cdecl FUN_00cf1510(const SweptPose&, float, Transform&);
 
 // Computes swept transforms for both bodies, copies shapes and keys into temp bodies, and sets out fields from in and temp.
 // @f3 0x009987b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgentNnMachine_initInputAtTime
 struct Task1440Input
 {
     ValueWrapper<const PairBody*> bodyA, bodyB;

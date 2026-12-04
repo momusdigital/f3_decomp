@@ -4523,6 +4523,7 @@ struct FUN_00cfc030_cls
 
 // Initializes the object by zeroing arrays, setting up a reference-counted pointer array from v, and initializing a bit rotation sequence.
 // @f3 0x00985fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollisionDispatcher::hkpCollisionDispatcher
 extern const void* DAT_00e7d68c[];
 
 struct HkRefCount
@@ -5557,6 +5558,7 @@ void __cdecl FUN_00d923b0(S00cfb080_State* pkState);
 
 // Initializes the state by zeroing map arrays, setting color buffers to 100, assigning allocation and notification callbacks, and calling FUN_00d923b0.
 // @f3 0x009850c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollisionDispatcher::resetCreationFunctions
 void FUN_00990580();
 void FUN_00990560();
 void FUN_00990550();
@@ -5883,6 +5885,7 @@ struct Big
 
 // Fills the 7 Block entries in blk from src with conditional overrides based on src flags, and fills the 100-byte table with fixed values.
 // @f3 0x00985630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollisionDispatcher::initCollisionQualityInfo
 // Fills the six collision quality records and the 10 by 10 quality lookup table of the collision dispatcher
 // from the settings of the world.
 namespace cq985630 {

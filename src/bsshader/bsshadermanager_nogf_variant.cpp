@@ -1008,6 +1008,7 @@ __forceinline unsigned char ToByte(double f)
 }
 
 // @f3 0x00adbfc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderManager::GenerateNormalizationCubeMap
 extern NiPointer<NiTexture> DAT_0116f304;
 extern NiPointer<NiTexture> DAT_0116f300;
 extern NiPointer<NiTexture> DAT_0116f308;

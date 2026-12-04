@@ -559,6 +559,7 @@ struct Target
 };
 // Checks that every edge in the vertex list appears exactly twice with opposite orientation, returning true only when all edge keys have value 3.
 // @f3 0x00a76e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexVerticesConnectivity::isClosed
 struct EdgeKeyMap
 {
     int* m_elem;

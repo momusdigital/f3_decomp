@@ -1656,6 +1656,7 @@ inline void S00c31090_AddPool(PoolArrayArray& kPools, unsigned int uiIndex, Pool
 
 // Loads base particle data, fills pools for older versions, and otherwise reads pool sizes and creates a pool for each nonzero size.
 // @f3 0x00ad14d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiMeshPSysData::LoadBinary
 void NiMeshPSysDataStub::FUN_00c31090(NiStream& kStream)
 {
     NiMeshPSysDataLayout* pkThis = (NiMeshPSysDataLayout*)this;

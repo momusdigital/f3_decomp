@@ -39,6 +39,7 @@ class hkpPoweredChainMapperTarget
     int infoIndex;
 };
 // @f3 0x00a6f940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPoweredChainMapper::setMotors
 void hkReferencedObject::removeReference() const
 {
     hkReferencedObject* self = const_cast<hkReferencedObject*>(this);

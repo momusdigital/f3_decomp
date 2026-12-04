@@ -175,6 +175,7 @@ Entry item=entries[i];entries[i]=entries[k];entries[k]=item;
 }
 
 // @f3 0x007be880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Explosion::Init3D
 namespace ExplosionScene {
 inline float Abs(float x) {return (float)fabs((double)x);}
 struct Point { float x,y,z; Point() {} Point(float a,float b,float c):x(a),y(b),z(c) {} float Len() { float f=x*x+y*y+z*z;return (float)sqrt((double)f); } };
@@ -808,6 +809,7 @@ void Explosion::FUN_007be880()
 }
 
 // @f3 0x007bfe30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Explosion::ApplyImpactDecals
 // FUN_007bfe30 (4698 bytes): explosion decal/impact placement, a port of FNV 0x009ae6e0.
 // Compiled as /MT /O2 /GS /EHsc /Gy (the pack lists /Od /Oy-; the target is optimised code): full match there.
 // Fake matches: the dead comparison locals at the top of the function, and the named float in Floor().

@@ -148,6 +148,7 @@ struct TexCache
     TexArray m_textures;
 };
 // @f3 0x00801ac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiUnionBV::Copy
 namespace Texture1712 {
 class View
 {

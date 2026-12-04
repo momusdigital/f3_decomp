@@ -220,6 +220,7 @@ int __cdecl _FNV_Finite(double);
 int __cdecl _FNV_IsNaN(double);
 
 // @f3 0x00501250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::GetKeyForWorldCoord
 int __cdecl FUN_00c01895(double value);
 int __cdecl FUN_00c018aa(double value);
 

@@ -493,6 +493,7 @@ struct ViewerPrefix { S00d6a9b0_Owner* m_pOwnerObject; int unk04; int unk08; int
 struct WholeViewer : ViewerPrefix, S00d6a9b0_Obj {};
 
 // @f3 0x009f76f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBroadphaseViewer::postSimulationCallback
 #include <new>
 
 extern unsigned long DAT_0116913c;

@@ -267,6 +267,7 @@ struct FUN_00d5f850_cls
 
 // Zeroes a six-int buffer, fills it via v28, then stores the second element into unk20.
 // @f3 0x0049e910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRegionData::Save
 #include <stdlib.h>
 #include <string.h>
 

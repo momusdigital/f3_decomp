@@ -41,6 +41,7 @@ void* FUN_00824560(void* a, void* b, unsigned int n)
 
 
 struct S_0082a710 { int x; int a; short b; };
+// Proposed name (inferred, medium confidence): NiTMapBase<>::SetValue
 __declspec(noinline) void __stdcall FUN_0082a710(S_0082a710* p, int a, short b)
 {
     p->a = a;
@@ -124,6 +125,7 @@ void FUN_0089ec10(void*, int);
 extern char DAT_00e26014;
 
 struct C_008623a0 { void* FUN_008623a0(unsigned char); };
+// Proposed name (inferred, high confidence): RendererData@NiTexture::`scalar deleting destructor'
 void* C_008623a0::FUN_008623a0(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e26014;

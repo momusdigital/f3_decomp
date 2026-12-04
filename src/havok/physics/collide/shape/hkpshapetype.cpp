@@ -8,6 +8,7 @@ struct hkpCollisionDispatcher
 };
 
 // @f3 0x009d45d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkRegisterAlternateShapeTypes
 void FUN_00d46410(hkpCollisionDispatcher* dispatcher)
 {
     dispatcher->FUN_00cfbf60(2, 1);

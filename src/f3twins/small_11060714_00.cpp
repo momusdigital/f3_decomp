@@ -26,6 +26,7 @@ void __cdecl FUN_009cc0c0(void* agent, hkpShapeD32* shape, void* input, void* ou
 void __cdecl FUN_00a2b5b0(int* data, void* collector, void* input, void* output);
 void __cdecl FUN_009cc070();
 
+// Proposed name (inferred, high confidence): hkConvexListAgent3_destroy
 void __cdecl FUN_009bc980(void* agent, hkpShapeD32* shape, void* input, void* output, void* collector)
 {
     if (shape->m_flags & 0x20) {

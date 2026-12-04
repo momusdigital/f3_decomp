@@ -1029,6 +1029,7 @@ hkVector4Util_S::TransformPointArray(m_ucPackageByte.getTransform(),verts,manifo
 }
 }
 // @f3 0x009cc920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPredGskfAgent::processCollision
 struct F3CollisionInputPrefix9cc920 { class hkpCollisionDispatcher* dispatcher; float tolerance; };
 class hkpShape9cc920:public hkReferencedObject
 {

@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004fed60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterForm::Load
 extern float FUN_00dbea4c;
 #include <malloc.h>
 #include <stdlib.h>
@@ -654,6 +655,7 @@ bool Obj::FUN_004ec240(V* point,bool a,bool b,Entry* out,int* index,bool mode) {
 }   // namespace f3m_004ec240
 
 // @f3 0x004ffdb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWeather::Load
 #include <string.h>
 #include <intrin.h>
 

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00996cf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::defragment
 extern unsigned long DAT_010f3170;
 namespace f3m_00996cf0 {
 // Reconstructed layout support for the isolated current pack.

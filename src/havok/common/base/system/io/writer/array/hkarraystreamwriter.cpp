@@ -829,6 +829,7 @@ struct hkArrayStreamWriter_d469
 
 // Copies size bytes from mem into the indexed values array at m_offset, growing the array if needed, then advances m_offset and returns size.
 // @f3 0x00943c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkArrayStreamWriter::write
 struct Array451;
 namespace Helpers451 {
 void __cdecl FUN_00901e90(Array451* array, int capacity, int stride);

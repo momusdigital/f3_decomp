@@ -127,6 +127,7 @@ class FUN_00cb1600 : public CB1600StreamBase
 
 // Constructs a CB1600MemoryStreamWriter in place at the end of the buffer and stores it as the stream's writer, then removes its reference.
 // @f3 0x00923070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkErrStream::hkErrStream
 FUN_00cb1600::FUN_00cb1600(void* apBuffer, int aiBufferSize) : CB1600StreamBase(0)
 {
     CB1600MemoryStreamWriter* writer =
@@ -201,6 +202,7 @@ struct DiagLogger
 extern const char str_010c85ac[];
 
 // @f3 0x009231a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkErrorMessage
 void FUN_00cb1750(const char* apMsg)
 {
     DiagBuffer buf;

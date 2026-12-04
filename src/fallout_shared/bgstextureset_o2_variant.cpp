@@ -49,6 +49,7 @@ struct FUN_00b66c40_t
     float FUN_00b66c40();
 };
 // @f3 0x00aea020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::GetEnvMapLODFade
 extern float DAT_0116f24c;
 extern float DAT_0116f250;
 extern float DAT_0116f254;

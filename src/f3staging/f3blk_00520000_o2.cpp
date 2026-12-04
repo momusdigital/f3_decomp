@@ -633,6 +633,7 @@ bool __cdecl FUN_0052fe90(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }   // namespace f3m_0052fe90
 
 // @f3 0x00528730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::MoveToFunctionBase
 struct Vec3 { float x, y, z; };
 struct Mat9 { float m[9]; };
 struct ZeroArg { float f; bool b0, b1, b2, b3, b4; ZeroArg() : f(0.0f), b0(false), b1(false), b2(false), b3(false), b4(false) {} };
@@ -1637,6 +1638,7 @@ bool FUN_0053e240()
 }
 
 // @f3 0x0052afb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetWeaponHealthFunction
 namespace f3m_0052afb0 {
 class TESObjectREFR
 {
@@ -1733,6 +1735,7 @@ int __cdecl FUN_0053dd00(){return 905;}
 }   // namespace f3m_0053dd00
 
 // @f3 0x0052c240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetTargetDOF
 #include <intrin.h>
 extern unsigned int DAT_01179af4;
 extern char DAT_00dd60f0[];
@@ -1751,6 +1754,7 @@ bool __cdecl FUN_0052c240() {
 }   // namespace f3m_0052c240
 
 // @f3 0x00525860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetPCIsSex
 extern FUN_0052f920_Obj* DAT_0107a104;
 namespace f3m_00525860 {
 struct FUN_0052f920_Obj { };
@@ -1770,6 +1774,7 @@ bool __cdecl FUN_00525860(void* paramInfo, void* scriptData, void* thisObj, void
 }   // namespace f3m_00525860
 
 // @f3 0x0052b620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ResetCellFunction
 struct RunResult { void FUN_004d34f0(int, int); };
 bool FUN_0052b620(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
 {
@@ -2050,6 +2055,7 @@ bool __cdecl FUN_0052b380(int a1, int a2, Obj* object, int a4, int a5, int a6,
 }   // namespace f3m_0052b380
 
 // @f3 0x00524f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetStageFunction
 namespace f3m_00524f80 {
 namespace m524f80 {
 
@@ -2083,6 +2089,7 @@ bool __cdecl FUN_00524f80(
 }   // namespace f3m_00524f80
 
 // @f3 0x0052e4f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `Script::ResetDialogueFlags'::`2'::MobDialogueFlagResetter::Operate
 namespace f3m_0052e4f0 {
 struct RefMap0040
 {
@@ -2385,6 +2392,7 @@ void __stdcall FUN_0052e4f0(Ref0052e4f0* obj)
 }   // namespace f3m_0052e4f0
 
 // @f3 0x0052c840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SendSherlockDebugPage
 #include <string.h>
 
 namespace f3m_0052c840 {
@@ -2472,6 +2480,7 @@ bool FUN_00525920(unsigned int a1, unsigned int a2, unsigned int a3,
 }   // namespace f3m_00525920
 
 // @f3 0x0052efd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsAlignment_Execute
 namespace f3m_0052efd0 {
 bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6,
@@ -2554,6 +2563,7 @@ bool __cdecl FUN_00524710(int unused1, int unused2, Obj* object, int unused3,
 }   // namespace f3m_00524710
 
 // @f3 0x00530a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTexturingProperty::SetBaseTexture
 namespace f3m_00530a70 {
 class TexTexture {
 public:
@@ -3133,6 +3143,7 @@ bool __cdecl FUN_0052e850()
 }   // namespace f3m_0052e850
 
 // @f3 0x005253a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetInCellParam
 #include <string.h>
 namespace f3m_005253a0 {
 char __cdecl FUN_00517950(int a1, int a2, int* a3, int* a4, int a5, int a6, int a7, int* out1, int* out2);
@@ -3203,6 +3214,7 @@ bool __cdecl FUN_0052f6e0(void* paramInfo, void* scriptData, TESObjectREFR* this
 }   // namespace f3m_0052f6e0
 
 // @f3 0x00524040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsVoiceType_Execute
 namespace f3m_00524040 {
 struct ParamInfo {};
 struct TESObjectREFR {};
@@ -3220,6 +3232,7 @@ bool __cdecl FUN_00524040(ParamInfo* a1, void* a2, TESObjectREFR* a3, TESObjectR
 }   // namespace f3m_00524040
 
 // @f3 0x00529540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetPCFactionMurder_Execute
 namespace f3m_00529540 {
 namespace match529540 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -3415,6 +3428,7 @@ bool __cdecl FUN_00523b80(int a,int b,int c,int d,State523b80* state,int f,doubl
 }   // namespace f3m_00523b80
 
 // @f3 0x00522a90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetAngle_Execute
 namespace f3m_00522a90 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int, signed char*);
 extern bool __cdecl FUN_0050ecf0(int,int,int,int);
@@ -3433,6 +3447,7 @@ bool __cdecl FUN_00523bb0(int a,int b,int c,int d,int e,Context523bb0* context,d
 }   // namespace f3m_00523bb0
 
 // @f3 0x00529450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetPCExpelled_Execute
 namespace f3m_00529450 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 extern void __cdecl FUN_00511f50(int,int,int,int);
@@ -3448,6 +3463,7 @@ bool FUN_00528d00(void* a,void* b,void* c,void* d,void* e,void* f,void* g) { ret
 }   // namespace f3m_00528d00
 
 // @f3 0x00524950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetItemCount
 namespace f3m_00524950 {
 namespace Script4950 {
 extern bool __cdecl FUN_00517950(unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned*);
@@ -3662,6 +3678,7 @@ int __cdecl FUN_00523eb0(int a,int b,void* object,int d,int e,int argument,doubl
 }   // namespace f3m_00523eb0
 
 // @f3 0x005295a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetPCFactionMurder_Execute
 namespace f3m_005295a0 {
 namespace Script95A0 {
 struct Target { void FUN_005512f0(int mask,int value); };
@@ -4246,6 +4263,7 @@ bool __cdecl FUN_00520a00()
 }   // namespace f3m_00520a00
 
 // @f3 0x00522a30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetStartingPos_Execute
 namespace f3m_00522a30 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,signed char*);
 bool __cdecl FUN_0050ed80(void*,int,int,double*);
@@ -5010,6 +5028,7 @@ bool FUN_00531a10(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;i
 }   // namespace f3m_00531a10
 
 // @f3 0x00525740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetInFaction
 namespace f3m_00525740 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_00510520(void*,int,int,double*);
@@ -5035,6 +5054,7 @@ bool FUN_00524eb0(unsigned int a1, unsigned int a2, unsigned int a3,
 }   // namespace f3m_00524eb0
 
 // @f3 0x00527ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_IsWeaponInList_Execute
 namespace f3m_00527ca0 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_00514d30(void*,int,int,double*);
@@ -5072,6 +5092,7 @@ bool __cdecl FUN_005270b0(int a,int b,int c,int d,int e,Subject5270b0* subject,d
 }   // namespace f3m_005270b0
 
 // @f3 0x00527a30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetPlayerControlsDisabledFunction
 namespace f3m_00527a30 {
 namespace match527a30 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*,int*,int*,int*,int*,int*,int*);
@@ -5113,6 +5134,7 @@ bool __cdecl FUN_0052a210()
 }   // namespace f3m_0052a210
 
 // @f3 0x00524d90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetTalkedToPCParam
 namespace f3m_00524d90 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 extern bool __cdecl FUN_0050fb60(unsigned,unsigned,unsigned,void*);
@@ -5124,6 +5146,7 @@ bool __cdecl FUN_00524d90(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }   // namespace f3m_00524d90
 
 // @f3 0x00523370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetLineOfSight_Execute
 namespace f3m_00523370 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl FUN_00515850(int,int,int,int);
 bool FUN_00523370(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return FUN_00515850(c,value,0,g);}
@@ -5160,6 +5183,7 @@ bool __cdecl FUN_005221a0(unsigned int unused1,unsigned int unused2,void* refere
 }   // namespace f3m_005221a0
 
 // @f3 0x0052df90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetNPCRadio
 namespace f3m_0052df90 {
 struct CodexModeActor;
 struct CodexModeVtable {
@@ -5291,6 +5315,7 @@ bool __cdecl FUN_00523270(unsigned int unused1,unsigned int unused2,void* refere
 }   // namespace f3m_00523270
 
 // @f3 0x00525340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetInCell
 namespace f3m_00525340 {
 struct ParamInfo;
 struct Script;
@@ -5323,6 +5348,7 @@ bool FUN_00530380(void* a,void* b,void* c,void* d,void* e,void* f,void* g) { ret
 }   // namespace f3m_00530380
 
 // @f3 0x00529020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsActorDetected
 #include <intrin.h>
 extern char DAT_00f47aa8[];
 extern char DAT_00f47ac4[];
@@ -5352,6 +5378,7 @@ unsigned char __cdecl FUN_00529020(int a1,int a2,int a3,int a4,int a5,int a6,dou
 }   // namespace f3m_00529020
 
 // @f3 0x0052fca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetVATSFrontAreaFree_Execute
 namespace f3m_0052fca0 {
 namespace match52fca0 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
@@ -5385,6 +5412,7 @@ bool FUN_00520880(int a,int b,int c,int d,int e,int f,int g,int h){int index;flo
 }   // namespace f3m_00520880
 
 // @f3 0x0052c650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_IsPlayerActionActive_Execute
 namespace f3m_0052c650 {
 namespace ScriptC650 {
 extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned*);
@@ -5511,6 +5539,7 @@ bool FUN_0052d490(int a,int b,int c,int d,int e,int f,int g,int h){int value=3;F
 }   // namespace f3m_0052d490
 
 // @f3 0x00529960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetCombatTargetFunction
 #include <intrin.h>
 extern char DAT_00f47ac4[];
 extern char DAT_00f47aa8[];
@@ -5808,6 +5837,7 @@ unsigned char __cdecl FUN_00529960(int a1,int a2,int a3,int a4,int a5,int a6,dou
 }   // namespace f3m_00529960
 
 // @f3 0x0052c770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetTalkingActivatorActor_Execute
 namespace f3m_0052c770 {
 struct CodexTargetActor;
 struct CodexTargetVtable {
@@ -6140,6 +6170,7 @@ bool __cdecl FUN_00526f30(int a,int b,void* actor,int d,int e,CodexCommandOwner*
 }   // namespace f3m_00526f30
 
 // @f3 0x005258c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetPCInFaction
 namespace f3m_005258c0 {
 bool __cdecl FUN_00510520(FUN_0052f920_Obj* actor, RunResult* form, int unused, double* out);
 
@@ -6164,6 +6195,7 @@ bool FUN_0052ae70(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {retu
 }   // namespace f3m_0052ae70
 
 // @f3 0x005261f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetDeadCount
 namespace f3m_005261f0 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 extern bool __cdecl FUN_00510b90(void*,unsigned,unsigned,void*);
@@ -6245,6 +6277,7 @@ bool FUN_005302a0(void* a,void* b,void* c,void* d,void* e,void* f,double* result
 }   // namespace f3m_005302a0
 
 // @f3 0x00534920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::PrintHDRParamFunction
 namespace f3m_00534920 {
 struct Data5349 {float unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C;};struct Branch5349 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; Data5349* unk6C;};struct Step5349 {int unk00;Branch5349* unk04;};struct Root5349 {int unk00,unk04;Step5349* unk08;Data5349* Data(){return unk08->unk04->unk6C;}};extern Root5349* DAT_0116ef9c;extern float DAT_01068000,DAT_0116ef80,DAT_0116ef78,DAT_0116ef7c;
 extern char DAT_00dd81b4[],DAT_00dd81ac[],DAT_00dd8184[],DAT_00dd815c[],DAT_00dd8154[],DAT_00dd812c[],DAT_00dd8124[],DAT_00dd80f8[],DAT_00dd80d0[],DAT_00dd80a8[];extern void __cdecl FUN_006195d0(const char*,...);
@@ -6555,6 +6588,7 @@ void __cdecl FUN_00523290(Obj523290* obj, float value) {
 }   // namespace f3m_00523290
 
 // @f3 0x0052ef10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsUsedItemEquipType_Execute
 namespace f3m_0052ef10 {
 namespace match52ef10 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
@@ -6584,6 +6618,7 @@ bool FUN_00525180(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {retu
 }   // namespace f3m_00525180
 
 // @f3 0x0052c7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_IsTalkingActivatorActor_Execute
 namespace f3m_0052c7e0 {
 namespace f3m_0052c7e0 {
 class TESObjectREFR;
@@ -6609,6 +6644,7 @@ bool __cdecl FUN_0052c7e0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }   // namespace f3m_0052c7e0
 
 // @f3 0x00525000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::StartQuestFunction
 namespace f3m_00525000 {
 struct Ref5250 { void FUN_0055c690(int); };
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Ref5250**);
@@ -6621,6 +6657,7 @@ bool __cdecl FUN_00525000(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 }   // namespace f3m_00525000
 
 // @f3 0x0053e5d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_RefreshINI_Execute
 extern const char DAT_0116d880[];
 extern const char DAT_00dd95e0[];
 extern const char* DAT_00f6dd8c;
@@ -6711,6 +6748,7 @@ bool __cdecl FUN_00528280(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }   // namespace f3m_00528280
 
 // @f3 0x0052f660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetConcussed_Execute
 namespace f3m_0052f660 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
 extern bool __cdecl FUN_00513b90(int,void*,int,void*);
@@ -6742,6 +6780,7 @@ bool FUN_005301a0(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigne
 }   // namespace f3m_005301a0
 
 // @f3 0x005250a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::CompleteQuestFunction
 namespace f3m_005250a0 {
 struct Target5250 {void FUN_0055c6b0(bool);};extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,Target5250**);
 bool FUN_005250a0(int a,int b,int c,int d,int e,int f,int g,int h){Target5250* target=0;if(!FUN_00517950(a,b,h,c,d,e,f,&target))return false;if(target)target->FUN_0055c6b0(true);return true;}
@@ -6770,6 +6809,7 @@ void CodexBufferClearC::FUN_0053a140() {
 }   // namespace f3m_0053a140
 
 // @f3 0x0052fc40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetVATSBackAreaFree_Execute
 namespace f3m_0052fc40 {
 namespace ScriptFC40 {
 extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned*);
@@ -6779,6 +6819,7 @@ bool FUN_0052fc40(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigne
 }   // namespace f3m_0052fc40
 
 // @f3 0x005221c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetBaseActorValue_Execute
 namespace f3m_005221c0 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_0050f020(void*,int,int,double*);
@@ -6948,6 +6989,7 @@ bool __cdecl FUN_00527d40(int a,int b,int c,int d,int e,int f,void* out) { if(c)
 }   // namespace f3m_00527d40
 
 // @f3 0x0052b4b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::StopMagicShader
 extern float DAT_00db38b8;
 extern char DAT_00dd6e44[]; extern char DAT_00dd6e14[];
 namespace f3m_0052b4b0 {
@@ -7142,6 +7184,7 @@ bool __cdecl FUN_00523b50(void* a,void* b,void* c,void* d,void* e,Event523B* eve
 }   // namespace f3m_00523b50
 
 // @f3 0x00525050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::StopQuestFunction
 namespace f3m_00525050 {
 namespace Script5050 {
 struct Target { void FUN_0055c690(bool); };
@@ -7167,6 +7210,7 @@ int __cdecl FUN_00524870(void* a1, void* a2, void* a3, void* a4,
 }   // namespace f3m_00524870
 
 // @f3 0x0052d4e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_IsKiller_Execute
 namespace f3m_0052d4e0 {
 namespace match52d4e0 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
@@ -7176,6 +7220,7 @@ bool FUN_0052d4e0(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* 
 }   // namespace f3m_0052d4e0
 
 // @f3 0x00525660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsCreatureType_Execute
 namespace f3m_00525660 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);
 bool __cdecl FUN_00510330(void*,int,int,double*);
@@ -7296,6 +7341,7 @@ bool __cdecl FUN_00525ae0(void* a,void* b,void* reference,void* d,void* e,void* 
 }   // namespace f3m_00525ae0
 
 // @f3 0x0052d540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_IsKillerObject_Execute
 namespace f3m_0052d540 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_00515680(void*,int,int,double*);
@@ -7324,12 +7370,14 @@ bool FUN_00527070(int a,int b,void* c,int d,int e,Manager5270* manager,double* r
 }   // namespace f3m_00527070
 
 // @f3 0x00528fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetDetectionLevel_Execute
 namespace f3m_00528fa0 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl FUN_00511e00(int,int,int,int);
 bool FUN_00528fa0(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return FUN_00511e00(c,value,0,g);}
 }   // namespace f3m_00528fa0
 
 // @f3 0x00529700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetPCFactionAttack_Execute
 namespace f3m_00529700 {
 // 0x00529700 - script function: runs the shared parameter fetch, then hands the
 // found reference to the flag-to-double helper. Same shape as FUN_0052fe90.
@@ -7387,6 +7435,7 @@ bool __cdecl FUN_00525720(void*,void*,void* context,void*,void*,void*,void* resu
 }   // namespace f3m_00525720
 
 // @f3 0x00525b60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetFactionRank_Execute
 namespace f3m_00525b60 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
 extern bool __cdecl FUN_00510880(int,void*,int,void*);
@@ -7410,6 +7459,7 @@ bool __cdecl FUN_0052fa40(void* a,void* b,void* reference,void* d,void* e,void* 
 }   // namespace f3m_0052fa40
 
 // @f3 0x00522af0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetStartingAngle_Execute
 namespace f3m_00522af0 {
 namespace Script2AF0 {
 extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,signed char*);
@@ -7731,6 +7781,7 @@ bool FUN_00539df0(unsigned a,unsigned b,void* actor,unsigned d,unsigned e,unsign
 }   // namespace f3m_00539df0
 
 // @f3 0x005228b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetPos_Execute
 namespace f3m_005228b0 {
 namespace Script28B0 {
 extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,signed char*);
@@ -7927,6 +7978,7 @@ bool __cdecl FUN_0052e910(int a1,int a2,Obj52e910* object,int a4,int a5,int a6,i
 }   // namespace f3m_0052e910
 
 // @f3 0x00525540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsClass_Execute
 namespace f3m_00525540 {
 namespace match525540 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -7954,6 +8006,7 @@ bool FUN_005259e0(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {retu
 }   // namespace f3m_005259e0
 
 // @f3 0x00523a90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_MenuMode_Execute
 namespace f3m_00523a90 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_0050ee80(void*,int,int,double*);
@@ -7965,6 +8018,7 @@ bool __cdecl FUN_00523a90(int a1,int a2,int a3,int a4,int a5,int a6,double* out,
 }   // namespace f3m_00523a90
 
 // @f3 0x0052f030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_ResetQuest_Execute
 namespace f3m_0052f030 {
 struct CodexParsedCommand { void FUN_0055cac0(); };
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,CodexParsedCommand**);
@@ -8040,6 +8094,7 @@ bool FUN_0052b7a0(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {retu
 }   // namespace f3m_0052b7a0
 
 // @f3 0x0052e480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_TriggerScreenBlood_Execute
 namespace f3m_0052e480 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 void __cdecl FUN_00492e70(int,float,int);
@@ -8063,6 +8118,7 @@ void FUN_005252a0(int a1, int a2, void* obj, int a4, int a5, int a6, double* out
 }   // namespace f3m_005252a0
 
 // @f3 0x0052b700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetPCMiscStat
 namespace f3m_0052b700 {
 struct RunResult;
 bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
@@ -8158,6 +8214,7 @@ bool __cdecl FUN_00530500(int a,int b,int c,int d,int e,int f,int g,int h) { uns
 }   // namespace f3m_00530500
 
 // @f3 0x00525600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsRace_Execute
 namespace f3m_00525600 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 extern bool __cdecl FUN_005102b0(void*,unsigned,unsigned,void*);
@@ -8193,6 +8250,7 @@ bool __cdecl FUN_00526fb0(int a1,int a2,Obj526fb0* object,int a4,int a5,int a6,d
 }   // namespace f3m_00526fb0
 
 // @f3 0x00530660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetTaskThreadUpdateSleepFunction
 extern int DAT_01066434;
 extern char DAT_00dd763c[];
 namespace f3m_00530660 {
@@ -8208,6 +8266,7 @@ bool __cdecl FUN_00530660(int a,int b,int c,int d,int e,int f,int unused,int h) 
 }   // namespace f3m_00530660
 
 // @f3 0x00529ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetSpellUsageNum_Execute
 namespace f3m_00529ef0 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);
 bool __cdecl FUN_00512260(void*,int,int,double*);
@@ -8219,6 +8278,7 @@ bool __cdecl FUN_00529ef0(int a,int b,void* object,int d,int e,int f,double* res
 }   // namespace f3m_00529ef0
 
 // @f3 0x0052fdd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetVATSBackTargetVisible_Execute
 namespace f3m_0052fdd0 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 extern bool __cdecl FUN_00514180(void*,void*,int,double*);
@@ -8396,6 +8456,7 @@ bool __cdecl FUN_00525c60(int a,int b,TESObjectREFR* reference,int d,int e,int f
 }   // namespace f3m_00525c60
 
 // @f3 0x00526020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetGlobalValue
 namespace f3m_00526020 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);
 bool __cdecl FUN_00510910(void*,int,int,double*);
@@ -8407,6 +8468,7 @@ bool __cdecl FUN_00526020(int a,int b,void* object,int d,int e,int f,double* res
 }   // namespace f3m_00526020
 
 // @f3 0x0052fe30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetVATSFrontTargetVisible_Execute
 namespace f3m_0052fe30 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_005141f0(void*,int,int,double*);
@@ -8419,6 +8481,7 @@ bool __cdecl FUN_0052fe30(int a1,int a2,void* object,int a4,int a5,int a6,double
 }   // namespace f3m_0052fe30
 
 // @f3 0x0052e770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetFactionRelation_Execute
 namespace f3m_0052e770 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,void**);
 bool __cdecl FUN_005134c0(void*,void*,int,double*);
@@ -8530,6 +8593,7 @@ bool FUN_0052ae30(int a,int b,int c,int d,int e,int f,int g){return FUN_00512b40
 }   // namespace f3m_0052ae30
 
 // @f3 0x005257a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetPCIsClass
 namespace f3m_005257a0 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_00510230(void*,int,int,double*);
@@ -8586,6 +8650,7 @@ bool __cdecl FUN_0052e1f0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }   // namespace f3m_0052e1f0
 
 // @f3 0x0052fd10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetVATSRightTargetVisible_Execute
 namespace f3m_0052fd10 {
 struct RunResult;
 bool __cdecl FUN_00517950(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, RunResult**);
@@ -8637,6 +8702,7 @@ void __cdecl FUN_00524c70(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }   // namespace f3m_00524c70
 
 // @f3 0x0052b6a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ModPCMiscStat
 namespace f3m_0052b6a0 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**,void**);
 extern void __cdecl FUN_0048c3a0(void*,void*);
@@ -8765,6 +8831,7 @@ bool FUN_00524520() { Callback previous=DAT_0116efe4; DAT_0116efe4=FUN_00524510;
 }   // namespace f3m_00524520
 
 // @f3 0x0052fbe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetVATSLeftAreaFree_Execute
 namespace f3m_0052fbe0 {
 bool FUN_00517950(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
                   void* containingObj, void* script, void* eventList, ...);
@@ -8837,6 +8904,7 @@ bool __cdecl FUN_005281c0(int a,int b,int c,int d,int e,int f,void* out) { if(!c
 }   // namespace f3m_005281c0
 
 // @f3 0x00529e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_IsSpellTarget_Execute
 namespace f3m_00529e90 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_005121e0(void*,int,int,double*);
@@ -8879,6 +8947,7 @@ bool __cdecl FUN_00523af0(void*,void*,void*,void*,void*,void*,double* result) {
 }   // namespace f3m_00523af0
 
 // @f3 0x00529e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_HasMagicEffect_Execute
 namespace f3m_00529e30 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
 extern bool __cdecl FUN_00512160(int,void*,int,void*);
@@ -8906,6 +8975,7 @@ bool FUN_0052c710(unsigned int a1, unsigned int a2, unsigned int a3, unsigned in
 }   // namespace f3m_0052c710
 
 // @f3 0x0052d040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::PushActorAwayFunction
 extern char DAT_00dd71c0[];
 namespace f3m_0052d040 {
 struct Vec52d040 { float x,y,z; };
@@ -9336,6 +9406,7 @@ bool __cdecl FUN_00528220(void*,void*,void* reference,void*,void*,void*,void* re
 }   // namespace f3m_00528220
 
 // @f3 0x00525240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsCurrentWeather_Execute
 namespace f3m_00525240 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 extern bool __cdecl FUN_00514a90(void*,void*,int,double*);
@@ -9343,6 +9414,7 @@ bool __cdecl FUN_00525240(void* a,void* b,void* reference,void* d,void* e,void* 
 }   // namespace f3m_00525240
 
 // @f3 0x005256c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsSex_Execute
 namespace f3m_005256c0 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl FUN_00510390(int,int,int,int);
 bool FUN_005256c0(int a,int b,int c,int d,int e,int f,int g,int h){int value;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return FUN_00510390(c,value,0,g);}
@@ -9408,6 +9480,7 @@ bool FUN_005254e0(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7
 }   // namespace f3m_005254e0
 
 // @f3 0x00525b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsReference_Execute
 namespace f3m_00525b00 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_00510810(void*,int,int,double*);
@@ -9644,6 +9717,7 @@ bool __cdecl FUN_0052a5f0(int,int,void*object,int,int,int,double*out,int){return
 }   // namespace f3m_0052a5f0
 
 // @f3 0x0052e3c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsObjectType_Execute
 namespace f3m_0052e3c0 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,unsigned char*);
 bool __cdecl FUN_005132c0(void*,int,int,double*);
@@ -9988,6 +10062,7 @@ bool __cdecl FUN_00527e50(int,int,void* object,int,int,int,unsigned int value){i
 }   // namespace f3m_00527e50
 
 // @f3 0x0052ba90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleWaterSystem
 namespace Command148{
 extern bool DAT_00f4cf80;
 extern const char DAT_00dd6f18[],DAT_00dd6f08[];
@@ -10028,6 +10103,7 @@ bool __cdecl FUN_0052ba90(){
 }
 
 // @f3 0x00529620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetPCEnemyofFaction_Execute
 namespace f3m_00529620 {
 namespace Command149{
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
@@ -10445,6 +10521,7 @@ bool __cdecl FUN_005260e0(int,int,void* object,int,int,int,unsigned int value){r
 }   // namespace f3m_005260e0
 
 // @f3 0x00530320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleDepthBiasFunction
 extern bool DAT_01067b4f;
 extern const char DAT_00dd75d0[],DAT_00dd75cc[],DAT_00dd75b4[];
 namespace f3m_00530320 {
@@ -10455,6 +10532,7 @@ bool __cdecl FUN_00530320(){DAT_01067b4f=!DAT_01067b4f;FUN_006195d0(DAT_00dd75b4
 }   // namespace f3m_00530320
 
 // @f3 0x00525a00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsUsedItem_Execute
 namespace f3m_00525a00 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl FUN_00514b70(void*,void*,int,void*);
@@ -11013,6 +11091,7 @@ void __cdecl FUN_0052ea70(void* a,void* b,void* target,void* d,void* e,void* f,v
 }   // namespace f3m_0052ea70
 
 // @f3 0x0052d5a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetFactionCombatReaction_Execute
 namespace f3m_0052d5a0 {
 namespace Command189{
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
@@ -11054,6 +11133,7 @@ bool __cdecl FUN_00524e50(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 }   // namespace f3m_00524e50
 
 // @f3 0x00531910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_CenterOnExterior_Execute
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*,int*);
 struct SelectionResult {};
 struct SelectionWorld {SelectionResult* FUN_00501d20(int,int);SelectionResult* FUN_00503ea0(int,int);};
@@ -11214,6 +11294,7 @@ bool __cdecl FUN_00528240(void*,void*,void* object,void*,void*,void*,void* resul
 }   // namespace f3m_00528240
 
 // @f3 0x00527b10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetHeadingAngleFunction
 namespace f3m_00527b10 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl FUN_00510d00(void*,void*,int,void*);
@@ -11306,6 +11387,7 @@ Owner53a2* Owner53a2::FUN_0053a2f0(unsigned flags){unk00=DAT_00dd900c;if(unk04){
 }   // namespace f3m_0053a2f0
 
 // @f3 0x0052f080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetQuestDelay_Execute
 namespace f3m_0052f080 {
 namespace Match2F0 {
 struct Object;struct Table {void* unk00;void* unk04;void* unk08;void* unk0c;void* unk10;void* unk14;void* unk18;void* unk1c;void* unk20;void* unk24;void* unk28;void* unk2c;void* unk30;void* unk34;void* unk38;void* unk3c;void* unk40;void* unk44;void (__thiscall* Update)(Object*,unsigned);};struct Object {Table* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;float value;};
@@ -11321,6 +11403,7 @@ bool __cdecl FUN_00524c90(void*,void*,void* reference,void*,void*,void*,void* re
 }   // namespace f3m_00524c90
 
 // @f3 0x00528be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsCurrentPackage_Execute
 namespace f3m_00528be0 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl FUN_00511c30(void*,void*,int,void*);
@@ -11528,6 +11611,7 @@ void FUN_0052b780(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 }   // namespace f3m_0052b780
 
 // @f3 0x00525a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetIsUsedItemType_Execute
 namespace f3m_00525a60 {
 // FUN_00525a60 - script opcode handler: read one bool from script data, then
 // store the derived value through FUN_00510710. Same argument permutation as
@@ -11706,6 +11790,7 @@ bool __cdecl FUN_00525200(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 }   // namespace f3m_00525200
 
 // @f3 0x00526080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetDisposition
 namespace f3m_00526080 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl FUN_00510960(void*,void*,int,void*);
@@ -11728,6 +11813,7 @@ bool __cdecl FUN_00523f10(void*,void*,void* reference,void*,void*,void*,void* re
 }   // namespace f3m_00523f10
 
 // @f3 0x005244a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleTrees
 namespace f3m_005244a0 {
 extern bool DAT_01073c88;struct State5244{int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;bool enabled;};State5244* __cdecl FUN_0059baa0(int);void __cdecl FUN_006195d0(const char*,...);
 __forceinline int Enabled5244(){return DAT_01073c88&&FUN_0059baa0(1)->enabled;}
@@ -11928,6 +12014,7 @@ bool FUN_00524810(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7
 }   // namespace f3m_00524810
 
 // @f3 0x00521760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetActorValue_Execute
 namespace f3m_00521760 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl FUN_0050ef90(void*,void*,int,void*);
@@ -12002,6 +12089,7 @@ void __cdecl FUN_0052fa60(int a1, int a2, CondObj* obj, int a4, int a5, int a6, 
 }   // namespace f3m_0052fa60
 
 // @f3 0x0052bf20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::RunCellTest
 struct RunResult;
 
 class ResultMgr {
@@ -12454,6 +12542,7 @@ bool __cdecl FUN_005255a0(unsigned int a1, unsigned int a2, unsigned int a3,
 }   // namespace f3m_005255a0
 
 // @f3 0x0052ef70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetThreatRatio_Execute
 namespace f3m_0052ef70 {
 bool __cdecl FUN_005138d0(unsigned int thisObj, RunResult* object, int unk, unsigned int result);
 
@@ -12578,6 +12667,7 @@ bool __cdecl FUN_00528c50(void* a1, void* a2, void* a3, void* a4, void* a5,
 }   // namespace f3m_00528c50
 
 // @f3 0x00528090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetCrimeKnownFunction
 namespace f3m_00528090 {
 namespace f3m_00528090 {
 
@@ -12660,6 +12750,7 @@ bool __cdecl FUN_0052c6b0(unsigned int a1, unsigned int a2, f3m_0052c6b0::Ref52c
 }   // namespace f3m_0052c6b0
 
 // @f3 0x00525470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetCellPublicFunction
 namespace f3m_00525470 {
 struct Target525470 {void FUN_004d3340(bool);};
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target525470**,int*);
@@ -12667,6 +12758,7 @@ bool __cdecl FUN_00525470(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 }   // namespace f3m_00525470
 
 // @f3 0x00525800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetPCIsRace
 namespace match525800 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool FUN_005102b0(void*,void*,void*,void*);
@@ -12679,6 +12771,7 @@ bool FUN_00525800(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7
 }
 
 // @f3 0x00529760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetPCFactionAttack_Execute
 namespace f3m_00529760 {
 struct Target529760 {void FUN_005512f0(unsigned,bool);};
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target529760**,int*);
@@ -12707,6 +12800,7 @@ bool __cdecl FUN_00528ea0(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }   // namespace f3m_00528ea0
 
 // @f3 0x00527da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_IsWeaponSkillType_Execute
 namespace f3m_00527da0 {
 namespace match527da0 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -12814,6 +12908,7 @@ bool __cdecl FUN_00526e30(unsigned int a1, unsigned int a2, unsigned int a3,
 }   // namespace f3m_00526e30
 
 // @f3 0x0052ff00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_IsInCriticalStage_Execute
 namespace f3m_0052ff00 {
 bool __cdecl FUN_00517950(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*);
 bool __cdecl FUN_00512420(unsigned int, unsigned int, unsigned int, unsigned int);
@@ -12829,6 +12924,7 @@ bool __cdecl FUN_00538320(int a1,int a2,int a3,int a4,int a5,int a6,int,int a8){
 }   // namespace f3m_00538320
 
 // @f3 0x00529680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetPCEnemyofFaction_Execute
 namespace f3m_00529680 {
 struct ToggleTarget { void FUN_005512f0(unsigned int,bool); };
 bool __cdecl FUN_00517950(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,ToggleTarget**,unsigned int*);
@@ -12879,6 +12975,7 @@ bool __cdecl FUN_0052bb90(void* paramInfo, void* scriptData, FUN_0052bb90_Ref* t
 }   // namespace f3m_0052bb90
 
 // @f3 0x0052de40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::PipboyRadio
 extern char const DAT_00db3ab4[];
 namespace f3m_0052de40 {
 namespace task0265 {
@@ -12998,6 +13095,7 @@ bool __cdecl FUN_00527870(unsigned int param_1, unsigned int param_2, unsigned i
 }
 
 // @f3 0x0052fd70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetVATSLeftTargetVisible_Execute
 namespace f3m_0052fd70 {
 bool __cdecl FUN_00517950(int a1, int a2, int a8, int a3, int a4, int a5, int a6, int* out);
 bool __cdecl FUN_00514110(int a3, int v, int z, int a7);
@@ -13399,6 +13497,7 @@ bool FUN_0052cc00(const ScriptParameter* scriptParameter,
 }   // namespace f3m_0052cc00
 
 // @f3 0x00526140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ModDisposition
 namespace f3m_00526140 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 class ScriptParameter; class Script; class ScriptLocals;
@@ -13777,6 +13876,7 @@ bool FUN_0052d200(const ScriptParameter* apParameters, const char* apCompiledPar
 }   // namespace f3m_0052d200
 
 // @f3 0x0052e7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_IsLastIdlePlayed_Execute
 namespace f3m_0052e7e0 {
 // FNV recovery:6330 adaptation with correct script-command signature.
 namespace task0316 {
@@ -13807,6 +13907,7 @@ bool FUN_0052e7e0(const ScriptParameter* parameters,
 }   // namespace f3m_0052e7e0
 
 // @f3 0x0052fb20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_IsCombatTarget_Execute
 namespace f3m_0052fb20 {
 namespace fo3_52fb20 {
 class ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
@@ -13850,6 +13951,7 @@ bool FUN_0052d300(void* paramInfo, void* scriptData, void* thisObj, void* contai
 }   // namespace f3m_0052d300
 
 // @f3 0x00528140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetCrimeFunction
 namespace f3m_00528140 {
 namespace f3_00528140 {
 class ScriptParameter;
@@ -13881,6 +13983,7 @@ bool __cdecl FUN_00528140(const ScriptParameter* parameters, const char* scriptD
 }   // namespace f3m_00528140
 
 // @f3 0x00529800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetDestroyedFunction
 namespace f3m_00529800 {
 namespace DestroyedCondition0315 {
 class ScriptParameter; class Script; class ScriptLocals;
@@ -13950,6 +14053,7 @@ bool __cdecl FUN_0052d3e0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 }   // namespace f3m_0052d3e0
 
 // @f3 0x00524bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetEquipped_Execute
 namespace f3m_00524bd0 {
 namespace task0329 {
 class ScriptParameter;
@@ -13972,6 +14076,7 @@ bool __cdecl FUN_00524bd0(const ScriptParameter* parameters, const char* scriptD
 }   // namespace f3m_00524bd0
 
 // @f3 0x00530600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetTaskThreadSleepFunction
 extern int DAT_0106642c;
 extern const char DAT_00dd7610[];
 namespace f3m_00530600 {
@@ -14053,6 +14158,7 @@ bool __cdecl FUN_005311e0(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 
 // @f3 0x005303a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetMinimalUseFunction
 namespace n530{
 struct Base530{char pad[4];unsigned char typeID;void FUN_004b7c40(bool minimal);};
 struct Ref530{char pad[0x1c];Base530* base;};
@@ -14265,6 +14371,7 @@ bool FUN_005307d0(const ScriptParameter* parameter, const char* functionName,
 }   // namespace f3m_005307d0
 
 // @f3 0x00530900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::RemapWaterTypeFunction
 namespace f3m_00530900 {
 void __cdecl FUN_00887da0(const char*,...);
 struct Form530900 {int unk00;unsigned char kind;void FUN_004fe5b0(Form530900*);};
@@ -14282,6 +14389,7 @@ bool __cdecl FUN_00530900(int a1,int a2,int a3,int a4,int a5,int a6,double* out,
 }   // namespace f3m_00530900
 
 // @f3 0x00520940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_ToggleTestLight_Execute
 namespace f3m_00520940 {
 
 struct Vec3i { int x, y, z; };
@@ -14472,6 +14580,7 @@ bool __cdecl FUN_0053d430(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 
 // @f3 0x0053bb40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetTreeMipmapBias
 #include <stdio.h>
 #include <stdarg.h>
 namespace f3m_0053bb40 {
@@ -14559,6 +14668,7 @@ bool __cdecl FUN_005215a0(ParamInfo* a1, void* a2, TESObjectREFR* a3, TESObjectR
 }
 
 // @f3 0x0052f2b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::FireWeaponFunction
 namespace f3m_52f2b0 {
 struct Ref52F2 {};
 struct Item52F2 {int unk00;unsigned char type;void FUN_004be1a0(Ref52F2*);};
@@ -14585,6 +14695,7 @@ bool __cdecl FUN_0052f2b0(void* a,void* b,Ref52F2* reference,void* d,Script52F2*
 }
 
 // @f3 0x00523bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::EnableFunction
 namespace f3m_00523bd0 {
 namespace f3m_00523bd0 {
 struct ParamInfo;
@@ -14799,6 +14910,7 @@ bool __cdecl FUN_00523bd0(ParamInfo* paramInfo, void* scriptData, TESForm* thisO
 }   // namespace f3m_00523bd0
 
 // @f3 0x005338c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetCameraFOV_Execute
 extern class FUN_0052f920_Obj* DAT_0107a104;
 extern float DAT_0116da00;
 extern float DAT_0116da0c;
@@ -14839,6 +14951,7 @@ bool __cdecl FUN_005338c0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 }
 
 // @f3 0x00524540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::DumpModelMap
 extern long DAT_0116d6bc;
 extern const char DAT_00dd6a00[], DAT_00dd69f0[], DAT_00dd69cc[];
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,char*);
@@ -14881,6 +14994,7 @@ bool __cdecl FUN_00524540(void* p1,void* p2,void* p3,void* p4,void* p5,void* p6,
 }
 
 // @f3 0x0052bc60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetItemValueFunction
 extern __declspec(thread) unsigned int tlsArr[0xb0];
 namespace f3m_0052bc60 {
 
@@ -14980,6 +15094,7 @@ bool FUN_00539e80(void* arg1, void* arg2, TESObjectREFR_9e80* ref)
 }   // namespace f3m_00539e80
 
 // @f3 0x0052d900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetAnimActionFunction
 namespace f3m_0052d900 {
 
 struct TLSData_52d900 {
@@ -15003,6 +15118,7 @@ bool __cdecl FUN_0052d900(void* paramInfo, void* scriptData, TESObjectREFR* this
 }   // namespace f3m_0052d900
 
 // @f3 0x0052d8b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetIsTurningFunction
 namespace f3m_0052d8b0 {
 struct TlsBlock52d8b0 {
     unsigned char pad[0x250];
@@ -15023,6 +15139,7 @@ bool FUN_0052d8b0(void* a0, void* a1, void* obj, void* a3, void* a4, void* a5, d
 }   // namespace f3m_0052d8b0
 
 // @f3 0x0052b7c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetNoRumorsFunction
 namespace f3m_0052b7c0 {
 
 bool __cdecl FUN_005129a0(void* obj, int a2, int a3, double* out);
@@ -15045,6 +15162,7 @@ bool __cdecl FUN_0052b7c0(void* paramInfo, void* scriptData, void* thisObj,
 }   // namespace f3m_0052b7c0
 
 // @f3 0x00529c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetForceRun
 namespace f3m_00529c30 {
 struct Target529c {
 int unk000;
@@ -15290,6 +15408,7 @@ bool __cdecl FUN_00529c30(unsigned int a1,unsigned int a2,void* object,unsigned 
 }   // namespace f3m_00529c30
 
 // @f3 0x00531f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetClipDist_Execute
 namespace f3m_00531f60 {
 extern float DAT_00dcfa84;
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*);
@@ -15476,6 +15595,7 @@ bool __cdecl FUN_00531f60(int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a
 }   // namespace f3m_00531f60
 
 // @f3 0x0052c4d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsEssentialFunction
 namespace f3m_0052c4d0 {
 void __cdecl FUN_00512c00(int,int,int,double*);
 void __cdecl FUN_006195d0(const char*,...);
@@ -15639,6 +15759,7 @@ bool __cdecl FUN_0052c4d0(int,int,int a3,int,int,int,double* value) {
 }   // namespace f3m_0052c4d0
 
 // @f3 0x0052ccb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetGlobalTimeMultiplierFunction
 namespace f3m_0052ccb0 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*);
 void __cdecl FUN_006195d0(const char*,...);
@@ -15806,6 +15927,7 @@ bool __cdecl FUN_0052ccb0(int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a
 }   // namespace f3m_0052ccb0
 
 // @f3 0x0052d860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetIsMovingFunction
 extern const char DAT_00dd73ac[];
 namespace f3m_0052d860 {
 struct LocalTlsD8 {
@@ -15966,6 +16088,7 @@ bool __cdecl FUN_0052d860(int a, int b, void* c, int d, int e, int f, double* re
 }   // namespace f3m_0052d860
 
 // @f3 0x0052c060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleFogOfWar
 extern char DAT_00dd7008[];
 extern char DAT_00dd7000[];
 extern char DAT_00dd6fec[];
@@ -15986,6 +16109,7 @@ bool __cdecl FUN_0052c060() {
 }   // namespace f3m_0052c060
 
 // @f3 0x0052c5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetTimeDeadFunction
 extern const char DAT_00dd70e0[];
 namespace f3m_0052c5c0 {
 namespace match52c5c0 {
@@ -16152,6 +16276,7 @@ bool FUN_0052c5c0(void* a,void* b,void* c,void* d,void* e,void* f,double* result
 }   // namespace f3m_0052c5c0
 
 // @f3 0x0052b400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetPackageDurationFunction
 namespace f3m_0052b400 {
 struct Target52b4;typedef void (__thiscall *Apply52b4)(Target52b4*,float);
 struct Table52b4 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; Apply52b4 unk530;};
@@ -16164,6 +16289,7 @@ bool FUN_0052b400(int a,int b,void* c,int d,int e,int f,int g,int h){float value
 }   // namespace f3m_0052b400
 
 // @f3 0x0052dd90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetObjectiveDisplayedFunction
 extern const char DAT_00dd747c[];
 namespace f3m_0052dd90 {
 __declspec(thread) bool DAT_0117c250=false;
@@ -16192,6 +16318,7 @@ bool __cdecl FUN_0052dd90(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }   // namespace f3m_0052dd90
 
 // @f3 0x005299f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetPackageTargetFunction
 namespace match5299f0 {
 struct Tls5299f0 {
  int unk000;
@@ -16369,6 +16496,7 @@ bool FUN_0052e560(int a,int b,Owner52e5* c,int d,int e,int f,int g,int h){int va
 }   // namespace f3m_0052e560
 
 // @f3 0x00520a20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetGlobalRadialBlur
 namespace Script0A20 {
 struct Result { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; unsigned flags; };
 extern Result* DAT_01071d1c;
@@ -16831,6 +16959,7 @@ bool FUN_00521c00(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* 
 }
 
 // @f3 0x00531180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleWireframeFunction
 namespace f3m_00531180 {
 struct Renderer531180 {
     char pad00[0x131];
@@ -16869,12 +16998,14 @@ bool __cdecl FUN_00525bc0(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }   // namespace f3m_00525bc0
 
 // @f3 0x00520f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ShowHeadTrackTarget
 namespace f3m_00520f30 {
 struct Actor520f;struct Member520f {Actor520f* FUN_0040b460();};struct Actor520f {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; Member520f unk40;const char* FUN_004e9a10();};extern int DAT_00f47aa8,DAT_00f47ac4;extern Actor520f* __cdecl FUN_00c0050a(void*,int,void*,void*,int);extern __declspec(thread) bool DAT_0117c250;extern char DAT_00dd62a0[],DAT_00dd6280[];extern void __cdecl FUN_006195d0(const char*,...);
 bool FUN_00520f30(int a,int b,void* input){Actor520f* actor=FUN_00c0050a(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){Actor520f* child=actor->unk40.FUN_0040b460();if(DAT_0117c250){if(child){FUN_006195d0(DAT_00dd62a0,actor->FUN_004e9a10(),child->FUN_004e9a10());return true;}FUN_006195d0(DAT_00dd6280,actor->FUN_004e9a10());}}return true;}
 }   // namespace f3m_00520f30
 
 // @f3 0x0052b8c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetWhichServiceFunction
 extern char DAT_00dd6e84[];
 namespace f3m_0052b8c0 {
 bool __cdecl FUN_005129e0(void*,int,int,double*);
@@ -16899,6 +17030,7 @@ bool __cdecl FUN_00524230() {
 }   // namespace f3m_00524230
 
 // @f3 0x00521020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleLowProcess
 extern bool DAT_0108c3ed;
 extern __declspec(thread) char g_condDebug521020[];
 namespace f3m_00521020 {
@@ -16912,6 +17044,7 @@ bool __cdecl FUN_00521020() {
 }   // namespace f3m_00521020
 
 // @f3 0x0052e030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetBroadcastState
 extern char DAT_00dd74b4[];
 namespace f3m_0052e030 {
 extern bool __cdecl FUN_006c1200(int);
@@ -16925,6 +17058,7 @@ bool __cdecl FUN_0052e030(int a,int b,int c,int d,int e,int f,double* out) {
 }   // namespace f3m_0052e030
 
 // @f3 0x00537d60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleDecalRendering
 namespace f3m_00537d60 {
 // 0x00537d60 - toggles decal rendering and logs the new state; always true.
 struct DecalOptions537d60 {
@@ -17741,12 +17875,14 @@ bool __cdecl FUN_0052af20(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }   // namespace f3m_0052af20
 
 // @f3 0x0052bc00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetIgnoreFriendlyHitsFunction
 namespace f3m_0052bc00 {
 extern bool __cdecl FUN_00512a80(void*,int,int,double*);extern __declspec(thread) bool DAT_0117c250;extern char DAT_00dd6f48[],DAT_00dd6f2c[],DAT_00dbab78[];extern void __cdecl FUN_006195d0(const char*,...);
 bool FUN_0052bc00(int a,int b,void* c,int d,int e,int f,double* output){bool result=FUN_00512a80(c,0,0,output);if(DAT_0117c250)FUN_006195d0(DAT_00dbab78,*output!=0.0?DAT_00dd6f48:DAT_00dd6f2c);return result;}
 }   // namespace f3m_0052bc00
 
 // @f3 0x00520fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleHighProcess
 extern bool DAT_0108c3ec;
 extern char DAT_00dd6004[];extern char DAT_00dd6000[];extern char DAT_00dd62b8[];
 namespace f3m_00520fc0 {
@@ -17762,6 +17898,7 @@ bool __cdecl FUN_00520fc0(){
 }   // namespace f3m_00520fc0
 
 // @f3 0x00520210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleRagdollAnim
 namespace Toggle0210 {
 extern unsigned char DAT_010f2c7c;
 extern const char DAT_00dd6004[]; extern const char DAT_00dd6000[]; extern const char DAT_00dd6178[];
@@ -17771,6 +17908,7 @@ bool FUN_00520210() { DAT_010f2c7c^=1; if(*(unsigned char*)&tls.unk250) FUN_0061
 }
 
 // @f3 0x00534140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetFactionReaction
 extern __declspec(thread) char g_debug534140[];
 namespace f3m_00534140 {
 namespace S534140 {
@@ -17814,6 +17952,7 @@ bool FUN_00534140(void* paramInfo, void* scriptData, void* thisObj, void* contai
 }   // namespace f3m_00534140
 
 // @f3 0x0052cd80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetLastHitCriticalFunction
 namespace f3m_0052cd80 {
 void __cdecl FUN_00512e60(int,int,int,double*);
 void __cdecl FUN_006195d0(const char*,...);
@@ -17977,6 +18116,7 @@ bool __cdecl FUN_0052cd80(int,int,int a3,int,int,int,double* value) {
 }   // namespace f3m_0052cd80
 
 // @f3 0x0052cdd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsPC1stPersonFunction
 extern char DAT_00dd718c[];
 namespace f3m_0052cdd0 {
 extern void __cdecl FUN_00512ec0(int,int,int,double*);
@@ -17986,6 +18126,7 @@ bool __cdecl FUN_0052cdd0(int a,int b,int c,int d,int e,int f,double* out) { FUN
 }   // namespace f3m_0052cdd0
 
 // @f3 0x00520340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleLiteBriteFunction
 namespace f3m_00520340 {
 namespace match520340 {
 struct Tls520340 {
@@ -18146,6 +18287,7 @@ bool FUN_00520340() {DAT_0116ef97=!DAT_0116ef97;if(tls.print)FUN_006195d0(DAT_00
 }   // namespace f3m_00520340
 
 // @f3 0x00529bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetForceRun
 extern __declspec(thread) char g_scriptDebug[];
 namespace f3m_00529bc0 {
 // FUN_00529bc0: script function "GetForceRun" -- writes 1.0 when the reference
@@ -18180,6 +18322,7 @@ bool __cdecl FUN_00529bc0(void* paramInfo, void* scriptData, TESObjectREFR* this
 }   // namespace f3m_00529bc0
 
 // @f3 0x0052c570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsPlayerMovingIntoNewSpaceFunction
 extern const char DAT_00dd70b8[];
 namespace f3m_0052c570 {
 namespace match52c570 {
@@ -18636,6 +18779,7 @@ bool FUN_00521ab0(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, voi
 }   // namespace f3m_00521ab0
 
 // @f3 0x0052b9a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsActorRidingHorseFunction
 namespace f3m_0052b9a0 {
 struct Tls52b9 {
 int unk000;
@@ -18793,6 +18937,7 @@ bool __cdecl FUN_0052b9a0(int a1,int a2,void*object,int a4,int a5,int a6,double*
 }   // namespace f3m_0052b9a0
 
 // @f3 0x00529b50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetLinkedRefFunction
 extern __declspec(thread) char g_debugFlags529b50[];
 namespace f3m_00529b50 {
 void FUN_006195d0(const char* format, ...);
@@ -18817,6 +18962,7 @@ bool FUN_00529b50(void* paramInfo, void* scriptData, Ref529b50* thisObj, void* c
 }   // namespace f3m_00529b50
 
 // @f3 0x00520b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleAiDetection
 extern bool DAT_0108c3e5;
 extern const char str_00dd6004[],str_00dd6000[],str_00dd6218[];
 namespace f3m_00520b20 {
@@ -18830,6 +18976,7 @@ bool __cdecl FUN_00520b20() {
 }   // namespace f3m_00520b20
 
 // @f3 0x005285b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::AddFlamesFunction
 extern __declspec(thread) bool DAT_0117c250;
 extern const char DAT_00dd6ae0[];
 namespace f3m_005285b0 {
@@ -19137,6 +19284,7 @@ bool FUN_0052cf70(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, voi
 }   // namespace f3m_0052cf70
 
 // @f3 0x0052dce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetObjectiveCompletedFunction
 extern __declspec(thread) bool DAT_0117c250;extern const char DAT_00dd745c[];
 namespace f3m_0052dce0 {
 namespace Command191{
@@ -19154,6 +19302,7 @@ bool __cdecl FUN_0052dce0(void* param,void* data,void* actor,void* container,voi
 }   // namespace f3m_0052dce0
 
 // @f3 0x00529ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetForceSneak
 namespace Query9ce0 {
 extern "C" void* __cdecl __RTDynamicCast(void*,long,void*,void*,int);
 extern char DAT_00f47aa8,DAT_00f47ac4; extern const char DAT_00dd6d18[];
@@ -19410,6 +19559,7 @@ bool __cdecl FUN_005240a0(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 }   // namespace f3m_005240a0
 
 // @f3 0x00529d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetForceSneak
 namespace f3m_00529d50 {
 __declspec(thread) bool DAT_0117c250=false;extern char DAT_00f47aa8,DAT_00f47ac4;extern const char DAT_00dd6d30[];void* __cdecl FUN_00c0050a(void*,long,void*,void*,int);void __cdecl FUN_006195d0(const char*,...);bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
 struct Actor529D {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;int unk0F4;int unk0F8;int unk0FC;int unk100;int unk104;int unk108;int unk10C;int unk110;int unk114;unsigned char unk118;bool enabled;};
@@ -19434,6 +19584,7 @@ bool FUN_00529400(void* paramInfo, void* scriptData, void* thisObj, void* contai
 }   // namespace f3m_00529400
 
 // @f3 0x0052cd30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetHitLocationFunction
 namespace f3m_0052cd30 {
 namespace match52cd30 {
 struct Tls52cd30 {
@@ -19599,6 +19750,7 @@ bool FUN_0052cd30(void* a1,void* a2,void* owner,void* a4,void* a5,void* a6,doubl
 }   // namespace f3m_0052cd30
 
 // @f3 0x00521b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetSize_Execute
 namespace f3m_00521b80 {
 extern unsigned DAT_00f47ac4;extern unsigned DAT_00f47aa8;
 void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
@@ -19632,6 +19784,7 @@ bool __cdecl FUN_0052c2d0(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 }   // namespace f3m_0052c2d0
 
 // @f3 0x005334e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ShowQuestsFunction
 namespace f3m_005334e0 {
 extern char* DAT_0106cdcc;
 extern char DAT_00dd6000[];
@@ -19699,6 +19852,7 @@ bool __cdecl FUN_005334e0()
 }   // namespace f3m_005334e0
 
 // @f3 0x00527b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::PlayVATSCamerasFunction
 extern const char DAT_00f50750,DAT_00f46078;extern void* DAT_0108d008;
 namespace f3m_00527b80 {
 namespace match527b80 {
@@ -19870,6 +20024,7 @@ bool FUN_00527b80(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7
 }   // namespace f3m_00527b80
 
 // @f3 0x00529f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetDefaultOpenFunction
 namespace f3m_00529f90 {
 __declspec(thread) bool DAT_0117c250=false;
 bool __cdecl FUN_00512320(void*,int,int,double*);
@@ -19878,6 +20033,7 @@ bool __cdecl FUN_00529f90(void* a,void* b,void* c,void* d,void* e,void* f,double
 }   // namespace f3m_00529f90
 
 // @f3 0x0052ba40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsInDangerousWaterFunction
 namespace f3m_0052ba40 {
 struct TlsBlock0052ba40 {
     unsigned char pad[0x250];
@@ -19899,6 +20055,7 @@ bool __cdecl FUN_0052ba40(void* unused1, void* unused2, void* thisObj, void* unu
 }   // namespace f3m_0052ba40
 
 // @f3 0x00521110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleAISchedules
 extern char DAT_0108c3f0;
 namespace f3m_00521110 {
 namespace f3m_00521110 {
@@ -19919,6 +20076,7 @@ bool FUN_00521110()
 }   // namespace f3m_00521110
 
 // @f3 0x00520390 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleDebugTextFunction
 extern __declspec(thread) unsigned char tlsBlock[0x251];
 namespace f3m_00520390 {
 
@@ -19937,6 +20095,7 @@ bool FUN_00520390()
 }   // namespace f3m_00520390
 
 // @f3 0x005210c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleMiddleHighProcess
 extern char DAT_0108c3ee;
 namespace f3m_005210c0 {
 __declspec(thread) char g_aiProcessingMiddleHigh;
@@ -20063,6 +20222,7 @@ bool __cdecl FUN_00533840(unsigned int unused1, unsigned int unused2, void* this
 }   // namespace f3m_00533840
 
 // @f3 0x00529ae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetParentRefFunction
 namespace f3m_00529ae0 {
 class Node52ae0;
 
@@ -20099,6 +20259,7 @@ bool __cdecl FUN_00529ae0(int a1, int a2, Ref52ae0* ref, int a4, int a5, int a6,
 }   // namespace f3m_00529ae0
 
 // @f3 0x0052c520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsActorFunction
 namespace f3m_0052c520 {
 // FUN_0052c520 -- script command wrapper ("IsActor")
 
@@ -20118,6 +20279,7 @@ bool __cdecl FUN_0052c520(int unused1, int unused2, void* thisObj,
 }   // namespace f3m_0052c520
 
 // @f3 0x00536960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::StartAllQuests
 namespace f3m_00536960 {
 namespace Match5369 {
 struct Item5369 {void FUN_0055c690(int);};struct Node5369 {Item5369* item;Node5369* next;bool Empty(){return !next&&!item;}};
@@ -20128,6 +20290,7 @@ bool FUN_00536960(int a,int b,int c,int d,int e,int f,double* result,int h){for(
 }   // namespace f3m_00536960
 
 // @f3 0x00528690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::RemoveFlamesFunction
 namespace f3m_00528690 {
 struct Tls5286 {
 int unk000;
@@ -20285,6 +20448,7 @@ bool __cdecl FUN_00528690(int,int,Object5286*object,int,int,int,double*out,int){
 }   // namespace f3m_00528690
 
 // @f3 0x00521070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleMiddleLowProcess
 extern __declspec(thread) char FUN_00521070_tls[];
 extern bool DAT_0108c3ef;
 namespace f3m_00521070 {
@@ -20300,6 +20464,7 @@ bool __cdecl FUN_00521070()
 }   // namespace f3m_00521070
 
 // @f3 0x005383d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_DrawSkeleton_Execute
 namespace f3m_005383d0 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 struct NiAVObject;
@@ -20376,6 +20541,7 @@ bool __cdecl FUN_005383d0(int paramInfo, int scriptData, TESObjectREFR* thisObj,
 }   // namespace f3m_005383d0
 
 // @f3 0x0052ce50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetCombatActionCostFunction
 // FNV recovery:7359 adapted to actual FO3 helper and TLS bindings.
 namespace task0282 {
 class ScriptParameter;
@@ -20420,6 +20586,7 @@ bool __cdecl FUN_0052ce50(const ScriptParameter* apParameters,
 }
 
 // @f3 0x00520c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleAI
 namespace f3m_00520c70 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 class ScriptParameter; class Script; class ScriptLocals;
@@ -20717,6 +20884,7 @@ bool __cdecl FUN_00520bf0(void* parameters, const char* scriptData, ::TESObjectR
 }
 
 // @f3 0x00520da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleCombatAI
 namespace LowAI0338 {
 extern bool DAT_00f6f784;
 struct TLSState {
@@ -20881,6 +21049,7 @@ bool __cdecl FUN_00520da0() {
 }
 
 // @f3 0x0052b9f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsPlayersLastRiddenHorseFunction
 namespace RumorCondition0334 {
 class ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
 bool __cdecl FUN_00512350(TESObjectREFR*,void*,void*,double&);
@@ -21049,6 +21218,7 @@ bool FUN_0052b9f0(const ScriptParameter* apParameters, const char* apCompiledPar
 }
 
 // @f3 0x005369c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::CompleteAllQuestStages
 namespace f3m_005369c0 {
 extern __declspec(thread) char g5369c0[];
 
@@ -21106,6 +21276,7 @@ bool __cdecl FUN_005369c0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }   // namespace f3m_005369c0
 
 // @f3 0x0052eb10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_IsPlayerTagSkill_Execute
 extern char DAT_00dd7528[];
 extern __declspec(thread) char g_tlsData[];
 namespace f3m_0052eb10 {
@@ -21161,6 +21332,7 @@ bool __cdecl FUN_0052eb10(unsigned int a1, unsigned int a2, unsigned int a3,
 }   // namespace f3m_0052eb10
 
 // @f3 0x00521f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_ForceActorValue_Execute
 namespace f3m_00521f20 {
 
 extern char DAT_00f47aa8, DAT_00f47ac4;
@@ -21492,6 +21664,7 @@ bool __cdecl FUN_00521f20(void* paramInfo, void* scriptData, void* reference,
 }
 
 // @f3 0x00521ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_DamageActorValue_Execute
 namespace f3m_00521ce0 {
 
 
@@ -21847,6 +22020,7 @@ bool __cdecl FUN_00521ce0(void* paramInfo, void* scriptData, TESObjectREFR* this
 }   // namespace f3m_00521ce0
 
 // @f3 0x0052aae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetBarterGoldFunction
 extern __declspec(thread) bool t_bConsole52aae0;
 namespace f3m_0052aae0 {
 class TESBoundObject { public: virtual ~TESBoundObject(); };
@@ -21882,6 +22056,7 @@ bool __cdecl FUN_0052aae0(void* paramInfo, void* scriptData, TESObjectREFR* this
 }   // namespace f3m_0052aae0
 
 // @f3 0x0052c350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleCastShadows
 extern __declspec(thread) bool t_bConsole52c350;
 extern unsigned int DAT_01067b6c;
 namespace f3m_0052c350 {
@@ -21915,6 +22090,7 @@ bool __cdecl FUN_0052c350(void* paramInfo, void* scriptData, void* thisObj, void
 }   // namespace f3m_0052c350
 
 // @f3 0x00536b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::AddPerkFunction
 namespace f3m_00536b30 {
 struct Full536{int vt;const char* name;const char* Get(){if(name)return name;return "";}};__declspec(thread) bool DAT_0117c250=false;
 struct Perk536b30 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;const char* name;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;unsigned short unk38;unsigned char maxRank;const char* GetName(){const char* current=name;if(current)return current;return "";}};
@@ -21925,6 +22101,7 @@ bool __cdecl FUN_00536b30(void* a,void* b,Actor536b30* actor,void* d,void* e,voi
 }   // namespace f3m_00536b30
 
 // @f3 0x00535100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::PlayMagicShader
 extern __declspec(thread) int DAT_0117c298;
 extern __declspec(thread) bool DAT_0117c250;
 void* NiMemAlloc(unsigned int size);
@@ -22202,6 +22379,7 @@ bool __cdecl FUN_00535100(void* paramInfo, void* scriptData, QRef* thisObj, void
 }
 
 // @f3 0x00536ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleCombatDebugFunction
 extern "C" char* __cdecl strcpy(char*,const char*);
 extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" int __cdecl _stricmp(const char*,const char*);
@@ -22374,6 +22552,7 @@ bool __cdecl FUN_00536ca0(void* paramInfo,void* scriptData,void* thisObject,void
 }
 
 // @f3 0x0052e630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetConsoleOutputFileFunction
 extern __declspec(thread) bool DAT_0117c250;
 namespace f3m_0052e630 {
 namespace task0688 {
@@ -22398,6 +22577,7 @@ return true;
 }   // namespace f3m_0052e630
 
 // @f3 0x0052bf80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::FlushPersistantActors
 class ScriptParameter;class TESObjectREFR;class Script;class ScriptLocals;
 namespace task1163 {
 extern const char DAT_00dd6f88[];
@@ -22445,6 +22625,7 @@ bool FUN_0052bf80(const ScriptParameter* apParameters,
 }  // namespace fnv_005d4400
 
 // @f3 0x00527e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::LockFunction
 extern __declspec(thread) bool consoleDebug;
 namespace f3m_00527e70 {
 namespace task1267 {
@@ -22614,6 +22795,7 @@ bool __cdecl FUN_00523830(const ScriptParameter* params,const char* data,TESObje
 }
 
 // @f3 0x00526250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ShowMap
 extern const char* DAT_00f6381c;extern const char DAT_00dd6a28[];extern float DAT_00dbcbd0;
 namespace f3m_00526250 {
 namespace task1380 {
@@ -22698,6 +22880,7 @@ SsArr1428* __fastcall FUN_0053a250(SsArr1428* object, int, unsigned int flags) {
 }   // namespace f3m_0053a250
 
 // @f3 0x0052d610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleDecalDebug
 extern unsigned int DAT_0106df04; extern bool DAT_0116f232;
 namespace f3m_0052d610 {
 namespace task1514 {
@@ -22775,6 +22958,7 @@ bool FUN_0052d610(const ScriptParameter* paramInfo, const char* scriptData, TESO
 }   // namespace f3m_0052d610
 
 // @f3 0x00534ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SelectPlayerSpellFunction
 extern "C" unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
 namespace Task1516 {extern const char DAT_00db3438[];}
@@ -22841,6 +23025,7 @@ bool __cdecl FUN_005203e0(const ScriptParameter* p,const char* name,Reference* r
 }
 
 // @f3 0x00536c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::RemoveNoteFunction
 extern "C" unsigned long __readfsdword(unsigned long);
 namespace task1541 {
 struct Result {int unk0;int unk4;int unk8;int unkc;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;const char* name;};
@@ -23288,6 +23473,7 @@ bool __cdecl FUN_00524b00(unsigned int a1, unsigned int a2, ScriptRefObj* thisOb
 }
 
 // @f3 0x00529fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetDefaultOpenFunction
 namespace task1589 {
 struct Extra { void FUN_0040df20(); void FUN_0040dde0(); };
 struct Ref {
@@ -23375,6 +23561,7 @@ bool __cdecl FUN_00530200(void* a,void* b,void* c,void* d,void* e,void* f,double
 }   // namespace f3m_00530200
 
 // @f3 0x00537ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_AddItemHealthPercent_Execute
 namespace f3m_00537ef0 {
 namespace task1615 {
 struct TESForm {
@@ -23616,6 +23803,7 @@ bool __cdecl FUN_00537ef0(const ScriptParameter* parameters, const char* compile
 }   // namespace f3m_00537ef0
 
 // @f3 0x00532550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetAngle_Execute
 namespace task1629 {
 struct Form {
 virtual void v0();
@@ -23729,6 +23917,7 @@ bool FUN_00532550(void* params,const char* compiled,Form* ref,Form* container,Fo
 }
 
 // @f3 0x00528a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::MoveToFunction
 namespace q528a60 {
 extern char DAT_00dd6ba0[];
 extern char DAT_00dd6b40[];
@@ -23786,6 +23975,7 @@ bool __cdecl FUN_00528a60(void* a1, void* a2, QForm* thisObj, void* a4, QForm* c
 }
 
 // @f3 0x00532410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetPos_Execute
 namespace Native1630 {
 extern const char DAT_00dd6ba0[];
 extern const char DAT_00dd6b40[];
@@ -24049,6 +24239,7 @@ return true;
 }
 
 // @f3 0x0052abc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetLevel_Execute
 namespace task1647 {
 struct Actor;
 struct Data {
@@ -24835,6 +25026,7 @@ bool FUN_0052abc0(void* params,const char* compiled,void* ref,void* container,vo
 }
 
 // @f3 0x005290c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_Wait_Execute
 namespace f3m_005290c0 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 
@@ -25362,6 +25554,7 @@ bool __cdecl FUN_0052b810(f3m_0052b810::ParamInfo* paramInfo, void* scriptData,
 }
 
 // @f3 0x005291d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_StopWaiting_Execute
 namespace task1722 {
 class ScriptParameter;class Script;class ScriptLocals;struct TESObjectREFR;struct ActorStub;typedef ActorStub Actor;
 struct TESPackage {
@@ -26337,6 +26530,7 @@ bool FUN_005267b0(const void* params,const char* data,TESObjectREFR* ref,TESObje
 }   // namespace f3m_005267b0
 
 // @f3 0x005364c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_WaterShallowColor_Execute
 namespace f3m_005364c0 {
 namespace slot25364c0 {
 struct Color {float r,g,b,a;};extern Color DAT_01175138;
@@ -26561,6 +26755,7 @@ bool __cdecl FUN_005364c0(void* arg1,void* arg2,Owner* owner,void* arg4,void* ar
 }   // namespace f3m_005364c0
 
 // @f3 0x00538eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleMapMarkersFunction
 #include <intrin.h>
 extern char DAT_00dd5ea4[];
 extern char DAT_00dd5e9c[];
@@ -26640,6 +26835,7 @@ bool __cdecl FUN_00538eb0(::ParamInfo* parameters,void* data,::TESObjectREFR* se
 }   // namespace f3m_00538eb0
 
 // @f3 0x005381d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_ModWeaponHealthPerc_Execute
 extern const double DAT_00dba730;
 namespace f3m_005381d0 {
 namespace Health1826 {
@@ -27022,6 +27218,7 @@ bool __cdecl FUN_005381d0(const Param* params,const char* data,Actor* actor,Acto
 }   // namespace f3m_005381d0
 
 // @f3 0x00532e20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::RemoveSpellFunction
 namespace task1833 {
 extern char DAT_00db3438[],DAT_00dd7b8c[],DAT_00dd7b68[];
 extern int DAT_00f47aa8,DAT_00f47ac4;
@@ -27323,6 +27520,7 @@ bool __cdecl FUN_00524280(const Param* params,const char* data,Ref* ref,Ref* con
 }   // namespace f3m_00524280
 
 // @f3 0x00536740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_WaterReflectionColor_Execute
 #include <math.h>
 
 namespace f3m_00536740 {
@@ -27435,6 +27633,7 @@ bool __cdecl FUN_00530100(int a,int b,int c,int d,int e,int f,double* result,int
 }   // namespace f3m_00530100
 
 // @f3 0x00529a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetContainerFunction
 extern const char DAT_00dd6ca0[];
 namespace f3m_00529a70 {
 namespace f3m_00529a70 {
@@ -27677,6 +27876,7 @@ Owner53::Owner53()
 }   // namespace f3m_0053dc10
 
 // @f3 0x00520120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleLookIK
 namespace f3m_00520120 {
 namespace w520120 {
 extern __declspec(thread) bool DAT_0117c250;extern unsigned char DAT_010f2ca0;extern char DAT_00f47aa8,DAT_00f47ac4;extern const char DAT_00dd6004[],DAT_00dd6000[],DAT_00dd616c[],DAT_00dd6158[];void* __cdecl FUN_00c0050a(void*,long,void*,void*,int);void __cdecl FUN_006195d0(const char*,...);struct Ref5201;struct Vtable5201 {void* unk000;void* unk004;void* unk008;void* unk00C;void* unk010;void* unk014;void* unk018;void* unk01C;void* unk020;void* unk024;void* unk028;void* unk02C;void* unk030;void* unk034;void* unk038;void* unk03C;void* unk040;void* unk044;void* unk048;void* unk04C;void* unk050;void* unk054;void* unk058;void* unk05C;void* unk060;void* unk064;void* unk068;void* unk06C;void* unk070;void* unk074;void* unk078;void* unk07C;void* unk080;void* unk084;void* unk088;void* unk08C;void* unk090;void* unk094;void* unk098;void* unk09C;void* unk0A0;void* unk0A4;void* unk0A8;void* unk0AC;void* unk0B0;void* unk0B4;void* unk0B8;void* unk0BC;void* unk0C0;void* unk0C4;void* unk0C8;void* unk0CC;void* unk0D0;void* unk0D4;void* unk0D8;void* unk0DC;void* unk0E0;void* unk0E4;void* unk0E8;void* unk0EC;void* unk0F0;void* unk0F4;void* unk0F8;void* unk0FC;void* unk100;void* unk104;void* unk108;void* unk10C;void* unk110;void* unk114;void* unk118;void* unk11C;void* unk120;void* unk124;void* unk128;void* unk12C;const char* (__thiscall *Name)(Ref5201*);};struct Ref5201{Vtable5201* vtable;};struct State5201 {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;bool enabled;bool active;};struct Actor5201{int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;State5201* state;__forceinline void Toggle(){State5201* value=*(State5201* volatile*)&state;value->active=value->enabled && (value->active^1);}};bool __cdecl FUN_00520120(void*,void*,Ref5201* reference){if(!reference){DAT_010f2ca0^=1;if(DAT_0117c250)FUN_006195d0(DAT_00dd616c,DAT_010f2ca0?DAT_00dd6004:DAT_00dd6000);return true;}Actor5201* actor=(Actor5201*)FUN_00c0050a(reference,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor && actor->state){actor->Toggle();if(DAT_0117c250)FUN_006195d0(DAT_00dd6158,reference->vtable->Name(reference),actor->state->active?DAT_00dd6004:DAT_00dd6000);}return true;}
@@ -27721,6 +27921,7 @@ Cache::~Cache(){list.FUN_006c8220();}
 }
 
 // @f3 0x00523d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::DisableFunction
 namespace f3m_00523d40 {
 typedef f3m_00523bd0::f3m_00523bd0::ParamInfo ParamInfo;
 typedef f3m_00523bd0::f3m_00523bd0::ScriptEventList ScriptEventList;
@@ -27774,6 +27975,7 @@ bool __cdecl FUN_00523d40(ParamInfo* paramInfo, void* scriptData, TESForm* thisO
 }
 
 // @f3 0x005380a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetWeaponHealthPerc_Execute
 namespace f3m_005380a0 {
 namespace f3m_005380a0 {
 
@@ -27857,6 +28059,7 @@ bool __cdecl FUN_00527130(void* a1, void* a2, void* a3, void* a4, void* a5, Obj*
 }   // namespace f3m_00527130
 
 // @f3 0x0052dc00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetObjectiveDisplayedFunction
 extern const char DAT_00dd741c[];
 extern const char DAT_00dd73ec[];
 namespace f3m_0052dc00 {
@@ -29243,6 +29446,7 @@ bool __cdecl FUN_00526360(void* paramInfo, void* scriptData, Ref* thisObj, Ref* 
 }
 
 // @f3 0x005315f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleLODLandFunction
 #include <string.h>
 namespace f3m_005315f0 {
 struct Geom {
@@ -29598,6 +29802,7 @@ bool __cdecl FUN_005269a0(void* paramInfo, void* scriptData, Ref* thisObj)
 }
 
 // @f3 0x00538530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsImageSpaceActiveFunction
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 namespace f3m_00538530 {
@@ -30318,6 +30523,7 @@ bool __cdecl FUN_00539050(unsigned a1, unsigned a2, unsigned a3, unsigned a4, un
 }
 
 // @f3 0x0052bd20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetActorRefractionFunction
 namespace f3m_0052bd20 {
 
 struct Sub60 {
@@ -31435,6 +31641,7 @@ bool __cdecl FUN_00522030(void* paramInfo, void* scriptData, Ref* thisObj, Ref* 
 }
 
 // @f3 0x00531250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_ShowScenegraph_Execute
 namespace f3m_00531250 {
 
 struct Pool {
@@ -32135,6 +32342,7 @@ bool __cdecl FUN_0053b9f0(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 
 // @f3 0x00532a00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::PlayExplosionFunction
 namespace f3m_00532a00 {
 struct RTTI { const char* name; RTTI* parent; };
 extern RTTI DAT_01091f04;
@@ -32374,6 +32582,7 @@ bool __cdecl FUN_00532a00(void* a, void* b, Form* ref) {
 }
 
 // @f3 0x0053b5e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ShowViewerStringsFunction
 namespace f3m_0053b5e0 {
 extern void __cdecl FUN_006195d0(const char* fmt, ...);
 struct Pool { void* FUN_0086b930(unsigned int n); void FUN_0086ba60(void* p); };
@@ -32478,6 +32687,7 @@ bool __cdecl FUN_0053b5e0(void* a1, void* a2, Ref* ref) {
 }
 
 // @f3 0x00536600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ModifyWaterShaderDeepColor
 namespace f3m_00536600 {
 extern bool __cdecl FUN_00517950(int a1, int a2, int a8, void* a3, int a4, int a5, int a6, int* r, int* g, int* b);
 struct Color { float r, g, b, a; };
@@ -32519,6 +32729,7 @@ bool __cdecl FUN_00536600(int a1, int a2, Ref* ref, int a4, int a5, int a6, int 
 }
 
 // @f3 0x00534c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::PlayIdleFunction
 namespace f3m_00534c40 {
 __declspec(thread) bool DAT_0117c250 = false;
 extern "C" void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
@@ -32601,6 +32812,7 @@ bool __cdecl FUN_00534c40(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 
 // @f3 0x00533540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ShowAnimFunction
 namespace f3m_00533540 {
 extern "C" void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
 extern char DAT_00f47aa8[], DAT_00f47ac4[];
@@ -32719,6 +32931,7 @@ bool __cdecl FUN_00533540(void* a1, void* a2, Actor* ref) {
 }
 
 // @f3 0x00539ad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_ShowFullQuestLog_Execute
 namespace f3m_00539ad0 {
 struct ParamInfo;
 struct Script;
@@ -32800,6 +33013,7 @@ bool __cdecl FUN_00539ad0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 
 // @f3 0x00539900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_ShowQuestLog_Execute
 namespace f3m_00539900 {
 struct ParamInfo;
 struct Script;
@@ -32881,6 +33095,7 @@ bool __cdecl FUN_00539900(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 
 // @f3 0x00522720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_Rotate_Execute
 extern float DAT_01090bac;
 extern double FUN_00dc2df0;
 extern double FUN_00dc0760;
@@ -33069,6 +33284,7 @@ bool __cdecl FUN_00522720(void* paramInfo, void* scriptData, Obj52* thisObj,
 }   // namespace f3m_00522720
 
 // @f3 0x00531b50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetLightingPassesFunction
 #include <string.h>
 namespace f3m_00531b50 {
 extern const char DAT_00dd7958[];
@@ -33401,6 +33617,7 @@ done:
 }
 
 // @f3 0x00532690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::PlayGroupFunction
 namespace f3m_00532690 {
 extern char str_00dd7a18[],str_00dd79c8[],str_00dd7978[];
 struct Str {
@@ -33656,6 +33873,7 @@ bool __cdecl FUN_00532690(void* a, void* b, Form* ref, void* d, Form* script, vo
 }
 
 // @f3 0x005352d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::PlayMagicEffect
 #include <math.h>
 extern const char DAT_00dd8300[];
 extern const char DAT_00dd8334[];
@@ -33932,6 +34150,7 @@ bool FUN_005352d0(const ScriptParameter* parameters, const char* scriptData, Eff
 }   // namespace f3m_005352d0
 
 // @f3 0x0053f550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::MatchFaceGeometryBase
 namespace f3m_0053f550 {
 namespace morph1985 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -34137,6 +34356,7 @@ void __cdecl FUN_0053f550(Reference* apTarget, Reference* apSource, int aiPercen
 }   // namespace f3m_0053f550
 
 // @f3 0x005282c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_AddScriptPackage_Execute
 struct Form528 {
     int unk00;
     int unk04;
@@ -34825,6 +35045,7 @@ bool __cdecl FUN_005282c0(void* paramInfo, void* scriptData, Ref528* thisObj,
 }
 
 // @f3 0x005377f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ForceCombatGroupStrategyFunction
 #include <string.h>
 namespace f3m_005377f0 {
 
@@ -35092,6 +35313,7 @@ bool __cdecl FUN_005377f0(void* a, void* b, Actor5377f0* obj, void* d, void* e, 
 }
 
 // @f3 0x0053e440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SaveIniFiles
 namespace f3m_0053e440 {
 
 struct Heap53e440 {
@@ -35167,6 +35389,7 @@ bool __cdecl FUN_0053e440() {
 }
 
 // @f3 0x0053e6e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetINISetting_Execute
 namespace f3m_0053e6e0 {
 namespace f3m_0053e6e0 {
 
@@ -35364,6 +35587,7 @@ bool __cdecl FUN_0052f7a0(unsigned int param_1, unsigned int param_2, unsigned i
 }   // namespace f3m_0052f7a0
 
 // @f3 0x0053d170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::UnEquipItemFunction
 extern const char* DAT_00f62dcc;extern const char DAT_00dd94b4[],DAT_00dc0c78[];
 namespace f3m_0053d170 {
 namespace task2045 {
@@ -35856,6 +36080,7 @@ bool FUN_0053d170(const ScriptParameter* param, const char* desc, Ref* obj, Ref*
 }   // namespace f3m_0053d170
 
 // @f3 0x0053cf40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::EquipItemFunction
 namespace equip2081 {
 struct Form;struct Ref;struct Script;struct Changes;struct Extra;
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -36365,6 +36590,7 @@ bool __cdecl FUN_0053cf40(const void* paramInfo,const char* argStr,Ref* thisObj,
 }
 
 // @f3 0x00522fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::StartCombatFunction
 namespace f3m_00522fc0 {
 namespace task2082 {
 struct Actor;struct Package {bool FUN_00798820(Actor*);};
@@ -37620,6 +37846,7 @@ bool CodexNamedListOwner::FUN_005309c0(const char* name,CodexNamedListItem** out
 }   // namespace f3m_005309c0
 
 // @f3 0x00533a20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::DumpTexturePalette
 #include <string.h>
 
 namespace N533a20 {
@@ -37938,6 +38165,7 @@ bool __cdecl FUN_00533a20(void* p1, void* p2, void* p3, void* p4, void* p5, void
 }
 
 // @f3 0x005224e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ForceCloseFile
 namespace task2163 {
 struct ScriptParameter; struct ScriptReference; struct Script; struct ScriptLocals;
 bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned*, ScriptReference*, ScriptReference*, Script*, ScriptLocals*, ...);
@@ -38338,6 +38566,7 @@ bool __cdecl FUN_005224e0(const ScriptParameter* parameters, const char* scriptD
 }
 
 // @f3 0x0053eae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::HelpFunction
 #include <string.h>
 
 void __cdecl FUN_0089e890(void* memory);
@@ -38515,6 +38744,7 @@ bool __cdecl FUN_0053eae0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }  // namespace H53eae0
 
 // @f3 0x00523970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::Show1stPersonFunction
 namespace N523970 {
 
 struct DebugTLS {
@@ -38591,6 +38821,7 @@ bool __cdecl FUN_00523970()
 }  // namespace N523970
 
 // @f3 0x00520030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleGrabIK
 extern char DAT_00dd6004[];
 extern char DAT_00dd6000[];
 extern char DAT_00dd614c[];
@@ -38642,6 +38873,7 @@ bool __cdecl FUN_00520030(int a, int b, void* input) {
 }   // namespace f3m_00520030
 
 // @f3 0x0053bcb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::AddSpellFunction
 namespace f3m_0053bcb0 {
 struct ScriptParameter;
 struct Script;
@@ -39617,6 +39849,7 @@ bool __cdecl FUN_00534fe0(void* a, void* b, void* c, void* d, void* e, void* f, 
 }   // namespace f3m_00534fe0
 
 // @f3 0x00523f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetIsFormTypeFunction
 #include <string.h>
 namespace f3m_00523f30 {
 struct TlsBlock523f30 {
@@ -40338,6 +40571,7 @@ bool __cdecl FUN_0052f490(int a1,int a2,Obj52f490* actor,int a4,int a5,int a6,in
 }   // namespace f3m_0052f490
 
 // @f3 0x00534b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::PickIdleFunction
 namespace f3m_00534b20 {
 
 
@@ -41106,6 +41340,7 @@ bool __cdecl FUN_00534b20(void* parameters, void* scriptData, void* thisObject)
 }
 
 // @f3 0x00523640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_PlaySound3D_Execute
 namespace f3m_00523640 {
 struct Point523640 { float x; float y; float z; };
 struct Actor523640;
@@ -41271,6 +41506,7 @@ bool FUN_00523640(int a,int b,Actor523640* actor,int d,int e,int f,int g,int h){
 }
 
 // @f3 0x005314d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Cmd_ShowFullScenegraph_Execute
 namespace f3m_005314d0 {
 struct Ref5314d0;
 struct Vt5314d0 {
@@ -41429,6 +41665,7 @@ bool __cdecl FUN_005314d0(void* a1, void* a2, Ref5314d0* ref, void* a4, void* a5
 }
 
 // @f3 0x005298e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetSelfFunction
 extern __declspec(thread) bool DAT_0117c250;
 extern const char DAT_00dd6c54[];
 namespace f3m_005298e0 {
@@ -41464,6 +41701,7 @@ echo:
 }   // namespace f3m_005298e0
 
 // @f3 0x0052b0b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_PlayBink_Execute
 namespace f3m_0052b0b0 {
 struct Audio52b {
     char unk00[6];
@@ -41512,6 +41750,7 @@ bool __cdecl FUN_0052b0b0(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 
 // @f3 0x0053b7c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SpeakSoundFunction
 #include <stdio.h>
 #include <stdarg.h>
 namespace f3m_0053b7c0 {
@@ -42097,6 +42336,7 @@ bool __cdecl FUN_0053b7c0(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 
 // @f3 0x00534210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_Say_Execute
 namespace NativeSay5342 {
 struct Topic;
 struct Ref;
@@ -42884,6 +43124,7 @@ finished:
 }
 
 // @f3 0x00532f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ShowVarsFunction
 namespace f3m_00532f00 {
 struct Form {
 virtual void v0();
@@ -43329,6 +43570,7 @@ bool __cdecl FUN_00534a20(void* arg1, void* arg2, void* reference, void* arg4, v
 }   // namespace f3m_00534a20
 
 // @f3 0x00521820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetActorValueInfoFunction
 namespace f3m_00521820 {
 extern const char DAT_00dd63a8[];
 extern const char DAT_00dd63c0[];
@@ -43919,6 +44161,7 @@ bool __cdecl FUN_005356c0(void* a, void* b, void* c, void* d, void* e, void* f, 
 }
 
 // @f3 0x00532b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsAnimPlayingFunction
 extern "C" unsigned long __readfsdword(unsigned long);
 class NiFixedString {
 public: const char* value; NiFixedString(const char*); ~NiFixedString();
@@ -44477,6 +44720,7 @@ void __cdecl FUN_00536880(HolderOrValue6880 argument, Param6880* apParam)
 }
 
 // @f3 0x0052e240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_PlaceLocationMarker_Execute
 #include <string.h>
 namespace w52e240 {
 struct NiPoint3 { float x, y, z; };
@@ -44512,6 +44756,7 @@ bool __cdecl FUN_0052e240(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 
 // @f3 0x00522910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetPosBase
 namespace PositionUpdate5229 {
     struct MotionState {
         int FUN_00919ef0();
@@ -44557,6 +44802,7 @@ void __cdecl FUN_00522910(Actor* reference, signed char axis, float coordinate)
 }
 
 // @f3 0x00533300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ShowQuestVarsFunction
 extern const char DAT_00dd7cb4[], DAT_00dd7c84[], DAT_00dd7c80[], DAT_00dd7c7c[];
 extern const char DAT_00dd7c68[], DAT_00dd7c54[], DAT_00dd7c40[];
 extern const char DAT_00dd7c14[], DAT_00dd7c08[], DAT_00dd7bf8[];
@@ -44840,6 +45086,7 @@ bool __cdecl FUN_00533300(void* parameters, void* scriptData, void* caller,
 }   // namespace f3m_00533300
 
 // @f3 0x00538720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_OutputMemStats_Execute
 #include <string.h>
 
 using namespace N533a20;
@@ -45040,6 +45287,7 @@ bool __cdecl FUN_00538720(void* apParameters, void* apCompiledParams, void* apRe
 }
 
 // @f3 0x0053d9c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ShowQuestStagesFunction
 #include <string.h>
 namespace f3m_0053d9c0 {
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
@@ -45163,6 +45411,7 @@ bool __cdecl FUN_0053d9c0(ParamInfo* params, void* scriptData, Ref* thisObj, Ref
 }
 
 // @f3 0x0053be90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::CalcLowPathToPointFunction
 #include <math.h>
 namespace Port53be90 {
 class ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
@@ -45786,6 +46035,7 @@ bool __cdecl FUN_0053be90(const ScriptParameter* apParameters, const char* apCom
 }
 
 // @f3 0x0053efa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_GetGameSetting_Execute
 namespace f3m_0053efa0 {
 extern __declspec(thread) bool DAT_0117c250;
 struct ParamInfo;
@@ -46311,6 +46561,7 @@ bool __cdecl FUN_00531040(void* param,void* data,void* actor,void* container,voi
 }
 
 // @f3 0x00530ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleGrassFunction
 struct GrassState { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; unsigned flags; };
 extern GrassState* DAT_01071768;
 extern bool FUN_00f504b0;
@@ -46342,6 +46593,7 @@ bool FUN_00530ed0() {
 }
 
 // @f3 0x0053f850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ModifyFaceGen
 #include <string.h>
 #include <stdio.h>
 extern const char str_00dd982c[];
@@ -47542,6 +47794,7 @@ bool FUN_0053f850(void* params,void* scriptData,Obj* subject,void* containing,vo
 }   // namespace f3m_0053f850
 
 // @f3 0x0053e880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetINISetting_Execute
 #include <stdlib.h>
 namespace f3m_0053e880 {
 bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
@@ -47866,6 +48119,7 @@ bool FUN_00522c30(int unk04, int unk08, FUN_00522c30_Obj* p)
 }   // namespace f3m_00522c30
 
 // @f3 0x00530c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::AddItemFunction
 extern const char DAT_00dd76c8[];
 namespace f3m_00530c50 {
 struct Form530;
@@ -48003,6 +48257,7 @@ bool __cdecl FUN_00530c50(
 }   // namespace f3m_00530c50
 
 // @f3 0x005379f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ShowInventoryFunction
 #include <string.h>
 
 namespace f3m_005379f0 {
@@ -48250,6 +48505,7 @@ bool __cdecl FUN_005379f0(void* paramInfo, void* scriptData, RefZ* thisObj)
 }
 
 // @f3 0x00534660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SayTo_Execute
 namespace f3m_00534660 {
 
 struct Topic;
@@ -48956,6 +49212,7 @@ bool __cdecl FUN_00534660(void* parameters, const char* scriptData, Actor* subje
 }
 
 // @f3 0x0053dfe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::OutputTextureUseMap
 extern const char DAT_00dd95b0[];
 extern const char DAT_00dd9594[];
 extern const char DAT_00dd957c[];
@@ -49155,6 +49412,7 @@ bool __cdecl FUN_0053dfe0(const ScriptParameter* apParameters, const char* apCom
 }   // namespace f3m_0053dfe0
 
 // @f3 0x0052c000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::DeleteReference
 namespace f3m_0052c000 {
 // Model of FUN_0052c000 (90 bytes), fourth revision - v3 came within 3 differing lines ✓✓ The remaining difference is which null path logs: their outer skip at
 // 0x52C038 jumps straight to the true tail ('je L_0056' = mov al,1 ; pop esi ; retn) WITHOUT logging, while the noRef log block at 0x52C049 is reached only from the
@@ -49252,6 +49510,7 @@ bool __cdecl FUN_00521550() {
 }   // namespace f3m_00521550
 
 // @f3 0x00537dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ToggleVATSLight
 namespace f3m_00537dc0 {
 // Model of FUN_00537dc0 (102 bytes) - fresh claim, give_ups=0 ✓✓ cdecl with no parameters, returns true; a VATS lighting toggle.
 //   mov eax,dword_108D0CC ; test eax,eax ; jz 0x537E23          - one global pointer guards the whole body; the null case jumps straight to 'mov al,1 ; retn' ✓✓
@@ -49313,6 +49572,7 @@ bool __cdecl FUN_00537dc0() {
 }   // namespace f3m_00537dc0
 
 // @f3 0x0053cae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SexChange
 #include <intrin.h>
 
 namespace m53cae0 {
@@ -49503,6 +49763,7 @@ nosex:
 }
 
 // @f3 0x00537e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ResetDialogueFlags
 namespace f3m_00537e30 {
 
 struct Entry {
@@ -50140,6 +50401,7 @@ bool FUN_00528de0(void* p,void* s,::TESObjectREFR* self,void* owner,void* script
 }   // namespace f3m_00528de0
 
 // @f3 0x0052aa40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ModBarterGoldFunction
 extern const char DAT_00dd6d88[];
 namespace f3m_0052aa40 {
 namespace ActorConsole {
@@ -50232,6 +50494,7 @@ bool FUN_00526d30(void* p,void* s,void* self,void* owner,void* script,Events* ev
 }   // namespace f3m_00526d30
 
 // @f3 0x00529870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetActionRefFunction
 extern const char DAT_00dd6c3c[];
 namespace f3m_00529870 {
 namespace RefQuery {
@@ -50334,6 +50597,7 @@ bool FUN_0052cb90(void* p,void* s,Ref* self,void* owner,void* script,void* event
 }   // namespace f3m_0052cb90
 
 // @f3 0x0052ebc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetPlayerGrabbedRefFunction
 namespace Command52ebc0 {
 struct Form { int unk00,unk04,unk08; unsigned id; };
 struct Player {
@@ -50729,6 +50993,7 @@ bool FUN_0052e9d0(void* p,void* s,void* self,void* owner,void* script,void* even
 }   // namespace f3m_0052e9d0
 
 // @f3 0x00523910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ShowFunction
 extern const char DAT_00dd65e4[];
 namespace f3m_00523910 {
 namespace Command523910 {
@@ -51036,6 +51301,7 @@ bool FUN_005222e0(void* p,void* s,Ref* self,void* owner,void* script,void* event
 }
 
 // @f3 0x0052d800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetImageSpaceModifiersEnable_Execute
 extern bool DAT_00f4ef38;
 namespace f3m_0052d800 {
 namespace Command52d800 {
@@ -51051,6 +51317,7 @@ bool FUN_0052d800(void* p,void* s,void* self,void* owner,void* script,void* even
 }   // namespace f3m_0052d800
 
 // @f3 0x0052a610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetGhostFunction
 extern const char DAT_00dd6d78[];
 namespace f3m_0052a610 {
 namespace Command52a610 {
@@ -51703,6 +51970,7 @@ bool FUN_005234a0(void* p,void* s,TESObjectREFR* self,void* owner,void* script,v
 }   // namespace f3m_005234a0
 
 // @f3 0x00520260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetVel_Execute
 namespace f3m_00520260 {
 namespace Command520260 {
 struct Vector { float x,y,z; };
@@ -53046,6 +53314,7 @@ bool FUN_00530560(void* p,void* s,void* self,void* owner,void* script,void* even
 }
 
 // @f3 0x00534e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::MoveToQuestTargetFunction
 namespace f3m_00534e00 {
 struct Target { void* FUN_0055f010(int flag); };
 struct TargetNode { Target* item; TargetNode* next; };
@@ -53086,6 +53355,7 @@ bool __cdecl FUN_00534e00(void* paramInfo, void* scriptData, void* thisObj, void
 }
 
 // @f3 0x00530e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::PlayerSpellBook
 namespace f3m_00530e30 {
 
 class SubComp18 {
@@ -53215,6 +53485,7 @@ bool __cdecl FUN_00530e30()
 }
 
 // @f3 0x005355c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::StopMagicEffect
 #include <string.h>
 
 namespace f3m_005355c0 {
@@ -53308,6 +53579,7 @@ bool __cdecl FUN_005355c0(void* a, void* b, Reference5355c0* reference, void* d,
 }
 
 // @f3 0x0052c180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetDepthOfField
 #include <intrin.h>
 extern unsigned int DAT_01179af4;
 extern int DAT_00f72684;
@@ -53337,6 +53609,7 @@ bool __cdecl FUN_0052c180(unsigned int a1,unsigned int a2,unsigned int a3,unsign
 }   // namespace f3m_0052c180
 
 // @f3 0x00527fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::UnlockFunction
 #include <intrin.h>
 extern unsigned int DAT_01179af4;
 extern const char DAT_00dd6ad0[];
@@ -54342,6 +54615,7 @@ bool __cdecl FUN_00521370(void* parameters,void* data,void* reference,void* cont
 }   // namespace f3m_00521370
 
 // @f3 0x0053ca20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_PlaceAtMe_Execute
 namespace f3m_0053ca20 {
 namespace Command418 {
 struct Form { unsigned unk00,unk04,unk08,id; };
@@ -54775,6 +55049,7 @@ bool FUN_00520740(void* params,void* data,Ref* self,void* container,void* script
 }   // namespace f3m_00520740
 
 // @f3 0x0052db10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SetObjectiveCompletedFunction
 extern const char DAT_00dd741c[], DAT_00dd73ec[];
 namespace f3m_0052db10 {
 namespace Command52db10 {
@@ -55065,6 +55340,7 @@ bool __cdecl FUN_00532060(void* a1, void* a2, QRef* thisObj)
 }
 
 // @f3 0x0053f1a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetGameSetting_Execute
 extern const char DAT_00dd978c[];
 extern const char DAT_00dd9770[];
 extern const char DAT_00dd97bc[];
@@ -55148,6 +55424,7 @@ bool __cdecl FUN_0053f1a0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }   // namespace f3m_0053f1a0
 
 // @f3 0x0053ccf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ShowQuestTargetsFunction
 #include <string.h>
 #include <stdarg.h>
 namespace QuestDiagnostic53cc {
@@ -56345,6 +56622,7 @@ bool __cdecl FUN_0053a8b0(void* p1, void* p2, void* p3, void* p4, void* p5, void
 }
 
 // @f3 0x0053dd40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_ShowMessage_Execute
 #include <stddef.h>
 #include <string.h>
 namespace showmsg {
@@ -56449,6 +56727,7 @@ bool __cdecl FUN_0053dd40(void* paramInfo, void* scriptData, Ref* thisObj, void*
 }
 
 // @f3 0x00539280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlaceAtMe
 namespace f3m_00539280 {
 
 // 0x00539280: place `count` references of `item` around `source` (ring of eight points, pick test per point),

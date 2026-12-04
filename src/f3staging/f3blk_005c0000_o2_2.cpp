@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x005c8b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,NiPointer<ObstacleData> > >,bhkRigidBody *,NiPointer<ObstacleData> >::SetValue
 namespace f3m_005c8b90 {
 
 
@@ -178,6 +179,7 @@ Holder::Holder() : tail(0) {  }
 }   // namespace f3m_005c31a0
 
 // @f3 0x005c6320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshPOVSearch::GetNodeConnections
 namespace f3m_005c6320 {
 
 
@@ -950,6 +952,7 @@ int AStarSearch::FUN_005dbc20(unsigned int nKey, float fWeight, AStarNode*& rNod
 }   // namespace f3m_005dbc20
 
 // @f3 0x005d25a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmootherPOVSearch::TripleCheckSegmentAgainstNavMesh
 #include <math.h>
 #include <float.h>
 namespace f3m_005d25a0 {

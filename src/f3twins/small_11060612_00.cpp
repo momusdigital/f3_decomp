@@ -19,6 +19,7 @@ struct V_008da210 { virtual void v0(); virtual void v1(); virtual void v2(); vir
 struct C_008da210 { char p0[0xc]; unsigned short s; char p1[2]; V_008da210* f10; bool FUN_0084a7c0(C_008da210*); bool FUN_008da210(C_008da210*); };
 __forceinline bool Call_008da210(V_008da210* p, void* a) { return p->Eq(a); }
 
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::IsEqual
 bool C_008da210::FUN_008da210(C_008da210* o)
 {
     bool r = FUN_0084a7c0(o);
@@ -38,6 +39,7 @@ struct D_008da6f0 { char p0[0x24c]; O_008da6f0* o; void FUN_0082b560(); };
 struct C_008da6f0 { char p0[0xc]; char f[4]; void FUN_00a9f0c0(D_008da6f0*); void FUN_008da6f0(D_008da6f0*); };
 
 __forceinline void W_008da6f0(O_008da6f0* o, void* b, int len) { int n = len; o->cnt += o->fn(o, b, len, &n, 1); }
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::LoadBinary
 void C_008da6f0::FUN_008da6f0(D_008da6f0* d)
 {
     FUN_00a9f0c0(d);
@@ -53,6 +55,7 @@ struct D_008da740 { virtual void v0(); virtual void v1(); virtual void v2(); vir
 struct C_008da740 { char p0[0xc]; char f[4]; void* g; void FUN_0084a7a0(D_008da740*); void FUN_008da740(D_008da740*); };
 
 __forceinline void W_008da740(O_008da740* o, void* b, int len) { int n = len; o->cnt += o->fn(o, b, len, &n, 1); }
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::SaveBinary
 void C_008da740::FUN_008da740(D_008da740* d)
 {
     FUN_0084a7a0(d);
@@ -64,6 +67,7 @@ void C_008da740::FUN_008da740(D_008da740* d)
 
 
 
+// Proposed name (inferred, high confidence): BSShaderAccumulator_IsShadowPass
 __declspec(noinline) bool __cdecl FUN_00ae6910(unsigned a)
 {
     if ((a >= 0x1c4u && a <= 0x1c7u) || (a >= 0x231u && a <= 0x234u) || (a >= 0x284u && a <= 0x287u))
@@ -777,11 +781,13 @@ __declspec(noinline) void FUN_007c11e0()
     FUN_007c9630();
 }
 
+// Proposed name (inferred, high confidence): NiLines::SaveBinary
 __declspec(noinline) void FUN_0083f800()
 {
     FUN_0084b970();
 }
 
+// Proposed name (inferred, high confidence): BSResizableTriShape::IsEqual
 __declspec(noinline) void FUN_0085bf60()
 {
     FUN_00863120();
@@ -827,51 +833,61 @@ __declspec(noinline) void FUN_00898b60()
     FUN_0089de80();
 }
 
+// Proposed name (inferred, high confidence): NiD3DHLSLVertexShader::RecreateRendererData
 __declspec(noinline) void FUN_00899140()
 {
     FUN_0089dff0();
 }
 
+// Proposed name (inferred, high confidence): NiRollController::LoadBinary
 __declspec(noinline) void FUN_008c2520()
 {
     FUN_008d1520();
 }
 
+// Proposed name (inferred, high confidence): NiRollController::LinkObject
 __declspec(noinline) void FUN_008c2530()
 {
     FUN_008d1620();
 }
 
+// Proposed name (inferred, high confidence): NiRollController::RegisterStreamables
 __declspec(noinline) void FUN_008c2540()
 {
     FUN_008d1680();
 }
 
+// Proposed name (inferred, high confidence): NiRollController::SaveBinary
 __declspec(noinline) void FUN_008c2550()
 {
     FUN_008d16b0();
 }
 
+// Proposed name (inferred, high confidence): NiRollController::IsEqual
 __declspec(noinline) void FUN_008c2560()
 {
     FUN_008d16d0();
 }
 
+// Proposed name (inferred, high confidence): NiColorExtraDataController::RegisterStreamables
 __declspec(noinline) void FUN_008c8f20()
 {
     FUN_008d0d80();
 }
 
+// Proposed name (inferred, high confidence): NiBoolTimelineInterpolator::LoadBinary
 __declspec(noinline) void FUN_008ccbf0()
 {
     FUN_008cd460();
 }
 
+// Proposed name (inferred, high confidence): NiBoolTimelineInterpolator::RegisterStreamables
 __declspec(noinline) void FUN_008ccc00()
 {
     FUN_008b6740();
 }
 
+// Proposed name (inferred, high confidence): NiBoolTimelineInterpolator::SaveBinary
 __declspec(noinline) void FUN_008ccc10()
 {
     FUN_008cd4e0();
@@ -887,16 +903,19 @@ __declspec(noinline) void FUN_008d1f50()
     FUN_008da210();
 }
 
+// Proposed name (inferred, high confidence): BSPSysMultiTargetEmitterCtlr::LinkObject
 __declspec(noinline) void FUN_00ab4b70()
 {
     FUN_00abbe90();
 }
 
+// Proposed name (inferred, medium confidence): NiPSysBoxEmitter::LinkObject
 __declspec(noinline) void FUN_00abf8d0()
 {
     FUN_00ac6230();
 }
 
+// Proposed name (inferred, high confidence): BSPSysArrayEmitter::RegisterStreamables
 __declspec(noinline) void FUN_00abf8e0()
 {
     FUN_00ac6250();
@@ -907,21 +926,25 @@ __declspec(noinline) void FUN_00ac91e0()
     FUN_00ad1ee0();
 }
 
+// Proposed name (inferred, high confidence): NiPSysModifierActiveCtlr::LinkObject
 __declspec(noinline) void FUN_00aca1a0()
 {
     FUN_00ad2460();
 }
 
+// Proposed name (inferred, high confidence): NiPSysAirFieldAirFrictionCtlr::LinkObject
 __declspec(noinline) void FUN_00acf830()
 {
     FUN_00ad2680();
 }
 
+// Proposed name (inferred, high confidence): NiPSysAirFieldAirFrictionCtlr::SaveBinary
 __declspec(noinline) void FUN_00ad0c00()
 {
     FUN_00ad2430();
 }
 
+// Proposed name (inferred, high confidence): NiPSysAirFieldAirFrictionCtlr::IsEqual
 __declspec(noinline) void FUN_00ad0c10()
 {
     FUN_00ad2440();
@@ -2555,6 +2578,7 @@ extern char DAT_0116edc8;
 extern char DAT_0116ee98;
 extern char DAT_0116eeb0;
 
+// Proposed name (inferred, high confidence): NiLines::GetRTTI
 __declspec(noinline) void* FUN_0083f810()
 {
     return &DAT_0108f448;
@@ -2565,26 +2589,31 @@ __declspec(noinline) void* FUN_0085bf70()
     return &DAT_0109085c;
 }
 
+// Proposed name (inferred, high confidence): NiFloatController::GetRTTI
 __declspec(noinline) void* FUN_008c2570()
 {
     return &DAT_01092a30;
 }
 
+// Proposed name (inferred, high confidence): NiBoolTimelineInterpolator::GetRTTI
 __declspec(noinline) void* FUN_008ccc30()
 {
     return &DAT_01092884;
 }
 
+// Proposed name (inferred, high confidence): NiPSysModifierActiveCtlr::GetRTTI
 __declspec(noinline) void* FUN_00aca1b0()
 {
     return &DAT_0116edc8;
 }
 
+// Proposed name (inferred, high confidence): NiPSysAirFieldSpreadCtlr::GetRTTI
 __declspec(noinline) void* FUN_00acf840()
 {
     return &DAT_0116ee98;
 }
 
+// Proposed name (inferred, high confidence): NiPSysAirFieldAirFrictionCtlr::GetRTTI
 __declspec(noinline) void* FUN_00ad0c20()
 {
     return &DAT_0116eeb0;
@@ -2963,30 +2992,35 @@ extern const char DAT_00e1eca4;
 extern S_00430ff0 DAT_0108d7d8;
 void __cdecl FUN_00d98110(void);
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHealthBarSpeed''
 void FUN_00cf7e30()
 {
     DAT_0107b5c8.FUN_00430ff0(&DAT_00e15ba8, DAT_00e01f4c);
     atexit(FUN_00d97860);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'VATS::fVATSLightLevelMin''
 void FUN_00cfc730()
 {
     DAT_0108d08c.FUN_00430ff0(&DAT_00e1ceac, DAT_00db8d0c);
     atexit(FUN_00d97fa0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'VATS::fVATSLightLevelMax''
 void FUN_00cfc760()
 {
     DAT_0108d044.FUN_00430ff0(&DAT_00e1cec4, DAT_00e00d5c);
     atexit(FUN_00d97fb0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIRunningAvoidanceConeAngle''
 void FUN_00cfe630()
 {
     DAT_0108d788.FUN_00430ff0(&DAT_00e1ec80, DAT_00db99c8);
     atexit(FUN_00d98100);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIRepathingWaitDistance''
 void FUN_00cfe660()
 {
     DAT_0108d7d8.FUN_00430ff0(&DAT_00e1eca4, DAT_00db8d0c);

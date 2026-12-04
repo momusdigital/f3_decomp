@@ -5,6 +5,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00a8e7b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMonitorStreamAnalyzer::writeStatisticsDetails
 extern unsigned int DAT_010f3170;
 namespace f3m_00a8e7b0 {
 

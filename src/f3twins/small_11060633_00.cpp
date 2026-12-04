@@ -41,6 +41,7 @@ inline S_008d9e30::~S_008d9e30() { if (p != DAT_00e207a8) IMP_00d9b064(p - 8); }
 inline S_008d9e30::S_008d9e30(const char* n) { p = FUN_008242a0(n); }
 struct O_008d9e30 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual O_008d9e30* Look(S_008d9e30*); char pad[0x80]; float fv; };
 
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::GetFaceUp
 bool FUN_008d9e30(O_008d9e30* o, const char* name)
 {
     bool r = false;
@@ -90,6 +91,7 @@ struct V2_00acd710 { float x, y; V2_00acd710() throw() : x(0.0f), y(0.0f) {} };
 struct N_00acd710 : B_00acd710 { int f18; V2_00acd710 v; virtual ~N_00acd710() throw(); N_00acd710() throw() : f18(0) {} static void* operator new(unsigned) throw(); void FUN_00acd5c0(int) throw(); };
 struct O_00acd710 { char pad[0x18]; int f18; void FUN_00ac5e70(N_00acd710*, int); N_00acd710* FUN_00acd710(int); };
 
+// Proposed name (inferred, high confidence): NiPSysColorModifier::CreateClone
 N_00acd710* O_00acd710::FUN_00acd710(int a)
 {
     N_00acd710* p = new N_00acd710;

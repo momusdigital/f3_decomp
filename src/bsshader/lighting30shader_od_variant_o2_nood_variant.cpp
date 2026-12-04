@@ -96,6 +96,7 @@ struct S00bbe6b0_Renderer
 };
 
 // @f3 0x00b40d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Lighting30Shader::SetupGeometryConstants_ObjToCubemap
 union Matrix1918 { S00bbe6b0_Mat named; float m[4][4]; };
 __forceinline Matrix1918* Identity1918(Matrix1918* m)
 {

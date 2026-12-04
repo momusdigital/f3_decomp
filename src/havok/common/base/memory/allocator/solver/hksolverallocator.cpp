@@ -68,6 +68,7 @@ struct FUN_00cd06a0_class : public FUN_00c66560_class
 };
 
 // @f3 0x0086da50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AbstractHeap::~AbstractHeap
 extern int DAT_00e2804c;
 extern int DAT_00e27f54;
 void FUN_00cd06a0_class::ResetVftableAndDeleteCriticalSection()

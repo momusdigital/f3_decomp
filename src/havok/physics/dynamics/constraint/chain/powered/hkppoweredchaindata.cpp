@@ -55,6 +55,7 @@ struct FUN_00e3b7d0_object
 
 // Clears a two-bit field at the given bit position in the byte at index within a 48-byte-strided block and sets it to 2.
 // @f3 0x00a71560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPoweredChainData::disableMotor
 void FUN_00e3b7d0(FUN_00e3b7d0_object* object, int index, int bit)
 {
     int count = object->first->count;

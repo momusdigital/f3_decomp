@@ -146,6 +146,7 @@ struct NiD3DHLSLPixelShader : NiD3DPixelShader
 
 // Calls FUN_00e96c90, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00e95cd0
+// Proposed name (inferred, high confidence): NiLookAtController::`scalar deleting destructor'
 void* __thiscall NiD3DHLSLPixelShader::FUN_00e95cd0(unsigned int flags)
 {
     FUN_00e96c90();
@@ -1614,6 +1615,7 @@ struct S00e96610_Creator
 
 // Compiles a vertex shader from pcFileName and creates a D3D vertex shader, returning a configured S00e96610_VS or null on failure.
 // @f3 0x008974f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderProgramCreatorHLSL::CreateVertexShaderFromFile
 const char* __stdcall FUN_00c20850(void* pDevice);
 
 S00e96610_VS::~S00e96610_VS()
@@ -1772,6 +1774,7 @@ struct HLSLFileShaderCreator : NiD3DShaderProgramCreatorHLSL
 
 // Creates an HLSLPixelShaderObj by compiling a shader file and configuring the new object with the compiled code and metadata.
 // @f3 0x00897870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderProgramCreatorHLSL::CreatePixelShaderFromFile
 HLSLPixelShaderObj* HLSLFileShaderCreator::FUN_00e96990(ShaderArgs args, const char* pcEntryPoint,
                                                         const char* pcShaderTarget, bool bRecoverable)
 {

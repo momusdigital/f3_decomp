@@ -201,6 +201,7 @@ struct FUN_00e60730_cls {
 };
 
 // @f3 0x00a978b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexPieceShape::convertVertexIdsToVerticesImpl
 void FUN_00e60730_cls::FUN_00e60730(const unsigned short* apIndices, int aiCount, Vec4* apOut)
 {
     Scratch scratch;
@@ -528,6 +529,7 @@ struct FUN_00e60b00_cls {
 
 // For each key passing bodyA's filter, gets the child shape and calls its func24 with bodyA, a CdBody built from bodyB, and input, between profiler timers.
 // @f3 0x00a97e20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexPieceShape::castRayWithCollectorImpl
 extern unsigned int DAT_0116913c;
 
 struct S_00a97e20_Cursor {

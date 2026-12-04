@@ -133,6 +133,7 @@ struct FUN_00a68e30_shell
 };
 
 // @f3 0x00833220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDynamicEffect::DetachAllUnaffectedNodes
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
 extern unsigned int DAT_0106e5a4;
 extern PoolAllocatorBase<unsigned int>::LinkedListEntry* DAT_0106e588;

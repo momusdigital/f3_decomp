@@ -136,6 +136,7 @@ void ExtraDataList::FUN_00412380(BSOcclusionPlane* pkPlane)
 }   // namespace f3m_00412380
 
 // @f3 0x00411080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetRegionList
 namespace f3m_00411080 {
 
 
@@ -266,6 +267,7 @@ void ExtraDataList::FUN_00411080(TESRegionList* list)
 }   // namespace f3m_00411080
 
 // @f3 0x0040b330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetCharge
 namespace f3m_0040b330 {
 
 

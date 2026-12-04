@@ -136,6 +136,7 @@ struct FUN_00cec6b0_cls
 };
 
 // @fnv 0x00cec6b0
+// Proposed name (inferred, medium confidence): InternalInertiaTensorComputer::computeInertialTensorInternal
 void FUN_00cec6b0_cls::FUN_00cec6b0(float a1, float afScale, float* p, float* pMatrix)
 {
     p[0] = m_68 / m_64;
@@ -635,6 +636,7 @@ static __declspec(noinline) void FUN_00cebfd0(S00ceccf0_Out* out, float value)
 
 // Returns 1 for invalid span, start or t; otherwise combines two FUN_00ceba60 results (for start and start-t) into out, scales by span/(a-b), and returns 0.
 // @f3 0x00972680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeSphereSurfaceMassProperties
 struct __declspec(align(16)) FUN_00971350
 {
     float m_00;
@@ -769,6 +771,7 @@ __forceinline float fTargetUpperBound(float a, float b)
 
 // Recurses over arr's edges linked to the node, then for a non-static node limits its inertia diagonal entries and returns a clamped value; static nodes return 0.
 // @f3 0x009764b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 void __cdecl FUN_00901f10(void* p, int size);
@@ -1867,6 +1870,7 @@ struct Target
 
 // Returns 1 if a or b is not positive; otherwise sets three diagonal entries to a*b*a*DAT_010290c0, m_f00 to a^3*DAT_010cbf40 and m_f04 to b, and returns 0.
 // @f3 0x00971390 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeSphereVolumeMassProperties
 extern const double DAT_00dc8048,DAT_00e7c920;
 struct Layout469 {
     float mass,radius; unsigned int unk08,unk0c;
@@ -2500,6 +2504,7 @@ struct MassProperties
 
 // Fills result with the inertia tensor, zero center of mass, volume and mass for a box of given halfExtents and mass, returning 1 if mass is not positive.
 // @f3 0x00971440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeBoxVolumeMassProperties
 extern double FUN_00dd2798;
 
 int __cdecl FUN_00cebaf0(const V4& halfExtents, float mass, MassProperties& result)
@@ -2972,6 +2977,7 @@ static inline float maximum(float a, float b)
 }
 // Computes volume, mass, center of mass, and inertia tensor for a Geometry, falling back to an axis-aligned box when the integrated volume is non-positive.
 // @f3 0x00973140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeGeometryVolumeMassProperties
 static __forceinline float NativeMaximum(float a, float b)
 {
     return b > a ? b : a;

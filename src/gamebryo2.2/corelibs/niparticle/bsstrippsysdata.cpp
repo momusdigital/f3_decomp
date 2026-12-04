@@ -348,6 +348,7 @@ struct FUN_00c25ef0 : public Base_c24ef0
 };
 // Frees each strip point's pointer for all m_usVertices entries, nulls them, then frees the pkStripPoints array.
 // @fnv 0x00c25ef0
+// Proposed name (inferred, high confidence): BSStripPSysData::~BSStripPSysData
 FUN_00c25ef0::~FUN_00c25ef0()
 {
 
@@ -713,6 +714,7 @@ struct FUN_00c25f40_cls
 
 // Decrements the record's count and advances its index, or removes the slot and swaps the last record into it.
 // @fnv 0x00c25f40
+// Proposed name (inferred, high confidence): BSStripPSysData::RemoveParticle
 void* FUN_00c25f40_cls::PopRecord(unsigned int auiIndex)
 {
     unsigned short idx = (unsigned short)auiIndex;

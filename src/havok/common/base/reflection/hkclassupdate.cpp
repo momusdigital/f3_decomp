@@ -189,6 +189,7 @@ int __cdecl FUN_00cb0fa0(const char*, const char*);
 
 // Marks the node visited and, when its name matches DAT_010d27bc, writes 0x19 at the selected member offset.
 // @f3 0x009b2d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Object_UpdateFields
 struct MapMethods
 {
     unsigned int FUN_009227d0(void* node, int initial);

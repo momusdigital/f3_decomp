@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004eb6f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetLightingObjectType
 namespace f3m_004eb6f0 {
 struct RefNode4E7B;
 

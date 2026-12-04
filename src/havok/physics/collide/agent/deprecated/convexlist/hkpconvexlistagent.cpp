@@ -286,6 +286,7 @@ inline void D338e0Dispatch(D338e0Local* local, int* ownerField, int result)
 
 // If unk84 is zero, fills a D338e0Local from the parameters and unk08, calls vf10 on the agent at param2, and dispatches the result with unk30.
 // @f3 0x009bd6a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexListAgent::updateShapeCollectionFilter
 struct D338e0AgentF3
 {
     virtual void vf00();
@@ -1078,6 +1079,7 @@ struct hkpCdPointCollector
 
 // If TestGsk reports a hit calls QueryClosestPoints; else adds the closest point to a4 when its distance exceeds b's shape threshold, otherwise calls QueryClosestPoints.
 // @f3 0x009bd790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexListAgent::staticGetClosestPoints
 extern "C" void __cdecl FUN_00a34cf0(const void* a, const void* b, const void* c, void* d);
 extern "C" void __cdecl FUN_00a34e90(const void* a, const void* b, const void* c, void* d);
 extern "C" void __cdecl FUN_009be640(const void* a, const void* b, const void* c, void* d);

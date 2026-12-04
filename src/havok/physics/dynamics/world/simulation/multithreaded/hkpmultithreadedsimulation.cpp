@@ -474,6 +474,7 @@ struct FUN_00d026e0_cls
 
 // Resolves two records from pr, and either appends the pair to the array at world+0x6c or updates sub+0x14 and calls FUN_00cc0f40 based on a grid lookup.
 // @f3 0x00981c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::addCollisionPair
 void __cdecl FUN_00901f10(PairArray* arr, int elemSize);
 void __cdecl FUN_00944650(char* a, char* b, char* c);
 void FUN_00d026e0_cls::ProcessPair(int* aiPair)

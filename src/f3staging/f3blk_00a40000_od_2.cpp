@@ -5,6 +5,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00a411b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hk4dGskCalcPointVelocity
 namespace f3m_00a411b0 {
 // hk4dGskCalcPointVelocity (Havok 5.5.0, hkpContinuousGsk.cpp): a file-local function, so /O2 gives it
 // a register calling convention chosen from this file. Layouts follow the Havok 5.5 headers (FPU build).

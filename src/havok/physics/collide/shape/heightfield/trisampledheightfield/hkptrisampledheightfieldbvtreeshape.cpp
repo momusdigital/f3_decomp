@@ -163,6 +163,7 @@ class FUN_00d268f0_Shape
 
 // Calls ComputeAabbFromTransform(a, b, c, &buffer), then calls CollectHits with that buffer and d.
 // @f3 0x009a82c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTriSampledHeightFieldBvTreeShape::queryObb
 struct Task1475Bounds {float minX,minY,minZ,minW,maxX,maxY,maxZ,maxW;};
 struct Task1475ShapeView {
  virtual void slot00();

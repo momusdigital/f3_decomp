@@ -315,6 +315,7 @@ struct S_00d2b3e0
 
 // Formats a message with optional file/line/code/kind, invokes m_callback, and optionally dumps a stack trace via DAT_01269a84.
 // @f3 0x0092f010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDefaultError::showMessage
 struct D3Str
 {
     int unk00;

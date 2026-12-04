@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00565710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESTopic::Load
 extern "C" void* __cdecl _alloca(unsigned int size);
 namespace f3m_00565710 {
 struct File10 {
@@ -215,6 +216,7 @@ bool TESTopic10::FUN_00565710(File10* pFile)
 }
 
 // @f3 0x00560060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::Save
 #include <vector>
 #include <malloc.h>
 #include <string.h>
@@ -437,6 +439,7 @@ void TESRace::FUN_00560060()
 }
 
 // @f3 0x00561fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::Load
 #include <vector>
 #include <stdlib.h>
 #include <string.h>

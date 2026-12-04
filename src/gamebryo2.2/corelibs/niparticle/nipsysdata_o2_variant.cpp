@@ -798,6 +798,7 @@ PSysDataClone* PSysDataCloneSrc::FUN_00c252d0(void* kCloning)
 }
 
 // @f3 0x00ac4900 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiPSysData::AddParticle
 namespace f3m_00ac4900 {
 namespace fn_00ac4900 {
 struct PSysData : NiPSysData { unsigned short FUN_00ac4900(); };

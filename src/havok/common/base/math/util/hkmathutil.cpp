@@ -90,6 +90,7 @@ struct S_c7a410_Obj
 
 // Iterates indexed items, dispatches on node type, and reads per-item data from arr at 0x10 plus 0x30-byte strides.
 // @f3 0x008dcb80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::bhkRagdollPoweredConstraintController::driveToPose
 #include <xmmintrin.h>
 
 struct TNode;

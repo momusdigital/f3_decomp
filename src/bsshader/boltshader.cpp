@@ -436,6 +436,7 @@ void __cdecl FUN_00b57e30(Obj_bc18d0* pkObj, int a2, int a3);
 
 // Clones a node from FUN_00bc15a0, attaches it to pkNode, gets property type 3, and if its m_iType1c is 0xf increments DAT_01201f54 and calls v39 on it.
 // @f3 0x00b43980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoltShader::Start
 extern int DAT_01177cd4;
 void __cdecl FUN_00ade300(Obj_bc18d0* pkObj, int a2, int a3);
 
@@ -604,6 +605,7 @@ extern Fn1470Ref* DAT_01201f58;
 
 // Calls Slot3c for each matching result; when the counter is nonpositive, releases and clears the global reference and resets the counter.
 // @f3 0x00b43510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoltShader::Stop
 void __cdecl FUN_00bc1470(Fn1470Owner* pOwner, Fn1470Result* pWanted)
 {
     if (pOwner == 0 || pWanted == 0)

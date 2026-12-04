@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x005ecde0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<PathingLocation,1024>::Add
 struct FUN_005ecde0_Elem {
     int unk00;
     int unk04;
@@ -68,6 +69,7 @@ void Owner303::FUN_005ffc00() {
 }
 
 // @f3 0x005fd540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::PathingLocation
 class FUN_005fd540 {
 public:
     virtual ~FUN_005fd540();
@@ -79,6 +81,7 @@ FUN_005fd540::FUN_005fd540(unsigned int first, unsigned int second, unsigned int
 }
 
 // @f3 0x005f14e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatCoverLocation::CombatCoverLocation
 namespace f3m_005f14e0 {
 
 struct PointM { float x, y, z; };
@@ -118,6 +121,7 @@ FUN_005f14e0::FUN_005f14e0()
 }
 
 // @f3 0x005f4110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Pathing::ComputeTeleportDoorPathLength
 #include <float.h>
 namespace f3m_005f4110 {
 
@@ -169,6 +173,7 @@ void Obj::FUN_005e9a60() {
 }   // namespace f3m_005e9a60
 
 // @f3 0x005f3610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<PathingCoverLocation,1024>::SetReservedSize
 extern int DAT_00dc4dc0;
 namespace f3m_005f3610 {
 struct Entry1176 { void* vtable; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; void Reset(){vtable=&DAT_00dc4dc0;} };
@@ -231,6 +236,7 @@ bool FUN_005f54e0(void* apFirst, void* apSecond, float* pfResult)
 }   // namespace f3m_005f54e0
 
 // @f3 0x005fd450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::PathingLocation
 extern int DAT_00dc4dc0;
 namespace f3m_005fd450 {
 // FUN_005fd450 -- F3 ctor (thiscall, 1 stack param). Sets vptr, resolves a provider pointer,
@@ -666,6 +672,7 @@ void Owner4C80::FUN_005e4c80(Arg4C80* arg)
 }   // namespace f3m_005e4c80
 
 // @f3 0x005fd6d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::PathingLocation
 extern int DAT_00dc4dc0;
 namespace f3m_005fd6d0 {
 
@@ -1001,6 +1008,7 @@ void Owner5fcba0::FUN_005fcba0(const Point5fcba0* point) {
 }   // namespace f3m_005fcba0
 
 // @f3 0x005fc780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::IsCloseTo
 namespace f3m_005fc780 {
 namespace match5fc780 {
 struct Vector5fc780 {
@@ -1322,6 +1330,7 @@ void* Allocator1493::FUN_005f2470(void* memory,unsigned int count)
 }
 
 // @f3 0x005f2490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<ButtonIcon,1024>::_Reallocate
 namespace Allocation1494
 {
     struct Heap { void* FUN_0086bae0(void*,unsigned int); };
@@ -1396,6 +1405,7 @@ void* Array5E02::FUN_005e0250(unsigned flags) {
 }   // namespace f3m_005e0250
 
 // @f3 0x005eb2f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<PathingNode,1024>::Remove
 namespace f3m_005eb2f0 {
 struct Element5eb2 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; void FUN_00600960();};
 struct Array5eb2;typedef Element5eb2* (__thiscall *Allocate5eb2)(Array5eb2*,unsigned);typedef void (__thiscall *Free5eb2)(Array5eb2*,Element5eb2*);struct Table5eb2 {int unk00;Allocate5eb2 unk04;Free5eb2 unk08;};
@@ -1404,6 +1414,7 @@ void Array5eb2::FUN_005eb2f0(unsigned index,bool shrink){if(shrink){if(unk0C>0x4
 }   // namespace f3m_005eb2f0
 
 // @f3 0x005eb7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<bool,1024>::_Allocate
 extern unsigned int DAT_00e27ed4;
 namespace f3m_005eb7e0 {
 struct Heap1500 { void* FUN_0086c710(unsigned int,unsigned int); };
@@ -1447,6 +1458,7 @@ void __stdcall FUN_005eb0b0(Item5eb0b0* items,unsigned count) {
 }   // namespace f3m_005eb0b0
 
 // @f3 0x005fc4d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::PathingLocation
 namespace match5fc4d0 {
 extern void* DAT_00dc4dc0;extern void* DAT_00f47a58;extern void* DAT_00f47a3c;extern void* DAT_00f46078;
 void* FUN_00455190(unsigned);
@@ -1468,6 +1480,7 @@ Owner5fc4d0* Owner5fc4d0::FUN_005fc4d0(Vector5fc4d0* point,Source5fc4d0* value) 
 }
 
 // @f3 0x005fc8f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::GetNavMeshAndTriangle
 namespace f3m_005fc8f0 {
 // 0x005fc8f0 - __thiscall, two stack arguments (ret 8).
 // Guards on this->unk10, this->unk24 and bit 4 of unk10->unk08, then hands
@@ -1558,6 +1571,7 @@ bool __cdecl FUN_005f2190(Subject5f2190* subject,Vec5f2190* out) {
 }   // namespace f3m_005f2190
 
 // @f3 0x005fc670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::SetNavMeshInfo
 namespace match5fc670 {
 extern void* DAT_00dc4dc0;extern void* DAT_00f47a58;extern void* DAT_00f47a3c;extern void* DAT_00f46078;
 void* FUN_00455190(unsigned);
@@ -1589,6 +1603,7 @@ void CoverArray::FUN_005f4240() { this->CoverArray::~CoverArray(); }
 }   // namespace f3m_005f4240
 
 // @f3 0x005eb9c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<PathBuilder::VirtualNodeSegment,1024>::~BSScrapArray<PathBuilder::VirtualNodeSegment,1024>
 class PathBuilder {public:struct VirtualNodeSegment;};
 typedef PathBuilder::VirtualNodeSegment Segment5eb9c0;
 extern void (__stdcall* DAT_00e01f1c)(void*);
@@ -1627,6 +1642,7 @@ Owner5e6280* Owner5e6280::FUN_005e6280(unsigned flags) {
 }   // namespace f3m_005e6280
 
 // @f3 0x005eb440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<NavMeshEdgeLocation,1024>::_Allocate
 namespace f3m_005eb440 {
 namespace match5eb440 {
 struct Heap5eb440 {void* FUN_0086b930(unsigned);};extern Heap5eb440 DAT_01090a78;
@@ -1635,6 +1651,7 @@ void* __stdcall FUN_005eb440(unsigned count) {return DAT_01090a78.FUN_0086b930(c
 }   // namespace f3m_005eb440
 
 // @f3 0x005eb840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<bool,1024>::~BSScrapArray<bool,1024>
 typedef bool Segment5eb840;
 extern void (__stdcall* DAT_00e01f08)(void*);
 template<> class BSSimpleArray<Segment5eb840,1024>;
@@ -1666,6 +1683,7 @@ char* Owner5FFE::FUN_005ffe10(unsigned key) {
 }   // namespace f3m_005ffe10
 
 // @f3 0x005eb970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<EffectTaskData,1024>::_Reallocate
 #include <string.h>
 extern unsigned int DAT_00e27ed4;
 namespace f3m_005eb970 {
@@ -1845,6 +1863,7 @@ Item5e4ce0* Owner5e4ce0::FUN_005e4ce0(Input5e4ce0* input) {
 }   // namespace f3m_005e4ce0
 
 // @f3 0x005f2730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Pathing::CheckLineOfSight
 namespace f3m_005f2730 {
 namespace Forward2730 {
 extern void __cdecl FUN_005f1970(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
@@ -1861,6 +1880,7 @@ void Array5F36::FUN_005f3660(){ table=DAT_00e02118; if(data){DAT_00e02120(data);
 }   // namespace f3m_005f3660
 
 // @f3 0x005eb740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<bool,1024>::BSScrapArray<bool,1024>
 struct Allocator5eb740;
 namespace Heap5eb740 {
 struct Heap { Allocator5eb740* FUN_0086bcb0(); };
@@ -2006,6 +2026,7 @@ bool FUN_005f8210(void* a,void* b) {Temporary5f8210 temporary(a,b);return tempor
 }   // namespace f3m_005f8210
 
 // @f3 0x005e00d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<CombatPlanNode *,1024>::_Reallocate
 extern unsigned DAT_00e27ed4;
 namespace f3m_005e00d0 {
 extern void* __cdecl FUN_00bffa60(void*,const void*,unsigned);
@@ -2151,6 +2172,7 @@ char __thiscall FUN_005f1460_Cls::FUN_005f1460(unsigned short param_2) const {
 }   // namespace f3m_005f1460
 
 // @f3 0x005e0650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleCutter::~NavMeshObstacleCutter
 namespace f3m_005e0650 {
 
 struct F3RefObj
@@ -2535,6 +2557,7 @@ void ReleasableArray::FUN_005e6140() {
 }   // namespace f3m_005e6140
 
 // @f3 0x005e9c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkObstacleRemovalListener::entityRemovedCallback
 namespace f3m_005e9c10 {
 struct Input5e9 {int unk00;int unk04;int unk08;void*data;};
 struct Result5e9 {void FUN_005e69b0();};
@@ -2587,6 +2610,7 @@ void Owner5e7680::FUN_005e7680(){Cleanup5e7680 guard(this);Clear();}
 }   // namespace f3m_005e7680
 
 // @f3 0x005fc430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::PathingLocation
 extern int DAT_00dc4dc0;
 namespace f3m_005fc430 {
 // 0x005fc430 - __thiscall, one stack argument (ret 4).
@@ -2630,6 +2654,7 @@ Object5fc430* Object5fc430::FUN_005fc430(const Object5fc430& other)
 }   // namespace f3m_005fc430
 
 // @f3 0x005e3120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleManager::GetProcessedTaskCount
 namespace f3m_005e3120 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long*,long,long);extern char DAT_00e01be0[];struct Lock5E31 {long owner;long count;void FUN_00409a80(const char*);__forceinline void Unlock(){if(--count==0)InterlockedCompareExchange(&owner,0,owner);}};struct Owner5E31 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; void* value;int unkF4;int unkF8;int unkFC;Lock5E31 lock;void* FUN_005e3120();};void* Owner5E31::FUN_005e3120(){lock.FUN_00409a80(DAT_00e01be0);void* result=value;lock.Unlock();return result;}
 }   // namespace f3m_005e3120
@@ -2726,6 +2751,7 @@ bool __cdecl FUN_005f1140(){
 }   // namespace f3m_005f1140
 
 // @f3 0x005fc810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::SaveGame
 namespace f3m_005fc810 {
 namespace Serialize132{
 struct Writer132{void FUN_006e1830(const void*,unsigned int,int);void FUN_006e17a0(unsigned int,int);void FUN_006e17e0(void*,int);};
@@ -2890,6 +2916,7 @@ int __cdecl FUN_005f11b0(const CoverSortItem* first, const CoverSortItem* second
 }   // namespace f3m_005f11b0
 
 // @f3 0x005e3160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleManager::GetBackgroundTaskCount
 namespace f3m_005e3160 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long*,long,long);extern char DAT_00e01c10[];struct Lock5E316 {long owner;long count;void FUN_00409a80(const char*);__forceinline void Unlock(){if(--count==0)InterlockedCompareExchange(&owner,0,owner);}};struct Owner5E316 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; void* value; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; Lock5E316 lock;void* FUN_005e3160();};void* Owner5E316::FUN_005e3160(){lock.FUN_00409a80(DAT_00e01c10);void* result=value;lock.Unlock();return result;}
 }   // namespace f3m_005e3160
@@ -2948,6 +2975,7 @@ unsigned Owner5ebf::FUN_005ebf20(int value){unsigned index=unk08.FUN_005eb230();
 }   // namespace f3m_005ebf20
 
 // @f3 0x005ea970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ObstacleTaskData::~ObstacleTaskData
 namespace f3m_005ea970 {
 namespace DestroyA970 {
 struct RefBase; struct RefOps { void* unk00; void (__thiscall* Destroy)(RefBase*); };
@@ -2989,6 +3017,7 @@ Array5f3b70* Array5f3b70::FUN_005f3b70(unsigned int flags) {
 }
 
 // @f3 0x005eaa60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<PathingLocation,1024>::_ConstructItems
 namespace f3m_005eaa60 {
 namespace ConstructAa60 {
 struct FUN_005fc3f0 { unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24; FUN_005fc3f0(); static void* operator new(unsigned,void* p){return p;} static void operator delete(void*,void*); };
@@ -3035,6 +3064,7 @@ bool Owner::FUN_005fc8b0(void** result){if(data&&!data->Disabled()){FUN_005b87d0
 }   // namespace f3m_005fc8b0
 
 // @f3 0x005f3870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<OffsetData,1024>::_Reallocate
 extern unsigned DAT_00e27ed4;
 namespace f3m_005f3870 {
 struct Alloc5f38 {void* FUN_0086c710(unsigned,unsigned);void FUN_0086c7b0(void*);};
@@ -3706,6 +3736,7 @@ FUN_005e6ef0::~FUN_005e6ef0()
 }   // namespace f3m_005e6ef0
 
 // @f3 0x005f3bc0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSSimpleArray<PathingCoverLocation,1024>::Clear
 extern int DAT_00dc4dc0;
 namespace f3m_005f3bc0 {
 
@@ -4021,6 +4052,7 @@ FUN_005ec490::~FUN_005ec490()
 }
 
 // @f3 0x005eb460 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<NavMeshEdgeLocation,1024>::_Reallocate
 namespace f3m_005eb460 {
 struct Heap5eb460 {
     void* FUN_0086bae0(void* p, unsigned int bytes);
@@ -4066,6 +4098,7 @@ int __cdecl FUN_005f6940(void* start,void* goal,void* arg) { FUN_005ee830 scope(
 }   // namespace f3m_005f6940
 
 // @f3 0x005fd510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::PathingLocation
 extern int DAT_00dc4dc0;
 namespace f3m_005fd510 {
 
@@ -4361,6 +4394,7 @@ bool Cls005ead50::FUN_005ead50(int a1, int a2, int a3, PV005ead50* pv, unsigned 
 }   // namespace f3m_005ead50
 
 // @f3 0x005f24b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<PathingCoverLocation,1024>::_DestructItems
 extern int DAT_00dc4dc0;
 namespace f3m_005f24b0 {
 void __stdcall FUN_005f24b0(void* apFirst, unsigned int aiCount) {
@@ -4499,6 +4533,7 @@ FUN_005e6370::~FUN_005e6370() {}
 }   // namespace f3m_005e6370
 
 // @f3 0x005f6700 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Pathing::FindClosePoint
 #include <math.h>
 namespace f3m_005f6700 {
 namespace f3m_005f6700 {
@@ -4545,6 +4580,7 @@ void FUN_005f6700(QSpawn* obj, QPt3* out)
 }   // namespace f3m_005f6700
 
 // @f3 0x005ea860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<ObstacleTaskNavMeshOperation,1024>::~BSSimpleArray<ObstacleTaskNavMeshOperation,1024>
 namespace f3m_005ea860 {
 namespace f3m_005ea860 {
 struct FUN_005e9d60 { int values[4]; ~FUN_005e9d60(); };
@@ -4554,6 +4590,7 @@ void Array5ea860::FUN_005ea860() { this->Array5ea860::~Array5ea860(); }
 }   // namespace f3m_005ea860
 
 // @f3 0x005efc20 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathBuilder::AppendPathNodeLocations
 namespace f3m_005efc20 {
 extern void* DAT_00dc4dc0[];
 
@@ -4649,6 +4686,7 @@ int PathBuilder::FUN_005efc20(int index, PathOutput* output, void* context)
 }
 
 // @f3 0x005fe020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::IsValidLocation
 namespace f3m_005fe020 {
 namespace f3m_005fe020 {
 struct QVec { float x, y, z; };
@@ -4893,6 +4931,7 @@ bool __cdecl FUN_005e7310(QAV* obj, QOwner** owner) {
 }   // namespace f3m_005e7310
 
 // @f3 0x005f25b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Pathing::CheckLineOfSightToLocation
 namespace f3m_005f25b0 {
 namespace attempt5f25b0 {
 struct Vec { int x, y, z; };
@@ -5375,6 +5414,7 @@ FUN_005e0030::FUN_005e0030(unsigned capacityRequested,unsigned sizeRequested,voi
 }   // namespace f3m_005e0030
 
 // @f3 0x005eb800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<bool,1024>::_Reallocate
 namespace f3m_005eb800 {
 
 
@@ -5791,6 +5831,7 @@ FUN_005ffa60::FUN_005ffa60(int value): unk10(0) {
 }   // namespace f3m_005ffa60
 
 // @f3 0x005f43c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<PathingNode *,1024>::BSScrapArray<PathingNode *,1024>
 namespace f3m_005f43c0 {
 namespace Scrap43C0 {
 struct Heap { void* FUN_0086bcb0(); }; extern Heap DAT_01090a78;
@@ -6017,6 +6058,7 @@ bool __cdecl FUN_005f2290(Subject* subject, float* out)
 }   // namespace f3m_005f2290
 
 // @f3 0x005fc950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::LoadGame
 namespace f3m_005fc950 {
 class TESForm {public: virtual ~TESForm();};
 class TESWorldSpace : public TESForm {};
@@ -6072,6 +6114,7 @@ FUN_005e7610::FUN_005e7610() {
 }
 
 // @f3 0x005fd3e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<NavMeshInfo const *,1024>::BSScrapArray<NavMeshInfo const *,1024>
 namespace f3m_005fd3e0 {
 namespace Task1584 {
 struct Heap {void* FUN_0086bcb0();};extern Heap DAT_01090a78;
@@ -6143,6 +6186,7 @@ FUN_005e6e80::FUN_005e6e80(){value=0;}
 }   // namespace f3m_005e6e80
 
 // @f3 0x005f1540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Pathing::FindClosestPointOnNavmesh
 namespace match5f1540 {
 extern __declspec(thread) int allocationContext;
 struct ContextGuard {
@@ -7072,6 +7116,7 @@ int Owner5ec080::FUN_005ec080(int a, int b, int c)
 }   // namespace f3m_005ec080
 
 // @f3 0x005e9b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkObstacleDeactivationListener::entityDeactivatedCallback
 namespace f3m_005e9b70 {
 namespace ThreadQueue2061 {
 struct Input {unsigned int unk00,unk04,unk08;void* data;};
@@ -7943,6 +7988,7 @@ int Builder::FUN_005eebe0(Loc* start,LocArray* output,int allowPartial,Doors* do
 }   // namespace f3m_005eebe0
 
 // @f3 0x005e9bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkObstacleDeactivationListener::entityActivatedCallback
 namespace f3m_005e9bc0 {
 namespace ThreadQueue2183 {
 struct Input {unsigned int unk00,unk04,unk08;void* data;};
@@ -8351,6 +8397,7 @@ void StateMachine::FUN_005e8fd0()
 }
 
 // @f3 0x005e7120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleManager::GetNavMeshListForObstacle
 #include <windows.h>
 namespace n5e7120 {
 struct Heap { void* FUN_0086bcb0(); };
@@ -8441,6 +8488,7 @@ bool __cdecl FUN_005e7120(Data* d, Sink* s)
 }
 
 // @f3 0x005eb4b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<NavMeshInfo const *,1024>::BSScrapArray<NavMeshInfo const *,1024>
 namespace NativeScrapCtor005eb4b0 {
 struct Base;
 struct Table {void* unk00;void* (__thiscall* allocate)(Base*,unsigned);void (__thiscall* release)(Base*,void*);};
@@ -8463,6 +8511,7 @@ FUN_005eb4b0::FUN_005eb4b0(unsigned initialCapacity,unsigned initialCount,void* 
 }
 
 // @f3 0x005eb8d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<PathBuilder::VirtualNodeSegment,1024>::BSScrapArray<PathBuilder::VirtualNodeSegment,1024>
 namespace NativeScrapCtor005eb8d0 {
 struct Base;
 struct Table {void* unk00;void* (__thiscall* allocate)(Base*,unsigned);void (__thiscall* release)(Base*,void*);};
@@ -8949,6 +8998,7 @@ bool ThisCls::FUN_005ee080(ArgObj* a0, ArgObj* a1, PathingLocation* apOutLocatio
 }
 
 // @f3 0x005e4890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleManager::CreateBoundingBox3DNode
 namespace f3m_005e4890 {
 namespace f3m_005e4890 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -9974,6 +10024,7 @@ bool Cutter5e0720::FUN_005e0720(NavMesh5e0720* a_pNavMesh, FUN_005e0390* a_pUndo
 }   // namespace f3m_005e0720
 
 // @f3 0x005f42a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<PathingCoverLocation,1024>::Insert
 namespace f3m_005f42a0 {
 namespace f3m_005f42a0 {
 
@@ -10735,6 +10786,7 @@ bool __cdecl FUN_005f45c0(PathingRequest* request, PathingSolution* result)
 }
 
 // @f3 0x005fd1e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::PrintDebugText
 namespace f3m_005fd1e0 {
 namespace q173 {
 struct QForm {
@@ -11136,6 +11188,7 @@ float __cdecl FUN_005faa80(CellOps* cell, const n5faa80::NiPoint3& pos, int mode
 }   // namespace f3m_005faa80
 
 // @f3 0x005e6560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleManager::OnDoorOpen
 namespace f3m_005e6560 {
 namespace c5e6560 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -11358,6 +11411,7 @@ void Buffer::FUN_005eb550()
 }
 
 // @f3 0x005e8c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LockFreeQueue<bhkRigidBody *>::RemoveAll
 namespace n5e8c20 {
 struct Heap {
     void* FUN_0086b930(unsigned int size);
@@ -11520,6 +11574,7 @@ bool Owner::FUN_005e5e60()
 }   // namespace f3m_005e5e60
 
 // @f3 0x005ee5a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathBuilder::BuildNavMeshInfoPathInSpace
 namespace f3m_005ee5a0 {
 namespace Task2282 {
 struct NiPoint3{int x,y,z;};struct TESWorldSpace;struct TESObjectCELL;
@@ -11977,6 +12032,7 @@ bool __cdecl FUN_005fb660(Actor* apActor, Actor* apTarget, float afDistance, voi
 }   // namespace f3m_005fb660
 
 // @f3 0x005f3cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InitSolutionEndpoints
 #include <math.h>
 namespace q5f3cb0 {
 struct TlsBlock { char unk000[0x298]; int allocTag; };
@@ -12369,6 +12425,7 @@ done_true:
 }   // namespace f3m_005fd770
 
 // @f3 0x005ec510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathBuilder::TryStraightLinePath
 extern float FUN_00f67ae0;
 namespace f3m_005ec510 {
 struct Vec3 {
@@ -12468,6 +12525,7 @@ bool PathCheck::FUN_005ec510(PathNode* a1, PathNode* a2)
 }   // namespace f3m_005ec510
 
 // @f3 0x005e6670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleManager::OnDoorClose
 namespace f3m_005e6670 {
 namespace fast6_5e6670 {
 using namespace f3m_005e6780;
@@ -12818,6 +12876,7 @@ done:
 }   // namespace f3m_005ee8c0
 
 // @f3 0x005ea060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ObstacleTaskData::Process
 extern __declspec(thread) int DAT_0117c298;
 namespace f3m_005ea060 {
 // FUN_005ea060 at 0x005ea060 (this in ecx, no stack arguments)
@@ -13308,6 +13367,7 @@ void Array5ece20::FUN_005ece20(Array5ece20* out)
 }   // namespace f3m_005ece20
 
 // @f3 0x005f09e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathBuilder::BuildActorPathSegments
 namespace f3m_005f09e0 {
 struct Entry5f09e0 {
     int unk00;
@@ -14447,6 +14507,7 @@ bool Owner::FUN_005e6bb0(int value)
 }   // namespace f3m_005e6bb0
 
 // @f3 0x005ed080 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathBuilder::BuildPathSpans
 namespace f3m_005ed080 {
 namespace S5ed080_ns {
 
@@ -14936,6 +14997,7 @@ void NavMeshObstacleCutter::FUN_005e1c70() {
 }
 
 // @f3 0x005f0070 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathBuilder::TryConnectPathNodes
 #include <math.h>
 
 namespace N5f0070 {
@@ -15760,6 +15822,7 @@ bool Owner::FUN_005ff750(void* apParam) {
 }   // namespace f3m_005ff750
 
 // @f3 0x005e6b60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleManager::AddProcessedTask
 namespace f3m_005e6b60 {
 // Model of FUN_005e6b60 (68 bytes), third revision - v2 compiled at 72 vs 68 / 21 lines and the whole residue turned out to be addressing FORM ✓✓
 // Their build keeps two derived pointers rather than re-discounting from 'this':
@@ -15880,6 +15943,7 @@ unsigned char __cdecl FUN_005f7cc0(void* aP, float aF, Loc14* aOut)
 }   // namespace f3m_005f7cc0
 
 // @f3 0x005eccd0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathBuilder::BuildPathSegment
 namespace f3m_005eccd0 {
 
 extern int DAT_00dc4dc0;
@@ -15993,6 +16057,7 @@ bool Owner5eccd0::FUN_005eccd0(unsigned int first, unsigned int last)
 }
 
 // @f3 0x005eacb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathBuilder::FindLoadedNodeIndices
 namespace f3m_005eacb0 {
 namespace f3m_005eacb0 {
 struct Info {
@@ -16302,6 +16367,7 @@ void ListNode::FUN_005e3010()
 }   // namespace f3m_005e3010
 
 // @f3 0x005f1280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TestBoundsOverlap
 namespace f3m_005f1280 {
 namespace c5f1280 {
 struct Point3 { float x, y, z; };
@@ -17268,6 +17334,7 @@ void Owner::FUN_005e6a60()
 }   // namespace f3m_005e6a60
 
 // @f3 0x005f0af0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathBuilder::BuildDetailedPath
 namespace F3Curve2274 {
 extern void* DAT_00dc4dc0;
 struct Point {
@@ -18369,6 +18436,7 @@ bool __cdecl FUN_005e3250(Obstacle* pObstacle)
 }   // namespace f3m_005e3250
 
 // @f3 0x005ff620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLOSGridMap::Setup
 namespace f3m_005ff620 {
 extern long (__stdcall* const DAT_00d9b068)(long volatile* addend);
 extern long (__stdcall* const DAT_00d9b064)(long volatile* addend);
@@ -18604,6 +18672,7 @@ bool Owner5ff620::FUN_005ff620(ObjectArray5ff620* objects)
 }
 
 // @f3 0x005e6430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleManager::RemoveObstacleForReference
 extern bool DAT_01074864;
 namespace f3m_005e6430 {
 
@@ -19193,6 +19262,7 @@ Location __cdecl FUN_005f1f30(Location& start, Location& end, float cost)
 }   // namespace f3m_005f1f30
 
 // @f3 0x005fdde0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::ResolveNavMeshInfoOnly
 extern void* DAT_00dd8fe4[];
 namespace f3m_005fdde0 {
 namespace f3m_005fdde0 {
@@ -19361,6 +19431,7 @@ bool FUN_005fc5a0::FUN_005fdde0()
 }   // namespace f3m_005fdde0
 
 // @f3 0x005f1970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Pathing::CheckLineOfSight
 namespace f3m_005f1970 {
 // Traces a 2D ray from start to end across navmesh triangles, applying an edge filter, and writes the
 // resulting location to output. Port of the New Vegas function of the same shape.
@@ -19723,6 +19794,7 @@ bool Owner::FUN_005fe3c0(GridOwner* owner)
 }   // namespace f3m_005fe3c0
 
 // @f3 0x005eada0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathBuilder::FindNavMeshRoute
 namespace f3m_005eada0 {
 namespace nav5eada0 {
 struct RefCounted {
@@ -20056,6 +20128,7 @@ bool PathBuilder::FUN_005eada0(PathingLocation* start, PathingLocation* goal, Ed
 }   // namespace f3m_005eada0
 
 // @f3 0x005e8a10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleManager::ProcessNewReferences
 // FUN_005e8a10: navmesh obstacle manager, pending-reference sweep.
 // Walks the pending list; an item whose key already has a map entry is handed to the member at 0x005e7990,
 // otherwise an item that has its virtual object is checked through a temporary obstacle record and handed to
@@ -20228,6 +20301,7 @@ void Manager::FUN_005e8a10()
 }
 
 // @f3 0x005e77d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleManager::UpdateObstacle
 namespace f3m_005e77d0 {
 namespace f3w_5e77d0 {
 
@@ -21082,6 +21156,7 @@ bool Subject5f2190::FUN_005fda30(int parameter) {
 }
 
 // @f3 0x005ed960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathBuilder::SmoothPath
 extern char DAT_010748a8;
 extern char DAT_0107489c;
 namespace f3m_005ed960 {
@@ -21641,6 +21716,7 @@ bool __cdecl FUN_005e4620(Pt4620* pnt, Box4620** ppB, float c, float fz)
 }   // namespace f3m_005e4620
 
 // @f3 0x005fcc10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::ResolveToClosestNavmeshAndTriangle
 namespace S005fcc10_ns {
 
 struct Vec3 {
@@ -21811,6 +21887,7 @@ bool PathingLocation::FUN_005fcc10() {
 }
 
 // @f3 0x005e0860 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NavMeshObstacleCutter::CollectLinkedTriangles
 namespace f3m_005e0860 {
 namespace f3m_005e0860 {
 struct NavVert_5e0860
@@ -22256,6 +22333,7 @@ bool __cdecl FUN_005f89d0(PathObj* a0, Arg1* a1)
 }
 
 // @f3 0x005fd570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::PathingLocation
 extern int DAT_00dc4dc0;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
@@ -22647,6 +22725,7 @@ void Owner::FUN_005e8650(Record* record)
 }   // namespace f3m_005e8650
 
 // @f3 0x005f5eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Pathing::FindNavmeshesForLocation
 #include <windows.h>
 #include <float.h>
 template<> class BSSimpleArray<TESObjectCELL*,1024>;
@@ -22892,6 +22971,7 @@ bool __cdecl FUN_005f5eb0(Location* loc, float radius, Sink* sink, bool useLoc)
 }
 
 // @f3 0x005f9620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Pathing::FindClosestOpenEdge
 #include <windows.h>
 #include <float.h>
 
@@ -24050,6 +24130,7 @@ f3m_005f27d0::Vec3 __cdecl FUN_005f27d0(float angle, const f3m_005f27d0::PathPoi
 }   // namespace f3m_005f27d0
 
 // @f3 0x005efdd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathBuilder::BuildPathFromNavMeshSearchGoal
 namespace f3m_005efdd0 {
 extern void* DAT_00dc4dc0[];
 extern const float DAT_00e01370 = -64.0f;
@@ -25949,6 +26030,7 @@ bool FUN_005f8280(FullRequest* request,Output* output) {
 }
 
 // @f3 0x005eee90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathBuilder::BuildPathBetweenNodes
 namespace f3m_005eee90 {
 
 extern bool DAT_01074858;
@@ -26632,6 +26714,7 @@ __declspec(noinline) void Owner::FUN_005e7ed0()
 }   // namespace f3m_005e7ed0
 
 // @f3 0x005f50d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BuildPathWithDoors
 namespace f3m_005f50d0 {
 // 0x005f50d0 Pathing::BuildLowPath: New Vegas twin @fnv 0x006d4f70, fnv_decomp src\fallout_shared\doorlock.cpp
 // ("pdb: Pathing::BuildLowPath | Pathfind.obj"; params aOrigin, aDestination, apRetPath, apActorLockData,
@@ -26971,6 +27054,7 @@ void SimpleArray::FUN_005fe820() {
 }   // namespace f3m_005fe820
 
 // @f3 0x005fe800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMap<unsigned int,PathingLOSGrid *>::`scalar deleting destructor'
 extern void* g_heap_005fe800;
 namespace f3m_005fe800 {
 namespace fn_005fe800 {

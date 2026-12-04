@@ -78,6 +78,7 @@ struct FUN_00d0ae30_cls
 };
 
 // @f3 0x006a37a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkTelekinesisListener::entityDeletedCallback
 struct Interface401 { unsigned int value; };
 struct Outer401 {
     virtual void slot00();

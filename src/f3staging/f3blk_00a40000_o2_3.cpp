@@ -63,6 +63,7 @@ void TranslatedShape::FUN_00a56820(const RayInput& input,const CollisionBody& bo
 }   // namespace f3m_00a56820
 
 // @f3 0x00a56d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexTranslateShape::castRayImpl
 extern "C" unsigned long DAT_0126835c;
 namespace f3m_00a56d10 {
 
@@ -505,6 +506,7 @@ void native_entry_a50cd0()
 }   // namespace f3m_00a50cd0
 
 // @f3 0x00a4dfa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSerializedAgentNnEntry::hkpSerializedAgentNnEntry
 #include <intrin.h>
 extern void* DAT_00e81ac0;
 namespace f3m_00a4dfa0 {
@@ -1304,6 +1306,7 @@ void CastA542::FUN_00a542a0(bool* output,void* user,BodyA542* object,const Bound
 }   // namespace f3m_00a542a0
 
 // @f3 0x00a46dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBinaryPackfileReader::GetContents
 namespace f3m_00a46dc0 {
 namespace S00a46dc0_ns
 {
@@ -4531,6 +4534,7 @@ void FUN_00a59e30(hkVector4* points, Body* body, float angle, hkVector4* dir, un
 }   // namespace f3m_00a59e30
 
 // @f3 0x00a54d90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppShapeMediator::findExtents
 namespace f3m_00a54d90 {
 namespace f3m_00a54d90 {
 
@@ -5693,6 +5697,7 @@ void __cdecl FUN_00a4fb30(const BilateralInfo& info, const hkpConstraintQueryIn&
 }   // namespace f3m_00a4fb30
 
 // @f3 0x00a40940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ProcessCollision
 namespace f3m_00a40940 {
 namespace gsk_agent {
 
@@ -6017,6 +6022,7 @@ representative:
 }   // namespace f3m_00a40940
 
 // @f3 0x00a53120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppLongRayVirtualMachine::queryRayOnTree
 namespace f3m_00a53120 {
 // FUN_00a53120 = Havok 5.5.0 hkpMoppLongRayVirtualMachine::queryRayOnTree (hkpInternal.lib,
 // hkpMoppLongRayVirtualMachine.obj; the stock release object is byte-exact against the game): the recursive MOPP

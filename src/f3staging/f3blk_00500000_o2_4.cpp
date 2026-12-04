@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0050f9d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetSittingConditionFunction
 extern char DAT_00dd2274[];
 namespace f3m_0050f9d0 {
 __declspec(thread) bool DAT_0117c250=false;

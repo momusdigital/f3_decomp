@@ -2639,6 +2639,7 @@ struct FUN_00b9b930_class
 };
 // Calls FUN_00b9b450, then frees this via _g_memoryManager if del is set, and returns this.
 // @fnv 0x00b9b930
+// Proposed name (inferred, high confidence): ExtraCellCanopyShadowMask::`scalar deleting destructor'
 FUN_00b9b930_class* FUN_00b9b930_class::FUN_00b9b930(bool abDelete)
 {
     FUN_00b9b450();
@@ -2748,6 +2749,7 @@ class FUN_00b81200_cls : public BB81200Shader
 };
 
 // @f3 0x00b03980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderBloodSplatterProperty::BSShaderBloodSplatterProperty
 FUN_00b81200_cls::FUN_00b81200_cls()
 {
     m_iFirst = 0;
@@ -12941,6 +12943,7 @@ struct FUN_00b98480_Sub
 };
 // If the counter at DAT_011ff9d8[idx] is zero, calls f26(8, 2 or 3, 0, 0) on the object at DAT_011f9508+0x8b8, then adds param_2 to the counter.
 // @f3 0x00b0e0d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSRenderState::SetWireframeEnable
 void __cdecl FUN_00b98480(char abFlag, int aiAmount)
 {
     unsigned int idx = DAT_011ffa50;

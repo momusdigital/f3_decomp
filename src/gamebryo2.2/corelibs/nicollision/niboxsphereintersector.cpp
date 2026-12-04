@@ -204,6 +204,7 @@ struct S_00eb3d90
 };
 // Computes m_pos and m_dir from start and end based on m_type, using SetFromSphere, SetPosition, or a midpoint of the sphere and box centers.
 // @f3 0x00816b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBoxSphereIntersector::ComputeContactInformation
 struct AddPoint { float x,y,z; __forceinline void add(const NiPoint3& v) { x += v.x; float& dest = y; dest += v.y; z += v.z; } };
 static __forceinline NiPoint3 AverageCenters(const NiPoint3& a, const NiPoint3& b) { return (a + b) * 0.5; }
 void S_00eb3d90::FUN_00eb3d90(const NiPoint3& start, const NiPoint3& end)

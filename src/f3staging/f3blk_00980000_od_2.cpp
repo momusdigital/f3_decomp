@@ -6,6 +6,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00981e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiThreadedSimulation::stepBeginSt
 namespace f3m_00981e50 {
 extern unsigned long DAT_0126835c;
 namespace f3m_00981e50 {
@@ -399,6 +400,7 @@ void hkpMultiThreadedSimulation::FUN_00981e50(float physicsDeltaTime)
 }   // namespace f3m_00981e50
 
 // @f3 0x009826e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiThreadedSimulation::finishMtStep
 extern unsigned long DAT_0126835c;
 namespace f3m_009826e0 {
 namespace f3m_009826e0 {

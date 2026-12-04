@@ -4019,6 +4019,7 @@ extern GlobalObject_00788300 g_011da050;
 
 // Finds the matching item, adjusts its stored value against tile bounds and overflow, then updates a tile trait.
 // @f3 0x00655570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LevelUpMenu::PerkUpdateFunc
 struct F6AD50_Entry
 {
     int unk00;

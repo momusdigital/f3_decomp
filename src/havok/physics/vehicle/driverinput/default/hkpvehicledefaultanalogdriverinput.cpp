@@ -136,6 +136,7 @@ struct VehicleInput
 
 // Fills output with the results of calculateX, calculateY, calculateZ and calculateButton, and copies status->unk10 into output->autoReverse.
 // @f3 0x007fa880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPlaybackFile::InitPlayback
 struct PlaybackSource1188
 {
     int first;

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00555620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::FindInFileFast
 extern unsigned char DAT_00f4a940;
 namespace f3m_00555620 {
 

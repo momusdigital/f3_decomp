@@ -17,6 +17,7 @@ void __fastcall FUN_00aa6c20(void*);
 void __fastcall FUN_00ac5e40(void*);
 
 struct C_005698a0 { void* FUN_005698a0(unsigned char f); };
+// Proposed name (inferred, high confidence): CellMopp::`scalar deleting destructor'
 void* C_005698a0::FUN_005698a0(unsigned char f)
 {
     FUN_005697f0(this);
@@ -25,6 +26,7 @@ void* C_005698a0::FUN_005698a0(unsigned char f)
 }
 
 struct C_00597920 { void* FUN_00597920(unsigned char f); };
+// Proposed name (inferred, high confidence): BSFaceGenMorphDataHead::`scalar deleting destructor'
 void* C_00597920::FUN_00597920(unsigned char f)
 {
     FUN_005975f0(this);
@@ -41,6 +43,7 @@ void* C_006019a0::FUN_006019a0(unsigned char f)
 }
 
 struct C_0085f690 { void* FUN_0085f690(unsigned char f); };
+// Proposed name (inferred, high confidence): NiSwitchStringExtraData::`scalar deleting destructor'
 void* C_0085f690::FUN_0085f690(unsigned char f)
 {
     FUN_0085f530(this);
@@ -49,6 +52,7 @@ void* C_0085f690::FUN_0085f690(unsigned char f)
 }
 
 struct C_008b7ba0 { void* FUN_008b7ba0(unsigned char f); };
+// Proposed name (inferred, high confidence): NiPosData::`scalar deleting destructor'
 void* C_008b7ba0::FUN_008b7ba0(unsigned char f)
 {
     FUN_008c2ef0(this);
@@ -57,6 +61,7 @@ void* C_008b7ba0::FUN_008b7ba0(unsigned char f)
 }
 
 struct C_008be140 { void* FUN_008be140(unsigned char f); };
+// Proposed name (inferred, high confidence): BSLookIKNote::`scalar deleting destructor'
 void* C_008be140::FUN_008be140(unsigned char f)
 {
     FUN_008be9e0(this);
@@ -65,6 +70,7 @@ void* C_008be140::FUN_008be140(unsigned char f)
 }
 
 struct C_008c1530 { void* FUN_008c1530(unsigned char f); };
+// Proposed name (inferred, high confidence): NiSequenceStreamHelper::`scalar deleting destructor'
 void* C_008c1530::FUN_008c1530(unsigned char f)
 {
     FUN_00824ed0(this);
@@ -73,6 +79,7 @@ void* C_008c1530::FUN_008c1530(unsigned char f)
 }
 
 struct C_008e8b10 { void* FUN_008e8b10(unsigned char f); };
+// Proposed name (inferred, high confidence): bhkCachingShapePhantom::`scalar deleting destructor'
 void* C_008e8b10::FUN_008e8b10(unsigned char f)
 {
     FUN_00945800(this);
@@ -81,6 +88,7 @@ void* C_008e8b10::FUN_008e8b10(unsigned char f)
 }
 
 struct C_00945050 { void* FUN_00945050(unsigned char f); };
+// Proposed name (inferred, high confidence): bhkPoseArray::`scalar deleting destructor'
 void* C_00945050::FUN_00945050(unsigned char f)
 {
     FUN_00944de0(this);
@@ -89,6 +97,7 @@ void* C_00945050::FUN_00945050(unsigned char f)
 }
 
 struct C_0094f090 { void* FUN_0094f090(unsigned char f); };
+// Proposed name (inferred, high confidence): bhkExtendedMeshShape::`scalar deleting destructor'
 void* C_0094f090::FUN_0094f090(unsigned char f)
 {
     FUN_0094eea0(this);
@@ -97,6 +106,7 @@ void* C_0094f090::FUN_0094f090(unsigned char f)
 }
 
 struct C_00aa6cb0 { void* FUN_00aa6cb0(unsigned char f); };
+// Proposed name (inferred, high confidence): BSNodeReferences::`scalar deleting destructor'
 void* C_00aa6cb0::FUN_00aa6cb0(unsigned char f)
 {
     FUN_00aa6c20(this);
@@ -105,6 +115,7 @@ void* C_00aa6cb0::FUN_00aa6cb0(unsigned char f)
 }
 
 struct C_00ac9080 { void* FUN_00ac9080(unsigned char f); };
+// Proposed name (inferred, high confidence): NiPSysPositionModifier::`scalar deleting destructor'
 void* C_00ac9080::FUN_00ac9080(unsigned char f)
 {
     FUN_00ac5e40(this);

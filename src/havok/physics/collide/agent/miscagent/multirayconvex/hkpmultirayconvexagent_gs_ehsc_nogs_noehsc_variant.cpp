@@ -360,6 +360,7 @@ inline __m128 transform378(const Transform378& t, __m128 p) {
 }
 struct Scratch378 { Ray378 ray; Transform378 relative; V378 position; };
 // @f3 0x009c01f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiRayConvexAgent::processCollision
 namespace f3m_009c01f0 {
 struct __declspec(align(16)) NativeFloat4 {
     float x, y, z, w;

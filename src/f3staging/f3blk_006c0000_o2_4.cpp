@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006d2250 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSSaveLoadGlobalData::RevertGlobalData
 namespace f3m_006d2250 {
 struct Q6d_A { void FUN_004365b0(int a); };
 struct Q6d_B { void FUN_00791880(int a); void FUN_00794ba0(int a); };

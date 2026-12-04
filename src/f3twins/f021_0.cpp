@@ -111,6 +111,7 @@ void* C_0082c2e0::FUN_0082c2e0(unsigned char f)
 }
 
 struct C_00833bb0 { void* vt; void* f4; void* FUN_00833bb0(unsigned char f); };
+// Proposed name (inferred, high confidence): NiTArray<NiTexturingProperty::Map *>::`scalar deleting destructor'
 void* C_00833bb0::FUN_00833bb0(unsigned char f)
 {
     vt = &DAT_00e21ae0;

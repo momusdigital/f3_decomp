@@ -604,6 +604,7 @@ bool Owner24::FUN_0088ba60(Object24* object, void* unused1, void* unused2) {
 }
 
 // @f3 0x0089aae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDynamicGeometryGroup::~NiDynamicGeometryGroup
 void __cdecl FUN_0089ec10(void*, unsigned int);
 void __cdecl FUN_0089e890(void*);
 void __cdecl operator delete(void*, unsigned int);
@@ -793,6 +794,7 @@ void DynamicGroupData::FUN_0089aae0()
 }
 
 // @f3 0x00880240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderDeclaration::Pack_UnsignedShortToUnsignedByte
 namespace f3m_00880240 {
 namespace fo3_00880240 {
 void* __cdecl FUN_00c00610(void*,int,unsigned int);
@@ -959,6 +961,7 @@ FUN_0089a050::FUN_0089a050()
 }   // namespace f3m_0089a050
 
 // @f3 0x00899740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiVBSet_DetermineUsageAndPool
 namespace f3m_00899740 {
 struct P899740 { char pad[8]; unsigned int f8; char pad2[8]; int f14; int f18; };
 void __cdecl FUN_00899740(P899740* p) { p->f14 = 8; p->f18 = 1; if (p->f8 & 0x80000000) p->f14 = 0x18; }
@@ -1161,6 +1164,7 @@ void Owner301::FUN_00899e20(){Node301*position=map.First();while(position){unsig
 }   // namespace f3m_00899e20
 
 // @f3 0x00886df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDX9FragmentShader::NiDX9FragmentShader
 namespace f3m_00886df0 {
 namespace task0931 {
 struct FUN_00c22440
@@ -1232,6 +1236,7 @@ FUN_00886df0::FUN_00886df0(unsigned int a)
 }   // namespace f3m_00886df0
 
 // @f3 0x008866f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DPass::SetVertexShader
 namespace f3m_008866f0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -1351,6 +1356,7 @@ bool __stdcall FUN_0089ba60(Obj89ba60* object) {
 }
 
 // @f3 0x0088b900 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9TextureManager::PrepareTextureForRendering
 namespace f3m_0088b900 {
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -1714,6 +1720,7 @@ void FUN_00888370(unsigned int value)
 }   // namespace f3m_00888370
 
 // @f3 0x0089f9e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSNiAllocator::BSNiAllocator
 extern char DAT_00e2c578;
 namespace f3m_0089f9e0 {
 
@@ -1805,6 +1812,7 @@ void* PointerList::FUN_00897ca0(ListNode** pos) {
 }   // namespace f3m_00897ca0
 
 // @f3 0x00897c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderProgramFactory::SetD3DRenderer
 extern void* g_renderer_00897c30;
 extern void* g_device_00897c30;
 extern void* g_hwnd_00897c30;
@@ -1847,6 +1855,7 @@ void __cdecl FUN_00897c30(Renderer* renderer) {
 }   // namespace f3m_00897c30
 
 // @f3 0x00894a80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderConstantMap::SetObjectConstant
 extern char DAT_01091ac0;
 extern int DAT_01090998[];
 namespace f3m_00894a80 {

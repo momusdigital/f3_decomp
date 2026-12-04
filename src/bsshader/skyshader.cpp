@@ -2260,6 +2260,7 @@ struct Shader
 };
 // Sets up transform and shader uniforms from a RenderArg, then dispatches the geometry to the first and second render passes and signals the end device.
 // @f3 0x00b269a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SkyShader::SetupGeometryConstants
 #include <cstring>
 extern const double DAT_00dcc338;
 extern Bound DAT_0108edc8;

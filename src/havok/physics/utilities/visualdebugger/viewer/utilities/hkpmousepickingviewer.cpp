@@ -387,6 +387,7 @@ class FUN_00d66c10_cls
 };
 
 // @f3 0x009f3ac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMousePickingViewer::releaseObject
 struct Node545 {void FUN_0090b500();};
 struct Child545 {virtual ~Child545();unsigned short size;short references;unsigned int active,unk0c,unk10,unk14;Node545* node;};
 struct Context545 {void FUN_009084b0(Child545*);};

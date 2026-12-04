@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a9cb50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppFindAllVirtualMachine::queryOnTreeLeft
 extern int DAT_010f3364;
 namespace f3m_00a9cb50 {
 namespace Mopp1964 {extern char str_00e85ef0[],str_00e8918c[];
@@ -2333,6 +2334,7 @@ void S00a987c0_Matrix6::FUN_00a987c0(const S00a987c0_Matrix6& in)
 }   // namespace f3m_00a987c0
 
 // @f3 0x00a99b30 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkCvxCvxDistByHeuristicSamplingPerformSample
 namespace f3m_00a99b30 {
 // 0x00a99b30: hkCvxCvxDistByHeuristicSamplingPerformSample(const hkpConvexShape* shapeA, const hkpConvexShape* shapeB,
 // const hkTransform& aTb, const hkVector4& direction, hkCvxCvxDistByHeuristicSamplingSample& sampleOut) of Havok

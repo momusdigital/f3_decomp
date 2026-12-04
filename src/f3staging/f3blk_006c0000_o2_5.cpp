@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006d1320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGlobalData::FinishLoadGlobalDataRange
 namespace f3m_006d1320 {
 struct Buffer446 {
     unsigned int unk00, unk04, unk08, unk0C;

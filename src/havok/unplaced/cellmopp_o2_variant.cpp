@@ -132,6 +132,7 @@ struct Child
 };
 
 // @f3 0x00910e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBvTreeShape::CopyMembers
 struct S_00910e00_Child
 {
     virtual void v00();
@@ -337,6 +338,7 @@ struct HC1Base
     void __thiscall FUN_00ca4f40(NiStream* stream);
 };
 // @f3 0x00910ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBvTreeShape::RegisterStreamables
 namespace Task1473 {
 struct First {
  virtual void v00(); virtual void v04(); virtual void v08();
@@ -424,6 +426,7 @@ struct Owner
     }
 };
 // @f3 0x00910f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBvTreeShape::SaveBinary
 struct NodeF3
 {
     virtual void v00();
@@ -1039,6 +1042,7 @@ class FUN_00ca4fd0_cls
 };
 
 // @f3 0x00911010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBvTreeShape::BuildDisplayGeometry
 struct FUN_00ca4fd0_Node
 {
     virtual void f00();
@@ -1534,6 +1538,7 @@ struct S00cb0820_World
 };
 
 // @f3 0x00922340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkTriSampledHeightFieldBvTreeShape::Init
 #include <windows.h>
 struct MyPool
 {
@@ -1750,6 +1755,7 @@ struct FUN_00cb00a0_Class
 };
 
 // @f3 0x00921ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkTriSampledHeightFieldBvTreeShape::LoadBinary
 struct FUN_00cb00a0_ClassF3 { void FUN_00910e70(char* object); };
 void FUN_00cb00a0_Class::FUN_00cb00a0(char* object)
 {
@@ -1827,6 +1833,7 @@ struct T
 };
 
 // @f3 0x00921d60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkTriSampledHeightFieldBvTreeShape::SaveBinary
 void T::FUN_00cb0120(void* arg)
 {
     char local;
@@ -1956,6 +1963,7 @@ struct ValueOwner
     bool __thiscall FUN_00ca5040(int a);
 };
 // @f3 0x00911050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBvTreeShape::CanShare
 struct Node_00ca5040
 {
     virtual void f00();

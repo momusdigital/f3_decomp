@@ -17,6 +17,7 @@ struct FUN_00d263f0_t
 
 // Calls a virtual function on m_obj with a and b-0x40, then maps the result to an offset in m_buf40 or stores it in m_field1c, returning -1 when out of range.
 // @f3 0x009a7e40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTriSampledHeightFieldCollection::calcSizeForSpu
 struct Vt00d263f0
 {
     virtual void v0();
@@ -111,6 +112,7 @@ struct FUN_00d263a0_cls
 
 // Returns the next key in a sequence derived from the given key, or -1 when the sequence is exhausted.
 // @fnv 0x00d263a0
+// Proposed name (inferred, high confidence): hkpTriSampledHeightFieldCollection::getNextKey
 int __thiscall FUN_00d263a0_cls::GetNextKey(unsigned int key)
 {
     if ((key & 1) == 0)

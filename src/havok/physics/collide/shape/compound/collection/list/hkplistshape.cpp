@@ -865,6 +865,7 @@ struct S00cf5140_Obj : public hkpListShape
 
 // Performs a ray cast against all enabled child shapes of this list shape, recording the hit child index in the output and returning whether any child was hit.
 // @f3 0x0097ae60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListShape::castRayImpl
 struct S00cf5140_ContainerVtbl
 {
     virtual void c00();

@@ -55,6 +55,7 @@ struct C_00b53b10
     V_00b53b10* d[3];
     void FUN_00b53b10();
 };
+// Proposed name (inferred, high confidence): HairShader::RecreateRendererData
 void C_00b53b10::FUN_00b53b10()
 {
     if (f28)

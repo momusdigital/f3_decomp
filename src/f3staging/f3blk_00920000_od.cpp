@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0092eaa0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkBaseSystem::init
 namespace f3m_0092eaa0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long) throw();
 }
@@ -294,6 +295,7 @@ void __cdecl FUN_0093cb50(o55_0093cb50::Variant& oldObj, o55_0093cb50::Variant& 
 }   // namespace f3m_0093cb50
 
 // @f3 0x0093f1e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CollectClassDefinitions::defineClassClass
 namespace f3m_0093f1e0 {
 // 0x0093f1e0 = CollectClassDefinitions::defineClassClass(const hkClass&)
 // Havok 5.5.0, hkSerialize.lib / hkVersionUtil.obj (Common/Serialize/Version/hkVersionUtil.cpp, lines 349-502).
@@ -1168,6 +1170,7 @@ void CollectClassDefinitions::FUN_0093f1e0(const hkClass& klass)
 }   // namespace f3m_0093f1e0
 
 // @f3 0x00931eb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkAabbUtil::initOffsetAabbInput
 // 0x00931eb0: hkpAabbUtil::initOffsetAabbInput(const hkMotionState* motionState, OffsetAabbInput& input) of Havok
 // 5.5.0 (hkpCollide, hkpAabbUtil.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Sets up the transforms for a swept (offset) AABB: the inverse end transform, the start transform, and, by the
@@ -2385,6 +2388,7 @@ void __cdecl FUN_0093a410( hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateT
 }   // namespace f3m_0093a410
 
 // @f3 0x0093acb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): WheelConstraintData_400b1_400b2
 // FUN_0093acb0 = Havok 5.5.0 WheelConstraintData_400b1_400b2 (hkCompat.lib, hkCompat_hk400b1_hk400b2.obj).
 // Written from the Havok 5.5.0 SDK (approved source). No .cpp ships: the body and the static
 // helpers are rebuilt from the hybrid object's line records (1027-1077; helpers 251-420), locals and blocks; SDK-form

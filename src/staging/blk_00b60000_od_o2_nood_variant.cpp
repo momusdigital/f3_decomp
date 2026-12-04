@@ -343,6 +343,7 @@ extern ClipPlane16* __stdcall FUN_00ee6dc8(ClipPlane16*, const ClipPlane16*, con
 extern "C" void* __cdecl FUN_00ec44d0(void*, const void*, unsigned int);
 
 // @f3 0x00afe7a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::SetupGeometryConstants_SimpleShadowClipPlanes
 extern ClipMatrix* __stdcall FUN_00c20844(ClipMatrix*, float*, const ClipMatrix*);
 extern ClipPlane16* __stdcall FUN_00c20838(ClipPlane16*, const ClipPlane16*);
 extern ClipPlane16* __stdcall FUN_00c20832(ClipPlane16*, const ClipPlane16*, const ClipMatrix*);
@@ -716,6 +717,7 @@ class BSShaderPass
 };
 
 // @f3 0x00afddc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::SetupPassConstants
 extern NiShaderConstantMapEntry* DAT_01174958[22];
 extern NiShaderConstantMapEntry* DAT_011749b0[22];
 extern NiShaderConstantMapEntry* DAT_01174978;

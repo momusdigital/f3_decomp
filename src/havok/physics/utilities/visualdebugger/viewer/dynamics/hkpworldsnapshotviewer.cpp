@@ -13,6 +13,7 @@ struct FUN_00d62fe0_cls
 };
 
 // @fnv 0x00d62fe0
+// Proposed name (inferred, high confidence): hkpWorldSnapshotViewer::~hkpWorldSnapshotViewer
 void __thiscall FUN_00d62fe0_cls::FUN_00d62fe0()
 {
     *(int*)this = (int)&DAT_010d1720;
@@ -115,6 +116,7 @@ struct FUN_00c7be20_cls
 
 // Grows the output array to hold m_48's element count, sets its size, then copies the elements from m_48->m_08 into it.
 // @f3 0x008e2fd0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): bhkRagdollController::GetRBForBones
 void __cdecl FUN_00901e90(FUN_00c7be20_arr* self, unsigned int newCap, int elemSize);
 
 void FUN_00c7be20_cls::CopySourceArray(FUN_00c7be20_arr* out)

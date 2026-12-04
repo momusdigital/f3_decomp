@@ -46,6 +46,7 @@ class Handler
 
 // If s is non-null, computes its length plus one, hashes it via the audio hasher, and emits it through h with kind 1 and *a.
 // @f3 0x0046b740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStatisticsCollectorUtil::_addCstring
 struct FUN_00cf5fe0_Node
 {
     FUN_00cf5fe0_Node* next;

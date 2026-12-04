@@ -48,6 +48,7 @@ struct DDCC60WorldStandIn
     void FUN_00cc0480(hkReferencedObjectStandIn* pNew);
 };
 // @f3 0x007d7a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureHideFromTarget::Shutdown
 namespace f3m_007d7a60 {
 struct Listener_7d7a60
 {
@@ -1318,6 +1319,7 @@ extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 
 // Gets a size and buffer, reads binary data and warns for versions below 6, otherwise calls FUN_00c87710 and may byte-swap m_data.
 // @f3 0x0094d790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMoppBvTreeShape::LoadCInfo
 extern "C" char DAT_00e346a4[];
 extern "C" char DAT_00e34698[];
 extern "C" char DAT_00e7b274[];

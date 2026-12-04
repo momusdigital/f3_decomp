@@ -1656,6 +1656,7 @@ struct S00d443e0_S_Owner
 
 // Iterates entries in reverse, adds a rotation term to the input copy, and dispatches each child's v6 with a shared context.
 // @f3 0x009d2260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereAgent::getClosestPoints
 struct Coll443
 {
     int unk0;

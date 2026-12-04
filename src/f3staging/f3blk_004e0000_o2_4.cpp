@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004f1620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::SavesBefore
 extern char DAT_00f46078;
 extern char DAT_00f4efe8;
 extern char DAT_00f47aa8;

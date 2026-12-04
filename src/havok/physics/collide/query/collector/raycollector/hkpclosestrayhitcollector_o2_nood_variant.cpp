@@ -59,6 +59,7 @@ struct FUN_00ca9440_cls
 };
 
 // @f3 0x00924050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpClosestRayHitCollector::addRayHit
 struct LinkedEntry;
 int __cdecl CollectValuesReversed(int* dst, int size, LinkedEntry* src);
 

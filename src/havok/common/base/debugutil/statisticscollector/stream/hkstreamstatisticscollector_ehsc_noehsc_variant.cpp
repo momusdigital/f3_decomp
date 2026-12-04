@@ -448,6 +448,7 @@ struct MonitorTreeBuilder : Obj
 };
 
 // @f3 0x00a651b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStreamStatisticsCollector::makeTree
 namespace na651b0 {
 struct Block { Block* next; };
 struct Bucket { Block* head; int count; };

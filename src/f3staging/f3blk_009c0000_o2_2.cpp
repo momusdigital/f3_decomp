@@ -156,6 +156,7 @@ void __stdcall FUN_009de9f0(const int** pIdx, const Vec4_e9f0** pSrc, int unused
 }   // namespace f3m_009de9f0
 
 // @f3 0x009c3190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleTriangleAgent::getClosestPoints
 namespace f3m_009c3190 {
 // 0x009c3190: the closest points between a capsule (body A) and a triangle (body B), reported to a collector
 // (hkpCapsuleTriangleAgent::getClosestPoints in Havok terms). Capsule end points and triangle are moved to world
@@ -861,6 +862,7 @@ void __cdecl FUN_009c3590(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const 
 }   // namespace f3m_009c3590
 
 // @f3 0x009c4120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleTriangleAgent::processCollision
 namespace f3m_009c4120 {
 // 0x009c4120: contacts between a capsule (body A) and a triangle (body B), hkpCapsuleTriangleAgent::processCollision
 // in Havok terms. Capsule end points and triangle are moved to world space, the capsule against triangle routine
@@ -1233,6 +1235,7 @@ void hkpCapsuleTriangleAgent::FUN_009c4120(const hkpCdBody& bodyA, const hkpCdBo
 }   // namespace f3m_009c4120
 
 // @f3 0x009c5400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleCapsuleAgent::staticGetClosestPoints
 namespace f3m_009c5400 {
 // 0x009c5400: the closest points between two capsules, reported to a collector
 // (hkpCapsuleCapsuleAgent::staticGetClosestPoints in Havok terms). Both capsules' end points are moved to world
@@ -1524,6 +1527,7 @@ void __cdecl FUN_009c5400(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const 
 }   // namespace f3m_009c5400
 
 // @f3 0x009c7b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereTriangleAgent::processCollision
 namespace f3m_009c7b80 {
 // 0x009c7b80: contact between a sphere (body A) and a triangle (body B), hkpSphereTriangleAgent::processCollision in
 // Havok terms. The triangle is moved to world space, the closest point on it to the sphere centre is found, and one
@@ -1904,6 +1908,7 @@ void hkpSphereTriangleAgent::FUN_009c7b80(const hkpCdBody& bodyA, const hkpCdBod
 }   // namespace f3m_009c7b80
 
 // @f3 0x009c8710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereCapsuleAgent::getClosestPoints
 #include <math.h>
 namespace f3m_009c8710 {
 

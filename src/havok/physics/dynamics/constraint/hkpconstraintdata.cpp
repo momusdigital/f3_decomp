@@ -96,6 +96,7 @@ inline void addAngularFriction(GenericConstraintAtomScheme* out, int schema, int
 }
 // Fills a GenericConstraintAtomScheme with solver schema sizes, result counts, and temps by walking the hkpConstraintAtom array.
 // @f3 0x009a1770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintData::getConstraintInfoUtil
 void __cdecl FUN_00d21a60(const hkpConstraintAtom* atoms, int sizeOfAllAtoms, GenericConstraintAtomScheme* info)
 {
     info->atoms = atoms;

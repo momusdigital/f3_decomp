@@ -400,6 +400,7 @@ struct C_00aa0dc0 : NiBackToFrontAccumulator
 
 // Frees geometry arrays, moves unsorted list nodes to a global free list, updates the vtable, and calls FUN_00a5d3d0.
 // @f3 0x0086b510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBackToFrontAccumulator::~NiBackToFrontAccumulator
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* Destination, long Exchange, long Comperand);
 struct PoolLockF3
 {

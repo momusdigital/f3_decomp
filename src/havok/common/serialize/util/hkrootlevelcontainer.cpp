@@ -93,6 +93,7 @@ struct Cls_d48150
 };
 
 // @f3 0x009d71d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkRootLevelContainer::findObjectByType
 struct D481D0Class
 {
     const char* getName() const;

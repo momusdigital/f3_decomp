@@ -793,6 +793,7 @@ struct Ragdoll
     Ragdoll* __thiscall FUN_00ce2510(Array<RigidBody*>*, Array<Constraint*>*, Skeleton*, Array<int>*) throw();
 };
 // @f3 0x0095f8b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollUtils::createRagdollInstanceFromSkeleton
 struct RawStackAllocator;
 extern "C" __declspec(dllimport) RawStackAllocator* __stdcall FUN_00d9b080(unsigned long);
 extern "C" unsigned long DAT_010f3170;

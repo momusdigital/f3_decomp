@@ -1371,6 +1371,7 @@ struct FUN_00bb66b0
 };
 
 // @fnv 0x00bb66b0
+// Proposed name (inferred, high confidence): TESLoadScreen::ClearData
 void FUN_00bb66b0::Call()
 {
     FUN_00bb6060();

@@ -116,6 +116,7 @@ void Switch576::FUN_00b576a0(unsigned int kind)
 }   // namespace f3m_00b576a0
 
 // @f3 0x00b47530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HairShaderProperty::GetRenderPasses
 namespace f3m_00b47530 {
 struct TlsBlock_t {
 

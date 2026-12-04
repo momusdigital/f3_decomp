@@ -192,6 +192,7 @@ struct hkpIterativeLinearCastAgent
 };
 
 // @f3 0x00a3a750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpIterativeLinearCastAgent::linearCast
 __forceinline bool AdvanceCastFraction(float speed, float oldFraction, float separation,
                                       const float& limit, float& next)
 {

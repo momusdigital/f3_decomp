@@ -88,6 +88,7 @@ struct FUN_00c659d0_shell : bhkCollisionObject
 };
 
 // @f3 0x008d1ff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCollisionObject::CreateClone
 extern char DAT_0109e984;
 
 struct MyNode : BSFadeNode
@@ -171,6 +172,7 @@ struct CollisionState
     bool FUN_00c659a0();
 };
 // @f3 0x008d1fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCollisionObject::QKeyframe
 bool CollisionState::FUN_00c659a0()
 {
     if (node)
@@ -357,6 +359,7 @@ struct ColObj_c65f40
 };
 
 // @f3 0x008d2350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCollisionObject::SetMotionType
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dest, long exchange, long comparand);
 
 struct RTTIView_c65f40
@@ -742,6 +745,7 @@ class CollisionObj : public CollisionParent
 };
 
 // @f3 0x008d26a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCollisionObject::AddViewerStrings
 void CollisionObj::FUN_00c66060(ViewerStrings* apViewerStrings)
 {
     ParentViewerStrings(apViewerStrings);
@@ -903,6 +907,7 @@ struct CollObj
 };
 
 // @f3 0x008d20a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCollisionObject::hktoNiTransform
 void CollObj::FUN_00c65a80()
 {
     BhkBody* pBody = pBody10;

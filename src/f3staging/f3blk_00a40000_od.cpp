@@ -595,6 +595,7 @@ weld_a55e90::hkBool __cdecl FUN_00a55e90(const weld_a55e90::BvTree* bvTree, cons
 }   // namespace f3m_00a55e90
 
 // @f3 0x00a57ba0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkGeometryUtility::createVerticesFromPlaneEquations
 #include <windows.h>
 extern unsigned long DAT_010f3170;
 extern unsigned long DAT_0116913c;
@@ -856,6 +857,7 @@ int __cdecl FUN_00a57ba0(const f3m_00a57ba0::Vec4Array& planesIn,f3m_00a57ba0::V
 }   // namespace f3m_00a57ba0
 
 // @f3 0x00a51540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBallSocketChainBuildJacobian
 namespace f3m_00a51540 {
 // FUN_00a51540 = Havok 5.5.0 hkBallSocketChainBuildJacobian (hkpConstraintSolver.lib, hkpChainBuildJacobian.obj).
 // Written from the Havok 5.5.0 SDK headers and the library objects' debug records;
@@ -1398,6 +1400,7 @@ void __cdecl FUN_00a51540( int numConstraints, hkReal tau, hkReal damping, hkRea
 }   // namespace f3m_00a51540
 
 // @f3 0x00a5bbb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeomConvexHullBuilder::postFilterVertices
 // FUN_00a5bbb0 = Havok 5.5.0 hkpGeomConvexHullBuilder::postFilterVertices (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records
 // (lines 858-1055); cut to one file with hktrim.py.
@@ -2088,6 +2091,7 @@ void __cdecl FUN_00a5bbb0( hkpGeomHull& hull, int startVertex, int endVertex, co
 }
 
 // @f3 0x00a5c3d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeomConvexHullBuilder::buildPlaneEquations
 // FUN_00a5c3d0 = Havok 5.5.0 hkpGeomConvexHullBuilder::buildPlaneEquations (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records,
 // cut to one file with hktrim.py. Called helpers of the same object are written out
@@ -2930,6 +2934,7 @@ hkBool hkpGeomConvexHullBuilder::PlaneAndPoints::findPair( hkpGeomEdge* edgeBase
 }
 
 // @f3 0x00a5a490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeomConvexHullBuilder::generateHullFromPlanarPoints
 // FUN_00a5a490 = Havok 5.5.0 hkpGeomConvexHullBuilder::generateHullFromPlanarPoints (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records,
 // cut to one file with hktrim.py. The one same-object callee, getPseudoAngle (line 229),
@@ -3574,6 +3579,7 @@ void __cdecl FUN_00a5a490( const hkVector4& planeEqn, const hkVector4* verticesi
 }
 
 // @f3 0x00a5e880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeomConvexHullBuilder::mergeHulls
 // FUN_00a5e880 = Havok 5.5.0 hkpGeomConvexHullBuilder::mergeHulls (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records,
 // cut to one file with hktrim.py. Called helpers of the same object are written

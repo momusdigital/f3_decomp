@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008f9170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMouseSpringAction::Init
 #include <new>
 extern unsigned long tlsIndex_f3;
 namespace f3m_008f9170 {

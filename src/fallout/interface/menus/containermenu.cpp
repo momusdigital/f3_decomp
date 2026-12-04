@@ -495,6 +495,7 @@ struct ContainerLikeObj
 };
 
 // @f3 0x0063acf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::InitFunc
 struct FUN_004019c0_owner
 {
     void FUN_004019c0(char*, int);

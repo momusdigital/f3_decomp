@@ -476,6 +476,7 @@ __declspec(noinline) void FUN_00b0e120(int a)
 struct E_00ae7440 { void FUN_00ae7440(); int f0; int f4; int f8; int fc; unsigned int f10; };
 
 struct C_00b0f540 { E_00ae7440 e[5]; int f64; void FUN_00b0f540(int a); };
+// Proposed name (inferred, high confidence): ClearPassGroups
 void C_00b0f540::FUN_00b0f540(int a)
 {
     for (int i = 0; i < 5; i++) {

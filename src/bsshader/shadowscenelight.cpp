@@ -3567,6 +3567,7 @@ struct ShadowUpdate_b9e : ShadowSceneLight
 };
 // Culls the shadow light against the camera frustum, computes distance-based fade factors, and marks lighting shaders dirty when state changes.
 // @f3 0x00b20b40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneLight::TestFrustumCull
 namespace task1896 {
 struct LightView {
     void* vtable;

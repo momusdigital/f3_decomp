@@ -83,6 +83,7 @@ struct SizeNode
 
 // Returns a value for the node based on its type, recursing for types 19 and 25, then clamps it to a minimum derived from node->unk10 flags.
 // @f3 0x009b2710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): getLayoutAlignment
 struct SizeNodeListY
 {
     int FUN_009b0630();
@@ -296,6 +297,7 @@ class FUN_00dc1bb0_Class
 
 // Calls FindSlot on the object with param1 and, if the result exceeds object->unk08, calls FUN_00dc1960 with this, object and param3.
 // @f3 0x009b2a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStructureLayout::computeMemberOffsetsInplace
 extern "C" void __cdecl FUN_009b2810(unsigned int value1, void* value2, void* value3);
 
 void FUN_00dc1bb0_Class::FUN_00dc1bb0(unsigned int uiValue, unsigned int pObject)
@@ -443,6 +445,7 @@ struct Array
 };
 // Recursively visits child node lists, then computes and stores member offsets and total size for each node list based on layout options.
 // @f3 0x009b2810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): retargetClassInplace
 struct NL215;
 struct NE215
 {

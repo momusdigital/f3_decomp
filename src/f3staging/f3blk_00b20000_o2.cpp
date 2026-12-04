@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b21110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneLight::ClearShadowObjects
 namespace f3m_00b21110 {
 struct Owner14;
 struct Prop14 {
@@ -864,6 +865,7 @@ FUN_00b3b600::~FUN_00b3b600()
 }
 
 // @f3 0x00b39f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileShaderProperty::GetViewerStrings
 namespace tint_registration_1694 {
 struct NameArray {
     void* vtable;
@@ -1133,6 +1135,7 @@ FUN_00bb0d40* SpawnOwner::FUN_00b33240(int& process)
 }   // namespace f3m_00b33240
 
 // @f3 0x00b2f0e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TallGrassShader::CreateShader
 class NiRenderer;
 class NiD3DVertexDeclaration;
 class RefObj_bacd00;
@@ -1373,6 +1376,7 @@ FUN_00bacd00* FUN_00b2f0e0()
 }
 
 // @f3 0x00b30b60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SkyShaderProperty::SkyShaderProperty
 extern int DAT_00f73220;
 namespace f3m_00b30b60 {
 
@@ -1443,6 +1447,7 @@ FUN_00b30b60::FUN_00b30b60() : m_7c(3)
 }   // namespace f3m_00b30b60
 
 // @f3 0x00b20210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneLight::CubeFaceFrustumFrustumIntersection
 extern __declspec(thread) int g_tls_298;
 namespace f3m_00b20210 {
 namespace task1269 {
@@ -1601,6 +1606,7 @@ unsigned short __stdcall FUN_00b36750(int x)
 }   // namespace f3m_00b36750
 
 // @f3 0x00b2ab40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpeedTreeBillboardShaderProperty::SpeedTreeBillboardShaderProperty
 extern unsigned char DAT_00e9ee48;
 namespace f3m_00b2ab40 {
 
@@ -2309,6 +2315,7 @@ void ShadowSceneCameraUpdate::FUN_00b20340(void* unused, unsigned char* renderFl
 }
 
 // @f3 0x00b366e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Lighting30ShaderProperty::Lighting30ShaderProperty
 namespace f3m_00b366e0 {
 namespace f3m_00b366e0 {
 struct Base
@@ -2448,6 +2455,7 @@ FUN_00b35f80::FUN_00b35f80(void* arg) : FUN_00b35bc0(arg) {
 }   // namespace f3m_00b35f80
 
 // @f3 0x00b2c830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TallGrassShader::Initialize
 extern __declspec(thread) int g_tls_298;
 namespace f3m_00b2c830 {
 struct AllocationGuardB2c830 {

@@ -14,6 +14,7 @@ struct FUN_00cf45d0_class
 };
 
 // @fnv 0x00cf45d0
+// Proposed name (inferred, high confidence): NiTransformController::NiTransformController
 FUN_00cf45d0_class::FUN_00cf45d0_class()
 {
     FUN_00d86220();
@@ -1562,6 +1563,7 @@ struct FUN_00cf4190 : FUN_00cdf560
     FUN_00cf4190();
 };
 // @fnv 0x00cf4190
+// Proposed name (inferred, high confidence): bhkPositionConstraintMotor::bhkPositionConstraintMotor
 FUN_00cf4190::FUN_00cf4190() : FUN_00cdf560(0.0f)
 {
     m0 = (int)&DAT_010cc064;
@@ -3170,6 +3172,7 @@ struct TargetType
 
 // Writes obj->unk24, obj->unk10 and the buffer at obj->unk20 to the stream, returning the buffer size.
 // @f3 0x00979830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkStream::SaveBinary
 unsigned int FUN_00cf0dc0(CF4BC0Stream& stream, TargetType* obj)
 {
     unsigned int size = 0;
@@ -3273,6 +3276,7 @@ struct FUN_00cf6f90
 
 // Initializes the 8x8 m_apSlots array so that every slot points to the embedded m_kDefault NodeObj instance.
 // @fnv 0x00cf6f90
+// Proposed name (inferred, high confidence): hkpNullBroadPhaseListener::hkpNullBroadPhaseListener
 FUN_00cf6f90::FUN_00cf6f90()
 {
     for (int i = 0; i < 8; i++)

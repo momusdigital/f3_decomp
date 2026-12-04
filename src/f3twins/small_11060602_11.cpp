@@ -192,6 +192,7 @@ D_00b46280::D_00b46280()
 
 
 struct S_00b46300 { char pad[0xac]; int a; int b; int c; float f; char g; void __thiscall FUN_00ab5d90(S_00b46300*, int); void __thiscall FUN_00b46300(S_00b46300*, int); };
+// Proposed name (inferred, high confidence): BSOrderedNode::`scalar deleting destructor'
 void S_00b46300::FUN_00b46300(S_00b46300* p, int q)
 {
     this->FUN_00ab5d90(p, q);

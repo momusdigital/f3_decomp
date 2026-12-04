@@ -1992,6 +1992,7 @@ struct FUN_00e3c5b0 : S_00e3c5b0_Base
 };
 // Initializes the base with type 0x17 and flag 4, stores f in unk3c and sets unk40 to 6.
 // @f3 0x00a72bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleMeshShape::hkpSimpleMeshShape
 FUN_00e3c5b0::FUN_00e3c5b0(float f) : S_00e3c5b0_Base(0x16)
 {
     unk3c = f;
@@ -2935,6 +2936,7 @@ struct FUN_00e31080
 };
 // Constructor that initializes four float fields to 0.001f, four unsigned short fields to 3, and four unsigned char fields to 1.
 // @f3 0x00423780 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): DoorTeleportData::DoorTeleportData
 namespace v_00423780 {
 struct Vec3
 {
@@ -3376,6 +3378,7 @@ struct S3b010Obj
 
 // Initializes S3b010Obj fields to default values and calls m_0c.FUN_00d21ce0(this) before returning this.
 // @f3 0x00a70be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStiffSpringChainData::hkpStiffSpringChainData
 struct FUN_00d21ce0_cls
 {
     volatile unsigned short unk00;

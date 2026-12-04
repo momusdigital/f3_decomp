@@ -841,6 +841,7 @@ struct FUN_00d50bd0_owner
 };
 
 // @f3 0x009de670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGenericConstraintData::buildJacobian
 struct OwnerM50B {
     char pad[0x18];
     unsigned int constraintData;
@@ -997,6 +998,7 @@ void __cdecl FUN_00dcf280(FUN_00d503c0_m* m, void* obj, void* out);
 
 // Copies two vectors from src, sets a third to each unit axis in turn calling FUN_00dcf280 each time, then adds 3 to src->unkB8.
 // @f3 0x009ddb70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGenericConstraintData::constrainAllLinearW
 void __stdcall FUN_00d503c0(int a, int b, int c, FUN_00d503c0_src* src, void* obj, void* out)
 {
     FUN_00d503c0_m m;
@@ -1268,6 +1270,7 @@ extern "C" void __cdecl DAT_00dcefb0(d51390_item* item, d51390_ctx* ctx, void* a
 
 // Advances the stream, builds an item from a pool record and the cursor value with a destination offset by pool->unkB8, calls DAT_00dcefb0, and increments unkB8.
 // @f3 0x009def70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGenericConstraintData::setAngularFrictionW
 void __stdcall FUN_00d51390(int** stream, float** cursor, int a3, d51390_pool* pool, d51390_ctx* ctx, void* a6)
 {
     int destBase = ctx->unk4C;
@@ -1565,6 +1568,7 @@ struct S00d51100_Blk
 void __cdecl FUN_00dcfa30(S00d51100_Blk* in, int* cfg, int index);
 
 // @f3 0x009de6a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGenericConstraintData::setLinearLimitW
 struct Vector457 {
     float x, y, z, w;
     __forceinline void operator=(const Vector457& other) {
@@ -1736,6 +1740,7 @@ void __cdecl FUN_00dd03c0(SixIntegerData* output, SixteenWordFloatRecord* in, vo
 
 // Advances the command and data pointers, computes a dot product for a motor constraint, and updates the solver state if a motor is present.
 // @f3 0x009dee30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGenericConstraintData::setLinearMotorW
 inline void Subtract1747(hkVector4& out,const hkVector4& a,const hkVector4& b){out.x=a.x-b.x;out.y=a.y-b.y;out.z=a.z-b.z;}
 void __cdecl FUN_00a507b0(const hkVector4*,const hkVector4*,SixteenWordFloatRecord*,void*,SolverElementTemp*);
 void __cdecl FUN_00a50540(const hkpConstraintMotor*,const SolverElementTemp*,SixIntegerData*);
@@ -1916,6 +1921,7 @@ struct StepScratch
 };
 // Computes and unwraps an angle from runtime vectors, stores it back, and if a motor exists calls FUN_00dcfff0 and FUN_00d6ce70; then increments m_iFirstInteger.
 // @f3 0x009df0b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGenericConstraintData::setAngularMotorW
 struct F3MotorResults9df0b0 { float a; float b; };
 struct F3QueryIn9df0b0
 {

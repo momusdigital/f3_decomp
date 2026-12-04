@@ -22,6 +22,7 @@ void C_00b60430::FUN_00b60430(int a, bool b, bool c)
 struct Ob_00b618e0 { void FUN_00b2c0b0(int, int, int, int, int, int, int, int); };
 struct P_00b618e0 { char pad[0x1a0]; int f1a0; };
 struct C_00b618e0 { char pad[0x40]; Ob_00b618e0* o; void FUN_00b618e0(int, bool, bool, P_00b618e0*); };
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddDepthMapPass_2x
 void C_00b618e0::FUN_00b618e0(int a, bool b, bool c, P_00b618e0* p)
 {
     int v = p->f1a0;

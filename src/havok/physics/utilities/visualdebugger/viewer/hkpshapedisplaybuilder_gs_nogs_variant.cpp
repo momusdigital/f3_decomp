@@ -85,6 +85,7 @@ __declspec(noinline) void Node::resetX()
     unk10 = 0;
 }
 // @f3 0x00a6a690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeDisplayBuilder::buildDisplayGeometries
 struct View438 {
     int unk00, unk04, unk08, count;
     __declspec(noinline) void FUN_00a68e20();

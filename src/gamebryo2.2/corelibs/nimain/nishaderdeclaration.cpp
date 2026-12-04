@@ -15,6 +15,7 @@ extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 extern int DAT_011011ec;
 
 // @fnv 0x00ee88e0
+// Proposed name (inferred, high confidence): NiShaderDeclaration::`scalar deleting destructor'
 NiShaderDeclaration* __thiscall NiShaderDeclaration::FUN_00ee88e0(unsigned int flags)
 {
     *reinterpret_cast<void**>(this) = &DAT_011011ec;
@@ -36,6 +37,7 @@ struct FUN_00ee8500
 };
 // Calls the base constructor, installs DAT_011010ec as the vtable pointer, and zeroes the byte at offset 8 and the dwords from offset 12 through 36.
 // @fnv 0x00ee8500
+// Proposed name (inferred, high confidence): NiRenderTargetGroup::NiRenderTargetGroup
 FUN_00ee8500::FUN_00ee8500()
 {
     ((BaseStub*)this)->_Call_a5d3a0();

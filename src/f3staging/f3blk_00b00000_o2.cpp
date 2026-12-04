@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b0fc40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBatchRenderer::GeometryGroup::GeometryGroup
 extern void* FUN_00e94aec[];
 namespace f3m_00b0fc40 {
 namespace f3m_00b0fc40 {
@@ -55,6 +56,7 @@ FUN_00b0fc40::FUN_00b0fc40(void* owner)
 }   // namespace f3m_00b0fc40
 
 // @f3 0x00b19570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceManager::InitEffects
 extern char DAT_011f6238;
 namespace f3m_00b19570 {
 class AllocationPool {
@@ -2877,6 +2879,7 @@ void RX::FUN_00b00430(ArgX* apArg)
 }
 
 // @f3 0x00b0e8b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ComputeAlphaDepth
 struct SortPt
 {
     float x, y, z;
@@ -3013,6 +3016,7 @@ float BSBatchRenderer_AlphaDepth::FUN_00b0e8b0(int iIndex, SortCamera* pkCamera,
 }
 
 // @f3 0x00b10160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBatchRenderer::~BSBatchRenderer
 namespace fnv_00b9aa80 {
 class MemoryManager { public: void FUN_0086ba60(void*); };
 struct FUN_00825830 { virtual ~FUN_00825830(); int refCount; };
@@ -3374,6 +3378,7 @@ void FUN_00b99630_shell::FUN_00b0ea50(int(__cdecl* cmp)(const void*, const void*
 }   // namespace f3m_00b0ea50
 
 // @f3 0x00b0f230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBatchRenderer::RenderPassImmediately
 namespace f3_0269 {
 struct NiRenderer {};
 extern NiRenderer* DAT_0108f048;
@@ -3609,6 +3614,7 @@ void FUN_00b0f230(Pass_b994f0* prenderpass, unsigned int uiPassId, bool balphaTe
 }  // namespace f3_0269
 
 // @f3 0x00b0cf00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MTRenderingSystem::AddThread
 #include <stdio.h>
 namespace Task587 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
@@ -4658,6 +4664,7 @@ void Renderer_af60::FUN_00b10b50(int idx, Cam_af60* cam, bool abUseRadius, float
 }
 
 // @f3 0x00b00c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::CreateConstantMaps
 class GraphicsRenderer;
 struct NiMemObject {
     static void operator delete(void*, unsigned int);
@@ -4975,6 +4982,7 @@ void ShaderConstants1517::FUN_00b00c30()
 }
 
 // @f3 0x00b0fc90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBatchRenderer::BSBatchRenderer
 namespace f3m_00b0fc90 {
 
 class MemoryManager { public: void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
@@ -6260,6 +6268,7 @@ void S00b99c90_Shell::FUN_00b102a0(RenderPass99* pkPass, unsigned int uiPassEnum
 }   // namespace f3m_00b102a0
 
 // @f3 0x00b0fa90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBatchRenderer::GeometryGroup::ClearPasses
 namespace f3m_00b0fa90 {
 struct SimpleArray {
   void** m_ppVirtualMethodTable;
@@ -6301,6 +6310,7 @@ void FUN_00b0fc40::FUN_00b0fa90() {
 }   // namespace f3m_00b0fa90
 
 // @f3 0x00b0f430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleList<>::RemoveHead
 struct Heap {
     void* FUN_0086b930(unsigned);
     void FUN_0086ba60(void*);
@@ -6452,6 +6462,7 @@ void* Foo::FUN_00b09cb0(unsigned char flag)
 }   // namespace f3m_00b09cb0
 
 // @f3 0x00b0ebc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DrawGeometryPass
 namespace f3m_00b0ebc0 {
 struct OwnerB0EB;
 
@@ -6845,6 +6856,7 @@ void CallerB1d900::FUN_00b1d900(unsigned index,int b,int c,int d,int e,int f) {
 }   // namespace f3m_00b1d900
 
 // @f3 0x00b0f640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBatchRenderer::ClearAllGroups
 namespace f3m_00b0f640 {
 namespace f3m_00b0f640 {
 typedef void* MapIterator;
@@ -6931,6 +6943,7 @@ void f3m_00b0f640_Owner::FUN_00b0f640(int unused)
 }   // namespace f3m_00b0f640
 
 // @f3 0x00b0eb60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSSimpleList<unsigned short>::AddHead
 extern Heap DAT_01090a78;
 namespace f3m_00b0eb60 {
 namespace ListB0eb60 {
@@ -7102,6 +7115,7 @@ void Object::FUN_00b0fad0(void* value) {
 }   // namespace f3m_00b0fad0
 
 // @f3 0x00b0fa10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBatchRenderer::GeometryGroup::~GeometryGroup
 extern const char DAT_00e94aec[];
 namespace f3m_00b0fa10 {
 namespace DestroyB0fa10 {
@@ -7158,6 +7172,7 @@ bool Class00b0e710::FUN_00b0e710(int row, int* outIndex)
 }   // namespace f3m_00b0e710
 
 // @f3 0x00b0e190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSRenderState::SetAlphaToCoverageEnable
 namespace f3m_00b0e190 {
 struct RenderState
 {
@@ -7196,6 +7211,7 @@ void __cdecl FUN_00b0e190(bool enable, int delta)
 }
 
 // @f3 0x00b107a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DispatchPass
 namespace f3m_00b107a0 {
 namespace Group399 {
 extern "C" void* __cdecl FUN_0089eb90(unsigned int);

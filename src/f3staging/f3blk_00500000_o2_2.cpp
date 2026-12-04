@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00511510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetCurrentAIProcedureConditionFunction
 extern float g_values[7], g_types[4];
 extern int* g_categories[];
 extern __declspec(thread) bool g_consoleMode;
@@ -266,6 +267,7 @@ return true;
 }   // namespace f3m_00511510
 
 // @f3 0x00507cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSCameraShot::InitCamera
 namespace f3m_00507cd0 {
 
 
@@ -335,6 +337,7 @@ void Target::FUN_00507cd0(int arg,int type){
 }   // namespace f3m_00507cd0
 
 // @f3 0x00504f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::InitializeData
 #include <windows.h>
 namespace f3m_00504f60 {
 namespace G1365{extern float DAT_00dcfc60;}struct Reference1365{virtual void v0();virtual void Destroy();long references04;};struct Ref1365{Reference1365* object;void Clear(){Reference1365* previous=object;if(previous){if(!InterlockedDecrement(&previous->references04))previous->Destroy();object=0;}}};struct Map1365{virtual void Clear();unsigned int count04;void* buckets08;};struct World1365{unsigned int value00;unsigned int value04;unsigned int value08;unsigned int value0C;unsigned int value10;unsigned int value14;unsigned int value18;unsigned int value1C;unsigned int value20;unsigned int value24;unsigned int value28;unsigned int value2C;unsigned int value30;unsigned int value34;unsigned int value38;unsigned int value3C;unsigned int value40;unsigned int value44;unsigned int value48;unsigned char flags4C,unk4D;unsigned short parentFlags4E;unsigned int value50;unsigned int value54;unsigned int value58;unsigned int value5C;unsigned int value60;unsigned int value64;unsigned int value68;Ref1365 reference6C;unsigned int value70;unsigned int value74;unsigned int value78;float value7C;unsigned int value80;unsigned int value84;unsigned int value88;unsigned int value8C;float value90;float value94;float value98;unsigned int value9C;unsigned int valueA0;unsigned int valueA4;unsigned int valueA8;unsigned int valueAC;unsigned int valueB0;unsigned int valueB4;unsigned int valueB8;unsigned int valueBC;unsigned int valueC0;unsigned int valueC4;float valueC8;float valueCC;unsigned int valueD0;Map1365 mapD4;Map1365 mapE0;bool FUN_004543f0();void FUN_005042a0();void FUN_00504f60();};void World1365::FUN_00504f60(){value70=0;valueD0=0;flags4C=0;parentFlags4E=0;if(!FUN_004543f0())flags4C|=1;value7C=0.f;value40=0;value44=0;value90=1.f;value74=0;value78=0;value94=0.f;value98=0.f;FUN_005042a0();valueC8=G1365::DAT_00dcfc60;value9C=0;value48=0;valueCC=0.f;reference6C.Clear();mapD4.Clear();mapE0.Clear();}

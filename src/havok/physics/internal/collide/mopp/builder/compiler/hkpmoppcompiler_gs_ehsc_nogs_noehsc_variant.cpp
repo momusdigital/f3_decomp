@@ -355,6 +355,7 @@ struct MoppBuilder
     hkpMoppCode* FUN_00dd4cb0(PrimitiveSource*, void*, int) throw();
 };
 // @f3 0x00a546f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMoppCompiler::compile
 #include <windows.h>
 namespace NativeMopp {
 extern unsigned long DAT_010f3170;

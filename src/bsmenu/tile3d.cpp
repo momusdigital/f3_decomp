@@ -94,6 +94,7 @@ struct FUN_00a20720_shell : public Tile3D
     void InitTile(Tile* apParent, const char* apName, Tile* apReplacedTile);
 };
 // @f3 0x00bfddf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile3D::Init
 void FUN_00a20720_shell::InitTile(Tile* apParent, const char* apName, Tile* apReplacedTile)
 {
     Tile::Init(apParent, apName, apReplacedTile);
