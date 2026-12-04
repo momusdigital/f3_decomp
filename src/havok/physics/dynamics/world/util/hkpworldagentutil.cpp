@@ -579,6 +579,7 @@ struct ItemOwner
 void __cdecl FUN_00cfdbe0(void* pItem, void* pContext);
 
 // @f3 0x007a6d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroupStrategyAdvance::Execute
 struct ItemOwner;
 struct Call7a6d70 { void FUN_0079fc80(void* item, int n); };
 struct Ent7a6d70 { int key; void* item; };

@@ -3198,6 +3198,7 @@ struct FUN_00a44840_stub
     void* __thiscall FUN_00a44840(unsigned int);
 };
 // @fnv 0x00a44840
+// Proposed name (inferred, medium confidence): NiObject::CreateClone
 void* __thiscall FUN_00a44840_stub::FUN_00a44840(unsigned int)
 {
     return this;

@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00763c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleLowProcess::CheckforNewPackage
 class FrameClock { public: float FUN_006e2a90(); };
 extern FrameClock DAT_01079f68;
 
@@ -1385,6 +1386,7 @@ void Owner76f450::FUN_0076f450(Target76f450* newTarget)
 }
 
 // @f3 0x00770820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::InitiateGetUpPackage
 namespace f3m_00770820 {
 struct Sub { void FUN_007df400(); };
 struct Manager {
@@ -3497,6 +3499,7 @@ bool Owner::FUN_00774bb0(Entry* entry)
 }   // namespace f3m_00774bb0
 
 // @f3 0x00765a80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::LoadGame
 namespace f3m_00765a80 {
 namespace Task0594 {
 struct Buffer { virtual unsigned char GetVersion(); void FUN_006e0750(void*, unsigned int); bool FUN_006e06d0(unsigned int*); };
@@ -3910,6 +3913,7 @@ if(process) process->LoadGame(buffer);
 }   // namespace f3m_00765a80
 
 // @f3 0x00763ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleLowProcess::LoadGame
 namespace QA16n {
 
 struct QCurForm
@@ -4039,6 +4043,7 @@ void QProc::FUN_00763ec0(unsigned int flags, int b, int c)
 }
 
 // @f3 0x00760c90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::LoadGame
 #include <new>
 class TESForm { public: virtual void Unknown00(); };
 class TESIdleForm : public TESForm {};
@@ -4984,6 +4989,7 @@ void LoadOwner75::FUN_00760c90(LoadStream75* stream)
 }
 
 // @f3 0x00766070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::InitiateDialogue
 namespace f3m_00766070 {
 struct Q78Actor;
 struct Q78Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
@@ -5775,6 +5781,7 @@ bool Q78Actor::FUN_00766070(Q78Pkg* pkg) {
 }
 
 // @f3 0x0076e460 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::TempModActorValue
 // FUN_0076e460 @ 0x0076e460 -- PlayerCharacter actor-value modifier path.
 // __thiscall, 3 stack params (ret 0xc).
 
@@ -6334,6 +6341,7 @@ int Obj::FUN_00774cb0()
 }   // namespace f3m_00774cb0
 
 // @f3 0x0076d2e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetMagicEffectivenessModifier
 extern unsigned char DAT_0107ba65;
 namespace f3m_0076d2e0 {
 
@@ -6758,6 +6766,7 @@ void StandIn_76db40::FUN_0076db40()
 }   // namespace f3m_0076db40
 
 // @f3 0x007658e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::InitLoadGame
 namespace f3m_007658e0 {
 void __stdcall FUN_004e9a40(void* a, void* b);
 
@@ -7240,6 +7249,7 @@ char O_76c8e0::FUN_0076c8e0() { return v > 0; }
 }   // namespace f3m_0076c8e0
 
 // @f3 0x0076fe20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::UpdateAnimation
 struct Obj76fe20;
 extern char DAT_0107ba58;
 extern float DAT_01090bac;
@@ -8656,6 +8666,7 @@ int O_7663a0::FUN_007663a0() { return p->v(); }
 }   // namespace f3m_007663a0
 
 // @f3 0x00765910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::Revert
 namespace f3m_00765910 {
 struct Obj765910;
 namespace n765910 {
@@ -10728,6 +10739,7 @@ void FUN_007785d0_t::FUN_007785d0() {
 }   // namespace f3m_007785d0
 
 // @f3 0x00764130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleLowProcess::LoadGame
 namespace f3m_00764130 {
 namespace n764130 {
 struct Stream {
@@ -13622,6 +13634,7 @@ Target* Object::FUN_0076b400(){return target!=0 && target->Active()!=0 ? target:
 }   // namespace f3m_0076b400
 
 // @f3 0x007640c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleLowProcess::Revert
 namespace f3m_007640c0 {
 struct F3Pilot_007640c0_FUN_00910310_shell;
 struct F3Pilot_007640c0_FUN_0092e9f0_shell;
@@ -15530,6 +15543,7 @@ void O_765580::FUN_00765580(float f) { if (p) { Tgt_765580* t = p->v288(); if (t
 }   // namespace f3m_00765580
 
 // @f3 0x00763b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleLowProcess::GetActorFloatValue
 namespace n763b20 {
 struct Info {
     char p00[0x44];
@@ -15553,6 +15567,7 @@ float C763b20::FUN_00763b20(int a, int idx, int c)
 }
 
 // @f3 0x0076b000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModifierList::GetModifier
 namespace f3m_0076b000 {
 struct R_76b000 { int u0; float f; };
 struct O_76b000 { R_76b000* FUN_0076a910(int k); float FUN_0076b000(int k); };
@@ -15782,12 +15797,14 @@ char O_773090::FUN_00773090(int x) { for (Node_773090* n = &head; n; n = n->next
 }   // namespace f3m_00773090
 
 // @f3 0x0076c690 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PlayerCharacter::GetDamageModifier
 namespace f3m_0076c690 {
 struct O_76c690 { char pad[0x3ac]; float f3ac; float arr[16]; float FUN_0076c690(int i); };
 float O_76c690::FUN_0076c690(int i) { float r; if (i != 0x10) r = arr[i]; else r = f3ac; return r; }
 }   // namespace f3m_0076c690
 
 // @f3 0x0076faf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::Set3D
 namespace n76faf0 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -18304,6 +18321,7 @@ void Owner7705f0::FUN_007705f0(Ref7705f0* target)
 }
 
 // @f3 0x0076c870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetTouchTarget
 namespace n76c870 {
 struct Target {
     virtual void v000();
@@ -19518,6 +19536,7 @@ C76abd0::C76abd0(const C76abd0& o)
 }
 
 // @f3 0x0076e2f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetActorFloatValue
 namespace f3m_0076e2f0 {
 struct OwnerValueQ {
     virtual void slot00();
@@ -19627,6 +19646,7 @@ float OwnerValueQ::FUN_0076e2f0(unsigned int index) {
 }   // namespace f3m_0076e2f0
 
 // @f3 0x0076d630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::UseAmmo
 namespace f3m_0076d630 {
 struct T_76d630 {
     virtual void t000();
@@ -20456,6 +20476,7 @@ bool enabled:1;unsigned char other:7;bool FUN_0077b380();};bool Object::FUN_0077
 }   // namespace f3m_0077b380
 
 // @f3 0x00760a90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::Revert
 extern void* TD_MobileObject_f47c40;
 extern void* TD_Actor_f47ac4;
 extern QA16n::QMgr* DAT_01079ca4_g;
@@ -21029,6 +21050,7 @@ void LoadOwner75::FUN_00760a90(unsigned int flags, MobileObject_x* obj)
 }   // namespace f3m_00760a90
 
 // @f3 0x0076d1a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetLookingAtLocation
 struct V3_76d1a0 { int x, y, z; };
 struct G_76d1a0 { char pad[0x8c]; V3_76d1a0 v; };
 extern G_76d1a0* DAT_0107ba78;
@@ -21124,6 +21146,7 @@ void O::FUN_0076a8b0(unsigned int k) {
 }   // namespace f3m_0076a8b0
 
 // @f3 0x0076e220 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PlayerCharacter::DamageActionPoints
 namespace f3m_0076e220 {
 extern char DAT_0107ba65;
 struct G { char pad[0x244]; unsigned int flags; bool Flag1() const { return (flags >> 1) & 1; } };
@@ -22825,6 +22848,7 @@ void* Owner::FUN_0076cd00(){if(!useFallback && alternate)return alternate;return
 }   // namespace f3m_0076cd00
 
 // @f3 0x0076e270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetActorValue
 namespace f3m_0076e270 {
 namespace stat270 {struct Stats;struct Table {int (__thiscall *get)(Stats*,int);};struct Header {int active;};struct Stats {Table* table;
 int unk004;
@@ -23074,6 +23098,7 @@ void Cleanup1360Owner::FUN_00778520() {
 }   // namespace f3m_00778520
 
 // @f3 0x0076fdf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::DamageEquipment
 extern unsigned char DAT_0107ba65;
 namespace f3m_0076fdf0 {
 namespace guarded_float_forward {
@@ -28990,6 +29015,7 @@ void Owner76db70::FUN_0076db70()
 }   // namespace f3m_0076db70
 
 // @f3 0x00766b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::Revert
 namespace f3m_00766b90 {
 namespace Reset399{struct Related{
 unsigned int unk000;
@@ -29946,6 +29972,7 @@ void Owner7729e0::FUN_007729e0(bool b, float f)
 }
 
 // @f3 0x00776cf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::LoadGame
 namespace f3m_00776cf0 {
 // Restores the player actor from a versioned save stream. Debug builds of
 
@@ -35910,6 +35937,7 @@ bool Owner::FUN_00763a00(Actor* actor,float delta) {
 }   // namespace f3m_00763a00
 
 // @f3 0x00765960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::SaveGame
 namespace f3m_00765960 {
 namespace q765960 {
 struct FormWriter { void FUN_006e17e0(void*,int); };
@@ -38008,6 +38036,7 @@ char FUN_00775390(FUN_00775390_Object* object, FUN_00775390_Output* output)
 }   // namespace f3m_00775390
 
 // @f3 0x00765e40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::SetDialoguewithPlayer
 namespace f3m_00765e40 {
 struct Node;
 struct Vt60 {
@@ -38945,6 +38974,7 @@ void Obj::FUN_00772ae0(float value)
 }   // namespace f3m_00772ae0
 
 // @f3 0x0076e6a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PlayerCharacter::PermanentModActorValue
 namespace task1834 {
 struct Actor;
 struct Primary {
@@ -45234,6 +45264,7 @@ void O_76dc50::FUN_0076dc50() { ++c; if (f == -1.0f) f = 5.0f; }
 }   // namespace f3m_0076dc50
 
 // @f3 0x0076e7c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PlayerCharacter::DamageModActorValue
 namespace f3m_0076e7c0 {
 namespace task1997 {
 struct Player;
@@ -46043,6 +46074,7 @@ void Player::FUN_0076e7c0(int av, int delta, Player* source)
 }   // namespace f3m_0076e7c0
 
 // @f3 0x0076ba70 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PlayerCharacter::UseActionPoints
 extern int DAT_0108d0a0;
 namespace f3m_0076ba70 {
 namespace f3m_0076ba70 {
@@ -46454,6 +46486,7 @@ int Owner::FUN_007730f0() {
 }   // namespace f3m_007730f0
 
 // @f3 0x0076eab0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PlayerCharacter::DamageModActorValue
 namespace f3m_0076eab0 {
 namespace Health2042 {
 struct PlayerLike;struct ValueOwner{virtual int baseInt(int);virtual float baseFloat(int);virtual int currentInt(int);virtual float current(int);virtual float temp(int);virtual float damage(int);virtual float permanent(int);virtual int permanentInt(int);virtual float maximum(int);};
@@ -46950,6 +46983,7 @@ void Owner76bdf0::FUN_0076bdf0()
 }   // namespace f3m_0076bdf0
 
 // @f3 0x00778460 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::RemoveQueuedEnchantment
 // FUN_00778460 - 0x00778460, 179 bytes
 // Sibling of FUN_00778520 (same owner class, same Node1360 list at +0x1f8,
 // same dynamic_cast<TESEnchantableForm*> idiom).
@@ -48571,6 +48605,7 @@ void Mobile::FUN_00769bf0(int a)
 }
 
 // @f3 0x00765600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::SaveGame
 namespace f3m_00765600 {
 struct Owner765600;
 
@@ -50155,6 +50190,7 @@ void Holder::FUN_007614c0(int key)
 }   // namespace f3m_007614c0
 
 // @f3 0x0076f560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::Load3D
 namespace f3_76f560 {
 
 struct NiNode76;
@@ -53518,6 +53554,7 @@ float Actor::FUN_00769fa0(const char* soundPath, SoundHandle* pSoundHandle, int 
 }  // namespace N769fa0
 
 // @f3 0x00762750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::InitLoadGame
 namespace f3m_00762750 {
 class TESObjectREFR : public TESForm {};
 
@@ -55024,6 +55061,7 @@ void Target::FUN_00762750(Buffer* buffer)
 }   // namespace f3m_00762750
 
 // @f3 0x00767660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::UpdateSoundCallBack
 #include <stdio.h>
 
 namespace f3m_00767660 {
@@ -57545,6 +57583,7 @@ void Cls::FUN_00760260(Arg* a)
 }
 
 // @f3 0x0076c8f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::PlayerSleep
 extern unsigned char DAT_00f6ea1c;
 extern unsigned char DAT_0108c3e4;
 extern float DAT_00e13068;
@@ -60084,6 +60123,7 @@ void n773290::Player::FUN_00773290()
 }
 
 // @f3 0x00776670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::PickUpObject
 namespace f3m_00776670 {
 
 struct Actor;
@@ -61159,6 +61199,7 @@ void List::FUN_0076b280(const List* o)
 }
 
 // @f3 0x0077a3b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::InitiateSandmanPackage
 namespace f3m_0077a3b0 {
 struct Pkg; struct Act; struct Arg1;
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
@@ -61898,6 +61939,7 @@ void Act::FUN_0077a3b0(Arg1* a1, int a2, int a3, int a4) {
 }
 
 // @f3 0x0076ca80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::RewardKarma
 class ActorValueOwner {
 public:
     virtual void v000();
@@ -63037,6 +63079,7 @@ void Player::FUN_00773160()
 }   // namespace f3m_00773160
 
 // @f3 0x00769a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::InitLoadGame
 namespace f3m_00769a50 {
 extern "C" void _ReadWriteBarrier(void);
 class TESObjectREFR : public TESForm {};
@@ -63281,6 +63324,7 @@ void w76cd60::Actor::FUN_0076cd60(unsigned int rawId, int arg)
 }
 
 // @f3 0x00764da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::~MobileObject
 namespace f3m_00764da0 {
 struct BaseA;
 struct Mgr {
@@ -63364,6 +63408,7 @@ FUN_00764da0::~FUN_00764da0() {
 }
 
 // @f3 0x0076e350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::TempModActorValue
 extern AvInfo* DAT_01073eb8[73];
 namespace f3m_0076e350 {
 namespace f3m_0076e350 {
@@ -64385,6 +64430,7 @@ void PChar::FUN_0076e570(int index, int amount, AvActor* actor)
 }   // namespace f3m_0076e570
 
 // @f3 0x00765650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::LoadGame
 namespace f3m_00765650 {
 
 struct Heap_765650 { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* p); };
@@ -67348,6 +67394,7 @@ void Proc775cf0::FUN_00775cf0(n775cf0::Entry* e)
 }
 
 // @f3 0x00767220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::InitiateDialogue
 namespace f3m_00767220 {
 namespace task2239 {
 struct Owner; struct Package; struct TargetRecord; struct FUN_006c6550; typedef FUN_006c6550 Conversation;
@@ -69921,6 +69968,7 @@ xNode* FUN_0077f550_cls::FUN_0077f550(bool FIRST)
 }
 
 // @f3 0x0077fe40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::LoadGame
 class TESQuest : public TESForm {};
 class TESClass : public TESForm {};
 class TESRegion : public TESForm {};
@@ -76975,6 +77023,7 @@ void Actor1847::FUN_00778640(int a, void* b)
 }
 
 // @f3 0x00770d90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::SaveGame
 #include <string.h>
 class MagicItem {public:virtual void v0();}; class SpellItem:public MagicItem {public:unsigned int unk04,unk08,id;};
 namespace Z770 {
@@ -79606,6 +79655,7 @@ void Object::FUN_0077a2c0(){for(unsigned i=0;i<array.count;++i)array.data[i]->FU
 }   // namespace f3m_0077a2c0
 
 // @f3 0x00763d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleLowProcess::GetSaveSize
 namespace f3m_00763d00 {
 extern unsigned char DAT_01079d20;
 extern char DAT_00e17930[], DAT_00db4360[];
@@ -80236,6 +80286,7 @@ Ref* __cdecl FUN_00774a90()
 }   // namespace f3m_00774a90
 
 // @f3 0x00772b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::UpdateRefLight
 namespace ns_772b70 {
 struct Target
 {
@@ -83109,6 +83160,7 @@ Cell_bc00* Owner_bc00::FUN_0076bc00(float radius)
 }
 
 // @f3 0x0076bb00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetPermanentActorFloatValue
 namespace f3m_0076bb00 {
 struct PlayerCharacter;
 extern PlayerCharacter* DAT_0107a104;
@@ -83266,6 +83318,7 @@ NiNode* PlayerCharacter::FUN_0076fef0()
 }
 
 // @f3 0x0076a910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModifierList::GetModifierItem
 extern int DAT_0107b8e0[];
 namespace f3m_0076a910 {
 namespace f3m_0076a910 {
@@ -83307,6 +83360,7 @@ Modifier* ActorValueModifierList::FUN_0076a910(char key)
 }   // namespace f3m_0076a910
 
 // @f3 0x00761220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::Revert
 namespace f3m_00761220 {
 namespace f3m_00761220 {
 struct Param761220;
@@ -84316,6 +84370,7 @@ void Owner::FUN_00779360(void* identity, Entry* link)
 }   // namespace f3m_00779360
 
 // @f3 0x0076fc50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::Resurrect
 namespace ns_0076fc50 {
 struct Heap { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -84555,6 +84610,7 @@ Entry Ref766c00::FUN_00766c00(int a, int b, int c, int d)
 }
 
 // @f3 0x00762590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::InitLoadGame
 namespace f762590 {
 
 extern "C" void _ReadWriteBarrier();
@@ -84980,6 +85036,7 @@ bool __stdcall FUN_0077b2f0(int p0, int p1, int p2, int p3, int p4, int p5, int 
 }   // namespace f3m_0077b2f0
 
 // @f3 0x007769f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::DropObject
 struct DropOwner7769f0;
 
 namespace drop7769f0 {
@@ -90063,6 +90120,7 @@ void S768f10_Actor::FUN_00768f10(int unused)
 }
 
 // @f3 0x00777db0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PlayerCharacter::DoIronSightsZoom
 #include <math.h>
 struct ZWeapon;
 struct ZData { int unk00,unk04; ZWeapon* weapon; };
@@ -91142,6 +91200,7 @@ void ScopeUpdate::FUN_00777db0(float elapsed)
 }
 
 // @f3 0x00771a40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::SaveGame
 template<class T> struct SaveScalar { T value; SaveScalar(T v):value(v) {} };
 struct VecSave { int x,y,z; };
 extern VecSave DAT_0108ec68;
@@ -94773,6 +94832,7 @@ MiddleHighProcess::~MiddleHighProcess() {
 }   // namespace f3m_00762d80
 
 // @f3 0x007641c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleLowProcess::Update
 #include <stdio.h>
 
 namespace f3m_007641c0 {
@@ -96372,6 +96432,7 @@ void Process::FUN_007641c0(Actor* ref)
 }
 
 // @f3 0x0076d360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::ReloadWeapon
 // stand-ins for FUN_0076d360 (0x0076d360)
 namespace f3m_0076d360 {
 
@@ -98615,6 +98676,7 @@ void Mob::FUN_007665f0(bool b)
 }
 
 // @f3 0x00770a10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetSaveSize
 #include <string.h>
 namespace f3m_00770a10 {
 typedef unsigned int uint;
@@ -104485,6 +104547,7 @@ void S0076ef30_Cam::FUN_0076ef30()
 }
 
 // @f3 0x00760390 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::LoadGame
 namespace z760 {
 extern char DAT_00f47ac4[];
 extern char DAT_00f47c40[];
@@ -106507,6 +106570,7 @@ int Owner::FUN_007618c0(Talker* talker, Topic* topic)
 }   // namespace f3m_007618c0
 
 // @f3 0x0077a770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMap<unsigned int,unsigned char>::`scalar deleting destructor'
 namespace f3m_0077a770 {
 struct MemoryManager { void FUN_0086ba60(void*); };
 extern MemoryManager DAT_01090a78;

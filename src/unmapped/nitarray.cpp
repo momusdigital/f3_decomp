@@ -466,6 +466,7 @@ struct FUN_00e87690 : S_00e87690_Base
 
 // Walks a1 and a2 entries, adjusting refcounts and calling RemoveGlobalConstant on the name for flag type 4, then clears unk3c, releases unk38 and zeros unk40.
 // @fnv 0x00e87690
+// Proposed name (inferred, high confidence): NiD3DShaderConstantMap::~NiD3DShaderConstantMap
 FUN_00e87690::~FUN_00e87690() throw()
 {
     for (unsigned int i = 0; i < a1.maxSize; i++)

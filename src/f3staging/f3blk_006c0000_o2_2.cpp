@@ -221,6 +221,7 @@ bool FUN_006d51a0_Owner::FUN_006d51a0()
 }   // namespace f3m_006d51a0
 
 // @f3 0x006d5bf0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSSaveLoadManager::BuildSaveGameList
 namespace f3m_006d5bf0 {
 
 namespace f3m_6d5bf0 {

@@ -852,6 +852,7 @@ class Mgr_e74120
 };
 
 // @f3 0x008790c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9Renderer::PerformPrecache
 class MapIteration1973
 {
   public:

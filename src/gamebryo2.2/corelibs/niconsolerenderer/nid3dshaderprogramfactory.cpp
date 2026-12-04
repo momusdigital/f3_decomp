@@ -92,6 +92,7 @@ struct FUN_00e93f30_shell
 };
 
 // @fnv 0x00e93f30
+// Proposed name (inferred, high confidence): NiD3DGeometryGroupManager::`scalar deleting destructor'
 void* __thiscall FUN_00e93f30_shell::DestroyShaderProgramFactory(unsigned int flags)
 {
     NiD3DShaderProgramFactory* self = (NiD3DShaderProgramFactory*)this;

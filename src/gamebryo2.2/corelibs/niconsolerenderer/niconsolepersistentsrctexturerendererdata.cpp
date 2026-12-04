@@ -5811,6 +5811,7 @@ struct OwnerProxy
 };
 // Creates a D3D texture and optional render target from source dimensions and format, storing the result in texture and surface.
 // @f3 0x00889fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDX9RenderedTextureData::CreateSurf
 D3DMULTISAMPLE_TYPE FUN_008827c0(int);
 
 PixelProxy* OwnerProxy::FUN_00e8fe10(TextureProxy* source, int multisample)

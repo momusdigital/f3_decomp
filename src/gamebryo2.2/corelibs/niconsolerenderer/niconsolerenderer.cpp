@@ -1132,6 +1132,7 @@ extern int DAT_010edaa4;
 extern int DAT_010edb7c;
 struct FUN_00e6eb30_shell { void* __thiscall FUN_00e6eb30(unsigned int); };
 // @fnv 0x00e6eb30
+// Proposed name (inferred, high confidence): NiTPointerMap<NiLight *,NiDX9LightManager::LightEntry *>::`scalar deleting destructor'
 void* __thiscall FUN_00e6eb30_shell::FUN_00e6eb30(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_010edb7c;
@@ -3287,6 +3288,7 @@ void* __cdecl FUN_00aa13e0(unsigned int size);
 
 // Returns the cached global pointer, creating it via a factory call and helper object when unset and InitD3D9CreateFunctions succeeds.
 // @f3 0x0086eb40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9Renderer::GetSystemDesc
 extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char* name);
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);
 extern void* g_hE6EC20Module;
@@ -8565,6 +8567,7 @@ struct ConsoleRendererShaders {
 };
 
 // @f3 0x0087a230 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9Renderer::PurgeAllD3DShaders
 void __fastcall FUN_005878f0(ShaderList* pkList);
 
 void ConsoleRendererShaders::FUN_00e75380() {
@@ -17974,6 +17977,7 @@ struct E6F310Renderer {
     E6F310Target* m_pkTarget;
 };
 // @f3 0x00874470 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9Renderer::Do_ClearBuffer
 struct FUN_00e7ce10_cls {
     unsigned char FUN_00e7ce10();
 };
@@ -31921,6 +31925,7 @@ struct LineRenderer {
     void FUN_00e70be0(LineGeometry* pkLines);
 };
 // @f3 0x00875d20 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9Renderer::Do_RenderLines
 struct LinePacketAccess : LineBufferData {
     void FUN_008890b0(unsigned int);
     void FUN_008891b0(unsigned int);
@@ -33455,6 +33460,7 @@ __forceinline void* operator new(unsigned int size, ScrAllocationTag) { return N
 
 // Locks a render target surface, copies the pixel rows into a new NiPixelData buffer, and returns it.
 // @f3 0x00874640 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9Renderer::TakeScreenShot
 extern "C" ScrDX92DBufferData* __cdecl FUN_006f3960(const NiRTTIStub*, ScrRendererData*);
 extern const char g_011f5afc_arg1[];
 

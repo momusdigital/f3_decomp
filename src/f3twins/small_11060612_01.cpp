@@ -248,6 +248,7 @@ void C_0089c170::f()
 
 struct S_008c8f30 { char pad[64]; int v; char __thiscall FUN_008d0e40(const S_008c8f30*); char __thiscall FUN_008c8f30(const S_008c8f30*); };
 
+// Proposed name (inferred, high confidence): NiFloatsExtraDataController::IsEqual
 char S_008c8f30::FUN_008c8f30(const S_008c8f30* o)
 {
     if (!FUN_008d0e40(o)) return false;

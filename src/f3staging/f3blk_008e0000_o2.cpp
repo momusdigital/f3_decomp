@@ -1789,6 +1789,7 @@ FUN_008f8530_Obj* FUN_008f8530_Obj::FUN_008f8530(float* value, unsigned int amou
 }   // namespace f3m_008f8530
 
 // @f3 0x008f9eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorldObject::IsEqual
 extern unsigned long DAT_010f3170;
 namespace f3m_008f9eb0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -2851,6 +2852,7 @@ void* Owner::FUN_008e95c0() {
 }   // namespace f3m_008e95c0
 
 // @f3 0x008f9b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorldObject::Add
 namespace f3m_008f9b20 {
 namespace task0853 {
 class Obj
@@ -2969,6 +2971,7 @@ FUN_008f8c80::~FUN_008f8c80(){FUN_008f7ef0(); --DAT_010f31c4;}
 }   // namespace f3m_008f8c80
 
 // @f3 0x008e9250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::UpdateCollisionBox
 namespace f3m_008e9250 {
 struct In_8e9250 { void FUN_00931b80(); };
 struct O_8e9250 { char pad[0x42c]; In_8e9250* p; void FUN_008e9250(); };
@@ -4092,6 +4095,7 @@ void* FUN_008f25a0_Object::FUN_008f25a0()
 }   // namespace f3m_008f25a0
 
 // @f3 0x008f76e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkShape::GetSubMaterialVarType
 namespace f3m_008f76e0 {
 struct VObj;
 
@@ -4952,6 +4956,7 @@ void OwnerB8f84d0::FUN_008f84d0(VectorB8f84d0* v) { value.add(scale,*v); }
 }   // namespace f3m_008f84d0
 
 // @f3 0x008f3a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendCollisionObject::SetStoredWorld
 namespace f3m_008f3a70 {
 namespace Task8f3a {struct Body{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int value;};struct Interface{void**methods;};struct Node;struct Object{void**methods;};struct Node{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;Object** children;unsigned short unkA4;unsigned short count;};Interface* __cdecl FUN_00424fe0(Object*);typedef Body*(__thiscall* GetBody)(Interface*);typedef Node*(__thiscall* GetNode)(Object*);void __cdecl FUN_008f3a70(Object*obj,int value){if(obj){Interface* face=FUN_00424fe0(obj);if(face){Body* body=((GetBody)face->methods[15])(face);if(body)body->value=value;}Node* node=((GetNode)obj->methods[3])(obj);if(node)for(unsigned i=0;i<node->count;++i)FUN_008f3a70(node->children[i],value);}}}
 }   // namespace f3m_008f3a70
@@ -8411,6 +8416,7 @@ void Owner::FUN_008ea300(Vec* v) {
 }   // namespace f3m_008ea300
 
 // @f3 0x008f96c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkPCollisionObject::NitohkTransform
 extern long (__stdcall *const DAT_00d9b06c)(volatile long*,long,long);
 namespace codex_8f96c0 {
 struct __declspec(align(16)) Vec4 { float x,y,z,w; };
@@ -8620,6 +8626,7 @@ void __cdecl FUN_008fa550(QObj_8fa* a0, QObj_8fa* a1)
 }   // namespace f3m_008fa550
 
 // @f3 0x008f9580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkPCollisionObject::hktoNiTransform
 namespace f3m_008f9580 {
 namespace Bounds658 {
 struct Vector { float x, y, z, w; };
@@ -10990,6 +10997,7 @@ int __cdecl FUN_008f2480(void* first,void* second,void* third) {
 }   // namespace f3m_008f2480
 
 // @f3 0x008ed050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::GetFallDistance
 namespace f3m_008ed050 {
 namespace Delta8ed050 {
 struct __declspec(align(16)) Vec4 {float x,y,z,w;};extern double DAT_00db88e8;
@@ -11872,6 +11880,7 @@ void Owner::FUN_008e94c0(const Vec3* pos, const Target* target)
 }
 
 // @f3 0x008e2af0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::UpdateDebugSkeleton
 namespace f3m_008e2af0 {
 struct Flagged_8e2af0
 {
@@ -12437,6 +12446,7 @@ void FUN_008f2150(Item* item,unsigned value){
 }   // namespace f3m_008f2150
 
 // @f3 0x008f7730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkShape::BuildDisplayFromhkGeometry
 namespace f3m_008f7730 {
 
 struct Heap8f77 { void* FUN_0086b930(unsigned int bytes); };
@@ -22278,6 +22288,7 @@ done:
 }   // namespace f3m_008e2bb0
 
 // @f3 0x008ed6f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::processConstraintsCallback
 namespace f3m_008ed6f0 {
 
 

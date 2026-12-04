@@ -6011,6 +6011,7 @@ typedef bool(__cdecl* FNVCallbackFn)(void*);
 
 // Calls slot 3 on m_p288, optionally slot 128, and on device-lost codes runs the restore callbacks or FUN_00e736b0.
 // @f3 0x00879b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDX9Renderer::LostDeviceRestore
 void __cdecl FUN_00c24b70(const char* msg);
 
 struct FUN_00e74c00_stub {
@@ -11272,6 +11273,7 @@ struct ModeItemInit
 
 // Initializes the mode map and probes the D3D device for supported render formats, depth formats, and multisample quality for windowed and fullscreen modes.
 // @f3 0x00881460 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9DeviceDesc::DisplayFormatInfo::DisplayFormatInfo
 extern int DAT_00e29b14;
 extern int DAT_010edb5c;
 FUN_00e7b260* ModeItemInit::FUN_00e7b260(S00e7b590_D3D* apD3D, int aiAdapter, D3DDEVTYPE eDeviceType,

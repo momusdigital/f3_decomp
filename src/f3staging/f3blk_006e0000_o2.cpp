@@ -1097,6 +1097,7 @@ unsigned char Owner339::FUN_006f62b0(unsigned int value) {
 }
 
 // @f3 0x006f4ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::SetActionComplete
 struct Target352 {
     virtual void Slot000() = 0;
     virtual void Slot004() = 0;
@@ -1943,6 +1944,7 @@ void Owner11::FUN_006e49d0(bool argument) {
 }
 
 // @f3 0x006f4f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetActorValue
 namespace f3m_006f4f00 {
 
 class TargetClass {
@@ -2022,6 +2024,7 @@ void Owner6e7d70::FUN_006e7d70(GlobalMgr* a2) {
 }   // namespace f3m_006e7d70
 
 // @f3 0x006e1e10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MemoryManager::SpecifyPools
 namespace f3m_006e1e10 {
 class MemoryManager
 {
@@ -3820,6 +3823,7 @@ bool Obj_006f8da0::FUN_006f8da0()
 }   // namespace f3m_006f8da0
 
 // @f3 0x006f4fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::SetActorValue
 struct AVInfo6f{char pad[0x44];unsigned int flags;};
 struct AVMax6f{char pad[0x98];int max;};
 extern AVInfo6f* DAT_01073eb8[];
@@ -4384,6 +4388,7 @@ void Actor6f::FUN_006f4fb0(int av,float value){
 }
 
 // @f3 0x006f0760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): IntSeenData::SaveGame
 struct Stream6f{void FUN_006db460(void* data,unsigned int size);};
 extern Stream6f* DAT_01079ca4;
 struct Node6f{
@@ -4406,6 +4411,7 @@ void Node6f::FUN_006f0760(bool child){
 }
 
 // @f3 0x006e16e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveGameBuffer::SaveVariableSizedValue
 extern const char DAT_00e0e4bc[];
 namespace f3m_006e16e0 {
 namespace Task0367 {
@@ -5224,6 +5230,7 @@ int __cdecl FUN_006e2640() {
 }
 
 // @f3 0x006f4f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetActorFloatValue
 namespace f3m_006f4f30 {
 class FUN_006f4f30_ManagerBase {
 public:
@@ -5545,6 +5552,7 @@ bool n6faf20::Actor::FUN_006faf20()
 }   // namespace f3m_006faf20
 
 // @f3 0x006f4c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetEditorLocation
 namespace f3m_006f4c30 {
 struct Position0503 { float x,y,z; };
 struct Rotation0503 { float x,y,z; };
@@ -7655,6 +7663,7 @@ float Owner6F4F70::FUN_006f4f70(int index,bool* found) {return member.FUN_0076af
 }   // namespace f3m_006f4f70
 
 // @f3 0x006f4d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetBaseActorValue
 namespace f3m_006f4d50 {
 namespace SmallFloor {
 struct Owner;
@@ -8486,6 +8495,7 @@ Point* Owner::FUN_006f7e40() {
 }
 
 // @f3 0x006f7820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::ShouldUseAmmo
 namespace ActorPermissionA {
 static __forceinline unsigned char Bit1(unsigned int flags){return (unsigned char)(flags>>1)&1;}
 struct Actor;
@@ -8756,6 +8766,7 @@ bool Owner::FUN_006ef080() {
 }   // namespace f3m_006ef080
 
 // @f3 0x006fad30 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Actor::DamageModActorValue
 namespace f3m_006fad30 {
 struct Owner6fad; struct Receiver6fad;
 struct OwnerTable6fad {
@@ -11475,6 +11486,7 @@ void Owner::FUN_006fd530(int arg) {
 }
 
 // @f3 0x006f05e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SeenData::LoadGame
 namespace f3m_006f05e0 {
 struct Reader6f05 { void FUN_006e0750(void*,unsigned int); };
 struct Owner6f05 {
@@ -11490,6 +11502,7 @@ void Owner6f05::FUN_006f05e0(Reader6f05* reader)
 }   // namespace f3m_006f05e0
 
 // @f3 0x006f7690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetStartingLocation
 namespace f3m_006f7690 {
 namespace SmallVectorCopy {
 struct Vector {float x,y,z;};struct Owner {
@@ -12603,6 +12616,7 @@ unsigned char Target8dc0::FUN_006f8dc0()
 }   // namespace f3m_006f8dc0
 
 // @f3 0x006f5120 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Actor::TempModActorValue
 namespace f3m_006f5120 {
 namespace change512 {
 struct Owner; struct Actor; struct Values;
@@ -14961,6 +14975,7 @@ void __cdecl FUN_006f0d30(Array* array,unsigned int index){Entry* entry=&array->
 }   // namespace f3m_006f0d30
 
 // @f3 0x006fb0c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::IsPointDeepUnderWater
 namespace f3m_006fb0c0 {
 struct Vectorb0c0 { float x; float y; float z; }; struct Ownerb0c0 { float FUN_006f5ec0(float,int); bool FUN_006fb0c0(Vectorb0c0*,int,float); };
 bool Ownerb0c0::FUN_006fb0c0(Vectorb0c0* value,int mode,float threshold) { if(FUN_006f5ec0(value->z,mode)>=threshold) return true; return false; }
@@ -16522,6 +16537,7 @@ void __cdecl FUN_006e3e00() { for(int i=0;i<4;++i) { float value=DAT_0116efe0?DA
 }   // namespace f3m_006e3e00
 
 // @f3 0x006e07a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSLoadGameBuffer::LoadString
 #include <string.h>
 namespace f3m_006e07a0 {
 namespace SmallReadString {
@@ -17299,6 +17315,7 @@ void Timer3780::FUN_006f3780() { if(total>0 && started>0) { unsigned delta=GetTi
 }   // namespace f3m_006f3780
 
 // @f3 0x006f5ec0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Actor::IsPointDeepUnderWater
 namespace f3m_006f5ec0 {
 namespace N6F5EC0 {struct Source{float FUN_004d5350();};struct Owner{
  int unknown00;
@@ -17321,6 +17338,7 @@ float N6F5EC0::Owner::FUN_006f5ec0(float value,Source* other){float result=0;flo
 }   // namespace f3m_006f5ec0
 
 // @f3 0x006f6bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetMaxCarryWeight
 namespace f3m_006f6bc0 {
 
 struct FUN_006f6bc0_Embedded {
@@ -18148,6 +18166,7 @@ unsigned N6FA000::Owner::FUN_006fa000(){if(context&&context->available)return co
 }   // namespace f3m_006fa000
 
 // @f3 0x006e9630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTCommonScrapHeapMessageQueue<BSPackedTask>::DoTryPop
 namespace f3m_006e9630 {
 namespace pop9630 {
 struct Data {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;};
@@ -18650,6 +18669,7 @@ Member member;bool FUN_006f75e0();};bool Owner::FUN_006f75e0(){if(table->Enabled
 }   // namespace f3m_006f75e0
 
 // @f3 0x006f5330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::DamageModActorValue
 namespace f3m_006f5330 {
 namespace ChangeActorValue {
 struct Values {void** methods;};struct Object {void** methods;};
@@ -19267,6 +19287,7 @@ void Owner::FUN_006f0cc0() {
 }   // namespace f3m_006f0cc0
 
 // @f3 0x006f08c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): IntSeenData::SaveGame
 namespace f3m_006f08c0 {
 namespace N6F08C0 {struct Stream{unsigned FUN_006e16c0();void FUN_006e1830(const void*,unsigned,int);void FUN_006e16e0(unsigned,unsigned);};struct Payload{unsigned unknown00,unknown04,unknown08,unknown0c,unknown10,unknown14,unknown18,unknown1c;};struct Node{int unknown00;Payload payload;unsigned char first,second;unsigned short unknown26;Node*next;void FUN_006f08c0(Stream*);};}
 void N6F08C0::Node::FUN_006f08c0(Stream*stream){unsigned count=0;unsigned mark=stream->FUN_006e16c0();for(Node*node=this;node;node=node->next){stream->FUN_006e1830(&node->first,1,0);stream->FUN_006e1830(&node->second,1,0);stream->FUN_006e1830(&node->payload,sizeof(Payload),0);++count;}stream->FUN_006e16e0(count,mark);}
@@ -21298,6 +21319,7 @@ float CacheOwner::FUN_006f7a00(){Actor* actor=reinterpret_cast<Actor*>(reinterpr
 }   // namespace f3m_006f7a00
 
 // @f3 0x006f0a00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): SeenData::IsSeenBitTrue
 namespace f3m_006f0a00 {
 namespace BitGrid{struct Owner{unsigned unk00;unsigned*Words(){return reinterpret_cast<unsigned*>(this)+1;}unsigned char FUN_006f0a00(unsigned,unsigned);};unsigned char Owner::FUN_006f0a00(unsigned x,unsigned y){unsigned index=(y<<4)+x;unsigned word=index>>5;unsigned bit=index-(word<<5);return(Words()[word]&(1u<<bit))!=0;}}
 }   // namespace f3m_006f0a00
@@ -22448,6 +22470,7 @@ void FUN_006f3800(){N6F3800::Flags*flags=N6F3800::DAT_0107a0d4;flags->fifth=true
 }   // namespace f3m_006f3800
 
 // @f3 0x006e85e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTCommonScrapHeapMessageQueue<BSPackedTask>::DoTryPush
 extern unsigned int DAT_00e27ed4;
 namespace f3m_006e85e0 {
 inline void* operator new(unsigned int,void* p){return p;}
@@ -23309,6 +23332,7 @@ void Record::FUN_006e1360(Stream* stream)
 }   // namespace f3m_006e1360
 
 // @f3 0x006e18b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSSaveGameBuffer::SaveData
 namespace f3m_006e18b0 {
 namespace a7 {
 struct Val16 {
@@ -23875,6 +23899,7 @@ void Obj::FUN_006f05a0(int unused)
 }
 
 // @f3 0x006f7940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::CheckSaveGame
 namespace f3m_006f7940 {
 namespace n6f7940 {
 struct Data { unsigned char bytes[0x1b]; };
@@ -23897,6 +23922,7 @@ void Obj::FUN_006f7940(Data* data)
 }   // namespace f3m_006f7940
 
 // @f3 0x006f6850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::HandleBlockedAttack
 extern bool DAT_0108c66c;
 namespace f3m_006f6850 {
 namespace n6f6850 {
@@ -23914,6 +23940,7 @@ void Actor::FUN_006f6850(int unused, float fraction, Ref* attacker, int unused2)
 }   // namespace f3m_006f6850
 
 // @f3 0x006f5220 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Actor::PermanentModActorValue
 namespace f3m_6f5220 {
 struct AVInfo{int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;int unk38;int unk3C;int unk40;unsigned int flags;};
 extern AVInfo* DAT_01073eb8[];
@@ -25582,6 +25609,7 @@ void Obj::FUN_006f6f90(int arg) {
 }   // namespace f3m_006f6f90
 
 // @f3 0x006f07f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): IntSeenData::LoadGame
 namespace f3m_006f07f0 {
 struct Stream6fR { void FUN_006db490(void* data, unsigned int size); };
 
@@ -25917,6 +25945,7 @@ bool Obj6f37::FUN_006f37d0() {
 }   // namespace f3m_006f37d0
 
 // @f3 0x006f05c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SeenData::SaveGame
 namespace f3m_006f05c0 {
 struct Stream6f0 { void FUN_006e1830(void* data, unsigned int size, int flags); };
 struct Obj6f0 {
@@ -28455,6 +28484,7 @@ bool Faf70Owner::FUN_006faf70() {
 }   // namespace f3m_006faf70
 
 // @f3 0x006fb050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetSneakHeight
 extern double FUN_00e127c8;
 namespace f3m_006fb050 {
 struct Ref6f4710 {
@@ -30664,6 +30694,7 @@ void f3m_006f8b40::Obj8b40::FUN_006f8b40(int a, float f, int v)
 }   // namespace f3m_006f8b40
 
 // @f3 0x006e18e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveGameBuffer::SaveVariableSizedValue
 namespace f3m_006e18e0 {
 namespace Encode18e0 { extern const char DAT_00e0e4bc[]; extern void __cdecl FUN_006cd570(const char*,...);
 struct Writer { int unk00; int unk04; int unk08; int output; void FUN_006e15f0(const void*,unsigned,int,int);
@@ -30782,6 +30813,7 @@ FUN_006ed320::~FUN_006ed320() { if(!DAT_0116eb34) DAT_0116eb34=new Manager; DAT_
 }   // namespace f3m_006ed320
 
 // @f3 0x006e0920 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSLoadGameBuffer::Load
 namespace f3m_006e0920 {
 namespace SmallReadAllocation {
 struct Stream {void FUN_006cde00(void*,unsigned);};void FUN_006cd5b0(Stream*,void*,unsigned);struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;
@@ -31926,6 +31958,7 @@ void Obj6f5::FUN_006f55d0(int arg) {
 }   // namespace f3m_006f55d0
 
 // @f3 0x006f0ee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<NiPointer<NiAVObject>,1024>::BSScrapArray<NiPointer<NiAVObject>,1024>
 namespace N6F0EE0 {
 struct Heap6f0 { int FUN_0086bcb0(); };
 extern Heap6f0 DAT_01090a78;
@@ -34224,6 +34257,7 @@ void FUN_006e4130()
 }   // namespace f3m_006e4130
 
 // @f3 0x006e3520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GarbageCollector::Add
 namespace Pack3520 {
 
 extern const char DAT_00e10ef4[];
@@ -35357,6 +35391,7 @@ void __cdecl FUN_006ef100(FUN_006ef100_Param* param) {
 }   // namespace f3m_006ef100
 
 // @f3 0x006f5c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::CalculateCachedWidth
 namespace f3m_006f5c80 {
 namespace F3_6f5c80 {
 struct Vec { float x, y, z; };
@@ -37285,6 +37320,7 @@ Child6f4b90* Obj6f4b90::FUN_006f4b90() {
 }   // namespace f3m_006f4b90
 
 // @f3 0x006ff160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::InitiateGetUpPackage
 namespace f3m_006ff160 {
 namespace f3m_006ff160 {
 
@@ -37803,6 +37839,7 @@ void Work::FUN_006f71b0() {
 }   // namespace f3m_006f71b0
 
 // @f3 0x006fac20 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Actor::PermanentModActorValue
 namespace f3m_6f5220 {
 struct Actor6fac20 : Actor {
     int FUN_006faad0(int av, int delta, Actor6fac20* source);
@@ -38903,6 +38940,7 @@ bool FUN_006e9380(bool active)
 }
 
 // @f3 0x006f2b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TaskQueueInterface::QueueHavokRemove
 #include <windows.h>
 namespace q6f2 {
 extern bool FUN_00f6e04c;
@@ -39313,6 +39351,7 @@ void C6fOwner::FUN_006f2910(int a,int b,int c) {
 }   // namespace f3m_006f2910
 
 // @f3 0x006e1c90 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSUnloadedFormBuffer::Initialize
 namespace f3m_006e1c90 {
 struct CalleeB6e1c90 {unsigned char tag; bool flag; unsigned int FUN_006d6d90();};
 struct ParamB6e1c90 {int unk00,a,unk08,b,unk10,unk14; unsigned char unk18,unk19,unk1a; CalleeB6e1c90 callee;};
@@ -41302,6 +41341,7 @@ void Owner::FUN_006f0c30(){data->semaphore.Wait();}
 }   // namespace f3m_006f0c30
 
 // @f3 0x006e4ac0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Main::LoadPluginsFromFile
 #include <stdio.h>
 #include <string.h>
 namespace q6e4ac0 {
@@ -42743,6 +42783,7 @@ void __cdecl FUN_006e3e60(ScaleObj* pObj) {
 }
 
 // @f3 0x006e28b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Calendar::Update
 namespace f3m_006e28b0 {
 class GlobalVar { public: char pad[0x24]; float value; };
 unsigned short FUN_004750c0(int month);
@@ -43313,6 +43354,7 @@ float __cdecl FUN_006e4080(Context* context) {
 }   // namespace f3m_006e4080
 
 // @f3 0x006f2ea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TaskQueueInterface::QueueAttachWeapon
 namespace f3m_006f2ea0 {
 namespace f3m_006f2ea0 {
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
@@ -44352,6 +44394,7 @@ unsigned int Owner::FUN_006fa090() {
 }   // namespace f3m_006fa090
 
 // @f3 0x006e35e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GarbageCollector::Add
 namespace N6E35E0 {
 extern long (__stdcall* DAT_00d9b06c)(long volatile*,long,long);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -47747,6 +47790,7 @@ void Owner_d400::FUN_006ed400() {
 }
 
 // @f3 0x006f9d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::IsInvulnerable
 namespace f3m_006f9d30 {
 struct VObj {
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual bool v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual bool v104(int); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual bool v135();
@@ -47782,6 +47826,7 @@ bool Obj_006f9d30::FUN_006f9d30()
 }   // namespace f3m_006f9d30
 
 // @f3 0x006e2080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MemoryManager::ProcessMemoryProblem
 namespace n6e2080 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 struct Main { int m0, m4, m8, mc; unsigned long threadId; };
@@ -47860,6 +47905,7 @@ int __stdcall FUN_006e2080(int unused, int step, bool* done)
 }
 
 // @f3 0x006fd240 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Actor::DamageHealthAndFatigue
 namespace n6fd240 {
 struct Actor;
 struct Res { void FUN_007986a0(); };
@@ -48988,6 +49034,7 @@ Buffer* Owner::FUN_006e0960(void* form){
 }   // namespace f3m_006e0960
 
 // @f3 0x006f5d80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::CalculateCachedForwardLength
 namespace f3m_006f5d80 {
 
 struct FUN_006f5d80_Point {
@@ -50304,6 +50351,7 @@ bool Self6e::FUN_006e4510() {
 }
 
 // @f3 0x006e33e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GarbageCollector::Add
 namespace Retire466
 {
 struct Lock
@@ -50451,6 +50499,7 @@ unlock:
 }
 
 // @f3 0x006e3c00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GarbageCollector::Add
 namespace f3m_006e3c00 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
 struct Obj {
@@ -50718,7 +50767,6 @@ void __cdecl FUN_006e3640()
 }
 
 // @f3 0x006fd3d0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): TESHavokUtilities::AddVelocity
 namespace f3m_006fd3d0 {
 
 struct S_00a592c0_Matrix3 {
@@ -54237,6 +54285,7 @@ void Actor::FUN_006ff2a0()
 }  // namespace f3_6ff2a0
 
 // @f3 0x006f4db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetBaseActorFloatValue
 namespace f3m_006f4db0 {
 struct AVInfo { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; unsigned int flags; };
 extern AVInfo* DAT_01073eb8[];
@@ -54572,6 +54621,7 @@ float Actor::FUN_006f4db0(int av) {
 }
 
 // @f3 0x006e32a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GarbageCollector::Add
 namespace f3m_006e32a0 {
 extern const char DAT_00e10ea8[];
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(
@@ -55415,6 +55465,7 @@ float f3m_006fd7f0::Actor::FUN_006fd7f0()
 }   // namespace f3m_006fd7f0
 
 // @f3 0x006e80e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Main_InitPlayerStart
 namespace n6e80e0 {
 extern __declspec(thread) int g_tls[];
 struct TlsGuard {
@@ -55670,6 +55721,7 @@ void __cdecl FUN_006e80e0(Point3 pos)
 }
 
 // @f3 0x006e2e40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTArray<NiPointer<NiAVObject> >::RemoveAt
 namespace f3m_006e2e40 {
 namespace n6e2e40 {
 typedef NiPointer<NiRefObject> Ptr;
@@ -57029,6 +57081,7 @@ unsigned short Actor::FUN_006fcb20(int kind, int target, bool direct, Obj* obj)
 }
 
 // @f3 0x006f0930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): IntSeenData::LoadGame
 namespace f3m_006f0930 {
 struct Heap { void* FUN_0086b930(unsigned int size); };
 extern Heap DAT_01090a78;
@@ -58268,6 +58321,7 @@ float C6ef430::FUN_006ef430()
 }
 
 // @f3 0x006fe160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::HitMe
 namespace f3m_006fe160 {
 struct Point6fe160
 {
@@ -59414,6 +59468,7 @@ unsigned int Owner6fb::FUN_006fb0f0(unsigned int flags, float range, int unused)
 }
 
 // @f3 0x006e3ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GarbageCollector::Add
 namespace f3m_006e3ce0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
 struct Obj {
@@ -60652,6 +60707,7 @@ ref88.clear();ref8c.clear();ref94.clear();ref98.clear();refa0.clear();
 }
 
 // @f3 0x006fe650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetWeaponPosition
 namespace w3_6fe650 {
 struct Pt3 { float x, y, z; Pt3() {} Pt3(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Mat3 { float m[9]; };
@@ -73116,6 +73172,7 @@ void* SceneUpdater::FUN_006e5bd0()
 }
 
 // @f3 0x006f8060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::EndDialogue
 namespace f6f8060 {
 struct S6f8060_Actor;
 struct S6f8060_Pkg { int unk000; int unk004; int unk008; };
@@ -74478,6 +74535,7 @@ int FUN_006e5520(const char* a0, const char* a1, unsigned int a2)
 }   // namespace f3m_006e5520
 
 // @f3 0x006ffc60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::ReloadWeapon
 namespace a6ffc60 {
 struct Form;
 struct Entry;
@@ -74974,6 +75032,7 @@ void Record::FUN_006e1a20(Stream* stream)
 }
 
 // @f3 0x006f8530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::SetUpTalkingActivatorActor
 namespace f3m_006f8530 {
 // Model of FUN_006f8530 (102 bytes), second revision ✓✓ v1 measured 106 vs 102 / 33 lines, and its one structural mistake is visible in the register roles: I introduced a SEPARATE result variable, so VC8 kept
 // my parameter in ESI and my result in EDI ✗✗→✓✓ ORIG does the opposite - ESI serves BOTH as parameter one AND as the settled result ('mov esi,[eax+0Ch]' then 'mov esi,eax' and finally 'push esi ; mov
@@ -75802,6 +75861,7 @@ struct Owner{unsigned char* data;void FUN_006e1980(Stream*,int,unsigned);};void 
 }   // namespace f3m_006e1980
 
 // @f3 0x006fed80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::SetHavokWeapon
 namespace f3m_006fed80 {
 
 struct S6fed80_Node;
@@ -77980,6 +78040,7 @@ float Full::FUN_006f7aa0()
 }
 
 // @f3 0x006fb200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::CalculateRunSpeed
 namespace f3m_006fb200 {
 namespace c4_006fb200 {
 
@@ -79267,6 +79328,7 @@ void Owner::FUN_006f6890(){Source* p=source;Data* d=p?p->get():0;Setting* s=0;tr
 }   // namespace f3m_006f6890
 
 // @f3 0x006fe810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::UpdateInDialogue
 #include <math.h>
 #include <string.h>
 
@@ -80228,6 +80290,7 @@ unsigned int __stdcall FUN_006e4030(int unused) {
 }   // namespace f3m_006e4030
 
 // @f3 0x006f62e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::RemoveWornItem
 namespace current6f62 {
 struct Owner;
 struct Manager { bool FUN_00481490(bool*, void*, void*, Owner*, void*, void*, void*); };
@@ -86461,6 +86524,7 @@ void Cls::FUN_006fb820()
 }
 
 // @f3 0x006fdb80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::VoiceSoundFunction
 // Port of the New Vegas twin Character::PlaySoundOnObject (fvndecomp src/fallout/ai/character.cpp:1250,
 // New Vegas 0x008a1bd0) into Fallout 3 offsets: GetID() getter at every use, named local for the voice form.
 
@@ -87948,6 +88012,7 @@ void Owner::FUN_006fc210(S* s) {
 }
 
 // @f3 0x006f1300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TaskQueueInterface::TaskUnpackFunc
 namespace f3m_006f1300 {
 
 struct NiColor { float r, g, b; };
@@ -89607,6 +89672,7 @@ void Owner::FUN_006e8340(bool reset)
 }
 
 // @f3 0x006e8590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTCommonMessageQueue<ActorPathingMessage>::TryPush
 namespace f3m_006e8590 {
 // FUN_006e8590 (66 bytes): try-lock wrapper. If the spin lock at +0x04 is free, take it, call virtual
 // slot 0x14 with pbResult, release the lock and return its result; if the lock is held, return false.

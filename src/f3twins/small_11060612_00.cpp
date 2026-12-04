@@ -881,6 +881,7 @@ __declspec(noinline) void FUN_008ccbf0()
     FUN_008cd460();
 }
 
+// Proposed name (inferred, high confidence): NiBoolTimelineInterpolator::RegisterStreamables
 __declspec(noinline) void FUN_008ccc00()
 {
     FUN_008b6740();

@@ -771,6 +771,7 @@ int FUN_00878e30_Renderer::FUN_00878e30(unsigned int uiWidth, unsigned int uiHei
 }
 
 // @f3 0x0087f0c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderDeclaration::Pack_LongToShort
 namespace f3m_0087f0c0 {
 namespace fo3_0087f0c0 {
 struct StreamCopyInfo {
@@ -1336,6 +1337,7 @@ unsigned int __cdecl FUN_0087f5e0(QStream* stream)
 }   // namespace f3m_0087f5e0
 
 // @f3 0x008665c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiShaderConstantMap::AddPredefinedEntry
 namespace f3m_008665c0 {
 int __stdcall FUN_008665c0(int a, int b, int c, int d) { return 0x30; }
 }   // namespace f3m_008665c0
@@ -1357,6 +1359,7 @@ void* H86ba50::FUN_0086ba50(unsigned int a, int b, int c, int d) { return FUN_00
 }   // namespace f3m_0086ba50
 
 // @f3 0x0086d3c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MemoryHeap::Allocate
 namespace f3m_0086d3c0 {
 struct H86d3c0 { void FUN_0086e220(void* p); void FUN_0086d3c0(void* a, int b); };
 void H86d3c0::FUN_0086d3c0(void* a, int b) { FUN_0086e220(a); }
@@ -1504,11 +1507,13 @@ O86c440* O86c440::FUN_0086c440() { a0 = 1; a4 = 0; a9c8 = 0x271; return this; }
 }   // namespace f3m_0086c440
 
 // @f3 0x00873b50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiAdditionalGeometryData::NiAGDDataBlock::AllocateBuffer
 namespace f3m_00873b50 {
 namespace f3m_00873b50 { struct Heap { void* FUN_0086b930(unsigned int n); }; extern Heap DAT_01090a78; void* __stdcall FUN_00873b50(unsigned int n) { if (n) return DAT_01090a78.FUN_0086b930(n); return 0; } }
 }   // namespace f3m_00873b50
 
 // @f3 0x0086c4b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): MersenneTwister::GetRandomUInt
 namespace f3m_0086c4b0 {
 namespace batch14_01 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();extern unsigned DAT_00f754d4[2];
@@ -1614,12 +1619,14 @@ void O86c3a0::FUN_0086c3a0() { if (cnt++ == 0) { unsigned long t = f3m_0086c3a0:
 }   // namespace f3m_0086c3a0
 
 // @f3 0x0086d090 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ZeroOverheadHeap::OutputBucketInfo
 namespace f3m_0086d090 {
 struct O86d090 { virtual void v0(); virtual void v1(); virtual int Read(int* out, int n); };
 int __stdcall FUN_0086d090(O86d090* p) { if (!p) return 0; int v = 0; return p->Read(&v, 4); }
 }   // namespace f3m_0086d090
 
 // @f3 0x0086d0c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ZeroOverheadHeap::OutputBlockInfo
 namespace f3m_0086d0c0 {
 struct O86d0c0 { virtual void v0(); virtual void v1(); virtual int Read(int* out, int n); };
 int __stdcall FUN_0086d0c0(O86d0c0* p, int unused) { if (!p) return 0; int v = 0; return p->Read(&v, 4); }
@@ -1859,6 +1866,7 @@ unsigned int FUN_0087f7a0(FUN_0087f7a0_Info* pkInfo)
 }   // namespace f3m_0087f7a0
 
 // @f3 0x0087d880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderDeclaration::Pack_UnsignedByteToFloat
 namespace f3m_0087d880 {
 namespace task0679 {
 void* __cdecl FUN_00c00610(void* dest, int value, unsigned int count);
@@ -4731,6 +4739,7 @@ void Reservation::FUN_0086d630() {
 }   // namespace f3m_0086d630
 
 // @f3 0x0086d530 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): MemoryHeap::CommitRange
 namespace f3m_0086d530 {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*,unsigned int,unsigned long,unsigned long);
 namespace task1093 {
@@ -5452,6 +5461,7 @@ void FUN_0086cb00_Obj::FUN_0086cb00(unsigned int size) {
 }   // namespace f3m_0086cb00
 
 // @f3 0x0086dc20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AbstractHeap::`scalar deleting destructor'
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 namespace task1298 {
 struct Heap { void FUN_0086ba60(void*); };
@@ -5899,6 +5909,7 @@ void* allocation;int unk34;int unk38;int unk3c;int unk40;char buffer[0x2000];cha
 }   // namespace f3m_0086da70
 
 // @f3 0x0086b930 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): MemoryManager::Allocate
 namespace f3m_0086b930 {
 
 
@@ -6240,6 +6251,7 @@ void* CacheAllocateFast::Cache::FUN_0086c840(unsigned int* bytes)
 }   // namespace f3m_0086c840
 
 // @f3 0x0086b610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBackToFrontAccumulator::RegisterObjectArray
 namespace f3m_0086b610 {
 struct PoolLock { volatile int owner; };
 extern PoolLock DAT_0106e5a0;
@@ -6635,6 +6647,7 @@ void* Pool::FUN_0086d7d0()
 }   // namespace f3m_0086d7d0
 
 // @f3 0x0087a310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDX9Renderer::~NiDX9Renderer
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 
 struct ZItem;
@@ -8504,6 +8517,7 @@ void Object::FUN_0086b120()
 }   // namespace f3m_0086b120
 
 // @f3 0x0086c3e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSCoreMessage::BSCoreMessage
 extern char DAT_00e27ebc;
 namespace f3m_0086c3e0 {
 struct X86c3e0 { void* vptr; void*& FUN_0086c3e0(); };
@@ -8552,6 +8566,7 @@ int __stdcall FUN_0086c400(unsigned int, unsigned int, unsigned int, unsigned in
 }   // namespace f3m_0086c400
 
 // @f3 0x0086d3f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MemoryHeap::GetHeapStats
 namespace f3m_0086d3f0 {
 namespace fn_0086d3f0 {
 struct MemoryHeap {

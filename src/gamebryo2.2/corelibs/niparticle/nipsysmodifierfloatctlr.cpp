@@ -35,6 +35,7 @@ struct FUN_00a3a710_shell
 };
 
 // @fnv 0x00a3a710
+// Proposed name (inferred, medium confidence): NiFloatInterpController::InterpolatorIsCorrectType
 void __thiscall FUN_00a3a710_shell::CallVirtualMethodAtOffsetA8(void* pObject, void* pUnused)
 {
     typedef void(__thiscall * fp)(void*);

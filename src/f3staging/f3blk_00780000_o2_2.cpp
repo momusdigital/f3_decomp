@@ -114,6 +114,7 @@ void __thiscall FUN_00794c40_Obj::FUN_00794c40(int value)
 }   // namespace f3m_00794c40
 
 // @f3 0x0078c970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ProcessLists::SortActorsCloseToPlayer
 namespace f3m_0078c970 {
 
 

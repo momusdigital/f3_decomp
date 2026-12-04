@@ -3618,6 +3618,7 @@ void Cls_007d8880::FUN_007d8880()
 }   // namespace f3m_007d8880
 
 // @f3 0x007c2750 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): GrenadeProjectile::IsProximityTriggered
 namespace f3m_007c2750 {
 struct Data7c2750 { char pad00[0x60]; unsigned int flags; char pad64[0x18]; float value; };
 struct Obj7c2750 {
@@ -5121,6 +5122,7 @@ void Procedure::FUN_007d26e0(LoadBuffer* buffer) {
 }   // namespace f3m_007d26e0
 
 // @f3 0x007c1090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FlameProjectile::FlameProjectile
 namespace f3m_007c1090 {
 namespace n7c1090 {
 struct A { virtual void a0(); unsigned char flags; char pad[0x13]; };
@@ -7882,6 +7884,7 @@ void __cdecl FUN_007c4300(int a1, int a2, int a3, int a4, unsigned char a5, int 
 }   // namespace f3m_007c4300
 
 // @f3 0x007c7fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::SetProjectileOrientation
 namespace f3m_007c7fd0 {
 namespace task0929 {
 struct ST_00a59400
@@ -8339,6 +8342,7 @@ void Object::FUN_007d9ef0(Buffer* b){FUN_007ab5a0(b);b->FUN_006e1830(&field10,4,
 }   // namespace f3m_007d9ef0
 
 // @f3 0x007c89a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::Move
 namespace f3m_007c89a0 {
 namespace f3m_007c89a0 {
 
@@ -8883,6 +8887,7 @@ void Procedure::FUN_007dd710(Buffer* b) {
 }   // namespace f3m_007dd710
 
 // @f3 0x007c63d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MissileProjectile::Initialize3D
 namespace f3m_007c63d0 {
 namespace n7c63d0 {
 struct Ref {
@@ -12377,6 +12382,7 @@ FUN_007c3640::FUN_007c3640(){unk20=0;}
 }   // namespace f3m_007c3640
 
 // @f3 0x007c9cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::FindBlastNodes
 namespace f3m_007c9cd0 {
 struct RTTI_9cd0 {
     const char* name;
@@ -13943,6 +13949,7 @@ void Owner::FUN_007da850(){Related*related=parent->related;if(state==1||state==2
 }   // namespace f3m_007da850
 
 // @f3 0x007c7870 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Projectile::CombatHit
 namespace f3m_007c7870 {
 namespace Dispatch398{struct Owner;struct Actor{
 virtual void v000();
@@ -14608,6 +14615,7 @@ void Owner::FUN_007d31c0(int index,int unused){if(index!=255&&current){Manager* 
 }   // namespace f3m_007d31c0
 
 // @f3 0x007c9720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::FinishLoadGame
 namespace f3m_007c9720 {
 namespace versioned_list_load {
 struct Buffer {virtual unsigned char Version();};
@@ -14679,6 +14687,7 @@ FUN_007d1800::FUN_007d1800(Ref* r,void* b){ref=r;bound=b;value=0;if(ref)ref->FUN
 }   // namespace f3m_007d1800
 
 // @f3 0x007cb510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::CheckRefDeleted
 namespace f3m_007cb510 {
 struct QRefCnt7cb {
     virtual void vr00();
@@ -18856,6 +18865,7 @@ Proc* __cdecl FUN_007c74a0(Form* f, Ref* r, int c, int d)
 }
 
 // @f3 0x007ce6e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::ProcessImpacts
 struct IPVec3 { float x; float y; float z; };
 
 struct IPStateData {
@@ -26398,6 +26408,7 @@ bool Mover::FUN_007c78e0(Actor* a, Faction* f, int item)
 }   // namespace f3m_007c78e0
 
 // @f3 0x007c91a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::AttachLight
 namespace f3m_007c91a0 {
 namespace q7c91a0 {
 struct Ref;
@@ -28795,6 +28806,7 @@ using namespace NS7da970;
 }   // namespace f3m_007da970
 
 // @f3 0x007c32d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HitData::InitializeExplosionData
 namespace f3m_007c32d0 {
 namespace ns_7c32d0 {
 struct Leaf
@@ -29355,6 +29367,7 @@ void __fastcall FUN_007c6960(F3Target_7c6960* pThis, int iUnused)
 }   // namespace f3m_007c6960
 
 // @f3 0x007c44c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MissileProjectile::MissileProjectile
 namespace f3m_007c44c0 {
 namespace f3m_007c44c0 {
 struct Point {unsigned x,y,z;};
@@ -31426,6 +31439,7 @@ void Task::FUN_007d45b0()
 }   // namespace f3m_007d45b0
 
 // @f3 0x007c10d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FlameProjectile::FlameProjectile
 namespace f3m_007c10d0 {
 namespace f3m_007c10d0 {
 struct Params7c10d0 { int a, b, c; };
@@ -36117,6 +36131,7 @@ void Proc::FUN_007d2750()
 }
 
 // @f3 0x007c4610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MissileProjectile::~MissileProjectile
 namespace a404_7c4610 {
 class Proc;
 class FUN_007c4610;
@@ -36817,6 +36832,7 @@ void Proc::FUN_007defe0(bool arg)
 }
 
 // @f3 0x007c8e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::CheckExplosionProximity
 namespace a414_7c8e70 {
 
 struct V
@@ -37079,6 +37095,7 @@ bool Actor::FUN_007c8e70()
 }
 
 // @f3 0x007c2fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HitData::DetermineOutcome
 namespace n7c2fa0 {
 struct Setting { float* FUN_00401eb0(); };
 struct Weapon { char pad[0xf4]; unsigned char skill; };
@@ -38902,6 +38919,7 @@ void Procedure::FUN_007d3200()
 }   // namespace f3m_007d3200
 
 // @f3 0x007c2990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HitData::ReduceDamage
 namespace a413_7c2990 {
 
 struct Setting { float* FUN_00401eb0(); };
@@ -42786,6 +42804,7 @@ void Procedure::FUN_007d4730() {
 }
 
 // @f3 0x007c4fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MissileProjectile::ProcessStick
 extern const float DAT_00f5f5f8;
 
 namespace f3_7c5260 {

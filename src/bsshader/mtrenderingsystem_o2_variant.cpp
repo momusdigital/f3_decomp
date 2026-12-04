@@ -524,6 +524,7 @@ struct ThreadOwner
                       unsigned int stackSize);
 };
 // @f3 0x00724220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AILinearTaskThreadManager::AddThread
 namespace Task1449 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
 extern Heap DAT_01090a78;

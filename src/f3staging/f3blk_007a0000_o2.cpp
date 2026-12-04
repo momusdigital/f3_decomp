@@ -11,6 +11,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x007b9440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::GetProjectedPointForTarget
 struct Vector7b { float x; float y; float z; };
 extern const float DAT_0108cba8;
 struct VectorSettings7b {
@@ -65,6 +66,7 @@ extern "C" Vector7b* __cdecl FUN_007b9440(Vector7b* out, int mode, Vector7b firs
 }
 
 // @f3 0x007bc2f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Explosion::Explosion
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
 
@@ -3739,6 +3741,7 @@ void Obj::FUN_007a8360(int unused, int key)
 }   // namespace f3m_007a8360
 
 // @f3 0x007a7290 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTMapBase<DFALL<NiTMapItem<Actor *,__int64> >,Actor *,__int64>::SetAt
 namespace f3m_007a7290 {
 namespace n7a7290 {
 struct Val { int a, b; };
@@ -4221,6 +4224,7 @@ void Obj7ace80::FUN_007ace80(void* item, int type)
 }
 
 // @f3 0x007bcf90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Explosion::CheckRefDeleted
 namespace f3m_007bcf90 {
 namespace n7bcf90 {
 struct Entry { void* target; short s4; bool done; };
@@ -4253,6 +4257,7 @@ void Obj7bcf90::FUN_007bcf90(void* x)
 }   // namespace f3m_007bcf90
 
 // @f3 0x007abd50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingCoverLocation::PathingCoverLocation
 namespace f3m_007abd50 {
 namespace task0786 {
 struct Vector { float x,y,z; };
@@ -5769,6 +5774,7 @@ void O_7a9d30::FUN_007a9d30(int a, int b) { arr[a] = b; p->v = a; }
 }   // namespace f3m_007a9d30
 
 // @f3 0x007ab5a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedure::SaveGame
 namespace f3m_007ab5a0 {
 struct Sub_7ab5a0 { int u; };
 struct X_7ab5a0 { void FUN_006e1830(Sub_7ab5a0* s, int n, int z); };
@@ -6979,6 +6985,7 @@ void O_7ab940::FUN_007ab940(const V3_7ab940* p, int w) { v = *p; ac = w; a10 = 0
 }   // namespace f3m_007ab940
 
 // @f3 0x007b0d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::CheckMovement
 namespace f3m_007b0d40 {
 namespace n7b0d40 {
 struct Vec3 { float x, y, z; };
@@ -7716,6 +7723,7 @@ bool CombatGroup::FUN_007a5120(CombatActor* actor)
 }   // namespace f3m_007a5120
 
 // @f3 0x007b0e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::ClearSecondaryCoverLocation
 namespace f3m_007b0e00 {
 extern "C" void _ReadWriteBarrier(void);
 
@@ -11657,6 +11665,7 @@ Vec position;};float __cdecl FUN_007b7eb0(Object*,int,int);Vec __cdecl FUN_007b8
 }   // namespace f3m_007b8030
 
 // @f3 0x007baf20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::CheckProjectileArc
 namespace f3m_007baf20 {
 namespace workerB7baf20 {
 struct Vec {float x,y,z;};
@@ -11681,6 +11690,7 @@ unsigned char Owner::FUN_007a1d60(Form* target){return Find(target)!=0;}
 }   // namespace f3m_007a1d60
 
 // @f3 0x007ad810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::IsLocationUnreachable
 namespace f3m_007ad810 {
 extern const float FUN_00e02248;
 extern float DAT_0108cba0;
@@ -11928,6 +11938,7 @@ namespace Shutdown7a91 { extern void __cdecl FUN_00796470(); extern void __cdecl
 }   // namespace f3m_007a91b0
 
 // @f3 0x007bc2a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Explosion::SetActorCause
 namespace f3m_007bc2a0 {
 namespace setter2a0 {struct Ref {
 int unk00;
@@ -16985,6 +16996,7 @@ bool CombatGroup3db0::FUN_007a3db0(Actor3db0* actor)
 }
 
 // @f3 0x007bc5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Explosion::SpawnExplosion
 namespace f3m_007bc5b0 {
 struct Heap5b0 {
     void* FUN_0086b930(unsigned int a_uiSize);
@@ -18650,6 +18662,7 @@ void Owner::FUN_007ad0d0(ReferenceOrRange input,unsigned char kind,float a,float
 }
 
 // @f3 0x007b3110 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): CombatState::SetSecondaryCoverLocation
 extern Allocator7b DAT_01090a78;
 namespace f3m_007b3110 {
 struct FUN_007b3110_Node {
@@ -19810,6 +19823,7 @@ void DebugTextFlags::FUN_007bb120(char* pBuffer, unsigned int size, int type)
 }
 
 // @f3 0x007bac40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::CheckProjectileArc
 extern float DAT_00f5f58c;
 extern float DAT_00f5f4b4;
 namespace f3m_007bac40 {
@@ -20139,6 +20153,7 @@ Projection State::FUN_007b6300(ActorInput* actor)
 }   // namespace f3m_007b6300
 
 // @f3 0x007bcff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Explosion::ApplyForces
 namespace f3m_007bcff0 {
 
 namespace N7bcff0
@@ -24572,6 +24587,7 @@ void Owner::FUN_007bdcd0()
 }
 
 // @f3 0x007b9e10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::GetProjectedPointForTarget
 namespace n7b9e10 {
 struct Combat { int FUN_007995b0(); };
 struct ActorA { virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c(); virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac(); virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc(); virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc(); virtual void vd0(); virtual void vd4(); virtual void vd8(); virtual void vdc(); virtual void ve0(); virtual void ve4(); virtual void ve8(); virtual void vec(); virtual void vf0(); virtual void vf4(); virtual void vf8(); virtual void vfc(); virtual bool vf100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23c(); virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254(); virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c(); virtual void v270(); virtual void v274(); virtual void v278(); virtual void v27c(); virtual void v280(); virtual void v284(); virtual void v288(); virtual void v28c(); virtual void v290(); virtual void v294(); virtual void v298(); virtual void v29c(); virtual void v2a0(); virtual void v2a4(); virtual void v2a8(); virtual void v2ac(); virtual void v2b0(); virtual void v2b4(); virtual void v2b8(); virtual void v2bc(); virtual void v2c0(); virtual void v2c4(); virtual void v2c8(); virtual void v2cc(); virtual void v2d0(); virtual void v2d4(); virtual void v2d8(); virtual void v2dc(); virtual void v2e0(); virtual void v2e4(); virtual void v2e8(); virtual void v2ec(); virtual void v2f0(); virtual void v2f4(); virtual void v2f8(); virtual void v2fc(); virtual void v300(); virtual void v304(); virtual void v308(); virtual void v30c(); virtual void v310(); virtual void v314(); virtual void v318(); virtual void v31c(); virtual void v320(); virtual void v324(); virtual void v328(); virtual void v32c(); virtual void v330(); virtual void v334(); virtual void v338(); virtual void v33c(); virtual void v340(); virtual void v344(); virtual void v348(); virtual void v34c(); virtual void v350(); virtual void v354(); virtual void v358(); virtual void v35c(); virtual void v360(); virtual void v364(); virtual void v368(); virtual void v36c(); virtual void v370(); virtual void v374(); virtual void v378(); virtual void v37c(); virtual void v380(); virtual void v384(); virtual void v388(); virtual void v38c(); virtual void v390(); virtual void v394(); virtual void v398(); virtual void v39c(); virtual void v3a0(); virtual void v3a4(); virtual void v3a8(); virtual void v3ac(); virtual void v3b0(); virtual void v3b4(); virtual void v3b8(); virtual void v3bc(); virtual void v3c0(); virtual void v3c4(); virtual void v3c8(); virtual void v3cc(); virtual void v3d0(); virtual void v3d4(); virtual void v3d8(); virtual void v3dc(); virtual void v3e0(); virtual void v3e4(); virtual void v3e8(); virtual void v3ec(); virtual void v3f0(); virtual void v3f4(); virtual void v3f8(); virtual void v3fc(); virtual void v400(); virtual void v404(); virtual void v408(); virtual void v40c(); virtual void v410(); virtual void v414(); virtual void v418(); virtual Combat* vf41c(); };
@@ -24845,6 +24861,7 @@ void Owner::FUN_007b0e80(PtrArray* out)
 }
 
 // @f3 0x007b7890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::IsTargetWithinStrikeAngle
 #include <math.h>
 namespace f3m_007b7890 {
 struct NiPoint3 {
@@ -26629,6 +26646,7 @@ void Outer::FUN_007bbf60(float* v)
 }   // namespace f3m_007bbf60
 
 // @f3 0x007b8200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::GetProjectedPointForTarget
 #include <math.h>
 extern int DAT_00f606d8;
 namespace f3m_007b8200 {
@@ -28248,6 +28266,7 @@ void Owner::FUN_007a7a50(Save* s)
 }   // namespace f3m_007a7a50
 
 // @f3 0x007b80e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::GetAngleToProjectedPoint
 #include <math.h>
 extern const float DAT_00f70590;
 namespace f3m_007b80e0 {
@@ -33726,6 +33745,7 @@ float __cdecl FUN_007b8ef0(FUN_007b8ef0_Owner* object, Vector7b delta, float spe
 }   // namespace f3m_007b8ef0
 
 // @f3 0x007b9d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::GetAngleToProjectedPoint
 #include <string.h>
 namespace f3m_007b9d70 {
 
@@ -35480,6 +35500,7 @@ FUN_007a3a90::~FUN_007a3a90()
 }
 
 // @f3 0x007b92a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::GetAngleToProjectedPoint
 #include <math.h>
 extern const float DAT_00f70598;
 namespace f3m_007b92a0 {
@@ -36844,6 +36865,7 @@ float Group::FUN_007a09d0(Actor* target)
 }   // namespace f3m_007a09d0
 
 // @f3 0x007b9f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::GetProjectedPointForTarget
 namespace Small512 {
 struct Vector {float x,y,z;};
 struct Settings;
@@ -36853,6 +36875,7 @@ Vector* __cdecl FUN_007b9f90(Vector* out,int mode,const Vector* first,Vector* di
 }
 
 // @f3 0x007b30a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): CombatState::SetCoverLocation
 namespace f3m_007b30a0 {
 
 extern struct Heap7B3 {                              
@@ -36913,6 +36936,7 @@ void Owner7B3::FUN_007b30a0(Extra7B3* value){
 }
 
 // @f3 0x007b0d80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::ClearCoverLocation
 namespace ns_7b0d80 {
 struct MemoryManager { void FUN_0086ba60(void*); };
 extern MemoryManager DAT_01090a78;
@@ -37748,6 +37772,7 @@ Entry* Owner::FUN_007bd130(void* wanted,unsigned char first,unsigned char second
 }
 
 // @f3 0x007bbba0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Explosion::GetDamage
 extern double DAT_00dc8028;
 extern float DAT_00f5fbc8;
 extern float DAT_00f5fbbc;
@@ -39045,6 +39070,7 @@ bool Explosion::FUN_007bbd40()
 }
 
 // @f3 0x007bd3e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkAlgorithm::quickSortRecursive<hkpRootCdPoint,hkAlgorithm::less<hkpRootCdPoint> >
 namespace f3m_007bd3e0 {
 // Recursive quicksort of 64-byte root contact records, ordered by the contact distance
 // (the w component of the separating normal). FO3 counterpart of FNV 0x009b2ed0.
@@ -39603,6 +39629,7 @@ bool AllyPlanner::FUN_007b02f0(AllyRequest* request, int)
 }   // namespace f3m_007b02f0
 
 // @f3 0x007bc740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Explosion::PushRigidBody
 namespace f3m_007bc740 {
 
 namespace f3m_007bc740 {
@@ -41849,6 +41876,7 @@ void __cdecl FUN_007b9530(S7b9530_Controller* c, S7b9530_Weapon* w, float& nearR
 }   // namespace f3m_007b9530
 
 // @f3 0x007ae4a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::CheckMovement
 extern const float DAT_00db38b8;
 namespace f3m_007ae4a0 {
 struct Vec7ae {

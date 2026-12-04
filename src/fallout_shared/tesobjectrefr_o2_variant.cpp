@@ -3426,6 +3426,7 @@ struct ActionOwnerC9d590
 };
 
 // @f3 0x008f8280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkAction::Remove
 namespace Task1423 {
 
 struct Collider { bool FUN_008d8f60(void*); };
@@ -4207,6 +4208,7 @@ struct LoadObject
 };
 void SwapHavokObjectEndian(LoadedData* pkData, void* pkClass, void** ppkArrayData);
 // @f3 0x008f9cf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorldObject::LoadBinary
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
@@ -4687,6 +4689,7 @@ struct Obj86060
     void FUN_00c86060(Stream86060&);
 };
 // @f3 0x008f9de0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorldObject::SaveBinary
 struct FreeAllocStubF5
 {
     void FUN_008f6d90(void* p, unsigned int size, int tag);

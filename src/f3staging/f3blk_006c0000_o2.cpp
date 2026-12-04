@@ -1055,6 +1055,7 @@ void __thiscall Obj6d42a0::FUN_006d42a0(char* param_2, unsigned int param_3) {
 }   // namespace f3m_006d42a0
 
 // @f3 0x006d6830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadReferencesMap::~BGSSaveLoadReferencesMap
 namespace f3m_006d6830 {
 namespace f3_006d6830 {
 struct FUN_006d65a0 { int unk00, unk04, unk08, unk0c; ~FUN_006d65a0(); };
@@ -7723,6 +7724,7 @@ void FUN_006d80e0(const char* path)
 }   // namespace f3m_006d80e0
 
 // @f3 0x006ddfe0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESSaveLoadGame::BuildSaveGameList
 namespace f3m_006ddfe0 {
 extern "C" {
 __declspec(dllimport) char* __stdcall lstrcpyA(char*, const char*);
@@ -10880,6 +10882,7 @@ int Cursor::FUN_006c65c0()
 }   // namespace f3m_006c65c0
 
 // @f3 0x006d6b70 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSCellNumericIDArrayMap::AddReference
 namespace f3m_006d6b70 {
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -16329,6 +16332,7 @@ unsigned int Buffer::FUN_006de430(unsigned int formID) {
 }
 
 // @f3 0x006d5ee0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSSaveLoadManager::SaveGame
 namespace f3m_006d5ee0 {
 struct SaveFile68 {
     void FUN_006cda70(const char* name);
@@ -30032,6 +30036,7 @@ void __cdecl FUN_006c4ed0(ImpactData* impact)
 }
 
 // @f3 0x006d3190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ReferenceInitialData::GetLocationCellAndWorld
 namespace f3m_006d3190 {
 
 bool __cdecl FUN_006cd8b0(TESForm* form, void** out1, void** out2);

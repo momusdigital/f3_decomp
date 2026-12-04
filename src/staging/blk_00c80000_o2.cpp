@@ -2365,6 +2365,7 @@ class FUN_00c84f10_cls
 
 // If a is not -1 and v51() returns an object, forwards a to its v56; otherwise returns m_i10 masked to 0x1f.
 // @f3 0x008f76a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkShape::GetSubshapeMaterial
 struct TargetStub
 {
     virtual void t00();
@@ -3490,6 +3491,7 @@ class C87710HavokObject
 
 // Reads the object's data block of GetDataSize() bytes from the stream into the buffer returned by GetData and returns that size.
 // @f3 0x008f7f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkSerializable::LoadCInfo
 unsigned int C87710HavokObject::FUN_00c87710(C87710Stream& kStream)
 {
     bool bIsValid;
@@ -4154,6 +4156,7 @@ class FUN_00c886c0_cls
 
 // Creates a TLS flag guard, then if m_08 is set calls CallWithArgs(t,1,1), looks up DAT_012681f0 and applies the result if nonzero.
 // @f3 0x008fa3f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): WeaponObject::~WeaponObject
 extern int DAT_010f32f8;
 void __cdecl FUN_00e34374();
 
@@ -17679,6 +17682,7 @@ class Obj
 };
 // If m_08 is set: with a null, calls v28; otherwise if v25() differs from a->m_08, calls v28, passes m_08 to a->FUN_00c6b0a0 and returns true.
 // @f3 0x008f8210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkAction::Add
 struct R3_Callee
 {
     void FUN_008d8af0(Obj* p);

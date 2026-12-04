@@ -8639,6 +8639,7 @@ struct Target {
 };
 // Empties the map: removes and deletes all items, returns pooled nodes, releases object, clears both base maps and frees the bucket array.
 // @f3 0x00883ac0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9LightManager::~NiDX9LightManager
 struct F3TargetIface
 {
     void* FUN_004d4210();
@@ -15085,6 +15086,7 @@ public:
 
 // Releases all index buffers and arrays in the three maps, clears device indices, releases device resources, and destroys the maps.
 // @f3 0x008899e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDX9IndexBufferManager::~NiDX9IndexBufferManager
 void IndexBufferOwnerE8F::FUN_00e8f840()
 {
     *(void**)this = &kVtbl_NiDX9IndexBufferManager;

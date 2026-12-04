@@ -1769,6 +1769,7 @@ struct Shell_c8da40 : public FUN_00c9d4c0_holder
 
 // Switches to memory context 0x10, calls FUN_004ee920 on uTmpnk, then calls FUN_00c9d4c0.
 // @f3 0x00752180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LowProcess::~LowProcess
 extern int DAT_00e15d9c;
 class __declspec(novtable) Base470 {
 public:

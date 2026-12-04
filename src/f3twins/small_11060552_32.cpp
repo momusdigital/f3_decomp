@@ -41,6 +41,7 @@ extern T_008d61d0 DAT_00f79480;
 void __cdecl FUN_008d5790(int, void*, void*);
 
 struct S_008d61d0 { char p[8]; int f8; };
+// Proposed name (inferred, high confidence): bhkWorld::DoObjects
 void FUN_008d61d0(int a, S_008d61d0* b)
 {
     void* h = DAT_00f79480.a[b->f8];

@@ -6218,6 +6218,7 @@ struct WorldC68BF0 {
 
 // While batching, queues pkEntity in the pending-adds array (flushing at 3000); otherwise calls ProcessTarget on the Havok world; true if skipped or added.
 // @f3 0x008d5fe0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): bhkWorld::Remove
 struct WorldFO3
 {
     virtual void v00();

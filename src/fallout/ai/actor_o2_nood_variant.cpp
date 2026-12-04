@@ -2344,6 +2344,7 @@ struct C74QsTransform {
 extern float DAT_01267c20;
 
 // @f3 0x008db970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NI2HK
 struct FUN_00837260_quat
 {
     float m_fVectorX;
@@ -3619,6 +3620,7 @@ public:
     void FUN_00c7e9a0(NodeArg*,void*);
 };
 // @f3 0x008e83f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::bhkRagdollController
 inline void Zero83(__m128& v) { v.m128_f32[3]=0.0f; v.m128_f32[2]=0.0f; v.m128_f32[1]=0.0f; v.m128_f32[0]=0.0f; }
 inline void Identity83(__m128& v) { v.m128_f32[0]=0.0f; v.m128_f32[1]=0.0f; v.m128_f32[2]=0.0f; v.m128_f32[3]=1.0f; }
 inline void Ones83(__m128& v) { v.m128_f32[0]=1.0f; v.m128_f32[1]=1.0f; v.m128_f32[2]=1.0f; v.m128_f32[3]=1.0f; }

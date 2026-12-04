@@ -2036,6 +2036,7 @@ void Actor::FUN_007ca320()
 }
 
 // @f3 0x007cd730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::CheckShotBehindWall
 struct S7cd730_PickData
 {
     hkVector4 m_from;              // 0x00

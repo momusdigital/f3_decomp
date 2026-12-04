@@ -9,6 +9,7 @@ void* __fastcall FUN_00899f20(void*);
 struct Obj_0089a000 { char pad0[4]; int m4; char pad1[0x34]; int m3c; char pad2[0x14]; };
 struct Arg_0089a000 { char pad[0x1c]; Obj_0089a000* m1c; };
 struct H_0089a000 { void FUN_0089e520(Obj_0089a000*); void FUN_0089a000(Arg_0089a000*); };
+// Proposed name (inferred, medium confidence): NiStaticGeometryGroup::AddObject
 __declspec(noinline) void H_0089a000::FUN_0089a000(Arg_0089a000* a)
 {
     if (a->m1c == 0)

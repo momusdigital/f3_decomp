@@ -933,6 +933,7 @@ struct S_00cb79d0
 };
 
 // @f3 0x008fcba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkListShape::CreateClone
 extern "C" void (__stdcall* _fnv_EnterCriticalSection)(void*);
 extern "C" void (__stdcall* _fnv_LeaveCriticalSection)(void*);
 extern int DAT_010f3194;

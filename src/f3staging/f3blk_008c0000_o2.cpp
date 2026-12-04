@@ -21,6 +21,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008c8cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiFloatsExtraDataPoint3Controller::SynchronizePoseInterpolator
 struct RTTI461 { const char* name; const RTTI461* base; };
 extern const RTTI461 DAT_010927b0;
 struct Object461 {
@@ -57,6 +58,7 @@ void FUN_008c8cd0::Apply(Object461* object,int unused) {
 }
 
 // @f3 0x008dc980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::UpdateConstraintsWorld
 struct Entry466 { unsigned int unk00,unk04; void* state; };
 struct Body466 { void FUN_008d8a30(Entry466*); void FUN_008d6140(Entry466*); };
 struct Object466 {
@@ -362,6 +364,7 @@ void Owner16::FUN_008d18b0(Object461* object, int unused) {
 }   // namespace f3m_008d18b0
 
 // @f3 0x008d11c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiFloatInterpController::SynchronizePoseInterpolator
 struct RTTI8d11c0 { const char* name; const RTTI8d11c0* base; };
 extern const RTTI8d11c0 DAT_01091f90;
 struct Object8d11c0 {
@@ -1158,6 +1161,7 @@ D008c5730* __cdecl FUN_008c5730() { return new D008c5730(); }
 }   // namespace f3m_008c5730
 
 // @f3 0x008c7460 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiLightColorController::CreateObject
 namespace f3m_008c7460 {
 void* __cdecl FUN_0089eb90(unsigned int n) throw();
 struct B008c7460 { virtual ~B008c7460(); virtual void v4(); int pad[13]; B008c7460() throw(); };
@@ -2053,6 +2057,7 @@ void O8c8110::FUN_008c8110(int a, int b, int c) { if (a && b) { w0c = b; f28 = a
 }   // namespace f3m_008c8110
 
 // @f3 0x008c5450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiMaterialColorController::LinkObject
 namespace f3m_008c5450 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -2256,6 +2261,7 @@ void A42D00Controller::FUN_008c5450(A42D00Stream& kStream)
 }   // namespace f3m_008c5450
 
 // @f3 0x008c9080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiFloatsExtraDataController::SynchronizePoseInterpolator
 namespace f3m_008c9080 {
 struct Owner8c9080 {
     char pad[0x3c];
@@ -2327,6 +2333,7 @@ void Array::FUN_008dd050(unsigned int newCapacity,unsigned int preserveCount) {
 }   // namespace f3m_008dd050
 
 // @f3 0x008d7ab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::Activate
 extern void* DAT_00f794b0;
 namespace f3m_008d7ab0 {
 namespace task0829 {
@@ -6261,6 +6268,7 @@ void Owner8da::FUN_008da000(Source8da* source)
 }   // namespace f3m_008da000
 
 // @f3 0x008d1350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBoolInterpController::SynchronizePoseInterpolator
 namespace f3m_008d1350 {
 namespace workerA8d13 {
 struct Type {int unk00;Type*parent;};extern Type DAT_0109288c;
@@ -7921,6 +7929,7 @@ bool RayCaster::FUN_008d6d50(Query* query)
 }   // namespace f3m_008d6d50
 
 // @f3 0x008d4180 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): bhkWorld::AddBatchedEntities
 namespace f3m_008d4180 {
 
 
@@ -9399,6 +9408,7 @@ void S8d7d80_Owner::FUN_008d7d80()
 }   // namespace f3m_008d7d80
 
 // @f3 0x008d91e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): bhkWorld::StopBatchingAdds
 namespace f3m_008d91e0 {
 
 
@@ -11218,6 +11228,7 @@ bool Owner8dfac0::FUN_008dfac0()
 }   // namespace f3m_008dfac0
 
 // @f3 0x008dca30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::bhkRagdollPoweredConstraintController::startMotors
 extern char DAT_010f3370;
 namespace f3m_008dca30 {
 namespace f3m_008dca30 {
@@ -12231,6 +12242,7 @@ struct Body431 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int 
 }   // namespace f3m_008da5d0
 
 // @f3 0x008dcae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::bhkRagdollPoweredConstraintController::stopMotors
 namespace f3m_008dcae0 {
 namespace f3m_008dcae0 {
 struct Flag {unsigned char value;Flag(bool b):value(b){} Flag(const Flag& other):value(other.value){}};
@@ -12323,6 +12335,7 @@ bool FUN_008d7790(void* first,unsigned char second,bool third) {
 }   // namespace f3m_008d7790
 
 // @f3 0x008d7c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::SetGroup
 // Model for 0x008d7c10 (108 bytes), claim clm_1fdc270dfacb4ff7abdc.
 // Sibling family spelling taken from this packs own verified model at unit line 4042-4047
 // (FUN_008d79d0): Info record with flags dword at +C, inline Enabled mask, Context local
@@ -13852,6 +13865,7 @@ bool Owner161::FUN_008da580() {
 }   // namespace f3m_008da580
 
 // @f3 0x008d2120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCollisionObject::NitohkTransform
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*,long,long);
 
 namespace N8d2120 {
@@ -14125,6 +14139,7 @@ void CollisionSync::FUN_008d2120()
 }
 
 // @f3 0x008db020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterListener::AddSupportHeight2
 namespace f3m_008db020 {
 
 namespace f3m_8db020 {
@@ -14906,6 +14921,7 @@ float Constraint::FUN_008dc360(unsigned int index, const Quat* input)
 }   // namespace f3m_008dc360
 
 // @f3 0x008d5510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::Init
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 namespace n8d5510 {
 extern unsigned long DAT_010f3170;
@@ -16614,6 +16630,7 @@ void LookAt8dfb90::FUN_008dfb90()
 }   // namespace f3m_008dfb90
 
 // @f3 0x008df210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::castRay
 namespace f3m_008df210 {
 
 
@@ -18293,6 +18310,7 @@ bool Owner95::FUN_008d95f0()
 }   // namespace f3m_008d95f0
 
 // @f3 0x008c7a10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTStringTemplateMap<NiTPointerMap<char const *,NiPointer<NiSequence> >,NiPointer<NiSequence> >::`scalar deleting destructor'
 namespace f3m_008c7a10 {
 struct MemoryManager { void FUN_0086ba60(void*); };
 extern MemoryManager DAT_01090a78;

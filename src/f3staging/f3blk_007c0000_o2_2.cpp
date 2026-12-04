@@ -367,6 +367,7 @@ bool RefBaseX::FUN_007cc260()
 }   // namespace f3m_007cc260
 
 // @f3 0x007c8280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::Projectile
 namespace f3m_007c8280 {
 struct Point8280 { float x,y,z; };
 struct Node8280 {

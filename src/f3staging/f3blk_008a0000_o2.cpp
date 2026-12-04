@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008ab100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiControllerSequence::GetViewerString
 #include <string.h>
 
 int __cdecl sprintf(char* pBuffer, const char* pFormat, ...);
@@ -911,6 +912,7 @@ NiPathInterpolator* FUN_008b9600()
 }
 
 // @f3 0x008b4dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiGeomMorpherController::GetInterpolatorCount
 namespace f3m_008b4dc0 {
 struct Inner
 {

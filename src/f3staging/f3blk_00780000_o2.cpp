@@ -1439,6 +1439,7 @@ void Owner572::FUN_0078e790(float delta,void*){
 }   // namespace f3m_0078e790
 
 // @f3 0x00783100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::CenterOnCell
 // FUN_00783100 - 0x00783100, 373 bytes
 // __thiscall (this in ecx), 2 stack params (ret 8)
 
@@ -7449,6 +7450,7 @@ void Obj781050::FUN_00781050(void* x)
 }   // namespace f3m_00781050
 
 // @f3 0x00799ab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AStarSearch<CombatPlanNode *,CombatPlanLink *>::`scalar deleting destructor'
 namespace f3m_00799ab0 {
 struct FUN_0086caa0_Obj {
     void __thiscall FUN_0086caa0();
@@ -7474,6 +7476,7 @@ FUN_00799ab0_Class* __thiscall FUN_00799ab0_Class::FUN_00799ab0(unsigned char fl
 }   // namespace f3m_00799ab0
 
 // @f3 0x00794c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BeamProjectile::~BeamProjectile
 namespace f3m_00794c80 {
 namespace task0813 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -7579,6 +7582,7 @@ FUN_00794c80::~FUN_00794c80() {}
 }   // namespace f3m_00794c80
 
 // @f3 0x0079e600 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSSimpleArray<CombatTarget,1024>::_MoveItems
 namespace f3m_0079e600 {
 namespace Task0820 {
 void* __cdecl FUN_00c01530(void*,const void*,unsigned int);
@@ -10225,12 +10229,14 @@ int __cdecl FUN_0078b910(unsigned int x) { if (x <= 0x2f) return DAT_00f6ef40[x]
 }   // namespace f3m_0078b910
 
 // @f3 0x0079ebc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<CombatTarget,1024>::_Allocate
 namespace f3m_0079ebc0 {
 struct Heap_79ebc0 { void* FUN_0086b930(unsigned int n); };
 void* __stdcall FUN_0079ebc0(int n) { return ((Heap_79ebc0*)&DAT_01090a78)->FUN_0086b930(n * 0x68); }
 }   // namespace f3m_0079ebc0
 
 // @f3 0x0079ebe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<CombatTarget,1024>::_Reallocate
 namespace f3m_0079ebe0 {
 struct Heap_79ebe0 { void FUN_0086bae0(void* p, unsigned int n); };
 void __stdcall FUN_0079ebe0(void* p, int n) { ((Heap_79ebe0*)&DAT_01090a78)->FUN_0086bae0(p, n * 0x68); }
@@ -11785,6 +11791,7 @@ struct O_79e580 { int u0; V3_79e580 v; int a10; O_79e580* FUN_0079e580(); };
 O_79e580* O_79e580::FUN_0079e580() { v = DAT_0108ec68; a10 = 0; return this; }
 
 // @f3 0x0078f2d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ProcessLists::RemoveActorFromTempChangeList
 namespace task1117 {
 struct MobileObject {
 unsigned unk00;
@@ -14139,6 +14146,7 @@ namespace flags7c0 {extern void* DAT_00e19e4c[];struct Base {void** table;int un
 }   // namespace f3m_007977c0
 
 // @f3 0x0079d110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGoal::~CombatGoal
 namespace f3m_0079d110 {
 namespace f3m_0079d110 {
 struct Item_d110;
@@ -18990,6 +18998,7 @@ void __cdecl FUN_0078d810(Context* context,int index){Record& item=context->reco
 }   // namespace f3m_0078d810
 
 // @f3 0x00794e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BeamProjectile::Initialize
 namespace f3m_00794e80 {
 struct Child {unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;float value;};
 struct Owner {unsigned int unk000;unsigned int unk004;unsigned int unk008;unsigned int unk00C;unsigned int unk010;unsigned int unk014;unsigned int unk018;unsigned int unk01C;unsigned int unk020;unsigned int unk024;unsigned int unk028;unsigned int unk02C;unsigned int unk030;unsigned int unk034;unsigned int unk038;unsigned int unk03C;unsigned int unk040;unsigned int unk044;unsigned int unk048;unsigned int unk04C;unsigned int unk050;unsigned int unk054;unsigned int unk058;unsigned int unk05C;unsigned int unk060;unsigned int unk064;unsigned int unk068;unsigned int unk06C;unsigned int unk070;unsigned int unk074;unsigned int unk078;unsigned int unk07C;unsigned int unk080;unsigned int unk084;unsigned int unk088;unsigned int unk08C;unsigned int unk090;unsigned int unk094;unsigned int unk098;unsigned int unk09C;unsigned int unk0A0;unsigned int unk0A4;unsigned int unk0A8;unsigned int unk0AC;unsigned int unk0B0;unsigned int unk0B4;unsigned int unk0B8;unsigned int unk0BC;unsigned int flags;unsigned int unk0C4,unk0C8;float value;unsigned int unk0D0;unsigned int unk0D4;unsigned int unk0D8;unsigned int unk0DC;unsigned int unk0E0;unsigned int unk0E4;unsigned int unk0E8;unsigned int unk0EC;unsigned int unk0F0;unsigned int unk0F4;unsigned int unk0F8;unsigned int unk0FC;unsigned int unk100;unsigned int unk104;unsigned int unk108;unsigned int unk10C;unsigned int unk110;unsigned int unk114;unsigned int unk118;unsigned int unk11C;unsigned int unk120;unsigned int unk124;unsigned int unk128;unsigned int unk12C;unsigned int unk130;unsigned int unk134;unsigned int unk138;unsigned int unk13C;Child* child;void FUN_007cd9b0();void FUN_00794e80();};
@@ -21818,6 +21827,7 @@ void Owner::FUN_00794210() {
 }
 
 // @f3 0x0079da70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGoal::CreateCombatGoal
 namespace f3m_0079da70 {
 struct FactoryHeap {
  void* FUN_0086b930(unsigned int);
@@ -22325,6 +22335,7 @@ int __cdecl FUN_00780df0()
 }   // namespace f3m_00780df0
 
 // @f3 0x0079dfb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): CombatTarget::CombatTarget
 namespace workerA79df {
 struct Vec3 {float x,y,z;};
 struct Vec4 {Vec3 xyz;int w;};
@@ -24119,6 +24130,7 @@ void Owner::FUN_00790530(Item* item)
 }
 
 // @f3 0x00787f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::FinishLoadGame
 #include <string.h>
 namespace f3m_00787f00 {
 namespace task2114 {
@@ -29979,6 +29991,7 @@ float Cls_fd10::FUN_0079fd10()
 }   // namespace f3m_0079fd10
 
 // @f3 0x00787580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::SetParentCell
 #include <math.h>
 // FO3 PlayerCharacter::SetParentCell (FNV twin: kSelf::FUN_0094cae0, actor_o2_variant)
 namespace N787580 {
@@ -32639,6 +32652,7 @@ FUN_0079c890::~FUN_0079c890()
 }
 
 // @f3 0x0079cbc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatDialogueManager::StartDialogue
 struct DialogueActor;
 struct DialogueInput;
 struct DialogueTopic;
@@ -34166,6 +34180,7 @@ void C784160::FUN_00784160(unsigned char first, unsigned char second)
 }   // namespace f3m_00784160
 
 // @f3 0x00787de0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::FinishInitLoadGame
 namespace f3m_00787de0 {
 namespace Restore3006 {
 struct Position {float x,y,z;};struct Cell {Cell* FUN_004d3780();};
@@ -34681,6 +34696,7 @@ tail.FUN_00634f80(a1,a2);
 }   // namespace f3m_00787de0
 
 // @f3 0x00783900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::InitLoadGame
 #include <string.h>
 extern const char DAT_00e17e08[],DAT_00e17df0[];
 extern float DAT_00f61c98,DAT_00f61ca4;
@@ -43994,6 +44010,7 @@ bool Map::FUN_0079ca80(void* key, n79c9a0::Input79c9a0* input)
 }   // namespace f3m_0079ca80
 
 // @f3 0x0079c690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatCoverMap::UnreserveCoverLocation
 namespace f3m_0079c690 {
 struct Config {unsigned char unk00,active;unsigned short unk02;unsigned unk04; unsigned unk08; unsigned unk0c; unsigned unk10; unsigned unk14; unsigned unk18; unsigned unk1c; unsigned unk20; unsigned unk24; unsigned unk28; unsigned unk2c; unsigned unk30; unsigned unk34; unsigned unk38; unsigned unk3c; unsigned unk40; unsigned unk44; unsigned unk48; unsigned unk4c; unsigned unk50; unsigned unk54; unsigned unk58; unsigned unk5c; unsigned unk60; unsigned unk64; unsigned key;};
 struct Heap {void FUN_0086ba60(void*);};
@@ -45552,6 +45569,7 @@ void __stdcall FUN_0078cbf0(unsigned int a1)
 }
 
 // @f3 0x007834f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::InitLoadGame
 // FUN_007834f0 -- 0x007834f0, 875 bytes, __thiscall (this in ecx), ret 8 (two dword args).
 // Load-fixup method, twin of FNV PlayerLoadView::FUN_00958990.
 namespace nm7834f0 {
@@ -53508,6 +53526,7 @@ void Owner784::FUN_007841a0(Actor784* target,int mode,float range) {
 }
 
 // @f3 0x00786770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::UpdateFlyCamera
 namespace inputConstants2367 { extern const char str_00e188c4[]; extern const char str_00e188b0[]; extern const double DAT_00e188a8; extern const double DAT_00dcc598; extern const double DAT_00dd8f58; }
 #include <stdlib.h>
 #pragma intrinsic(abs)
@@ -55857,6 +55876,7 @@ void PlayerCharacter::FUN_00784c40(float afTimeDelta)
 } // namespace f3_784c40
 
 // @f3 0x00788350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::Update
 #include <math.h>
 #include <stdlib.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
@@ -59341,6 +59361,7 @@ void Actor::FUN_00788350(float elapsed)
 } // namespace sol61_player
 
 // @f3 0x0079c480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMap<unsigned int,ReservedCoverLocation *>::`scalar deleting destructor'
 namespace f3m_0079c480 {
 struct MemoryManager { void FUN_0086ba60(void*); };
 extern MemoryManager DAT_01090a78;

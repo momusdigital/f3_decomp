@@ -321,6 +321,7 @@ struct DynCastHelper
 };
 // Reads a float from the morph data array at usIndex and passes it to the interpolator's SetFloatValue after a dynamic cast.
 // @f3 0x008b4e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiGeomMorpherController::SynchronizePoseInterpolator
 struct RTTI440 { const char* name; const RTTI440* base; };
 extern const RTTI440 DAT_01091f90;
 struct Interpolator440 {

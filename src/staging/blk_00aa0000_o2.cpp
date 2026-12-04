@@ -985,6 +985,7 @@ struct FUN_00aa14b0_Obj
 };
 
 // @fnv 0x00aa14b0
+// Proposed name (inferred, high confidence): NiFile::NiFile
 unsigned int* FUN_00aa14b0_Obj::Reset()
 {
     FUN_00aa1d10();

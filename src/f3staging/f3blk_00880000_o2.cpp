@@ -794,6 +794,7 @@ void DynamicGroupData::FUN_0089aae0()
 }
 
 // @f3 0x00880240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderDeclaration::Pack_UnsignedShortToUnsignedByte
 namespace f3m_00880240 {
 namespace fo3_00880240 {
 void* __cdecl FUN_00c00610(void*,int,unsigned int);
@@ -1355,6 +1356,7 @@ bool __stdcall FUN_0089ba60(Obj89ba60* object) {
 }
 
 // @f3 0x0088b900 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9TextureManager::PrepareTextureForRendering
 namespace f3m_0088b900 {
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -1718,6 +1720,7 @@ void FUN_00888370(unsigned int value)
 }   // namespace f3m_00888370
 
 // @f3 0x0089f9e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSNiAllocator::BSNiAllocator
 extern char DAT_00e2c578;
 namespace f3m_0089f9e0 {
 
