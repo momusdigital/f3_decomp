@@ -17,6 +17,7 @@ struct FUN_00d4c000
 };
 
 // @f3 0x009d8cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhysicsData::findPhysicsSystemByName
 int FUN_00d4c000::Method(int a)
 {
     int __cdecl FUN_00923300(int, int);
@@ -70,6 +71,7 @@ struct FUN_00d4c050_obj
 
 // Scans m_10 entries, checks each entry's sub-items via CompareStringsCaseInsensitive on the masked field at offset 0x74, and returns the first matching item or 0.
 // @f3 0x009d8d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhysicsData::findRigidBodyByName
 int __cdecl FUN_00923300(int, int);
 int FUN_00d4c050_obj::FindMatchingEntry(int a)
 {
@@ -676,6 +678,7 @@ struct HostType
 
 // Ensures m_08 is allocated, registers client and m_0c, and when value is set allocates a SmallType, calls ProcessCollisionRecords, and appends it to m_0c.
 // @f3 0x009d8da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhysicsData::populateFromWorld
 extern int DAT_010f3170;
 extern int DAT_00e8014c;
 __declspec(dllimport) unsigned long __stdcall TlsGetValue(unsigned long);

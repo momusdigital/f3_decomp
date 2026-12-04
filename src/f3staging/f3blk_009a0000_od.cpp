@@ -1386,6 +1386,7 @@ void FUN_009a4830_caller()
 }   // namespace f3m_009a4830
 
 // @f3 0x009bede0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListAgent::processCollision
 extern unsigned long DAT_010f3170;
 namespace f3m_009bede0 {
 namespace c_009bede0 {

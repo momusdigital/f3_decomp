@@ -1062,6 +1062,7 @@ static __forceinline void mytransform2(Vec4* out, const Shape* shape, int count,
 }
 // Transforms two body shapes, tests for penetration, and adds the pair to the collector if the result normals indicate overlap.
 // @f3 0x009c3cc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleTriangleAgent::staticGetPenetrations
 namespace f3m_009c3cc0 {
 struct DeadFloats { float f0; float f1; __forceinline void operator=(const DeadFloats& o) { f0 = o.f0; f1 = o.f1; } };
 struct NativeCollisionInput { int unk00; float tolerance; };

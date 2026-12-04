@@ -136,6 +136,7 @@ int Search399::FUN_00a46010(const void* key) {
 }
 
 // @f3 0x00a4def0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `anonymous namespace'::hkEntitySelectorListed::hkEntitySelectorListed
 struct EntryCollection {
     void FUN_00922cb0();
     void FUN_00922680();
@@ -355,6 +356,7 @@ V4a56* Obj_a56::FUN_00a56a80(V4a56* out) {
 }   // namespace f3m_00a56a80
 
 // @f3 0x00a49950 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkPackfileReader::detectFormat
 namespace f3m_00a49950 {
 namespace f3m_00a49950 {
 void __cdecl FUN_00923500(void* p, int v, int n);
@@ -750,6 +752,7 @@ void __cdecl FUN_00a4d550(void* input, Entity** entities, int numEntities, Syste
 }   // namespace f3m_00a4d550
 
 // @f3 0x00a47ca0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkBinaryPackfileReader::loadEntireFileInplace
 extern const char DAT_00e86244[];
 extern const char DAT_00e86238[];
 namespace f3m_00a47ca0 {
@@ -965,6 +968,7 @@ void FUN_00a5e610(void* a1, Src_cf* s, void* a3, unsigned short a4, Seed_cf* see
 }   // namespace f3m_00a5e610
 
 // @f3 0x00a49730 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): `anonymous namespace'::hkPatchClassInstanceXmlParser::nextNode
 namespace f3m_00a49730 {
 int __cdecl FUN_009232c0(const char* a, const char* b);
 
@@ -1406,6 +1410,7 @@ int FUN_00a48530_owner::FUN_00a48530(int arg)
 }   // namespace f3m_00a48530
 
 // @f3 0x00a45c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMeshShape::addSubpart
 #include <string.h>
 extern int DAT_01092a50;
 namespace f3m_00a45c30 {
@@ -1792,6 +1797,7 @@ Writer::Writer(Stream* s) : stream(s)
 }   // namespace f3m_00a4b920
 
 // @f3 0x00a45e40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMeshShape::`scalar deleting destructor'
 namespace f3m_00a45e40 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2162,6 +2168,7 @@ void Writer::FUN_00a48200(const char* name, void* object, int type)
 }   // namespace f3m_00a48200
 
 // @f3 0x00a56770 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpConvexTranslateShape::getNumCollisionSpheresImpl
 namespace f3m_00a56770 {
 namespace f3m_00a56770 {
 struct A5677Target {
@@ -2441,6 +2448,7 @@ void A49beObj::FUN_00a49be0()
 }   // namespace f3m_00a49be0
 
 // @f3 0x00a4a110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkIstream::hkIstream
 extern void* DAT_00e86594[];
 namespace f3m_00a4a110 {
 namespace f3m_00a4a110 {
@@ -2671,6 +2679,7 @@ void A4e1Obj::FUN_00a4e1f0(A4e1Ref* r)
 }   // namespace f3m_00a4e1f0
 
 // @f3 0x00a4a310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkIstream::hkIstream
 namespace f3m_00a4a310 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3991,6 +4000,7 @@ int This::FUN_00a47f70()
 }   // namespace f3m_00a47f70
 
 // @f3 0x00a4a620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPackfileWriter::addExport
 namespace f3m_00a4a620 {
 struct Other {
     int FUN_00922710();
@@ -4544,6 +4554,7 @@ int B1Obj::FUN_00a46520(B1Stream* s, void* buf)
 }   // namespace f3m_00a46520
 
 // @f3 0x00a56ba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexTranslateShape::hkpConvexTranslateShape
 extern const int FUN_00e851bc;
 extern const int FUN_00e36414;
 namespace f3m_00a56ba0 {
@@ -6658,6 +6669,7 @@ FUN_00a50bd0::FUN_00a50bd0(Ref50* r) : Base97(1)
 }   // namespace f3m_00a50bd0
 
 // @f3 0x00a4a360 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkIstream::operator>>
 namespace f3m_00a4a360 {
 namespace f3m_00a4a360_cand {
 struct TokThreadMemory;

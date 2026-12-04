@@ -1882,6 +1882,7 @@ LightEx* SceneNode::FUN_00ae33e0(void* key)
 }
 
 // @f3 0x00afc720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::~ShadowLightShader
 namespace task0228 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a9de50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSOcclusionPlane::GetVertices
 extern const NiPoint3 NiPoint3_ZERO;
 extern const double DAT_01072f80;
 extern int g_012030b0;
@@ -852,6 +853,7 @@ void Shape::FUN_00a97990(const Transform& transform, float tolerance, Box& out)
 }   // namespace f3m_00a97990
 
 // @f3 0x00a8f9c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPrimitiveDrawer::displayArrow
 namespace f3m_00a8f9c0 {
 namespace N00a8f9c0 {
 

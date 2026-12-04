@@ -26,6 +26,7 @@ struct FUN_00d22090_cls
 
 // Walks a linked list from self while the node's first ushort is at least 0x17, OR-ing each node's FUN_00d22090(a, b) result and returning it.
 // @f3 0x009a1f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpModifierConstraintAtom::addAllModifierDataToConstraintInfo
 struct ConstraintNode {
     unsigned short type, unk02;
     unsigned int unk04, unk08, unk0c, unk10;

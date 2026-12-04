@@ -127,6 +127,7 @@ struct BatchRendererDummy
 };
 
 // @f3 0x00ae6dc0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSShaderAccumulator::StartGroupingAlphas
 void FUN_00b63500_shell::RenderBound(void* aBound, bool abZPrePass)
 {
     unsigned int uiIndex = *(unsigned int*)&tls_data[0x2a4] % *(unsigned int*)((char*)this + 0x18c);

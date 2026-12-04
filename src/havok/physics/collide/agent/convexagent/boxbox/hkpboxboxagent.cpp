@@ -145,6 +145,7 @@ class SpawnedObject
 };
 
 // @f3 0x009ca560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxBoxAgent::createBoxBoxAgent
 extern const double DAT_00e7f368;
 extern char DAT_00e7f32c;
 extern void* DAT_010f3170;
@@ -218,6 +219,7 @@ struct BoxAgentRegistry
 
 // Initializes a FUN_00d408e0_1 struct with zeroed fields, calls FUN_00d408e0 to populate it, and registers it with pkObj via FUN_00cfbbe0.
 // @f3 0x009c9fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereSphereAgent::registerAgent
 void __cdecl FUN_009c9f80(FUN_00d408e0_1* pkFuncs);
 void __cdecl FUN_00d40910(BoxAgentRegistry* pkObj)
 {

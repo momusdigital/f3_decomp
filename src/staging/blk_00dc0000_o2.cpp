@@ -237,6 +237,7 @@ struct FUN_00dc9e70_Class
 
 // Initializes the object's fields to zero/defaults, sets up the embedded CountArray at m_0c, and returns this.
 // @f3 0x00a767b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRemoveTerminalsMoppModifier::~hkpRemoveTerminalsMoppModifier
 extern "C" void _ReadWriteBarrier();
 struct Heap543 {void* FUN_008f6d90(void*,unsigned int,int);};
 namespace Globals543 {extern int DAT_00e84ed4,DAT_00e84ec4,DAT_00e84eb4,DAT_00dcc494;extern unsigned long DAT_010f3170;extern Heap543* (__stdcall* const DAT_00d9b080)(unsigned long);}
@@ -1370,6 +1371,7 @@ struct FUN_00dd9160_Class
 
 // Sets unk06 to 1, unk00 to &UNK_010d7c80, stores flag in unk0c and the result of DAT_01268364->vfn3(arg) in unk08, then returns this.
 // @fnv 0x00dd9160
+// Proposed name (inferred, high confidence): hkIArchive::hkIArchive
 FUN_00dd9160_Class* FUN_00dd9160_Class::FUN_00dd9160(unsigned int arg, unsigned char flag)
 {
     unk06 = 1;
@@ -1653,6 +1655,7 @@ struct FUN_00dda690 : Base_00d60b40
 };
 
 // @fnv 0x00dda690
+// Proposed name (inferred, high confidence): hkDisplaySerializeOStream::hkDisplaySerializeOStream
 FUN_00dda690::FUN_00dda690(int a)
 {
     FUN_00d60b40(a, 0);
@@ -3007,6 +3010,7 @@ class FUN_00dd92f0_cls
 
 // Locks m_pCrit, calls the function pointer in the Record at m_pRecords[index] with arg, unlocks, and returns the result.
 // @f3 0x00a61000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkProcessFactory::createProcess
 struct FUN_00dd92f0_lockobj
 {
     int unk00;
@@ -3476,6 +3480,7 @@ struct S_00dd1180_Hdr
 
 // Writes a type 0x1d header and n triples of floats into the buffer at *pp, copies n+1 pointers, and advances *pp by the block size.
 // @f3 0x00a520c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStiffSpringChainBuildJacobian
 // Builds the solver schema of a stiff-spring constraint chain: header, body offsets, and the factored
 // tridiagonal matrix (one lower/diagonal/upper triple per constraint) from the already built Jacobians.
 namespace chn520c0 {

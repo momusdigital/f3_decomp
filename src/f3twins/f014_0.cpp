@@ -661,6 +661,7 @@ void* C_00942920::FUN_00942920(unsigned char f)
 }
 
 struct C_00aa2580 { void* vt; void* FUN_00aa2580(unsigned char f); };
+// Proposed name (inferred, high confidence): LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::LockFreeMapIterator::`scalar deleting destructor'
 void* C_00aa2580::FUN_00aa2580(unsigned char f)
 {
     vt = &DAT_00e895e0;

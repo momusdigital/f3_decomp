@@ -36,6 +36,7 @@ __forceinline void reportCorruption() {
 }
 struct MoppMachine { HitArray* hits; int unk04,unk08,unk0c; int axis[3]; int radius; void FUN_00e64870(MoppState*, const unsigned char*); };
 // @f3 0x00a9adf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppSphereVirtualMachine::querySphereOnTree
 bool __cdecl FUN_00a284b0(int);
 void __cdecl FUN_00901f10(HitArray*,int);
 __forceinline void reportBadCommand() {

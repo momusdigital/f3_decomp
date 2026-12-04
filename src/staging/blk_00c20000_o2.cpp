@@ -596,6 +596,7 @@ struct FUN_00c24c90
 extern int DAT_010be514;
 // Allocates a 0x90-byte FUN_00c24c90, runs its constructor, sets the vtable to DAT_010be514 and clears m_7c, returning the object or null.
 // @fnv 0x00c25ca0
+// Proposed name (inferred, medium confidence): BSStripPSysData::CreateObject
 FUN_00c24c90* __cdecl CreateFUN_00c24c90()
 {
     FUN_00c24c90* p = (FUN_00c24c90*)A51BF0Base::operator new(0x90);

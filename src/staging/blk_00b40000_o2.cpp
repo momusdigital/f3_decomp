@@ -1532,6 +1532,7 @@ struct FUN_00b5a340_Class
     void __thiscall InitSubObjects(int arg);
 };
 // @f3 0x00b453c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceEffectDepthRadialBlur::BorrowTextures
 struct ISTex00b453c0
 {
     void CreateRenderTargetTexture(unsigned int uiType);

@@ -385,6 +385,7 @@ extern "C" void __cdecl FUN_00e0c700(void* object, int index, float amount);
 extern "C" void __cdecl FUN_00e0d180(void* first, void* second, int index, int limit, float amount);
 // Calls FUN_00e0c700 on first, then FUN_00e0d180 on first and second with index, limit and amount.
 // @f3 0x00a8d310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMonitorStreamAnalyzer::mergeTreesForCombinedThreadSummary
 __declspec(noinline) void __cdecl FUN_00a8c360(void* first, int index, float amount)
 {
     float* pValues = (float*)first;

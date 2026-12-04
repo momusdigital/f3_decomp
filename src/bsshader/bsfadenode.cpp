@@ -739,6 +739,7 @@ struct Pt3
 
 // Checks whether the camera is within the node's fade distance, adjusted by a per-state factor, and returns true if the scaled distance is below the fade limit.
 // @f3 0x00ad2960 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSFadeNode::ShouldUpdate
 extern float DAT_01067b00;
 extern float DAT_01067b2c;
 

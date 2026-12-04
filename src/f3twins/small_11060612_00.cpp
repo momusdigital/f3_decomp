@@ -903,16 +903,19 @@ __declspec(noinline) void FUN_008d1f50()
     FUN_008da210();
 }
 
+// Proposed name (inferred, high confidence): BSPSysMultiTargetEmitterCtlr::LinkObject
 __declspec(noinline) void FUN_00ab4b70()
 {
     FUN_00abbe90();
 }
 
+// Proposed name (inferred, medium confidence): NiPSysBoxEmitter::LinkObject
 __declspec(noinline) void FUN_00abf8d0()
 {
     FUN_00ac6230();
 }
 
+// Proposed name (inferred, high confidence): BSPSysArrayEmitter::RegisterStreamables
 __declspec(noinline) void FUN_00abf8e0()
 {
     FUN_00ac6250();
@@ -929,16 +932,19 @@ __declspec(noinline) void FUN_00aca1a0()
     FUN_00ad2460();
 }
 
+// Proposed name (inferred, high confidence): NiPSysAirFieldAirFrictionCtlr::LinkObject
 __declspec(noinline) void FUN_00acf830()
 {
     FUN_00ad2680();
 }
 
+// Proposed name (inferred, high confidence): NiPSysAirFieldAirFrictionCtlr::SaveBinary
 __declspec(noinline) void FUN_00ad0c00()
 {
     FUN_00ad2430();
 }
 
+// Proposed name (inferred, high confidence): NiPSysAirFieldAirFrictionCtlr::IsEqual
 __declspec(noinline) void FUN_00ad0c10()
 {
     FUN_00ad2440();

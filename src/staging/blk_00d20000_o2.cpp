@@ -166,6 +166,7 @@ void __cdecl FUN_00d31110();
 void __cdecl FUN_00d2f0d0();
 void __cdecl CreateAgentForBodyPair();
 // @f3 0x009ba720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeAgent::registerAgent
 void __cdecl FUN_009ba5e0();
 void __cdecl FUN_009b59a0();
 void __cdecl FUN_009b70d0();
@@ -1684,6 +1685,7 @@ struct FUN_00d219e0_cls
 };
 // Walks both linked lists to their tails, stores each tail and the head's unk04 in the object, and sets unk04 to 1.
 // @fnv 0x00d219e0
+// Proposed name (inferred, high confidence): hkpFirstCdBodyPairCollector::addCdBodyPair
 void __thiscall FUN_00d219e0_cls::SetLists(FUN_00d219e0_node* pFirstList, FUN_00d219e0_node* pSecondList)
 {
     FUN_00d219e0_node* pTail = pFirstList;
@@ -3123,6 +3125,7 @@ void __cdecl FUN_00d2f0d0();
 typedef void (__cdecl *Fn)(int, int, Src*, Q*, Q*);
 // XORs c->v with DAT_010c44d0 into a copy of c, builds one or two Q structs from c->v, d and e, and calls FUN_00d2f0d0 with b, a, the copy and the Qs.
 // @f3 0x009b59e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSymmetricAgentLinearCast<hkpMoppAgent>::staticLinearCast
 void __cdecl FUN_00d2daf0(int a, int b, Src* apSrc, int d, int e)
 {
     __declspec(align(16)) Src copy = *apSrc;

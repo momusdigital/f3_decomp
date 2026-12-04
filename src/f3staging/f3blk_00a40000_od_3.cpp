@@ -1928,6 +1928,7 @@ END:
 }   // namespace f3m_00a433d0
 
 // @f3 0x00a42220 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hk4dGskCalcToiFinal
 namespace f3m_00a42220 {
 
 // FUN_00a42220 = Havok 5.5.0 hk4dGskCalcToiFinal (hkpInternal.lib, hkpContinuousGsk.obj) as the game links it: the

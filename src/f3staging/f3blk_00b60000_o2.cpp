@@ -7490,6 +7490,7 @@ void FUN_00b7b590() {
 }   // namespace f3m_00b7b590
 
 // @f3 0x00b65960 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ShadowLightShader::PresetAmbDiffTexPasses_1x
 namespace f3m_00b65960 {
 template<class T> class PoolPtr;
 struct SetupPass;

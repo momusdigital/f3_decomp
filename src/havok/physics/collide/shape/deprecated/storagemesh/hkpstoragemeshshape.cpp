@@ -163,6 +163,7 @@ class FUN_00d4bab0 : public FUN_00dcd310
 };
 
 // @f3 0x009d69b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageMeshShape::hkpStorageMeshShape
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace MeshMemory2109 {
 extern unsigned long DAT_010f3170;

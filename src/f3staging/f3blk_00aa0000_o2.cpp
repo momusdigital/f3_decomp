@@ -104,6 +104,7 @@ FUN_00aa2480::FUN_00aa2480()
 }
 
 // @f3 0x00aad9a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundSphere::GetNiBound
 struct Vec3_ad9a {
     float x, y, z;
 };
@@ -318,6 +319,7 @@ Node481* Owner481::FUN_00aa9a50(void* argument) {
 }
 
 // @f3 0x00aa0b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundOBB::CopyMembers
 struct Words539 {int x,y,z;};
 struct Other539 {virtual void slot00();virtual void slot04();virtual void slot08();virtual void slot0c();virtual void slot10();virtual void slot14();virtual void slot18();virtual void slot1c();virtual void slot20();virtual void slot24();virtual void slot28();virtual void slot2c();virtual void slot30();virtual void slot34();virtual void slot38();virtual void slot3c();virtual void slot40();virtual void slot44();virtual void slot48();virtual void slot4c();virtual void slot50();virtual void slot54();virtual void slot58();virtual void slot5c();virtual void slot60();virtual void slot64();virtual void slot68();virtual void slot6c();virtual void slot70();virtual void slot74();virtual void slot78();virtual void slot7c();virtual void slot80();virtual void slot84();virtual void slot88();virtual void slot8c();virtual void slot90();virtual void slot94();virtual void slot98();virtual void slot9c();virtual void slota0();virtual void slota4();virtual void slota8();virtual void slotac();virtual void slotb0();virtual void slotb4();virtual void Set(void**);unsigned int unk04,unk08,unk0c,unk10,unk14;Words539 position;};
 struct Owner539 {unsigned int unk00,unk04,unk08;void* handle;unsigned int unk10,unk14;Words539 position;void FUN_00aad660(Other539*,int);void FUN_00aa0b30(Other539*,int);};
@@ -2807,7 +2809,6 @@ void FUN_00aa65e0()
 }   // namespace f3m_00aa65e0
 
 // @f3 0x00aa1680 (community match, verified in this file)
-// Proposed name (inferred, high confidence): BSMultiBoundAABB::CheckBound
 #include <math.h>
 namespace f3m_00aa1680 {
 namespace fo3_00aa1680 {
@@ -3320,6 +3321,7 @@ bool QRequest::FUN_00aa5580(char* out, unsigned int size, const char* type)
 }   // namespace f3m_00aa5580
 
 // @f3 0x00ab5aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RegSettingCollection::ReadSetting
 namespace f3m_00ab5aa0 {
 namespace fo3_ab5aa0 {
 int __cdecl FUN_00a9d930(int);
@@ -3577,6 +3579,7 @@ bool ListOwner_c5e830::FUN_00ab6f80(NiObject* pObject)
 }   // namespace f3m_00ab6f80
 
 // @f3 0x00aa8e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSCompoundFrustum::AddCompoundFrustum
 namespace f3m_00aa8e30 {
 struct NavEntryItem
 {
@@ -5065,6 +5068,7 @@ void Bound::FUN_00aa1800(Geometry* lines, Geometry* triangles, Color color)
 }   // namespace f3m_00aa1800
 
 // @f3 0x00aadb90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundSphere::CheckBound
 #include <math.h>
 namespace f3m_00aadb90 {
 namespace task1393 {
@@ -5260,6 +5264,7 @@ int BSMultiBoundSphere::FUN_00aadb90(BSMultiBound* other)
 }   // namespace f3m_00aadb90
 
 // @f3 0x00ab1490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTestObjects::CreateBox
 #include <new>
 #include <math.h>
 namespace shape1414 {struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;}
@@ -5829,6 +5834,7 @@ MeshRoot* FUN_00ab3850(const Vec3& start, const Vec3& end, float width, float he
 }
 
 // @f3 0x00aa9660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTempNodeManager::RemoveExpired
 extern int DAT_0116d700;
 namespace f3m_00aa9660 {
 namespace task1605 {
@@ -7075,6 +7081,7 @@ Task1803::FUN_00aa4cc0::FUN_00aa4cc0(unsigned reserved,unsigned n,unsigned slotC
 }
 
 // @f3 0x00aa3eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTaskManagerThread<__int64>::ThreadUpdate
 namespace f3m_00aa3eb0 {
 namespace f3m_00aa3eb0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -7780,6 +7787,7 @@ CylinderMesh_ab27e0* __cdecl FUN_00ab27e0(float bottom, float top, float height,
 }   // namespace f3m_00ab27e0
 
 // @f3 0x00aa10c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundAABB::CheckBound
 #include <math.h>
 namespace f3m_00aa10c0 {
 namespace task1256 {
@@ -8208,6 +8216,7 @@ void Queue::FUN_00aa4df0(bool keepEmpty){
 }
 
 // @f3 0x00aad4e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSCullingProcess::Process
 namespace naad4e0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct Target;
@@ -9343,6 +9352,7 @@ void FUN_00ab0320_Obj::FUN_00ab0320()
 }   // namespace f3m_00ab0320
 
 // @f3 0x00aaedd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSceneGraph::GetFarDistance
 extern float DAT_00e1226c;
 extern float DAT_0116d9dc;
 extern float DAT_0116d9d0;
@@ -11990,6 +12000,7 @@ FUN_00ab8480* __cdecl FUN_00ab8590()
 }   // namespace f3m_00ab8590
 
 // @f3 0x00aafc50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBSBoneLODController::CreateObject
 namespace f3m_00aafc50 {
 namespace f3m_00aafc50 {
 void* __cdecl FUN_0089eb90(unsigned int bytes);   // NiMemObject operator new
@@ -12338,6 +12349,7 @@ void f3m_00aac5f0::Array::FUN_00aac5f0()
 }   // namespace f3m_00aac5f0
 
 // @f3 0x00aae690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSParticleSystemManager::DetachChild
 namespace f3m_00aae690 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -12550,6 +12562,7 @@ __int64 __stdcall FUN_00aa2eb0(__int64 value) {
 }   // namespace f3m_00aa2eb0
 
 // @f3 0x00aa2f40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): LockFreeQueue<NiPointer<IOTask> >::IncrementCount
 namespace f3m_00aa2f40 {
 struct CountedStateAA2F40 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14;
@@ -13604,6 +13617,7 @@ FUN_00ab8480::FUN_00ab8480() : type(2) {}
 }   // namespace f3m_00ab8480
 
 // @f3 0x00aafff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBSBoneLODController::~NiBSBoneLODController
 namespace f3m_00aafff0 {
 namespace Task2421 {
 void __cdecl FUN_0089e890(void*);
@@ -15417,6 +15431,7 @@ void RangeNameObj::FUN_00aa9930()
 }   // namespace f3m_00aa9930
 
 // @f3 0x00aad410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSCullingProcess::Process
 namespace f3m_00aad410 {
 namespace Worker2512 {
 struct HostV;
@@ -17490,6 +17505,7 @@ void Modifier::FUN_00ab61a0(ModifierBase* base,CloneProcess& process)
 }   // namespace f3m_00ab61a0
 
 // @f3 0x00aae3d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSParticleSystemManager::DetachChild
 namespace f3m_00aae3d0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -17968,6 +17984,7 @@ FUN_00aae280* Owner::FUN_00aae560(void* arg) {
 }   // namespace f3m_00aae560
 
 // @f3 0x00aae450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSParticleSystemManager::DetachChildAt
 namespace f3m_00aae450 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -18576,6 +18593,7 @@ void __thiscall Copier::FUN_00aa7ab0(char* dst, char* src, unsigned int count)
 }   // namespace f3m_00aa7ab0
 
 // @f3 0x00ab0350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFurnitureMarker::~BSFurnitureMarker
 namespace f3m_00ab0350 {
 namespace task2632 {
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -18911,6 +18929,7 @@ int* NavEntryOwner::FUN_00aa7cb0() {
 }
 
 // @f3 0x00aa67b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSReference::BSReference
 namespace f3m_00aa67b0 {
 namespace task2674 {
 struct FUN_00825800 {virtual void v0();virtual void DeleteThis();long refs;FUN_00825800();void FUN_00825830();~FUN_00825800(){FUN_00825830();}};
@@ -19046,6 +19065,7 @@ Object* FUN_00aab240() { return new Object; }
 }   // namespace f3m_00aab240
 
 // @f3 0x00aa1fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundRoom::CheckBound
 namespace f3m_00aa1fe0 {
 namespace task2664 {
 struct FUN_00c39c80_obj
@@ -19629,6 +19649,7 @@ void NiPersistentSrcTextureRendererData::FUN_00aaa1d0(NiStream& kStream)
 }   // namespace f3m_00aaa1d0
 
 // @f3 0x00aa2040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundRoom::CheckBound
 namespace f3m_00aa2040 {
 struct FUN_00aa2040_obj
 {
@@ -20133,6 +20154,7 @@ int __cdecl FUN_00aab440(Owner* pOwner, void** a2, unsigned char bFallback)
 }
 
 // @f3 0x00aaac90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTArray<NiPointer<NiRefObject>,NiTNewInterface<NiPointer<NiRefObject> > >::`scalar deleting destructor'
 namespace f3_00aaac90 {
 struct Heap { void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -21758,6 +21780,7 @@ void Object::FUN_00ab9310(Stream* stream) {
 }   // namespace f3m_00ab9310
 
 // @f3 0x00ab60d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPSysStripUpdateModifier::LoadBinary
 namespace f3m_00ab60d0 {
 namespace task2788 {
 struct Binary {void* vtable; unsigned int position; unsigned int (__cdecl* read)(Binary*,void*,unsigned int,unsigned int*,unsigned int);};
@@ -23253,6 +23276,7 @@ void Object::FUN_00ab05a0(Stream& s) {
 }   // namespace f3m_00ab05a0
 
 // @f3 0x00aa6010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSXFlags::BSXFlags
 extern const char* DAT_0116d6e0;
 namespace f3m_00aa6010 {
 namespace Task2892 {
@@ -23368,6 +23392,7 @@ FUN_00ab7c10::FUN_00ab7c10(){FUN_008245d0(DAT_0116eb64);}
 }   // namespace f3m_00ab7c10
 
 // @f3 0x00aa5fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSXFlags::BSXFlags
 namespace task2897 {
 struct FUN_008459f0 {int unk04,unk08;FUN_008459f0();virtual ~FUN_008459f0();};
 struct Mid: FUN_008459f0 {int unk0c;Mid(){unk0c=0;}virtual ~Mid(){}};
@@ -25335,6 +25360,7 @@ Node_aa9840* Node_aa9840::FUN_00aa9840()
 }   // namespace f3m_00aa9840
 
 // @f3 0x00aae770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSParticleSystemManager::DetachChildAt
 namespace f3m_00aae770 {
 struct Reference00aae770 {
     virtual void Reserved();
@@ -26649,6 +26675,7 @@ void __thiscall FUN_00aae3a0_Obj::FUN_00aae3a0()
 }   // namespace f3m_00aae3a0
 
 // @f3 0x00aa6590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTaskThread::`scalar deleting destructor'
 extern "C" void* FUN_00d9b0a4;
 namespace f3m_00aa6590 {
 extern "C" unsigned long (__stdcall *DAT_00d9b1b8)(unsigned long);
@@ -27266,6 +27293,7 @@ Mesh* FUN_00ab10c0(const Vec3& size,const Color4* color) {
 }
 
 // @f3 0x00aa3640 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): LockFreeQueue<NiPointer<IOTask> >::Pop
 namespace f3m_00aa3640 {
 namespace f3m_00aa3640 {
 
@@ -28572,6 +28600,7 @@ void Owner::FUN_00aa8f50()
 }   // namespace f3m_00aa8f50
 
 // @f3 0x00aad780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundSphere::CheckBound
 #include <math.h>
 namespace f3m_00aad780 {
 
@@ -29349,6 +29378,7 @@ void f3m_00aa4df0::FUN_005e5280::FUN_00aa4080()
 }
 
 // @f3 0x00aa53e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): QueuedFileEntry::GenerateKey
 extern volatile long DAT_0116d13c;
 namespace f3m_00aa53e0 {
 namespace f3m_00aa53e0 {
@@ -29537,6 +29567,7 @@ float FUN_00ab5730(float x)
 }   // namespace f3m_00ab5730
 
 // @f3 0x00ab8f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSParentVelocityModifier::Initialize
 namespace f3m_00ab8f60 {
 struct V3 { float x,y,z; };
 struct Rec28 { V3 v; float pad[4]; };
@@ -30619,6 +30650,7 @@ JackGeometry* __cdecl FUN_00ab3120(float scale)
 }   // namespace f3m_00ab3120
 
 // @f3 0x00aa49c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): IOManager::UpdateQueue
 extern bool DAT_0116d174;
 extern unsigned int DAT_0116d148;
 extern unsigned int DAT_0116d154;
@@ -30911,6 +30943,7 @@ bool IterateAA::Owner::FUN_00aa3850(void* context,Pair* key,Smart* result) {
 }   // namespace f3m_00aa3850
 
 // @f3 0x00aac8e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPolygon2D::Triangulate
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 namespace PolygonWork {
@@ -33313,6 +33346,7 @@ bool qab0630::Entry::FUN_00ab0190(const Entry& rhs) const
 }
 
 // @f3 0x00aa56b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSSimpleArray<NiPointer<QueuedFile>,1024>::Add
 __declspec(noinline) int QueuedParents::FUN_00aa56b0_Impl(const NiPointer<QueuedFile>& item)
 {
     int index = FUN_005e5350();
@@ -34244,6 +34278,7 @@ void FUN_00aab8c0(NiCamera* pkSrc, const NiPlane& kPlane, NiCamera* pkDst)
 }   // namespace f3m_00aab8c0
 
 // @f3 0x00aa2a00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTaskManager<__int64>::AddTask
 namespace f3m_00aa2a00 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -34494,6 +34529,7 @@ NiNode* __cdecl FUN_00ab2d70(float fX, float fY, float fZ, int iArg0, int iArg1,
 }   // namespace f3m_00ab2d70
 
 // @f3 0x00aa01c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundOBB::CheckBound
 #include <math.h>
 namespace f3m_00aa01c0 {
 // 0x00aa01c0: BSMultiBoundOBB::CheckBSBound. Tests the 8 corners of another box (axis-aligned or oriented) against

@@ -156,6 +156,7 @@ void __stdcall FUN_009de9f0(const int** pIdx, const Vec4_e9f0** pSrc, int unused
 }   // namespace f3m_009de9f0
 
 // @f3 0x009c3190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleTriangleAgent::getClosestPoints
 namespace f3m_009c3190 {
 // 0x009c3190: the closest points between a capsule (body A) and a triangle (body B), reported to a collector
 // (hkpCapsuleTriangleAgent::getClosestPoints in Havok terms). Capsule end points and triangle are moved to world
@@ -1234,6 +1235,7 @@ void hkpCapsuleTriangleAgent::FUN_009c4120(const hkpCdBody& bodyA, const hkpCdBo
 }   // namespace f3m_009c4120
 
 // @f3 0x009c5400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleCapsuleAgent::staticGetClosestPoints
 namespace f3m_009c5400 {
 // 0x009c5400: the closest points between two capsules, reported to a collector
 // (hkpCapsuleCapsuleAgent::staticGetClosestPoints in Havok terms). Both capsules' end points are moved to world

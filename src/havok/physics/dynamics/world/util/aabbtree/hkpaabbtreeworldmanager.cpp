@@ -350,6 +350,7 @@ struct FUN_00d0a1a0 {
 
 // Sets a and b to the addresses of two globals, frees this if p has bit 0 set, and returns this.
 // @f3 0x00a649d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStatisticsCollector::`scalar deleting destructor'
 extern int DAT_00e86ec8;
 int __thiscall FUN_00d0a1a0::Init(int aiFlags)
 {

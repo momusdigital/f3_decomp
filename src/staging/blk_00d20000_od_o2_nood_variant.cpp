@@ -54,6 +54,7 @@ struct ContactBody
 };
 
 // @f3 0x009a9ba0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkRigidMotionUtilCanDeactivateFinal
 bool FUN_00d28560(void* unused, char** items, int count, int offset)
 {
     for (int i = count - 1; i >= 0; i--)

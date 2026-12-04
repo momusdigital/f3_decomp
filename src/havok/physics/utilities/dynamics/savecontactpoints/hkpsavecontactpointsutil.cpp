@@ -2153,6 +2153,7 @@ struct FUN_00dce7e0_local
 // @f3 0x00a4dea0 (community match, verified in this file)
 extern "C" void __cdecl FUN_00a4e040(int, int, int, void*);
 
+// Proposed name (inferred, medium confidence): hkpSaveContactPointsUtil::loadContactPoints
 void __cdecl FUN_00dce7e0(int aiArg1, int aiArg2, int* p, int d)
 {
     FUN_00dce7e0_local local;

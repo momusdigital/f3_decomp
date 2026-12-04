@@ -727,6 +727,7 @@ void FUN_00a61800_Class::FUN_00a61800(IntArr* arr) {
 }   // namespace f3m_00a61800
 
 // @f3 0x00a705e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPairwiseCollisionFilter::isCollisionEnabled
 namespace f3m_00a705e0 {
 struct Ref_a705e0 { int unk00,unk04,unk08,unk0C; signed char unk10; };
 struct Pair_a705e0 { unsigned int first,second; };
@@ -1244,6 +1245,7 @@ void f3m_00a777a0::Owner::FUN_00a777a0(ReferencedObject* object)
 }   // namespace f3m_00a777a0
 
 // @f3 0x00a619f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::displayGeometry
 namespace f3m_00a619f0 {
 struct Renderer19 {
     void FUN_009ee8d0(int value);
@@ -1764,6 +1766,7 @@ struct Owner{int unk00;Array array;void FUN_00a602b0(unsigned short,unsigned sho
 }   // namespace f3m_00a602b0
 
 // @f3 0x00a6bb60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplayCone::generateConeVertices
 #include <math.h>
 extern const double DAT_00dc0760;
 namespace f3m_00a6bb60 {
@@ -2634,6 +2637,7 @@ void FUN_00a7acf0(int link, int axis, ChainSolverState* info, VelocityPair* outp
 }   // namespace f3m_00a7acf0
 
 // @f3 0x00a75380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpLinearParametricCurve::getNearestPoint
 #include <math.h>
 extern const float DAT_00dbea4c;
 namespace f3m_00a75380 {
@@ -3244,6 +3248,7 @@ void __cdecl FUN_00a7d5c0(const ConstraintInfo& info, const hkVector4& impulse, 
 }   // namespace f3m_00a7d5c0
 
 // @f3 0x00a75860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpLinearParametricCurve::getTangent
 #include <math.h>
 namespace f3m_00a75860 {
 int __cdecl FUN_00954d20(float);
@@ -3657,6 +3662,7 @@ hkpMultiRayShape::hkpMultiRayShape(const Ray* rays, int nRays, hkReal rayPenetra
 }   // namespace f3m_00a72c90
 
 // @f3 0x00a74910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPointToPathConstraintData::setInWorldSpace
 namespace f3m_00a74910 {
 // 0x00a74910: hkpPointToPathConstraintData::setInWorldSpace(const hkTransform& slidingBodyTransform,
 // const hkTransform& referenceBodyTransform, const hkVector4& pivotWs, hkpParametricCurve* path,
@@ -3883,6 +3889,7 @@ void hkpPointToPathConstraintData::FUN_00a74910(const hkTransform& slidingBodyTr
 }   // namespace f3m_00a74910
 
 // @f3 0x00a6d020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPulleyDrawer::drawConstraint
 namespace f3m_00a6d020 {
 // 0x00a6d020: hkpPulleyDrawer::drawConstraint(hkpConstraintInstance* constraint,
 // hkDebugDisplayHandler* displayHandler, int tag) of Havok 5.5.0 (hkpUtilities, compiled with
@@ -4645,6 +4652,7 @@ void caller_of_S687a0() { FUN_00a687a0(g687a0_b, g687a0_a, g687a0_h, g687a0_in, 
 }   // namespace f3m_00a687a0
 
 // @f3 0x00a6ddd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWheelDrawer::drawConstraint
 namespace f3m_00a6ddd0 {
 // 0x00a6ddd0: hkpWheelDrawer::drawConstraint(hkpConstraintInstance* constraint,
 // hkDebugDisplayHandler* displayHandler, int tag) of Havok 5.5.0 (hkpUtilities, compiled with
@@ -5139,6 +5147,7 @@ void Solver::FUN_00a70cc0(const Input& input, Output& output)
 }   // namespace f3m_00a70cc0
 
 // @f3 0x00a74b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPointToPathConstraintData::buildJacobian
 #include <math.h>
 namespace f3m_00a74b00 {
 
@@ -5889,6 +5898,7 @@ void QA32::FUN_00a6f090(QA32Body* body, QA32Disp* disp, int tag)
 }   // namespace f3m_00a6f090
 
 // @f3 0x00a75f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpLinearParametricCurve::addPoint
 namespace f3m_00a75f80 {
 
 
@@ -6407,6 +6417,7 @@ void __cdecl FUN_00a798b0(S00a798b0_P1* p1, S00a798b0_Obj* obj, S00a798b0_P3* p3
 }   // namespace f3m_00a798b0
 
 // @f3 0x00a72170 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpPointToPlaneConstraintData::setInBodySpace
 #include <math.h>
 namespace f3m_00a72170 {
 

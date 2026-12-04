@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b504d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParallaxShader::InitPass
 namespace f3m_00b504d0 {
 
 struct PassProgram1534 {

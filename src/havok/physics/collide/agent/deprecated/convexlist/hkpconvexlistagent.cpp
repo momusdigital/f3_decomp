@@ -1079,6 +1079,7 @@ struct hkpCdPointCollector
 
 // If TestGsk reports a hit calls QueryClosestPoints; else adds the closest point to a4 when its distance exceeds b's shape threshold, otherwise calls QueryClosestPoints.
 // @f3 0x009bd790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexListAgent::staticGetClosestPoints
 extern "C" void __cdecl FUN_00a34cf0(const void* a, const void* b, const void* c, void* d);
 extern "C" void __cdecl FUN_00a34e90(const void* a, const void* b, const void* c, void* d);
 extern "C" void __cdecl FUN_009be640(const void* a, const void* b, const void* c, void* d);

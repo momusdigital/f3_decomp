@@ -9,6 +9,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009d5cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape
 extern int DAT_010f3170;
 namespace f3m_009d5cb0 {
 struct unkAlloc { void Free(void* p, int n, int t); void* Alloc(int n, int t); };
@@ -407,6 +408,7 @@ int Builder9dfbc0::FUN_009dfbc0(const Vec9dfbc0& v)
 }   // namespace f3m_009dfbc0
 
 // @f3 0x009d4080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvAgent::createShapeBvAgent
 namespace f3m_009d4080 {
 extern unsigned long DAT_010f3170;
 struct Alloc4080 { void* FUN_008f6d30(unsigned int bytes, unsigned int tag) throw(); };
@@ -452,6 +454,7 @@ void __cdecl FUN_009ce2a0(unsigned int unused, unsigned int a, unsigned int b, O
 }   // namespace f3m_009ce2a0
 
 // @f3 0x009dac20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBreakableConstraintData::isValid
 namespace f3m_009dac20 {
 namespace n9dac20 {
 struct Inner {
@@ -522,6 +525,7 @@ void FUN_009c00e0(Registry* registry)
 }   // namespace f3m_009c00e0
 
 // @f3 0x009d40d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvAgent::registerAgent
 namespace f3m_009d40d0 {
 namespace Task0790 {
 void FUN_009d4080();
@@ -561,6 +565,7 @@ void FUN_009d40d0(Registry* registry)
 }   // namespace f3m_009d40d0
 
 // @f3 0x009c0050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiRayConvexAgent::createMultiRayConvexAgent
 extern int DAT_010f3170;
 namespace f3m_009c0050 {
 namespace n9c0050 {
@@ -595,6 +600,7 @@ n9c0050::FUN_009bffd0* __cdecl FUN_009c0050(int a, int b, int c, int d)
 }   // namespace f3m_009c0050
 
 // @f3 0x009d1fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeCollectionAgent::registerAgent
 namespace f3m_009d1fd0 {
 namespace task0791 {
 void FUN_009d1f80();
@@ -1254,6 +1260,7 @@ void FUN_009dad50_Owner::FUN_009dad50()
 }   // namespace f3m_009dad50
 
 // @f3 0x009d6ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkLoader::~hkLoader
 namespace n9d6ef0 {
 extern unsigned long DAT_010f3170;
 struct Alloc { void FUN_008f6d90(void* p, int size, int tag) throw(); };
@@ -1402,6 +1409,7 @@ void __cdecl FUN_009caf70(Registry* p){Funcs f;f.b1=0;f.b2=0;FUN_009caf40(&f);p-
 }   // namespace f3m_009caf70
 
 // @f3 0x009c9fd0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSphereSphereAgent::registerAgent2
 namespace f3m_009c9fd0 {
 namespace task0999 {
 struct Funcs {void* p1; void* p2; void* p3; void* p4; unsigned char b1,b2;};
@@ -1550,6 +1558,7 @@ FUN_009d6c00::~FUN_009d6c00() throw()
 }
 
 // @f3 0x009c4740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleCapsuleAgent::createCapsuleCapsuleAgent
 #include <new>
 namespace task9c4740 {
 extern unsigned int DAT_010f3170;
@@ -1599,6 +1608,7 @@ void C9dd9b0::FUN_009dd9b0(FUN_009de610* obj, int b)
 }
 
 // @f3 0x009d60c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageExtendedMeshShape::MeshSubpartStorage::`scalar deleting destructor'
 namespace f3m_009d60c0 {
 namespace f3m_009d60c0 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O009d60c0 { char pad[4]; unsigned short w; void FUN_009d5ef0(); O009d60c0* FUN_009d60c0(unsigned int flags); };
@@ -1606,6 +1616,7 @@ O009d60c0* O009d60c0::FUN_009d60c0(unsigned int flags) { FUN_009d5ef0(); if (fla
 }   // namespace f3m_009d60c0
 
 // @f3 0x009d60f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageExtendedMeshShape::ShapeSubpartStorage::`scalar deleting destructor'
 namespace f3m_009d60f0 {
 namespace f3m_009d60f0 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O009d60f0 { char pad[4]; unsigned short w; void FUN_009d6000(); O009d60f0* FUN_009d60f0(unsigned int flags); };
@@ -1683,6 +1694,7 @@ Obj_009c97e0* __cdecl FUN_009c97e0(int, int, int, int a) {
 }   // namespace f3m_009c97e0
 
 // @f3 0x009c80a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereCapsuleAgent::createCapsuleSphereAgent
 namespace f3m_009c80a0 {
 extern void* (__stdcall* const DAT_00d9b080)(unsigned int);
 struct Pool_009c80a0 { void* FUN_008f6d30(int size, int kind); };
@@ -1713,6 +1725,7 @@ Obj_009c80a0* __cdecl FUN_009c80a0(int, int, int, int a) {
 }   // namespace f3m_009c80a0
 
 // @f3 0x009c8030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereCapsuleAgent::createSphereCapsuleAgent
 namespace f3m_009c8030 {
 extern void* (__stdcall* const DAT_00d9b080)(unsigned int);
 struct Pool_009c8030 { void* FUN_008f6d30(int size, int kind); };
@@ -2403,6 +2416,7 @@ void S_00d45970_BvAgent::FUN_009d3da0(const S_00d45970_CdBody& bodyA, const S_00
 }   // namespace f3m_009d3da0
 
 // @f3 0x009d6bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageMeshShape::SubpartStorage::`scalar deleting destructor'
 extern int DAT_010f3170;
 namespace f3m_009d6bd0 {
 
@@ -2428,6 +2442,7 @@ void* Make9d6bd0() { return new FUN_009d6bd0; }
 }   // namespace f3m_009d6bd0
 
 // @f3 0x009c5770 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpCapsuleCapsuleAgent::`scalar deleting destructor'
 extern int DAT_010f3170;
 namespace f3m_009c5770 {
 namespace n9c5770 {
@@ -2625,6 +2640,7 @@ void FUN_009df510_Owner::FUN_009df510()
 }   // namespace f3m_009df510
 
 // @f3 0x009d9880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCachingShapePhantom::hkpCachingShapePhantom
 namespace f3m_009d9880 {
 struct FUN_0090de70 {
 virtual ~FUN_0090de70() throw();
@@ -2801,6 +2817,7 @@ const char* __cdecl FUN_009d46a0(int shapeType) {
 }   // namespace f3m_009d46a0
 
 // @f3 0x009c0090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiRayConvexAgent::createConvexMultiRayAgent
 namespace f3m_009c0090 {
 extern unsigned long DAT_010f3170;
 struct Allocc0090 { void* FUN_008f6d30(unsigned int bytes, unsigned int tag) throw(); };
@@ -2826,6 +2843,7 @@ Basec0090* __cdecl FUN_009c0090(int a, int b, int c, int d) { return new Derived
 }
 
 // @f3 0x009d1f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeCollectionAgent::createListBAgent
 namespace f3m_009d1f80 {
 extern unsigned long DAT_010f3170;
 struct Allocd1f80 { void* FUN_008f6d30(unsigned int bytes, unsigned int tag) throw(); };
@@ -2909,6 +2927,7 @@ hkpWheelConstraintData::hkpWheelConstraintData() throw() {
 }   // namespace f3m_009dc0f0
 
 // @f3 0x009c6f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereTriangleAgent::createTriangleSphereAgent
 extern int DAT_010f3170;
 namespace f3m_009c6f70 {
 namespace f3m_009c6f70 {
@@ -3201,6 +3220,7 @@ Node* __thiscall Object::FUN_009da5d0(Source* source, Check* check)
 }
 
 // @f3 0x009d35d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvAgent::createBvShapeAgent
 namespace f3m_009d35d0 {
 namespace t9d35d0 {
 struct Node { int unk00; short unk04; void FUN_009d3530(int,int,int,int); };
@@ -3335,6 +3355,7 @@ void Obj::FUN_009deff0()
 }   // namespace f3m_009deff0
 
 // @f3 0x009c6ee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereTriangleAgent::createSphereTriangleAgent
 extern int DAT_010f3170;
 extern void* const VTBL_00e7f1c8;
 namespace f3m_009c6ee0 {
@@ -3374,12 +3395,14 @@ void* FUN_009c6ee0(int a, void* b, int c, int d)
 }   // namespace f3m_009c6ee0
 
 // @f3 0x009d3320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereAgent::`scalar deleting destructor'
 namespace f3m_009d3320 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace Delete391{extern unsigned long DAT_010f3170;extern int DAT_00dcc494;struct Heap{void FUN_008f6d90(void*,unsigned int,int);};struct Entry{unsigned int key,value;};struct Array{Entry*data;unsigned int size,capacityFlags;void Free(){if(!(capacityFlags&0x80000000)){unsigned int capacity=capacityFlags&0x3fffffff;Heap*heap=(Heap*)TlsGetValue(DAT_010f3170);heap->FUN_008f6d90(data,capacity*8,23);}}};struct Owner{void*vtable;unsigned short memory,refs;unsigned int unk08;Array array;Owner*FUN_009d3320(unsigned int);};Owner*Owner::FUN_009d3320(unsigned int flags){array.Free();vtable=&DAT_00dcc494;if(flags&1){Heap*heap=(Heap*)TlsGetValue(DAT_010f3170);heap->FUN_008f6d90(this,memory,31);}return this;}}
 }   // namespace f3m_009d3320
 
 // @f3 0x009d1f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeCollectionAgent::createListAAgent
 namespace f3m_009d1f40 {
 namespace prefixed_constraint_factory {
 extern unsigned int DAT_010f3170;extern "C" void* (__stdcall* DAT_00d9b080)(unsigned int);
@@ -3444,6 +3467,7 @@ void Owner::FUN_009df5c0(){scheme->commands.Append(0);}
 }   // namespace f3m_009df5c0
 
 // @f3 0x009dcd80 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpRagdollLimitsData::`scalar deleting destructor'
 namespace deletion_009dcd80 {
 extern unsigned int DAT_010f3170;extern "C" void* (__stdcall* DAT_00d9b080)(unsigned int);
 extern const void* const DAT_00dcc494[];
@@ -3632,6 +3656,7 @@ void Obj::FUN_009d8a20()
 }   // namespace f3m_009d8a20
 
 // @f3 0x009cc850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPredGskfAgent::createPredGskfAgent
 extern int DAT_010f3170;
 extern int DAT_00e7ed74;
 namespace f3m_009cc850 {
@@ -4049,6 +4074,7 @@ int FUN_009d61b0(void* self)
 }   // namespace f3m_009d61b0
 
 // @f3 0x009d73c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkXmlPackfileWriter::save
 extern int DAT_010f3170;
 extern int DAT_00e7ff88;
 extern int DAT_00dcc494;
@@ -4655,6 +4681,7 @@ void Owner::FUN_009d6000()
 }
 
 // @f3 0x009c09c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereTriangleAgent::createTriangleMultiSphereAgent
 namespace f3m_009c09c0 {
 namespace f3m_009c09c0 {
 namespace n9c09c0 {
@@ -5131,6 +5158,7 @@ void FUN_009d41e0(int a1, int a2, BIG* src, int p4, int p5)
 }   // namespace f3m_009d41e0
 
 // @f3 0x009d2f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::staticLinearCast
 extern int DAT_00e7e9c8;extern float DAT_00de6e60;
 namespace f3m_009d2f50 {
 namespace Native1702 {
@@ -5209,6 +5237,7 @@ else FUN_00a3a750(b,a,&copy,&qa,0);
 }   // namespace f3m_009c0790
 
 // @f3 0x009ce1b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgent<hkpTransformAgent>::linearCast
 extern float DAT_00de6e60;
 namespace f3m_009ce1b0 {
 namespace n9ce1b0 {
@@ -5304,6 +5333,7 @@ void __stdcall FUN_009de870(void*,void*,void*,FaceSubdivision* shape,void* arg5,
 }   // namespace f3m_009de870
 
 // @f3 0x009c1960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::staticLinearCast
 namespace n9c1960 {
 
 struct __declspec(align(16)) Key { unsigned k0,k1,k2,k3; };
@@ -5681,6 +5711,7 @@ void __stdcall FUN_009dec70(int** commands, float** values, void* scheme,
 }   // namespace f3m_009dec70
 
 // @f3 0x009d44e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgent<hkpBvAgent>::linearCast
 namespace f3m_009d44e0 {
 namespace f3m_009d44e0 {
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
@@ -5718,6 +5749,7 @@ void Caster::FUN_009d44e0(void* a, void* b, const Xform& t, void* c, void* d) {
 }   // namespace f3m_009d44e0
 
 // @f3 0x009c0d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereTriangleAgent::staticGetPenetrations
 namespace f3m_009c0d40 {
 struct hkQuadReal
 {
@@ -5967,6 +5999,7 @@ void Obj::FUN_009d51f0() {
 }   // namespace f3m_009d51f0
 
 // @f3 0x009d96f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCachingShapePhantom::addOverlappingCollidable
 namespace f3m_009d96f0 {
 enum QShapeType { QSHAPE_INVALID = 0, QSHAPE_MAX = 32 };
 struct QShape { void* vtbl; int unk04; int unk08; QShapeType m_type; QShapeType getType() const { return m_type; } };
@@ -6068,6 +6101,7 @@ void QSelf::FUN_009d96f0(const QCdBody* a)
 }   // namespace f3m_009d96f0
 
 // @f3 0x009ce030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpTransformAgent>::processCollision
 namespace f3m_009ce030 {
 namespace cast3040 {
 typedef __declspec(align(16)) float SimdReal;
@@ -6423,6 +6457,7 @@ void __stdcall FUN_009ded20(int** stream, AngleRecord** cursor, int unused, Angl
 }   // namespace f3m_009ded20
 
 // @f3 0x009d3230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgent<hkpMultiSphereAgent>::linearCast
 extern float DAT_00de6e60;
 namespace f3m_009d3230 {
 namespace f3m_009d3230 {
@@ -7516,6 +7551,7 @@ unsigned Table::FUN_009d7250(const char* name,unsigned previous){
 }   // namespace f3m_009d7250
 
 // @f3 0x009c9d60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereSphereAgent::staticGetClosestPoints
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned __int64 __rdtsc(void);
 #pragma intrinsic(__rdtsc)
@@ -7991,6 +8027,7 @@ void caller_of_FUN_009cb070()
 }   // namespace f3m_009cb070
 
 // @f3 0x009c7ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::processCollision
 namespace f3m_009c7ed0 {
 namespace f3m_009c7ed0 {
 
@@ -8182,6 +8219,7 @@ void CleanupObject9d78c0::FUN_009d78c0(){table=DAT_00e80090;FUN_00a4ab20();}
 }   // namespace f3m_009d78c0
 
 // @f3 0x009d30d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::processCollision
 namespace f3m_009d30d0 {
 struct __declspec(align(16)) Slot7SimdReal
 {
@@ -8279,6 +8317,7 @@ void Slot7Agent::FUN_009d30d0(void* a, void* b, void* c, Slot7Collector* collect
 }   // namespace f3m_009d30d0
 
 // @f3 0x009c1fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::processCollision
 namespace f3m_009c1fd0 {
 struct __declspec(align(16)) Slot7SimdReal
 {
@@ -8376,6 +8415,7 @@ void Slot7Agent::FUN_009c1fd0(void* a, void* b, void* c, Slot7Collector* collect
 }   // namespace f3m_009c1fd0
 
 // @f3 0x009d4380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpBvAgent>::processCollision
 namespace f3m_009d4380 {
 struct __declspec(align(16)) Slot7SimdReal
 {
@@ -8473,6 +8513,7 @@ void Slot7Agent::FUN_009d4380(void* a, void* b, void* c, Slot7Collector* collect
 }   // namespace f3m_009d4380
 
 // @f3 0x009c45e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpCapsuleTriangleAgent>::processCollision
 namespace f3m_009c45e0 {
 struct __declspec(align(16)) Slot7SimdReal
 {
@@ -8570,6 +8611,7 @@ void Slot7Agent::FUN_009c45e0(void* a, void* b, void* c, Slot7Collector* collect
 }   // namespace f3m_009c45e0
 
 // @f3 0x009c6d80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpSphereBoxAgent>::processCollision
 namespace f3m_009c6d80 {
 struct __declspec(align(16)) Slot7SimdReal
 {
@@ -8667,6 +8709,7 @@ void Slot7Agent::FUN_009c6d80(void* a, void* b, void* c, Slot7Collector* collect
 }   // namespace f3m_009c6d80
 
 // @f3 0x009c9640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpSphereCapsuleAgent>::processCollision
 namespace f3m_009c9640 {
 struct __declspec(align(16)) Slot7SimdReal
 {
@@ -8764,6 +8807,7 @@ void Slot7Agent::FUN_009c9640(void* a, void* b, void* c, Slot7Collector* collect
 }   // namespace f3m_009c9640
 
 // @f3 0x009c0a30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereTriangleAgent::getPenetrations
 namespace f3m_009c0a30 {
 // 0x009c0a30: hkpMultiSphereTriangleAgent::getPenetrations(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
 // const hkpCollisionInput& input, hkpCdBodyPairCollector& collector) of Havok 5.5.0 (hkpCollide, compiled with
@@ -10182,6 +10226,7 @@ void hkpPrismaticConstraintData::FUN_009dd3a0(const hkTransform& bodyATransform,
 }   // namespace f3m_009dd3a0
 
 // @f3 0x009db830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWheelConstraintData::setInBodySpace
 #include <math.h>
 namespace f3m_009db830 {
 // 0x009db830: hkpWheelConstraintData::setInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB,
@@ -12695,6 +12740,7 @@ void hkpSphereCapsuleAgent::FUN_009c9120( const hkpCdBody& bodyA, const hkpCdBod
 }  // namespace f3m_009c9120
 
 // @f3 0x009c2240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCapsuleTriangleAgent3::sepNormal
 namespace f3m_009c2240 {
 // 0x009c2240: hkCapsuleTriangleAgent3::sepNormal(const hkpAgent3Input& input, hkpAgentEntry* entry,
 // hkpAgentData* agentData, hkVector4& separatingNormalOut) of Havok 5.5.0 (hkpInternal, a function of the
@@ -12950,6 +12996,7 @@ void __cdecl FUN_009c2240(const hkpAgent3Input& input, hkpAgentEntry* entry, hkp
 }   // namespace f3m_009c2240
 
 // @f3 0x009dc3d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpRagdollLimitsData::setInBodySpace
 #include <math.h>
 namespace f3m_009dc3d0 {
 
@@ -13070,6 +13117,7 @@ void hkpRagdollLimitsData::FUN_009dc3d0(const hkVector4& planeAxisA, const hkVec
 }   // namespace f3m_009dc3d0
 
 // @f3 0x009dcdc0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpPrismaticConstraintData::setInBodySpace
 #include <math.h>
 namespace f3m_009dcdc0 {
 
@@ -13193,6 +13241,7 @@ void hkpLimitedHingeConstraintData::FUN_009dcdc0(const hkVector4& pivotA, const 
 }   // namespace f3m_009dcdc0
 
 // @f3 0x009c0630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>::processCollision
 namespace f3m_009c0630 {
 struct QSimd
 {
@@ -13321,6 +13370,7 @@ void QSymAgent::FUN_009c0630(void* a, void* b, void* c, QGskOut* out)
 }   // namespace f3m_009c0630
 
 // @f3 0x009c1070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereTriangleAgent::getClosestPoints
 namespace f3m_009c1070 {
 // 0x009c1070: hkpMultiSphereTriangleAgent::getClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
 // const hkpCollisionInput& input, hkpCdPointCollector& collector) of Havok 5.5.0 (hkpCollide, compiled with
@@ -13682,6 +13732,7 @@ void hkpMultiSphereTriangleAgent::FUN_009c1070(const hkpCdBody& bodyA, const hkp
 }   // namespace f3m_009c1070
 
 // @f3 0x009c14a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereTriangleAgent::staticGetClosestPoints
 namespace f3m_009c14a0 {
 // 0x009c14a0: hkpMultiSphereTriangleAgent::staticGetClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
 // const hkpCollisionInput& input, hkpCdPointCollector& collector) of Havok 5.5.0 (hkpCollide, compiled with
@@ -15372,6 +15423,7 @@ void hkpSphereBoxAgent::FUN_009c5e70(const hkpCdBody& bodyA, const hkpCdBody& bo
 }   // namespace f3m_009c5e70
 
 // @f3 0x009c8340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereCapsuleAgent::getClosestPoint
 #include <math.h>
 namespace f3m_009c8340 {
 // 0x009c8340: hkpSphereCapsuleAgent::getClosestPoint(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
@@ -15711,6 +15763,7 @@ hkpSphereCapsuleAgent::ClosestPointResult __cdecl hkpSphereCapsuleAgent::FUN_009
 }   // namespace f3m_009c8340
 
 // @f3 0x009c8b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereCapsuleAgent::staticGetClosestPoints
 namespace f3m_009c8b90 {
 // 0x009c8b90: hkpSphereCapsuleAgent::staticGetClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
 // const hkpCollisionInput& input, hkpCdPointCollector& collector) of Havok 5.5.0 (hkpCollide, compiled with
@@ -16473,6 +16526,7 @@ void Link::FUN_009d9f40(const Point4* a, const Point4* b)
 }   // namespace f3m_009d9f40
 
 // @f3 0x009dbf00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWheelConstraintData::isValid
 namespace f3m_009dbf00
 {
 class hkBool
@@ -16706,6 +16760,7 @@ void Caller9cb050()
 }   // namespace f3m_009cb050
 
 // @f3 0x009d6340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageMeshShape::hkpStorageMeshShape
 namespace f3m_009d6340 {
 struct BaseA9d6340
 {
@@ -17015,6 +17070,7 @@ void hkpSimpleShapePhantom::FUN_009d9af0(const hkVector4& position, const hkpLin
 }   // namespace f3m_009d9af0
 
 // @f3 0x009c9b60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereSphereAgent::getClosestPoints
 #include <math.h>
 namespace f3m_009c9b60 {
 

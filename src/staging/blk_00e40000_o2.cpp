@@ -4483,6 +4483,7 @@ struct MotorObject {
 };
 // Zeroes value40, value44, vector20 and vector30, sets vtable to DAT_010e6834, calls FUN_00d2b260(0, 0) and returns this.
 // @f3 0x00a73270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpReorientAction::hkpReorientAction
 static __forceinline void SetZero4(__m128* v)
 {
     float* f = reinterpret_cast<float*>(v);

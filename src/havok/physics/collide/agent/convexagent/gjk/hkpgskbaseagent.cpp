@@ -64,6 +64,7 @@ class FUN_00dabed0_cls
 
 // If m_18 equals expected, stores value into m_18; otherwise sets m_18 to DAT_01012054 and zeroes m_20.
 // @f3 0x00a348c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGskBaseAgent::warpTime
 namespace Defaults370 { extern const float DAT_00db38b8; }
 void FUN_00dabed0_cls::SetValueIfExpected(float expected, float value, int unused) {
     if (m_18 == expected) {
@@ -161,6 +162,7 @@ struct StringCursor
 };
 
 // @f3 0x00a35510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGskBaseAgent::getClosestPoints
 extern unsigned int DAT_0116913c;
 struct __declspec(align(16)) hkVector4F3
 {
@@ -437,6 +439,7 @@ struct FUN_00dabf10_cls
 
 // Initializes the GskSub at m_0c from the two nodes, sets m_06, m_08 and the vtable, and stores the smaller of the two chain-end nodes' m_4c in m_1c.
 // @f3 0x00a34900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGskBaseAgent::hkpGskBaseAgent
 FUN_00dabf10_cls* FUN_00dabf10_cls::FUN_00dabf10(GskNode* apNodeA, GskNode* apNodeB, int a3)
 {
     m_06 = 1;

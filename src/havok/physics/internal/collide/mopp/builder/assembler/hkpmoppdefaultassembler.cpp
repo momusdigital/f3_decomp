@@ -2547,6 +2547,7 @@ struct FUN_00e07b90_vector
 };
 // Stores the minimum corner of bounds into result and sets result->w to a scale factor derived from the largest axis extent.
 // @f3 0x00a87650 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMoppDefaultAssembler::getScaleInfo
 static __forceinline void SetVecF3(FUN_00e07b90_vector* v, float x, float y, float z, float w)
 {
     v->x = x;

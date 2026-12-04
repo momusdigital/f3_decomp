@@ -152,6 +152,7 @@ struct E_00b445f0 { int unk00; short unk04; unsigned char unk06; };
 struct L_00b445f0 { int unk00; E_00b445f0** m_pData; int unk08; int unk0C; int m_uiItemCount; void FUN_00b2c0b0(int, int, bool, int, int, int, int, int); };
 struct C_00b445f0 { char pad[0x3c]; L_00b445f0* m_pPassList; void FUN_00b2b740(int); L_00b445f0* FUN_00b445f0(int, int, int, int, int, int); };
 
+// Proposed name (inferred, high confidence): BoltShaderProperty::GetRenderPasses
 L_00b445f0* C_00b445f0::FUN_00b445f0(int geom, int, int, int, int, int)
 {
     FUN_00b2b740(1);

@@ -1756,6 +1756,7 @@ void FUN_00ade640_Obj::FUN_00ade640()
 }   // namespace f3m_00ade640
 
 // @f3 0x00ad2700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPSysModifierFloatCtlr::SynchronizePoseInterpolator
 namespace f3m_00ad2700 {
 struct NiRTTI
 {

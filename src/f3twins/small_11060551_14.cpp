@@ -50,6 +50,7 @@ void __cdecl FUN_0089ec10(void*, unsigned int);
 void __fastcall FUN_00b562b0(void*);
 
 struct C_00b49040 { void* FUN_00b49040(unsigned char f); };
+// Proposed name (inferred, high confidence): VolumetricFogShader::`scalar deleting destructor'
 void* C_00b49040::FUN_00b49040(unsigned char f)
 {
     FUN_00b489e0(this);
@@ -58,6 +59,7 @@ void* C_00b49040::FUN_00b49040(unsigned char f)
 }
 
 struct C_00b56640 { void* FUN_00b56640(unsigned char f); };
+// Proposed name (inferred, high confidence): SpeedTreeFrondShader::`scalar deleting destructor'
 void* C_00b56640::FUN_00b56640(unsigned char f)
 {
     FUN_00b562b0(this);

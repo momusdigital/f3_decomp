@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009ce380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCollectionBvTreeAgent3_calcAabbs
 #include <math.h>
 namespace f3m_009ce380 {
 namespace Bounds009ce380 {

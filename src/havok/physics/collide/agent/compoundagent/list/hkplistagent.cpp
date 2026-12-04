@@ -144,6 +144,7 @@ struct FUN_00d368c0_cls
 };
 // Builds a CallArgs from the four arguments and m_08, calls v10 on a2, then passes it to FUN_00da48e0 with this+0x10.
 // @f3 0x009bed30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListAgent::updateShapeCollectionFilter
 extern "C" void __cdecl FUN_00a2b420(void* target, void* args);
 struct FUN_00d368c0_Virt
 {

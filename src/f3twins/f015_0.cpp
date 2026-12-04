@@ -279,9 +279,11 @@ struct C_00986640 { void FUN_00986640(); };
 void C_00986640::FUN_00986640() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_009a5e50 { void FUN_009a5e50(); };
+// Proposed name (inferred, medium confidence): hkpSampledHeightFieldShape::~hkpSampledHeightFieldShape
 void C_009a5e50::FUN_009a5e50() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_009b31d0 { void FUN_009b31d0(); };
+// Proposed name (inferred, high confidence): hkObjectCopier::~hkObjectCopier
 void C_009b31d0::FUN_009b31d0() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00a28300 { void FUN_00a28300(); };

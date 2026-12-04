@@ -2593,6 +2593,7 @@ public:
 
 // Sets or clears the bits in the last word of the bit field that extend beyond m_iNumBits based on value.
 // @f3 0x009b20f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBitField::fillUnusedBits
 void hkBitFieldD867::FUN_00d867e0(int value)
 {
     int lastWordIndex = ((m_iCapacityState & 0x7fffffff) - 1) >> 5;

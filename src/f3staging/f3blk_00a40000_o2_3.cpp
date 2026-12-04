@@ -63,6 +63,7 @@ void TranslatedShape::FUN_00a56820(const RayInput& input,const CollisionBody& bo
 }   // namespace f3m_00a56820
 
 // @f3 0x00a56d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexTranslateShape::castRayImpl
 extern "C" unsigned long DAT_0126835c;
 namespace f3m_00a56d10 {
 

@@ -6079,6 +6079,7 @@ void FunClass::FUN_0099f6a0(float* dest) {
 }   // namespace f3m_0099f6a0
 
 // @f3 0x0099eed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleShapePhantom::deallocateInternalArrays
 extern unsigned long DAT_010f3170;
 namespace f3m_0099eed0 {
 
@@ -7690,6 +7691,7 @@ void Ce1b0::FUN_0099e1b0(MXe1b0& out)
 }   // namespace f3m_0099e1b0
 
 // @f3 0x0099d6a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereMotion::applyPointImpulse
 namespace f3m_0099d6a0 {
 struct __declspec(align(16)) Vd6a0
 {
@@ -7958,6 +7960,7 @@ void __stdcall FUN_0099d3c0(M99d3c0* p)
 }   // namespace f3m_0099d3c0
 
 // @f3 0x0099daa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxMotion::getInertiaInvLocal
 namespace f3m_0099daa0 {
 // The engine keeps 3x4 float matrices in Havok layout: three rows of four floats, so the
 // diagonal elements sit at 0, 5 and 10. These cells are written straight into the live scene
@@ -13136,6 +13139,7 @@ void __stdcall FUN_0099d400(Matrix3* m)
 }   // namespace f3m_0099d400
 
 // @f3 0x0099d4a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereMotion::getInertiaWorld
 namespace f3m_0099d4a0 {
 namespace c_0099d4a0 {
 struct __declspec(align(16)) Vec4 {
@@ -13163,6 +13167,7 @@ void Motion::FUN_0099d4a0(Matrix3* out)
 }   // namespace f3m_0099d4a0
 
 // @f3 0x0099d830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereMotion::applyForce
 namespace f3m_0099d830 {
 struct __declspec(align(16)) Vec4_9d830 {
     float x;
@@ -13245,6 +13250,7 @@ void Obj9d830::FUN_0099d830(float s, const float* v)
 }   // namespace f3m_0099d830
 
 // @f3 0x0099d8c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereMotion::applyForce
 namespace f3m_0099d8c0 {
 namespace c_0099d8c0 {
 __declspec(align(16)) struct Vec { float x,y,z,w; };
@@ -13258,6 +13264,7 @@ void Owner::FUN_0099d8c0(float scale, Vec* in, void* q) { Vec out; out.x=in->x*s
 }   // namespace f3m_0099d8c0
 
 // @f3 0x0099d910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereMotion::applyTorque
 namespace f3m_0099d910 {
 namespace f3m_0099d910 {
 struct __declspec(align(16)) Vec4 { float x, y, z, w;
@@ -13440,12 +13447,14 @@ void f3m_0099e410::Body::FUN_0099e410(const Vec4& imp, const Vec4& pos)
 }   // namespace f3m_0099e410
 
 // @f3 0x0099e5a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterMotion::applyForce
 namespace f3m_0099e5a0 {
 namespace VectorTemplate0099e5a0 { struct V { float x,y,z,w; }; struct C { unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6c;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7c;unsigned unk80;unsigned unk84;unsigned unk88;unsigned unk8c;unsigned unk90;unsigned unk94;unsigned unk98;unsigned unk9c;unsigned unka0;unsigned unka4;unsigned unka8;unsigned unkac;unsigned unkb0;unsigned unkb4;unsigned unkb8;unsigned unkbc;unsigned unkc0;unsigned unkc4;unsigned unkc8; float factor; V output; void FUN_0099e5a0(float,const V*); };
 void C::FUN_0099e5a0(float s,const V* v) { __declspec(align(16)) V t; t.x=v->x*s; t.y=v->y*s; t.z=v->z*s; t.w=v->w*s; float f=factor; output.x += f*t.x; output.y += f*t.y; output.z += f*t.z; output.w += f*t.w; } }
 }   // namespace f3m_0099e5a0
 
 // @f3 0x0099e630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterMotion::applyForce
 namespace f3m_0099e630 {
 namespace f3m_0099e630 {
 
@@ -13481,6 +13490,7 @@ void Body::FUN_0099e630(float s, const Vec4& v, int arg) {
 }   // namespace f3m_0099e630
 
 // @f3 0x0099e680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterMotion::applyTorque
 namespace f3m_0099e680 {
 namespace task99e680 {
 __declspec(align(16)) struct Vec { float x,y,z,w; };
@@ -13490,6 +13500,7 @@ void Owner::FUN_0099e680(float scale,Vec* in) { Vec out; out.x=in->x*scale; out.
 }   // namespace f3m_0099e680
 
 // @f3 0x0099f4c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeCollection::castRayWithCollector
 namespace f3m_0099f4c0 {
 struct __declspec(align(16)) F3Vector4 { float x,y,z,w; };
 class hkpShapeCollection_L {

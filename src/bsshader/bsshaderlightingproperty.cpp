@@ -1315,6 +1315,7 @@ struct FUN_00b71600_S
 
 // Removes every list item after pkPos, calls FUN_00ba01a0 on each element, resets iField38 when bFlag is set, then removes pkPos itself.
 // @f3 0x00af4210 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSShaderLightingProperty::RemoveFencedLights
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 struct LightingElemCorrect { void FUN_00b221a0(void*, int); };
 

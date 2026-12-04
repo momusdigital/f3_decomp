@@ -653,6 +653,7 @@ void ObjectReferences::FUN_00b54710()
 }   // namespace f3m_00b54710
 
 // @f3 0x00b43df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoltShaderProperty::BoltShaderProperty
 #include <stdlib.h>
 #include <string.h>
 #include <new>
@@ -1377,6 +1378,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
 }   // namespace f3m_00b5c2c0
 
 // @f3 0x00b50e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParallaxShader::LoadPixelShaders
 extern int DAT_0116efb0;
 namespace f3m_00b50e50 {
 extern "C" void* __cdecl memset(void*, int, unsigned int);
@@ -3483,6 +3485,7 @@ void Manager0214::FUN_00b53bb0()
 }  // namespace fnv_00bd0540
 
 // @f3 0x00b54360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HairShader::~HairShader
 namespace f3m_00b54360 {
 struct RefObj
 {
@@ -4973,6 +4976,7 @@ FUN_00b45d40::FUN_00b45d40(Source* src, int argValue, bool flag)
 }
 
 // @f3 0x00b5a2a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSCubeMapCamera::~BSCubeMapCamera
 namespace f3m_00b5a2a0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -5373,6 +5377,7 @@ void TerrainShader::FUN_00b47b50(StrArray* arr)
 }
 
 // @f3 0x00b42d20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoltShader::BoltShader
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" void* __cdecl FUN_00c00610(void*,int,unsigned int);
@@ -6830,6 +6835,7 @@ void VolumetricFog::FUN_00b48860()
 }   // namespace f3m_00b48860
 
 // @f3 0x00b54940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HairShader::HairShader
 namespace f3m_00b54940 {
 namespace f3_0242 {
 struct Ref_bd12c0
@@ -7700,6 +7706,7 @@ FUN_00b470e0::~FUN_00b470e0()
 }
 
 // @f3 0x00b47f10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BeamShader::BeamShader
 namespace f3m_00b47f10 {
 // Adapted FNV recovery:8859 compatibility-overlay example.
 namespace task0277 {
@@ -7856,6 +7863,7 @@ FUN_00b47f10::FUN_00b47f10(CountedRef* pSource)
 }   // namespace f3m_00b47f10
 
 // @f3 0x00b562b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpeedTreeFrondShader::~SpeedTreeFrondShader
 namespace f3m_00b562b0 {
 namespace fo3_b562b0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -8136,6 +8144,7 @@ FUN_00b2b020* Shader::FUN_00b5d5b0(void* actor, unsigned short* missed, unsigned
 }  // namespace fnv_00bdb380
 
 // @f3 0x00b43020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoltShader::~BoltShader
 // Adapted recovery:9390 with actual FO3 helper bindings.
 namespace task0261 {
 struct ShaderObject
@@ -12123,6 +12132,7 @@ void __stdcall FUN_00b46df0(ViewerStrings* strings)
 }   // namespace f3m_00b46df0
 
 // @f3 0x00b51f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SkinShader::RecreateRendererData
 namespace f3m_00b51f80 {
 struct FUN_00b51f80_child {
     virtual void vf00();
@@ -12526,6 +12536,7 @@ FUN_00b46e90_cls* FUN_00b46fa0()
 }   // namespace f3m_00b46fa0
 
 // @f3 0x00b47a30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HairShaderProperty::CreateObject
 namespace f3m_00b47a30 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -13166,6 +13177,7 @@ Derived467c0* Owner467c0::FUN_00b467c0(int arg)
 }   // namespace f3m_00b467c0
 
 // @f3 0x00b47aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HairShaderProperty::CreateClone
 namespace f3m_00b47aa0 {
 void* operator new(unsigned int size)
 {
@@ -14248,6 +14260,7 @@ void* Owner::FUN_00b5c120(void* geometry,unsigned short* count,unsigned char typ
 }   // namespace f3m_00b5c120
 
 // @f3 0x00b50a20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParallaxShader::ParallaxShader
 namespace f3m_00b50a20 {
 struct Ref_b50a20
 {

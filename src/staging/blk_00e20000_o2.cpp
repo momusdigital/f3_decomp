@@ -3377,6 +3377,7 @@ struct S3b010Obj
 
 // Initializes S3b010Obj fields to default values and calls m_0c.FUN_00d21ce0(this) before returning this.
 // @f3 0x00a70be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStiffSpringChainData::hkpStiffSpringChainData
 struct FUN_00d21ce0_cls
 {
     volatile unsigned short unk00;

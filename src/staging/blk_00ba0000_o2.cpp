@@ -9234,6 +9234,7 @@ struct FUN_00bb83d0 : BaseEffect
     ~FUN_00bb83d0();
 };
 // @fnv 0x00bb83d0
+// Proposed name (inferred, medium confidence): ImageSpaceEffectInterface::~ImageSpaceEffectInterface
 FUN_00bb83d0::~FUN_00bb83d0()
 {
     if (DAT_01200810)

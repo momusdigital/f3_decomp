@@ -688,6 +688,7 @@ struct FUN_00c04310_class
 };
 
 // @f3 0x00b86920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceShader::SetupGeometryTextures
 void __thiscall FUN_00c04310_class::ReleaseStagePasses(int)
 {
     StageReturnPtr stageReturn;

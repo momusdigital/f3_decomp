@@ -386,6 +386,7 @@ Derived::Derived()
 }  // namespace fnv_00dff9a0
 
 // @f3 0x00a74070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDisableEntityCollisionFilter::hkpDisableEntityCollisionFilter
 namespace f3m_00a74070 {
 struct PartA_a74070
 {

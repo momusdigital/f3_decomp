@@ -322,6 +322,7 @@ void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 void __fastcall FUN_00b67380(void*);
 // Calls FUN_00b67380 on self, then if bit 0 of flags is set calls __Dummy_00b6fef0(self, 0x104), and returns self.
 // @fnv 0x00b68fb0
+// Proposed name (inferred, medium confidence): BSShaderPPLightingProperty::`scalar deleting destructor'
 void* __fastcall FUN_00b68fb0(void* self, int, unsigned char flags)
 {
     FUN_00b67380(self);
@@ -2377,6 +2378,7 @@ struct FUN_00b66f50 : FUN_00b71720
 
 // Initialises the object: allocates six texture pointer arrays of size count, two enabled/channels byte arrays, and sets default fields and flags.
 // @f3 0x00aea2f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::BSShaderPPLightingProperty
 extern bool DAT_0116fd94;
 extern float FUN_00dc8368;
 

@@ -6943,6 +6943,7 @@ void f3m_00b0f640_Owner::FUN_00b0f640(int unused)
 }   // namespace f3m_00b0f640
 
 // @f3 0x00b0eb60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSSimpleList<unsigned short>::AddHead
 extern Heap DAT_01090a78;
 namespace f3m_00b0eb60 {
 namespace ListB0eb60 {

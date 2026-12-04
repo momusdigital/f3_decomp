@@ -756,6 +756,7 @@ struct FUN_00ddf640_Cls : Obj
     unsigned char* __thiscall FUN_00ddf640();
 };
 // @f3 0x00a64f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStreamStatisticsCollector::popDir
 namespace Native1471 {
 void __cdecl FUN_00901f10(hkArrayChar*,int);
 void __cdecl FUN_00901e90(hkArrayChar*,int,int);

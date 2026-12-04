@@ -367,6 +367,7 @@ PortalGraph::PortalGraph(){root=0;room=0;}
 }   // namespace f3m_00ab4a40
 
 // @f3 0x00aae7a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSParticleSystemManager::SetAt
 #include <windows.h>
 namespace f3m_00aae7a0 {
 
@@ -1402,6 +1403,7 @@ bool FUN_00aa2860_cls::FUN_00aa2860(FUN_00aa2860_Req* p, RequestValue value)
 }   // namespace f3m_00aa2860
 
 // @f3 0x00aae4d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSParticleSystemManager::SetAt
 #include <windows.h>
 namespace f3m_00aae4d0 {
 namespace Worker2585 {

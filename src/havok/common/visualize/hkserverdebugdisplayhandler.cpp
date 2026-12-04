@@ -78,6 +78,7 @@ struct FUN_00dd9ab0_cls
 };
 
 // @f3 0x00a61db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::displayLine
 struct WorldLockStub
 {
     int unk00;
@@ -319,6 +320,7 @@ struct FUN_00dd9df0_cls
 
 // Locks the critical section, applies the given values to config and parent, then returns whether the config's check fails.
 // @f3 0x00a61950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::displayGeometry
 struct Bool95{char value;operator bool()const{return value!=0;}};
 struct Stream95{
     void FUN_009ee8d0(int value);
@@ -516,6 +518,7 @@ struct FUN_00dda290_cls
 };
 
 // @f3 0x00a61f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::displayText
 #include <windows.h>
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
 struct FUN_00dda290_lock

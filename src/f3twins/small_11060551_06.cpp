@@ -120,6 +120,7 @@ void* C_00aa2530::FUN_00aa2530(unsigned char f)
 }
 
 struct C_00b54b00 { void* FUN_00b54b00(unsigned char f); };
+// Proposed name (inferred, high confidence): HairShader::`scalar deleting destructor'
 void* C_00b54b00::FUN_00b54b00(unsigned char f)
 {
     FUN_00b54360(this);

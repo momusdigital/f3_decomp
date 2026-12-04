@@ -441,6 +441,7 @@ std::pair<EP*, EP*> FUN_00baad80(EP* _First, EP* _Last, PriorityGreater_aad80 _P
 }   // namespace f3m_00baad80
 
 // @f3 0x00ba0230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): compress_block
 extern unsigned char DAT_00ea6e80[];
 extern unsigned char DAT_00ea6c80[];
 extern unsigned char DAT_00ea6d80[];
@@ -855,6 +856,7 @@ void TreeC4::FUN_00ba26e0(OutC4* out)
 }   // namespace f3m_00ba26e0
 
 // @f3 0x00ba0960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): build_tree
 namespace f3m_00ba0960 {
 /* zlib.h -- interface of the 'zlib' general purpose compression library
   version 1.2.1, November 17th, 2003
@@ -1184,6 +1186,7 @@ void FUN_00ba2db0(FillRecordFO3* first, FillRecordFO3* last, const FillRecordFO3
 }   // namespace f3m_00ba2db0
 
 // @f3 0x00ba0cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _tr_align
 namespace f3m_00ba0cd0 {
 // Adapted from zlib 1.2.1 trees.c and deflate.h; original typed tables and macro expressions expanded to C++.
 namespace f3_00ba0cd0 {
@@ -1460,6 +1463,7 @@ s->last_eob_len = 7;
 }   // namespace f3m_00ba0cd0
 
 // @f3 0x00ba0ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _tr_flush_block
 namespace f3m_00ba0ec0 {
 /* zlib.h -- interface of the 'zlib' general purpose compression library
   version 1.2.1, November 17th, 2003

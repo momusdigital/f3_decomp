@@ -1606,6 +1606,7 @@ unsigned short __stdcall FUN_00b36750(int x)
 }   // namespace f3m_00b36750
 
 // @f3 0x00b2ab40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpeedTreeBillboardShaderProperty::SpeedTreeBillboardShaderProperty
 extern unsigned char DAT_00e9ee48;
 namespace f3m_00b2ab40 {
 
@@ -2454,6 +2455,7 @@ FUN_00b35f80::FUN_00b35f80(void* arg) : FUN_00b35bc0(arg) {
 }   // namespace f3m_00b35f80
 
 // @f3 0x00b2c830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TallGrassShader::Initialize
 extern __declspec(thread) int g_tls_298;
 namespace f3m_00b2c830 {
 struct AllocationGuardB2c830 {

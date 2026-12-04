@@ -545,6 +545,7 @@ hkBool PairFinder::FUN_009a1000(BoxSet* boxes, N9a1000::hkObjectArray<PairRecord
 }   // namespace f3m_009a1000
 
 // @f3 0x009b7580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent>::processCollision
 namespace f3m_009b7580 {
 namespace W06_2354 {
 struct __declspec(align(16)) Vec4 {
@@ -601,6 +602,7 @@ void Agent::FUN_009b7580(int a,int b,int c,Simplex* out) {
 }   // namespace f3m_009b7580
 
 // @f3 0x009beb30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpConvexListAgent>::processCollision
 namespace f3m_009beb30 {
 extern "C" void _ReadWriteBarrier();
 struct __declspec(align(16)) Vector2358
@@ -729,6 +731,7 @@ void FUN_009bada0(ScratchOwner* owner)
 }   // namespace f3m_009bada0
 
 // @f3 0x009bc4d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::staticLinearCast
 extern float FUN_00de6e60;
 namespace f3m_009bc4d0 {
 struct __declspec(align(16)) F3Vec4
@@ -804,6 +807,7 @@ void __cdecl FUN_009bc4d0(void* a1, void* a2, F3CastInput* input, int a4, int a5
 }   // namespace f3m_009bc4d0
 
 // @f3 0x009b7110 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSymmetricAgentLinearCast<hkpBvTreeAgent>::staticLinearCast
 extern char F3SymAgentFlipCastVt;
 namespace f3m_009b7110 {
 // Wrapper around FUN_00d30f50 (void(void*,void*,void*,void*,void*)): copies a 112-byte cast input,
@@ -929,11 +933,13 @@ HK_ASSERT_OBJECT_SIZE_OK_FUNC_t& HK_ASSERT_OBJECT_SIZE_OK_FUNC_t::FUN_009bd090(c
 }   // namespace f3m_009bd090
 
 // @f3 0x009be8a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSymmetricAgentLinearCast<hkpConvexListAgent>::staticLinearCast
 namespace f3m_009be8a0 {
 namespace Task9be8{struct Vector{__declspec(align(16)) float x;float y,z,w;};struct Transform{Vector v00,v10,v20,v30,v40,v50,v60;};extern float DAT_00de6e60;extern int DAT_00e7e9c8;struct Query{void*methods;float tolerance;int unk08;int unk0c;Vector position;void*target;int unk24;int unk28;int unk2c;Query(const Vector&v,void*p):methods(&DAT_00e7e9c8),tolerance(DAT_00de6e60),position(v),target(p){}};void __cdecl FUN_009bda50(void*,void*,Transform*,Query*,Query*);void __cdecl FUN_009be8a0(void*a,void*b,const Transform*source,void*first,void*second){Transform inverse=*source;inverse.v50.x=-source->v50.x;inverse.v50.y=-source->v50.y;inverse.v50.z=-source->v50.z;inverse.v50.w=-source->v50.w;Query left(source->v50,first);if(second){Query right(source->v50,second);FUN_009bda50(b,a,&inverse,&left,&right);}else FUN_009bda50(b,a,&inverse,&left,0);}}
 }   // namespace f3m_009be8a0
 
 // @f3 0x009be680 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent>::staticLinearCast
 extern float DAT_00de6e60;extern int DAT_00e7e9c8;
 namespace f3m_009be680 {
 namespace Forward409{
@@ -950,6 +956,7 @@ void __cdecl FUN_009be680(void*a,void*b,Input*input,void*object,void*optional){I
 }   // namespace f3m_009be680
 
 // @f3 0x009baa10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSymmetricAgent<hkpBvTreeAgent>::linearCast
 extern float DAT_00de6e60;
 namespace f3m_009baa10 {
 namespace task2840 {
@@ -992,6 +999,7 @@ void Agent2840::FUN_009baa10(int a, int b, const task2840::Body* body, void* p1,
 }   // namespace f3m_009baa10
 
 // @f3 0x009b76e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgent<hkpBvTreeStreamAgent>::linearCast
 extern float DAT_00de6e60;
 namespace f3m_009b76e0 {
 namespace n9b76e0 {
@@ -1034,6 +1042,7 @@ void C9b76e0::FUN_009b76e0(int a, int b, const n9b76e0::Body* body, void* p1, vo
 }   // namespace f3m_009b76e0
 
 // @f3 0x009bc5d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::processCollision
 namespace f3m_009bc5d0 {
 namespace Flip9bc5d0 {
 struct __declspec(align(16)) Scalar { float value; Scalar(float v):value(v){} operator float() const { return value; } };
@@ -1429,6 +1438,7 @@ void RayToCdPointCollector::FUN_009bbd50(const hkpCdBody& cdBody, const hkpShape
 }   // namespace f3m_009bbd50
 
 // @f3 0x009b7ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpMoppAgent>::processCollision
 namespace f3m_009b7ce0 {
 namespace f3m_009b7ce0 {
 
@@ -1719,6 +1729,7 @@ unsigned Tree9::FUN_009a83f0(const Aabb9& in, unsigned* hits,int maxNumKeys) con
 }   // namespace f3m_009a83f0
 
 // @f3 0x009b7380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpBvTreeStreamAgent>::processCollision
 namespace f3m_009b7380 {
 namespace f3m_009b7380 {
 // Scalar wrapper: the scale reaches addMul4 by const reference and is stored once per entry.
@@ -1813,6 +1824,7 @@ void f3m_009b7380::Agent::FUN_009b7380(int p1, int p2, int p3, f3m_009b7380::Col
 }   // namespace f3m_009b7380
 
 // @f3 0x009bf2b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgentLinearCast<hkpListAgent>::processCollision
 namespace f3m_009bf2b0 {
 // Symmetric collision agent wrapper: runs the wrapped agent with the two bodies exchanged, then flips
 // every contact point it added and, when the time of impact changed, the stored impact data.
@@ -2050,6 +2062,7 @@ void FUN_009bfd60(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpColli
 }   // namespace f3m_009bfd60
 
 // @f3 0x009ada30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereShape::getAabbImpl
 namespace f3m_009ada30 {
 struct Scalar9ada30 {
 
@@ -2947,6 +2960,7 @@ void __cdecl FUN_009bb7d0(const CdBody& bodyA, const CdBody& bodyB, const Input9
 }   // namespace f3m_009bb7d0
 
 // @f3 0x009a2230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleShape::closestInfLineSegInfLineSeg
 #include <math.h>
 namespace f3m_009a2230 {
 // 0x009a2230: hkpCapsuleShape::closestInfLineSegInfLineSeg(const hkVector4& A, const hkVector4& dA,
@@ -6703,6 +6717,7 @@ void hkpHeightFieldAgent::FUN_009bb290( const hkpCdBody& csBody, const hkpCdBody
 }   // namespace f3m_009bb290
 
 // @f3 0x009a09c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTriangleShape::castRayImpl
 namespace f3m_009a09c0 {
 // 0x009a09c0: hkpTriangleShape::castRayImpl(const hkpShapeRayCastInput& input, hkpShapeRayCastOutput& results) const
 // of Havok 5.5.0 (hkpCollide, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -12545,6 +12560,7 @@ void HingedBodyAction::FUN_009ae220(const hkStepInfo& stepInfo) {
 }   // namespace f3m_009ae220
 
 // @f3 0x009a1da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMovingSurfaceModifierConstraintAtom::collisionResponseEndCallback
 namespace f3m_009a1da0 {
 namespace f3m_009a1da0 {
 
@@ -12692,6 +12708,7 @@ void Self_009afd60::FUN_009afd60(const Arg_009afd60& p)
 }   // namespace f3m_009afd60
 
 // @f3 0x009b7210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkContactPoint::setFlipped
 namespace f3m_009b7210 {
 namespace f3m_009b7210 {
 
@@ -12746,6 +12763,7 @@ void hkContactPoint::FUN_009b7210(const hkContactPoint& src)
 }   // namespace f3m_009b7210
 
 // @f3 0x009b7840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgent<hkpShapeCollectionAgent>::linearCast
 namespace f3m_009b7840 {
 extern float DAT_00de6e60;
 extern unsigned int DAT_00e7e9c8;
@@ -12829,6 +12847,7 @@ void Owner::FUN_009b7840(int a0, int a1, Big70* p, int a3, void* a4)
 }   // namespace f3m_009b7840
 
 // @f3 0x009bc7b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgent<hkpHeightFieldAgent>::linearCast
 namespace f3m_009bc7b0 {
 namespace f3m_009bc7b0 {
 
@@ -13382,6 +13401,7 @@ finished:
 }   // namespace f3m_009bcad0
 
 // @f3 0x009bea40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgent<hkpConvexListAgent>::linearCast
 namespace f3m_009bea40 {
 namespace f3m_009bea40 {
 
@@ -13453,6 +13473,7 @@ void hkpSymmetricAgent::FUN_009bea40(const hkpCdBody& bodyA, const hkpCdBody& bo
 }   // namespace f3m_009bea40
 
 // @f3 0x009bf410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSymmetricAgent<hkpListAgent>::linearCast
 namespace f3m_009bf410 {
 namespace f3m_009bf410 {
 

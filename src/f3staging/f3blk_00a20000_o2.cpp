@@ -2322,6 +2322,7 @@ D00a2a280* D00a2a280::FUN_00a2a280(unsigned int flags)
 }   // namespace f3m_00a2a280
 
 // @f3 0x00a35760 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpGskfAgent::createGskfAgent
 extern unsigned long DAT_010f3170;
 namespace f3m_00a35760 {
 namespace f3m_00a35760 {
@@ -5148,6 +5149,7 @@ void __cdecl FUN_00a34a10(const CdBody_a34a10& bodyA, const CdBody_a34a10& bodyB
 }   // namespace f3m_00a34a10
 
 // @f3 0x00a3afd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleClosestContactCollector::addCdPoint
 namespace f3m_00a3afd0 {
 namespace Small495 {
 struct Record {float x,y,z,w,a,b,c,time;};
@@ -7919,6 +7921,7 @@ end_of_function:;
 }
 
 // @f3 0x00a3b260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGskCache::initTriangle
 namespace f3m_00a3b260 {
 typedef float hkReal;
 typedef unsigned short hkUint16;
@@ -8349,6 +8352,7 @@ hkBool BoxBoxCollisionDetection::FUN_00a3cc40(BoxBoxEdgeContact* contact)
 }   // namespace f3m_00a3cc40
 
 // @f3 0x00a36bd0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkGskManifold_convertEdgePoint
 namespace f3m_00a36bd0 {
 // hkGskManifold_convertEdgePoint (Havok 5.5.0, hkpInternal hkpGskManifoldUtil.cpp): a file-local function, so /O2
 // gives it a register calling convention (contact point and output in registers, work on the stack). Layouts and
@@ -8665,6 +8669,7 @@ void caller_of_FUN_00a36310()
 }   // namespace f3m_00a36310
 
 // @f3 0x00a36950 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkGskManifold_convertPointEdge
 namespace f3m_00a36950 {
 // hkGskManifold_convertPointEdge (Havok 5.5.0, hkpInternal hkpGskManifoldUtil.cpp): a file-local function, so /O2
 // gives it a register calling convention (eax = contact point, edi = output, work on the stack). Layouts and
@@ -8905,6 +8910,7 @@ void FUN_00a25d40()
 }   // namespace f3m_00a25d40
 
 // @f3 0x00a35eb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkGskManifold_convertFacePoint
 namespace f3m_00a35eb0 {
 // hkGskManifold_convertFacePoint of the Havok 5.5.0 SDK (hkpInternal, hkpGskManifoldUtil.obj), under the pack's
 // name: a file-static helper that turns one manifold contact point (a face of A, a point of B) into the point on A,
@@ -9548,6 +9554,7 @@ int standInCaller_00a35eb0( const hkpGskManifoldWork& work, const hkpGskManifold
 }   // namespace f3m_00a35eb0
 
 // @f3 0x00a35aa0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkGskManifold_convertPointFace
 namespace f3m_00a35aa0 {
 // hkGskManifold_convertPointFace of the Havok 5.5.0 SDK (hkpInternal, hkpGskManifoldUtil.obj), under the pack's
 // name: a file-static helper that turns one manifold contact point (a point of A, a face of B) into the point on A,

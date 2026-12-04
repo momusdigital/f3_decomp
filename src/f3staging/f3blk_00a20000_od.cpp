@@ -1745,6 +1745,7 @@ int hkpBoxBoxCollisionDetection::FUN_00a3d7c0( hkpBoxBoxManifold& manifold, hkpF
 }   // namespace f3m_00a3d7c0
 
 // @f3 0x00a30fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGsk::linearCast
 namespace f3m_00a30fb0 {
 // FUN_00a30fb0 = Havok 5.5.0 hkpGsk::linearCast (hkpInternal.lib, hkpGsk.obj; the stock release object is byte-exact
 // against the game). The .cpp and hkpGsk.h are not shipped: the class is reconstructed from the pdb, and linearCast,
@@ -7282,6 +7283,7 @@ void hkpBoxBoxCollisionDetection::FUN_00a3d0e0( hkpBoxBoxManifold& manifold, hkp
 }   // namespace f3m_00a3d0e0
 
 // @f3 0x00a3d5d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxBoxCollisionDetection::tryToAddPointOnEdge
 namespace f3m_00a3d5d0 {
 // FUN_00a3d5d0 = Havok 5.5.0 hkpBoxBoxCollisionDetection::tryToAddPointOnEdge (hkpInternal.lib,
 // hkpBoxBoxCollisionDetection.obj; the game bytes equal the stock release object, tools\hknear.py).
@@ -10190,6 +10192,7 @@ checkReadSector:
 }
 
 // @f3 0x00a36e30 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkGskManifold_convertFeature
 namespace f3m_00a36e30 {
 // Havok 5.5.0, hkpInternal.lib, hkpGskManifoldUtil.obj.
 // Reconstructed from the release and hybrid records of hkpGskManifoldUtil.cpp:

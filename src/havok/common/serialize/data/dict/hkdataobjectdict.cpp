@@ -7551,6 +7551,7 @@ class OwnerDC9E
 
 // Looks up an existing entry for key, allocates a slot, links the new entry to the old one, and stores the slot index in m_kFormatEntries.
 // @f3 0x00a480b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkSerializeMultiMap<void *,void *>::insert
 struct OwnerStub_00a2a180
 {
     int FUN_00a2a180();
@@ -7748,6 +7749,7 @@ struct DCAAOwner
 };
 // If key is non-null, removes a matching entry; if GetIteratorKey returns non-null, inserts the object under that key.
 // @f3 0x00a480f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkPackfileObjectUpdateTracker::objectPointedBy
 struct DCAAObjectF3
 {
     void* m_pKey;

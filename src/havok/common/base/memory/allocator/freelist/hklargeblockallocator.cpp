@@ -883,6 +883,7 @@ int __stdcall ProbeSmall(int a);
 
 // Tries ProbeSmall when m_08 is set, then AllocSlow if a+0x100 is below m_14, otherwise returns 0.
 // @f3 0x00a7df80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkChainedClassNameRegistry::getClassByName
 struct FUN_00dd8480_sub
 {
     int FUN_009b10f0(int a, int b);

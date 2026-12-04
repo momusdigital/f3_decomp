@@ -919,6 +919,7 @@ void This::FUN_00a6c270(P1* p1,Renderer* renderer,int tag) {
 }
 
 // @f3 0x00a65740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeDisplayBuilder::buildShapeDisplay
 #include <math.h>
 #include <new>
 #include <windows.h>
@@ -1601,6 +1602,7 @@ void Builder::FUN_00a65740(const Shape* shape,const Transform& parent,Array<Disp
 }
 
 // @f3 0x00a7bcf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPoweredChain_BuildConstraintMatrixAndLuDecomposition
 namespace f3m_00a7bcf0 {
 // 0x00a7bcf0: hkPoweredChain_BuildConstraintMatrixAndLuDecomposition(int numConstraints, const hkpCfmParam& cfm,
 // hkp3dAngularMotorSolverInfo* motorsState, hkp1Lin2AngJacobian* j, hkp2AngJacobian* jAng,
@@ -6868,6 +6870,7 @@ void hkpConvexRadiusBuilder::FUN_00a694a0(		const hkpShape* shape,
 }
 
 // @f3 0x00a7ce70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSimpleConstraintUtil_InitInfo
 namespace f3m_00a7ce70 {
 // 0x00a7ce70: hkSimpleConstraintUtil_InitInfo(const hkpSimpleConstraintInfoInitInput& bodyA,
 // const hkpSimpleConstraintInfoInitInput& bodyB, const hkMatrix3& directions, hkpSimpleConstraintInfo& out)
@@ -7485,6 +7488,7 @@ void __cdecl FUN_00a7ce70( const hkpSimpleConstraintInfoInitInput& bodyA, const 
 }   // namespace f3m_00a7ce70
 
 // @f3 0x00a7b270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPoweredChain_ScanAndEnableMotors
 namespace f3m_00a7b270 {
 // 0x00a7b270: hkPoweredChain_ScanAndEnableMotors(const hkpChainSolverInfo& info, int& modifiedConstraintIndex,
 // int& modifiedCoordinateIndex, hkReal& impulse, hkp3dAngularMotorSolverInfo* motorsState) of Havok 5.5.0
@@ -8534,6 +8538,7 @@ void __cdecl FUN_00a7b270( const hkpChainSolverInfo& info, int& modifiedConstrai
 }   // namespace f3m_00a7b270
 
 // @f3 0x00a7a4c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPoweredChain_CalculateVelocities
 namespace f3m_00a7a4c0 {
 // 0x00a7a4c0: hkPoweredChain_CalculateVelocities(const hkpChainSolverInfo& info, hkVector8* velocities) of Havok 5.5.0
 // (hkpConstraintSolver, hkpPoweredChainSolverUtil.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).

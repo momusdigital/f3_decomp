@@ -6,6 +6,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00a77a70 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkSolverExport::exportImpulsesAndRhs
 namespace f3m_00a77a70 {
 // 0x00a77a70: hkSolverExport::exportImpulsesAndRhs(const hkpSolverInfo& info, const hkpSolverElemTemp* solverInputs,
 // const hkpJacobianSchema* schemas, const hkpVelocityAccumulator* accums) of Havok 5.5.0 (hkpConstraintSolver,

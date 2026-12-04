@@ -3171,6 +3171,7 @@ struct FUN_00b7fe40_cls
 
 // Reads a chunk into an allocated record, then calls a helper on each subobject.
 // @f3 0x00b02600 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ShaderBuffer::Load
 class NiShader;
 template<class K, class V> class NiTPointerMap;
 template<class A, class B> class NiTStringTemplateMap

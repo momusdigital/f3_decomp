@@ -297,6 +297,7 @@ class FUN_00dc1bb0_Class
 
 // Calls FindSlot on the object with param1 and, if the result exceeds object->unk08, calls FUN_00dc1960 with this, object and param3.
 // @f3 0x009b2a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStructureLayout::computeMemberOffsetsInplace
 extern "C" void __cdecl FUN_009b2810(unsigned int value1, void* value2, void* value3);
 
 void FUN_00dc1bb0_Class::FUN_00dc1bb0(unsigned int uiValue, unsigned int pObject)

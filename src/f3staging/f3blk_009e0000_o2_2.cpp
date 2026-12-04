@@ -7,6 +7,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009ed140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexTransformShape::castRayImpl
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e80824[];
 namespace f3m_009ed140 {

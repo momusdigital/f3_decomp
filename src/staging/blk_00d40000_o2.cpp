@@ -11,6 +11,7 @@ struct FUN_00c9ce00_cls
 extern int DAT_010c7888;
 
 // @f3 0x009d4820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): finishLoadedObjecthkpRigidBody
 struct FUN_0090b6c0_arg
 {
     int iValue;
@@ -985,6 +986,7 @@ struct FUN_00d49c50_cls
 
 // Calls FUN_00d569c0, sets both vtables, and initializes the six fields at offsets 0xF0-0x104, returning this.
 // @f3 0x009d5190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape
 extern int DAT_00e7fa88;
 extern int DAT_00e7fa64;
 

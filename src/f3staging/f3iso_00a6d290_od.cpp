@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a6d290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRagdollDrawer::drawConstraint
 // 0x00a6d290: hkpRagdollDrawer::drawConstraint(hkpConstraintInstance* constraint, hkDebugDisplayHandler* displayHandler,
 // int tag) of Havok 5.5.0 (hkpUtilities, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Draws a ragdoll constraint for the visual debugger: the pivots, an arrow for each body's twist axis with its

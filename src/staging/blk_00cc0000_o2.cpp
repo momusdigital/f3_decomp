@@ -6359,6 +6359,7 @@ struct FUN_00cc5ee0_class
 };
 
 // @fnv 0x00cc5ee0
+// Proposed name (inferred, medium confidence): bhkBallAndSocketConstraint::KillCinfo
 void __thiscall FUN_00cc5ee0_class::ClearInterface(char abClear)
 {
     if (abClear != 0)

@@ -1397,6 +1397,7 @@ struct FUN_00b604b0_class
 
 // Copies or aliases input into out->text depending on copyText, then assigns ref to out->object.
 // @fnv 0x00b604b0
+// Proposed name (inferred, high confidence): NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> >::SetValue
 void FUN_00b604b0_class::AssignString(AssignedString* out, const char* input, RefPtr<ManagedRef> ref)
 {
     if (copyText)

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b9d300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): deflate
 #include <string.h>
 struct DeflateState;
 struct DeflateStream {
@@ -216,6 +217,7 @@ int __cdecl FUN_00b9d230(Owner412* owner) {
 }
 
 // @f3 0x00b9e650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): deflateInit2_
 extern int FUN_00ea44f8;
 namespace f3m_00b9e650 {
 
@@ -675,6 +677,7 @@ void StandIn_00b86a90::FUN_00b86a90(int)
 }
 
 // @f3 0x00b9fac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): send_tree
 #include <stddef.h>
 namespace f3m_00b9fac0 {
 // Adapted from zlib 1.2.1 trees.c and deflate.h (Jean-loup Gailly and Mark Adler).
@@ -974,6 +977,7 @@ void SendAllTrees(deflate_state* s, int lcodes, int dcodes, int blcodes)
 }   // namespace f3m_00b9fac0
 
 // @f3 0x00b9e8d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): inflate_fast
 namespace f3m_00b9e8d0 {
 /* zlib inflate_fast: decode literals/lengths/distances from a bit buffer. */
 
@@ -2080,6 +2084,7 @@ PassEntry_b8d170* PassShader_b8d170::FUN_00b8d170(int kind, PassContext_b8d170* 
 }
 
 // @f3 0x00b9dbf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): deflate_stored
 namespace f3m_00b9dbf0 {
 void __cdecl FUN_00ba0ec0(DeflateState*, char*, unsigned long, int);
 
@@ -2193,6 +2198,7 @@ int __cdecl FUN_00b9dbf0(DeflateState* s, int flush)
 }   // namespace f3m_00b9dbf0
 
 // @f3 0x00b9d850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): longest_match
 namespace f3m_00b9d850 {
 /* zlib.h -- interface of the 'zlib' general purpose compression library
   version 1.2.1, November 17th, 2003
@@ -2403,6 +2409,7 @@ unsigned EmitLongestMatch0140() { return FUN_00b9d850(input_state_0140,input_mat
 }   // namespace f3m_00b9d850
 
 // @f3 0x00b9f270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): adler32
 namespace f3m_00b9f270 {
 // Altered adaptation of zlib 1.2.1 adler32.c: macros expanded for Fallout 3 contribution.
 // Original adler32.c copyright (C) 1995-2003 Mark Adler.
@@ -3221,6 +3228,7 @@ bool Shader66::FUN_00b84ba0(int unused)
 }
 
 // @f3 0x00b9daa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): fill_window
 namespace f3m_00b9daa0 {
 static __declspec(noinline) void FUN_00b9daa0(DeflateState* s)
 {
@@ -3497,6 +3505,7 @@ FUN_00b85180::~FUN_00b85180()
 }   // namespace f3m_00b85180
 
 // @f3 0x00b9e140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): deflate_slow
 // Adapted from published zlib 1.2.1 deflate.c for f3decomp.
 // Altered C++ version: macros expanded, K&R declarations modernized, helper symbols bound.
 // Original authors Jean-loup Gailly and Mark Adler; https://github.com/madler/zlib/tree/v1.2.1
@@ -3875,6 +3884,7 @@ block_state FUN_00b9e140(deflate_state* s, int flush)
 }
 
 // @f3 0x00b9ddd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): deflate_fast
 namespace f3m_00b9ddd0 {
 // Adapted from zlib 1.2.1 deflate_fast, Copyright 1995-2003 Jean-loup Gailly.
 // Uses the claim pack's zlib state, tables and complete static helper bodies.
@@ -3950,6 +3960,7 @@ block_state FUN_00b9ddd0(deflate_state* s, int flush)
 }   // namespace f3m_00b9ddd0
 
 // @f3 0x00b9ffd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): send_all_trees
 // zlib1.2.1 send_all_trees, Copyright 1995-2003 Jean-loup Gailly.
 namespace f3m_00b9fac0 {
 static __declspec(noinline) void FUN_00b9ffd0(deflate_state* s, int lcodes, int dcodes, int blcodes)
@@ -7482,7 +7493,7 @@ void Effect4e60::FUN_00b84e60(void* unused)
 }   // namespace f3m_00b84e60
 
 // @f3 0x00b84fc0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): NiTArray<>::SetSize
+// Proposed name (inferred, medium confidence): NiTArray<>::SetSize
 namespace f3m_00b84fc0 {
 namespace Resize402 {
 extern "C" void* __cdecl FUN_0089e810(unsigned int);

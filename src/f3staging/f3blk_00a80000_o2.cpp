@@ -1507,6 +1507,7 @@ int Parser::FUN_00a81010(int a1, Doc* doc, Stream* s)
 }   // namespace f3m_00a81010
 
 // @f3 0x00a9eea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSOcclusionPlane::WithinFrustumDistFirst
 #include <math.h>
 extern int DAT_0116d9a0;
 namespace f3m_00a9eea0 {
@@ -3572,6 +3573,7 @@ int __stdcall FUN_00a82720(A8272Node* node)
 }   // namespace f3m_00a82720
 
 // @f3 0x00a9c320 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMoppKDopGeometriesVirtualMachine::~hkpMoppKDopGeometriesVirtualMachine
 namespace f3m_00a9c320 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3866,6 +3868,7 @@ A82e3Obj* A82e3Obj::FUN_00a82e30(FUN_00a81370* r)
 }
 
 // @f3 0x00a82490 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkXmlParser::EndElement::`scalar deleting destructor'
 namespace f3m_00a82490 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
@@ -4111,6 +4114,7 @@ FUN_00a9f270::~FUN_00a9f270()
 }   // namespace f3m_00a9f270
 
 // @f3 0x00a9dcf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSOcclusionPlane::BSOcclusionPlane
 namespace f3m_00a9dcf0 {
 struct NiObject
 {
@@ -4921,6 +4925,7 @@ void ParserStorage36::FUN_00a813d0() {
 }   // namespace f3m_00a813d0
 
 // @f3 0x00a82570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkXmlParser::StartElement::~StartElement
 #include <windows.h>
 extern const char DAT_00dcc494;
 namespace f3m_00a82570 {
@@ -5099,6 +5104,7 @@ FUN_00a80240::FUN_00a80240()
 }   // namespace f3m_00a80240
 
 // @f3 0x00a9e0b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSOcclusionPlane::GetFrustumPlanes
 namespace f3m_00a9e0b0 {
 
 struct RcPt
@@ -5731,6 +5737,7 @@ void caller_of_FUN_00a832b0()
 }   // namespace f3m_00a832b0
 
 // @f3 0x00a85d20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppCodeGenerator::compileCode
 extern int DAT_01268b9c;
 namespace f3m_00a85d20 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -5865,6 +5872,7 @@ void __cdecl FUN_00a8bd50(Array* param)
 }
 
 // @f3 0x00a9fb50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundOBB::CheckBound
 namespace f3m_00a9fb50 {
 struct S00a9fb50_Bound
 {
@@ -6961,6 +6969,7 @@ bool* FUN_00a8a620(bool* result, PointArray* first, PointArray* second, PlaneArr
 }   // namespace f3m_00a8a620
 
 // @f3 0x00a8f110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMonitorStreamAnalyzer::resetNumThreads
 // 0x00a8f110: monitor stream analyzer, set the number of threads and SPUs.
 // Resizes the per-thread array of frame-info arrays (object array of arrays
 // of 36-byte records), stores both counts and resets.
@@ -8787,6 +8796,7 @@ int Walker::FUN_00a87ae0(Node* n, void* b, State* st)
 }   // namespace f3m_00a87ae0
 
 // @f3 0x00a80500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPackfileData::`scalar deleting destructor'
 namespace f3m_00a80500 {
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
 namespace f3m_00a80500 {
