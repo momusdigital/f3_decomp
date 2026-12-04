@@ -4121,6 +4121,7 @@ void* IndexedOwner::FUN_004ba6e0(unsigned char index) {
 }
 
 // @f3 0x004bbcf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): OBJ_WEAP::Endian
 #include <stdlib.h>
 class EndianFields {
 public:
@@ -15415,6 +15416,7 @@ void TESRegionList::FUN_004a1ff0()
 }   // namespace f3m_004a1ff0
 
 // @f3 0x004b2bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectList::lnk_Append
 namespace f3m_004b2bd0 {
 namespace f3m_004b2bd0 {
 
@@ -36654,6 +36656,7 @@ bool Light::FUN_004b0410(File* file)
 }   // namespace f3m_004b0410
 
 // @f3 0x004b7e20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectDOOR::LinkRandomTeleportDoors
 class TESObjectDOOR:public TESBoundObject {public:
 unsigned unk030;
 unsigned unk034;
@@ -42089,6 +42092,7 @@ FUN_004a6250::FUN_004a6250() {
 }   // namespace f3m_004a6250
 
 // @f3 0x004bbca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiMatrix3::MakeXRotation
 namespace f3m_004bbca0 {
 namespace f3m_004bbca0 {
 struct Matrix3 {
@@ -42817,6 +42821,7 @@ void List_004a2770::FUN_004a2770()
 }
 
 // @f3 0x004bd2d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectWEAP::CalculateReleasePoint
 namespace f3m_004bd2d0 {
 namespace z4bd2d0 {
 struct Pt { float x, y, z; };

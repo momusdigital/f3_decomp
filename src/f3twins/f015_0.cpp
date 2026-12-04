@@ -98,6 +98,7 @@ struct C_0049e900 { void FUN_0049e900(); };
 void C_0049e900::FUN_0049e900() { *(void**)this = (void*)&DAT_00dc36f4; }
 
 struct C_004c10e0 { void FUN_004c10e0(); };
+// Proposed name (inferred, high confidence): LockFreeMap<unsigned int,NiPointer<ExteriorCellLoaderTask> >::LockFreeMapIterator::~LockFreeMapIterator
 void C_004c10e0::FUN_004c10e0() { *(void**)this = (void*)&DAT_00dcb9fc; }
 
 struct C_004d31b0 { void FUN_004d31b0(); };

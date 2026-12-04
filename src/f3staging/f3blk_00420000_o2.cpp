@@ -5485,6 +5485,7 @@ void FUN_004223a0_Owner::FUN_004223a0(FormRef_4223a0* ref)
 }   // namespace f3m_004223a0
 
 // @f3 0x00432b40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiPoint3::operator*
 namespace f3m_00432b40 {
 struct Vec847 {
     float x, y, z;
@@ -6122,6 +6123,7 @@ float FUN_00432bd0_Owner::FUN_00432bd0() {
 }   // namespace f3m_00432bd0
 
 // @f3 0x00432cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiFrustumPlanes::NiFrustumPlanes
 namespace f3m_00432cb0 {
 struct Entry946 {
     int unk00, unk04, unk08, unk0C;
@@ -9873,6 +9875,7 @@ Q31b0Cell** Q31b0Owner::FUN_004331b0()
 }   // namespace f3m_004331b0
 
 // @f3 0x0042cc90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::QueueBoundObject
 namespace f3m_0042cc90 {
 namespace f3m_0042cc90 {
 struct Obj_42cc90 {
@@ -11090,6 +11093,7 @@ void QHolder::FUN_004297f0(int value)
 }
 
 // @f3 0x0042cc00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::QueueTreeModel
 namespace f3m_0042cc00 {
 namespace f3m_0042cc00 {
 
@@ -11540,6 +11544,7 @@ void ItemSlots::FUN_00433800(Item* item)
 }
 
 // @f3 0x00435310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::RemoveTextureImage
 namespace f3m_00435310 {
 struct Ref435{
     virtual void v0();
@@ -14692,6 +14697,7 @@ void Obj426930::FUN_00426930(int a, int b)
 }   // namespace f3m_00426930
 
 // @f3 0x00434630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::InitializeWater
 extern __declspec(thread) int g_tls434630[];
 namespace f3m_00434630 {
 struct Heap434630 {
@@ -15698,6 +15704,7 @@ void Owner420690::FUN_00420690(SaveArg420690* arg)
 }   // namespace f3m_00420690
 
 // @f3 0x00436770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::PreloadDefaultModels
 namespace Match436770 {
 struct ThreadData {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;unsigned unk1c0;unsigned unk1c4;unsigned unk1c8;unsigned unk1cc;unsigned unk1d0;unsigned unk1d4;unsigned unk1d8;unsigned unk1dc;unsigned unk1e0;unsigned unk1e4;unsigned unk1e8;unsigned unk1ec;unsigned unk1f0;unsigned unk1f4;unsigned unk1f8;unsigned unk1fc;unsigned unk200;unsigned unk204;unsigned unk208;unsigned unk20c;unsigned unk210;unsigned unk214;unsigned unk218;unsigned unk21c;unsigned unk220;unsigned unk224;unsigned unk228;unsigned unk22c;unsigned unk230;unsigned unk234;unsigned unk238;unsigned unk23c;unsigned unk240;unsigned unk244;unsigned unk248;unsigned unk24c;unsigned unk250;unsigned unk254;unsigned unk258;unsigned unk25c;unsigned unk260;unsigned unk264;unsigned unk268;unsigned unk26c;unsigned unk270;unsigned unk274;unsigned unk278;unsigned unk27c;unsigned unk280;unsigned unk284;unsigned unk288;unsigned unk28c;unsigned unk290;unsigned unk294;int task;};
 extern __declspec(thread) ThreadData threadData;
@@ -20572,6 +20579,7 @@ void Loader::FUN_00429a80(Node* list, Target* owner, int a3, Task* a4, const cha
 }
 
 // @f3 0x0042c3c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::ReuseQueuedTexture
 #include <windows.h>
 namespace f3m_0042c3c0 {
 struct ThreadData {
@@ -21332,6 +21340,7 @@ void Loader::FUN_00428e90(Form* form, int priority, bool queue)
 }
 
 // @f3 0x00437290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::UpdateCellAnimations
 namespace f3m_00437290 {
 struct Critical1204 { int debug; long lockCount, recursion; void* owner; void* semaphore; unsigned int spin; };
 extern Critical1204 DAT_0106cd60;
@@ -22097,7 +22106,6 @@ void Owner::FUN_004279c0(const char* name)
 }
 
 // @f3 0x00429980 (community match, verified in this file)
-// Proposed name (inferred, high confidence): ModelLoader::QueueKFList
 namespace f3m_00429980 {
 extern void __cdecl FUN_00c007fc(char*, unsigned int, const char*);
 extern void __cdecl FUN_00c00fcc(char*, unsigned int, const char*);
@@ -24211,6 +24219,7 @@ void Owner_00434190::FUN_00434190()
 }   // namespace f3m_00434190
 
 // @f3 0x00439720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::ReloadGridCells
 #include <windows.h>
 namespace f3m_00439720 {
 namespace task2103 {
@@ -25496,6 +25505,7 @@ void FUN_00436980()
 }
 
 // @f3 0x0042c7f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::QueueTexture
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
 extern __declspec(thread) bool DAT_0117c244;
@@ -26604,6 +26614,7 @@ void __cdecl FUN_00432fe0()
 }   // namespace f3m_00432fe0
 
 // @f3 0x00437650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::LoadGame
 namespace n437650 {
 struct Heap { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* memory); };
 extern Heap DAT_01090a78;
@@ -26931,6 +26942,7 @@ void Owner_2380::FUN_00432380(const char* name)
 }   // namespace f3m_00432380
 
 // @f3 0x0042cee0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ModelLoader::QueueKFList
 namespace f3m_0042cee0 {
 namespace f3m_0042cee0 {
 struct FilenameNode {
@@ -31457,6 +31469,7 @@ void ReloadManager::FUN_0043a670(ReloadPoint* point)
 }  // namespace fnv_00454450
 
 // @f3 0x0043c730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESDataHandler::GetExtCellDataFromFileByEditorID
 extern __declspec(thread) int DAT_0117c298;
 extern const char DAT_00f46078[];
 extern const char DAT_00f47a58[];
@@ -33119,6 +33132,7 @@ Outer* FUN_00422d70(Source* src) {
 }   // namespace f3m_00422d70
 
 // @f3 0x00438510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::TES
 #include <string.h>
 extern "C" unsigned long __readfsdword(unsigned long);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
@@ -34269,6 +34283,7 @@ void Owner::FUN_00428810(const char* a1, Ptr* result, int a2, int a3, int a4, bo
 }
 
 // @f3 0x004375f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TES::AddDeadCount
 namespace f3m_004375f0 {
 namespace H437 { struct Heap1262{void* FUN_0086b930(unsigned int);}; extern Heap1262 DAT_01090a78; }
 struct CountEntry437 {
@@ -34528,6 +34543,7 @@ Cell* DataHandler::FUN_0043eda0(float x, float y, World* world, bool create)
 }   // namespace f3m_0043eda0
 
 // @f3 0x00435a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::GetLandColor
 namespace f3m_00435a50 {
 namespace n435a50 {
 struct Scalar {
@@ -34567,6 +34583,7 @@ bool Grid::FUN_00435a50(const Point3* position, QueryResult* output) {
 }   // namespace f3m_00435a50
 
 // @f3 0x00435950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::GetLandNormal
 namespace n435950 {
 struct Scalar {
     float value;
@@ -37435,6 +37452,7 @@ bool Owner::FUN_004298f0(unsigned key) {
 }   // namespace f3m_004298f0
 
 // @f3 0x00435200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::GetFaceCount
 namespace f3m_00435200 {
 struct Extra435200 {
     int unk00;
@@ -38863,6 +38881,7 @@ done:
 }
 
 // @f3 0x0042cd20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::QueueHelmet
 namespace f3m_0042cd20 {
 
 struct Heap {
@@ -39856,6 +39875,7 @@ bool Owner::FUN_00434c20()
 }   // namespace f3m_00434c20
 
 // @f3 0x004307f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::~ModelLoader
 namespace w4307f0 {
 
 struct Heap { void FUN_0086ba60(void* p); };
@@ -42219,6 +42239,7 @@ void PtrArray_43eb::FUN_0043eb00()
 }   // namespace f3m_0043eb00
 
 // @f3 0x0042fe30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::OutputModelMapContents
 namespace f3m_0042fe30 {
 
 extern "C" unsigned int __cdecl strlen(const char*);
@@ -42531,6 +42552,7 @@ bool Iter::FUN_00427520(unsigned int idx, int arg, Ptr* out)
 }   // namespace f3m_00427520
 
 // @f3 0x00431ba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::CancelAllFiles
 extern void* FUN_00db788c;
 extern void* FUN_00db7898;
 extern void* FUN_00db78a4;
@@ -44521,6 +44543,7 @@ void Owner::FUN_00432460()
 }
 
 // @f3 0x00438c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::GridArrayLoad
 extern __declspec(thread) int DAT_tls_0x298;
 extern unsigned int DAT_0106e9cc;
 extern unsigned int DAT_0106ccd0;

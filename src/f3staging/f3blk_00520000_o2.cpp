@@ -5092,6 +5092,7 @@ bool __cdecl FUN_005270b0(int a,int b,int c,int d,int e,Subject5270b0* subject,d
 }   // namespace f3m_005270b0
 
 // @f3 0x00527a30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetPlayerControlsDisabledFunction
 namespace f3m_00527a30 {
 namespace match527a30 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*,int*,int*,int*,int*,int*,int*);
@@ -6194,6 +6195,7 @@ bool FUN_0052ae70(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {retu
 }   // namespace f3m_0052ae70
 
 // @f3 0x005261f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetDeadCount
 namespace f3m_005261f0 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 extern bool __cdecl FUN_00510b90(void*,unsigned,unsigned,void*);
@@ -8116,6 +8118,7 @@ void FUN_005252a0(int a1, int a2, void* obj, int a4, int a5, int a6, double* out
 }   // namespace f3m_005252a0
 
 // @f3 0x0052b700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetPCMiscStat
 namespace f3m_0052b700 {
 struct RunResult;
 bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
@@ -8453,6 +8456,7 @@ bool __cdecl FUN_00525c60(int a,int b,TESObjectREFR* reference,int d,int e,int f
 }   // namespace f3m_00525c60
 
 // @f3 0x00526020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetGlobalValue
 namespace f3m_00526020 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);
 bool __cdecl FUN_00510910(void*,int,int,double*);
@@ -11129,6 +11133,7 @@ bool __cdecl FUN_00524e50(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 }   // namespace f3m_00524e50
 
 // @f3 0x00531910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_CenterOnExterior_Execute
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*,int*);
 struct SelectionResult {};
 struct SelectionWorld {SelectionResult* FUN_00501d20(int,int);SelectionResult* FUN_00503ea0(int,int);};
@@ -11289,6 +11294,7 @@ bool __cdecl FUN_00528240(void*,void*,void* object,void*,void*,void*,void* resul
 }   // namespace f3m_00528240
 
 // @f3 0x00527b10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetHeadingAngleFunction
 namespace f3m_00527b10 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl FUN_00510d00(void*,void*,int,void*);
@@ -12083,6 +12089,7 @@ void __cdecl FUN_0052fa60(int a1, int a2, CondObj* obj, int a4, int a5, int a6, 
 }   // namespace f3m_0052fa60
 
 // @f3 0x0052bf20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::RunCellTest
 struct RunResult;
 
 class ResultMgr {
@@ -13944,6 +13951,7 @@ bool FUN_0052d300(void* paramInfo, void* scriptData, void* thisObj, void* contai
 }   // namespace f3m_0052d300
 
 // @f3 0x00528140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetCrimeFunction
 namespace f3m_00528140 {
 namespace f3_00528140 {
 class ScriptParameter;
@@ -23795,6 +23803,7 @@ bool __cdecl FUN_00537ef0(const ScriptParameter* parameters, const char* compile
 }   // namespace f3m_00537ef0
 
 // @f3 0x00532550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetAngle_Execute
 namespace task1629 {
 struct Form {
 virtual void v0();
@@ -23966,6 +23975,7 @@ bool __cdecl FUN_00528a60(void* a1, void* a2, QForm* thisObj, void* a4, QForm* c
 }
 
 // @f3 0x00532410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetPos_Execute
 namespace Native1630 {
 extern const char DAT_00dd6ba0[];
 extern const char DAT_00dd6b40[];
@@ -26825,6 +26835,7 @@ bool __cdecl FUN_00538eb0(::ParamInfo* parameters,void* data,::TESObjectREFR* se
 }   // namespace f3m_00538eb0
 
 // @f3 0x005381d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_ModWeaponHealthPerc_Execute
 extern const double DAT_00dba730;
 namespace f3m_005381d0 {
 namespace Health1826 {
@@ -27964,6 +27975,7 @@ bool __cdecl FUN_00523d40(ParamInfo* paramInfo, void* scriptData, TESForm* thisO
 }
 
 // @f3 0x005380a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetWeaponHealthPerc_Execute
 namespace f3m_005380a0 {
 namespace f3m_005380a0 {
 
@@ -32675,6 +32687,7 @@ bool __cdecl FUN_0053b5e0(void* a1, void* a2, Ref* ref) {
 }
 
 // @f3 0x00536600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ModifyWaterShaderDeepColor
 namespace f3m_00536600 {
 extern bool __cdecl FUN_00517950(int a1, int a2, int a8, void* a3, int a4, int a5, int a6, int* r, int* g, int* b);
 struct Color { float r, g, b, a; };
@@ -34137,6 +34150,7 @@ bool FUN_005352d0(const ScriptParameter* parameters, const char* scriptData, Eff
 }   // namespace f3m_005352d0
 
 // @f3 0x0053f550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::MatchFaceGeometryBase
 namespace f3m_0053f550 {
 namespace morph1985 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -34342,6 +34356,7 @@ void __cdecl FUN_0053f550(Reference* apTarget, Reference* apSource, int aiPercen
 }   // namespace f3m_0053f550
 
 // @f3 0x005282c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_AddScriptPackage_Execute
 struct Form528 {
     int unk00;
     int unk04;
@@ -35298,6 +35313,7 @@ bool __cdecl FUN_005377f0(void* a, void* b, Actor5377f0* obj, void* d, void* e, 
 }
 
 // @f3 0x0053e440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::SaveIniFiles
 namespace f3m_0053e440 {
 
 struct Heap53e440 {
@@ -42320,6 +42336,7 @@ bool __cdecl FUN_0053b7c0(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 
 // @f3 0x00534210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_Say_Execute
 namespace NativeSay5342 {
 struct Topic;
 struct Ref;
@@ -44703,6 +44720,7 @@ void __cdecl FUN_00536880(HolderOrValue6880 argument, Param6880* apParam)
 }
 
 // @f3 0x0052e240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_PlaceLocationMarker_Execute
 #include <string.h>
 namespace w52e240 {
 struct NiPoint3 { float x, y, z; };
@@ -46575,6 +46593,7 @@ bool FUN_00530ed0() {
 }
 
 // @f3 0x0053f850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ModifyFaceGen
 #include <string.h>
 #include <stdio.h>
 extern const char str_00dd982c[];
@@ -48486,6 +48505,7 @@ bool __cdecl FUN_005379f0(void* paramInfo, void* scriptData, RefZ* thisObj)
 }
 
 // @f3 0x00534660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SayTo_Execute
 namespace f3m_00534660 {
 
 struct Topic;
@@ -56602,6 +56622,7 @@ bool __cdecl FUN_0053a8b0(void* p1, void* p2, void* p3, void* p4, void* p5, void
 }
 
 // @f3 0x0053dd40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_ShowMessage_Execute
 #include <stddef.h>
 #include <string.h>
 namespace showmsg {

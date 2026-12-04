@@ -3832,7 +3832,6 @@ Node850* __stdcall FUN_00477760(Node850* node, int key, Payload850 values) {
 }   // namespace f3m_00477760
 
 // @f3 0x00468cd0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): NiPoint3::operator*
 namespace f3m_00468cd0 {
 struct Vec865 { float x, y, z; };
 Vec865* __cdecl FUN_00468cd0(Vec865* output, float scale, const Vec865* source) {

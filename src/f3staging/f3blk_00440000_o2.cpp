@@ -7412,6 +7412,7 @@ void CastCache::FUN_0044ed20(TESForm* form) {
 }   // namespace f3m_0044ed20
 
 // @f3 0x00444db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESDataHandler::TESDataHandler
 #include <cstring>
 struct Heap444 { void* FUN_0086b930(unsigned int); };
 
@@ -12608,6 +12609,7 @@ void Blend45c870::FUN_0045c870()
 }
 
 // @f3 0x00447230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBinaryStream::Write
 namespace f3m_00447230 {
 struct Owner970;
 typedef int (__cdecl *Callback970)(Owner970*, void*, int, int*, int);
@@ -20147,6 +20149,7 @@ void SlotState1569::FUN_0045edf0(SaveStream1569* stream)
 }   // namespace f3m_0045edf0
 
 // @f3 0x004475c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFile::GetTempIDCanLoadFromFile
 namespace f3m_004475c0 {
 struct Form {int unk00;Form* parent04;Form* FUN_00447200();};
 __declspec(noinline) Form* Form::FUN_00447200(){Form* p=parent04;while(p){Form* next=p->parent04;if(!next)break;p=next;}return p;}
@@ -24293,6 +24296,7 @@ void BGSIdleCollection::FUN_0044d210(BaseFormComponent* src)
 }
 
 // @f3 0x004490f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFile::FindForm
 namespace task1688 {
 struct File;
 struct Record { unsigned int type, unk04, unk08, formID; };
@@ -30034,6 +30038,7 @@ void GroupWriter448200::FUN_00448200(N448200::LoadForm* form)
 }   // namespace f3m_00448200
 
 // @f3 0x0044b980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDestructibleObjectForm::ClearDestruction
 extern __declspec(thread) unsigned int tlsArr[0xb0];
 namespace f3m_0044b980 {
 
@@ -36874,6 +36879,7 @@ void TESReactionForm459ea0::FUN_00459ea0(Form459ea0* owner)
 }   // namespace f3m_00459ea0
 
 // @f3 0x00449ae0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESFile::GetFileForThread
 namespace clone449ae0 {
 struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -39547,6 +39553,7 @@ Node_453090* Owner_453090::FUN_00453090()
 }
 
 // @f3 0x00447c90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFile::ClearMasterLists
 namespace Small447c90 {
 struct Heap { void FUN_0086ba60(void* memory); };
 extern Heap DAT_01090a78;
@@ -41699,6 +41706,7 @@ void Owner452::FUN_00452c70() {
 }
 
 // @f3 0x00449210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFile::OpenTES
 #include <string.h>
 #include <new>
 extern const char DAT_00dbaec0[]; extern const double DAT_00dbafa0; extern const float DAT_00dbaf98;
@@ -44331,6 +44339,7 @@ __declspec(noinline) void __thiscall Owner45a170::FUN_0045a170(int key, void* va
 }   // namespace f3m_0045a170
 
 // @f3 0x0044b290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDestructibleObjectForm::UpdateCurrentDamageStage
 namespace f3m_0044b290 {
 namespace w44b290 {
 struct QEntry { unsigned char value; unsigned char level; };
@@ -52149,6 +52158,7 @@ unsigned int ContainerOwner::FUN_0045f2a0() const {
 }   // namespace f3m_0045f2a0
 
 // @f3 0x00442330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESDataHandler::BuildFileList
 extern FUN_01090a78_Class DAT_01090a78;
 extern __declspec(thread) unsigned int DAT_0117c000[];
 namespace f3m_00442330 {
