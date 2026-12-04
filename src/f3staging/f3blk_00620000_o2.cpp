@@ -1795,6 +1795,7 @@ Node* Host::FUN_0063c350(const char** name, int w, int h, float alpha) {
 }
 
 // @f3 0x006335a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::InitFunc
 extern "C" int __cdecl sprintf_s(char*, unsigned int, const char*, ...);
 extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
 
@@ -2614,6 +2615,7 @@ void Launcher62::FUN_0062d290(){
 }   // namespace f3m_0062d290
 
 // @f3 0x0062a800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuConsole::WriteToOutputFile
 #include <string.h>
 extern int DAT_00e2c4d8;
 namespace f3m_0062a800 {
@@ -3633,6 +3635,7 @@ Cand62d* __cdecl FUN_0062d6c0(){
 }   // namespace f3m_0062d6c0
 
 // @f3 0x00634e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BookMenu::AttachTileByID
 namespace f3m_00634e30 {
 struct Tile634{
     char pad[0x28];int m28;int m2c;
@@ -3740,6 +3743,7 @@ bool UI621::FUN_00621610(int id,int arg){
 }   // namespace f3m_00621610
 
 // @f3 0x0062e2d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum ActorValue::Index>::IsEnabled
 namespace f3m_0062e2d0 {
 namespace f3_0062e2d0 {
 int __cdecl FUN_00becd70(const char*, int);
@@ -3783,6 +3787,7 @@ bool ListBox::FUN_0062f690()
 }   // namespace f3m_0062f690
 
 // @f3 0x0062ebe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum MiscStatManager::MiscStatID>::IsEnabled
 namespace f3m_0062ebe0 {
 namespace f3_0390 {
 int __cdecl FUN_00becd70(const char*, int);
@@ -4633,6 +4638,7 @@ DAT_01075f5c->FUN_006359f0(tile);
 }
 
 // @f3 0x0062dae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<unsigned int>::NumUnfiltered
 extern char DAT_00e03f78[];
 namespace f3m_0062dae0 {
 namespace Count62A {
@@ -4809,6 +4815,7 @@ bool SmallMessage::FUN_00635170(unsigned message) { if (message == 32) { FUN_006
 }   // namespace f3m_00635170
 
 // @f3 0x00633d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<ItemChange *>::Sort
 namespace f3m_00633d30 {
 namespace EntryRefreshA {
 struct Entry { void FUN_0067cf50(int); };
@@ -5216,6 +5223,7 @@ void __cdecl FUN_0062e1d0() { void* pointer=DAT_01075d70; if(pointer) { DAT_0107
 }   // namespace f3m_0062e1d0
 
 // @f3 0x006315c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATSMenu::AttachTileByID
 namespace f3m_006315c0 {
 namespace slots15 { struct Owner { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; unsigned int values[30]; void FUN_006315c0(unsigned int,unsigned int); };
 void Owner::FUN_006315c0(unsigned int index,unsigned int value) { if(index-1<=28) values[index]=value; }
@@ -6060,6 +6068,7 @@ void __cdecl FUN_006398c0(unsigned char value) { if(DAT_01075b24) DAT_01075b24->
 }   // namespace f3m_006398c0
 
 // @f3 0x00630fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum MiscStatManager::MiscStatID>::Sort
 namespace f3m_00630fb0 {
 struct List0fb0 { void FUN_0067cf50(void*); }; struct Owner0fb0 { int unk00; List0fb0 list; void FUN_00630980(); void FUN_00630fb0(void*); };
 void Owner0fb0::FUN_00630fb0(void* item) { list.FUN_0067cf50(item); FUN_00630980(); }
@@ -6542,6 +6551,7 @@ void Owner634e::FUN_00634eb0(int event,int) {
 }   // namespace f3m_00634eb0
 
 // @f3 0x006310f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<unsigned int>::Sort
 namespace f3m_006310f0 {
 namespace Update6310 {
 struct Member {void FUN_0067cf50(int);};
@@ -6596,6 +6606,7 @@ bool Owner::FUN_0063d080() {
 }   // namespace f3m_0063d080
 
 // @f3 0x0062b540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuConsole::MenuConsole
 namespace f3m_0062b540 {
 namespace SmallRecordInit {
 struct Setting {
@@ -8061,11 +8072,13 @@ int Owner::FUN_00620320(int value){int index;if(value==3){int previous=modes[0];
 }   // namespace f3m_00620320
 
 // @f3 0x00630f10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<PerkRankData *>::Sort
 namespace f3m_00630f10 {
 namespace Update630f {struct Member{void FUN_0067cf50(void*);};struct Object{int unk00;Member member;void FUN_00630900();void FUN_00630f10(void*);};void Object::FUN_00630f10(void* value){member.FUN_0067cf50(value);FUN_00630900();}}
 }   // namespace f3m_00630f10
 
 // @f3 0x0062e2b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StartMenu::Option *>::BelongsTo
 namespace f3m_0062e2b0 {
 struct FUN_00beab90_Obj {
     int __thiscall FUN_00beab90();
@@ -8108,6 +8121,7 @@ bool n621690::Manager::FUN_00621690(int id, int arg)
 }   // namespace f3m_00621690
 
 // @f3 0x00630e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum ActorValue::Index>::Sort
 namespace f3m_00630e70 {
 namespace UpdateListBoxEntry {
 struct List {void FUN_0067cf50(void*);};
@@ -9534,6 +9548,7 @@ void __stdcall FUN_00636d00(QObj* obj)
 }
 
 // @f3 0x0062da20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StatsMenu::StatusEffect *>::NumUnfiltered
 extern char DAT_00e03f78[];
 namespace f3m_0062da20 {
 namespace f3m_0062da20 {
@@ -9558,6 +9573,7 @@ int Menu62da::FUN_0062da20() {
 }   // namespace f3m_0062da20
 
 // @f3 0x0062ead0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<PerkRankData *>::Highlight
 namespace f3m_0062ead0 {
 namespace f3m_0062ead0 {
 extern unsigned int __cdecl FUN_00becd70(const char*, int);
@@ -10370,6 +10386,7 @@ Owner246* __cdecl FUN_0062b5d0(bool create){if(!DAT_01075d18 && create){void* me
 }   // namespace f3m_0062b5d0
 
 // @f3 0x0062d960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum MiscStatManager::MiscStatID>::NumUnfiltered
 extern char DAT_00e03f78[];
 namespace f3m_0062d960 {
 extern unsigned int __cdecl FUN_00becd70(const char*, int);
@@ -10539,6 +10556,7 @@ unsigned int Buffer267::FUN_0063fcd0(){unsigned char maximum=0;unsigned char cou
 }   // namespace f3m_0063fcd0
 
 // @f3 0x00631050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StatsMenu::StatusEffect *>::Sort
 namespace f3m_00631050 {
 struct Entry31050 { void FUN_0067cf50(int a); };
 
@@ -11858,6 +11876,7 @@ FUN_00631350::~FUN_00631350() {}
 }   // namespace f3m_00631350
 
 // @f3 0x0062ef10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum MiscStatManager::MiscStatID>::Highlight
 extern const char DAT_00e04758[];
 namespace f3m_0062ef10 {
 namespace task0636 {
@@ -11883,6 +11902,7 @@ bool List::FUN_0062ef10(SelectedObject* object) {
 }   // namespace f3m_0062ef10
 
 // @f3 0x0062f580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StatsMenu::StatusEffect *>::Highlight
 extern const char DAT_00e04758[];
 namespace f3m_0062f580 {
 namespace Task637 {
@@ -11902,6 +11922,7 @@ bool Owner::FUN_0062f580(Object* object) {
 }   // namespace f3m_0062f580
 
 // @f3 0x00632e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<ItemChange *>::Highlight
 namespace Task0639 {
 extern char DAT_00e04758[];
 int __cdecl FUN_00becd70(const char*, int);
@@ -11926,6 +11947,7 @@ bool List::FUN_00632e50(Object* object) {
 }
 
 // @f3 0x0062f9c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<unsigned int>::Highlight
 extern const char DAT_00e04758[];
 namespace f3m_0062f9c0 {
 namespace f3_0638 {
@@ -12023,6 +12045,7 @@ bool SelectionList::FUN_006372e0(SelectedObject* object)
 }   // namespace f3m_006372e0
 
 // @f3 0x0062e690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum ActorValue::Index>::Highlight
 extern const char DAT_00e04758[];
 namespace f3m_0062e690 {
 
@@ -15505,6 +15528,7 @@ void Menu::FUN_00639b20(const char* text)
 }
 
 // @f3 0x0062ffa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<unsigned int>::SetTotalListHeight
 namespace f3m_0062ffa0 {
 namespace task1770 {
 extern float __cdecl FUN_00493010(float);
@@ -16610,6 +16634,7 @@ const char* TextEdit5900::FUN_00625900() {
 }   // namespace f3m_00625900
 
 // @f3 0x0062f2f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StatsMenu::StatusEffect *>::GetHighlightTarget
 namespace f3m_0062f2f0 {
 namespace f3m_0062f2f0 {
 struct TileL2 {
@@ -23820,6 +23845,7 @@ void PointsMenu::FUN_00635650()
 }   // namespace f3m_00635650
 
 // @f3 0x0062f020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StartMenu::Option *>::ScrollToHighlight
 namespace f3m_0062f020 {
 class Tile
 {
@@ -23878,6 +23904,7 @@ void ScrollValueOwner::FUN_0062f020()
 }   // namespace f3m_0062f020
 
 // @f3 0x006339b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<ItemChange *>::RemoveAll
 extern char DAT_00e03f78[];
 extern bool DAT_01075a09;
 namespace f3m_006339b0 {
@@ -23965,6 +23992,7 @@ void g3_Menu::FUN_006339b0()
 }   // namespace f3m_006339b0
 
 // @f3 0x00630240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum ActorValue::Index>::RemoveAll
 extern char DAT_00e03f78[];
 extern bool DAT_01075a09;
 namespace f3m_00630240 {
@@ -24052,6 +24080,7 @@ void g3_Menu::FUN_00630240()
 }   // namespace f3m_00630240
 
 // @f3 0x00630740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<unsigned int>::RemoveAll
 extern char DAT_00e03f78[];
 extern bool DAT_01075a09;
 namespace f3m_00630740 {
@@ -24271,6 +24300,7 @@ void Launcher62::FUN_0062d3e0(){
 }   // namespace f3m_0062d3e0
 
 // @f3 0x00630380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<PerkRankData *>::RemoveAll
 extern char DAT_00e03f78[];
 extern bool DAT_01075a09;
 namespace f3m_00630380 {
@@ -24358,6 +24388,7 @@ void g3_Menu::FUN_00630380()
 }   // namespace f3m_00630380
 
 // @f3 0x006304c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum MiscStatManager::MiscStatID>::RemoveAll
 extern char DAT_00e03f78[];
 extern bool DAT_01075a09;
 namespace f3m_006304c0 {
@@ -24445,6 +24476,7 @@ void g3_Menu::FUN_006304c0()
 }   // namespace f3m_006304c0
 
 // @f3 0x00630600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StatsMenu::StatusEffect *>::RemoveAll
 extern char DAT_00e03f78[];
 extern bool DAT_01075a09;
 namespace f3m_00630600 {

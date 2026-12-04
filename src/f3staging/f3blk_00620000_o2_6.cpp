@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0062f730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<unsigned int>::GetHighlightTarget
 namespace f3m_0062f730 {
 namespace Nav1934 {extern char str_00e03f9c[],str_00e04758[];int __cdecl FUN_00bea9e0(const char*);int __cdecl FUN_00becd70(const char*,int);
 struct NavigationTile
