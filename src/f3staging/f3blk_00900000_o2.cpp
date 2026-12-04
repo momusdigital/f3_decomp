@@ -9053,6 +9053,7 @@ void Obj90a650::FUN_0090a650() {
 }   // namespace f3m_0090a650
 
 // @f3 0x00901870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkAabbPhantom::KillCinfo
 extern unsigned long DAT_010f3170;
 namespace f3m_00901870 {
 

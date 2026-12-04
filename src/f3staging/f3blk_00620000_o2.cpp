@@ -11123,6 +11123,7 @@ void QMenu6365::FUN_006365c0() {
 }
 
 // @f3 0x00629f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<ItemChange *>::NumUnfiltered
 extern char DAT_00e03f78[];
 namespace f3m_00629f00 {
 namespace q629f00 {
@@ -15647,6 +15648,7 @@ void OwnerFE::FUN_0062fd60()
 }   // namespace f3m_0062fd60
 
 // @f3 0x00629fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<ItemChange *>::SetTotalListHeight
 namespace f3m_00629fc0 {
 namespace task1772 {
 extern float __cdecl FUN_00493010(float);
@@ -18684,6 +18686,7 @@ void InterfaceManager::FUN_00629620(bool abInitialLoad)
 }
 
 // @f3 0x00629d90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<ItemChange *>::UpdateHighlightBoxPos
 namespace f3m_00629d90 {
 namespace n629d90 {
 unsigned int __cdecl FUN_00becd70(const char* name, int a);
@@ -21959,7 +21962,7 @@ bool __cdecl FUN_006322c0(Ref322* refArg)
 }   // namespace f3m_006322c0
 
 // @f3 0x0062a2b0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): ListBox<T>::AddItem
+// Proposed name (inferred, high confidence): ListBox<ItemChange *>::AddItem
 namespace n62a2b0 {
 struct Tile {
     void FUN_00bee190(unsigned int property, float value, int update);
@@ -30537,6 +30540,7 @@ void Menu::FUN_0063fba0(Item* item)
 }   // namespace f3m_0063fba0
 
 // @f3 0x00625ae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SystemColorManager::SoftSystemColor::GetColor
 extern unsigned int DAT_0116d104;
 namespace f3m_00625ae0 {
 // Returns the stored colour, or clears and returns the shared default when there is no object.
@@ -32149,7 +32153,7 @@ void __cdecl FUN_00623c40()
 }
 
 // @f3 0x0062a160 (community match, verified in this file)
-// Proposed name (inferred, high confidence): ListBox<>::RemoveNode
+// Proposed name (inferred, medium confidence): ListBox<ItemChange *>::RemoveNode
 namespace w62a160 {
 struct HeapW { void FUN_0086ba60(void* p); };
 extern HeapW DAT_01090a78;

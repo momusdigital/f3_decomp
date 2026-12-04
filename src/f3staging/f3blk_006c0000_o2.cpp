@@ -101,6 +101,7 @@ void RStringArrayStandIn6d2e::FUN_006d2e20(const char* apFormat, char* apArgs)
 }
 
 // @f3 0x006c7bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialogueResponse::LoadGame
 class TESForm
 {
 public:
@@ -282,6 +283,7 @@ void Container_6c0ec0::FUN_006c0ec0()
 }
 
 // @f3 0x006d1930 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSSaveLoadGlobalData::InitGlobalDataRange
 struct Buffer446 {
     unsigned int unk00, unk04, unk08, unk0C;
     void FUN_006e05d0();
@@ -613,6 +615,7 @@ inline void Object1097::operator delete(void* memory) { DAT_01090a78.FUN_0086ba6
 void __cdecl FUN_006d5ea0() { delete DAT_010799fc; DAT_010799fc = 0; }
 
 // @f3 0x006c41f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FalloutRadio::Update
 struct Sub6c {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14;
     void FUN_00bd0140();
@@ -1068,6 +1071,7 @@ FUN_006d6830::~FUN_006d6830() { FUN_006d6320(); }
 }   // namespace f3m_006d6830
 
 // @f3 0x006ce090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadFormIDMap::~BGSSaveLoadFormIDMap
 namespace f3m_006ce090 {
 namespace f3_006ce090 {
 struct FUN_005fffa0 {
@@ -1293,6 +1297,7 @@ void HashMap::FUN_006ce780(KeyPair key, unsigned int value)
 }   // namespace f3m_006ce780
 
 // @f3 0x006d2410 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSSaveLoadGlobalData::RevertGlobalDataRange
 namespace f3m_006d2410 {
 namespace f3_006d2410 {
 struct LoadBuffer {
@@ -1651,6 +1656,7 @@ void Node::FUN_006c7260() { for(Node* node=this;node;node=node->next) { if(!node
 }   // namespace f3m_006c7260
 
 // @f3 0x006c6930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Conversation::PrecacheSounds
 namespace f3m_006c6930 {
 struct Item6930 { void FUN_006c7260(); }; struct Node6930 { Item6930* value; Node6930* next; void FUN_006c6930(); };
 void Node6930::FUN_006c6930() { Node6930* node=this; while(node) { if(!node->next && !node->value) break; if(node->value) node->value->FUN_006c7260(); node=node->next; } }
@@ -2244,6 +2250,7 @@ void Owner584::FUN_006c8c10(Buffer584* buffer) {
 }   // namespace f3m_006c8c10
 
 // @f3 0x006caf40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSScrapArray<OffsetData,1024>::_Allocate
 extern unsigned int DAT_00e27ed4;
 namespace f3m_006caf40 {
 struct Buffer6caf { void FUN_0086c710(unsigned int,unsigned int); };
@@ -5574,6 +5581,7 @@ FUN_006cbcf0::~FUN_006cbcf0()
 }   // namespace f3m_006cbcf0
 
 // @f3 0x006d2c00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSSaveLoadHistory::Save
 namespace f3m_006d2c00 {
 // 0x006d2c00 -- writes a count and then each string into a save-game buffer.
 
@@ -5764,6 +5772,7 @@ void FUN_006d1870(Stream6d1* stream) {
 }   // namespace f3m_006d1870
 
 // @f3 0x006cac60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructWorldSpacesMap::~BGSReconstructWorldSpacesMap
 namespace f3m_006cac60 {
 struct Item8F6D0;
 struct Entry8F6D0;
@@ -5830,6 +5839,7 @@ FUN_006cac60::~FUN_006cac60()
 }   // namespace f3m_006cac60
 
 // @f3 0x006ce2c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): SaveCompiledFileList
 struct Mgr43bd {
     int FUN_43bd00();
     const char* FUN_43bd10(int index);
@@ -6206,6 +6216,7 @@ int Iter6c83c0::FUN_006c83c0(char skip)
 }   // namespace f3m_006c83c0
 
 // @f3 0x006ca440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructCellBlocksMap::GetFormMapFlag
 namespace f3m_006ca440 {
 struct Item8F6D0;
 
@@ -6487,6 +6498,7 @@ bool __thiscall Owner6ce630::FUN_006ce630(Arg6ce630* arg, int unused)
 }   // namespace f3m_006ce630
 
 // @f3 0x006cd840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LoadVariableSizedValueFromBuffer
 #include <string.h>
 namespace f3m_006cd840 {
 void __cdecl FUN_006cd570(const char*,...);
@@ -9373,6 +9385,7 @@ Owner* Owner::FUN_006cba50(){table=&DAT_00e0e038;count=0x25;unk0c=0;data=FUN_008
 }   // namespace f3m_006cba50
 
 // @f3 0x006c7ab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialogueResponse::LoadGame
 struct FUN_006db490_shell
 {
     void FUN_006db490(void*, unsigned int);
@@ -9977,6 +9990,7 @@ FUN_006c0b30::FUN_006c0b30(const char* name){counter=0;FUN_00c007fc(path,0x104,n
 }   // namespace f3m_006c0b30
 
 // @f3 0x006cb5f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructCellBlocksMap::AddCellForm
 namespace f3m_006cb5f0 {
 namespace fnv_00841b20 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -11617,6 +11631,7 @@ bool MenuTopicManager::FUN_006c8990(FUN_006c87d0* topic) {
 }
 
 // @f3 0x006c7fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuTopic::SaveGame
 #include <string.h>
 namespace n6c7fc0 {
 struct Obj { virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75(); virtual int GetId(); };
@@ -12947,6 +12962,7 @@ bool __cdecl FUN_006c3a40(Arg* a, bool b)
 }
 
 // @f3 0x006ce8a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::SaveGame
 namespace f3m_006ce8a0 {
 class NiFile6ce {
 public:
@@ -13925,6 +13941,7 @@ BGSReconstructFormsInFileMap::~BGSReconstructFormsInFileMap()
 }   // namespace f3m_006cad20
 
 // @f3 0x006c66e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Conversation::SaveGame
 namespace n6c66e0 {
 struct Ent { int form; char kind; char idb[4]; };
 struct Obj { virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75(); virtual int GetId(); };
@@ -16159,6 +16176,7 @@ void SaveLoadStatsDump::FUN_006d7120()
 }   // namespace f3m_006d7120
 
 // @f3 0x006cb8d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructWorldSpacesMap::AddCellForm
 namespace N6CBAC0 {
 struct Info4d { int unk00, unk04, unk08; unsigned int key; };
 struct Object6cbX { Info4d* FUN_004d3780(); };
@@ -18294,6 +18312,7 @@ FUN_006cfd50::~FUN_006cfd50(){
 }
 
 // @f3 0x006cb720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructCellBlocksMap::AddCellForm
 namespace f3m_006cb720 {
 namespace Task2973 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -18460,6 +18479,7 @@ void Owner::FUN_006cd200(unsigned int key,unsigned int first,unsigned int second
 }
 
 // @f3 0x006cbe40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructFormsInAllFilesMap::AddReference
 namespace f3m_006cbe40 {
 struct Name {
     const char* text;
@@ -19279,6 +19299,7 @@ Flags9f00 __cdecl FUN_006c9f00(unsigned int auiFlags, unsigned int auiMask, int 
 }   // namespace f3m_006c9f00
 
 // @f3 0x006cbf50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructFormsInAllFilesMap::AddReference
 namespace N6cbf50 {
 struct File6cbf50;
 struct Form6cbf50 {
@@ -20882,6 +20903,7 @@ complete:
 }
 
 // @f3 0x006c5b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImpactMixer::PlayJumpLand
 struct S006c5b70_Vec3 { float x; float y; float z; };
 
 struct S006c5b70_Handle
@@ -23281,6 +23303,7 @@ void Owner::FUN_006d68e0(Ref* ref, void* target)
 }   // namespace f3m_006d68e0
 
 // @f3 0x006cd7b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): WriteEncodedInteger
 #include <string.h>
 extern const char DAT_00e0e4bc[];
 namespace f3m_006cd7b0 {
@@ -24908,6 +24931,7 @@ void Owner6cfe::FUN_006cfef0(Map6cfe* ctx, int flag)
 }
 
 // @f3 0x006d1280 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSSaveLoadGlobalData::InitGlobalData
 namespace f3m_006d1280 {
 struct Object791830 {
     void FUN_00791830(Buffer446* buffer);
@@ -27555,6 +27579,7 @@ void FUN_006c3dd0(bool abUpdateSignals)
 }
 
 // @f3 0x006c35e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FalloutRadio::InitLoadGame
 extern "C" void _ReadWriteBarrier();
 namespace Resolve6C35E0 {
 struct Context {virtual unsigned char GetVersion();};
@@ -32202,6 +32227,7 @@ void SimpleArray::FUN_006cfa70() {
 }   // namespace f3m_006cfa70
 
 // @f3 0x006caec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMap<TESFile *,BGSReconstructFormsInFileMap *>::`scalar deleting destructor'
 extern void* g_heap_006caec0;
 namespace f3m_006caec0 {
 namespace fn_006caec0 {
@@ -32223,6 +32249,7 @@ void* Target::FUN_006caec0(unsigned int flags) {
 }   // namespace f3m_006caec0
 
 // @f3 0x006cfa50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMap<__int64,int>::`scalar deleting destructor'
 extern void* g_heap_006cfa50;
 namespace f3m_006cfa50 {
 namespace fn_006cfa50 {

@@ -1712,6 +1712,7 @@ struct TlsGuard
     }
 };
 // @f3 0x006ba760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SummonCreatureEffect::~SummonCreatureEffect
 extern int DAT_00e0c1e4;
 
 struct View6ba760

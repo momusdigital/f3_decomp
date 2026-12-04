@@ -290,6 +290,7 @@ void* C_00606ec0::FUN_00606ec0(unsigned char f)
 }
 
 struct C_00606ef0 { void* vt; void* FUN_00606ef0(unsigned char f); };
+// Proposed name (inferred, high confidence): BSTMessageQueue<PathingMessage>::`scalar deleting destructor'
 void* C_00606ef0::FUN_00606ef0(unsigned char f)
 {
     vt = &DAT_00e02774;
@@ -306,6 +307,7 @@ void* C_00606f20::FUN_00606f20(unsigned char f)
 }
 
 struct C_00606f50 { void* vt; void* FUN_00606f50(unsigned char f); };
+// Proposed name (inferred, high confidence): LockFreeMap<PathingRequest *,PathingTaskData *>::LockFreeMapIterator::`scalar deleting destructor'
 void* C_00606f50::FUN_00606f50(unsigned char f)
 {
     vt = &DAT_00e027a4;
