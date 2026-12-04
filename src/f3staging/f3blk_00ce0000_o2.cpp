@@ -456,6 +456,7 @@ void __cdecl FUN_00ce2c70()
 }
 
 // @f3 0x00cf8be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTrackProgressPath''
 #include <stdlib.h>
 namespace f3m_00cf8be0 {
 struct Setting
@@ -656,6 +657,7 @@ void __cdecl FUN_00ce6c50()
 }
 
 // @f3 0x00cf4980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sCameraPathDir''
 #include <stdlib.h>
 namespace f3m_00cf4980 {
 struct Setting
@@ -1797,6 +1799,7 @@ void __cdecl FUN_00cf92f0()
 }
 
 // @f3 0x00cf4df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sArchiveInvalidationFile''
 #include <stdlib.h>
 namespace f3m_00cf4df0 {
 struct Obj { int unk00; void FUN_0043b7f0(const char* a, const char* b); };
@@ -3843,6 +3846,7 @@ void FUN_00cf42f0()
 }   // namespace f3m_00cf42f0
 
 // @f3 0x00cf4640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sMasterArchiveList''
 #include <stdlib.h>
 
 namespace f3m_00cf4640 {
@@ -5906,6 +5910,7 @@ void __cdecl FUN_00cf2350()
 }
 
 // @f3 0x00cf4940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sCameraPathNif''
 #include <stdlib.h>
 
 namespace f3m_00cf4940 {

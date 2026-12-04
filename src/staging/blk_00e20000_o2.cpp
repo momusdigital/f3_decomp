@@ -2936,6 +2936,7 @@ struct FUN_00e31080
 };
 // Constructor that initializes four float fields to 0.001f, four unsigned short fields to 3, and four unsigned char fields to 1.
 // @f3 0x00423780 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): DoorTeleportData::DoorTeleportData
 namespace v_00423780 {
 struct Vec3
 {

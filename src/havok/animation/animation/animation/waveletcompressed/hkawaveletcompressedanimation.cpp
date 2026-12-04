@@ -88,6 +88,7 @@ struct FUN_00e2f8b0_Obj
     int FUN_00e2f8b0();
 };
 // @fnv 0x00e2f8b0
+// Proposed name (inferred, high confidence): NiD3DShader::GetShaderDecl
 int FUN_00e2f8b0_Obj::FUN_00e2f8b0()
 {
     return unk28;

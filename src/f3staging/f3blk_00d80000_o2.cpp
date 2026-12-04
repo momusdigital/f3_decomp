@@ -1740,6 +1740,7 @@ void __cdecl FUN_00d85c70() {
 }
 
 // @f3 0x00d85f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sDefaultTexAtlas''
 #include <stdlib.h>
 namespace f3m_00d85f70 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };
@@ -1769,6 +1770,7 @@ void __cdecl FUN_00d85fe0() {
 }
 
 // @f3 0x00d86000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'FontManager::sFont_2_Filename''
 #include <stdlib.h>
 namespace f3m_00d86000 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };
@@ -1813,6 +1815,7 @@ void __cdecl FUN_00d86040() {
 }
 
 // @f3 0x00d86060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'FontManager::sFont_5_Filename''
 #include <stdlib.h>
 namespace f3m_00d86060 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };

@@ -2680,6 +2680,7 @@ unsigned int PairOwner::FUN_0040ead0()
 }
 
 // @f3 0x004131a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetActorCauseExtra
 namespace f3m_004131a0 {
 class MemoryHeap {
 public:
@@ -3614,6 +3615,7 @@ bool ExtraXTarget::FUN_0041e140(BSExtraData* other)
 }   // namespace f3m_0041e140
 
 // @f3 0x0040e010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::RestoreSavedHavokData
 namespace f3m_0040e010 {
 class BSExtraData;
 
@@ -4351,6 +4353,7 @@ void ExtraList_1ca0::FUN_00411ca0(void* data)
 }
 
 // @f3 0x004107a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetActivateLoopSound
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* destination, long exchange, long comparand);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
@@ -4706,6 +4709,7 @@ ExtraLock* RExtraListStandIn40af::FUN_0040afc0(RLockDataStandIn40af* apData)
 }
 
 // @f3 0x004106b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetWeaponAttackSound
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* destination, long exchange, long comparand);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
@@ -4833,6 +4837,7 @@ void List4106b0::FUN_004106b0(const Data4106b0& data)
 }
 
 // @f3 0x0040b530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetGhost
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* destination, long exchange, long comparand);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
@@ -5199,6 +5204,7 @@ void* PayloadOwner::FUN_00402310() {
 }
 
 // @f3 0x00411a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetRagDollDataFromCopy
 #include <new>
 namespace f3m_00411a50 {
 class ExtraHeap {
@@ -5976,6 +5982,7 @@ float FUN_0040bb30() {
 }
 
 // @f3 0x0040c800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetRandomTeleportMarker
 class PayloadExtra : public BSExtraData {
 public:
     void* value;
@@ -9013,6 +9020,7 @@ Owner668* Owner668::FUN_0041e1e0()
 }   // namespace f3m_0041e1e0
 
 // @f3 0x0040bb50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::GetObjectHealth
 namespace Match674 {
 extern const float DAT_00db38b8;
 struct Extra {
@@ -10407,6 +10415,7 @@ int Owner810::FUN_00408ca0()
 }   // namespace f3m_00408ca0
 
 // @f3 0x0041dc60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ExtraUsedMarkers::GetMarkerUsed
 namespace f3m_0041dc60 {
 struct Owner811 {
     int unk00; int unk04; int unk08;
@@ -10922,6 +10931,7 @@ void ExtraOwner::FUN_0040e5b0(void* value)
 }
 
 // @f3 0x0040e730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::GetPatrolRefCanBeUsedBy
 namespace f3m_0040e730 {
 struct Extra898 { unsigned char FUN_0041fb90(int argument); };
 struct Owner898 {
@@ -11165,6 +11175,7 @@ bool Owner908::FUN_0040baf0(unsigned int mask) { return (mask & GetFlags()) ? tr
 }   // namespace f3m_0040baf0
 
 // @f3 0x00417150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::RemoveDroppedItem
 namespace f3m_00417150 {
 namespace f3m_00417150 {
 struct ItemList {
@@ -11328,6 +11339,7 @@ String919 Owner919::FUN_00402a10() { return String919(text3C); }
 }   // namespace f3m_00402a10
 
 // @f3 0x0040c440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetEnableStateParent
 namespace f3m_0040c440 {
 
 struct Heap {
@@ -11414,6 +11426,7 @@ FUN_0041eea0::~FUN_0041eea0()
 }
 
 // @f3 0x0040c300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetRunOnceExtraPackage
 #include <new>
 namespace f3m_0040c300 {
 class ExtraHeap
@@ -11636,6 +11649,7 @@ void SimpleArray_3620::FUN_00413620(unsigned int count, unsigned int reserve)
 }   // namespace f3m_00413620
 
 // @f3 0x0040d040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetMerchantContainer
 namespace f3m_0040d040 {
 struct Heap {
     void* FUN_0086b930(unsigned int bytes);
@@ -11735,6 +11749,7 @@ Owner942* Owner942::FUN_0041eb10(Extra942* source) {
 }   // namespace f3m_0041eb10
 
 // @f3 0x004104d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetCreatureMovementSound
 namespace f3m_004104d0 {
 class ExtraHeap8A
 {
@@ -11932,6 +11947,7 @@ void ExtraList_2020::FUN_00412020(void* value)
 }
 
 // @f3 0x00403870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSStringT<char>::VSPrintF
 #include <stdio.h>
 #include <stdarg.h>
 namespace f3m_00403870 {
@@ -12103,6 +12119,7 @@ FUN_0041eb70_Owner* FUN_0041eb70_Owner::FUN_0041eb70(unsigned int flags) {
 }
 
 // @f3 0x00402a40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): EffectItem::EffectItem
 namespace f3m_00402a40 {
 
 struct EntryM { unsigned int flags; bool enabled() const { return (flags >> 1) & 1; } unsigned int unk04, unk08, unk0c; };
@@ -12561,6 +12578,7 @@ bool ExtraScale::FUN_0041d610(BSExtraData* other)
 }   // namespace f3m_0041d610
 
 // @f3 0x0040bb70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetObjectHealth
 namespace f3m_0040bb70 {
 struct MemoryHeap_bb70 {
     void* FUN_0086b930(unsigned int size);
@@ -14838,6 +14856,7 @@ void FUN_004090f0_Owner::FUN_004090f0(float value) {
 }   // namespace f3m_004090f0
 
 // @f3 0x00413860 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): RoomLinkedRefData::~RoomLinkedRefData
 namespace f3m_00413860 {
 // FUN_00413860: non-virtual thiscall dtor of a class with a base and a member
 // sub-object of the same 8-byte type (both dtors are FUN_006c8220). EH states:
@@ -15235,6 +15254,7 @@ bool ExtraOriginalReference::FUN_0041d0e0(BSExtraData* other)
 }   // namespace f3m_0041d0e0
 
 // @f3 0x0041cd50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): REFR_LOCK::IsBroken
 extern void* DAT_0107a104;
 namespace f3m_0041cd50 {
 struct FUN_0041cd50_Object {
@@ -17005,6 +17025,7 @@ int __cdecl FUN_004050d0(){int total=0;if(reinterpret_cast<Manager1274*>(DAT_010
 }   // namespace f3m_004050d0
 
 // @f3 0x00413d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::AddDroppedItem
 namespace f3m_00413d10 {
 struct Heap413d10 {
     void* FUN_0086b930(unsigned int bytes);
@@ -17058,6 +17079,7 @@ void FUN_00413d10_Obj::FUN_00413d10(void* item)
 }
 
 // @f3 0x004145b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::AddFollower
 namespace f3m_004145b0 {
 struct Heap_45b0 {
     void* FUN_0086b930(unsigned int size);
@@ -17842,6 +17864,7 @@ void List40d9a0::FUN_0040d9a0(int value)
 }   // namespace f3m_0040d9a0
 
 // @f3 0x0040d3d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetDetachTime
 namespace f3m_0040d3d0 {
 struct Heap40d3d0 {
     void* FUN_0086b930(unsigned int bytes);
@@ -17971,6 +17994,7 @@ FUN_0041ed40::FUN_0041ed40() : ExtraData(0x1d)
 }
 
 // @f3 0x0040d6d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetXTarget
 namespace f3m_0040d6d0 {
 class MemoryManager
 {
@@ -18539,6 +18563,7 @@ ExtraMultiBound* ExtraMultiBound::FUN_0041f540(unsigned int flags)
 }   // namespace f3m_0041f540
 
 // @f3 0x0040b290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetTimeLeft
 namespace f3m_0040b290 {
 struct MemoryHeap_dc20 {
     void* FUN_0086b930(unsigned int size);
@@ -18609,6 +18634,7 @@ Owner833* Owner833::FUN_0041ea90()
 }   // namespace f3m_0041ea90
 
 // @f3 0x0040fff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetGlobal
 namespace Task1132 {
 struct Heap { void* FUN_0086b930(unsigned int); };
 extern Heap DAT_01090a78;
@@ -18661,6 +18687,7 @@ FUN_004095f0::~FUN_004095f0(){m_p=0;}
 }   // namespace f3m_004095f0
 
 // @f3 0x0040b3d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetPoison
 namespace Task1220 {
 struct Heap {void* FUN_0086b930(unsigned int);};
 extern Heap DAT_01090a78;
@@ -19696,6 +19723,7 @@ void ExtraOwner::FUN_004121e0(void* value)
 }   // namespace f3m_004121e0
 
 // @f3 0x0040c1c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetLevelItemExtra
 namespace f3m_0040c1c0 {
 
 namespace f3m_0040c1c0 {
@@ -19774,6 +19802,7 @@ Extra1B::Extra1B()
 }
 
 // @f3 0x0040d150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetLevCreaModifier
 namespace f3m_0040d150 {
 namespace f3m_0040d150 {
 struct Heap {
@@ -19932,7 +19961,6 @@ FUN_0041edc0_cls::~FUN_0041edc0_cls() {
 }   // namespace f3m_0041edc0
 
 // @f3 0x0041ece0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): REFR_LOCK::IsBroken
 namespace f3m_0041ece0 {
 // FUN_0041ece0: classify a value returned by FUN_0041ccc0 against four thresholds.
 extern int DAT_00f47d18;
@@ -20003,6 +20031,7 @@ FUN_00c054a0_class::~FUN_00c054a0_class()
 }   // namespace f3m_0041ca40
 
 // @f3 0x00415d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMap<TESObjectREFR *,bool>::NiTMap<TESObjectREFR *,bool>
 namespace f3m_00415d00 {
 void* __cdecl FUN_0089e810(unsigned int size);
 void __cdecl FUN_00c00610(void* p, int zero, unsigned int size);
@@ -20106,6 +20135,7 @@ Owner41f7c0::~Owner41f7c0()
 }   // namespace f3m_0041f7c0
 
 // @f3 0x004174f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetPortalLinkedRoomRef
 namespace f3m_004174f0 {
 struct FUN_004174f0_Result {
     int unk00;
@@ -21586,6 +21616,7 @@ void ExtraList::FUN_0040beb0(Package* package) {
 }
 
 // @f3 0x00410310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetScale
 namespace Task1453 {
 struct Heap { void* FUN_0086b930(unsigned int); };
 extern Heap DAT_01090a78;
@@ -21623,6 +21654,7 @@ FUN_0041f890::~FUN_0041f890() {}
 }
 
 // @f3 0x0040b200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::SetExtra
 namespace f3m_0040b200 {
 namespace task1458 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -21875,6 +21907,7 @@ void ExtraList413270::FUN_00413270(TESTopic* topic)
 }
 
 // @f3 0x00415b80 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ExtraDataList::SetExtraSayToInfoExtra
 namespace task1565 {
 
 
@@ -21992,6 +22025,7 @@ void Owner::FUN_00413b40(void*item,int unused){FUN_00420030*extra=FUN_0040a4c0(0
 }   // namespace f3m_00413b40
 
 // @f3 0x004134a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetIgnoredBySandbox
 #include <stddef.h>
 namespace task1694 {
 struct Heap {
@@ -22025,6 +22059,7 @@ void List::FUN_004134a0(bool ignored) {
 }
 
 // @f3 0x0040d7c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetEncounterZone
 namespace task1706 {
 struct Heap1277{void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};
 extern Heap1277 DAT_01090a78;
@@ -22263,6 +22298,7 @@ void ExtraList::FUN_0040e290(int value) {
 }   // namespace f3m_0040e290
 
 // @f3 0x00411bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetAshPileRef
 namespace f3m_00411bd0 {
 namespace q411bd0 {
 struct FUN_0041de20 : f3m_0040d6d0::BSExtraData {
@@ -22562,6 +22598,7 @@ void ExtraOwner4112d0::FUN_004112d0(bool value)
 }
 
 // @f3 0x00413bf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::RemovePlayerCrimeListExtra
 namespace f3m_00413bf0 {
 struct B0556Item {
     void FUN_007eaad0(int arg);
@@ -23766,6 +23803,7 @@ void MagicItem::FUN_00406400(bool immediate)
 }
 
 // @f3 0x004068c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): MagicItem::Unload
 namespace f3m_004068c0 {
 namespace f3m_004068c0 {
 struct Heap {
@@ -24672,6 +24710,7 @@ void EffectSetting::FUN_004046e0()
 }   // namespace f3m_004046e0
 
 // @f3 0x0041fd80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMap<TESFaction *,bool>::~BSMap<TESFaction *,bool>
 namespace HashCleanup2248 {
 extern unsigned DAT_00db7280,DAT_00db71a8;
 struct Heap {void FUN_0086ba60(void*);};
@@ -24705,6 +24744,7 @@ FUN_0041fd80::~FUN_0041fd80(){
 }
 
 // @f3 0x0040bca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetReferencePointer
 struct Alloc40bca0 {
     void* FUN_0086b930(unsigned int size);
 };
@@ -25853,6 +25893,7 @@ void Owner::FUN_00414520(void* input)
 }
 
 // @f3 0x0041ccc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): REFR_LOCK::GetLevel
 namespace f3m_0041ccc0 {
 struct Actor { int FUN_004ec070(int); };
 struct Player { unsigned short FUN_006f4cd0(); };
@@ -26153,6 +26194,7 @@ bool Obj::FUN_004062d0() {
 }   // namespace f3m_004062d0
 
 // @f3 0x00415c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetExtraSayTopicInfoOnceADayExtra
 namespace Task1718 {
 struct Heap { void* FUN_0086b930(unsigned); };
 extern Heap DAT_01090a78;
@@ -31300,6 +31342,7 @@ int ListC40a::FUN_0040a2d0() {
 }   // namespace f3m_0040a2d0
 
 // @f3 0x004100b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetRank
 namespace f3m_004100b0 {
 struct Heap {
     void* FUN_0086b930(unsigned int size);
@@ -31745,6 +31788,7 @@ void Node::FUN_00403280() {
 }   // namespace f3m_00403280
 
 // @f3 0x0040ded0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::RestoreSavedAnimation
 namespace f3m_0040ded0 {
 namespace Extract40ded0 {
 struct Value {void* data;void FUN_006e0f50(void*);};
@@ -31830,6 +31874,7 @@ return result;
 }
 
 // @f3 0x00411820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::RemoveTrespassPackage
 namespace Remove411820 {
 struct Item {void FUN_005a49b0(int);};
 struct Entry {int unk00,unk04,unk08;Item* item;};
@@ -32981,6 +33026,7 @@ void Owner::FUN_00417370(void* value, bool add) {
 }
 
 // @f3 0x00410250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetHeadTrackTargetExtra
 namespace ReferenceSetter410250 {
 struct Heap {
     void* FUN_0086b930(unsigned int size);
@@ -33105,6 +33151,7 @@ void Extra::FUN_0041faa0(void* item, bool add) {
 }   // namespace f3m_0041faa0
 
 // @f3 0x00415de0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSSimpleArray<>::SetSize
 namespace f3m_00415de0 {
 namespace Small548 {
 struct Buffer {virtual void Slot0();virtual void* Allocate(unsigned);virtual void Free(void*);void* data;unsigned size,capacity;void FUN_00799ae0(unsigned,unsigned);void FUN_00415de0(unsigned,bool);};
@@ -33319,6 +33366,7 @@ bool ExtraLock::FUN_0041ce80(BSExtraData* other)
 }
 
 // @f3 0x0040b7a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetPackageStartLocation
 namespace f3m_0040b7a0 {
 namespace f3m_0040b7a0 {
 struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;
@@ -33460,6 +33508,7 @@ void ExtraDataList::FUN_0040a3f0(unsigned char type)
 }
 
 // @f3 0x0040fda0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::SetTeleportPtr
 namespace f0040fda0 {
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* memory); };
 extern Heap DAT_01090a78;

@@ -1076,6 +1076,7 @@ Pt2_4916d0 Pt2_4916d0::FUN_004916d0(const Pt2_4916d0& other) const
 }
 
 // @f3 0x0048c4b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiscStatManager::SaveGame
 class Writer48c4b0
 {
 public:
@@ -1177,6 +1178,7 @@ float FUN_0048b9f0_Obj::FUN_0048b9f0() {
 }
 
 // @f3 0x0048ec10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RagDollData::RagDollData
 extern int DAT_011f426c;
 extern int DAT_011f4270;
 extern int DAT_011f4274;
@@ -1200,6 +1202,7 @@ FUN_0048ec10_Obj* FUN_0048ec10_Obj::FUN_0048ec10()
 }
 
 // @f3 0x0049e290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRegion::GetSaveSize
 struct FUN_0049e290_Node {
     int unk00;
     FUN_0049e290_Node* next;
@@ -1736,6 +1739,7 @@ empty:
 }
 
 // @f3 0x004932b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSRenderState::RestoreUserClipPlaneEnables
 namespace Counter301 { extern unsigned int DAT_01175a9c; }
 void __cdecl FUN_00b0ded0(unsigned int a, unsigned int b, unsigned int c, unsigned int d,
                          unsigned int e, unsigned int f, unsigned int g);
@@ -1851,6 +1855,7 @@ void Cls_0049cb60::FUN_0049cb60() {
 }
 
 // @f3 0x00491eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScreenSplatter::Clear
 struct Component322 { void FUN_00aaab30(); };
 struct GlobalOwner322 {
     unsigned int unk00;
@@ -3969,6 +3974,7 @@ Owner1046* Owner1046::FUN_00491840(const Four1046* source) {
 }   // namespace f3m_00491840
 
 // @f3 0x00493d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterSystem::ResetStencilBitRefs
 namespace f3m_00493d10 {
 struct Child_493d10;
 
@@ -5530,6 +5536,7 @@ QSingle91* FUN_00491390()
 }
 
 // @f3 0x0048ee70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RagDollData::Load
 #include <stdlib.h>
 namespace q8ee70 {
 struct QHeap8ee70 {
@@ -7331,6 +7338,7 @@ void FUN_00491a90() {
 }
 
 // @f3 0x00498980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterSystem::TESWaterSystem
 namespace f3m_00498980 {
 
 
@@ -7629,6 +7637,7 @@ if(blend){sprintf_s(text,256,"%s: %s, Count: %d, Blend: %0.2f",seq->name,state,s
 }   // namespace f3m_0048d8b0
 
 // @f3 0x004962b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterSystem::MTRenderSkyReflectionTexture
 namespace f3m_004962b0 {
 
 extern "C" unsigned long __readfsdword(unsigned long);
@@ -8333,6 +8342,7 @@ void Arr48ece0::FUN_0048ece0()
 }   // namespace f3m_0048ece0
 
 // @f3 0x0049e2c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRegion::SaveGame
 namespace f3m_0049e2c0 {
 
 namespace f3m_0049e2c0 {
@@ -9729,6 +9739,7 @@ QCreatedObj* QOwner::FUN_0049b7b0(QData* data, int unused, float scale)
 } // namespace f3m_0049b7b0
 
 // @f3 0x004965a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterSystem::MTRenderSelectiveDepthTexture
 namespace f3m_004965a0 {
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
@@ -12000,6 +12011,7 @@ void* __stdcall FUN_0049fd20(int type)
 }
 
 // @f3 0x00494c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterSystem::InitializeGreyTexture
 namespace ScopedState2226 {
 extern __declspec(thread) int DAT_0117c298;
 struct ContextGuard {
@@ -12735,6 +12747,7 @@ void Cls::FUN_004854d0()
 }
 
 // @f3 0x004918f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScreenSplatter::Update
 namespace f3m_004918f0 {
 
 struct NiFixedString { char* m_kHandle; };
@@ -13800,6 +13813,7 @@ bool FUN_0049d080(NiControllerSequence* sequence, TESObjectREFR* reference)
 }
 
 // @f3 0x00496010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterSystem::MTRenderSelectiveReflectionTexture
 namespace n496010 {
 
 extern "C" unsigned long __readfsdword(unsigned long);
@@ -16260,6 +16274,7 @@ void __cdecl FUN_0049d910(int a, int b, NiPointer<RefObject>* target)
 }   // namespace f3m_0049d910
 
 // @f3 0x00494270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterSystem::ActorWithinRangeOfWadingWater
 #include <math.h>
 namespace F3NearbyActorList {
 struct Point {
@@ -16543,6 +16558,7 @@ Entry* Owner::FUN_00483eb0(int slot, bool bOnlyArmor) {
 }   // namespace f3m_00483eb0
 
 // @f3 0x00497160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterSystem::MTSetupSelectiveReflectionTexture
 extern __declspec(thread) int DAT_tls_0x298;
 namespace f3m_00497160 {
 
@@ -22376,6 +22392,7 @@ Entry* Owner::FUN_00493d50(Ref* ref, Holder* holder, float z)
 }
 
 // @f3 0x0049db10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTransCon::UpdateAllButTarget
 #include <math.h>
 extern const double DAT_00db7268;
 namespace f3m_0049db10 {
@@ -25680,6 +25697,7 @@ done:;
 }
 
 // @f3 0x0048ed40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RagDollData::Save
 namespace f3m_0048ed40 {
 struct Point { float x, y, z; bool operator!=(const Point& o) const { return x != o.x || y != o.y || z != o.z; } };
 extern bool DAT_0106dd0e;
@@ -27832,6 +27850,7 @@ void Owner::FUN_00487120(unsigned unused,unsigned argument) {
 }   // namespace f3m_00487120
 
 // @f3 0x0048c610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiscStatManager::MiscStatManager
 namespace f3m_0048c610 {
 namespace Small549 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;extern char DAT_00dc0f98;
@@ -27880,6 +27899,7 @@ void __cdecl FUN_00491e00()
 }
 
 // @f3 0x0048bb10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LipSynchAnim::GetPuppetValue
 extern float DAT_00f4ca28[16];
 namespace f3m_0048bb10 {
 namespace f3m_0048bb10 {
@@ -33258,6 +33278,7 @@ Result* Owner::FUN_004852e0(Form* form, int b)
 }
 
 // @f3 0x00496f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterSystem::RemoveTESObjectFromAllAutoWaterGroups
 namespace f3m_00496f80 {
 namespace f3m_00496f80 {
 struct Form;
@@ -38966,6 +38987,7 @@ Entry4877* Inventory4877::FUN_004877e0(Ref4877* actor,float* out,int category,bo
 }   // namespace f3m_004877e0
 
 // @f3 0x0048b4f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::AddItem
 namespace f3m_0048b4f0 {
 extern __declspec(thread) unsigned int g_uiInvMemContext;
 struct InvMemContext
@@ -40112,6 +40134,7 @@ void Owner::FUN_00498350(FUN_0083b6d0* input, WaterState* state)
 }
 
 // @f3 0x0049fb90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRegionDataList::Copy
 namespace w49fb90 {
 struct Heap { void* FUN_0086b930(unsigned int size); };
 extern Heap DAT_01090a78;
@@ -40660,7 +40683,6 @@ void InventoryChanges::FUN_00485e90(InventoryChanges* apCopy, TESObjectREFR* apR
 }
 
 // @f3 0x00487210 (community match, verified in this file)
-// Proposed name (inferred, high confidence): InventoryChanges::AddItem
 // 0x00487210 InventoryChanges::AddItem (New Vegas twin name), Fallout 3 /MT /O2 /GS /EHsc /Gy.
 // Ported statement by statement from the New Vegas twin fnv_decomp src\fallout_shared\inventorychanges.cpp,
 // AddInventory::InventoryChanges_AddItem, @fnv 0x004c29a0. See note.txt.

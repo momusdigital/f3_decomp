@@ -3852,6 +3852,7 @@ FUN_00ba3920::FUN_00ba3920(const String&message,bool systemError):FUN_00ba3730(m
 }   // namespace f3m_00ba3920
 
 // @f3 0x00bbd8d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::ios_base::clear
 #include <ios>
 namespace f3m_00bbd8d0 {
 namespace task1488 {
@@ -16542,6 +16543,7 @@ FUN_00bb0700::FUN_00bb0700(void* s, unsigned char k) : Header(s,k) { try { } cat
 }   // namespace f3m_00bb0700
 
 // @f3 0x00bbd770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::runtime_error::~runtime_error
 namespace f3m_00bbd770 {
 extern char off_00ea7084;                 // value ORIG stores at +0x00
 

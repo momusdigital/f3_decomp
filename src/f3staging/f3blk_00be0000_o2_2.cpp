@@ -9,6 +9,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00be5db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::basic_filebuf<char,std::char_traits<char> >::uflow
 #include <stdio.h>
 #include <string.h>
 #include <string>
@@ -105,6 +106,7 @@ int FileBuf5db0::FUN_00be5db0()
 }   // namespace f3m_00be5db0
 
 // @f3 0x00be5840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::rfind
 #include <string.h>
 namespace f3m_00be5840 {
 namespace Task2415 {

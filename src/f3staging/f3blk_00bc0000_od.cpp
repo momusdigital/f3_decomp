@@ -168,6 +168,7 @@ bool __cdecl FUN_00bcb0e0(void* request)
 }
 
 // @f3 0x00bc7610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SymGen::Next
 namespace f3m_00bc7610 {
 struct FUN_00bc7610_Owner
 {
@@ -212,6 +213,7 @@ float FUN_00bc7610_Owner::FUN_00bc7610()
 }   // namespace f3m_00bc7610
 
 // @f3 0x00bd1850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::SetVoiceState
 void* operator new(unsigned int,void* p) { return p; }
 #include <string.h>
 extern "C" unsigned long __readfsdword(unsigned long);

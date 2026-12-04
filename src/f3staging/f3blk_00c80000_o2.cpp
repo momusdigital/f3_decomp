@@ -13897,6 +13897,7 @@ void __cdecl FUN_00c865f0()
 }
 
 // @f3 0x00c86630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sMasterMismatch''
 namespace f3m_00c86630 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cea4;
@@ -14343,6 +14344,7 @@ void __cdecl FUN_00c9d430()
 }
 
 // @f3 0x00c9d470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::RHand''
 namespace f3m_00c9d470 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072ca4;
@@ -14370,6 +14372,7 @@ void __cdecl FUN_00c9d490()
 }
 
 // @f3 0x00c9d4d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::LHand''
 namespace f3m_00c9d4d0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072bec;

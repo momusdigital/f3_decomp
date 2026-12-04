@@ -680,6 +680,7 @@ struct FUN_00aa24f0_cls
 };
 
 // @fnv 0x00aa24f0
+// Proposed name (inferred, medium confidence): InterfacedClass::~InterfacedClass
 void FUN_00aa24f0_cls::FUN_00aa24f0()
 {
     m_vptr00 = (int)&DAT_010a2554;

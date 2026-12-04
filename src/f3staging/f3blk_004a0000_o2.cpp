@@ -2246,6 +2246,7 @@ unsigned int StringB2C::FUN_004b2c20(const char* ptr, unsigned int off, unsigned
 }
 
 // @f3 0x004a7e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSTalkingActivator::AddRadioStation
 struct BaseFormP15
 {
     void* vtbl;
@@ -2501,6 +2502,7 @@ FUN_004aa0c0_Out* FUN_004aa0c0_Out::FUN_004aa0c0(FUN_004aa0c0_Src* src)
 }
 
 // @f3 0x004a8380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSTerminal::IsTerminalRefInUse
 struct Actor4a8380 {
     bool Test4e7210();
     bool Test4ec110(bool flag);
@@ -5322,6 +5324,7 @@ bool Cls_004add40::FUN_004add40() const {
 }
 
 // @f3 0x004a2730 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESRegionPointList::TESRegionPointList
 #include <float.h>
 class FUN_004a2730 {
 public:
@@ -5767,6 +5770,7 @@ void ClearPayload208::FUN_004bfea0() {
 }
 
 // @f3 0x004abb60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): EffectShaderData::Endian
 #include <stdlib.h>
 struct Endian4abb60 {
     volatile unsigned long unk000;
@@ -15454,6 +15458,7 @@ void List::FUN_004b2bd0(Node* node) {
 }   // namespace f3m_004b2bd0
 
 // @f3 0x004acf50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESEffectShader::AnimateEdgeEffectAlpha
 namespace f3m_004acf50 {
 namespace f3m_004acf50 {
 struct Params5 {
@@ -17218,6 +17223,7 @@ Obj4a17a0* Host4a17a0::FUN_004a17a0(Obj4a17a0* p)
 }   // namespace f3m_004a17a0
 
 // @f3 0x004a2160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRegionObject::ConvertNormalToAngle
 #include <math.h>
 namespace f3m_004a2160 {
 struct Vector1166 {
@@ -26125,6 +26131,7 @@ void Defaults::FUN_004ab970()
 }   // namespace f3m_004ab970
 
 // @f3 0x004a9b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSTerminal::ClearMenuItemList
 namespace f3m_4a9b30 {
 class Heap4a9b30 { public: void FUN_0086ba60(void* memory); };
 extern Heap4a9b30 DAT_01090a78;
@@ -26651,6 +26658,7 @@ void Form720::FUN_004ba720()
 }
 
 // @f3 0x004abfa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESEffectShader::AnimateValue
 #include <math.h>
 namespace f3m_004abfa0 {
 
@@ -27540,6 +27548,7 @@ bool TESLevCharacter::FUN_004af300(TESFile* file)
 }
 
 // @f3 0x004aced0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESEffectShader::AnimateFillEffectAlpha
 namespace f3m_004aced0 {
 struct FUN_004aced0_Obj {
     int unk00;
@@ -28411,6 +28420,7 @@ int Owner::FUN_004a0d20()
 }
 
 // @f3 0x004a4420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDebris::SpawnDebris
 namespace task2052 {
 struct Vec3 {float x,y,z;void FUN_00468d00();};
 struct Random {unsigned int FUN_0086c4b0(unsigned int);};
@@ -30552,6 +30562,7 @@ bool Owner::FUN_004a48e0(File* file)
 }
 
 // @f3 0x004b0fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FindLight
 namespace n4b0fe0 {
 struct NiRTTI { const char* name; const NiRTTI* base; };
 extern NiRTTI DAT_0108f41c;
@@ -31835,6 +31846,7 @@ void Dst::FUN_004a9ea0(Src* src) {
 }
 
 // @f3 0x004a2440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRegionPoint::LineSegmentsIntersect
 namespace f3m_004a2440 {
 namespace f3m_004a2440 {
 struct Point2 {
@@ -40213,6 +40225,7 @@ void RegionDataSound::FUN_004a08a0()
 }
 
 // @f3 0x004a1d00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESRegionList::GetDerivedData
 #include <new>
 namespace f3m_004a1d00 {
 
@@ -41919,6 +41932,7 @@ bool FUN_004b99f0_cobj::FUN_004b99f0(TESFile* apFile)
 }   // namespace f3m_004b99f0
 
 // @f3 0x004a0690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRegionDataSound::BlendInto
 extern const double DAT_00dc3780;
 namespace f3m_004a0690 {
 namespace n4a0690 {
@@ -43078,6 +43092,7 @@ Pt* Weapon::FUN_004bd2d0(Pt* __restrict out, Ref* __restrict ref) {
 }   // namespace f3m_004bd2d0
 
 // @f3 0x004a0130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRegionDataMap::BlendInto
 extern const double DAT_00dc3780;
 namespace f3m_004a0130 {
 namespace n4a0130 {
@@ -44253,6 +44268,7 @@ void Owner4A5::FUN_004a5990() {
 }   // namespace f3m_004a5990
 
 // @f3 0x004ab370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCombatStyle::GetPowerAttackChance
 namespace f3m_004ab370 {
 namespace f3m_004ab370 {
 struct Obj4ab370 {
@@ -44422,6 +44438,7 @@ void Object::FUN_004a5c80() {
 }
 
 // @f3 0x004b0f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLIGH::StopParticlesRecursive
 namespace Recurse4b0f60 {
 struct Vector {float x,y,z;};
 struct Property {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;Vector vector;int unk34,unk38,unk3c,unk40;unsigned version;};

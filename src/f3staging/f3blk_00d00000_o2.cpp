@@ -8844,6 +8844,7 @@ void FUN_00d075d0() {
 }
 
 // @f3 0x00d07610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'hkpConstraintInstanceClass''
 namespace QB5 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7354;

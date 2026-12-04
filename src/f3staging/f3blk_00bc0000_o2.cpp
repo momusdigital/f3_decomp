@@ -2768,6 +2768,7 @@ bool BSGameSound::FUN_00bd78e0(const char* filename, bool resolve)
 }   // namespace f3m_00bd78e0
 
 // @f3 0x00bd8460 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSWin32GameSound::SetMinMax
 namespace f3m_00bd8460 {
 class NiPoint3 { public: float x, y, z; };
 
@@ -2994,6 +2995,7 @@ void SoundObj::FUN_00bd8460(float maxDist, float minDist)
 }   // namespace f3m_00bd8460
 
 // @f3 0x00bccda0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSHash::BSHash
 #include <stdlib.h>
 #include <string.h>
 namespace f3m_00bccda0 {
@@ -3701,6 +3703,7 @@ void QAudioMenu::FUN_00bd71f0(int unused)
 }
 
 // @f3 0x00bc2170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIdvBezierSpline::Evaluate
 namespace f3m_00bc2170 {
 struct Sample { float x, y, a, b, c, d; };
 struct Samples { int unk00; Sample *begin, *end; Sample* get(int); int size() { return begin ? end - begin : 0; } };
@@ -4288,6 +4291,7 @@ void P010Object::FUN_00bd9640(float x, float y, float z)
 }
 
 // @f3 0x00bd3720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::GetSoundHandleByFilename
 namespace task1243 {
 struct CritSecA {void* debug;long lockCount,recursion;void* owner;void* semaphore;unsigned spin;};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CritSecA*);
@@ -4818,6 +4822,7 @@ R_00ae5a50 Mgr_00ae5a50::FUN_00bd3720(char* apName, int aiFlags, void* ap5)
 }
 
 // @f3 0x00bce9e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Archive::InvalidateOlderFilesByPath
 namespace f3m_00bce9e0 {
 
 
@@ -5965,6 +5970,7 @@ FUN_00bc4c70::FUN_00bc4c70()
 }   // namespace f3m_00bc4c70
 
 // @f3 0x00bc32c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::resize
 namespace f3m_00bc32c0 {
 struct ResizeElementC10 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14;
@@ -7900,6 +7906,7 @@ bool AF1430::FUN_00bda600()
 }
 
 // @f3 0x00bcae90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ArchiveManager::LoadInvalidationFile
 #include <string.h>
 namespace Task2023 {
 struct Memory {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Memory DAT_01090a78;
@@ -8110,6 +8117,7 @@ void* __cdecl FUN_00bcbf10(const char* path, unsigned short a2, int a3)
 }
 
 // @f3 0x00bd24f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::ComposeMessage
 namespace nbd24f0 {
 struct RefObj {
     virtual void v0();
@@ -8419,6 +8427,7 @@ Iterator Tree::FUN_00bc3560(bool addLeft, Node* parent, const Value& value)
 }   // namespace f3m_00bc3560
 
 // @f3 0x00bc95f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Archive::FindDirectory
 namespace f3m_00bc95f0 {
 namespace native2150 {
 struct Key {unsigned __int64 value;int FUN_00bc8650(Key* rhs){if(value<rhs->value)return -1;else if(value>rhs->value)return 1;return 0;}};
@@ -8532,6 +8541,7 @@ bool Archive::FUN_00bc95f0(Key* key,unsigned* out,const char* path){
 }   // namespace f3m_00bc95f0
 
 // @f3 0x00bc08b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CProjectedShadow::Parse
 #include <stdio.h>
 #include <stdarg.h>
 namespace f3m_00bc08b0 {
@@ -8853,6 +8863,7 @@ int Win32File::FUN_00bcd160(const char* name)
 }   // namespace f3m_00bcd160
 
 // @f3 0x00bc1270 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::resize
 namespace f3m_00bc1270 {
 namespace wbc1270 {
 
@@ -8893,6 +8904,7 @@ void Vec::FUN_00bc1270(size_type newSize, Elem val)
 }   // namespace f3m_00bc1270
 
 // @f3 0x00bde000 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<char>::_Insert_n
 #include <string.h>
 namespace nbde000 {
 class Heap
@@ -9590,6 +9602,7 @@ FUN_00bcacb0::FUN_00bcacb0(const char* nm, Archive* arch, unsigned offs, unsigne
 }
 
 // @f3 0x00bc0080 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::operator=
 namespace f3m_00bc0080 {
 
 namespace f3m_00bc0080 {
@@ -9649,6 +9662,7 @@ Vec& Vec::FUN_00bc0080(const Vec& r)
 }   // namespace f3m_00bc0080
 
 // @f3 0x00bdc530 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): fanReadCtlFile
 #include <string>
 namespace f3m_00bdc530 {
 namespace f3m_00bdc530 {
@@ -9976,6 +9990,7 @@ void LeafInfo::FUN_00bc1390(LeafReader* reader) {
 }   // namespace f3m_00bc1390
 
 // @f3 0x00bddc00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::resize
 namespace f3m_00bddc00 {
 namespace f3m_00bddc00 {
 void __cdecl FUN_00c01e8b();
@@ -10388,6 +10403,7 @@ unsigned char F3_BC8F60::FUN_00bc8f60(int value1, int value2)
 }   // namespace f3m_00bc8f60
 
 // @f3 0x00bc6fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Normal::~Normal
 #include <windows.h>
 extern int DAT_011785cc;
 namespace f3m_00bc6fb0 {
@@ -11336,6 +11352,7 @@ void Handle::FUN_00bd04d0(int context)
 }   // namespace f3m_00bd04d0
 
 // @f3 0x00bc4b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Uniform::Density
 namespace f3m_00bc4b00 {
 namespace f3m_00bc4b00 {
 float __stdcall FUN_00bc4b00(float value){
@@ -12000,6 +12017,7 @@ bool Sound::FUN_00bda9b0(int sourceOffset, unsigned int offset, unsigned int byt
 }   // namespace f3m_00bda9b0
 
 // @f3 0x00bd7d20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32Audio::Shutdown
 #include <windows.h>
 namespace f3m_00bd7d20 {
 
@@ -12897,6 +12915,7 @@ int __cdecl FUN_00bc8b30(const char* name)
 }
 
 // @f3 0x00bcd300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFile::BSFile
 namespace f3m_00bcd300 {
 namespace f3m_00bcd300 {
 class BinaryStream {
@@ -13585,6 +13604,7 @@ void State00bcf500::FUN_00bcf500() {
 }   // namespace f3m_00bcf500
 
 // @f3 0x00bd81d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioListener::~BSAudioListener
 extern const void* const DAT_00ea89c4[];
 namespace f3m_00bd81d0 {
 struct SoundBD81D0 {
@@ -13646,6 +13666,7 @@ int SortableBD7C90::FUN_00bd7c90(unsigned otherKey) const {
 }   // namespace f3m_00bd7c90
 
 // @f3 0x00bd7cc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSGameSound::~BSGameSound
 extern char DAT_00ea8924;
 namespace f3m_00bd7cc0 {
 struct Member00bd7cc0 { void FUN_00bd12d0(); };
@@ -13964,6 +13985,7 @@ CopyObject::CopyObject(const CopyObject& other):FUN_0058db20(other),text(other.t
 }   // namespace f3m_00bdc7b0
 
 // @f3 0x00bc5f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::vector<bool,std::allocator<bool> >::_Xlen
 #include <stdexcept>
 namespace f3m_00bc5f80 {
 void __cdecl FUN_00bc5f80()
@@ -16452,6 +16474,7 @@ FileMatchList* FUN_00bc7e30(const char* pattern, const char* directory, unsigned
 }
 
 // @f3 0x00bcdb40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSFile::ReadString
 namespace f3m_00bcdb40 {
 struct S_00aff7c0_Out
 {
@@ -22906,6 +22929,7 @@ int FUN_00bd0aa0_Obj::FUN_00bd0aa0(int value)
 }   // namespace f3m_00bd0aa0
 
 // @f3 0x00bcfa50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudio::Shutdown
 namespace f3m_00bcfa50 {
 namespace task2866 {
 struct TLS {
@@ -23912,6 +23936,7 @@ return result/sizeof(wchar_t);
 }   // namespace f3m_00bcdc60
 
 // @f3 0x00bc64a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::vector
 namespace f3m_00bc64a0 {
 namespace Task2894 {
 void __cdecl FUN_00bc5f00();
@@ -23960,6 +23985,7 @@ ElementBc1ff0& VectorBc1ff0::FUN_00bc1ff0(unsigned index) {
 }   // namespace f3m_00bc1ff0
 
 // @f3 0x00bcae60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CompressedArchiveFile::SetEndianSwap
 namespace f3m_00bcae60 {
 extern "C" void FUN_00bca320();
 extern "C" void FUN_00bcd5a0();
@@ -24624,6 +24650,7 @@ void __stdcall FUN_00bce5f0(unsigned int first, unsigned int second) {
 }   // namespace f3m_00bce5f0
 
 // @f3 0x00bc8620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CompressedArchiveFile::Seek
 namespace f3m_00bc8620 {
 struct Dispatch_bc8620 {
     virtual void slot00();
@@ -26284,6 +26311,7 @@ bool Compare_bc2830::FUN_00bc2830(const String_bc2830& left, const String_bc2830
 }   // namespace f3m_00bc2830
 
 // @f3 0x00bced70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32TaskletManager::~BSWin32TaskletManager
 namespace f3m_00bced70 {
 
 
@@ -26839,6 +26867,7 @@ RGB_bc5520 Color_bc5520::FUN_00bc5520() {
 }   // namespace f3m_00bc5520
 
 // @f3 0x00bcf210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32TaskletManager::`scalar deleting destructor'
 namespace f3m_00bcf210 {
 struct BaseBCF {
  virtual ~BaseBCF();
@@ -26907,6 +26936,7 @@ unsigned char Owner_bcde40::FUN_00bcde40(int value)
 }   // namespace f3m_00bcde40
 
 // @f3 0x00bdf610 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::resize
 #include <vector>
 namespace Task3013 {
 struct Heap { void FUN_0086ba60(void*); };
@@ -27770,6 +27800,7 @@ int S::FUN_00bc8640()
 }   // namespace f3m_00bc8640
 
 // @f3 0x00bcd680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFile::BSFile
 namespace f3m_00bcd680 {
 namespace f3m_00bcd680 {
 class Base_d680 {
@@ -27911,6 +27942,7 @@ Pair5d30* __cdecl FUN_00bc5d30(const Pair5d30* a_pFirst, const Pair5d30* a_pLast
 }   // namespace f3m_00bc5d30
 
 // @f3 0x00bd7330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::Shutdown
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 namespace f3m_00bd7330 {
 
@@ -28810,6 +28842,7 @@ bool ScaleOwner::FUN_00bd87a0(float scale)
 }   // namespace f3m_00bd87a0
 
 // @f3 0x00bd2410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::FreeQueueMessage
 namespace f3m_00bd2410 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
@@ -29573,6 +29606,7 @@ Iter Vec::FUN_00bdd740(Iter a, Iter b) { Elem* f = a.ptr; Elem* l = b.ptr;
 } }
 
 // @f3 0x00bd7c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSGameSound::BSGameSound
 extern char DAT_00ea8924;
 namespace f3m_00bd7c10 {
 namespace qbd7c10 {
@@ -29827,6 +29861,7 @@ Vec3R D97::FUN_00bd9d70() {
 }   // namespace f3m_00bd9d70
 
 // @f3 0x00bde650 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::resize
 #include <vector>
 namespace f3m_00bde650 {
 
@@ -30190,6 +30225,7 @@ f3m_00bc4710::Registry::mapped_type& f3m_00bc4710::Registry::FUN_00bc4710(const 
 }   // namespace f3m_00bc4710
 
 // @f3 0x00bc2ab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,CIdvBezierSpline *> >,0> >::erase
 #include <map>
 #include <string>
 #include <stdexcept>
@@ -30481,6 +30517,7 @@ void Obj::FUN_00bd1150(int a, int b)
 }   // namespace f3m_00bd1150
 
 // @f3 0x00bc3a50 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::_Tree<>::insert
 #include <map>
 #include <string>
 #include <stdexcept>
@@ -30842,6 +30879,7 @@ bool FUN_00bcdd30_cls::FUN_00bcdd30(unsigned int a1)
 }   // namespace f3m_00bcdd30
 
 // @f3 0x00bc2a10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::logic_error::~logic_error
 namespace f3m_00bc2a10 {
 extern char off_00db8518;                 // value ORIG stores at +0x00
 
@@ -31726,6 +31764,7 @@ bool SpeedTreeInfo::FUN_00bc0210(ChunkReader* reader)
 }   // namespace f3m_00bc0210
 
 // @f3 0x00bcdf50 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSFile::ReadWideString
 namespace f3m_00bcdf50 {
 namespace f3m_00bcdf50 {
 
@@ -31804,6 +31843,7 @@ unsigned int BSFile::FUN_00bcdf50(BSStringW* str, unsigned int maxBytes)
 }   // namespace f3m_00bcdf50
 
 // @f3 0x00bc6f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PosGen::~PosGen
 extern const char DAT_00ea812c[],DAT_00ea8054[];
 namespace f3m_00bc6f80 {
 namespace DestroyBc6f80 {
@@ -31875,6 +31915,7 @@ if(worker){if(state==1||state==2)state=3;if(state==2||state==3)while(!completed)
 }   // namespace f3m_00bce620
 
 // @f3 0x00bc8e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ArchiveFile::Seek
 namespace f3m_00bc8e30 {
 namespace Seekbc8e30 {
 struct Object {int unk00,unk04,unk08,unk0c,unk10;unsigned size,absolute;int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; unsigned position,limit;void FUN_0089edd0();void FUN_00bc8e30(int,int);};
@@ -31892,6 +31933,7 @@ unsigned Object::FUN_00bce040(bool* finished){if(!handle){handle=FindFirstFileA(
 }   // namespace f3m_00bce040
 
 // @f3 0x00bcd270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFile::Seek
 extern int DAT_00e2c4d0,DAT_00e2c4d4,DAT_00e2c4d8;
 namespace f3m_00bcd270 {
 namespace Seekbcd270 {
@@ -32168,6 +32210,7 @@ bool Queue::FUN_00bd2860(int arg, unsigned int value)
 }
 
 // @f3 0x00bc5f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::vector<>::_Xlen
 #include <stdexcept>
 namespace f3m_00bc5f00 {
 namespace ns_bc5f00 {
@@ -32673,6 +32716,7 @@ Sub* Sub::FUN_00bd0830(const Sub& other) {
 }   // namespace f3m_00bd0830
 
 // @f3 0x00bd82e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSWin32AudioListener::SetPosition
 #include <math.h>
 extern const double DAT_00ea89b8;
 namespace f3m_00bd82e0 {
@@ -35533,6 +35577,7 @@ void Qbd2ad0::FUN_00bd2ad0(int id, unsigned short a, unsigned short b,
 }   // namespace f3m_00bd2ad0
 
 // @f3 0x00bca680 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ArchiveManager::AddArchiveToFileList
 #include <windows.h>
 #include <string.h>
 
@@ -36478,6 +36523,7 @@ void RecordVector::FUN_00bdee60(iterator where, size_type count, const Record& v
 }   // namespace f3m_00bdee60
 
 // @f3 0x00bdd8f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 namespace f3m_00bdd8f0 {
@@ -36732,6 +36778,7 @@ void Vector::FUN_00bc60c0(Iterator where,unsigned count,const Record& value)
 }   // namespace f3m_00bc60c0
 
 // @f3 0x00bc2f10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00bc2f10 {
 namespace spline_vector_insert {
@@ -36791,6 +36838,7 @@ typedef char IteratorSize[(sizeof(VectorRecords::iterator)==8)?1:-1];
 }   // namespace f3m_00bc2f10
 
 // @f3 0x00bdf2d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00bdf2d0 {
 namespace NativeInsert825Stock {
@@ -39024,6 +39072,7 @@ Node* Tree::FUN_00bc3220(Node* left,Node* parent,Node* right,const Value& value,
 }
 
 // @f3 0x00bdba40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSWin32GameSound::Open
 #include <windows.h>
 #include <mmsystem.h>
 #include <string.h>

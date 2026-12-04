@@ -336,6 +336,7 @@ void FUN_004260d0_Class::FUN_004260d0() {
 }   // namespace f3m_004260d0
 
 // @f3 0x00429340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::QueueMagicItem
 namespace f3m_00429340 {
 
 

@@ -1530,6 +1530,7 @@ void Owner43c390::FUN_0043c390()
 }
 
 // @f3 0x00429410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::QueueHead
 class MemoryManager
 {
   public:
@@ -1784,6 +1785,7 @@ void GridOwnerV::FUN_004384b0()
 }
 
 // @f3 0x0042a530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::GetQueuedTextureFromMap
 class SharedEntryV {
 public:
     virtual ~SharedEntryV();
@@ -2134,6 +2136,7 @@ void Owner_ccd0::FUN_0043ccd0()
 }
 
 // @f3 0x00422970 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiPoint3::operator+
 struct Vec3Add42 {
     float x;
     float y;
@@ -15590,6 +15593,7 @@ Array* Array::FUN_004217c0(unsigned int flags){this->Array::~Array();if(flags&1)
 }
 
 // @f3 0x00420690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraLitWaterRefs::InitItem
 namespace f3m_00420690 {
 class TESObjectREFR : public TESForm
 {
@@ -19904,6 +19908,7 @@ int Owner::FUN_00429eb0(const char* name, int a2, bool a3, bool quiet, bool a5, 
 }
 
 // @f3 0x00428c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::QueueTreeModel
 #include <windows.h>
 namespace f3m_00428c10 {
 struct Heap {
@@ -27401,6 +27406,7 @@ bool Grid_004336d0::FUN_004336a0(f3m_004336d0::Cell* wanted) {
 }   // namespace f3m_004336a0
 
 // @f3 0x00429510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::QueueAnimIdle
 extern int DAT_00db7c30;
 namespace f3m_00429510 {
 namespace f3w_00429510 {
@@ -34302,6 +34308,7 @@ void Owner437::FUN_004375f0(void* key, short count)
 }   // namespace f3m_004375f0
 
 // @f3 0x00420590 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ExtraDecalRefs::InitItem
 namespace f3m_00420590_ns {
 struct Heap {
     void FUN_0086ba60(void*);
@@ -35923,6 +35930,7 @@ FUN_00424620::~FUN_00424620()
 }   // namespace f3m_00424620
 
 // @f3 0x004220d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraWaterZoneMap::ExtraWaterZoneMap
 #include <string.h>
 namespace f3m_004220d0 {
 namespace Construct277 {
@@ -36007,6 +36015,7 @@ struct Reader{unsigned FUN_004487d0();bool FUN_00447020();void FUN_00447d60(void
 }   // namespace f3m_00422700
 
 // @f3 0x0042bd10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): KFModel::KFModel
 #include <string.h>
 
 namespace f3m_0042bd10 {
@@ -42350,6 +42359,7 @@ void FUN_0042fe30_cls::FUN_0042fe30(StatSink* sink, bool keep)
 }
 
 // @f3 0x00429220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::QueueBoundObject
 // FUN_00429220 draft 3: draft1 + else-scope local v for unk1c check
 namespace m429220 {
 
@@ -42700,6 +42710,7 @@ __declspec(noinline) void List420c00::FUN_0049fac0(Entry420c00* const& value)
 }
 
 // @f3 0x00421bb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraReflectorRefs::InitItem
 namespace f3m_00421bb0 {
 
 struct Heap {
@@ -46437,6 +46448,7 @@ void S43a040_TES::FUN_0043a040(S43a040_Cell* cell, const float* position)
 }
 
 // @f3 0x0042a750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Copy
 #include <string.h>
 namespace f3m_0042f100 {
 struct StringHeap42a750 { void FUN_0086ba60(void* memory); };
@@ -46894,6 +46906,7 @@ void SimpleArray::FUN_004215e0() {
 }   // namespace f3m_004215e0
 
 // @f3 0x00427140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LockFreeMap<char const *,Model *>::LockFreeMapIterator::~LockFreeMapIterator
 extern char DAT_00db7874;
 namespace f3m_00427140 {
 namespace f3m_00427140 {

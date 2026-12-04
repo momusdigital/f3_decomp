@@ -678,6 +678,7 @@ void* C_00bce670::FUN_00bce670(unsigned char f)
 }
 
 struct C_00bcf3c0 { void* vt; void* FUN_00bcf3c0(unsigned char f); };
+// Proposed name (inferred, high confidence): BSTaskletGroupData::`scalar deleting destructor'
 void* C_00bcf3c0::FUN_00bcf3c0(unsigned char f)
 {
     vt = &DAT_00ea84bc;
