@@ -143,6 +143,7 @@ void __thiscall FUN_00cb8b40_class::DestroyWorldReference()
 
 // Stores b at self+0xa2 and its negation at self+0xb6; if a is non-null, zeroes four floats at a->0x30->0x1c.
 // @f3 0x0092b6d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpLimitedHingeConstraintData::setMotorActive
 void __fastcall FUN_00cb8fe0(char* self, int, int a, bool b)
 {
     self[0xa2] = b;

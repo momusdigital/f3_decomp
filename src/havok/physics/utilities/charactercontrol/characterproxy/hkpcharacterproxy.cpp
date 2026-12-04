@@ -8,6 +8,7 @@ struct FUN_00cad480_Class {
 
 // Iterates the proxy list at this+0x80 in reverse and calls each proxy's third virtual method with this and arg.
 // @f3 0x0091ec60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::fireContactAdded
 struct FUN_00cad480_Proxy
 {
     virtual void v00();
@@ -71,6 +72,7 @@ struct S_00cad440 {
 
 // Iterates the listener array backwards from unk84 and calls Notify(this, a, b) on each listener.
 // @f3 0x0091ec20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::fireConstraintsProcessed
 struct ReverseNotifyListener {
     virtual void Reserved();
     virtual void Notify(void* first, void* second);

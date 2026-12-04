@@ -536,6 +536,7 @@ S009644a0_Bool S009644a0_QsTransform::FUN_009644a0(const S009644a0_QsTransform& 
 }   // namespace f3m_009644a0
 
 // @f3 0x0096ae60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterStateFlying::Update
 struct S96ae60_Input
 {
     float m00;

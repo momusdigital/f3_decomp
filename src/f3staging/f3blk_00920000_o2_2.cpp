@@ -957,6 +957,7 @@ void Mat4::FUN_00925480(int arg)
 }   // namespace f3m_00925480
 
 // @f3 0x009251b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkTransform::setMul
 namespace f3m_009251b0 {
 namespace F3Transform2282 {
 struct __declspec(align(16)) Vector {
@@ -1002,6 +1003,7 @@ void Transform::FUN_009251b0(const Transform& left, const Transform& right)
 
 
 // @f3 0x00921990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpAllCdPointCollector::addCdPoint
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_00921990 {
@@ -2735,6 +2737,7 @@ void FUN_0092bbe0(f3m_0092bbe0::Host* host, const f3m_0092bbe0::hkVector4* color
 }   // namespace f3m_0092bbe0
 
 // @f3 0x00924ca0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkRotation::isOrthonormal
 #include <math.h>
 namespace f3m_00924ca0 {
 // 0x00924ca0: hkRotation::isOrthonormal(hkReal epsilon) const of Havok 5.5.0 (hkBase, compiled with
@@ -2925,6 +2928,7 @@ hkBool hkRotation::FUN_00924ca0(hkReal epsilon) const
 }   // namespace f3m_00924ca0
 
 // @f3 0x0092b430 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpLimitedHingeConstraintData::setInWorldSpace
 #include <math.h>
 namespace f3m_0092b430 {
 // 0x0092b430: hkpLimitedHingeConstraintData::setInWorldSpace(const hkTransform& bodyATransform,
@@ -3281,6 +3285,7 @@ void Owner::FUN_009310d0(Loader* loader, Block* block)
 }   // namespace f3m_009310d0
 
 // @f3 0x00924760 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQuaternion::removeAxisComponent
 #include <math.h>
 namespace f3m_00924760 {
 
@@ -4843,6 +4848,7 @@ void __cdecl FUN_00928190(void* world, void* phantom)
 }   // namespace f3m_00928190
 
 // @f3 0x0092e3c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMouseSpringAction::hkpMouseSpringAction
 extern unsigned long DAT_010f3170;
 extern int DAT_00e37244;
 extern int DAT_00e3365c;

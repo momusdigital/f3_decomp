@@ -17476,6 +17476,7 @@ struct S_00cb0030_Cls : S_00ca4e10_Cls
 
 // Calls FUN_00ca4e10, then if obj->unk18 yields a source, fills out unk10, unk20, unk24, unk28, unk2c and unk40 from its fields.
 // @f3 0x00921ba0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): bhkTriSampledHeightFieldBvTreeShape::CopyCinfo
 struct S_b173Src
 {
     int unk00;

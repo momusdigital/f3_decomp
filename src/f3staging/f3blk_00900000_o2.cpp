@@ -11845,6 +11845,7 @@ void Decoder::FUN_00916390(const unsigned short* codes, int count, Vec4* output)
 }   // namespace f3m_00916390
 
 // @f3 0x0091ee20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::phantomRemovedCallback
 namespace f3m_0091ee20 {
 namespace f3w_91ee20 {
 
@@ -12734,6 +12735,7 @@ void Owner::FUN_0091d510(int input)
 }
 
 // @f3 0x0091fdb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpCharacterProxy::refreshManifold
 #include <windows.h>
 extern DWORD DAT_010f3170;
 extern char DAT_00de6e78[];
@@ -18027,6 +18029,7 @@ void hkDebugDisplay::FUN_009095d0(const hkVector4& from, const hkVector4& dir, i
 }   // namespace f3m_009095d0
 
 // @f3 0x0091d650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCapsuleShape::GetClosestPoints
 #include <math.h>
 namespace f3m_0091d650 {
 

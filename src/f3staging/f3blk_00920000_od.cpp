@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0092eaa0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkBaseSystem::init
 namespace f3m_0092eaa0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long) throw();
 }
@@ -1168,6 +1169,7 @@ void CollectClassDefinitions::FUN_0093f1e0(const hkClass& klass)
 }   // namespace f3m_0093f1e0
 
 // @f3 0x00931eb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkAabbUtil::initOffsetAabbInput
 // 0x00931eb0: hkpAabbUtil::initOffsetAabbInput(const hkMotionState* motionState, OffsetAabbInput& input) of Havok
 // 5.5.0 (hkpCollide, hkpAabbUtil.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Sets up the transforms for a swept (offset) AABB: the inverse end transform, the start transform, and, by the

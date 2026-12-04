@@ -201,6 +201,7 @@ void DetachRecord(void* p);
 
 // If ctx->unk144 is nonzero, calls NotifyTargets with ctx and p, then always calls DetachRecord on p.
 // @f3 0x00926480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::removeConstraintFromCriticalLockedIsland
 void FUN_00cb3da0(S_00cb3da0_Ctx* context, void* record)
 {
     if (context->unk118)
@@ -944,6 +945,7 @@ struct Object
 extern void __cdecl PropagateStateToChildren(Object*, int*);
 // If object->enabled is set, walks object->items backwards and calls PropagateStateToChildren for each item whose byte at offset 0x25 has bits 0-1 set.
 // @f3 0x00929630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::splitSimulationIslands
 void FUN_00cb6f30(Object* object) {
     if (*reinterpret_cast<const unsigned char*>(&object->unkB8)) {
         for (int index = object->count - 1; index >= 0; --index) {
@@ -1570,6 +1572,7 @@ struct S_00cb3f90_Obj
 
 // Returns false if b is null, true if a is null, otherwise compares a's inner unkD4 against b's inner unkD4.
 // @f3 0x00926640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): worldOperationUtil_less_hkSimulationIslandPtr
 S_00cb3f90_Bool FUN_00cb3f90(S_00cb3f90_Obj* pObjA, S_00cb3f90_Obj* pObjB)
 {
     if (!pObjB)
@@ -3124,6 +3127,7 @@ struct FUN_00cb7480_cls
 
 // Subtracts the delta's m_04, m_08 and m_0c from m_0c, m_10 and m_14, and from the node's m_14, m_16 and m_18, when a1->m_30 is non-null.
 // @f3 0x00929b20 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpEntity::getAction
 void FUN_00cb7480_cls::FUN_00cb7480(FUN_00cb7480_holder* apHolder, FUN_00cb7480_delta* apDelta)
 {
     if (*(void* const*)((char*)apHolder + 0x28) != 0)

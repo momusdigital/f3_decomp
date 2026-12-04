@@ -2717,6 +2717,7 @@ FUN_00979fb0::FUN_00979fb0(hk979fb0* a_, hk979fb0* b_, Ni979fb0* n, bool f)
 }   // namespace f3m_00979fb0
 
 // @f3 0x0096ae00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterStateClimbing::Update
 namespace f3m_0096ae00 {
 namespace Task96ae{struct Vector{float x,y,z,w;void Set(float value){x=0.0f;y=0.0f;z=value;w=0.0f;}};struct Owner{int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;volatile unsigned flags;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;float value;int unk348;int unk34c;int type;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;Vector vector;float Value(){return value;}void Enable(){flags|=1024;}void FUN_008e8900();};void __stdcall FUN_0096ae00(Owner*obj){if(obj->type!=11){obj->FUN_008e8900();return;}obj->Enable();obj->vector.Set(obj->Value());}}
 }   // namespace f3m_0096ae00
@@ -3396,6 +3397,7 @@ void __cdecl FUN_0097e900(const char* name, const void* object, Descriptor* desc
 }   // namespace f3m_0097e900
 
 // @f3 0x0096ab90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkShapeCollection::BuildDisplayGeometry
 namespace f3m_0096ab90 {
 struct __declspec(align(16)) State27 { unsigned char data[512]; };
 struct Action27 {
@@ -3486,6 +3488,7 @@ void Owner27::FUN_0096ab90(void* argument) {
 }   // namespace f3m_0096ab90
 
 // @f3 0x0096ac50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkShapeCollection::CanShare
 namespace f3m_0096ac50 {
 bool __stdcall FUN_008f7650(void* key);
 
@@ -6301,6 +6304,7 @@ void Object::FUN_009643d0(Input* input){sub.FUN_00924360(input);x=input->x;y=inp
 }   // namespace f3m_009643d0
 
 // @f3 0x0096ad60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpClosestCdPointCollector::addCdPoint
 namespace f3m_0096ad60 {
 namespace Hit302 {
 struct Node {int unk00,value,unk08;Node* parent;Node* root(){Node* p=this;while(p->parent)p=p->parent;return p;}};

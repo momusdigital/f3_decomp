@@ -315,6 +315,7 @@ unsigned char* Str::FUN_009239d0(unsigned char* out, const Str* other) const
 }   // namespace f3m_009239d0
 
 // @f3 0x00931a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldObject::hkpWorldObject
 namespace f3m_00931a50 {
 namespace f3m_00931a50 {
 struct hkBaseObject
@@ -2950,6 +2951,7 @@ void __cdecl FUN_009283d0(n9283d0::World* w, n9283d0::Key* key)
 }
 
 // @f3 0x00921820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ahkpCharacterProxy::`scalar deleting destructor'
 namespace f3m_00921820 {
 namespace f3m_00921820 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O00921820 { char pad[4]; unsigned short w; void FUN_0091f0b0(); O00921820* FUN_00921820(unsigned int flags); };
@@ -4097,6 +4099,7 @@ void __cdecl FUN_00926f00(Owner* o, Child* c) {
 }   // namespace f3m_00926f00
 
 // @f3 0x00931360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkHingeConstraintCinfo::CreateData
 extern int DAT_010f3170;
 namespace f3m_00931360 {
 namespace f3m_00931360 {
@@ -4143,6 +4146,7 @@ int Owner_1360::FUN_00931360()
 }   // namespace f3m_00931360
 
 // @f3 0x0092e340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMouseSpringAction::hkpMouseSpringAction
 extern int DAT_00e37244;
 namespace f3m_0092e340 {
 namespace f3m_0092e340 {
@@ -4223,6 +4227,7 @@ void Owner931::FUN_009316b0(int){if(parent){Critical931* c=parent->critical;if(c
 }   // namespace f3m_009316b0
 
 // @f3 0x0092acf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterProxy::Init
 extern int DAT_010f3170;
 namespace f3m_0092acf0 {
 namespace f3m_0092acf0 {
@@ -4436,6 +4441,7 @@ void __cdecl FUN_009377f0(int a1, int* obj, Target_77f0* target)
 }   // namespace f3m_009377f0
 
 // @f3 0x009319e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldObject::hkpWorldObject
 extern int DAT_00e35ae4;
 namespace f3m_009319e0 {
 namespace w9319e0 {
@@ -5515,6 +5521,7 @@ void caller_of_FUN_0093c6d0()
 }   // namespace f3m_0093c6d0
 
 // @f3 0x0092dd00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkFilteredCdBodyCollector::addCdBodyPair
 namespace f3m_0092dd00 {
 struct Node7dd00 {
     int unk00;
@@ -7404,6 +7411,7 @@ void Owner::FUN_009222e0(bool enabled){if(enabled){Heap::Free(data);data=0;}}
 }   // namespace f3m_009222e0
 
 // @f3 0x0092adb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterProxy::CreateCinfo
 extern int DAT_010f3170;
 namespace f3m_0092adb0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -11144,6 +11152,7 @@ void* __cdecl FUN_00935240(void* a, void* b) {
 }   // namespace f3m_00935240
 
 // @f3 0x00921a80 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpAllCdPointCollector::addRootCdPoint
 namespace f3m_00921a80 {
 namespace Append921a80 {
 struct Entry {
@@ -12352,6 +12361,7 @@ void __cdecl FUN_0092e990() throw()
 }
 
 // @f3 0x0092a1a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMultiSphereShape::CopyCinfo
 namespace f3m_0092a1a0 {
 namespace n92a1a0 {
 struct Vector4

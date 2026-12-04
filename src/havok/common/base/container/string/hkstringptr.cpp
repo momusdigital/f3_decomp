@@ -105,6 +105,7 @@ extern "C"
 
 // Copies up to n2 characters from p1 into a new null-terminated buffer allocated from p3 and returns it.
 // @f3 0x00923680 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkString::strNdup
 // 0x00923680, 76 bytes, demanded symbol fnv_00cb11b0::FUN_00cb11b0(void*, int, void*).
 // Copy of the source into a thread-local heap buffer, truncated to the second argument.
 void __cdecl FUN_009233d0(void* destination, const void* source, int length);
