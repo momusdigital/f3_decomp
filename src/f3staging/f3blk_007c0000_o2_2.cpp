@@ -10,6 +10,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x007dab20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureMove::~CombatProcedureMove
 namespace f3m_007dab20 {
 
 namespace destructor1342 {
@@ -47,6 +48,7 @@ FUN_007dab20::~FUN_007dab20() {}
 }   // namespace f3m_007dab20
 
 // @f3 0x007cc260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::TestProjectileInTriggerZone
 namespace f3m_007cc260 {
 // FUN_007cc260 -- reference member: broad-phase AABB query around the reference's position; marks script events
 // on the first trigger phantom (layer 0x17 or 0x18) whose owner reference is found.

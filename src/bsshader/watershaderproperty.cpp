@@ -144,6 +144,7 @@ struct FUN_00b6abb0 : CmBase
 
 // Initialises the object's fields to their default values: flags, floats, counters and the two integer fields set to 0x11 and 0xe.
 // @f3 0x00aedf60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): WaterShaderProperty::WaterShaderProperty
 FUN_00b6abb0::FUN_00b6abb0()
 {
     m_sp148 = 0;

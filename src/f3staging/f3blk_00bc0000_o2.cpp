@@ -93,6 +93,7 @@ void AFEventQueue::FUN_00bd2ca0(int arg, unsigned short value)
 }
 
 // @f3 0x00bc4f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SIdvBranchInfo::Parse
 #include <string>
 #include <vector>
 #include <stdexcept>
@@ -363,6 +364,7 @@ void FNV_Bd0510_Obj::FUN_00bd0510(FNV_Callback callback, int value) {
 }
 
 // @f3 0x00bd8d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32GameSound::SetVolume
 #include <math.h>
 extern float DAT_01179418;
 namespace f3m_00bd8d50 {
@@ -788,6 +790,7 @@ float* FUN_00bc4a00_Object::FUN_00bc4a00(float* dest, float* other)
 }   // namespace f3m_00bc4a00
 
 // @f3 0x00bd0410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSoundHandle::FadeOutAndRelease
 namespace f3m_00bd0410 {
 namespace f3m_00bd0410 {
 struct Obj {
@@ -1720,6 +1723,7 @@ void LeafInfo::FUN_00bc0ab0(int size)
 }   // namespace f3m_00bc0ab0
 
 // @f3 0x00bca160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CompressedArchiveFile::Read
 #include <string.h>
 namespace f3m_00bca160 {
 struct ArcInflateReadState {
@@ -1934,6 +1938,7 @@ unsigned int DecompReadFile::FUN_00bca160(char* buffer, unsigned int size)
 }   // namespace f3m_00bca160
 
 // @f3 0x00bdaa50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32GameSound::~BSWin32GameSound
 namespace fo3_00bdaa50 {
 struct MemoryManager { void FUN_0086ba60(void*); };
 extern MemoryManager DAT_01090a78;
@@ -2394,6 +2399,7 @@ NiFile* FileFinder::FUN_00bc7fc0(const char* name, NiFile::OpenMode mode, unsign
 }
 
 // @f3 0x00bc9260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Archive::GetDirectoryString
 namespace f3_archive_string_0164 {
 extern int DAT_00e2c4d0;
 extern int DAT_00e2c4d4;
@@ -2605,6 +2611,7 @@ char* ArcStream::FUN_00bc9260(unsigned int uiIndex)
 }  // namespace f3_archive_string_0164
 
 // @f3 0x00bd78e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSGameSound::SetFilename
 namespace f3m_00bd78e0 {
 class BSGameSound
 {
@@ -3045,6 +3052,7 @@ void* NameHash::FUN_00bccda0(const char* path, int mode)
 }   // namespace f3m_00bccda0
 
 // @f3 0x00bc83e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): WildCard::MakeString
 #include <string.h>
 extern unsigned int DAT_011785d8;
 namespace f3m_00bc83e0 {
@@ -3083,6 +3091,7 @@ void __cdecl FUN_00bc83e0(char* result, const char* source)
 }   // namespace f3m_00bc83e0
 
 // @f3 0x00bd7ab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSGameSound::Copy
 namespace f3m_00bd7ab0 {
 
 class ActionResourceCopyTarget
@@ -3217,6 +3226,7 @@ void __cdecl FUN_00bccb20(const unsigned char* name, const unsigned char* extens
 }   // namespace f3m_00bccb20
 
 // @f3 0x00bd6fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AudioLoadTask::Run
 namespace task0581 {
 struct AudioPoint0581 { float x,y,z; };
 extern AudioPoint0581 DAT_0108ec68;
@@ -3615,6 +3625,7 @@ float QCurve::FUN_00bc22d0(float t)
 }   // namespace f3m_00bc22d0
 
 // @f3 0x00bd71f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::Update
 namespace f3m_00bd71f0 {
 
 extern "C" __declspec(dllimport) int __stdcall fnv_TryEnterCriticalSection(void*);
@@ -5554,6 +5565,7 @@ unsigned int Reader078::FUN_00bc9d80(char* output, unsigned int size, unsigned i
 }   // namespace f3m_00bc9d80
 
 // @f3 0x00bc81e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): WildCard::RecMatch
 #include <ctype.h>
 extern unsigned int DAT_011785d8;
 namespace f3m_00bc81e0 {
@@ -6008,6 +6020,7 @@ void ResizeVectorC10::FUN_00bc32c0(unsigned n,ResizeElementC10 value) {
 }   // namespace f3m_00bc32c0
 
 // @f3 0x00bdc220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VorbisStream::Open
 #include <string.h>
 #include <ctype.h>
 namespace f3m_00bdc220 {
@@ -6511,6 +6524,7 @@ return file;
 }   // namespace f3m_00bcc220
 
 // @f3 0x00bcc370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ArchiveManager::OpenMasterArchives
 #include <io.h>
 #include <stdio.h>
 #include <string.h>
@@ -8606,6 +8620,7 @@ void FrondInfo::FUN_00bc08b0(ChunkReader* reader)
 }   // namespace f3m_00bc08b0
 
 // @f3 0x00bc58c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CBillboardLeaf::Parse
 namespace f3m_00bc58c0 {
 namespace nbc58c0 {
 struct V3 {
@@ -8661,6 +8676,7 @@ nbc58c0::FUN_00bc53e0* __cdecl FUN_00bc58c0(nbc58c0::Reader* reader) {
 }   // namespace f3m_00bc58c0
 
 // @f3 0x00bc5b10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SIdvWindInfo::Parse
 namespace f3m_00bc5b10 {
 namespace Nbc5b10 {
 struct Vec3 {
@@ -8703,6 +8719,7 @@ void CSpeedTreeWindInfo::FUN_00bc5b10(Nbc5b10::WindReader* reader) {
 }   // namespace f3m_00bc5b10
 
 // @f3 0x00bc7380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PosGen::Build
 #include <stdexcept>
 namespace f3m_00bc7380 {
 namespace task1119 {
@@ -9216,6 +9233,7 @@ void Matcher::FUN_00bc68c0(std::vector<MatchNode*> nodes)
 }   // namespace f3m_00bc68c0
 
 // @f3 0x00bc45a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIdvBezierSpline::Parse
 #include <string>
 #include <string.h>
 #include <stdlib.h>
@@ -9223,6 +9241,7 @@ void Matcher::FUN_00bc68c0(std::vector<MatchNode*> nodes)
 #include <ctype.h>
 namespace f3m_00bc45a0 {
 
+// Proposed name (inferred, high confidence): NextToken
 static __declspec(noinline) const char* FUN_00bc1e30(const char* p, char* buf)
 {
     while (isspace(*p))
@@ -9869,6 +9888,7 @@ void __cdecl FUN_00bce7f0(const char* pattern, const char* path, List* list)
 }
 
 // @f3 0x00bc1390 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SIdvLeafInfo::Parse
 extern float DAT_00ea7f94;
 namespace f3m_00bc1390 {
 struct LeafPoint { float x,y,z; LeafPoint() {} LeafPoint(float a,float b,float c):x(a),y(b),z(c){} };
@@ -10584,6 +10604,7 @@ StubBC87* StubBC87::FUN_00bc8760()
 }   // namespace f3m_00bc8760
 
 // @f3 0x00bd03e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSoundHandle::IsValid
 namespace f3m_00bd03e0 {
 struct FNV_Bd03e0_Sub {
     void FUN_00bd3090();
@@ -11400,6 +11421,7 @@ void Job::FUN_00bd1590(int na1, int na2, int na3, int na4, Ptr p, Vec3 v)
 }   // namespace f3m_00bd1590
 
 // @f3 0x00bc8820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StandardizeTexturePath
 #include <string.h>
 extern const char DAT_00ea822c[];
 namespace f3m_00bc8820 {
@@ -11477,6 +11499,7 @@ Elem* __cdecl FUN_00bdc710(Elem* first, Elem* last, Elem* dest)
 }   // namespace f3m_00bdc710
 
 // @f3 0x00bc70e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PosGen::`scalar deleting destructor'
 namespace f3m_00bc70e0 {
 struct Pod {};
 class Base { public: virtual ~Base() {} int unk04; };
@@ -12611,6 +12634,7 @@ bool f3m_00bd03b0::SoundHandle::FUN_00bd03b0()
 }   // namespace f3m_00bd03b0
 
 // @f3 0x00bcf510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudio::PositionListener
 namespace f3m_00bcf510 {
 namespace f3m_00bcf510 {
 struct Point3 { float x; float y; float z; };
@@ -12633,6 +12657,7 @@ void __stdcall FUN_00bcf510(f3m_00bcf510::Point3 pos)
 }   // namespace f3m_00bcf510
 
 // @f3 0x00bd00c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSoundHandle::Play
 namespace f3m_00bd00c0 {
 namespace f3m_00bd00c0 {
 struct Point3 { float x; float y; float z; };
@@ -12658,6 +12683,7 @@ bool f3m_00bd00c0::SoundHandle::FUN_00bd00c0(int value)
 }   // namespace f3m_00bd00c0
 
 // @f3 0x00bd0160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSoundHandle::IsPlaying
 namespace f3m_00bd0160 {
 namespace f3m_00bd0160 {
 struct Point3 { float x; float y; float z; };
@@ -12778,6 +12804,7 @@ bool f3m_00bd02d0::SoundHandle::FUN_00bd02d0(float x, float y, float z)
 }   // namespace f3m_00bd02d0
 
 // @f3 0x00bc7550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PosGen::Next
 namespace f3m_00bc7550 {
 struct FUN_00bc7550_Owner
 {
@@ -13324,6 +13351,7 @@ unsigned FlagsBD7C50::FUN_00bd7c50() const {
 }   // namespace f3m_00bd7c50
 
 // @f3 0x00bd7cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSGameSound::Prepare
 namespace f3m_00bd7cb0 {
 struct FlagState {
     unsigned int unk00, unk04, unk08, unk0c;
@@ -13540,6 +13568,7 @@ int State00bc8fa0::FUN_00bc8fa0() const {
 }   // namespace f3m_00bc8fa0
 
 // @f3 0x00bcf500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudio::~BSAudio
 namespace f3m_00bcf500 {
 extern char DAT_00ea84dc;
 struct Member00bcf500 { void FUN_00bd7760(); };
@@ -13744,6 +13773,7 @@ ValueBC6F60* __stdcall FUN_00bc6f60(ValueBC6F60* output) {
 }   // namespace f3m_00bc6f60
 
 // @f3 0x00bd8820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32GameSound::GetFrequencyRatio
 namespace f3m_00bd8820 {
 class CAF0290SoundBuffer
 {
@@ -13889,6 +13919,7 @@ float CAF0290Sound::FUN_00bd8820()
 }   // namespace f3m_00bd8820
 
 // @f3 0x00bc7240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Random::load
 #include <stdexcept>
 namespace f3m_00bc7240 {
 void __cdecl FUN_00bc7240() {
@@ -13897,6 +13928,7 @@ void __cdecl FUN_00bc7240() {
 }   // namespace f3m_00bc7240
 
 // @f3 0x00bc72b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Random::Set
 #include <stdexcept>
 extern double DAT_011785c0;
 extern float DAT_011783c0[128];
@@ -13941,6 +13973,7 @@ void __cdecl FUN_00bc5f80()
 }   // namespace f3m_00bc5f80
 
 // @f3 0x00bc7180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Random::Next
 #include <stdexcept>
 extern double DAT_011785c0;
 extern float DAT_011783c0[128];
@@ -14346,6 +14379,7 @@ void __cdecl FUN_00bdc920(Entry* first,Entry* last,const Entry& value){for(;firs
 }   // namespace f3m_00bdc920
 
 // @f3 0x00bc9ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ArchiveFile::~ArchiveFile
 #include <windows.h>
 namespace f3m_00bc9ce0 {
 struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*) throw(); };
@@ -15085,6 +15119,7 @@ void* Worker::FUN_00bd0eb0(unsigned flags){vtable=&DAT_00ea8668;finished.Release
 }   // namespace f3m_00bd0eb0
 
 // @f3 0x00bd8a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32GameSound::OpenOgg
 namespace task2492 {
 struct SndInfo {int f0,f4,f8;};
 struct Wave {unsigned short wFormatTag,wChannels;unsigned int dwSamplesPerSec,dwAvgBytesPerSec;unsigned short wBlockAlign,wBitsPerSample,wCbSize;};
@@ -16492,6 +16527,7 @@ unsigned int S_00aff7c0_File::FUN_00bcdb40(S_00aff7c0_Out* out, unsigned int max
 }   // namespace f3m_00bcdb40
 
 // @f3 0x00bc7f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FileFinder::AccessFile
 #include <stdio.h>
 namespace Task2523 {
 struct ArchiveManager
@@ -16533,6 +16569,7 @@ bool FUN_00bc7f00(const char* name, int mode)
 }
 
 // @f3 0x00bd8c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32GameSound::Stop
 namespace f3m_00bd8c80 {
 namespace task2514 {
 struct IDSBufStub
@@ -16996,6 +17033,7 @@ void FUN_00bd2a30_cls::FUN_00bd2a30(int a, float fB, float fC)
 }
 
 // @f3 0x00bc91b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Archive::~Archive
 #include <windows.h>
 extern volatile long DAT_0108ed80;
 namespace f3m_00bc91b0 {
@@ -17291,6 +17329,7 @@ unsigned int FUN_00bcebe0_shell::FUN_00bcebe0(void* pDst, unsigned int uiSize)
 }   // namespace f3m_00bcebe0
 
 // @f3 0x00bc7710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Normal::Normal
 extern int DAT_011785cc;
 extern float DAT_011785c8;
 extern float* DAT_011783b8;
@@ -17343,6 +17382,7 @@ void SplinePointVector::FUN_00bc3920(unsigned int n) { FUN_00bc32c0(n,FUN_00bbd2
 }   // namespace f3m_00bc3920
 
 // @f3 0x00bcd9b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFile::~BSFile
 #include <stdio.h>
 extern "C" int __cdecl _fclose_nolock(FILE*);
 namespace Worker2563 {
@@ -18396,6 +18436,7 @@ int __cdecl FUN_00bdc160(void* object, __int64 offset, int mode) {
 }   // namespace f3m_00bdc160
 
 // @f3 0x00bcfea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudio::ForwardToManager
 extern __declspec(thread) int DAT_0117c298;
 namespace f3m_00bcfea0 {
 struct AudioManager2588 { void FUN_00bd0550(float, unsigned); };
@@ -19191,6 +19232,7 @@ bool Owner::FUN_00bd06e0(int key,unsigned char one){int i=0;for(;i<count;++i){if
 }   // namespace f3m_00bd06e0
 
 // @f3 0x00bd1420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::QInstance
 namespace f3m_00bd1420 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct SoundObject2613 {
@@ -19531,6 +19573,7 @@ void FUN_00bd3020_cls::FUN_00bd3020(int a, int b, unsigned int c)
 }   // namespace f3m_00bd3020
 
 // @f3 0x00bd8270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32AudioListener::~BSWin32AudioListener
 namespace f3m_00bd8270 {
 namespace f3_2659 {
 struct Listener {
@@ -19557,6 +19600,7 @@ if(listener) { listener->Release(); listener=0; }
 }   // namespace f3m_00bd8270
 
 // @f3 0x00bce590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFileCache::BSFileCache
 #ifndef FNV_BSFILECACHE_H
 #define FNV_BSFILECACHE_H
 #pragma pack(push, 4)
@@ -19894,6 +19938,7 @@ Element* __cdecl FUN_00bdc960(Element* first,Element* last,Element* dest,RandomT
 }   // namespace f3m_00bdc960
 
 // @f3 0x00bd0680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::AddSlot
 namespace f3m_00bd0680 {
 namespace f3_2703 {
 struct Slot { void* m_pResource; unsigned short m_usState, unk06; };
@@ -20119,6 +20164,7 @@ void Tree::FUN_00bc2eb0(Node* root) {
 }   // namespace f3m_00bc2eb0
 
 // @f3 0x00bd3240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::UnPauseAllOfType
 namespace f3_2722 {
 extern long(__stdcall* DAT_00fdf1c0)(volatile long*);
 
@@ -20523,6 +20569,7 @@ void Owner::FUN_00bc2700(NodeB* pNode)
 }   // namespace f3m_00bc2700
 
 // @f3 0x00bd31f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::PauseAllOfType
 namespace f3m_00bd31f0 {
 struct Audio2721 {void FUN_00bd24f0(int,int,int,int,AFRefHandle,AFEventTriple); void FUN_00bd31f0(int,bool);};
 void Audio2721::FUN_00bd31f0(int id,bool enabled) {
@@ -20532,6 +20579,7 @@ else FUN_00bd24f0(0x1a,0,id,0,AFRefHandle(0),DAT_0108ec68);
 }   // namespace f3m_00bd31f0
 
 // @f3 0x00bd1d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::IsPlaying
 #include <windows.h>
 namespace f3m_00bd1d30 {
 namespace task2727 {
@@ -20871,6 +20919,7 @@ int C_00adc830::FUN_00bd1c80(unsigned int uiKey)
 }   // namespace f3m_00bd1c80
 
 // @f3 0x00bcf3f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32TaskletGroupData::BSWin32TaskletGroupData
 #include <windows.h>
 extern int DAT_00ea84cc;
 namespace f3m_00bcf3f0 {
@@ -22364,6 +22413,7 @@ void C00bd0a20::FUN_00bd0a20(unsigned short val)
 }   // namespace f3m_00bd0a20
 
 // @f3 0x00bc4b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIdvRandom::Reseed
 namespace f3m_00bc4b70 {
 extern "C" __int64 __cdecl _time64(__int64*);
 struct RandomState { double FUN_00bc7180(); };
@@ -23444,6 +23494,7 @@ Result __stdcall FUN_00bcfc40(char* name,unsigned flags,void* param) {
 }   // namespace f3m_00bcfc40
 
 // @f3 0x00bdc3f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FutBinaryFileC::~FutBinaryFileC
 namespace f3m_00bdc3f0 {
 struct StringAlloc {
     void deallocate(char* p, unsigned int) { DAT_01090a78.FUN_0086ba60(p); }
@@ -23473,6 +23524,7 @@ FUN_00bdc3f0::~FUN_00bdc3f0() { FUN_00be4870(); }
 }   // namespace f3m_00bdc3f0
 
 // @f3 0x00bcfcd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudio::GetSoundHandleByName
 namespace f3m_00bcfcd0 {
 namespace Task2874 {
 struct TLSData {char pad[0x298];int context;};
@@ -23490,6 +23542,7 @@ Sound Audio::FUN_00bcfcd0(const char* name,unsigned int flags) {
 }   // namespace f3m_00bcfcd0
 
 // @f3 0x00bd4170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::Precache
 namespace fnv_00add630 {
 typedef bool(__cdecl* ADD630ResolveFunc)(unsigned int soundId, char* pcPath, unsigned int* puiFlags,
                                          unsigned int* puiExtra);
@@ -23875,6 +23928,7 @@ void Vector::FUN_00bc64a0(unsigned count,const unsigned& value){if(buy(count))la
 }   // namespace f3m_00bc64a0
 
 // @f3 0x00bc7120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Normal::`scalar deleting destructor'
 extern int DAT_011785cc;
 namespace f3m_00bc7120 {
 namespace task2901 {
@@ -23936,6 +23990,7 @@ void FUN_00bcae60_Obj::FUN_00bcae60(int value)
 }   // namespace f3m_00bcae60
 
 // @f3 0x00bd8250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32AudioListener::BSWin32AudioListener
 extern char DAT_00ea89fc;
 namespace f3m_00bd8250 {
 struct State00bd8250 {
@@ -24461,6 +24516,7 @@ bool ActionResourceView_bd7bf0::FUN_00bd7bf0(int mode)
 }   // namespace f3m_00bd7bf0
 
 // @f3 0x00bc7040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Normal::Density
 #include <math.h>
 namespace f3m_00bc7040 {
 namespace f3m_00bc7040 {
@@ -24479,6 +24535,7 @@ float __stdcall FUN_00bc7040(float value)
 }   // namespace f3m_00bc7040
 
 // @f3 0x00bd1f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMapBase<>::GetAt
 namespace f3m_00bd1f70 {
 extern "C" __declspec(dllimport) unsigned long __stdcall FUN_00d9b090();
 struct Heap { void* FUN_0086b930(unsigned size); };
@@ -24617,6 +24674,7 @@ int __cdecl FUN_00bce0e0(const char* path) {
 }   // namespace f3m_00bce0e0
 
 // @f3 0x00bdc3d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): fr2Assert
 extern const char DAT_00ea9084[];
 namespace f3m_00bdc3d0 {
 extern int __cdecl FUN_00887da0(const char* format, ...);
@@ -25405,6 +25463,7 @@ FUN_00bc8140::FUN_00bc8140(int,int,bool flag) {
 }
 
 // @f3 0x00bd8220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioListener::`scalar deleting destructor'
 namespace f3m_00bd8220 {
 extern unsigned char DAT_00ea89c4;
 struct Object_bd8220 {
@@ -25693,6 +25752,7 @@ void Obj::FUN_00bd1660(int x, int y, int z)
 }   // namespace f3m_00bd1660
 
 // @f3 0x00bd0ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::StartAudioThread
 #include <windows.h>
 extern char DAT_00ea8670;
 extern void* DAT_011791cc;
@@ -25818,6 +25878,7 @@ void __cdecl FUN_00bded90(Elem6* first, Elem6* last, const Elem6& v)
 }   // namespace f3m_00bded90
 
 // @f3 0x00bced40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTaskletManager::`scalar deleting destructor'
 namespace f3m_00bced40 {
 extern int DAT_00ea8464;
 extern int (__stdcall* DAT_00d9b0a4)(void* handle);
@@ -27256,6 +27317,7 @@ void OwnerBC8::FUN_00bc8f30(int value) {
 }   // namespace f3m_00bc8f30
 
 // @f3 0x00bd1120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AudioLoadTask::`scalar deleting destructor'
 extern char DAT_00ea8564;
 namespace f3m_00bd1120 {
 struct Obj_bd1120 { void* table; void FUN_00aa53c0(); Obj_bd1120* FUN_00bd1120(unsigned int flags); };
@@ -28086,6 +28148,7 @@ void AudioMgr::FUN_00bd7330()
 }
 
 // @f3 0x00bcb6b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ProcessFilesByType
 struct Entry_b6 { int unk00; int unk04; int unk08; unsigned int flags; };
 struct Group_b6 { int unk00; int unk04; int unk08; Entry_b6* entries; };
 struct RefBase_b6 {
@@ -28475,6 +28538,7 @@ void Sub::Free(Obj* o)
 }   // namespace f3m_00bc0ee0
 
 // @f3 0x00bd7d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32Audio::BSWin32Audio
 extern char DAT_00ea8998[];
 namespace f3m_00bd7d70 {
 void* __cdecl FUN_00c00610(void*, int, unsigned int);
@@ -30384,6 +30448,7 @@ BoundsData::BoundsData()
 }   // namespace f3m_00bc0880
 
 // @f3 0x00bd1150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AudioLoadTask::Cancel
 namespace f3m_00bd1150 {
 namespace f3m_00bd1150 {
 struct Child {
@@ -30463,6 +30528,7 @@ f3m_00bc3a50::Registry::_Pairib f3m_00bc3a50::Registry::FUN_00bc3a50(const value
 }   // namespace f3m_00bc3a50
 
 // @f3 0x00bc4b40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIdvRandom::GetUniform
 namespace f3m_00bc4b40 {
 namespace f3m_00bc4b40 {
 struct F3M_RngStandin { float FUN_00bc7180(); };
@@ -30811,6 +30877,7 @@ void C2A::FUN_00bc2a10() {
 }   // namespace f3m_00bc2a10
 
 // @f3 0x00bce3e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTaskletManagerCallback::BSTaskletManagerCallback
 extern char off_00e31ff4;
 namespace f3m_00bce3e0 {
 
@@ -30901,6 +30968,7 @@ void FUN_00bc6000_Obj::FUN_00bc6000(unsigned _Size)
 }   // namespace f3m_00bc6000
 
 // @f3 0x00bdc9c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FanGenCtlsGrpC::getAttribute
 extern const char DAT_00ea911c[];
 namespace f3m_00bdc9c0 {
 void __cdecl FUN_00c01e8b() throw();
@@ -31088,6 +31156,7 @@ File* Archive::FUN_00bcc100(unsigned folder, unsigned index, unsigned a, unsigne
 }
 
 // @f3 0x00bcb7c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Archive::Archive
 namespace Archive1904 {
 struct _iobuf;
 template <class T> class BSStringT;
@@ -31506,6 +31575,7 @@ FUN_00bcb7c0::FUN_00bcb7c0(const char* path, int mode, bool headerOnly, bool pre
 }  // namespace Archive1904
 
 // @f3 0x00bc0210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CTreeEngine::Parse
 namespace f3m_00bc0210 {
 // 0x00bc0210 -- SpeedTree SPT chunk parser (__thiscall, one Reader* argument).
 // Shape copied from the matched siblings in this unit (FUN_00bc4f60 / FUN_00bc58c0 /
@@ -32065,6 +32135,7 @@ Registry::iterator Registry::FUN_00bc3490(iterator _First, iterator _Last)
 }   // namespace f3m_00bc3490
 
 // @f3 0x00bc84f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): WildCard::Match
 namespace f3m_00bc84f0 {
 namespace Small525 {
 void __cdecl FUN_00bc83e0(char*,const char*);
@@ -32108,6 +32179,7 @@ void __cdecl FUN_00bc5f00()
 }   // namespace f3m_00bc5f00
 
 // @f3 0x00bd65f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::GetSoundHandleByName
 namespace c0bd65f0 {
 typedef bool (__cdecl* LookupFn)(const char* name, char* path, unsigned int* outFlags, int* outValue);
 struct AudioGlobal {
@@ -32153,6 +32225,7 @@ SoundHandle AudioManager::FUN_00bd65f0(const char* name, unsigned int flags)
 }
 
 // @f3 0x00bd7170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManagerThread::ThreadProc
 #include <windows.h>
 namespace match647 {
 struct Audio {
@@ -32650,6 +32723,7 @@ void SpeedTracker::FUN_00bd82e0(const Point3& next)
 }   // namespace f3m_00bd82e0
 
 // @f3 0x00bc53e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CBillboardLeaf::CBillboardLeaf
 namespace f3m_00bc53e0 {
 struct Vector3D { float m_fComponents[3]; };
 // Constructor of an object whose base class constructor lives in another unit.
@@ -32999,6 +33073,7 @@ unsigned char __cdecl FUN_00bdf740(const std::string& filename, int* metadata,
 }   // namespace f3m_00bdf740
 
 // @f3 0x00bceca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32FileCache::~BSWin32FileCache
 extern const void* DAT_00ea8424;
 namespace f3m_00bceca0 {
 namespace f3m_00bceca0 {
@@ -33015,6 +33090,7 @@ void Obj_bceca0::FUN_00bceca0() {
 }   // namespace f3m_00bceca0
 
 // @f3 0x00bd7d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32Audio::~BSWin32Audio
 namespace Dtor_00bd7d10
 {
 extern void* const DAT_00ea8998[];
@@ -33034,6 +33110,7 @@ void Obj::FUN_00bd7d10()
 }
 
 // @f3 0x00bcd010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SaveStats::WriteFile
 namespace f3m_00bcd010 {
 namespace f3m_00bcd160 {
 namespace f3m_00bcd160 {
@@ -33714,6 +33791,7 @@ bool Parser::FUN_00bddd20(Reader* reader, int* box)
 } // namespace ns_00bddd20
 
 // @f3 0x00bd1ff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::~BSAudioManager
 #include <windows.h>
 extern void* DAT_00ea8698;
 namespace f3m_00bd1ff0 {
@@ -36236,6 +36314,7 @@ bool Controls::FUN_00bdcf90(Reader* file, Size* sizes)
 } // namespace f3m_00bdcf90
 
 // @f3 0x00bc1a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SimpleBillboard::CalculateBillboardTransform
 #include <math.h>
 namespace ns_00bc1a70 {
 struct Point2 {
@@ -36905,6 +36984,7 @@ void __cdecl FUN_00bde2b0(Elem* first, unsigned n, const Elem& value, Alloc& al)
 }
 
 // @f3 0x00bd4200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::ProcessMessage
 namespace task2313 {
 struct MemoryManager { void FUN_0086ba60(void*); void Deallocate(void* p){FUN_0086ba60(p);} };
 struct BaseObj_b5112 { virtual void vfn_0000(); unsigned int m_04,m_08,m_0c,m_10,m_14,m_18,m_1c,m_20,m_24,m_28,m_2c; };
@@ -39165,6 +39245,7 @@ bool Win32GameSound::FUN_00bdba40()
 }   // namespace f3m_00bdba40
 
 // @f3 0x00bd69e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::ProcessSoundUpdates
 #include <math.h>
 
 extern float DAT_00f7544c;  // Game time scale
@@ -40132,6 +40213,7 @@ bool Win32Sound::FUN_00bdabf0()
 }
 
 // @f3 0x00bdb1a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32GameSound::Play
 namespace f3m_00bdb1a0 {
 namespace nbdb1a0 {
 struct DSBuffer

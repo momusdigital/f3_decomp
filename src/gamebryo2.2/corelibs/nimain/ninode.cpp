@@ -563,6 +563,7 @@ struct NiMemObject
 
 // Calls FUN_00a5e930 on pThis, then frees pThis with NiMemObject::operator delete when flags has bit 0 set, and returns pThis.
 // @fnv 0x00a5ece0
+// Proposed name (inferred, high confidence): NiNode::`scalar deleting destructor'
 void* __fastcall FUN_00a5ece0(void* pThis, int, unsigned int flags)
 {
     FUN_00a5e930(pThis);

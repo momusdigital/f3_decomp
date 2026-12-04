@@ -388,6 +388,7 @@ static HolderForAccum* GetNode(HolderForAccum* p)
 }
 
 // @f3 0x00b0a310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceEffectWaterDisplacement::Render
 struct EffectPoint
 {
     float x;

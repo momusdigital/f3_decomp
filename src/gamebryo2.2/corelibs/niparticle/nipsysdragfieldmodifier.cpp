@@ -25,6 +25,7 @@ struct FUN_00c2c810_shell
 
 // Calls FUN_00c31750, then if bit 0 of arg is set calls __Dummy_00b6fef0 on this with 0x40, and returns this.
 // @fnv 0x00c2c810
+// Proposed name (inferred, high confidence): BSDecalPlacementVectorExtraData::`scalar deleting destructor'
 void* __thiscall FUN_00c2c810_shell::FUN_00c2c810(int arg)
 {
     void* p = this;

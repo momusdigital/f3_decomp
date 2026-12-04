@@ -476,6 +476,7 @@ struct PoweredChain : hkpPoweredChainData
     void FUN_00e3ba40(const QueryInput&, QueryOutput&);
 };
 // @f3 0x00a71810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPoweredChainData::buildJacobian
 struct QueryOutput;
 struct F3ChainTransform;
 struct F3ChainQuaternion {

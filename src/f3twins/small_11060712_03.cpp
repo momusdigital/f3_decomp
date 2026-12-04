@@ -7,6 +7,7 @@ int __cdecl FUN_004548c0(int, void*, int);
 #include <stdlib.h>
 struct S00405e90 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual int v9(); int pad[26]; unsigned f6c; void FUN_00405e90(); };
 
+// Proposed name (inferred, high confidence): IngredientItem::Endian
 void S00405e90::FUN_00405e90()
 {
     if (DAT_0106dd0e)
@@ -30,6 +31,7 @@ extern M004a54b0* DAT_0106ca70;
 struct A004a54b0 { char pad[0xd1]; bool fd1; };
 struct C004a54b0 { void* FUN_004b2df0(A004a54b0*, int); void* FUN_004a54b0(A004a54b0*, int); };
 
+// Proposed name (inferred, high confidence): BGSExplosion::Clone3D
 void* C004a54b0::FUN_004a54b0(A004a54b0* a, int b)
 {
     void* r = 0;
@@ -59,6 +61,7 @@ struct C004a7000 { virtual void v0(); virtual void v1(); virtual void v2(); virt
 struct E004a7000 { int f0; int f4; C004a7000* f8; };
 struct A004a7000 { int f0; int f4; int f8; int f0c; char pad[0x12c]; E004a7000* f13c; int Id() const { return f0c; } C004a7000* F8() const { return f13c->f8; } };
 
+// Proposed name (inferred, high confidence): BGSProjectile::Clone3D
 R004a7000* C004a7000::FUN_004a7000(A004a7000* a, int b)
 {
     R004a7000* r = 0;

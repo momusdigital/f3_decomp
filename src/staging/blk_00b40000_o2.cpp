@@ -82,6 +82,7 @@ struct FUN_00b58110_Class
 void __cdecl _delete(void* p, unsigned int size);
 
 // @fnv 0x00b58110
+// Proposed name (inferred, high confidence): ObstacleData::`scalar deleting destructor'
 void* __thiscall FUN_00b58110_Class::FUN_00b58110(int flags)
 {
     FUN_00b57ff0();
@@ -120,6 +121,7 @@ struct BGSDecalNode
 
 // Calls FUN_00b581c0, deletes this with size 0x34 when flags has bit 0 set, and returns this.
 // @fnv 0x00b584c0
+// Proposed name (inferred, high confidence): NiBSplineCompPoint3Interpolator::`scalar deleting destructor'
 BGSDecalNode* BGSDecalNode::FUN_00b584c0(unsigned int flags)
 {
     FUN_00b581c0();
@@ -155,6 +157,7 @@ struct FUN_00b5a480_Class
     void* FUN_00b5a480(unsigned char flag);
 };
 // @fnv 0x00b5a480
+// Proposed name (inferred, high confidence): EffectSetting::`scalar deleting destructor'
 void* FUN_00b5a480_Class::FUN_00b5a480(unsigned char flag)
 {
     FUN_00b59c20();

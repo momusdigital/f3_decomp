@@ -6110,6 +6110,7 @@ struct FUN_00a66150 : VPtr_a66150
 
 // Initializes the NifStream object, its stream arrays, maps, thread state, and error fields.
 // @f3 0x0082cf30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiStream::NiStream
 extern int DAT_00e2113c;
 extern int DAT_00e213a4;
 extern int DAT_00e10604;
@@ -7648,6 +7649,7 @@ struct FUN_00c89860_cls
 
 // Reads two Thing values from apStream, resolves a Derived object, and stores the values into m_iFirst and m_iSecond before calling FUN_00c87670.
 // @f3 0x008fbe70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConstraint::LinkObject
 struct StreamF3
 {
     void FUN_0082a2b0();
@@ -7814,6 +7816,7 @@ struct S_00ca76b0_Cls
 
 // Reads a count and objects from s, conditionally prepares the holder array, fills entries, and calls FUN_00c84cc0.
 // @f3 0x00912f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiTriStripsShape::LinkObject
 void S_00ca76b0_Cls::FUN_00ca76b0(S_00ca76b0_Stream* apStream)
 {
     char flag;

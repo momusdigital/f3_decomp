@@ -1127,6 +1127,7 @@ struct __declspec(align(64)) LineBuf_e0c8e0
 
 // Writes the node name, maximum nonzero count, and scaled values to stream, then processes each child at depth + 1.
 // @f3 0x00a8c550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkWriteRec
 void __cdecl FUN_00e0c8e0(void* stream, Node_e0c8e0* item, int depth, float scale)
 {
     if (depth != 0)
@@ -1346,6 +1347,7 @@ struct Owner830
 };
 // Builds a TempArray830 of item pointers from count, calls FUN_00e0e470, then clears and frees each item and releases the array.
 // @f3 0x00a8f000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMonitorStreamAnalyzer::drawThreadsToTga
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_010f3170;
@@ -1740,6 +1742,7 @@ __forceinline bool isSmallTag(CommandWord* c, unsigned int tag, hkBool swap)
 }
 // Walks a command buffer, resolves command and object tags to names via map, and byte-swaps timing and value fields when needed.
 // @f3 0x00a8bf90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMonitorStreamAnalyzer::applyStringMap
 void __cdecl FUN_00e0c350(char* apBuffer, const char* end, SomeMap* map, hkBool swapBytes)
 {
     if (apBuffer >= end)
@@ -2773,6 +2776,7 @@ struct FUN_00e0cc90_cls
 
 // Searches m_pEntries for a case-insensitive key match and returns its value, or m_iFallback if not found.
 // @f3 0x00a8c8b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMonitorStreamColorTable::findColor
 int FUN_00e0cc90_cls::FUN_00e0cc90(int key)
 {
     Entry*& entries = *reinterpret_cast<Entry**>(&unk00);
@@ -2951,6 +2955,7 @@ struct PrintConfig
 
 // Recursively prints a PrintNode and its children to a PrintStream, formatting values, counts, and averages with configurable spacing.
 // @f3 0x00a8c9e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMonitorStreamAnalyzer::showCombinedThreadSummaryRec
 // 0x00a8c9e0: monitor stream analyzer, prints one node of the combined per-thread
 // summary (indent, tree marker, name with the summed call count, one timing column
 // per thread and per SPU, then the two averages) and recurses into the children.
@@ -3207,6 +3212,7 @@ static __forceinline float getOffset(const AnimationTimingInfo& i)
 }
 // Fills startTimes with per-frame minimum node values, computes maxFrameTime, applies a start offset, and adjusts maxFrameTime for single-frame cases.
 // @f3 0x00a8d760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMonitorStreamAnalyzer::getTimerLimits
 extern double DAT_00e887b8; extern float DAT_00e887b0;
 void __cdecl FUN_00901e90(void* array, int capacity, int elementSize);
 extern float DAT_010660c0;
@@ -3307,6 +3313,7 @@ int __cdecl FUN_00e0e0c0(int a1, PixelSource* a2, int a3, void** out1, int* out2
 void __cdecl FUN_00c856c0(S_e0ce00_Alloc* alloc, void* p);
 // Calls FUN_00e0e0c0, passes its output buffer and q to WriteTgaImage, then calls FUN_00c856c0 with the allocator and buffer.
 // @f3 0x00a8dea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMonitorStreamAnalyzer::writeStatisticsDetailsToTga
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 void __cdecl FUN_00a8db20(int a1, PixelSource* a2, int a3, void** out1, int* out2, int a6);
@@ -4315,6 +4322,7 @@ struct S00e0ee00_Analyzer : public S_e0ce00
 };
 // Allocates a root, sizes its children array to the selected array's size, and fills each slot with FUN_00e0e630's result.
 // @f3 0x00a8e6b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMonitorStreamAnalyzer::makeStatisticsTreeForMultipleFrames
 namespace f3m_00a8e6b0 {
 extern void* (__stdcall* DAT_00d9b080)(unsigned long index);
 extern unsigned long DAT_010f3170;
@@ -4684,6 +4692,7 @@ template <class T> struct FrameTickArray : FrameTickArrayBase<T>
 
 // Appends nulls while the first node time is ahead, then appends lookup results at successive steps before the computed end bound.
 // @f3 0x00a8cee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): outputStatsForFrame
 // Fills the output array with one node per time step: nulls until the first child starts, then the node found at each step.
 void __cdecl FUN_00901f10(void* array, int elemSize);
 template <class T> struct FrameNodeArray

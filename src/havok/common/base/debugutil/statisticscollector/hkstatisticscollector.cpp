@@ -98,6 +98,7 @@ struct GrowBuf
 };
 
 // @f3 0x0098a9f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSmallArrayUtil::_reserveMore
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;
@@ -461,6 +462,7 @@ extern const char str_0106f148[];
 
 // Returns one of five fixed string pointers for values 0 through 4, or a fallback pointer otherwise.
 // @f3 0x005a24f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ActorValue::GetCountForSection
 const char* __cdecl FUN_00d06e60(int value)
 {
     switch (value)

@@ -18,6 +18,7 @@ struct FUN_00c81550_holder
 };
 
 // @fnv 0x00c81550
+// Proposed name (inferred, high confidence): bhkBlendCollisionObject::~bhkBlendCollisionObject
 void FUN_00c81550_holder::FUN_00c81550()
 {
     *(int*)this = (int)&DAT_010c53dc;
@@ -98,6 +99,7 @@ struct FUN_00c88a20_cls
 };
 // Calls FUN_00c88930, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c88a20
+// Proposed name (inferred, high confidence): NiTransformData::`scalar deleting destructor'
 void* __thiscall FUN_00c88a20_cls::FUN_00c88a20(unsigned int flags)
 {
     FUN_00c88930();
@@ -270,6 +272,7 @@ struct FUN_00c9a040_cls
     void* __thiscall FUN_00c9a040(bool b);
 };
 // @fnv 0x00c9a040
+// Proposed name (inferred, high confidence): bhkWorldM::`scalar deleting destructor'
 void* __thiscall FUN_00c9a040_cls::FUN_00c9a040(bool abFree)
 {
     *(void**)this = (void*)&DAT_010c69f4;
@@ -635,6 +638,7 @@ struct bhkBlendCollisionObject : FUN_00c6b910
 };
 
 // @f3 0x008f31a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendCollisionObject::CreateClone
 namespace task1442 {
 void* __cdecl FUN_0089eb90(unsigned);
 extern int DAT_010f2edc;
@@ -913,6 +917,7 @@ struct FUN_00c88410_t
 
 // Calls FUN_00caa140, then deletes this with size 0x10 when flags has bit 0 set, and returns this.
 // @fnv 0x00c88410
+// Proposed name (inferred, high confidence): bhkMouseSpringAction::`scalar deleting destructor'
 void* __thiscall FUN_00c88410_t::FUN_00c88410(unsigned int flags)
 {
     FUN_00caa140();
@@ -938,6 +943,7 @@ struct FUN_00c8a7e0_t
 };
 // Calls FUN_00c8a720, then deletes this with size 0x10 when b has bit 0 set, and returns this.
 // @fnv 0x00c8a7e0
+// Proposed name (inferred, high confidence): BSFaceGenModelMap::Entry::`scalar deleting destructor'
 void* FUN_00c8a7e0_t::FUN_00c8a7e0(bool abDelete)
 {
     FUN_00c8a720();
@@ -1470,6 +1476,7 @@ class C815B0Constraint : public C815B0Base
 
 // Compares the base fields via C815B0Base::IsEqual, then checks that m_fMaxAngle and m_fMinAngle match the other constraint's values.
 // @f3 0x008f3070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendCollisionObject::IsEqual
 bool C815B0Constraint::FUN_00c815b0(C815B0Constraint* pkOther)
 {
     bool bEqual = IsEqual(pkOther);
@@ -4624,6 +4631,7 @@ struct FUN_00c898e0_Holder
 
 // Gets the sub-object, forwards arg to its inner object's Slot21 if present, then calls FUN_00a81fe0(arg).
 // @f3 0x008fbef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConstraint::RegisterStreamables
 struct FUN_00c898e0_Sub;
 struct FUN_00c898e0_Inner;
 struct FUN_008fbef0_Stand
@@ -4880,6 +4888,7 @@ struct FUN_00c89960_cls
 
 // Calls FUN_00c878c0 with a1, resolves an inner object via v45, calls its v5 with a1, then v41(1).
 // @f3 0x008fbf70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConstraint::GetViewerStrings
 struct Stub_8f80d0
 {
     void FUN_008f80d0(void* stream);
@@ -5046,6 +5055,7 @@ struct S_00c89a30_Obj
     bool FUN_00c89a30(S_00c89a30_Obj* other);
 };
 // @f3 0x008fc120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConstraint::Add
 struct S_00c89a30_ObjF3
 {
     virtual void s00();
@@ -5666,6 +5676,7 @@ struct S_00c8a280_Obj
 };
 // Writes a version value, the m_0c values of m_0c and m_10 (or 0), calls v4, then writes m_08 to the stream.
 // @f3 0x008fc5d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkConstraintCinfo::SaveBinary
 void S_00c8a280_Obj::FUN_00c8a280(S_00c8a280_Stream& kStream)
 {
     unsigned int uiVersion = 2;
@@ -5986,6 +5997,7 @@ struct FUN_00c8a7a0_cls
 
 // Calls Run twice on the object, calls Init, then obtains a pointer via v2D and zeroes its second and third words.
 // @f3 0x008fb740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBinaryAction::LoadBinary
 struct StreamStub_82b560
 {
     void FUN_0082b560();
@@ -6081,6 +6093,7 @@ class FUN_00c8a980_cls
 
 // Calls FUN_00ba87d0 and, if it succeeds, also compares m_18 and m_1C of both objects' m_08 blocks, returning whether all match.
 // @f3 0x008fb7f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBinaryAction::IsEqual
 struct FUN_00c8a980_clsF3
 {
     bool FUN_008c1550(FUN_00c8a980_cls* apOther);
@@ -6813,6 +6826,7 @@ static inline hkpListShapeStub* GetHkListShape(bhkListShapeStub* p)
 }
 
 // @f3 0x008fd7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkListShape::GetViewerStrings
 extern char DAT_00e32750[];
 extern char DAT_00e347d0[];
 
@@ -7396,6 +7410,7 @@ struct FUN_00c90e00
 
 // If flag is set and m_24 equals DAT_01012060, sets m_24 to 1.0f.
 // @f3 0x0090ab60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldCinfo::hkpWorldCinfo
 extern const double DAT_00db38b0;
 extern float DAT_00de6e60;
 extern void* DAT_00e35170[];
@@ -8797,6 +8812,7 @@ struct FUN_00c9ea90 : FUN_00c9ea90_Base
 };
 
 // @f3 0x0090dec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantom::hkpPhantom
 FUN_00c9ea90::FUN_00c9ea90(int aiValue) : FUN_00c9ea90_Base(aiValue, 2)
 {
     char* self = (char*)this;
@@ -9412,6 +9428,7 @@ struct FUN_00c825b0_cls
 };
 
 // @f3 0x008f4230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendCollisionObject::AddViewerStrings
 void FUN_00c825b0_cls::AddToViewerStrings(ViewerStrings* pkStrings)
 {
     FUN_00c66060(pkStrings);
@@ -10433,6 +10450,7 @@ class C8A910Constraint
 };
 
 // @f3 0x008fb780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBinaryAction::LinkObject
 void C8A910Constraint::FUN_00c8a910(C8A910Stream& kStream)
 {
     C8A910Body* pkBodyA = (C8A910Body*)kStream.GetLoadedObject();
@@ -11227,6 +11245,7 @@ class ObstacleManagerC9A
 
 // Removes the given obstacle from m_kObstacles when pkData is non-null and its ref count is above zero.
 // @f3 0x0090a750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkEntityListener::RemoveEntity
 void ObstacleManagerC9A::FUN_00c9a520(ObstacleDataC9A* pkData)
 {
     if (pkData && pkData->m_uiRefCount > 0)
@@ -13256,6 +13275,7 @@ struct FUN_00c87c30_t
     FUN_00c87c30_t* FUN_00c87c30();
 };
 // @fnv 0x00c87c30
+// Proposed name (inferred, high confidence): NiAccumulator::NiAccumulator
 FUN_00c87c30_t* FUN_00c87c30_t::FUN_00c87c30()
 {
     FUN_00a5d3a0();
@@ -14476,6 +14496,7 @@ class C90160Derived : public BC88760Base
 };
 
 // @f3 0x00901c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendCollisionObjectAddRotation::CreateClone
 C90160Derived* C90160Derived::FUN_00c90160(BC88760CloningProcess& cloning)
 {
     C90160Derived* clone = new C90160Derived();
@@ -15392,6 +15413,7 @@ struct FUN_00d53200_class
 };
 // Calls FUN_00a64670 on kStream, calls vfn10, then calls ReadBinaryValue(&kStream, unk08).
 // @f3 0x008fc580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkConstraintCinfo::LoadBinary
 struct W30FileCtx
 {
     void FUN_0082b620();
@@ -15425,6 +15447,7 @@ struct FUN_00c8a720 : ActorBase
     void FUN_00c876a0();
 };
 // @fnv 0x00c8a720
+// Proposed name (inferred, high confidence): bhkBinaryAction::~bhkBinaryAction
 FUN_00c8a720::~FUN_00c8a720()
 {
     FUN_00c876a0();
@@ -15566,6 +15589,7 @@ struct FUN_00c90000_Object
 };
 // Sets m_vftable to DAT_010c6234, calls FUN_00c81550, and if bit 0 of flags is set calls FUN_00aa1460(this, 0x50); returns this.
 // @fnv 0x00c90000
+// Proposed name (inferred, high confidence): bhkBlendCollisionObjectAddRotation::`scalar deleting destructor'
 FUN_00c90000_Object* FUN_00c90000_Object::FUN_00c90000(unsigned int flags)
 {
     m_vftable = &DAT_010c6234;
@@ -15780,6 +15804,7 @@ struct DispatchContainer
 typedef void*(__thiscall* GetTarget)(DispatchObject*);
 // Finds a target from container->objectLink (or container) by object type 8/10 via vtable slot 4, or type 9 via unk08; returns target->Dispatch(argument) or 0x24.
 // @f3 0x008f1b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkUtilFunctions::GetMaterialValue
 int __cdecl FUN_00c80020(DispatchContainer* container)
 {
     void* link = container->objectLink;
@@ -15993,6 +16018,7 @@ static inline bool CheckBody(ProbeD* body, ProbeObj*& obj)
 }
 // Gets a body via obj->m_1c->GetD(), or via the first child's m_1c when extra data bit 1 is set; returns whether CheckBody is true for it.
 // @f3 0x008f1c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HasActiveRB
 extern int DAT_010f3220;
 ProbeE* __cdecl FUN_00aa60f0(ProbeObj* o);
 ProbeD* __cdecl FUN_008da450(ProbeC* child);
@@ -16110,6 +16136,7 @@ struct WalkNode_c804
 
 // For node and recursively each child, looks up DAT_012043f8 in m_1c and, if found, applies a value with its low 7 bits set to flag via Apply2.
 // @f3 0x005e5540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkUtilFunctions::SetLayer
 namespace Walk107 {
 struct Resource;
 struct Shape {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18;unsigned flags;};
@@ -16215,6 +16242,7 @@ struct WorkStack_cls
 
 // Recursively searches a work stack for a node matching a dynamic cast, pushing children with increased depth when no match is found.
 // @f3 0x008f2760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkUtilFunctions::FindCollisionObjectBFSRec
 NiObject* __cdecl FUN_00424fe0(WorkNode_cls* apNode);
 NiObject* __cdecl FUN_00c80c00(WorkNode_cls* apNode, WorkStack_cls* apStack, unsigned int uiMaxDepth,
                                unsigned int uiDepth)
@@ -16503,6 +16531,7 @@ struct A50Cls
 };
 // If m_10 is set, calls its ve4(m_20) when m_20 is 4 and kind m_08->m_e8 is not 4, or m_20 is 1 and kind is 4 or 5; a null m_08 also calls.
 // @f3 0x008f3760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendCollisionObject::SynchronizeMotionType
 struct FUN_00c81a50_Inner
 {
     int unk00;
@@ -17577,6 +17606,7 @@ struct FUN_00c84d00_cls
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 
 // @f3 0x008f7490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkShape::LoadBinary
 void FUN_00c84d00_cls::FUN_00c84d00(FUN_00c84d00_obj* apObj)
 {
     FUN_00c87650(apObj);
@@ -18244,6 +18274,7 @@ struct FUN_00cf45d0_class : Base674
 };
 // Reads a type byte and, for types 1 to 3, allocates the matching Base674 subclass, calls its stream method and returns it; otherwise returns null.
 // @f3 0x008fc6d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkConstraintCinfo::LoadMotor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct hkThreadMemoryF3c
@@ -20112,6 +20143,7 @@ struct FUN_00c90030_holder
 
 // If unk10 is set, calls UpdateNodeState; otherwise calls FUN_00a68bf0 on unk08, then computes a transform and copies 9 ints into source at offset 0x68.
 // @f3 0x00901ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendCollisionObjectAddRotation::UpdateWorldData
 void __thiscall FUN_00c90030_holder::FUN_00c90030(int aiState)
 {
     FUN_00c90030_Matrix local00;
@@ -20199,6 +20231,7 @@ struct FUN_00c9aeb0 : BaseC9
 
 // Initializes the FUN_00c9aeb0 object by zeroing unk34, setting unk50 and unk54 to -1.0f, and zeroing unk58.
 // @f3 0x00914c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendController::bhkBlendController
 FUN_00c9aeb0::FUN_00c9aeb0()
 {
     unk34 = 0;
@@ -20312,6 +20345,7 @@ struct S00c81c50_Ptr
 
 // Returns pkNode's collision object, else searches its first node, a child chosen by esize, and that child's children for one; returns null if none.
 // @f3 0x008f3950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendCollisionObject::GetFirstCollisionObject
 S00c81c50_Obj* __cdecl FUN_007235f0(S00c81c50_Obj* pkNode);
 S00c81c50_Obj* __cdecl FUN_00424d50(int* pkRTTI, S00c81c50_Obj* pkObject);
 extern int DAT_0108f200;
@@ -21080,6 +21114,7 @@ class ListShapeSharingView : public bhkListShapeStub
 
 // Returns FUN_00c84ec0(a1) ANDed with V52(a1) of each non-null child shape in the list, stopping early once the result is zero.
 // @f3 0x008fd150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkListShape::CanShare
 unsigned char ListShapeSharingView::FUN_00c8b440(int a1)
 {
     unsigned char result = (unsigned char)FUN_00c84ec0((void*)a1);
@@ -21203,6 +21238,7 @@ struct Target_c9b090
     void FUN_00c9b090(float* input);
 };
 // @f3 0x009151c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendController::Update
 struct FUN_00914a50_obj
 {
     void FUN_00914a50();

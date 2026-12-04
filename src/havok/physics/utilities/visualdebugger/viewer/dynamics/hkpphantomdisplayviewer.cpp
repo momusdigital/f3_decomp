@@ -33,6 +33,7 @@ struct hkpPhantomDisplayViewer
 };
 
 // @f3 0x009f30e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantomDisplayViewer::removeWorld
 struct PhantomWorldCall
 {
     void __thiscall FUN_00902ab0(void* p);
@@ -985,6 +986,7 @@ extern int DAT_01268ff0;
 extern int DAT_01268ff4;
 // Builds display geometry boxes from the phantom world's AABBs, submits them to the display handler, and updates tracked phantoms.
 // @f3 0x009f3640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantomDisplayViewer::postSimulationCallback
 #include <intrin.h>
 extern int DAT_01169810, DAT_0116980c;
 extern unsigned long DAT_0116913c;

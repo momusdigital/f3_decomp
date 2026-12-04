@@ -60,6 +60,7 @@ struct Owner
 };
 // If selectorA or selectorB equals 0x1D, dispatches argA/argB to first or second respectively, then calls First(1).
 // @f3 0x009cd100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantomAgent::cleanup
 struct DispatchF3
 {
     virtual void s00();

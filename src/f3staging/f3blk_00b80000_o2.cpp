@@ -187,6 +187,7 @@ int __cdecl FUN_00b9d300(DeflateStream* strm,int flush)
 }
 
 // @f3 0x00b9d230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): inflateEnd
 struct Resource412 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     unsigned int unk20, unk24, unk28;
@@ -331,6 +332,7 @@ int FUN_00b9e650(F650Obj* obj, int a2, int a3, int a4, int a5, int a6, char* a7,
 }   // namespace f3m_00b9e650
 
 // @f3 0x00b9f7b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): gen_bitlen
 namespace f3m_00b9f7b0 {
 
 struct F7CtData {
@@ -519,6 +521,7 @@ int __cdecl FUN_00b9ed90(int type, unsigned short *lens, unsigned codes,
 }   // namespace f3m_00b9ed90
 
 // @f3 0x00b86a90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceShader::PostGeometry
 struct StageReturn {
     int unk00;
     int unk04;
@@ -4749,6 +4752,7 @@ void RenderSecondary::FUN_00b86390(RenderGeometry* geometry, int unused, RenderS
 }  // namespace fnv_00c03d80
 
 // @f3 0x00b88770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Lighting30Shader::PresetStages
 namespace f3_00b88770 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -7120,6 +7124,7 @@ void caller_of_FUN_00b9bd70()
 }   // namespace f3m_00b9bd70
 
 // @f3 0x00b87e10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): EffectProperties::InitProperties
 namespace f3m_00b87e10 {
 
 struct C1 { void FUN_00b223d0(int size); };
@@ -7172,6 +7177,7 @@ int __cdecl FUN_00b9bc10(void* arg0) {
 }   // namespace f3m_00b9bc10
 
 // @f3 0x00b85a10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): UpdateFlagHolders
 struct FeatureState {
     unsigned int unk00;
     unsigned int unk04;
@@ -7476,6 +7482,7 @@ void Effect4e60::FUN_00b84e60(void* unused)
 }   // namespace f3m_00b84e60
 
 // @f3 0x00b84fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTArray<>::SetSize
 namespace f3m_00b84fc0 {
 namespace Resize402 {
 extern "C" void* __cdecl FUN_0089e810(unsigned int);

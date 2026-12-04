@@ -527,6 +527,7 @@ void Actor1385::FUN_00765230(float afAngle)
 }   // namespace f3m_00765230
 
 // @f3 0x00769230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::InitHavok
 namespace f3m_00769230 {
 
 struct Scene;

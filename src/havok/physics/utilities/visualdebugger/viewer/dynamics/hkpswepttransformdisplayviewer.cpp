@@ -113,6 +113,7 @@ class SweptTransformItem
 extern "C" int g_ptr_0x1268fd0;
 
 // @f3 0x009f0b60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSweptTransformDisplayViewer::entityRemovedCallback
 extern int DAT_011697ec;
 
 void SweptTransformItem::FUN_00d64120(SweptArg* a1)

@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00bcb0e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HasFileInArchives
 #include <intrin.h>
 
 namespace ArchiveLookupB0E0 {

@@ -722,6 +722,7 @@ class OwnerD60E : public OwnerBaseD60E, public ListenerD60E
 
 // Creates an EntryD60E for aiSoundId via DAT_01269cd0, configures it with owner state, adds it to m_kEntries, and processes it through m_kEntryList.
 // @f3 0x009eee40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerProcessHandler::createProcess
 struct StubCalleeD60E
 {
     int FUN_009eed60(int aiSoundId);
@@ -816,6 +817,7 @@ struct Part_d60e
 
 // Looks up an item by key in the owner, removes it from m_items, notifies m_kListeners, and deletes the item.
 // @f3 0x009eeda0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerProcessHandler::deleteProcess
 struct Item_d60eF3
 {
     virtual void deleteThis(int);

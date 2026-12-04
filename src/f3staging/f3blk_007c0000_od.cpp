@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x007c9760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::PickSceneGraph
 template <class T, class Allocator>
 inline unsigned int NiTArray<T, Allocator>::GetSize()
 {
@@ -679,6 +680,7 @@ bool __cdecl FUN_007c9760(bhkPickData* apPickData, NiAVObject* apObject, bool ab
 }
 
 // @f3 0x007ca320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::InitHavok
 namespace n7ca320
 {
 
@@ -3985,6 +3987,7 @@ void Response::FUN_007c3770(Other* other){
 }
 
 // @f3 0x007ceb30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ProjectileListener::contactPointAddedCallback
 extern const double DAT_00db8c48;
 extern NiRTTI DAT_010f3430;
 namespace f3m_007ceb30 {
@@ -4827,6 +4830,7 @@ void S007ceb30_Owner::FUN_007ceb30(S007ceb30_Contact* apContact)
 }   // namespace f3m_007ceb30
 
 // @f3 0x007cdd90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::RunTargetPick
 #include <math.h>
 
 extern const double DAT_00db7de8;
@@ -5394,6 +5398,7 @@ bool S7cdd90_Projectile::FUN_007cdd90()
 }
 
 // @f3 0x007c16d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FlameProjectile::RunTargetPick
 namespace f3w_7c16d0 {
 
 struct NiPoint3

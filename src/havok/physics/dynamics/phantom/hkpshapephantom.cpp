@@ -256,6 +256,7 @@ struct S00c9e830_Obj
 
 // Sets the object's shape to the given parameter, notifying listeners and the owner, or queues the operation if the owner is locked.
 // @f3 0x0090dc50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapePhantom::setShape
 struct S00c9e830_RefCounted
 {
     virtual ~S00c9e830_RefCounted() throw();
@@ -450,6 +451,7 @@ class FUN_00c9e910_Class
 
 // Copies 16 floats from value into unkB0..unkE0; if unk08 is set, calls unk10's method with value and a scaled factor, then passes the result to FUN_00d07ec0.
 // @f3 0x0090dd40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapePhantom::setTransform
 struct W29Inner
 {
     int unk00;
@@ -634,6 +636,7 @@ struct FUN_00c9e990_cls
 };
 // Stores *a in unkE0 and, if m_08 is set, calls m_10->M7 with &unkB0, b plus half of m_08->unk78->unk08, and a local buffer, then FUN_00d07ec0 on it.
 // @f3 0x0090dda0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapePhantom::setPosition
 struct FUN_00989c00_stand
 {
     void FUN_00989c00(void* a);

@@ -154,6 +154,7 @@ inline void* hkAlloc(int n)
 }
 
 // @f3 0x0092eef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkNativeFileSystem::openWriter
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long);
 extern unsigned long DAT_010f3170;
 struct Buffer92 { char* data; int count; int capacity; };

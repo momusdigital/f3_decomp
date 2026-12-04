@@ -18,6 +18,7 @@ struct FUN_00d4d980_Class : hkpDashpotAction
 };
 // Calls FUN_00cf4d80, sets m_fSpringStrength and m_fMotorDamping from globals, sets the vtable pointer, zeroes both m_kPoint entries and returns this.
 // @f3 0x009da570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDashpotAction::hkpDashpotAction
 extern float FUN_00dbe8fc;
 extern float FUN_00db75c8;
 extern int FUN_00e80268;

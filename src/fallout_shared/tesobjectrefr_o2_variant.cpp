@@ -917,6 +917,7 @@ struct bhkWorldObject_c86190 : bhkBase_c878c0
 };
 
 // @f3 0x008f9fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorldObject::GetViewerStrings
 static __forceinline hkCdBodyStub* BodyOf(bhkBase_c878c0* o)
 {
     return o ? o->GetBody() : 0;
@@ -1443,6 +1444,7 @@ struct S_00c9f1e0_Obj
     void FUN_00c9f1e0(S_00c9f1e0_Range* r);
 };
 // @f3 0x0090e6c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkSimpleShapePhantom::GetFixedClosestPoints
 struct R9_Holder
 {
     int unk00;
@@ -1846,6 +1848,7 @@ struct ProjectileCreator
     Object_00c9f5a0* __thiscall FUN_00c9f640(int mode);
 };
 // @f3 0x0090e070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkAabbPhantom::CreateClone
 extern int DAT_010f3194;
 extern void (__stdcall* DAT_00d9b09c)(void*);
 extern void (__stdcall* DAT_00d9b0a0)(void*);
@@ -2309,6 +2312,7 @@ struct SphereShape : SphereShapeBase
 };
 
 // @f3 0x0090c5a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConvexShape::GetViewerStrings
 extern double FUN_00db88e8;
 void SphereShape::FUN_00c9fc50(ViewerStringArray* apViewerStrings)
 {
@@ -3103,6 +3107,7 @@ struct FUN_00ccdbc0 : FUN_00c9fb00
 };
 
 // @fnv 0x00ccdbc0
+// Proposed name (inferred, high confidence): bhkCylinderShape::~bhkCylinderShape
 FUN_00ccdbc0::~FUN_00ccdbc0()
 {
     FUN_00c876a0();
@@ -3347,6 +3352,7 @@ struct S_00c85c10
 };
 
 // @f3 0x008f9c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorldObject::SetAVObject
 extern int DAT_0108edc0;
 
 struct FUN_008e96a0_Obj
@@ -4951,6 +4957,7 @@ struct FUN_00c9f700_cls
 };
 
 // @f3 0x0090e130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkAabbPhantom::LoadBinary
 struct FUN_00c9f700_stand
 {
     void FUN_008f9cf0(Arg* a);
@@ -5197,6 +5204,7 @@ class C9F770Constraint
 };
 
 // @f3 0x0090e1b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkAabbPhantom::SaveBinary
 void C9F770Constraint::FUN_00c9f770(C9F770Stream& kStream)
 {
     bool bIsValid;
@@ -5446,6 +5454,7 @@ struct Cls_00c9fbc0
 };
 
 // @f3 0x0090c4f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConvexShape::LoadBinary
 struct Cls_00c9fbc0F3
 {
     void FUN_008f7490(Arg_00c9fbc0* a);
@@ -5845,6 +5854,7 @@ struct FUN_00c9ff00_cls
 };
 
 // @f3 0x009142c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBoxShape::LoadBinary
 void FUN_00c9ff00_cls::FUN_00c9ff00(FUN_00c9ff00_arg* volatile a1)
 {
     FUN_00c9ff00_arg* obj = a1;
@@ -6042,6 +6052,7 @@ struct FUN_00c9ff50_cls
 };
 
 // @f3 0x00914320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBoxShape::SaveBinary
 void FUN_00c9ff50_cls::FUN_00c9ff50(FUN_00c9ff50_arg* a1)
 {
     unsigned int tmp;
@@ -6323,6 +6334,7 @@ struct FUN_00cb38c0 : bhkRigidBodyBase
 };
 
 // @f3 0x009260d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBodyT::bhkRigidBodyT
 extern int DAT_010f33b0;
 struct RefAt9316e0 { void FUN_009316e0(); };
 FUN_00cb38c0::FUN_00cb38c0(bhkRigidBodyBase* source)
@@ -6364,6 +6376,7 @@ struct S00cbe9f0_cls
 };
 
 // @f3 0x00931ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCollisionBox::Init
 namespace task1476 {
 struct Owner { int FUN_008f9c90(int); };
 struct Helpers { void FUN_0090e600(const void*); void FUN_008f9c30(int,int); };
@@ -6439,6 +6452,7 @@ struct FUN_00c9d4f0_cls
 };
 
 // @f3 0x0090acd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkEntity::LoadBinary
 void FUN_00c9d4f0_cls::FUN_00c9d4f0(FUN_00c9d4f0_obj* p)
 {
     FUN_00c85f20(p);
@@ -6675,6 +6689,7 @@ struct FUN_00c9d530_cls
 };
 
 // @f3 0x0090ad10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkEntity::SaveBinary
 void FUN_00c9d530_cls::FUN_00c9d530(FUN_00c9d530_arg* a1)
 {
     FUN_00c9d530_arg* a = *(FUN_00c9d530_arg* volatile*)&a1;
@@ -6822,6 +6837,7 @@ struct Object
     void FUN_00c9d6b0(StringArray* strings);
 };
 // @f3 0x0090adf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkEntity::GetViewerStrings
 extern char DAT_00e220d8, DAT_00e3480c, DAT_00e33af0, DAT_00e35980;
 extern int DAT_010f3244;
 extern "C" void __stdcall FUN_008f9fc0(StringArray*);
@@ -6946,6 +6962,7 @@ struct S_00ca09e0_Obj
     void __thiscall FUN_00ca09e0(S_00ca09e0_Target* a);
 };
 // @f3 0x0090ebc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkSphereShape::BuildDisplayGeometry
 extern float DAT_00f7a690;
 extern double DAT_00db88e8;
 extern char* DAT_00e207a8;

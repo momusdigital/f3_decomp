@@ -197,6 +197,7 @@ struct FUN_00d641f0_cls
 };
 
 // @f3 0x009f0c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSweptTransformDisplayViewer::removeAllGeometries
 extern int DAT_011697ec;
 void __cdecl FUN_00901e90(void* array, int count, int elementSize);
 
@@ -265,6 +266,7 @@ struct Buffer
 
 // Serializes a1-a4, data pairs/triples, and payload into sink via buffer, returning total bytes written or -1 on failure.
 // @f3 0x00a8b5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _writeData
 namespace Task1491 { struct Entry12 { unsigned first,second,third; }; }
 // @fnv 0x00e0b850
 static __declspec(noinline) int FUN_00e0b850(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
@@ -717,6 +719,7 @@ extern char DAT_011b7b89;
 
 // Writes an object record to a sink by serializing its fixups and payload via FUN_00e0b850, returning the total bytes written.
 // @f3 0x00a8bb00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkObjectSerialize::writeObject
 #include <windows.h>
 struct NativeFixup {
     int offset;

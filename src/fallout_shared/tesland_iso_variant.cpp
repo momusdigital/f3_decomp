@@ -1165,6 +1165,7 @@ struct CacheMap
 };
 CacheMap* GetArrayHolder();
 // @f3 0x00adf4c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TallGrassShaderProperty::RemoveFromTerrainChunk
 extern __declspec(thread) int g_tlsMemContext;
 struct TlsGuard
 {

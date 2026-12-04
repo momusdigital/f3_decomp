@@ -964,6 +964,7 @@ static __forceinline void moveConnected(SplitSystem* from, SplitSystem* to, Spli
 }
 
 // @f3 0x009d8f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhysicsData::splitPhysicsSystems
 extern const char DAT_00e32744[];
 extern const char DAT_00e80160[];
 extern const char DAT_00e80174[];

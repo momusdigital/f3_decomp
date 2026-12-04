@@ -2073,6 +2073,7 @@ void __cdecl FUN_00b72650() {
 }
 
 // @f3 0x00b62f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShader::CompileVertexShaderHLSL
 #include <stdio.h>
 #include <string.h>
 extern "C" void _ReadWriteBarrier();
@@ -3325,6 +3326,7 @@ void FUN_00b7de40()
 }  // namespace fnv_00bfbf60
 
 // @f3 0x00b60490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddAmbDiffTexSpecularPass_2x
 namespace fo3_b60490 {
 struct NiGeometry; struct ShadowSceneLight;
 struct BSShaderProperty { struct ShaderPassList { void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); }; };

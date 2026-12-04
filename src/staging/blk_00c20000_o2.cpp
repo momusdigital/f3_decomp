@@ -996,6 +996,7 @@ void __cdecl FUN_00c31750();
 void __cdecl FUN_00aa1460(void* object, unsigned int size);
 
 // @fnv 0x00c2e550
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceRB::`scalar deleting destructor'
 unsigned int __thiscall FUN_00c2e550_StandIn::FUN_00c2e550(unsigned char flags)
 {
     FUN_00c31750();

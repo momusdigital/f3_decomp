@@ -220,6 +220,7 @@ struct Temp
 };
 
 // @f3 0x00934540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDataObjectUtil::toObjectWithRegistry
 extern int DAT_00e31f48;
 struct Pair_934540 { int x; int y; };
 struct Vec_934540
@@ -266,6 +267,7 @@ extern "C" int __cdecl FUN_00dc32c0(int a1, int a2, int a3);
 
 // Calls v0c on DAT_01268b08, then passes a1, obj->v10() and that result to FUN_00dc32c0 and returns its result.
 // @f3 0x006103a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDistantObjectBlock::BuildBlockFileName
 class LandscapeForm {
 public:
  virtual void v000();

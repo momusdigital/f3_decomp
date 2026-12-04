@@ -326,6 +326,7 @@ CpuObject* CpuObject::FUN_00e066c0(unsigned int flags)
 }  // namespace fnv_00e066c0
 
 // @f3 0x00a85c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppCodeGenerator::hkpMoppCodeGenerator
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 namespace f3m_00a85c40 {

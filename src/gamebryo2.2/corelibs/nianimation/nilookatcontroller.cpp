@@ -26,6 +26,7 @@ extern "C" __declspec(noinline) void __cdecl _delete(void* p, unsigned int flags
 
 // Calls FUN_00a6d290, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a4cd40
+// Proposed name (inferred, high confidence): MagicModelHitEffect::`scalar deleting destructor'
 void* __thiscall NiLookAtController::FUN_00a4cd40(unsigned int flags)
 {
     FUN_00a6d290();
@@ -344,6 +345,7 @@ struct LookAt : BaseLoad
     void FUN_00a4ce20(NiStream& stream);
 };
 // @f3 0x008c6d60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiLookAtController::LoadBinary
 struct FnvBaseLoadStd
 {
     void FUN_008381d0(NiStream& stream);

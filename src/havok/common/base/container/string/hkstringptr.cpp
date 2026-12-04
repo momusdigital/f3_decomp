@@ -7,6 +7,7 @@ char* __cdecl AllocateWithHeader(void* alloc, int size);
 void __cdecl FUN_00cb1090(char* dst, const char* src);
 
 // @f3 0x00923640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkString::strDup
 typedef void* (__stdcall *TlsGetter385)(unsigned long index);
 namespace Heap385 {
 extern unsigned long DAT_010f3170;

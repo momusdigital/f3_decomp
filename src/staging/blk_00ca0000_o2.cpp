@@ -155,6 +155,7 @@ struct FUN_00cb9b60_class
 
 // Calls FUN_00cc9640, deletes this with size 0x10 when flag has bit 0 set, and returns this.
 // @fnv 0x00cb9b60
+// Proposed name (inferred, high confidence): bhkConstraint::`scalar deleting destructor'
 FUN_00cb9b60_class* FUN_00cb9b60_class::DestroyIfFlagged(int aiFlags)
 {
     FUN_00cc9640();
@@ -433,6 +434,7 @@ void __cdecl FUN_00d377d0(void*);
 void __cdecl FUN_00d2e760(void*);
 
 // @f3 0x00943530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpAgentRegisterUtil::_registerTerminalAgents
 void __cdecl FUN_00cbfcb0(void* pObject)
 {
     RegisterStaticCollisionAgent(pObject);
@@ -650,6 +652,7 @@ struct FUN_00ca5340_class
 
 // Calls FUN_00ca5290, and if flags has bit 0 set, frees this with size 0x14; returns this.
 // @fnv 0x00ca5340
+// Proposed name (inferred, high confidence): bhkWorldObject::`scalar deleting destructor'
 FUN_00ca5340_class* FUN_00ca5340_class::FUN_00ca5340(int flags)
 {
     FUN_00ca5290();
@@ -774,6 +777,7 @@ struct FUN_00ca9920_class
 };
 
 // @fnv 0x00ca9920
+// Proposed name (inferred, high confidence): BSFaceGenModelExtraData::`scalar deleting destructor'
 FUN_00ca9920_class* __thiscall FUN_00ca9920_class::FUN_00ca9920(int flags)
 {
     FUN_00ca9860();
@@ -884,6 +888,7 @@ struct FUN_00cac070_Stub : BaseThunk
     void FUN_00cac070(NiStream&);
 };
 // @f3 0x0092ab00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterProxy::RegisterStreamables
 void FUN_00cac070_Stub::FUN_00cac070(NiStream& stream) {
     if (this && m_8) {
         void* resolved=m_8->FUN_00cac980();
@@ -1184,6 +1189,7 @@ struct FUN_00cb9c10_class : FUN_00cc66b0
 
 // Calls the base destructor and, when flags has bit 0 set, frees this with size 0x10; returns this.
 // @fnv 0x00cb9c10
+// Proposed name (inferred, high confidence): bhkHingeConstraint::`scalar deleting destructor'
 FUN_00cb9c10_class* FUN_00cb9c10_class::FUN_00cb9c10(int flags)
 {
     this->FUN_00cc66b0::~FUN_00cc66b0();
@@ -4580,6 +4586,7 @@ float FUN_00c9e0f0(float, float);
 float FUN_00c98210(float, float);
 // Selects a motion instance from storage by type, sets inertia, center and mass unless type is 4, then applies linear and angular damping.
 // @f3 0x0090c9b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::createDynamicRigidMotion
 struct MotionStore2
 {
     MotionInstance* FUN_0090d8a0(const void*, const void*);
@@ -4745,6 +4752,7 @@ void __cdecl FUN_00cbd9e0(float f, S_00ca9940_Child* c);
 
 // If o and its child are non-null and f is not 1.0, dispatches on the child's vfn_20 result to call FUN_00cc96b0 or FUN_00cbd9e0 with f.
 // @f3 0x0091b810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMalleableConstraintCinfo::ApplyScale
 struct S_00ca9940_Child2
 {
     virtual void vfn_00();
@@ -5850,6 +5858,7 @@ struct S_00cac0b0_cls
 };
 
 // @f3 0x0092ab40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterProxy::SaveBinary
 void S_00cac0b0_cls::FUN_00cac0b0(S_00cac0b0_Arg* a)
 {
     S_00cac0b0_Inner* node = 0;
@@ -6568,6 +6577,7 @@ struct FUN_00cb75d0_cls
 };
 
 // @fnv 0x00cb75d0
+// Proposed name (inferred, high confidence): TESArrowTargetListener::TESArrowTargetListener
 FUN_00cb75d0_cls::FUN_00cb75d0_cls()
 {
     m_iValue0c = 0;
@@ -10585,6 +10595,7 @@ class bhkRagdollTemplateData : public RagdollBase
 
 // Loads the ragdoll template data: name link, five ints, a count, type array, then allocates and loads a Cinfo per type.
 // @f3 0x0092d670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollTemplateData::LoadBinary
 #include <new>
 struct StreamFix_f3
 {
@@ -11460,6 +11471,7 @@ struct FUN_00cb83f0 : FUN_00c86720
 };
 
 // @fnv 0x00cb83f0
+// Proposed name (inferred, high confidence): bhkMultiSphereShape::~bhkMultiSphereShape
 FUN_00cb83f0::~FUN_00cb83f0()
 {
     FUN_00c876a0();
@@ -11490,6 +11502,7 @@ struct FUN_00cb8480_class
 };
 
 // @fnv 0x00cb8480
+// Proposed name (inferred, high confidence): BSFaceGenModel::`scalar deleting destructor'
 FUN_00cb8480_class* FUN_00cb8480_class::FUN_00cb8480(char flag)
 {
     FUN_00cb83f0();
@@ -11532,6 +11545,7 @@ struct FUN_00cb88d0_owner : CAC300Owner
 
 // Allocates a FUN_00d2acf0 from the parameters block, sets it as the object, calls FUN_00c905b0, then applies the parameters.
 // @f3 0x0092c440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkOrientHingedBodyAction::Init
 namespace F3HingeAttach {
 struct Heap { void* FUN_008f6d30(unsigned, int); };
 extern unsigned DAT_010f3170;
@@ -11718,6 +11732,7 @@ struct FUN_00cbb130_Class : FUN_00cbaf90_Obj
     unsigned int __thiscall FUN_00cbb130(unsigned char flag);
 };
 // @fnv 0x00cbb130
+// Proposed name (inferred, high confidence): ReferenceObstacleArray::`scalar deleting destructor'
 unsigned int __thiscall FUN_00cbb130_Class::FUN_00cbb130(unsigned char flag)
 {
     FUN_00cbaf90();
@@ -12445,6 +12460,7 @@ struct ShapeRefCAC4B0 : public RefObjectCAC4B0
 
 // If bAdd, calls DAT_00fdf1c0 on the shape's refcount, else FUN_00cac410(); sets the Havok object's user data to this or null, then calls UpdateReference(bAdd).
 // @f3 0x0092ab80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterProxy::Link
 void ShapeRefCAC4B0::FUN_00cac4b0(bool bAdd)
 {
     WorldObjectCAC4B0* pkObject = GetHavokObject();
@@ -13059,6 +13075,7 @@ struct FUN_00cbf6b0_class
 extern int(__stdcall* DAT_00fdf1d0)();
 
 // @f3 0x0054e950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::SaveGame
 struct Layout_5450_e950 {
     char pad[0x12c];
     unsigned char unk12c;
@@ -14167,6 +14184,7 @@ struct FUN_00cbc920 : CB920Base
 
 // Removes this object from the CB920Map entry for m_name, cleans up the entry if it becomes empty, calls Cleanup, and decrements DAT_0126841c.
 // @f3 0x009301d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkLiquidAction::~bhkLiquidAction
 struct Registry_00f7b6a8
 {
     void FUN_00bea7b0(void* key, void** out);
@@ -14663,6 +14681,7 @@ struct FUN_00ca6780_cls
 };
 
 // @f3 0x009126d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiTriStripsShape::LoadCInfo
 int FUN_00ca6780_cls::FUN_00ca6780(FUN_00ca6780_arg* a1)
 {
     unsigned char c;
@@ -15233,6 +15252,7 @@ static __forceinline void S00cb8590_swapAll(S00cb8590_Out* p)
 
 // Calls FUN_00c86790 on the object; unless its unk1e5 is 1, byte-swaps the ten 32-bit fields at 0x10-0x34 of the vfn2d result.
 // @f3 0x0092c220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkOrientHingedBodyAction::LoadBinary
 void __stdcall FUN_008f88e0(S00cb8590_Obj* p);
 
 void S00cb8590_cls::FUN_00cb8590(int a0)
@@ -16187,6 +16207,7 @@ struct Owner9bd0
 extern "C" void _ReadWriteBarrier();
 // Uses r or allocates a Rec9bd0, attaches an item made by CreateF4A30Result from ctx->coll and key, copies ctx->score, then calls ReleaseObject(rec, key).
 // @f3 0x0091bb00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMalleableConstraintCinfo::CloneData
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 extern int DAT_00e367f0;
@@ -16966,6 +16987,7 @@ inline void SaveRV(S_00ca59d0_Bin& bin, unsigned int value)
 }
 // Copies the acquired body's entries, writes each entry's link via stream->v12 and its unk04 value, byte-swapping the body when unk1E4 is not 1.
 // @f3 0x00913090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiTriStripsShape::SaveBinary
 void ExtraSerializer::FUN_00ca77f0(S_00ca59d0_Stream* stream)
 {
 
@@ -17089,6 +17111,7 @@ struct FUN_00cb86f0_class
 
 // Allocates a cb86f0_obj, calls v50 on it with a1, and returns the new object.
 // @f3 0x0092c160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkOrientHingedBodyAction::CreateClone
 extern int DAT_010f3194;
 extern int DAT_00dc050c;
 extern int DAT_00dc05d4;

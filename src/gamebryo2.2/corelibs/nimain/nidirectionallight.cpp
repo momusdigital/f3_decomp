@@ -63,6 +63,7 @@ extern "C" void __cdecl __Dummy_00b6fef0(void* p, int n);
 
 // Calls FUN_00a72010, then if bit 0 of n is set calls __Dummy_00b6fef0 on this with 0xfc, and returns this.
 // @fnv 0x00a75c80
+// Proposed name (inferred, high confidence): BSOcclusionPlane::`scalar deleting destructor'
 NiDirectionalLight* __thiscall NiDirectionalLightShell::FUN_00a75c80(int aiFlags)
 {
     FUN_00a72010();

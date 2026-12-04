@@ -47,6 +47,7 @@ struct NiRenderedCubeMap_shell : NiRenderedCubeMap
 };
 // Calls FUN_00ee82b0, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00ee8440
+// Proposed name (inferred, high confidence): NiPSysBoxEmitter::`scalar deleting destructor'
 void* __thiscall NiRenderedCubeMap_shell::FUN_00ee8440(unsigned int flags)
 {
     FUN_00ee82b0();

@@ -359,6 +359,7 @@ class hkObjDD72
 
 // Walks the linked list from pNode and sums the counter's count for each node, returning the total.
 // @f3 0x0050a800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSListForm::Save
 namespace f3m_0050a800 {
 void __cdecl FUN_00454890(unsigned int tag, int value);
 

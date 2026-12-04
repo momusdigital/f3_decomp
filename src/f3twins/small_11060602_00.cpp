@@ -195,6 +195,7 @@ D_00864dc0* FUN_00864dc0()
 
 
 
+// Proposed name (inferred, high confidence): SetModeFlags
 bool __cdecl FUN_0086e610(int sel, int* out, unsigned* fl)
 {
     *fl &= 0xffffff0f;

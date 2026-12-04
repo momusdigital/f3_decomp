@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0063ade0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::DoGamepad
 namespace f3m_0063ade0 {
 namespace n63ade0 {
 void __cdecl FUN_0063a400();

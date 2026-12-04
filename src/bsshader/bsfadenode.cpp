@@ -295,6 +295,7 @@ class FUN_00b4ea20_cls
 };
 
 // @f3 0x00ad32f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFadeNode::UpdateSelectedDownwardPass
 extern unsigned char DAT_01067af0;
 extern int DAT_01091f04;
 void __cdecl FUN_00424d50(int* apFlag, FUN_00b4ea20_child* apChild);

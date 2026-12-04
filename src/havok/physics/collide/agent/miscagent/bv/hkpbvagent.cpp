@@ -365,6 +365,7 @@ class FUN_00d453d0_cls
 
 // Initialises the object's vtable and fields, builds an argument struct from a1/a2/a3, and calls a function pointer selected by an index from a table.
 // @f3 0x009d3530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvAgent::hkpBvAgent
 extern int DAT_00e7f5c4;
 FUN_00d453d0_cls* FUN_00d453d0_cls::Construct(FUN_00d452a0* a1, void* apArg2, void* apArg3, int aiValue)
 {
@@ -738,6 +739,7 @@ struct S00d454c0_Owner
     void FUN_00d454c0(CdBody* bodyA, CdBody* bodyB, S00d454c0_Input* input, S00d454c0_Result* result);
 };
 // @f3 0x009d3610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvAgent::processCollision
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0116913c;
 

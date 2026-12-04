@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008ecb40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::CalculatePitchAndRoll
 #include <math.h>
 namespace f3m_008ecb40 {
 namespace Aim2000 {

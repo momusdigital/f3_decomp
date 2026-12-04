@@ -177,6 +177,7 @@ struct FUN_00ea0820
 };
 // Stores a global address and copies the components of five NiPoint3 arguments into the object's fields.
 // @fnv 0x00ea0820
+// Proposed name (inferred, high confidence): NiBoxBV::NiBoxBV
 FUN_00ea0820::FUN_00ea0820(const NiPoint3& aPoint1, const NiPoint3& aPoint2, const NiPoint3& aPoint3,
                            const NiPoint3& aPoint4, const NiPoint3& aPoint5)
 {
@@ -2071,6 +2072,7 @@ inline float ReworkAbs(float fValue)
 
 // Tests a moving triangle against an oriented bounding box, returning the earliest hit time, point, and optional normals.
 // @f3 0x00806ab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBoxBV::BoxTriFindIntersect
 extern float DAT_00f723d0;
 struct BoundTriPoint : ReworkPoint {
     float FUN_00475250(const ReworkPoint& r) const { return x*r.x+y*r.y+z*r.z; }

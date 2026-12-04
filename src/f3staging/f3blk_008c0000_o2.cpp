@@ -288,6 +288,7 @@ bool* Class_008dd0c0::FUN_008dd0c0(bool* out)
 }   // namespace f3m_008dd0c0
 
 // @f3 0x008d18b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPoint3InterpController::SynchronizePoseInterpolator
 namespace f3m_008d18b0 {
 struct Owner16 {
     virtual void unknown000();
@@ -450,6 +451,7 @@ void Controller8d11c0::FUN_008d11c0(Object8d11c0* object, unsigned short index) 
 }
 
 // @f3 0x008da7d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::AddViewerStrings
 extern const char* DAT_010f2c30;
 namespace f3m_008da7d0 {
 void __cdecl FUN_00403230(char* output, unsigned int size, const char* format, ...);
@@ -575,6 +577,7 @@ void bhkNiCollisionObject::FUN_008da7d0(ViewerStrings* strings)
 }   // namespace f3m_008da7d0
 
 // @f3 0x008d6710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::GetViewerStrings
 #include <string.h>
 extern const char* DAT_010f2ad4;
 extern int DAT_010f2a64, DAT_010f31ac, DAT_010f31f8, DAT_010f3240;
@@ -723,6 +726,7 @@ dflt2:
 }
 
 // @f3 0x008c1c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiSequence::ConvertSequence
 #include <new>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
@@ -885,6 +889,7 @@ FUN_008c1b70* __cdecl FUN_008c1c80(Stream* stream, unsigned int index, const cha
 } // namespace LegacySequenceConversion
 
 // @f3 0x008da260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::SetTransform
 struct NiPoint3 { float x,y,z; };
 struct ThreeByThreeMatrix
 {
@@ -991,6 +996,7 @@ void bhkNiCollisionObjectStub::FUN_008da260(const NiTransform& kWorld)
 }
 
 // @f3 0x008da090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::CopyMembers
 namespace f3m_008da090 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -1171,6 +1177,7 @@ void __cdecl FUN_008d5a20(Ob8d5a20* o, Pa8d5a20* p) { if (o) { Sv8d5a20* s = o->
 }   // namespace f3m_008d5a20
 
 // @f3 0x008d9fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::bhkNiCollisionObject
 namespace f3m_008d9fd0 {
 namespace f3m_008d9fd0 { extern int DAT_010f2c20; }
 struct B_008d9fd0 { virtual void v0(); int a04; int a08; unsigned short w0c; unsigned short w0e; int a10; B_008d9fd0(int arg); };
@@ -3198,6 +3205,7 @@ FUN_008d3640::~FUN_008d3640(){}
 }   // namespace f3m_008d3640
 
 // @f3 0x008d3a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorldCinfo::bhkWorldCinfo
 namespace n8d3a60 {
 extern char DAT_00f79458;
 extern const float FUN_00dcd8a0;
@@ -3236,6 +3244,7 @@ FUN_008d3a60::FUN_008d3a60()
 }
 
 // @f3 0x008d3500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMemory::bhkMemory
 extern int DAT_00e3206c;
 namespace f3m_008d3500 {
 namespace task0887 {
@@ -3894,6 +3903,7 @@ FUN_008d3500::FUN_008d3500() {}
 }   // namespace f3m_008d3500
 
 // @f3 0x008db530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,unsigned short> >,bhkRigidBody *,unsigned short>::GetAt
 namespace f3m_008db530 {
 namespace Task0899 {
 struct Item {Item* next;const char* key;unsigned short value;};
@@ -3951,6 +3961,7 @@ Owner0896::~Owner0896() throw() {}
 }   // namespace f3m_008d34a0
 
 // @f3 0x008c5690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiMaterialColorController::`scalar deleting destructor'
 extern int DAT_00e2f47c;
 namespace f3m_008c5690 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -4016,6 +4027,7 @@ Array* __fastcall FUN_008dd120(Array* array,int,unsigned int flags) {
 }
 
 // @f3 0x008d5730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::SetDebugObjectColor
 namespace f3m_008d5730 {
 namespace n8d5730 {
 struct Body { char pad[0x10]; int m10; };
@@ -4295,6 +4307,7 @@ bool __cdecl FUN_008d79d0(Object*object,float value,bool recurse,bool force){boo
 }   // namespace f3m_008d79d0
 
 // @f3 0x008c1ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiSequence::CreateFromKFFile
 extern unsigned char DAT_01092788;
 namespace f3m_008c1ed0 {
 struct RTTI39 {const char*name;RTTI39* parent;};
@@ -4462,6 +4475,7 @@ void __cdecl FUN_008c1ed0(Stream39* stream,unsigned int index,Ref39& result,void
 }   // namespace f3m_008c1ed0
 
 // @f3 0x008c63f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiLookAtInterpolator::CopyMembers
 namespace f3m_008c63f0 {
 extern const char* FUN_00e207a8;   // the table's null string handle
 
@@ -5460,6 +5474,7 @@ void FUN_00a32940_cls::FUN_008c1600(unsigned int uiIndex, NiRefStubB5652** apNew
 }   // namespace f3m_008c1600
 
 // @f3 0x008da650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::~bhkNiCollisionObject
 #include <windows.h>
 extern int DAT_010f2c20;
 namespace f3m_008da650 {
@@ -6037,6 +6052,7 @@ void NormalPlane::FUN_008db880(NormalPlane* out){out->x=x;out->y=y;out->z=z;out-
 }   // namespace f3m_008db880
 
 // @f3 0x008d5670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::CreateCinfo
 namespace f3m_008d5670 {
 namespace create670 {extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);extern unsigned long DAT_010f3170;struct Alloc {void* FUN_008f6d30(unsigned,int);};struct FUN_008d3a60 {void* table;unsigned short size;short count;
 int unk08;
@@ -6268,6 +6284,7 @@ void Owner::FUN_008d1350(Arg*arg,int) {
 }   // namespace f3m_008d1350
 
 // @f3 0x008dafb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterListener::contactPointAddedCallback
 namespace f3m_008dafb0 {
 struct C8Vector {float x,y,z;};extern C8Vector DAT_0108ec68;
 struct C8Root;
@@ -7158,6 +7175,7 @@ void hkVector4::FUN_008db720(const hkVector4& first, const hkVector4& second) {
 }   // namespace f3m_008db720
 
 // @f3 0x008d69e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Root::SetProcessEnabled
 extern unsigned long DAT_010f3170;
 namespace f3m_008d69e0 {
 extern "C" __declspec(dllimport) void* __stdcall DAT_00d9b080(unsigned long);
@@ -7524,6 +7542,7 @@ void Receiver::FUN_008d9060(const Input* input){AlignedVector value;value.x=(flo
 }   // namespace f3m_008d9060
 
 // @f3 0x008d6d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::PickObject
 extern bool DAT_010f2a63;
 extern unsigned char DAT_010f2a88;
 extern float DAT_00f79474, DAT_00f79470, DAT_010f2a84;
@@ -9780,6 +9799,7 @@ B_Body* B_Owner::FUN_008dbe90()
 }   // namespace f3m_008dbe90
 
 // @f3 0x008d4000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::HasActiveItems
 namespace f3m_008d4000 {
 // FUN_008d4000 @ 0x008d4000 - 30 bytes
 // Shape: thiscall, virtual call through vtable slot 0x98 returning a pointer;
@@ -9872,6 +9892,7 @@ void __cdecl FUN_008d31d0(O8d31d0* o, P8d31d0* p) {
 }   // namespace f3m_008d31d0
 
 // @f3 0x008d9e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::RegisterStreamables
 namespace f3m_008d9e00 {
 namespace f3m_008d9e00 {
 
@@ -9905,6 +9926,7 @@ void O8d9e00::FUN_008d9e00(int arg)
 }   // namespace f3m_008d9e00
 
 // @f3 0x008daff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterListener::contactPointRemovedCallback
 namespace f3m_008daff0 {
 struct C8Info {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
@@ -9932,6 +9954,7 @@ void C8Receiver::FUN_008daff0(C8Event* event) {
 }   // namespace f3m_008daff0
 
 // @f3 0x008d3170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::KillCinfo
 namespace f3m_008d3170 {
 struct Obj8d3170 {
     virtual ~Obj8d3170();
@@ -9958,6 +9981,7 @@ void Owner8d3170::FUN_008d3170(bool b)
 }   // namespace f3m_008d3170
 
 // @f3 0x008d7650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::AddObjects
 extern unsigned char DAT_010f2a61;
 extern void* DAT_00f794a8;
 extern void* DAT_00f79480;
@@ -10059,6 +10083,7 @@ void __cdecl FUN_008d5b70(H1Holder* p)
 }   // namespace f3m_008d5b70
 
 // @f3 0x008d90a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::SetDebugDisplay
 namespace f3m_008d90a0 {
 // Model of FUN_008d90a0 (85 bytes), second revision ✓✓ v1 measured 112 vs 85 / 49 lines and both problems were mine: (1) padding the local with a char array made VC8 insert /GS stack-cookie code ('xor
 // eax,esp' prologue plus 'call __security_check_cookie') which their build has none of - so NO arrays in a local type here ✓✗→✓✓ and (2) my namespace-scoped prototype for FUN_008D5790 came out
@@ -10255,6 +10280,7 @@ bool World::FUN_008d8f60(Action* action)
 }   // namespace f3m_008d8f60
 
 // @f3 0x008d3ee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::Link
 namespace f3m_008d3ee0 {
 namespace State8d3ee0 {
 struct Object;
@@ -11062,6 +11088,7 @@ void __cdecl FUN_008d5b00(Arg* a, Msg* m) {
 }   // namespace f3m_008d5b00
 
 // @f3 0x008d9cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CloseTo
 namespace f3m_008d9cd0 {
 namespace Compare8d9cd0 {
 struct Vec {float x,y,z;Vec(const Vec* p):x(p->x),y(p->y),z(p->z){}};
@@ -11289,6 +11316,7 @@ void __cdecl FUN_008dca30(ItemTable* table)
 }   // namespace f3m_008dca30
 
 // @f3 0x008d9d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::UpdateWorldData
 namespace f3m_008d9d50 {
 extern unsigned long DAT_01179af4;
 struct TlsBlock8d9d50 {
@@ -11857,6 +11885,7 @@ void Owner::FUN_008dc830() {
 }   // namespace f3m_008dc830
 
 // @f3 0x008d3f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::UpdateListeners
 namespace f3m_008d3f20 {
 typedef void (__thiscall* Vfn8d3f20)(void*, float);
 struct Item8d3f20 {
@@ -11954,6 +11983,7 @@ void Owner8d49b0::FUN_008d49b0()
 }   // namespace f3m_008d49b0
 
 // @f3 0x008d5790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::DoObjectRec
 namespace f3m_008d5790 {
 struct Rec8d5790 { int pad0; unsigned char f4; char pad5[3]; int f8; };
 struct Child8d5790;
@@ -11995,6 +12025,7 @@ void __cdecl FUN_008d5790(Obj8d5790* p, Rec8d5790* q, Cb8d5790 cb)
 }   // namespace f3m_008d5790
 
 // @f3 0x008da3b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::ResetSim
 namespace f3m_008da3b0 {
 struct Fn8da3b0Attach {
     int unk00;
@@ -12370,6 +12401,7 @@ void Owner8DD::FUN_008dd320()
 }   // namespace f3m_008dd320
 
 // @f3 0x008d7880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::Enable
 namespace f3m_008d7880 {
 // Model of FUN_008d7880 (109 B) - PORTED from the verified sibling body this very unit carries at line 4042
 // (FUN_008d79d0: struct Flags {unsigned unk00,unk04,unk08,flags;}; inline Enabled(p){return f ? (f->flags & 2) : 0;}
@@ -13398,6 +13430,7 @@ void Owner6ba0::FUN_008d6ba0(const Vec6ba0* target)
 }
 
 // @f3 0x008c9c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiColorExtraDataController::SynchronizePoseInterpolator
 struct RttiC9CG {
     const char* name;
     struct RttiC9CG* base;
@@ -13675,6 +13708,7 @@ void Owner::FUN_008dd250() {
 }
 
 // @f3 0x008d3f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AssignSystemGroup
 extern unsigned int DAT_00f79e58;
 extern unsigned int DAT_010f2ee8[];
 namespace f3m_008d3f70 {
@@ -13767,6 +13801,7 @@ unsigned char __cdecl FUN_008d3f70(HandleOwnerD3F* object, StateD3F* state)
 }   // namespace f3m_008d3f70
 
 // @f3 0x008da580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::QKeyframe
 namespace f3m_008da580 {
 struct Sub161 {
     unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
@@ -14128,6 +14163,7 @@ void S008db020_C::FUN_008db020(const V3* a, const float* b)
 }   // namespace f3m_008db020
 
 // @f3 0x008d8a30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::Add
 namespace f3m_008d8a30 {
 namespace f3m_008d8a30 {
 struct __declspec(align(16)) Vec_8d8a30 { float x, y, z, w; };
@@ -14202,6 +14238,7 @@ void Owner_8d8a30::FUN_008d8a30(Item_8d8a30* item)
 }   // namespace f3m_008d8a30
 
 // @f3 0x008d40e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::SaveSnapshot
 namespace f3m_008d40e0 {
 namespace f3m_8d40e0 {
 struct String {
@@ -14254,6 +14291,7 @@ bool Owner::FUN_008d40e0(const char* name) {
 }   // namespace f3m_008d40e0
 
 // @f3 0x008daa60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::SetDebugDisplay
 #include <math.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -14535,6 +14573,7 @@ void FUN_008daa60_Class::FUN_008daa60(bool enabled) {
 }
 
 // @f3 0x008db1a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterListener::characterInteractionCallback
 namespace f3m_008db1a0 {
 
 
@@ -15269,6 +15308,7 @@ void FUN_008d5fd0()
 }
 
 // @f3 0x008d0ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiInterpolator::~NiInterpolator
 extern void* DAT_00e312f4[];
 namespace f3m_008d0ca0 {
 struct Object {
@@ -15832,6 +15872,7 @@ void QueueE::FUN_008d4540(int unused, bool force)
 }   // namespace f3m_008d4540
 
 // @f3 0x008d7020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::AddObjectsAndMoveController
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 namespace F3_8d7020 {

@@ -84,6 +84,7 @@ class FUN_00c9ea40_cls : public FUN_00c9ea90
 
 // Calls the base constructor, initializes a temporary from b, passes it with b + 0x30 to FUN_00cf2410, and points m_motionPtr at m_swept.
 // @f3 0x0090de70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapePhantom::hkpShapePhantom
 struct TmpStub
 {
     void __thiscall FUN_00924360(int);

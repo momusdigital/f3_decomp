@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0050f930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetSleepingConditionFunction
 namespace f3m_0050f930 {
 namespace match50f930 {
 struct Object50f930;

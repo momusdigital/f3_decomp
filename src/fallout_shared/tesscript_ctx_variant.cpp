@@ -10,6 +10,7 @@ class ScriptLoader : public Script
 };
 
 // @f3 0x00519300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::Load
 #include <malloc.h>
 #include <string.h>
 namespace Task2037 {

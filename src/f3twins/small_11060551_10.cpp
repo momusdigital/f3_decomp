@@ -84,6 +84,7 @@ extern char DAT_00dbde08;
 extern char DAT_00e10b04;
 
 struct C_0045adb0 { void* vp; int a, b, c, d; void* FUN_0045adb0(); };
+// Proposed name (inferred, high confidence): TESSpellList::TESSpellList
 void* C_0045adb0::FUN_0045adb0()
 {
     vp = (void*)&DAT_00dbde08;
@@ -95,6 +96,7 @@ void* C_0045adb0::FUN_0045adb0()
 }
 
 struct C_006e1460 { void* vp; int a, b, c, d; void* FUN_006e1460(); };
+// Proposed name (inferred, high confidence): BGSSaveGameBuffer::BGSSaveGameBuffer
 void* C_006e1460::FUN_006e1460()
 {
     vp = (void*)&DAT_00e10b04;

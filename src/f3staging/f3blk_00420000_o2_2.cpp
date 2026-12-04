@@ -413,6 +413,7 @@ void __stdcall FUN_00429340(void* item, void* target, void* owner)
 }   // namespace f3m_00429340
 
 // @f3 0x00434130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::GetLODMult
 namespace f3m_00434130 {
 struct FUN_00434130_Arg
 {
@@ -633,6 +634,7 @@ void C::FUN_004274a0()
 }   // namespace f3m_004274a0
 
 // @f3 0x0043ac20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TES::TestAllCells
 namespace f3m_0043ac20 {
 extern const char DAT_00db8e9c[];
 extern const char DAT_00db8ea0[];
@@ -1298,6 +1300,7 @@ void BatchTES::FUN_0043ac20(int mode)
 }   // namespace f3m_0043ac20
 
 // @f3 0x00427200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModelLoader::FindModel
 namespace f3m_00427200 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* lpAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);
@@ -1351,6 +1354,7 @@ bool FUN_00427200_cls::FUN_00427200(const char* path, EntryPtr* out)
 }   // namespace f3m_00427200
 
 // @f3 0x0042ba60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): LockFreeQueue<>::LockFreeQueueInterface::Push
 namespace f3m_0042ba60 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

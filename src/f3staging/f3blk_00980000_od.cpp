@@ -119,6 +119,7 @@ void Body990::FUN_00990f00(Vec990* in, Vec990* out, int arg) {
 }   // namespace f3m_00990f00
 
 // @f3 0x0099dfc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxMotion::getProjectedPointVelocity
 namespace f3m_0099dfc0 {
 struct hkQuadReal { float v[4]; };
 class hkMatrix3;
@@ -263,6 +264,7 @@ extern "C" void __stdcall FUN_00990ab0(f3m_00990ab0::BpNode* nodes, int numNodes
 }   // namespace f3m_00990ab0
 
 // @f3 0x0098e4c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMonitorStreamTls;
 extern unsigned long DAT_010f3170;
@@ -2647,6 +2649,7 @@ void S16c50_Sweep::FUN_00995490(const S16c50_CastAabbInput& input, S16c50_Collec
 }
 
 // @f3 0x00994260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::addObject
 extern unsigned long hkMonitorStreamTls;
 extern unsigned long DAT_010f3170;
 extern const char DAT_00e7d4dc[];
@@ -2978,6 +2981,7 @@ void hkp3AxisSweep::FUN_00994260(hkpBroadPhaseHandle* object, const hkAabbUint32
 }   // namespace f3m_00994260
 
 // @f3 0x00999610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgentNnMachine_ProcessAgent
 // 0x00999610: hkAgentNnMachine_ProcessAgent(hkpAgentNnEntry* entry, const hkpProcessCollisionInput& input,
 // hkpProcessCollisionOutput& output, hkpContactMgr* mgr) of Havok 5.5.0 (hkpInternal, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Processes one agent of an Nn track by its stream command: a bridged old-style agent, an agent3 process call, or
@@ -4530,6 +4534,7 @@ hkAgentNnMachine_processAgentByCommand(entry,0,input,numTim,output,mgr);
 }  // namespace f3m_00999610
 
 // @f3 0x00981af0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiThreadedSimulation::processAgentNnEntries
 #include <new>
 namespace f3m_00981af0 {
 // A live byte workspace backs the actual agent, post-collide and thread objects, in their natural aligned order.
@@ -6133,6 +6138,7 @@ void hkpMultiThreadedSimulation::FUN_00981af0( const hkArray<hkpAgentNnEntry*>& 
 }   // namespace f3m_00981af0
 
 // @f3 0x00997130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::addObjectBatch
 // 0x00997130: hkp3AxisSweep::addObjectBatch(hkArray<hkpBroadPhaseHandle*>& addObjectList, hkArray<hkAabb>&
 // addAabbList, hkArray<hkpBroadPhaseHandlePair>& newPairs) of Havok 5.5.0 (hkpInternal, hkp3AxisSweep.cpp, compiled
 // with /MT /Ox /Ob1 /Oi /Ot /GF /GS-). Adds a batch of objects to the 3-axis sweep: grows the node array and the
@@ -7080,6 +7086,7 @@ void hkp3AxisSweep::FUN_00997130(hkArray<hkpBroadPhaseHandle*>& addObjectList, h
 }  // namespace f3m_00997130
 
 // @f3 0x009925d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::querySingleAabbWithCollector
 // 0x009925d0: hkp3AxisSweep::querySingleAabbWithCollector(const hkAabb& aabbIn, hkpBroadPhaseCastCollector*
 // collector) const of Havok 5.5.0 (hkpInternal, hkp3AxisSweep.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Reports every object whose box overlaps the query box to the collector: a bit field over the nodes on the
@@ -8000,6 +8007,7 @@ void hkp3AxisSweep::FUN_009925d0( const hkAabb& aabbIn, hkpBroadPhaseCastCollect
 }  // namespace f3m_009925d0
 
 // @f3 0x00983680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationQueue::executeAllPending
 // 0x00983680 = Havok 5.5.0 hkpWorldOperationQueue::executeAllPending (hkpDynamics.lib, hkpWorldOperationQueue.obj), the game's revision.
 // SDK-form source w2\sdk.cpp (reconstructed from the library's debug records; MATCH against the library), cut with tools\hktrim.py.
 // Game revision: island merges run before the loop, no ISLAND_MERGE case, hkThreadMemory::onRowFull takes the memory class.

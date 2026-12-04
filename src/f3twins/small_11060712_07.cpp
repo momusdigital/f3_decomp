@@ -151,6 +151,7 @@ struct A_00571380 { int a[5]; void FUN_004ddfc0(); };
 struct B_00571380 { void* vptr; };
 struct D_00571380 : A_00571380, B_00571380 { void FUN_00571380(); };
 // resets the secondary base (+0x14) to the base vftable, then runs the primary base cleanup (tail call)
+// Proposed name (inferred, high confidence): hkpPhantomListener::hkpPhantomListener
 void D_00571380::FUN_00571380()
 {
     B_00571380* p = this;
@@ -286,6 +287,7 @@ void* FUN_00ad1020();
 extern bool DAT_0116ebc8;
 extern DWORD DAT_0116ebd4;
 
+// Proposed name (inferred, high confidence): NiParticleSDM::Init
 void FUN_00aba820()
 {
     if (DAT_0116ebc8)

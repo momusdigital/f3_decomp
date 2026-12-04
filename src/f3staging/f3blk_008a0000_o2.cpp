@@ -542,6 +542,7 @@ void Table::FUN_008a8640()
 }   // namespace f3m_008a8640
 
 // @f3 0x008b4040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiTargetTreadTransfController::CreateClone
 extern char DAT_00e2d674;
 namespace f3m_008b4040 {
 namespace task1176 {
@@ -606,6 +607,7 @@ TreadInterpolator* TreadController::FUN_008b4040(unsigned int index)
 }   // namespace f3m_008b4040
 
 // @f3 0x008bb750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiFloatExtraDataController::SynchronizePoseInterpolator
 struct Class8bb750 {
     int unk00;
     const Class8bb750* parent;
@@ -663,6 +665,7 @@ void Owner8bb750::FUN_008bb750(Obj8bb750* object, int unused) {
 }
 
 // @f3 0x008b9700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPathInterpolator::CreateClone
 namespace f3m_008b9700 {
 struct Vec3_9700 { float x, y, z; };
 struct Vec4_9700 { float r, g, b, a; };
@@ -731,6 +734,7 @@ Obj_9700* Owner_9700::FUN_008b9700(int arg)
 }
 
 // @f3 0x008b05a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTransformController::SynchronizePoseInterpolator
 struct V3 { float x, y, z; };
 
 class ThreeByThreeMatrix
@@ -930,6 +934,7 @@ unsigned short Owner::FUN_008b4dc0() const
 }   // namespace f3m_008b4dc0
 
 // @f3 0x008be9e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAnimNote::~BSAnimNote
 extern int DAT_00e2e65c;
 namespace f3m_008be9e0 {
 struct ResetB_008be9e0 { int* vtable; void FUN_00825830(); void FUN_008be9e0(); };
@@ -937,6 +942,7 @@ void ResetB_008be9e0::FUN_008be9e0() { vtable = &DAT_00e2e65c; FUN_00825830(); }
 }   // namespace f3m_008be9e0
 
 // @f3 0x008b6c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiKeyBasedInterpolator::~NiKeyBasedInterpolator
 extern int FUN_00e2d9b4;
 namespace f3m_008b6c10 {
 namespace Dtor_008b6c10
@@ -957,6 +963,7 @@ void Owner::FUN_008b6c10()
 }   // namespace f3m_008b6c10
 
 // @f3 0x008bd140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBlendTreadTransfInterpolator::~BSBlendTreadTransfInterpolator
 extern int FUN_00e2e36c;
 namespace f3m_008bd140 {
 namespace Dtor_008bd140
@@ -985,6 +992,7 @@ unsigned short __cdecl FUN_008b7b50()
 }   // namespace f3m_008b7b50
 
 // @f3 0x008a9230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiControllerManager::NiControllerManager
 #include <string.h>
 #include <new>
 void* __cdecl NiMalloc(unsigned int size);

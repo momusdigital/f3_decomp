@@ -183,6 +183,7 @@ struct FUN_00d50c50
 };
 
 // @f3 0x009ddf00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGenericConstraintData::~hkpGenericConstraintData
 extern int FUN_00e803ac;
 extern int FUN_00dcc494;
 FUN_00d50c50::~FUN_00d50c50()

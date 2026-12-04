@@ -2143,6 +2143,7 @@ __forceinline BlockPoolHeap& fullHeap()
 
 // Iterates over all agent entries in the block pool, dispatches their destroy functions, then releases the blocks and resets the array.
 // @f3 0x00a2b5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgent1nMachine_Destroy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 
@@ -2306,6 +2307,7 @@ void __cdecl FUN_00d2cc70(void*, const void*, unsigned int);
 typedef unsigned char*(__cdecl* StreamTransform)(void*, unsigned char*, unsigned char*);
 // Walks records in the BlockPoolArray blocks, copies them into new 512-byte blocks, applies the callback to some record types, and replaces the array contents.
 // @f3 0x00a2afc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgent1nMachine_VisitAllAgents
 extern "C" void* (__stdcall* DAT_00fdf044)(unsigned long);
 
 struct ThreadStreamMemory : hkThreadMemoryF3

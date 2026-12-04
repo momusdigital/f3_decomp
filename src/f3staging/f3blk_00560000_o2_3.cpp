@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0056bf20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HavokError::message
 namespace f3m_0056bf20 {
 struct Flag56bf20 { char enabled; Flag56bf20(const Flag56bf20& other); };
 class Reporter56bf20 {
@@ -54,6 +55,7 @@ int Reporter56bf20::FUN_0056bf20(int level, int id, const char* message, const c
 }   // namespace f3m_0056bf20
 
 // @f3 0x00578350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Precipitation::CreateShaderGeometry
 namespace f3m_00578350 {
 // 0x00578350: builds the precipitation geometry (a tri shape with one quad or mesh copy per particle) from a
 // particle system: finds the emitter and its birth rate, copies or generates the vertices, places the copies in

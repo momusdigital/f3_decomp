@@ -149,6 +149,7 @@ static char* XfSelectRec(char* rec)
 }
 
 // @f3 0x00a90f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintChainUtil::addConstraintToBallSocketChain
 struct FUN_008d2970_cls
 {
     void FUN_008d2970(const __m128* m, const __m128* v);
@@ -332,6 +333,7 @@ int FUN_00e5ad40(KeyOwnerA* a, Tmp16* p, Tmp16* q);
 
 // Returns 1 if FUN_00e5ad40 is nonzero or no key matches; else matches a1's m_14/m_18 to a2's list ends, calls a3 helpers, updates a2 and returns 0.
 // @f3 0x00a91590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintChainUtil::addConstraintToChain
 struct S_00a91590_Vec;
 struct S_00a91590_Pair;
 

@@ -59,6 +59,7 @@ struct S_00a36490
     void* __thiscall FUN_00a36490(unsigned int);
 };
 // @fnv 0x00a36490
+// Proposed name (inferred, high confidence): NiBlendAccumTransformInterpolator::`scalar deleting destructor'
 void* __thiscall S_00a36490::FUN_00a36490(unsigned int flag)
 {
     FUN_00a39290(this);

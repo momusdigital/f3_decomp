@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00893d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FillLightConstantData
 #include <math.h>
 namespace Light00893d10 {
 struct NiPoint3 {float x,y,z;};

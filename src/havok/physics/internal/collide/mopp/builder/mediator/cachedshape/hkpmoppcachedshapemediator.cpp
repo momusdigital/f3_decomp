@@ -222,6 +222,7 @@ class FUN_00dd5cd0_cls
 
 // Iterates count items from m_pMgr starting at m, calling ComputeAxisRanges on each item whose v14() is nonzero, advancing m via v0c.
 // @f3 0x00a55900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppCachedShapeMediator::setSplittingPlaneDirections
 struct Item463 { unsigned int unk00,unk04,unk08; int kind; };
 void FUN_00dd5cd0_cls::ProcessItems(int first,int second) {
     __declspec(align(16)) int slots[127];

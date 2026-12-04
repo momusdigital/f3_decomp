@@ -101,6 +101,7 @@ struct StringBuf : public BufferOwner
 };
 // Formats fmt into the buffer with va_list args, growing capacity until the write fits, then null-terminates.
 // @f3 0x009236d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStringBuf::printf
 #include <stdarg.h>
 void __cdecl FUN_00901e90(void* self, int size, int flag);
 void __cdecl FUN_00901fb0(void* self, int a, int b, int size);

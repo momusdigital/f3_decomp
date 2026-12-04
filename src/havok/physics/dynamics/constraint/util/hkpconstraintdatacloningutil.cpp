@@ -89,6 +89,7 @@ inline Raw858* Allocate858(unsigned int uiSize)
 
 // Allocates a new object matching pkSource's type (7, 6 or 2), copies its payload and iValue, clones child pointers, and returns it or 0.
 // @f3 0x00a09500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintDataCloningUtil::cloneIfCanHaveMotors
 struct ObjectView858
 {
     virtual void u0();

@@ -769,6 +769,7 @@ __forceinline float fTargetUpperBound(float a, float b)
 
 // Recurses over arr's edges linked to the node, then for a non-static node limits its inertia diagonal entries and returns a clamped value; static nodes return 0.
 // @f3 0x009764b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 void __cdecl FUN_00901f10(void* p, int size);
@@ -1867,6 +1868,7 @@ struct Target
 
 // Returns 1 if a or b is not positive; otherwise sets three diagonal entries to a*b*a*DAT_010290c0, m_f00 to a^3*DAT_010cbf40 and m_f04 to b, and returns 0.
 // @f3 0x00971390 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeSphereVolumeMassProperties
 extern const double DAT_00dc8048,DAT_00e7c920;
 struct Layout469 {
     float mass,radius; unsigned int unk08,unk0c;
@@ -2500,6 +2502,7 @@ struct MassProperties
 
 // Fills result with the inertia tensor, zero center of mass, volume and mass for a box of given halfExtents and mass, returning 1 if mass is not positive.
 // @f3 0x00971440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeBoxVolumeMassProperties
 extern double FUN_00dd2798;
 
 int __cdecl FUN_00cebaf0(const V4& halfExtents, float mass, MassProperties& result)

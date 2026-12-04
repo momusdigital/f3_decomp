@@ -705,6 +705,7 @@ struct FUN_00cbb4e0
 extern float DAT_01016248, DAT_01017870, DAT_0101ffc0;
 // Initializes the hkpMouseSpringAction fields with default spring constants, zeroed vectors, and the action name.
 // @f3 0x008feb20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::CreateDisplayGeometry
 namespace f3m_008feb20 {
 // Makes a copy of this object (FUN_008fa0e0) and, when that worked, gives the copy a freshly made
 // attachment placed at this object's position, converted from physics units to world units.

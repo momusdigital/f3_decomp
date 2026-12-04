@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00978cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpAabbPhantom::calcContentStatistics
 extern const char DAT_00e7c964[];
 extern const char DAT_00e7c954[];
 class StatisticsCollector97 {
@@ -376,6 +377,7 @@ void Owner6::FUN_00969f20() {
 }   // namespace f3m_00969f20
 
 // @f3 0x0097f4f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::applyActions
 namespace f3m_0097f4f0 {
 struct Info13 {};
 struct Entity13 { virtual void a(); virtual void b(); virtual void c(); virtual void Process(Info13*); };
@@ -667,6 +669,7 @@ void O970f40::FUN_00970f40(V970f40* out) { out->x = out->y = out->z = out->w = 0
 }   // namespace f3m_00970f40
 
 // @f3 0x0097a800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPointToPathConstraintCinfo::hkPointToPathConstraintCinfo
 namespace f3m_0097a800 {
 namespace f3m_0097a800 { extern char DAT_00e7d138; }
 struct O0097a800 { void* vt; int a4, a8, ac, a10; O0097a800* FUN_0097a800(); };
@@ -736,6 +739,7 @@ O97a020* O97a020::FUN_0097a020(unsigned char v) { w6 = 1; vt = &f3m_0097a020::DA
 }   // namespace f3m_0097a020
 
 // @f3 0x0097dcc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListShape::`scalar deleting destructor'
 namespace f3m_0097dcc0 {
 namespace f3m_0097dcc0 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O0097dcc0 { char pad[4]; unsigned short w; void FUN_0097db70(); O0097dcc0* FUN_0097dcc0(unsigned int flags); };
@@ -743,6 +747,7 @@ O0097dcc0* O0097dcc0::FUN_0097dcc0(unsigned int flags) { FUN_0097db70(); if (fla
 }   // namespace f3m_0097dcc0
 
 // @f3 0x00963b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaSkeletonMapper::`scalar deleting destructor'
 namespace f3m_00963b70 {
 namespace f3m_00963b70 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O00963b70 { char pad[4]; unsigned short w; void FUN_00962a40(); O00963b70* FUN_00963b70(unsigned int flags); };
@@ -750,6 +755,7 @@ O00963b70* O00963b70::FUN_00963b70(unsigned int flags) { FUN_00962a40(); if (fla
 }   // namespace f3m_00963b70
 
 // @f3 0x00979270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpAabbPhantom::`scalar deleting destructor'
 namespace f3m_00979270 {
 namespace f3m_00979270 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O00979270 { char pad[4]; unsigned short w; void FUN_00979010(); O00979270* FUN_00979270(unsigned int flags); };
@@ -764,6 +770,7 @@ O00979f30* O00979f30::FUN_00979f30(unsigned int flags) { FUN_00979e90(); if (fla
 }   // namespace f3m_00979f30
 
 // @f3 0x0097a260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintInstance::`scalar deleting destructor'
 namespace f3m_0097a260 {
 namespace f3m_0097a260 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O0097a260 { char pad[4]; unsigned short w; void FUN_0097a090(); O0097a260* FUN_0097a260(unsigned int flags); };
@@ -779,6 +786,7 @@ FUN_0097db40::FUN_0097db40(int unused) { ac = 10; }
 }   // namespace f3m_0097db40
 
 // @f3 0x0097a5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkVelocityConstraintMotor::GetViewerStrings
 extern int DAT_011692cc;
 namespace f3m_0097a5c0 {
 void* __cdecl FUN_00847b50(int id);
@@ -803,6 +811,7 @@ void __stdcall FUN_0097a5c0(Arr97a5c0* arr)
 }   // namespace f3m_0097a5c0
 
 // @f3 0x0096bc60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterStateClimbing::`scalar deleting destructor'
 namespace f3m_0096bc60 {
 namespace f3m_0096bc60 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); extern char DAT_00dcc494; struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O0096bc60 { void* vt; unsigned short w; O0096bc60* FUN_0096bc60(unsigned int flags); };
@@ -904,6 +913,7 @@ void Object::FUN_0096ad10(NameArray* names) {
 }   // namespace f3m_0096ad10
 
 // @f3 0x0097a400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkPositionConstraintMotor::GetViewerStrings
 extern const char* DAT_011692c4;
 namespace f3m_0097a400 {
 namespace viewer_0097a400 {
@@ -934,6 +944,7 @@ void Object::FUN_0097a400(NameArray* names) {
 }   // namespace f3m_0097a400
 
 // @f3 0x0097a720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkSpringDamperConstraintMotor::GetViewerStrings
 extern const char* DAT_011692d4;
 namespace f3m_0097a720 {
 namespace viewer_0097a720 {
@@ -964,6 +975,7 @@ void Object::FUN_0097a720(NameArray* names) {
 }   // namespace f3m_0097a720
 
 // @f3 0x0097dcf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTransformShape::calcContentStatistics
 namespace f3m_0097dcf0 {
 namespace f3m_0097dcf0 { extern char DAT_00e7d224; extern char DAT_00e7d218; }
 struct O0097dcf0 { virtual void v0(); virtual void Slot1(void* a, int b, void* c); virtual void v2(); virtual void Slot3(void* a, int b, int c); virtual void v4(); virtual void v5(); virtual void Slot6(); };
@@ -972,6 +984,7 @@ void H0097dcf0::FUN_0097dcf0(O0097dcf0* o) { o->Slot1(&f3m_0097dcf0::DAT_00e7d22
 }   // namespace f3m_0097dcf0
 
 // @f3 0x0097dc10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeCollection::`scalar deleting destructor'
 namespace f3m_0097dc10 {
 namespace f3m_0097dc10 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); extern char DAT_00e35eec; extern char DAT_00dcc494; struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O97dc10 { void* vt0; unsigned short w; char pad[10]; void* vt10; O97dc10* FUN_0097dc10(unsigned int flags); };
@@ -986,6 +999,7 @@ void O978770::FUN_00978770(const V978770* p) { V978770* d = &v; d->a = p->a; d->
 }   // namespace f3m_00978770
 
 // @f3 0x0097a090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintInstance::~hkpConstraintInstance
 extern unsigned long DAT_010f3170;
 namespace f3m_0097a090 {
 namespace n97a090 {
@@ -1329,6 +1343,7 @@ Rec963ab0& Rec963ab0::FUN_00963ab0(const Rec963ab0& o)
 }   // namespace f3m_00963ab0
 
 // @f3 0x00962480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollInstance::~hkaRagdollInstance
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long index);
 namespace n962480 {
 extern unsigned long DAT_010f3170;
@@ -1481,6 +1496,7 @@ void Owner978bf0::FUN_00978bf0(void* item) {
 }
 
 // @f3 0x00979e40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBinaryAction::hkpBinaryAction
 namespace f3m_00979e40 {
 struct RefObj979e40 {
     virtual void vf00();
@@ -1801,6 +1817,7 @@ hkaSkeletonMapper::hkaSkeletonMapper(const MappingData& source) throw() { mappin
 }   // namespace f3m_00963a00
 
 // @f3 0x00979010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpAabbPhantom::~hkpAabbPhantom
 #include <windows.h>
 extern DWORD DAT_010f3170;
 namespace f3m_00979010 {
@@ -2365,6 +2382,7 @@ void __cdecl FUN_0097e840(int unused, void* object, Named840* named,
 }   // namespace f3m_0097e840
 
 // @f3 0x00970e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereShape::calcContentStatistics
 extern const char DAT_00e7c8c0[];
 namespace f3m_00970e00 {
 namespace task1527 {
@@ -2385,6 +2403,7 @@ void Sphere::FUN_00970e00(Collector* collector) {
 }   // namespace f3m_00970e00
 
 // @f3 0x0097a450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkVelocityConstraintMotor::bhkVelocityConstraintMotor
 extern const float DAT_00e7c190, DAT_00e19cbc, DAT_00de20b0;
 extern const void* DAT_00e7cf44[];
 namespace f3m_0097a450 {
@@ -2417,6 +2436,7 @@ FUN_0097a450::FUN_0097a450() {
 }   // namespace f3m_0097a450
 
 // @f3 0x00979ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBinaryAction::getEntities
 namespace f3m_00979ed0 {
 struct Arr97 {
     int* pBase;
@@ -2554,6 +2574,7 @@ Obj0096aa90* Obj0096aa90::FUN_0096aa90(unsigned int flags)
 }   // namespace f3m_0096aa90
 
 // @f3 0x00976b60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkArrayUtil::_reserveMore
 namespace f3m_00976b60 {
 class FUN_00976b60
 {
@@ -2874,6 +2895,7 @@ if (!object) return;
 }   // namespace f3m_0097edb0
 
 // @f3 0x00962190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollInstance::commonInit
 extern unsigned long DAT_010f3170;
 namespace f3m_00962190 {
 namespace n962190 {
@@ -2932,6 +2954,7 @@ void FUN_00962190_obj::FUN_00962190(const n962190::Array<n962190::Part*>& p, con
 }   // namespace f3m_00962190
 
 // @f3 0x009795b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiStream_ReadTransformColumns
 namespace f3m_009795b0 {
 namespace n9795b0 {
 struct Stream;
@@ -2964,6 +2987,7 @@ void __cdecl FUN_009795b0(n9795b0::Reader* r, n9795b0::QsTransform* t)
 }   // namespace f3m_009795b0
 
 // @f3 0x0096a7f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterPointCollector::bhkCharacterPointCollector
 namespace f3m_0096a7f0 {
 namespace n96a7f0 {
 struct hkpRootCdPoint
@@ -4138,6 +4162,7 @@ void FUN_00978250(const StepInfo& stepInfo, const Vec4& pos1, const Quat4& rot1,
 }   // namespace f3m_00978250
 
 // @f3 0x0096fbc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollideTriangleUtil::setupClosestPointTriangleCache
 #include <math.h>
 namespace f3m_0096fbc0 {
 
@@ -5728,6 +5753,7 @@ done:
 }   // namespace f3m_00975d50
 
 // @f3 0x0096b1c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterStateProjectile::Update
 extern float DAT_00e04660;
 extern float DAT_00e09708;
 namespace f3m_0096b1c0 {
@@ -6067,6 +6093,7 @@ hkBool964930 Matrix964930::FUN_00964930(const Src964930* s)
 }   // namespace f3m_00964930
 
 // @f3 0x00979060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpAabbPhantom::clone
 #include <new>
 namespace f3m_00979060 {
 namespace NativeClone979060 {
@@ -6863,6 +6890,7 @@ f3m_0097e450::Q3Bool f3m_0097e450::Q3Track::FUN_0097e450(Q3Other* o)
 }   // namespace f3m_0097e450
 
 // @f3 0x00962570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollInstance::clone
 extern unsigned long DAT_010f3170;
 namespace f3m_00962570 {
 namespace z962570 {
@@ -7047,6 +7075,7 @@ Result* Builder::FUN_00962570(void* arg)
 }   // namespace f3m_00962570
 
 // @f3 0x0097afd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListShape::getAabbImpl
 extern float DAT_01092a50;
 extern float DAT_01092a54;
 extern float DAT_01092a58;
@@ -7103,6 +7132,7 @@ void ListShape::FUN_0097afd0(const Transform& t, float tolerance, Aabb& out)
 }   // namespace f3m_0097afd0
 
 // @f3 0x0097e130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTransformShape::castRayWithCollectorImpl
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d25c[];
 extern const char DAT_00e32798[];
@@ -7218,6 +7248,7 @@ void TransformShape::FUN_0097e130(const RayInput& input, const CdBody& parent, v
 }   // namespace f3m_0097e130
 
 // @f3 0x0096a1d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TriggerCollector::ProcessContactEvents
 extern const float FUN_00de6e60;
 namespace f3m_0096a1d0 {
 namespace q96a1d0 {
@@ -12356,6 +12387,7 @@ void hkaRagdollInstance::FUN_00961550( const hkQsTransform* poseModelSpaceA, con
 }  // namespace f3m_00961550
 
 // @f3 0x0096b630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterStateInAir::Update
 extern float DAT_010f2e88;
 extern float FUN_00f79acc;
 namespace f3m_0096b630 {
@@ -14184,6 +14216,7 @@ void hkpInertiaTensorComputer::FUN_00972180(hkMatrix3& inertia, hkRotation& prin
 }   // namespace f3m_00972180
 
 // @f3 0x0096a3b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterPointCollector::addCdPoint
 #include <math.h>
 namespace f3m_0096a3b0 {
 
@@ -14537,6 +14570,7 @@ int C961be0::FUN_00961be0(W961be0* w, bool flag)
 }   // namespace f3m_00961be0
 
 // @f3 0x00961300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollInstance::setPoseModelSpace
 // 0x00961300: hkaRagdollInstance::setPoseModelSpace(const hkQsTransform* poseIn, const hkQsTransform& worldFromModel)
 // of Havok 5.5.0 (hkaRagdoll, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Puts the ragdoll into a pose given in model space: for every bone with a rigid body, the body's transform is

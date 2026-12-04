@@ -389,6 +389,7 @@ struct S00d54440_Obj
 
 // Returns -1 unless m_14->m_2C is 0 and m_34->v6(a, 0x100) is within 0..0x100; otherwise stores it in m_38 and returns 0x40.
 // @f3 0x009e1dd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppBvTreeShape::calcSizeForSpu
 struct Status427 {
     unsigned int unk00;
     unsigned int unk04;
@@ -993,6 +994,7 @@ struct S00d54720_MoppShape
 };
 // Wraps a FUN_00dd2ed0 call in two timer records, passing the MOPP data and info, the contained shape's container, a0, a body built from cdBody, and collector.
 // @f3 0x009e1fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppBvTreeShape::castRayWithCollectorImpl
 struct __declspec(align(16)) S00d54720_VmF3
 {
     void* unk00;

@@ -1157,6 +1157,7 @@ public:
 
 // Updates the phantom's AABB in the broad phase, dispatches collision pair changes, and marks the KD-tree dirty if the world owns one.
 // @f3 0x00989c00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantom::updateBroadPhase
 #include <windows.h>
 
 extern DWORD DAT_010f3170;

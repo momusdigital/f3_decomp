@@ -584,6 +584,7 @@ class NiNodeA7E
 };
 
 // @f3 0x00848ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBillboardNode::UpdateWorldBound
 void NiNodeA7E::FUN_00a7e630()
 {
     if (!m_usChildCount)
@@ -861,6 +862,7 @@ struct BoardObject
     void FUN_00a7de40(const BoardObject*);
 };
 // @f3 0x00848700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBillboardNode::RotateToCamera
 void BoardObject::FUN_00a7de40(const BoardObject* camera)
 {
     CompositionResult composition;

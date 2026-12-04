@@ -5124,6 +5124,7 @@ float GetMapMenuFloatSetting();
 float GetTileFloatOrDefault();
 void FUN_00403d30(void*, int, unsigned);
 // @f3 0x0061a210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::SaveGame
 #include <string.h>
 struct F3Setting_61a210
 {

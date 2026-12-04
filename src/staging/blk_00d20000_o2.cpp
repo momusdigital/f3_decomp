@@ -575,6 +575,7 @@ void __cdecl CreateAgentForBodyPair();
 
 // Registers three collision agent function tables with the dispatcher for type pairs (10,-1), (-1,10) and (10,10).
 // @f3 0x009b7bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppAgent::registerAgent
 void __cdecl FUN_009ba5e0();
 void __cdecl FUN_009b59a0();
 void __cdecl FUN_009b70d0();
@@ -1572,6 +1573,7 @@ extern unsigned short DAT_010cb7a8;
 
 // Removes the modifier of the given type from the instance's chain, updates internal child result and stats, then frees the modifier.
 // @f3 0x009a9400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldConstraintUtil::removeAndDeleteModifier
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 
@@ -1654,6 +1656,7 @@ struct FUN_00d21930 : Base {
 };
 // Constructs the object by forwarding a and b to the Base constructor and setting m_8 to 6.
 // @f3 0x0099e130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpFixedRigidMotion::hkpFixedRigidMotion
 extern int DAT_012698ec;
 FUN_00d21930::FUN_00d21930(int a, int b) : Base(a, b)
 {
@@ -2935,6 +2938,7 @@ public:
 
 // Creates an AgentB110 from pA's collision body shape when pA is type 2 and pB is type 0, otherwise returns null.
 // @f3 0x009ae850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkOrientHingedBodyAction::clone
 struct BodyB110ShapeRef {
     ShapeB110* const& getShape() const { return m_pCollisionShape; }
     ShapeB110* m_pCollisionShape;
@@ -4375,6 +4379,7 @@ __declspec(noinline) void __cdecl FUN_00d36bb0(CollisionAgentFunctionTable* f)
 
 // Fills a function table via FUN_00d36c30 and passes it to agent->FUN_00cfbbe0 with (9, -1), then refills via FUN_00d36bb0 and passes it with (-1, 9).
 // @f3 0x009bf1b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListAgent::registerAgent
 void __cdecl FUN_00d36c60(void* apAgent)
 {
     CollisionAgentFunctionTable funcs;
@@ -4395,6 +4400,7 @@ void __cdecl FUN_00d36c60(void* apAgent)
 }
 
 // @f3 0x009b7f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeAgent::defaultAgentCreate
 namespace f3m_009b7f40 {
 // 0x009b7f40: hkpBvTreeAgent::defaultAgentCreate of Havok 5.5.0 (hkpCollide, hkpBvTreeAgent.cpp): the agent for the
 // pair comes from the collision dispatcher's table (hkpCollisionDispatcher::getNewCollisionAgent and
@@ -4509,6 +4515,7 @@ hkpCollisionAgent* __cdecl hkpBvTreeAgent::FUN_009b7f40( const hkpCdBody& bodyA,
 }   // namespace f3m_009b7f40
 
 // @f3 0x009b7ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeAgent::warpTime
 namespace f3m_009b7ef0 {
 struct S009b7ef0_Target {
     virtual void v00();

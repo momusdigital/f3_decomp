@@ -1622,6 +1622,7 @@ struct S_00d42b50_Cls {
 };
 
 // @f3 0x009cd5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTransformAgent::processCollision
 void S_00d42b50_Cls::FUN_00d42b50(const S_00d42b50_CdBody& bodyA, const S_00d42b50_CdBody& bodyB, const S_00d42b50_Input& input, S_00d42b50_Output& output)
 {
     union Scratch {

@@ -11829,6 +11829,7 @@ class ScaleOwner
 };
 
 // @f3 0x008fe5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBodyCinfo::Scale
 struct __declspec(align(16)) ScaleVector { float x,y,z,w; __forceinline void Set(float value){x=y=z=w=value;} };
 void ScaleOwner::FUN_00c8cdf0(float scale)
 {

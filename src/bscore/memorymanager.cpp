@@ -120,6 +120,7 @@ void __cdecl Deallocate(void*);
 
 // If the pointer at offset 0x420 is non-null, deallocates it and clears the pointer and the count at offset 0x424.
 // @f3 0x00989ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFile::FreeDecompressedBuffer
 struct FUN_00473960_elem
 {
     virtual void vf00(int flags);

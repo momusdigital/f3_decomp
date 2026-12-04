@@ -507,6 +507,7 @@ void HingeQ::FUN_00a6c820(ConstraintQ* constraint, HandlerQ* handler, int tag)
 }
 
 // @f3 0x00a6ec10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Viewer::DrawHingeConstraintGeometry
 #include <math.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_00a6ec10 {
@@ -3569,6 +3570,7 @@ void hkpMultiRayShape::FUN_00a72e90( const hkTransform& localToWorld, hkReal tol
 }  // namespace f3m_00a72e90
 
 // @f3 0x00a73380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpReorientAction::applyAction
 // 0x00a73380: hkpReorientAction::applyAction(const hkStepInfo& stepInfo) of Havok 5.5.0 (hkpUtilities, compiled with
 // /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Turns the body back upright about its rotation axis: the angle between the body's up axis and the up axis
@@ -5169,6 +5171,7 @@ void hkpReorientAction::FUN_00a73380( const hkStepInfo& stepInfo )
 }  // namespace f3m_00a73380
 
 // @f3 0x00a694a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexRadiusBuilder::buildShapeDisplay
 // FUN_00a694a0 = the game's build of Havok 5.5.0 hkpConvexRadiusBuilder::buildShapeDisplay (hkpUtilities.lib,
 // hkpConvexRadiusBuilder.obj), written from the SDK library's debug records and the Havok 5.5.0 SDK headers
 // (preprocessed and cut by tools\hktrim.py; data members and virtual functions kept). The three file-static

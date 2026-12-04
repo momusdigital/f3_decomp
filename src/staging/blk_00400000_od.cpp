@@ -330,6 +330,7 @@ struct BaseExtraList
     BSExtraData* FUN_00418200();
 };
 // @f3 0x00401b10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSStringT<char>::~BSStringT<char>
 struct Layout_BSExtraList
 {
     BSExtraData* m_pExtra;

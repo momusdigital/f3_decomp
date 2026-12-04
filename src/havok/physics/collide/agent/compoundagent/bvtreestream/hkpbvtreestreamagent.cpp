@@ -1012,6 +1012,7 @@ struct SpawnedObject
 
 // Allocates and constructs a 0x40 or 0x38 byte object chosen by a3's Select(a1, a2, a3) when a4 is non-zero; with a4 zero it builds a 0x40 one and destructs it.
 // @f3 0x009b6cf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeStreamAgent::dispatchConvexListBvTree
 namespace f_009b6cf0 {
 struct Sel
 {
@@ -1336,6 +1337,7 @@ static __forceinline Obj64* Create64(void* second, void* first, StreamDispatchIn
 }
 // Creates an Obj56 or Obj64 stream object based on the selector's classification, or a default Obj64 when flags is zero.
 // @f3 0x009b6f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeStreamAgent::dispatchBvTreeConvexList
 struct SelectorB
 {
     virtual void Unknown0() = 0;

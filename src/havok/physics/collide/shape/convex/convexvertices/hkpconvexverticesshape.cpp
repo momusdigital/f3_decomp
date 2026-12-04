@@ -1332,6 +1332,7 @@ struct ConvexVerticesShape
 
 // Stores numVertices, copies vertexIn into m_kRotatedVertices padded to a multiple of four, and computes the AABB center and half-extents.
 // @f3 0x009e80c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexVerticesShape::copyVertexData
 __forceinline void ResizeLocal(Array<FourVectors>& array, int n) {
     int cap = array.m_iCapacityState & 0x3fffffff;
     if (cap < n) {

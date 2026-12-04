@@ -179,6 +179,7 @@ struct Owner390
     Constraint390* data;
 };
 // @f3 0x0095e4d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _accessConstraintPivotB
 // hkaRagdollUtils: returns the constraint data's pivot/transform block by
 // constraint type (FNV twin FUN_00ce9cf0). The project's Constraint390 has
 // GetType in the wrong vtable slot (0x20; the code calls +0x10), so the data is
@@ -333,6 +334,7 @@ static __declspec(noinline) Target* FUN_00ce9cf0(Obj* obj) throw()
 }
 
 // @f3 0x0095e690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): alignConstraintSpacesToChildren
 struct InnerX
 {
     virtual void unk0();

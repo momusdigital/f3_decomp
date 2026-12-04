@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00635750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::DoGamepad
 namespace f3m_00635750 {
 namespace task1716 {
 struct TileItem

@@ -12604,6 +12604,7 @@ struct SceneModeGuard
 };
 
 // @f3 0x008f2820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkUtilFunctions::ReplaceConstraints
 #include <math.h>
 
 struct TypeF3
@@ -13677,6 +13678,7 @@ struct BlendCollObj
 };
 
 // @f3 0x008f4030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendCollisionObject::SetMotionType
 struct F3RTTI
 {
     const char* m_pcName;
@@ -13973,6 +13975,7 @@ struct Shape892
     void FUN_00c892c0(int, int, int, Shape892*, int);
 };
 // @f3 0x008fb2e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): WeaponObject::Init
 struct PhysicsInfoView892 {
 unsigned int unk000;
 unsigned int unk004;
@@ -14404,6 +14407,7 @@ struct PairE610
 };
 
 // @f3 0x0090edb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWaterPhantomCallbackShape::phantomEnterEvent
 struct Vector416 { float x, y, z, w; };
 struct __declspec(align(16)) Event416 {
     Vector416 contactPosition;
@@ -14960,6 +14964,7 @@ inline WaterLeaveUserWorld* WaterLeaveGetUserWorld(WaterLeaveWorldObject* pkObje
 }
 
 // @f3 0x0090ee10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWaterPhantomCallbackShape::phantomLeaveEvent
 struct __declspec(align(16)) WLEvent_f3
 {
     int unk00;

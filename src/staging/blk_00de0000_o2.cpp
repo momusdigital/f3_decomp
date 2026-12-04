@@ -1720,6 +1720,7 @@ class FUN_00de3060
 
 // Initializes the object: sets m_06 to 1, points m_00 at DAT_010d8214, copies *src into m_08 and zeroes m_0c.
 // @fnv 0x00de3060
+// Proposed name (inferred, high confidence): hkpConvexRadiusBuilder::hkpConvexRadiusBuilder
 FUN_00de3060::FUN_00de3060(const unsigned int* src)
 {
     m_06 = 1;
@@ -13114,6 +13115,7 @@ int F3Twin_00a6abc0::F3_FUN_00a6abc0()
 }
 
 // @f3 0x00a66dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeDisplayBuilder::addObjectToDebugDisplay
 extern int DAT_010f3170;
 extern int DAT_010f323c;
 extern int DAT_00d9b080;

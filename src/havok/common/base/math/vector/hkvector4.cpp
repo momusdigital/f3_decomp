@@ -574,6 +574,7 @@ struct bhkCharacterController
 
 // Casts rays between transformed points, adjusts both z coordinates by advance, and returns true when a cast fraction is below 1.
 // @f3 0x008ec1a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::CheckInsideOfObject
 namespace native1955 {
 struct StateEntry {unsigned unknown;Geometry* geometry;};
 struct TransformView {Vec4 columns[4];};

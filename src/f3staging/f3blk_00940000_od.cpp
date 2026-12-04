@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00950780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCylinderShape::GetViewerStrings
 extern int DAT_01169240;
 extern const char DAT_00df71b0[];
 extern const char DAT_00e7b7cc[];
@@ -418,6 +419,7 @@ void hkQuaternion::FUN_0095b800(const hkVector4& from, const hkVector4& to)
 }   // namespace f3m_0095b800
 
 // @f3 0x0095e7a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollUtils::constructSkeletonForRagdoll
 #include <math.h>
 
 namespace f3m_0095e7a0 {

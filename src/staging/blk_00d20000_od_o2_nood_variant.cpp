@@ -1161,6 +1161,7 @@ void FUN_00d39150();
 void FUN_00d39390();
 
 // @f3 0x009c29f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCapsuleTriangleAgent3::registerAgent3
 void FUN_009c2530();
 void FUN_009c2240();
 void FUN_009c2190();

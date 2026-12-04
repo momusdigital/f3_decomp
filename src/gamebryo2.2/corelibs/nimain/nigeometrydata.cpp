@@ -638,6 +638,7 @@ struct FUN_00a66f90_cls : public NiGeometryData
 
 // Computes the total geometry data size from vertex, normal, color and texture buffers and adds the base size.
 // @f3 0x008312c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiGeometryData::GetBlockAllocationSize
 unsigned int FUN_00a66f90_cls::FUN_00a66f90()
 {
     unsigned int total;

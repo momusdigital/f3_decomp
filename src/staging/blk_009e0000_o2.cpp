@@ -278,6 +278,7 @@ struct FUN_009fdeb0_class
 };
 
 // @fnv 0x009fdeb0
+// Proposed name (inferred, high confidence): hkProcessContext::`scalar deleting destructor'
 int __thiscall FUN_009fdeb0_class::FUN_009fdeb0(int flag)
 {
     FUN_009fdc10(this);
@@ -584,6 +585,7 @@ struct FUN_009fdd70_class
 };
 // Initialises the object: constructs the embedded FUN_009fc890 sub-object with "Output", sets vtable and member pointers, and stores b and c.
 // @fnv 0x009fdd70
+// Proposed name (inferred, high confidence): CAsyncOutputPin::CAsyncOutputPin
 FUN_009fdd70_class::FUN_009fdd70_class(int a, int b, int c, int d)
 {
     ((FUN_009fc890_class*)((char*)this + 8))->FUN_009fc890(0, b, d, a, L"Output", 1);
@@ -790,6 +792,7 @@ struct FUN_009fcc20_class
     int __thiscall Initialize(int a, int b, int c);
 };
 // @fnv 0x009fcc20
+// Proposed name (inferred, high confidence): CMemAllocator::CMemAllocator
 int __thiscall FUN_009fcc20_class::Initialize(int a, int b, int c)
 {
     FUN_009fcb90(a, b, c, 1, 1);

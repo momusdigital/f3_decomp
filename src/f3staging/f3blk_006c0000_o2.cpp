@@ -240,6 +240,7 @@ int FUN_006cd6a0(FUN_00aff950_shell* stream, unsigned int* out, unsigned int typ
 }
 
 // @f3 0x006c0ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RadioConvTask::Run
 struct MemoryManager {
     void* Allocate(unsigned int sz);
     void Deallocate(void* p);
@@ -583,6 +584,7 @@ void Owner6db810::FUN_006db810(Rec6db810* rec, unsigned short size)
 }   // namespace f3m_006db810
 
 // @f3 0x006ccfb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Ctm845::GetFirstEntry
 namespace f3m_006ccfb0 {
 struct StandIn_006ccfb0 {
     bool FUN_00bea7b0(void* in, void** local);
@@ -879,6 +881,7 @@ void F3Owner6cbd80::FUN_006cbd80()
 }   // namespace f3m_006cbd80
 
 // @f3 0x006ce100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadFormIDMap::Load
 namespace FormMap0364 {
 struct SaveLoadFile;
 void __cdecl FUN_006cd5b0(SaveLoadFile*,unsigned int*,unsigned int);
@@ -998,6 +1001,7 @@ void Reader::FUN_006db890(Msg* msg, unsigned short len)
 }
 
 // @f3 0x006ccd20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructFormsInAllFilesMap::`scalar deleting destructor'
 namespace n6ccd20 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -1132,6 +1136,7 @@ void Map_00863bc0::FUN_006dac00(Item_00863bc0*& item, unsigned char& key, unsign
 }   // namespace f3m_006dac00
 
 // @f3 0x006cc470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructFormsInAllFilesMap::~BGSReconstructFormsInAllFilesMap
 namespace f3m_006cc470 {
 namespace f3_006cc470 {
 struct FUN_006ca7d0 { virtual ~FUN_006ca7d0(); unsigned int capacity; void* table; unsigned int count; };
@@ -1203,6 +1208,7 @@ unsigned short n6c7f30::MenuTopic::FUN_006c7f30()
 }
 
 // @f3 0x006cf060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::AddChangedFormID
 extern const char DAT_00e0e798[];
 namespace f3m_006cf060 {
 namespace Task0529 {
@@ -1327,6 +1333,7 @@ void __cdecl FUN_006d19b0(unsigned int start, unsigned int end)
 }   // namespace f3m_006d19b0
 
 // @f3 0x006d5dd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::GenerateSaveFileName
 #include <string.h>
 int __cdecl FUN_00403230(char* apBuffer, unsigned int auiSize, const char* apFormat, ...);
 namespace n6d5dd0 {
@@ -1472,6 +1479,7 @@ unsigned int FUN_006d32e0(unsigned int index)
 }
 
 // @f3 0x006c0f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RadioConvTask::GetDescription
 extern char DAT_00e0c948[];
 namespace f3m_006c0f50 {
 namespace SerializeCallbackA {
@@ -1915,6 +1923,7 @@ void __stdcall FUN_006d4340(char* text) {
 }   // namespace f3m_006d4340
 
 // @f3 0x006dd8d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SaveStats::SaveStats
 #include <string.h>
 namespace f3m_006dd8d0 {
 namespace Initd8d0 { struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; extern void* __cdecl FUN_0089e810(unsigned); extern int DAT_00e10130,DAT_00e105e4; struct Map { void* table; unsigned count; void* buckets; unsigned items; static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); } static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } Map() { table=&DAT_00e10130; count=37; items=0; buckets=FUN_0089e810(148); memset(buckets,0,count*4); table=&DAT_00e105e4; } };
@@ -2381,6 +2390,7 @@ void Owner::FUN_006dd190() {
 }
 
 // @f3 0x006cd500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadChangesMap::BGSSaveLoadChangesMap
 namespace f3m_006cd500 {
 namespace SmallHashInit {
 extern int DAT_00e0e454;extern int DAT_00e0e494;void* FUN_0089e810(unsigned);void* FUN_00c00610(void*,int,unsigned);
@@ -2612,6 +2622,7 @@ void __cdecl FUN_006d2370(File* file,unsigned int count){
 }   // namespace f3m_006d2370
 
 // @f3 0x006d4510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::GetPlayTimeString
 namespace f3m_006d4510 {
 namespace Time4510 { extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); struct Actor {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;int unk3d0;int unk3d4;int unk3d8;int unk3dc;int unk3e0;int unk3e4;int unk3e8;int unk3ec;int unk3f0;int unk3f4;int unk3f8;int unk3fc;int unk400;int unk404;int unk408;int unk40c;int unk410;int unk414;int unk418;int unk41c;int unk420;int unk424;int unk428;int unk42c;int unk430;int unk434;int unk438;int unk43c;int unk440;int unk444;int unk448;int unk44c;int unk450;int unk454;int unk458;int unk45c;int unk460;int unk464;int unk468;int unk46c;int unk470;int unk474;int unk478;int unk47c;int unk480;int unk484;int unk488;int unk48c;int unk490;int unk494;int unk498;int unk49c;int unk4a0;int unk4a4;int unk4a8;int unk4ac;int unk4b0;int unk4b4;int unk4b8;int unk4bc;int unk4c0;int unk4c4;int unk4c8;int unk4cc;int unk4d0;int unk4d4;int unk4d8;int unk4dc;int unk4e0;int unk4e4;int unk4e8;int unk4ec;int unk4f0;int unk4f4;int unk4f8;int unk4fc;int unk500;int unk504;int unk508;int unk50c;int unk510;int unk514;int unk518;int unk51c;int unk520;int unk524;int unk528;int unk52c;int unk530;int unk534;int unk538;int unk53c;int unk540;int unk544;int unk548;int unk54c;int unk550;int unk554;int unk558;int unk55c;int unk560;int unk564;int unk568;int unk56c;int unk570;int unk574;int unk578;int unk57c;int unk580;int unk584;int unk588;int unk58c;int unk590;int unk594;int unk598;int unk59c;int unk5a0;int unk5a4;int unk5a8;int unk5ac;int unk5b0;int unk5b4;int unk5b8;int unk5bc;int unk5c0;int unk5c4;int unk5c8;int unk5cc;int unk5d0;int unk5d4;int unk5d8;int unk5dc;int unk5e0;int unk5e4;int unk5e8;int unk5ec;int unk5f0;int unk5f4;int unk5f8;int unk5fc;int unk600;int unk604;int unk608;int unk60c;int unk610;int unk614;int unk618;int unk61c;int unk620;int unk624;int unk628;int unk62c;int unk630;int unk634;int unk638;int unk63c;int unk640;int unk644;int unk648;int unk64c;int unk650;int unk654;int unk658;int unk65c;int unk660;int unk664;int unk668;int unk66c;int unk670;int unk674;int unk678;int unk67c;int unk680;int unk684;int unk688;int unk68c;int unk690;int unk694;int unk698;int unk69c;int unk6a0;int unk6a4;int unk6a8;int unk6ac;int unk6b0;int unk6b4;int unk6b8;int unk6bc;int unk6c0;int unk6c4;int unk6c8;int unk6cc;int unk6d0;int unk6d4; unsigned lastTick; unsigned elapsed; }; extern Actor* DAT_0107a104; extern const char DAT_00e0f180[],DAT_00e0f170[]; extern int __cdecl FUN_00403230(char*,unsigned,const char*,...);
 void __stdcall FUN_006d4510(char* buffer,bool wide) { Actor* actor=DAT_0107a104; actor->elapsed+=GetTickCount()-actor->lastTick; actor->lastTick=GetTickCount(); unsigned remaining=actor->elapsed; unsigned hours=remaining/3600000; remaining-=hours*3600000; unsigned minutes=remaining/60000; remaining-=minutes*60000; unsigned seconds=remaining/1000; if(wide) FUN_00403230(buffer,260,DAT_00e0f180,hours,minutes,seconds); else FUN_00403230(buffer,260,DAT_00e0f170,hours,minutes,seconds); } }
@@ -2719,6 +2730,7 @@ bool __cdecl FUN_006c0d10(bool value) { if(DAT_010791ce) return false; if(value)
 }   // namespace f3m_006c0d10
 
 // @f3 0x006d4030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::GetFullFileName
 extern char DAT_00e0828c[];
 namespace f3m_006d4030 {
 namespace SaveFileExtension {
@@ -2732,6 +2744,7 @@ void Owner::FUN_006d4030(const char* source,char* destination){FUN_00c007fc(dest
 }   // namespace f3m_006d4030
 
 // @f3 0x006cb160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructCellsMap::BGSReconstructCellsMap
 namespace f3m_006cb160 {
 struct FUN_006cb160_Obj {
     unsigned int unk00;
@@ -3228,6 +3241,7 @@ namespace Delete6ce7 {struct Object;struct Table{int unk00,unk04,unk08,unk0c;voi
 }   // namespace f3m_006ce730
 
 // @f3 0x006d6a10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSCellNumericIDArrayMap::BGSCellNumericIDArrayMap
 #include <string.h>
 namespace f3m_006d6a10 {
 namespace InitMap{extern void*DAT_00e0f434[];extern void*DAT_00e0f608[];void*__cdecl FUN_0089e810(unsigned);struct Map{void**table;unsigned bucketCount;void**buckets;unsigned size;void BaseInit(){table=DAT_00e0f434;bucketCount=37;size=0;buckets=(void**)FUN_0089e810(bucketCount*sizeof(void*));memset(buckets,0,bucketCount*sizeof(void*));}Map*FUN_006d6a10();};Map*Map::FUN_006d6a10(){BaseInit();table=DAT_00e0f608;return this;}}
@@ -3890,6 +3904,7 @@ Obj6cda90* __cdecl FUN_006cda90(int a1, int a2, int a3)
 }
 
 // @f3 0x006d40c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::LoadGameHeader
 extern void* DAT_00f62c88;
 namespace f3m_006d40c0 {
 extern "C" int __cdecl sprintf_s(char* apDest, unsigned int auiSize, const char* apFormat, ...);
@@ -4412,6 +4427,7 @@ int __cdecl FUN_006d6e20(FUN_006d6e20_Obj* first, FUN_006d6e20_Obj* second)
 }   // namespace f3m_006d6e20
 
 // @f3 0x006d24a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadHistory_Destroy
 namespace f3m_006d24a0 {
 void __cdecl FUN_006d2410(int a, int b, int c);
 
@@ -4437,6 +4453,7 @@ int __cdecl FUN_006c4450(int index) {
 }   // namespace f3m_006c4450
 
 // @f3 0x006c9510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GetChangeFlagName
 namespace f3m_006c9510 {
 static __forceinline bool IsActorReferenceType1549(int type)
 {
@@ -4838,6 +4855,7 @@ void QArraye290::FUN_006ce290() {
 }
 
 // @f3 0x006dce80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::SaveFinalData
 namespace f3m_006dce80 {
 struct QStream6dce;
 typedef unsigned int (*QWriteFn6dce)(QStream6dce*, const void*, unsigned int, unsigned int*, unsigned int);
@@ -4882,6 +4900,7 @@ void QOwner6dce::FUN_006dce80(QStream6dce* s) {
 }
 
 // @f3 0x006caba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructCellBlocksMap::~BGSReconstructCellBlocksMap
 namespace f3m_006caba0 {
 namespace f3m_006caba0 {
 struct QValue { virtual ~QValue(); };
@@ -4979,6 +4998,7 @@ int QB::FUN_006c7e40() {
 }   // namespace f3m_006c7e40
 
 // @f3 0x006d2af0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadHeader::LoadHeaderScreenshot
 namespace q96b {
 
 extern const char* DAT_00e207a8;
@@ -5325,6 +5345,7 @@ bool Map::FUN_006dade0(void* key,bool force){Entry* found=Find(key);if(found){if
 }   // namespace f3m_006dade0
 
 // @f3 0x006d3040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CellInitialData::Initialize
 #pragma pack(push,1)
 #pragma pack(pop)
 namespace f3m_006d3040 {
@@ -5657,6 +5678,7 @@ void Obj6ce::FUN_006ce5e0(Item6ce* item, int value, int flags) {
 }   // namespace f3m_006ce5e0
 
 // @f3 0x006cbc50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSOffsetDataArray::BGSOffsetDataArray
 namespace N6CBC50 {
 struct Heap6cb { int FUN_0086bcb0(); };
 extern Heap6cb DAT_01090a78;
@@ -6043,6 +6065,7 @@ void Owner287::FUN_006d6190(){FUN_0061b850(DAT_00f650f4,0,"Interface\\Icons\\Mes
 }   // namespace f3m_006d6190
 
 // @f3 0x006d6da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadFormInfo::SetFormType
 struct FormTypeEntry6d6da0 {
     const char* name;
     int unk04;
@@ -6260,6 +6283,7 @@ bool Chip8F6D0::FUN_006ca440(unsigned int mask)
 }   // namespace f3m_006ca440
 
 // @f3 0x006ce000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadFormIDMap::Save
 namespace f3m_006ce000 {
 namespace F3_6ce000 {
 struct Context { bool FUN_0043be40(unsigned); }; extern Context* DAT_0106cdcc;
@@ -6589,6 +6613,7 @@ bool Map64::FUN_006ce810(Key64 key, int* value)
 }   // namespace f3m_006ce810
 
 // @f3 0x006ca230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMapBase<Actor *,__int64>::GetAt
 namespace f3m_006ca230 {
 namespace f3_0632 {
 typedef unsigned __int64 Value;
@@ -6673,6 +6698,7 @@ FUN_006e1970 Owner::FUN_006cd030(unsigned int key) {
 }   // namespace f3m_006cd030
 
 // @f3 0x006c1670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RadioConvTask::`scalar deleting destructor'
 extern unsigned char DAT_00e0c914;
 namespace f3m_006c1670 {
 namespace task0657 {
@@ -6721,6 +6747,7 @@ int __thiscall Owner6cf0b0::FUN_006cf0b0(int value)
 }   // namespace f3m_006cf0b0
 
 // @f3 0x006ce380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::LoadPluginList
 namespace task1122 {
 void* __cdecl FUN_00c00610(void*,int,unsigned);
 int __cdecl _stricmp(const char*,const char*);
@@ -6832,6 +6859,7 @@ int FUN_006d3b60(Reader* file,int type,void* initial) {
 }
 
 // @f3 0x006dd070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::SavePluginList
 #include <string.h>
 namespace task6dd070 {
 struct Stream {
@@ -7619,6 +7647,7 @@ void DialogueResponseList::FUN_006c73c0()
 }   // namespace f3m_006c73c0
 
 // @f3 0x006d80e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DumpTextAndOpen
 namespace f3m_006d80e0 {
 extern void* __cdecl FUN_0089e810(unsigned int);
 extern void __cdecl FUN_00c00610(void*, int, int);
@@ -8404,6 +8433,7 @@ FUN_006dda40::FUN_006dda40():unk04(0),map08(0),map0c(0),unk14(0),unk18(0),unk1c(
 }   // namespace f3m_006dda40
 
 // @f3 0x006d11a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::FormReconstructionMap
 extern __declspec(thread) char g_tls6d11a0[];
 namespace f3m_006d11a0 {
 
@@ -8596,6 +8626,7 @@ BGSReconstructCellBlocksMap::BGSReconstructCellBlocksMap(bool flag)
 }   // namespace f3m_006cb570
 
 // @f3 0x006db790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::CreateBuffer
 extern __declspec(thread) int g_tls6db790[];
 struct HeapCtx6db790 {
     int saved;
@@ -9335,6 +9366,7 @@ void __cdecl FUN_006d13c0(Engine* engine){int value=DAT_0106cdcc->value;engine->
 }   // namespace f3m_006d13c0
 
 // @f3 0x006cba50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructFormsInFileMap::BGSReconstructFormsInFileMap
 namespace f3m_006cba50 {
 namespace Q6cba {extern char DAT_00e0e038;extern char DAT_00e0e260;void* __cdecl FUN_0089e810(unsigned);void __cdecl FUN_00c00610(void*,int,unsigned);struct Owner {const void* table;unsigned count;void* data;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;Owner* FUN_006cba50();};
 Owner* Owner::FUN_006cba50(){table=&DAT_00e0e038;count=0x25;unk0c=0;data=FUN_0089e810(0x94);unsigned bytes=count;bytes+=bytes;bytes+=bytes;FUN_00c00610(data,0,bytes);unk10=0;unk14=0;unk18=0;table=&DAT_00e0e260;return this;} }
@@ -9590,6 +9622,7 @@ Owner::~Owner()
 }   // namespace f3m_006dcb60
 
 // @f3 0x006dd570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::SaveNumericIDArrays
 namespace f3m_006dd570 {
 struct Stream570 {
     int unk00;
@@ -9649,6 +9682,7 @@ void Owner570::FUN_006dd570(Stream570* stream) {
 }   // namespace f3m_006dd570
 
 // @f3 0x006c4480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImpactMixer::InitFootsteps
 namespace Footsteps1674 {
 struct Impact;
 struct Handler { Impact* FUN_0043bcc0(const char*); };
@@ -9851,6 +9885,7 @@ unsigned __int64 __thiscall FUN_006c0ac0_Owner::FUN_006c0ac0(unsigned __int64* o
 }   // namespace f3m_006c0ac0
 
 // @f3 0x006caae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructCellSubBlocksMap::~BGSReconstructCellSubBlocksMap
 namespace f3m_006caae0 {
 namespace mapae0 {
 struct Value;
@@ -9927,6 +9962,7 @@ void FUN_006db460_Class::FUN_006db460(const void* param2, unsigned param3) {
 }   // namespace f3m_006db460
 
 // @f3 0x006c0b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CBSAStream::CBSAStream
 namespace f3m_006c0b30 {
 namespace task1740 {
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
@@ -10113,6 +10149,7 @@ int __cdecl FUN_006c0cf0(int param_1)
 }   // namespace f3m_006c0cf0
 
 // @f3 0x006dacd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ChangesMap::RemoveAllChanges
 namespace f3m_006dacd0 {
 struct Position6dac;
 struct Value6dac { int unk00; void* data; ~Value6dac(); static void operator delete(void*); };
@@ -10467,6 +10504,7 @@ void Map::FUN_006ca2d0(Form* form, int id, int arg)
 }   // namespace f3m_006ca2d0
 
 // @f3 0x006cc3d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructFormsInAllFilesMap::BGSReconstructFormsInAllFilesMap
 namespace f3m_006cc3d0 {
 void* NiMalloc(unsigned int size);
 extern "C" void* __cdecl memset(void*, int, unsigned int);
@@ -10669,6 +10707,7 @@ void __cdecl FUN_006d4bf0()
 }
 
 // @f3 0x006d2100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGlobalData::LoadGlobalData
 extern void* DAT_0108c988;
 extern const char DAT_00e0ecb0[];
 namespace f3m_006d2100 {
@@ -10854,6 +10893,7 @@ void Map::FUN_006d6b70(int key, int value)
 }
 
 // @f3 0x006d5750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::LoadGame
 // Stand-in declarations for FUN_006d5750 (save/load manager flow).
 
 struct ObjC {
@@ -11712,6 +11752,7 @@ void __cdecl FUN_006d2910(n6d2910::File* f, n6d2910::Header* h)
 }
 
 // @f3 0x006d63b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadReferencesMap::LoadChangedReference
 namespace f3m_006d63b0 {
 extern const char DAT_00e0f540[];
 extern const char DAT_00e0f4d8[];
@@ -11792,6 +11833,7 @@ void __stdcall FUN_006d63b0(unsigned int id, Target6d63b0* target)
 }   // namespace f3m_006d63b0
 
 // @f3 0x006da780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SaveNameParser::ParseSaveName
 extern const char* DAT_00f65058;
 namespace f3m_006da780 {
 extern "C" unsigned __cdecl strlen(const char*);
@@ -11912,6 +11954,7 @@ void __stdcall FUN_006d5d20(char* out) {
 }
 
 // @f3 0x006c5e20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImpactMixer::PlayWeaponBlock
 namespace f3m_006c5e20 {
 
 extern const char DAT_00db3438[];
@@ -12250,6 +12293,7 @@ void __cdecl FUN_006c13c0(Save* s)
 }
 
 // @f3 0x006df2a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::SaveGlobalData
 namespace S6df {
 class NiBinaryStream
 {
@@ -12443,6 +12487,7 @@ void SaveGame::FUN_006df2a0(NiBinaryStream* stream)
 }
 
 // @f3 0x006cf4b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::CheckInitialData
 namespace N6cf4b0 {
 struct Point3 { float x, y, z; };
 extern Point3 DAT_0108ec68;
@@ -13172,6 +13217,7 @@ void BGSSaveLoadGame::FUN_006ce8a0(NiFile6ce* file)
 }   // namespace f3m_006ce8a0
 
 // @f3 0x006dd260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::AddCreatedBaseObject
 namespace n6dd260 {
 void __cdecl FUN_00887da0(const char* fmt, ...);
 struct DataHandler { bool FUN_0043be40(unsigned int formID); };
@@ -13738,6 +13784,7 @@ BGSReconstructCellsMap::~BGSReconstructCellsMap()
 }   // namespace f3m_006caa20
 
 // @f3 0x006dcf30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::DeleteForm
 namespace q6dcf30 {
 void __cdecl FUN_00887da0(const char* fmt, ...);
 struct Heap { void FUN_0086ba60(void* p); };
@@ -14717,6 +14764,7 @@ void __cdecl FUN_006c3450(n6c3450::Form* ref, void* a)
 }
 
 // @f3 0x006d7010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadStatsMap::~BGSSaveLoadStatsMap
 namespace w6d7010 {
 struct Heap { void FUN_0086ba60(void* memory); };
 extern Heap DAT_01090a78;
@@ -14930,6 +14978,7 @@ void __cdecl FUN_006c3820()
 }
 
 // @f3 0x006d85d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::BuildChangesString
 extern "C" int __cdecl sprintf_s(char* apDest, unsigned int auiSize, const char* apFormat, ...);
 extern "C" int __cdecl strcat_s(char* apDest, unsigned int auiSize, const char* apSrc);
 extern "C" int __cdecl strcpy_s(char* apDest, unsigned int auiSize, const char* apSrc);
@@ -16405,6 +16454,7 @@ bool SaveLoadManager68::FUN_006d5ee0(const char* acFileName, int mode, bool remo
 }
 
 // @f3 0x006de180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::GenerateSaveGameFileName
 namespace f3m_006de180 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 struct Heap80 { void Free(void* p); };
@@ -16589,6 +16639,7 @@ void SaveNamer80::FUN_006de180(char* output)
 }
 
 // @f3 0x006c2180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FalloutRadio::UpdateStation
 namespace f3m_006c2180 {
 
 extern "C" __declspec(dllimport) void __stdcall fnv_EnterCriticalSection(void* section);
@@ -17396,6 +17447,7 @@ if (L.value > L.maxValue) L.maxValue = L.value;}}
 }   // namespace f3m_006df7b0
 
 // @f3 0x006d5230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::CopySaveGames
 #include <string.h>
 namespace f3m_006d5230 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
@@ -17704,6 +17756,7 @@ void ThisCls::FUN_006d5230(int unused)
 }  // namespace f3m_006d5230
 
 // @f3 0x006cc5d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructFormsInFileMap::ReconstructForms
 #include <stdlib.h>
 #include <string.h>
 
@@ -18565,6 +18618,7 @@ void Owner::FUN_006cbe40(Cell* cell, unsigned arg2, unsigned arg3)
 }
 
 // @f3 0x006d3bf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadInitialData::LoadInitialData
 namespace task3049 {
 struct Flags { unsigned int bits; bool HasUpdate() const { return ((bits >> 2) & 1) != 0; } };
 struct Vec3 {float x,y,z;};
@@ -19688,6 +19742,7 @@ void Owner::FUN_006d7e00()
 }
 
 // @f3 0x006c1a30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FalloutRadio::PipboyUpdate
 extern "C" void _ReadWriteBarrier();
 extern const char DAT_00e0c9c0[];
 extern const char DAT_00e0c984[];
@@ -20078,6 +20133,7 @@ advance:
 }
 
 // @f3 0x006df8d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::SaveHeader
 namespace f3m_006df8d0 {
 
 extern "C" __declspec(dllimport) void __stdcall GetSystemTime(void* time);
@@ -22780,6 +22836,7 @@ void EntryManager::FUN_006c1310(int unused)
 }
 
 // @f3 0x006dc5d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InteriorCellNewReferencesMap::~InteriorCellNewReferencesMap
 namespace NS6dc5d0 {
 struct Heap {
     void FUN_0086ba60(void* p);
@@ -22919,6 +22976,7 @@ void __cdecl FUN_006d4b20() {
 }
 
 // @f3 0x006cc4e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructFormsInAllFilesMap::AddForm
 namespace f3_006cc4e0 {
 
 struct TESFile;
@@ -23019,6 +23077,7 @@ void BGSReconstructFormsInAllFilesMap::FUN_006cc4e0(TESForm* apForm, unsigned in
 }
 
 // @f3 0x006c9260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuTopicManager::Initialize
 namespace S006c9260 {
 struct Heap {
     void* FUN_0086b930(unsigned int size);
@@ -23253,6 +23312,7 @@ void __cdecl FUN_006cd7b0(char* buffer, unsigned int value)
 }   // namespace f3m_006cd7b0
 
 // @f3 0x006deff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::SaveGlobals
 #include <string.h>
 
 namespace Globals6deff0 {
@@ -23374,6 +23434,7 @@ void SaveGame::FUN_006deff0(NiBinaryStream* stream)
 }
 
 // @f3 0x006cf930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::HandleUnrevertibleChanges
 namespace Revert6cf930 {
 struct FormTypeEntry {
     const char* name;
@@ -23812,6 +23873,7 @@ void __cdecl FUN_006d24d0(SaveFile68* fileArg) {
 }
 
 // @f3 0x006cebf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::UnloadForm
 namespace f3m_006cebf0 {
 // BGSSaveLoadGame::UnloadForm: save an unloading form's changes into its unloaded-form buffer.
 
@@ -24168,6 +24230,7 @@ int FUN_006da660(File660* a, File660* b)
 }   // namespace f3m_006da660
 
 // @f3 0x006dc990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SaveStats::AddExtraStat
 extern __declspec(thread) unsigned char g_tlsBlock6dc990[0x29C];
 namespace f3m_006dc990 {
 class TlsGuard6dc990 {
@@ -24891,6 +24954,7 @@ bool __cdecl FUN_006d1280(unsigned int type, Buffer446* buffer)
 }
 
 // @f3 0x006cfaf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::BGSSaveLoadGame
 #include <string.h>
 
 namespace f3m_006cfaf0 {
@@ -25064,6 +25128,7 @@ FUN_006cfaf0::FUN_006cfaf0() : unk04(0), actors(37)
 }
 
 // @f3 0x006d0200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::CleanupExpiredData
 #include <intrin.h>
 struct TLS6d0200 {
     unsigned int unk000;
@@ -25740,6 +25805,7 @@ void SaveLoadGame::FUN_006d0200()
 }
 
 // @f3 0x006d08a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::LoadGame
 #include <string.h>
 
 namespace n6d08a0 {
@@ -26263,6 +26329,7 @@ bool SaveMgr::FUN_006d08a0(ObjC* fileObject, bool restoreMode)
 }
 
 // @f3 0x006d1090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::LoadForm
 #include <string.h>
 namespace w6d1090 {
 struct TD { unsigned int unk000,unk004,unk008,unk00c,unk010,unk014,unk018,unk01c,unk020,unk024,unk028,unk02c,unk030,unk034,unk038,unk03c,unk040,unk044,unk048,unk04c,unk050,unk054,unk058,unk05c,unk060,unk064,unk068,unk06c,unk070,unk074,unk078,unk07c,unk080,unk084,unk088,unk08c,unk090,unk094,unk098,unk09c,unk0a0,unk0a4,unk0a8,unk0ac,unk0b0,unk0b4,unk0b8,unk0bc,unk0c0,unk0c4,unk0c8,unk0cc,unk0d0,unk0d4,unk0d8,unk0dc,unk0e0,unk0e4,unk0e8,unk0ec,unk0f0,unk0f4,unk0f8,unk0fc,unk100,unk104,unk108,unk10c,unk110,unk114,unk118,unk11c,unk120,unk124,unk128,unk12c,unk130,unk134,unk138,unk13c,unk140,unk144,unk148,unk14c,unk150,unk154,unk158,unk15c,unk160,unk164,unk168,unk16c,unk170,unk174,unk178,unk17c,unk180,unk184,unk188,unk18c,unk190,unk194,unk198,unk19c,unk1a0,unk1a4,unk1a8,unk1ac,unk1b0,unk1b4,unk1b8,unk1bc,unk1c0,unk1c4,unk1c8,unk1cc,unk1d0,unk1d4,unk1d8,unk1dc,unk1e0,unk1e4,unk1e8,unk1ec,unk1f0,unk1f4,unk1f8,unk1fc,unk200,unk204,unk208,unk20c,unk210,unk214,unk218,unk21c,unk220,unk224,unk228,unk22c,unk230,unk234,unk238,unk23c,unk240,unk244,unk248,unk24c,unk250,unk254,unk258,unk25c,unk260,unk264,unk268,unk26c,unk270,unk274,unk278; unsigned int flags; };
@@ -26416,6 +26483,7 @@ void Self::FUN_006d1090(Form* form)
 }
 
 // @f3 0x006df130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::SaveInitialData
 #include <string.h>
 namespace Match6df130 {
 struct RuntimeTypeInfo;
@@ -26522,6 +26590,7 @@ void Owner::FUN_006df130(Form* form,unsigned int flags)
 }
 
 // @f3 0x006cde40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadFile::Write
 namespace f3m_006cde40 {
 struct clm_354b17acfc9c47c0a8f0_Stream {
     int unk00;
@@ -26892,6 +26961,7 @@ FUN_006c87d0::FUN_006c87d0(Quest* aQuest, Topic* aTopic, TopicInfo* aInfo, Speak
 }
 
 // @f3 0x006dd2e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::SaveCreatedBaseObjects
 extern const char DAT_00f46078, DAT_00f460fc, DAT_00f46090, DAT_00f46a4c;
 extern void* DAT_0106dd20;
 extern unsigned int DAT_0106dd24;
@@ -27039,6 +27109,7 @@ void S6df::SaveGame::FUN_006dd2e0(S6df::NiBinaryStream* stream)
 }
 
 // @f3 0x006dbd30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::LoadHeader
 namespace f3m_006dbd30 {
 struct HeaderStream;
 typedef int (__cdecl* StreamReadFn)(HeaderStream* stream, void* buffer, unsigned int size, int* status, int flag);
@@ -27201,6 +27272,7 @@ int f3m_006dbd30::SaveHeaderState::FUN_006dbd30(HeaderStream* stream, bool fullL
 }
 
 // @f3 0x006c3dd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FalloutRadio::UpdateStations
 namespace R6c3dd0 {
 
 struct Heap { void FUN_0086ba60(void* p); };
@@ -27657,6 +27729,7 @@ void __cdecl FUN_006c35e0(Context* context)
 }
 
 // @f3 0x006dfdf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::SaveGame
 #include <string.h>
 
 namespace f3m_006dfdf0 {
@@ -28911,6 +28984,7 @@ rescue:
 }  // namespace f3m_006c3210
 
 // @f3 0x006dc6b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellNewReferencesMap::~ExteriorCellNewReferencesMap
 namespace f3m_006dc6b0 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -29381,6 +29455,7 @@ void R6dae50::ReportOwner::FUN_006dae50(const char* filename) {
 }
 
 // @f3 0x006db9b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::ReadSaveGameDataOLD
 #include <string.h>
 namespace S006db9b0_ns {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -29651,6 +29726,7 @@ S006db9b0_RefObject* S006db9b0_Loader::FUN_006db9b0(S006db9b0_Stream* stream, un
 }
 
 // @f3 0x006c4ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImpactMixer::PlayCollisionSound
 namespace f3m_006c4ed0 {
 
 extern __declspec(thread) unsigned char g_tlsBlock6c4ed0[0x29C];
@@ -29972,6 +30048,7 @@ bool Owner6d3190::FUN_006d3190(void** out1, void** out2)
 }   // namespace f3m_006d3190
 
 // @f3 0x006d36e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadInitialData::SaveInitialData
 #include <string.h>
 namespace f3m_006d36e0 {
 namespace N6d36e0 {
@@ -31163,6 +31240,7 @@ void f3m_006dfdf0::TESSaveLoadGame::FUN_006de4e0()
 }
 
 // @f3 0x006c53a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImpactMixer::PlayFootstep
 #include <math.h>
 namespace Foot3087b {
 struct Point6c {float x,y,z;Point6c& operator-=(const Point6c&p){x-=p.x;y-=p.y;z-=p.z;return *this;}float Length()const{float square=x*x+y*y+z*z;return (float)sqrt(square);}};
@@ -32166,6 +32244,7 @@ void* Target::FUN_006cfa50(unsigned int flags) {
 }   // namespace f3m_006cfa50
 
 // @f3 0x006c45f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImpactMixer::GetSoundForType
 struct ImpactSoundSetting
 {
     float* FUN_00401eb0();

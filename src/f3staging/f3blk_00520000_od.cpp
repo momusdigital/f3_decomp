@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0053a480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_RemoveItem_Execute
 #include <math.h>
 class TESForm;
 class TESObjectREFR;

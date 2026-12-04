@@ -67,6 +67,7 @@ struct NiLODNode : public NiSwitchNode
 };
 // Calls FUN_00a99470, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a99670
+// Proposed name (inferred, high confidence): NiLODNode::`scalar deleting destructor'
 NiLODNode* __thiscall NiLODNode::FUN_00a99670(unsigned int flags)
 {
     FUN_00a99470();

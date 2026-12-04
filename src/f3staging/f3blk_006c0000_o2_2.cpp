@@ -11,6 +11,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006d4190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::GetVersionInfo
 extern const char DAT_00e0f130[],DAT_00e0f100[],DAT_00e08284[];
 namespace f3m_006d4190 {
 
@@ -282,6 +283,7 @@ void Mgr::FUN_006d5bf0()
 }   // namespace f3m_006d5bf0
 
 // @f3 0x006c09c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CBSAStream::~CBSAStream
 #include <windows.h>
 namespace f3m_006c09c0 {
 namespace N6C09C0 {

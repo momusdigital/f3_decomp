@@ -144,6 +144,7 @@ extern "C" double __cdecl sqrt(double);
 // ---------------------------------------------------------------------------
 
 // @f3 0x009c9910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereSphereAgent::processCollision
 #include <windows.h>
 #include <math.h>
 struct Vec_9c9910 { __declspec(align(16)) float x; float y,z,w;

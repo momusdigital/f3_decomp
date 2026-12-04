@@ -986,6 +986,7 @@ class ParticlesLoadView : public NiGeometryData
 
 // Reads particle-related values and flags from the stream, allocates arrays, and fills several arrays with defaults depending on version.
 // @f3 0x0085ac70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiParticlesData::LoadBinary
 void __cdecl FUN_00c00610(void* p, int val, unsigned int n);
 
 struct AllocStandIn

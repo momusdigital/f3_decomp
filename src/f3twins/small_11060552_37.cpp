@@ -376,6 +376,7 @@ char __stdcall FUN_00aeade0(P_00b47cc0*);
 struct TB_00b47cc0 { void* FUN_00826590(int); };
 struct TC_00b47cc0 { void FUN_0058d000(void*); };
 
+// Proposed name (inferred, high confidence): ProbeAndApply
 __declspec(noinline) char __stdcall FUN_00b47cc0(P_00b47cc0* p)
 {
     char c = FUN_00aeade0(p);

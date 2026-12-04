@@ -62,6 +62,7 @@ struct Simplex
     void FUN_00da98f0();
 };
 // @f3 0x00a30ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGsk::reduceDimensionExtended
 extern const signed char DAT_00e7c778[];
 extern const float DAT_00de6e60;
 extern void __cdecl FUN_0096f780(const Vector*,const Vector*,const Vector*,const Vector*,SegmentClosestResult*);
@@ -240,6 +241,7 @@ struct Collision_workspace
 };
 
 // @f3 0x00a345e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGsk::getClosestPoint
 int FUN_00dabca0(Collision_ctx* self, Collision_in* in, Collision_vector* out, Collision_vector* out2)
 {
     struct Collision_shape_view

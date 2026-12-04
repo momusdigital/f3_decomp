@@ -574,6 +574,7 @@ struct FUN_00d440f0 : CollisionAgentS
 
 // Reserves space for the shapes in bodyA's container and appends a key/agent pair for each shape accepted by the filter.
 // @f3 0x009d1db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeCollectionAgent::hkpShapeCollectionAgent
 // FO3 0x009d1db0 (FNV 0x00d440f0): FO3's build of this ctor reads the shape
 // container from shape vtable slot 5, the filter from input+8 and the predictive
 // flag from input+0x10, grows the array through a 3-arg helper, and iterates by count.
@@ -1005,6 +1006,7 @@ class ShapeCollectionAgentA
 
 // Iterates shape keys in bodyA's container, creating or updating collision agents for enabled pairs and removing agents for disabled ones.
 // @f3 0x009d1be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeCollectionAgent::updateShapeCollectionFilter
 struct HkShapeX
 {
     virtual void v00();
@@ -1217,6 +1219,7 @@ struct Agent : hkpShapeCollectionAgent
 
 // Records profiler markers, queries holder's Queryable for each pair, and dispatches results to each handler with the given arguments.
 // @f3 0x009d1750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeCollectionAgent::linearCast
 struct Source_w137
 {
     virtual void v00();
@@ -1698,6 +1701,7 @@ struct S_00d43dc0_CollisionInput
 
 // Iterates shapes in bodyA's container, calls the dispatcher's penetration query for each enabled shape, and stops early if the collector requests it.
 // @f3 0x009d1aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeCollectionAgent::staticGetPenetrations
 struct S_00d43dc0_ShapeFix
 {
     virtual void v00();
@@ -1998,6 +2002,7 @@ struct CollectionProcessAgent : hkpShapeCollectionAgent
 
 // Records a TtShapeCollection profiler tick, calls v14 on each shape, dispatches results via v18, then records an Et profiler tick.
 // @f3 0x009d1460 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeCollectionAgent::processCollision
 struct CollectionShapeF3
 {
     virtual void v00(void);

@@ -45,6 +45,7 @@ struct FUN_00d4c220_s
 };
 
 // @fnv 0x00d4c220
+// Proposed name (inferred, high confidence): hkpPhysicsData::hkpPhysicsData
 FUN_00d4c220_s::FUN_00d4c220_s()
 {
     m_06 = 1;

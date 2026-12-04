@@ -741,6 +741,7 @@ struct COMViewer : HandlerOwner, COMViewerPart
 
 // For each body whose motion.FUN_00c86430() is nonzero, draws red, green and blue lines from its position along its three axes through the display handler.
 // @f3 0x009f65f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBodyCentreOfMassViewer::postSimulationCallback
 namespace f3_center_axes {
 struct __declspec(align(16)) AxisPoint {
     float lane[4];

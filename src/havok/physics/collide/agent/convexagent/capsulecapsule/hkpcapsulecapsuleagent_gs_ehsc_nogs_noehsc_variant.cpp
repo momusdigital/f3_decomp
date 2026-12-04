@@ -492,6 +492,7 @@ struct Agent : FUN_00d3b3d0_Class
 };
 
 // @f3 0x009c57b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleCapsuleAgent::processCollision
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7f134[], DAT_00e32798[];
 namespace f3m_009c57b0 {

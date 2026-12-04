@@ -134,6 +134,7 @@ struct MorphViewer : NiGeomMorpherController
     void FUN_00a3b700(StrArr*);
 };
 // @f3 0x008b56f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiGeomMorpherController::GetViewerStrings
 extern char* DAT_01091f78;
 extern NiRTTI DAT_010926a8, DAT_01091f90;
 

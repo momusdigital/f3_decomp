@@ -37,6 +37,7 @@ void __cdecl FUN_006477e0(float value)
 }   // namespace f3m_006477e0
 
 // @f3 0x00654e20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LevelUpMenu::DoGamepad
 namespace f3m_00654e20 {
 namespace Task1394 {
 struct LevelGamepadTile

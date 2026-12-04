@@ -46,6 +46,7 @@ void __cdecl FUN_00c04d8d(int value) {
 }   // namespace f3m_00c04d8d
 
 // @f3 0x00c09aa7 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::bad_exception::~bad_exception
 namespace f3m_00c09aa7 {
 namespace f3_00c09aa7 {
 struct Base {
@@ -102,6 +103,7 @@ extern "C" void* __cdecl FUN_00c01d61(void* p) {
 }   // namespace f3m_00c01d61
 
 // @f3 0x00c01b49 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::bad_cast::~bad_cast
 extern const void* DAT_00eaab34;
 namespace f3m_00c01b49 {
 namespace f3_00c01b49 {
@@ -129,6 +131,7 @@ extern "C" void __cdecl FUN_00c07ab0() {
 }   // namespace f3m_00c07ab0
 
 // @f3 0x00c01bb5 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::bad_typeid::~bad_typeid
 extern const void* DAT_00eaab40;
 namespace f3m_00c01bb5 {
 namespace f3_00c01bb5 {
@@ -259,6 +262,7 @@ extern "C" int __cdecl FUN_00c1be1e(void)
 }   // namespace f3m_00c1be1e
 
 // @f3 0x00c0019b (community match, verified in this file)
+// Proposed name (inferred, high confidence): type_info::~type_info
 extern "C" char DAT_00eaaa7c;
 namespace f3m_00c0019b {
 namespace f3m_00c0019b {

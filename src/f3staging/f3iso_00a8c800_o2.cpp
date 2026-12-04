@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a8c800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkFindNextChildByName
 namespace f3m_00a8c800 {
 namespace Sa8c800_ {
 

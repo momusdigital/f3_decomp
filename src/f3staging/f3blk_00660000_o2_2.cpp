@@ -246,6 +246,7 @@ Obj* FUN_00660dc0_cls::FUN_00660dc0(int code)
 }   // namespace f3m_00660dc0
 
 // @f3 0x00674aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SleepWaitMenu::Create
 namespace f3m_00674aa0 {
 
 

@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008d8150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::~bhkWorld
 struct S8d8150_FreeList
 {
     void* m_head;

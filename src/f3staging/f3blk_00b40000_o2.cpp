@@ -82,6 +82,7 @@ bool __stdcall FUN_00b57630(Owner381* owner) {
 }
 
 // @f3 0x00b54b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HairShader::CreateShader
 extern void* DAT_0116f2f8;
 namespace f3m_00b54b30 {
 struct FUN_00b54940;
@@ -177,6 +178,7 @@ void* FUN_00b53190()
 }   // namespace f3m_00b53190
 
 // @f3 0x00b51b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SPShader::SetupShaderPass
 extern int DAT_0116efd4;
 namespace f3m_00b51b90 {
 // FUN_00b51b90 stand-in: switch on global, shared tail via goto
@@ -328,6 +330,7 @@ void FUN_00b51b90_cls::FUN_00b51b90(UnkReq* p)
 }   // namespace f3m_00b51b90
 
 // @f3 0x00b48bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VolumetricFogShader::LoadStagesAndPasses
 extern bool DAT_01067b4e;
 namespace f3m_00b48bd0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -813,6 +816,7 @@ FUN_00b43df0::FUN_00b43df0()
 }
 
 // @f3 0x00b5c2c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShaderSelector::BSShaderProperty_AddPass_AmbDiffTex
 namespace f3m_00b5c2c0 {
 namespace f3_00b5c2c0 {
 struct NiGeometry;
@@ -1792,6 +1796,7 @@ void PixelLoader::FUN_00b50e50()
 }   // namespace f3m_00b50e50
 
 // @f3 0x00b51fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SkinShader::LoadVertexShaders
 extern const char DAT_00db3438;
 extern const char DAT_00dfa7c4;
 extern const char DAT_00dfa800;
@@ -2178,6 +2183,7 @@ void ShaderManager::FUN_00b51fe0()
 }   // namespace f3m_00b51fe0
 
 // @f3 0x00b4fde0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParallaxShader::CreateParallaxShaders
 #include <string.h>
 extern int DAT_0116efb0;
 namespace f3m_00b4fde0 {
@@ -2428,6 +2434,7 @@ void ParallaxShader::FUN_00b4fde0()
 }   // namespace f3m_00b4fde0
 
 // @f3 0x00b529b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SkinShader::LoadPixelShaders
 extern const char DAT_00e95c44;
 extern const char DAT_00e95884;
 extern const char DAT_00db3438;
@@ -2877,6 +2884,7 @@ int ShaderTarget::FUN_00b5e380(NiGeometry* geometry, ShadowSceneLight* light0, S
 }   // namespace f3m_00b5e380
 
 // @f3 0x00b5ed10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShaderTwoLightSelector::SelectTwoLightPass
 namespace f3m_00b5ed10 {
 namespace fo3_b5ed10 {
 struct NiGeometry; struct ShadowSceneLight;
@@ -3216,6 +3224,7 @@ int ShaderSelector::FUN_00b5b760(NiGeometry* geom, ShadowSceneLight* light, unsi
 }   // namespace f3m_00b5b760
 
 // @f3 0x00b53bb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HairShader::LoadVertexShaders
 namespace f3_0214 {
 struct RefObject
 {
@@ -3873,6 +3882,7 @@ done:
 }   // namespace f3m_00b5e7e0
 
 // @f3 0x00b5f7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShaderPassBuilder::BSShaderProperty_AddPass_ADTS2
 namespace f3m_00b5f7e0 {
 namespace task0217 {
 struct NiGeometry;
@@ -5199,6 +5209,7 @@ int Shader9840::FUN_00b5ba60(NiGeometry* geometry, ShadowSceneLight* light, unsi
 }   // namespace f3m_00b5ba60
 
 // @f3 0x00b47b50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HairShaderProperty::GetViewerStrings
 namespace fo3_b47b50 {
 struct StrArray
 {
@@ -5621,6 +5632,7 @@ FUN_00b42d20::FUN_00b42d20(CountedRef* apSource)
 }
 
 // @f3 0x00b42a40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoltShader::LoadShaders
 namespace f3m_00b42a40 {
 namespace fo3_b42a40 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -6120,6 +6132,7 @@ FUN_00b5b090::FUN_00b5b090(int iArg)
 }   // namespace f3m_00b5b090
 
 // @f3 0x00b54160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HairShader::LoadStagesAndPasses
 extern int DAT_01172d08;
 extern int DAT_01172d04;
 extern int DAT_01172124;
@@ -6294,6 +6307,7 @@ bool FUN_00b54160_class::FUN_00b54160()
 }   // namespace f3m_00b54160
 
 // @f3 0x00b472a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HairShaderProperty::HairShaderProperty
 namespace fo3_b472a0 {
 extern "C" void _ReadWriteBarrier();
 
@@ -6439,6 +6453,7 @@ FUN_00b472a0::FUN_00b472a0()
 }
 
 // @f3 0x00b47d60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BeamShader::LoadShaders
 namespace f3m_00b47d60 {
 namespace f3_0255 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -6693,6 +6708,7 @@ FUN_00b46120::~FUN_00b46120()
 }
 
 // @f3 0x00b48860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VolumetricFogShader::LoadPixelShaders
 extern bool DAT_01067b4e;
 namespace f3m_00b48860 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -7034,6 +7050,7 @@ int Shader244::FUN_00b5fe80(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneL
 }   // namespace f3m_00b5fe80
 
 // @f3 0x00b5a420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSCubeMapCamera::RenderGeomForLight
 extern void* DAT_0116f2f8;
 namespace f3m_00b5a420 {
 struct Renderer_bd7620;
@@ -7950,6 +7967,7 @@ FUN_00b562b0::~FUN_00b562b0()
 }   // namespace f3m_00b562b0
 
 // @f3 0x00b5d5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddSelfIllumAlphaPass
 namespace fnv_00bdb380 {
 struct Key
 {
@@ -8863,6 +8881,7 @@ FUN_00b57b30* FUN_00b57dc0()
 }   // namespace f3m_00b57dc0
 
 // @f3 0x00b563c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpeedTreeFrondShader::LoadStagesAndPasses
 namespace f3m_00b563c0 {
 namespace fo3_b563c0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -9042,6 +9061,7 @@ void FUN_00bd2d50_class::FUN_00b563c0()
 }   // namespace f3m_00b563c0
 
 // @f3 0x00b50d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParallaxShader::CreateShader
 namespace f3_0271 {
 void* __cdecl FUN_0089eb90(unsigned int);
 struct RendererStub;
@@ -9381,6 +9401,7 @@ int Shader_00bd9bc0::FUN_00b5bde0(NiGeometry* geom, unsigned short* count, unsig
 }   // namespace f3m_00b5bde0
 
 // @f3 0x00b48730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VolumetricFogShader::LoadVertexShaders
 extern bool DAT_01067b4e;
 namespace f3m_00b48730 {
 // Adapted recovery:9328 with FO3 helper bindings.
@@ -10594,6 +10615,7 @@ ShaderResources::~ShaderResources()
 }
 
 // @f3 0x00b564e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpeedTreeFrondShader::CreateShader
 namespace f3_0262 {
 void* __cdecl FUN_0089eb90(unsigned int);
 struct TLSData
@@ -13166,6 +13188,7 @@ fo3_b472a0::FUN_00b472a0* FUN_00b47aa0_owner::FUN_00b47aa0(int arg)
 }   // namespace f3m_00b47aa0
 
 // @f3 0x00b42bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoltShader::GetMaxSegments
 extern int DAT_0116efb0;
 extern unsigned int DAT_01177cd0;
 namespace f3m_00b42bd0 {
@@ -13498,6 +13521,7 @@ void __stdcall FUN_00b4c3b0(Arg* arg) {
 }
 
 // @f3 0x00b4eaf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ApplyBoneMatrixShaderConstants
 namespace DispatchB4eaf0 {
 struct First {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;void* data;};
 struct Second {int unk00;void* data;int unk08,unk0c,unk10,unk14,unk18,unk1c;unsigned short count;};
@@ -13612,6 +13636,7 @@ int Object::FUN_00b4eaf0(void* a,First* first,Second* second,void* d,void* e,voi
 }
 
 // @f3 0x00b5bbe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SingleLightPassSelector::BSShaderProperty_AddPass_SpecularAmbientDirPoint
 namespace f3m_00b5bbe0 {
 namespace f3m_00b5bbe0 {
 struct NiGeometry;
@@ -13750,6 +13775,7 @@ int Holder::FUN_00b5bce0(void* geom, unsigned short* counter, unsigned char flag
 }   // namespace f3m_00b5bce0
 
 // @f3 0x00b5bf20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddTextureEffectPass_1x
 namespace f3m_00b5bf20 {
 struct NiGeometry;
 struct ShadowSceneLight;
@@ -13818,6 +13844,7 @@ ShaderPassEntry* Shader_00b5bf20::FUN_00b5bf20(NiGeometry* geom, unsigned short*
 }   // namespace f3m_00b5bf20
 
 // @f3 0x00b5b2b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSCubeMapCamera::Click
 namespace f3m_00b5b2b0 {
 namespace f3m_00b5b2b0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -14297,6 +14324,7 @@ FUN_00b50a20::FUN_00b50a20(Ref_b50a20* a) : FUN_00afc480(a, 0, 0, 0)
 }   // namespace f3m_00b50a20
 
 // @f3 0x00b42c00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoltShader::GetSegmentIndices
 namespace Table411 {
 struct Heap { void* FUN_0086b930(unsigned int); };
 extern Heap DAT_01090a78;
@@ -14887,6 +14915,7 @@ void FUN_00b40790_cls::FUN_00b40790(int aiShaderIndex) {
 }
 
 // @f3 0x00b41c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Lighting30Shader::CreateConstantMaps
 struct S00b41c10_RefObject {
     virtual ~S00b41c10_RefObject();
     virtual void DeleteThis();
@@ -15132,6 +15161,7 @@ void S00b41c10_SkinShader::FUN_00b41c10()
 }
 
 // @f3 0x00b415f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Lighting30Shader::SetupGeometryConstants
 #include <string.h>
 namespace ShaderB415F0 {
 struct Point3 {
@@ -16575,6 +16605,7 @@ void Shader::FUN_00b415f0(Args* args)
 }
 
 // @f3 0x00b4a480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FogShader::SetFogMode
 namespace nb4a480 {
 struct Switch { unsigned int unk00, unk04; unsigned char b; };
 struct V3 { float x, y, z; };

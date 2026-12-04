@@ -257,6 +257,7 @@ void Credits::FUN_0063c810() {
 }
 
 // @f3 0x006242f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::DisplayCurrentPickRef
 #include <stdarg.h>
 #include <string.h>
 extern int* DAT_0107a104;

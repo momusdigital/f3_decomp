@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00509780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSImpactDataSet::GetImpactMaterialType
 namespace f3m_00509780 {
 unsigned __cdecl FUN_00509780(unsigned type) {unsigned result=4;switch(type) {
 case 0:case 10:case 19:result=0;break;

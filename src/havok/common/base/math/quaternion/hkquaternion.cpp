@@ -50,6 +50,7 @@ struct FUN_00cb24c0_cls
 
 // Checks whether the squared length is within 0.001 of 1.0, ANDs that with the existing flag, and stores the result.
 // @f3 0x00924140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkQuaternion::isOk
 struct FUN_008d27a0_cls
 {
     void FUN_008d27a0(unsigned char* flag);
@@ -144,6 +145,7 @@ struct S00cb2550_Quat
 
 // Converts a rotation matrix to a quaternion and stores the quaternion in self->q.
 // @f3 0x009241c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): quaternionFromRotatation
 #include <math.h>
 
 static __declspec(noinline) void FUN_00cb2550(S00cb2550_Quat* apQuat, const S00cb2550_Rot& arRot)

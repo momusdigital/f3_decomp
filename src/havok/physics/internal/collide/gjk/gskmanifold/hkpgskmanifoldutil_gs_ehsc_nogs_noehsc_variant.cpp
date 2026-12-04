@@ -583,6 +583,7 @@ struct S_00dae220_Set
 };
 
 // @f3 0x00a38060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkGskManifold_garbageCollect
 #include <intrin.h>
 
 void __fastcall FUN_00dae220(int unused, S_00dae220_Set* set)
@@ -704,6 +705,7 @@ static inline S_00dad4d0_Entry& ContactEntry(ContactManifold* set, unsigned inde
 static void __fastcall FUN_00dae220(int, ContactManifold* set);
 
 // @f3 0x00a3a420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkGskManifold_addPoint
 static __declspec(noinline) void __fastcall FUN_00a38060(int, ContactManifold* set)
 
 

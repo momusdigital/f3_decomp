@@ -29,6 +29,7 @@ Entry::Entry() {}
 }   // namespace f3m_00551b90
 
 // @f3 0x0054ab80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::SetActorValue
 namespace f3m_0054ab80 {
 namespace f3m_0054ab80 {
 struct Stats30 {

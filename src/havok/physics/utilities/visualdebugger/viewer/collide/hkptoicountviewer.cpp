@@ -702,6 +702,7 @@ struct FUN_00d67da0_cls
 
 // Walks m_kStorage entries with a key other than -1, calls FUN_00c9c670 on each key with the address of m_i30, then calls m_kStorage.clear().
 // @f3 0x009b03a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpToiCountViewer::reset
 namespace f3m_009b03a0 {
 struct MapBool {
     char value;

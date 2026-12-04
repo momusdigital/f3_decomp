@@ -660,6 +660,7 @@ struct FUN_00aa24d0
 };
 
 // @fnv 0x00aa24d0
+// Proposed name (inferred, high confidence): NiSearchPath::NiSearchPath
 FUN_00aa24d0::FUN_00aa24d0()
 {
     unk00 = DAT_010a2554;

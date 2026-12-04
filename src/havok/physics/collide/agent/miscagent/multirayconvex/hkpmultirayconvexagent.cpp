@@ -235,6 +235,7 @@ class FUN_00d376b0 : public D376B0Filter
 
 // Constructs a filter from a shape reference, sizing an index array to the shape's child count and filling it with 0xffff.
 // @f3 0x009bffd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiRayConvexAgent::hkpMultiRayConvexAgent
 void __cdecl FUN_00901e90(void* apArray, int aiCapacity, int aiElementSize);
 FUN_00d376b0::FUN_00d376b0(const D376B0ShapeRef& shape, void* pUnused, void* unused1, void* userData)
     : D376B0Filter(userData)

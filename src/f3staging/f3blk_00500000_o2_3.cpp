@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00510ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetKnockedStateConditionFunction
 extern char DAT_00f4e9f4; extern char DAT_00f50b30;
 extern const char DAT_00dd2694[];
 namespace f3m_00510ec0 {

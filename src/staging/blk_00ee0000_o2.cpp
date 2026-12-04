@@ -14,6 +14,7 @@ struct FUN_00ee88b0
 };
 
 // @fnv 0x00ee88b0
+// Proposed name (inferred, high confidence): NiFloatInterpController::NiFloatInterpController
 FUN_00ee88b0::FUN_00ee88b0()
 {
     _Call_a5d3a0();
@@ -641,6 +642,7 @@ struct FUN_00eea580 : FixedStringBase
     virtual void Release();
 };
 // @fnv 0x00eea580
+// Proposed name (inferred, high confidence): NiMaterialResource::NiMaterialResource
 FUN_00eea580::FUN_00eea580()
 {
     m_sState = 1;

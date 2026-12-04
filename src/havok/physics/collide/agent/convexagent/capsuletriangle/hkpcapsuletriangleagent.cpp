@@ -732,6 +732,7 @@ struct CapsuleTriangleAgent {
 
 // Transforms capsule and triangle vertices into world space, tests for intersection, and reports a hit to the collector if found.
 // @f3 0x009c3990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleTriangleAgent::getPenetrations
 namespace f3m_009c3990 {
 struct FloatPair {
     float x, y;

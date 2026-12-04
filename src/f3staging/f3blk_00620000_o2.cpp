@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0063e9a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialogMenu::Create
 struct DialogSpeaker;
 struct DialogMenu;
 struct Point { float x,y,z; Point FUN_004229a0(const Point&); float FUN_00432bd0(); };
@@ -1341,6 +1342,7 @@ Tile* __cdecl FUN_0063e9a0(DialogSpeaker* speaker,int state,DialogSpeaker* targe
 }
 
 // @f3 0x0062a910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuConsole::ScrollBy
 extern int DAT_01075d2c;
 class BoundedCounter {
 public:
@@ -1468,6 +1470,7 @@ void FUN_00631ea0::Refresh() {
 }
 
 // @f3 0x006359f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::SetDisplayString
 extern unsigned int DAT_01075f64,DAT_01075f60,DAT_01075f74;
 extern const char DAT_00dc0ccc[],DAT_00e04bb0[];
 int __cdecl FUN_00403230(char*,unsigned int,const char*,...);
@@ -1491,6 +1494,7 @@ void Owner485::FUN_006359f0(Tile485* tile) {
 }
 
 // @f3 0x0063ff10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HackingMenu::GetCharHit
 struct Tile491 {double FUN_00becfb0();double FUN_00becf40(unsigned int);};
 struct Game491 {
     unsigned int unk0,unk4,unk8,unkc,unk10,unk14,unk18,unk1c;
@@ -1656,6 +1660,7 @@ void Updater6253::FUN_006253c0()
 }
 
 // @f3 0x0063c350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CreditsMenu::CreateImage
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 
 struct Vec3 {
@@ -1874,6 +1879,7 @@ void FUN_006335a0(BarterTile* tile, Entry* entry)
 }
 
 // @f3 0x0063d2d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialogMenu::DoGamepad
 namespace f3m_0063d2d0 {
 bool __cdecl FUN_0061c490(int menuId);
 struct Tile63d2d0 { bool FUN_00becf80(int id); };
@@ -1955,6 +1961,7 @@ done:
 }
 
 // @f3 0x0063a1f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<ItemChange *>::Filter
 #include <string.h>
 extern const char* DAT_0106cb94;
 extern const char* DAT_00f63624;
@@ -2288,6 +2295,7 @@ void __cdecl FUN_006333f0(int iUnused, InventoryEntryData* pkItem)
 }
 
 // @f3 0x00630cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SPECIALBookMenu::~SPECIALBookMenu
 namespace f3m_00630cb0 {
 struct Base60 {
     virtual ~Base60();
@@ -2563,6 +2571,7 @@ tail:
 }
 
 // @f3 0x0062d290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum MiscStatManager::MiscStatID>::UpdateHighlightBoxPos
 extern unsigned int DAT_01075df4;
 extern unsigned int DAT_01075df0;
 extern unsigned int DAT_01075dec;
@@ -3392,6 +3401,7 @@ Value6380* Menu6380::FUN_006380f0(void* data, void* extra, void* where, const ch
 }
 
 // @f3 0x0062aa60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuConsole::SetVisible
 struct Gate_x { bool FUN_006f37d0(); };
 struct Bfb_x { void FUN_00bfb050(const char*, float, float, int, int, float, int, int); void FUN_00bfa260(); };
 Bfb_x* __cdecl FUN_00bfb7c0(int);
@@ -3438,6 +3448,7 @@ void Panel_x::FUN_0062aa60(signed char flag)
 }
 
 // @f3 0x0062a950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuConsole::RefreshLines
 extern int DAT_01075d2c;
 extern int DAT_01075d58;
 namespace f3m_0062a950 {
@@ -3481,6 +3492,7 @@ void ScrollList_x::FUN_0062a950() {
 }   // namespace f3m_0062a950
 
 // @f3 0x0063faf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HackingMenu::UpdateCursorPos
 #include <string.h>
 namespace f3m_0063faf0 {
 
@@ -3633,6 +3645,7 @@ void Tile634::FUN_00634e30(int id,int value){
 }   // namespace f3m_00634e30
 
 // @f3 0x0063f670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HackingMenu::FindTile
 namespace f3m_0063f670 {
 namespace f3_0063f670 {
 struct TileValue { float FUN_00becf40(int) const; };
@@ -3745,6 +3758,7 @@ bool ListView::FUN_0062e2d0()
 }   // namespace f3m_0062e2d0
 
 // @f3 0x0062f690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<unsigned int>::IsEnabled
 namespace f3m_0062f690 {
 namespace Enabled0392 {
 int __cdecl FUN_00becd70(const char*, int);
@@ -3787,6 +3801,7 @@ bool List::FUN_0062ebe0()
 }   // namespace f3m_0062ebe0
 
 // @f3 0x0062f250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StatsMenu::StatusEffect *>::IsEnabled
 extern const char DAT_00e04758[];
 namespace f3m_0062f250 {
 namespace Task0391 {
@@ -3806,6 +3821,7 @@ bool ListBox::FUN_0062f250()
 }   // namespace f3m_0062f250
 
 // @f3 0x00637240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<TERMINAL_MENU_ITEM *>::IsEnabled
 namespace f3m_00637240 {
 namespace f3_00637240 {
 int __cdecl FUN_00becd70(const char*, int);
@@ -3826,6 +3842,7 @@ bool ListView::FUN_00637240()
 }   // namespace f3m_00637240
 
 // @f3 0x006321b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<ItemChange *>::IsEnabled
 namespace f3m_006321b0 {
 namespace f3_006321b0 {
 int __cdecl FUN_00becd70(const char*, int);
@@ -3843,6 +3860,7 @@ bool ListView::FUN_006321b0() {
 }   // namespace f3m_006321b0
 
 // @f3 0x0062e7a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<PerkRankData *>::IsEnabled
 namespace f3m_0062e7a0 {
 namespace f3_0062e7a0 {
 int __cdecl FUN_00becd70(const char*, int);
@@ -3898,6 +3916,7 @@ void __cdecl FUN_00629c20(Entry* a, Entry* b)
 }   // namespace f3m_00629c20
 
 // @f3 0x0063d890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<int>::IsEnabled
 namespace f3m_0063d890 {
 namespace f3_0063d890 {
 int __cdecl FUN_00becd70(const char*, int);
@@ -4008,6 +4027,7 @@ int __cdecl FUN_0063d270() {
 }   // namespace f3m_0063d270
 
 // @f3 0x00639960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::DoGamepadUpEvent
 namespace f3m_00639960 {
 namespace n639960 {
 struct Menu {
@@ -4323,6 +4343,7 @@ void FUN_0063d340() {
 }
 
 // @f3 0x0063b020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::~ContainerMenu
 namespace f3_0063b020 {
 struct FUN_00bfd0f0 { virtual ~FUN_00bfd0f0(); };
 struct FUN_006c8220 { ~FUN_006c8220(); int unk00; };
@@ -4446,6 +4467,7 @@ void List::FUN_0062e600(int(__cdecl* pfnCompare)(Item*, Item*))
 }   // namespace f3m_0062e600
 
 // @f3 0x0062e200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum ActorValue::Index>::ListBox<enum ActorValue::Index>
 namespace n62e200 {
 struct Heap { void* FUN_0086b930(unsigned int size); };
 extern Heap DAT_01090a78;
@@ -4500,6 +4522,7 @@ FUN_0062e200::FUN_0062e200()
 }
 
 // @f3 0x00630df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum ActorValue::Index>::~ListBox<enum ActorValue::Index>
 struct FUN_00630df0;
 namespace n630df0 {
 struct Member {
@@ -4524,6 +4547,7 @@ FUN_00630df0::~FUN_00630df0()
 }
 
 // @f3 0x006295a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SystemColorManager::GetInstance
 namespace Singleton0548 {
 struct MemoryManager {
     void* FUN_0086b930(unsigned int);
@@ -4687,6 +4711,7 @@ void FUN_0063c120(){
 }   // namespace f3m_0063c120
 
 // @f3 0x00632000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::DoWheelMove
 namespace f3m_00632000 {
 struct Menu6320 {
     virtual void Slot0();
@@ -4773,6 +4798,7 @@ void View::FUN_0063f920(int a1, const char* pcSource)
 }   // namespace f3m_0063f920
 
 // @f3 0x00635170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BookMenu::DoKey
 namespace f3m_00635170 {
 struct SmallMessage { void FUN_00635100(); bool FUN_00635170(unsigned); };
 bool SmallMessage::FUN_00635170(unsigned message) { if (message == 32) { FUN_00635100(); return true; } return false; }
@@ -4788,6 +4814,7 @@ void Owner::FUN_00633d30(int value){entry.FUN_0067cf50(value);FUN_0062a0e0();}
 }   // namespace f3m_00633d30
 
 // @f3 0x006398e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::DoLeave
 namespace f3m_006398e0 {
 struct Tile398 { void FUN_00bee190(int,float,int); }; struct Menu398 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;Tile398* unk4c;int unk50;int unk54;Tile398* unk58;Tile398* unk5c; void FUN_006398e0(int,int); };
 void Menu398::FUN_006398e0(int,int) { unk5c->FUN_00bee190(0xfa3,0.0f,1); unk58->FUN_00bee190(0xfa3,0.0f,1); unk4c->FUN_00bee190(0xfa3,0.0f,1); }
@@ -4913,6 +4940,7 @@ void Arrayfa20::FUN_0062fa20() { table=&DAT_00e04808; if(data) { DAT_00e04810(th
 }   // namespace f3m_0062fa20
 
 // @f3 0x0063df40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::TextToTrait
 namespace f3m_0063df40 {
 namespace Reindex63df {
 struct Tile {void FUN_00bee190(int,float,bool);};
@@ -4944,6 +4972,7 @@ void Owner::FUN_0063df40() {
 }   // namespace f3m_0063df40
 
 // @f3 0x0062f5e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<unsigned int>::ListBox<unsigned int>
 namespace initf5 {
 struct Heap { void* FUN_0086b930(unsigned int); }; extern Heap DAT_01090a78;
 extern void* DAT_00e047e0[];
@@ -4993,6 +5022,7 @@ void Owner6241::FUN_006241f0(Output6241* output) {
 }   // namespace f3m_006241f0
 
 // @f3 0x00635190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BookMenu::`scalar deleting destructor'
 namespace f3m_00635190 {
 struct Release5190 { void FUN_0086ba60(void*); }; namespace Memory5190 { extern Release5190 DAT_01090a78; } extern int DAT_00e04af4; struct Object5190 { void* table; void FUN_00bfd0f0(); Object5190* FUN_00635190(unsigned); };
 Object5190* Object5190::FUN_00635190(unsigned mode) { table=&DAT_00e04af4; FUN_00bfd0f0(); if(mode&1) Memory5190::DAT_01090a78.FUN_0086ba60(this); return this; }
@@ -5091,6 +5121,7 @@ bool __stdcall FUN_0062d760(int id) {
 }   // namespace f3m_0062d760
 
 // @f3 0x00635100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BookMenu::Close
 namespace f3m_00635100 {
 namespace N635100 { struct Menu { void FUN_00bfc470(); }; struct Tile { Menu* FUN_00beab90();void FUN_00bee190(unsigned,float,int); }; Tile* FUN_00beaf00(unsigned); void FUN_0061e7d0(int);struct Data {
 int unk00;
@@ -5268,6 +5299,7 @@ bool Owner63f5::FUN_0063f560(int* index) {
 }   // namespace f3m_0063f560
 
 // @f3 0x00634e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BookMenu::BookMenu
 namespace f3m_00634e00 {
 namespace G634e { extern void* DAT_00e04af4; }
 struct Book634e {
@@ -5358,6 +5390,7 @@ int __stdcall FUN_0063f720(unsigned short value,char* out){*(unsigned short*)out
 }   // namespace f3m_0063f720
 
 // @f3 0x00634820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::DoIdle
 namespace Clear6348 {
 extern unsigned char DAT_01075e88;
 struct Target {void FUN_00633ff0(int);};
@@ -5371,6 +5404,7 @@ void __cdecl FUN_00634820() {
 }
 
 // @f3 0x00631f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::DoLeave
 namespace f3m_00631f50 {
 struct Tile631f { void FUN_00bee190(int,float,bool); };
 struct Owner631f {
@@ -5407,6 +5441,7 @@ void Owner631f::FUN_00631f50(int,int) { second->FUN_00bee190(0xfa3,0.0f,true); f
 }   // namespace f3m_00631f50
 
 // @f3 0x00635880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::DoGamepadUpEvent
 namespace f3m_00635880 {
 namespace handle588 {
 struct Owner;
@@ -5433,6 +5468,7 @@ bool Owner::FUN_00631df0(){for(int i=0;i<17;++i)if(!slots[i])return false;return
 }   // namespace f3m_00631df0
 
 // @f3 0x0062af10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuConsole::ToggleVisible
 namespace f3m_0062af10 {
 namespace N62AF10 {struct State {
 int unk000;
@@ -6272,6 +6308,7 @@ void FUN_0062fa50_Class::FUN_0062fa50() {
 }   // namespace f3m_0062fa50
 
 // @f3 0x0062ccb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TutorialMenu::`scalar deleting destructor'
 namespace f3m_0062ccb0 {
 namespace TutorialStateA {extern void* DAT_0107741c;struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
 class Menu {public:virtual ~Menu();};
@@ -6284,6 +6321,7 @@ void* TutorialMenu::FUN_0062ccb0(unsigned int flags){this->TutorialMenu::~Tutori
 }   // namespace f3m_0062ccb0
 
 // @f3 0x0063d720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<int>::NumUnfiltered
 namespace f3m_0063d720 {
 namespace N63D720 { int __cdecl FUN_00becd70(const char*,int); struct Tile { float FUN_00becf40(int); }; struct Node { void* data; Node* next; Node* Head(){return this;} }; }
 struct List63D720 { int unk00; N63D720::Node head; N63D720::Tile* tile; int FUN_0063d720(); };
@@ -6407,6 +6445,7 @@ List* __cdecl FUN_00637e80(){if(!DAT_01075ff8)DAT_01075ff8=new List;return DAT_0
 }
 
 // @f3 0x00634dd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::GetCursorY
 namespace f3m_00634dd0 {
 namespace N634DD0 {double FUN_0061e2a0();struct Owner{
  int unknown00;
@@ -6445,6 +6484,7 @@ int __cdecl FUN_00629ca0(Entry* first,Entry* second) { void* firstBase=first->ba
 }   // namespace f3m_00629ca0
 
 // @f3 0x00634eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BookMenu::DoStillDown
 namespace f3m_00634eb0 {
 struct Tile634e { double FUN_00bed040(); double FUN_00becf40(int); void FUN_00bee190(int,float,bool); };
 struct UI634e {
@@ -7850,11 +7890,13 @@ void Menu::FUN_00623ce0(bool update) {
 }   // namespace f3m_00623ce0
 
 // @f3 0x0062d8a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FilteredListCounter::GetUnfilteredRaceCount
 namespace f3m_0062d8a0 {
 namespace Count{unsigned __cdecl FUN_00becd70(const char*,int);struct Tile{float FUN_00becf40(unsigned);};struct Node{void*object;Node*next;};struct Owner{unsigned unk00;Node head;Tile*tile;Node*Head(){return &head;}unsigned FUN_0062d8a0();};unsigned Owner::FUN_0062d8a0(){static unsigned DAT_01075e18=FUN_00becd70("_num_filtered",-1);unsigned count=0;for(Node*node=Head();node;node=node->next)if(node->object)++count;return count-(unsigned)tile->FUN_00becf40(DAT_01075e18);}}
 }   // namespace f3m_0062d8a0
 
 // @f3 0x0062b4e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _MenuConsole_PrintLine
 #include <stdarg.h>
 namespace SmallStringHeap {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
 template<> BSStringT<char>::BSStringT():pString(0),sLen(0),sMaxLen(0){}
@@ -8068,6 +8110,7 @@ void Owner::FUN_00630e70(void* item){list.FUN_0067cf50(item);FUN_00630880();}
 }   // namespace f3m_00630e70
 
 // @f3 0x0062e190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SurgeryMenu::AttachTileByID
 namespace f3m_0062e190 {
 struct QB {
   int unk00;
@@ -8112,6 +8155,7 @@ void Holder::FUN_0063fdf0()
 }
 
 // @f3 0x0063d4a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<int>::UpdateHighlightBoxPos
 namespace f3m_0063d4a0 {
 namespace f3m_63d4a0 {
 unsigned int __cdecl FUN_00becd70(const char*, int);
@@ -8344,6 +8388,7 @@ FUN_006311b0::FUN_006311b0() {
 }   // namespace f3m_006311b0
 
 // @f3 0x00639680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ComputersMenu::DoIdle
 extern int DAT_0107609c;
 namespace f3m_00639680 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
@@ -8915,6 +8960,7 @@ int __cdecl FUN_00629d60(Outer* value) {
 }   // namespace f3m_00629d60
 
 // @f3 0x0062fe80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StatsMenu::StatusEffect *>::SetTotalListHeight
 extern const char DAT_00e03f9c[],DAT_00e03f88[];
 namespace f3m_0062fe80 {
 extern float __cdecl FUN_00493010(float);
@@ -8954,6 +9000,7 @@ void OwnerFE::FUN_0062fe80()
 }   // namespace f3m_0062fe80
 
 // @f3 0x006390e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ComputersMenu::Create
 namespace q81b {
 
 struct QTile {
@@ -9691,6 +9738,7 @@ void __cdecl FUN_00621100(int value){Link233* link=DAT_01075b24->link;if(link){L
 }   // namespace f3m_00621100
 
 // @f3 0x00639990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::DoWheelMove
 namespace f3m_00639990 {
 extern "C" void _ReadWriteBarrier();
 
@@ -10340,6 +10388,7 @@ int Cls62d96::FUN_0062d960() {
 }   // namespace f3m_0062d960
 
 // @f3 0x0063c090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CreditsMenu::~CreditsMenu
 namespace f3m_0063c090 {
 struct Obj6c090 { void** table; long refs; };
 struct Smart6c090 { Obj6c090* p;
@@ -10360,6 +10409,7 @@ FUN_0063c090::~FUN_0063c090()
 }   // namespace f3m_0063c090
 
 // @f3 0x006301b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuSystem::Instance
 struct MemoryManagerAA2 { void* RawAllocate(unsigned int n); };
 extern "C" MemoryManagerAA2 g_memoryManager;
 
@@ -10413,6 +10463,7 @@ void Menu630::FUN_00630a80() {
 }   // namespace f3m_00630a80
 
 // @f3 0x00634e60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BookMenu::DoDownClick
 extern const double DAT_00db7de8;
 namespace f3m_00634e60 {
 
@@ -10499,6 +10550,7 @@ void Mgr31050::FUN_00631050(int a) {
 }   // namespace f3m_00631050
 
 // @f3 0x00627410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SystemColorManager::Add
 namespace f3m_00627410 {
 // FUN_00627410 -- appends a new setting object to a setting list.
 
@@ -10636,6 +10688,7 @@ void List637::FUN_00637ec0() {
 }
 
 // @f3 0x00639620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ComputersMenu::DoGamepad
 namespace f3m_00639620 {
 namespace Action286{bool __cdecl FUN_0061c490(unsigned int);struct Control286{bool FUN_00beac40();};struct Owner286{virtual void v0();virtual void v4();virtual void v8();virtual void Select(int,int);
 unsigned int unk04;
@@ -10699,6 +10752,7 @@ void __stdcall FUN_00625460(void*item){if(item&&DAT_00f6a4bc.Find(item)==-1){uns
 }   // namespace f3m_00625460
 
 // @f3 0x0063c270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CreditsMenu::DoGamepad
 namespace f3m_0063c270 {
 extern bool __cdecl FUN_0061c490(int menuId);
 extern void __cdecl FUN_0063c120();
@@ -10856,6 +10910,7 @@ void Node63::FUN_00632250()
 }   // namespace f3m_00632250
 
 // @f3 0x00636bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ComputersMenu::FlashCursor
 namespace f3m_00636bd0 {
 namespace f3m_00636bd0 {
 
@@ -10985,6 +11040,7 @@ void QMenu620::FUN_00620be0(int width, int height) {
 }   // namespace f3m_00620be0
 
 // @f3 0x006365c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::InitAttributeList
 namespace f3m_006365c0 {
 struct QTile6365 {
     void FUN_00bee190(int id, float value, bool flag);
@@ -11149,6 +11205,7 @@ void __cdecl FUN_006213f0(int arg)
 }
 
 // @f3 0x00636530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::~CharGenMenu
 namespace Task618 {
 struct FUN_00bfd0f0 {virtual ~FUN_00bfd0f0();};
 struct Member {void FUN_00630df0();};
@@ -11185,6 +11242,7 @@ FUN_00636530::~FUN_00636530() {
 }
 
 // @f3 0x0062dba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::NamedEffectsList::~NamedEffectsList
 namespace f3m_0062dba0 {
 namespace task0622 {
 struct FUN_006c8220 {
@@ -11204,6 +11262,7 @@ FUN_0062dba0::~FUN_0062dba0() {
 }   // namespace f3m_0062dba0
 
 // @f3 0x0062dc00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::StatusEffectList::~StatusEffectList
 namespace f3m_0062dc00 {
 namespace Task0623 {
 struct FUN_006c8220 {
@@ -11223,6 +11282,7 @@ FUN_0062dc00::~FUN_0062dc00() {
 }   // namespace f3m_0062dc00
 
 // @f3 0x0062dd40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TextEditMenu::~TextEditMenu
 extern char DAT_00e0467c;
 namespace f3m_0062dd40 {
 namespace f3_0624 {
@@ -12292,6 +12352,7 @@ if(DAT_01076138) {
 }
 
 // @f3 0x00636420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::CharGenMenu
 namespace task1131 {
 struct FUN_00bfcfe0
 {
@@ -12341,6 +12402,7 @@ FUN_00636420::FUN_00636420()
 }
 
 // @f3 0x00631500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATSMenu::VATSMenu
 #include <string.h>
 namespace f3m_00631500 {
 namespace task1197 {
@@ -13023,6 +13085,7 @@ unsigned int KeyboardHandler::FUN_00620960(int event, int key)
 }   // namespace f3m_00620960
 
 // @f3 0x0062d530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<unsigned int>::UpdateHighlightBoxPos
 extern char DAT_00e03f50[];
 extern char DAT_00e03f3c[];
 extern float DAT_00db38b8;
@@ -13376,6 +13439,7 @@ SurgeryMenu::SurgeryMenu()
 }
 
 // @f3 0x00637830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ComputersMenu::AnimatingTextManager::Update
 namespace f3m_00637830 {
 
 
@@ -14057,6 +14121,7 @@ Entry::Entry(int a,int b,int c,int d,bool flag):name(),links(){
 }   // namespace f3m_006376f0
 
 // @f3 0x0063f9a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HackingMenu::FlashCursor
 #include <windows.h>
 extern unsigned int DAT_01076290;
 namespace f3m_0063f9a0 {
@@ -14443,6 +14508,7 @@ BarterMenu::BarterMenu(){
 }   // namespace f3m_00633d70
 
 // @f3 0x0062cd20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): QuantityMenu::`scalar deleting destructor'
 namespace task1328 {
 struct Heap { void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -14464,6 +14530,7 @@ void __stdcall FUN_0062afd0(Node* node){node->text.~String();delete node;}}
 }   // namespace f3m_0062afd0
 
 // @f3 0x0062d140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<PerkRankData *>::UpdateHighlightBoxPos
 extern unsigned int DAT_01075de0;
 extern unsigned int DAT_01075de4;
 extern unsigned char DAT_01075de8;
@@ -14575,6 +14642,7 @@ SsArr* __fastcall FUN_0062fa80(SsArr* p,int,unsigned flags) {
 }
 
 // @f3 0x00635360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BookMenu::UseWorkbook
 #include <string.h>
 namespace Workbook635360 {
 extern const char DAT_00e04b68[], DAT_00e04b44[];
@@ -14714,6 +14782,7 @@ void List::FUN_00633af0(Predicate predicate) {
 }
 
 // @f3 0x006203e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::PopFromEnterStack
 struct FUN_006203e0_StateC {
     int unk00;
     int unk04;
@@ -14886,6 +14955,7 @@ __declspec(noinline) void N635DD0::Node::FUN_0049fac0(void** item) { if (*item) 
 }   // namespace f3m_00635dd0
 
 // @f3 0x00631070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<unsigned int>::BelongsTo
 namespace task1619 {
 struct FUN_006c8220 {void* head;void* tail;unsigned count;~FUN_006c8220();};
 struct FUN_00631070;
@@ -14940,6 +15010,7 @@ FUN_00630f30::~FUN_00630f30() {
 }
 
 // @f3 0x00633cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::RemoveTransactItem
 namespace Task1620 {
 struct FUN_006c8220 {int head;int tail;int count;~FUN_006c8220();};
 struct FUN_00633cb0;
@@ -14990,6 +15061,7 @@ FUN_00630fd0::~FUN_00630fd0() {
 }
 
 // @f3 0x00633290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::DoEnter
 namespace n633290 {
 struct Tile { void FUN_00bee190(int,float,bool); void FUN_00bf11a0(int,const char*); void SetInt(int id,int value) { FUN_00bee190(id,(float)value,true); } };
 struct Item { const char* FUN_0047d500(int,int); };
@@ -15070,6 +15142,7 @@ void Menu::FUN_00633290(int index,Tile* t) {
 }
 
 // @f3 0x00637f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ComputersMenu::AnimatingTextManager::AddItem
 struct Callback26 { void invoke(float, int); };
 struct Alloc26 { void* alloc(unsigned); void free(void*); };
 extern Alloc26 heap26;
@@ -15126,6 +15199,7 @@ void List26::FUN_00637f50(int a, int b, Callback26* c, int index) {
 }
 
 // @f3 0x006354e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BookMenu::Create
 namespace Native1677 {
 extern "C" void* __cdecl __RTDynamicCast(void*,long,void*,void*,int);
 extern char DAT_00f50fe4,DAT_00f50c20,DAT_00f6a41c,DAT_00f6a380;
@@ -15367,6 +15441,7 @@ Menu::~Menu(){DAT_01075ff4=0;delete DAT_01075ff8;DAT_01075ff8=0;entries.FUN_006c
 }   // namespace f3m_00639770
 
 // @f3 0x00639b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::SetContainerTitle
 namespace Trim1736 {
 struct Glyph {float uv[9];float width,height,leading,spacing,top;};
 struct FontData {
@@ -15603,6 +15678,7 @@ void OwnerFE::FUN_00629fc0()
 }   // namespace f3m_00629fc0
 
 // @f3 0x006375d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<TERMINAL_MENU_ITEM *>::SetTotalListHeight
 namespace f3m_006375d0 {
 namespace task1774 {
 extern float __cdecl FUN_00493010(float);
@@ -15759,6 +15835,7 @@ void Owner::FUN_0063dce0() {
 }   // namespace f3m_0063dce0
 
 // @f3 0x00636720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::InitSkillList
 namespace fast6_ui6367 {
 using namespace f3m_006365c0;
 extern char DAT_00e04940[], DAT_00e04c74[];
@@ -15874,6 +15951,7 @@ void Owner6367::FUN_00636720() {
 }
 
 // @f3 0x00633140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<ItemChange *>::RestoreListState
 extern char DAT_00e04748[],DAT_00e0473c[];
 extern bool DAT_01075b28,DAT_01075cac;
 namespace f3m_00633140 {
@@ -16000,6 +16078,7 @@ void __stdcall FUN_00623bd0(int value)
 }
 
 // @f3 0x0062dca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TextEditMenu::TextEditMenu
 #include <string.h>
 namespace Ctordca0 {
 struct Heap { void FUN_0086ba60(void*); };
@@ -16202,6 +16281,7 @@ FUN_0062e6f0::FUN_0062e6f0()
 }
 
 // @f3 0x0062cff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<enum ActorValue::Index>::UpdateHighlightBoxPos
 namespace f3m_00630880 {
 extern unsigned int __cdecl FUN_00becd70(const char*, int);
 extern char DAT_00e03f50[];
@@ -16341,6 +16421,7 @@ Value6380* Menu6380::FUN_0063e040(void* data, void* extra, void* where, const ch
 } // namespace f3m_0063e040
 
 // @f3 0x006216c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RecursivelySetVisibilityDirty
 extern bool DAT_01075b28, DAT_01075cac;
 namespace f3m_006216c0 {
 namespace f3m_006216c0 {
@@ -16384,6 +16465,7 @@ void __cdecl FUN_006216c0(Tile16c0* tile)
 }   // namespace f3m_006216c0
 
 // @f3 0x006313b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::~StatsMenu
 namespace f3m_006313b0 {
 
 struct FUN_00630fd0 { ~FUN_00630fd0(); };
@@ -16937,6 +17019,7 @@ void FocusManager::FUN_00623d70(FocusTile* tile, int trait, bool sound)
 }   // namespace f3m_00623d70
 
 // @f3 0x00636d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<TERMINAL_MENU_ITEM *>::UpdateHighlightBoxPos
 extern char DAT_00e03f50[];
 extern char DAT_00e03f3c[];
 extern float DAT_00db38b8;
@@ -17638,6 +17721,7 @@ void Self::FUN_00632060(Menu* m)
 }   // namespace f3m_00632060
 
 // @f3 0x0063f060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialogMenu::DoIdle
 namespace n63f060 {
 
 struct Tile {
@@ -18312,6 +18396,7 @@ void DialogMenu63f::FUN_0063f060()
 }
 
 // @f3 0x00629620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::Init
 #include <stddef.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
@@ -18852,6 +18937,7 @@ void BarterMenu::FUN_00633ff0(TESForm* form)
 }
 
 // @f3 0x00634f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BookMenu::DoWheelMove
 namespace f3m_00634f90 {
 
 struct ScrollTile {
@@ -20127,6 +20213,7 @@ TileProbe* PickWindow::FUN_00624de0(bool allowParent)
 }
 
 // @f3 0x00625c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileImage::~TileImage
 namespace f3m_00625c30 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
@@ -22667,6 +22754,7 @@ void Menu::FUN_00638b80(Owner* owner)
 }
 
 // @f3 0x0063c190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CreditsMenu::DoIdle
 namespace n63c190 {
 
 struct NiPoint3 {
@@ -22816,6 +22904,7 @@ void Owner::FUN_00621470(Callback* callback, void* data, int key)
 }
 
 // @f3 0x006218a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::InterfaceManager
 #include <math.h>
 #include <stddef.h>
 
@@ -23232,6 +23321,7 @@ FUN_006218a0::FUN_006218a0()
 }
 
 // @f3 0x00630b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SPECIALBookMenu::SPECIALBookMenu
 void* memset(void*, int, unsigned int);
 struct NiNode;
 template <class T> class NodePointer1391
@@ -23438,6 +23528,7 @@ void TextField::FUN_00625640(int key)
 }
 
 // @f3 0x006388b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ComputersMenu::FinishIntro
 #include <string.h>
 
 namespace n6388b0 {
@@ -24423,6 +24514,7 @@ void g3_Menu::FUN_00630600()
 }   // namespace f3m_00630600
 
 // @f3 0x006368f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::Create
 namespace Task2276 {
 extern const char DAT_00e04c98[], str_01071c08[], DAT_00e04c8c[];
 struct Menu753;
@@ -24742,6 +24834,7 @@ void Src::FUN_006214c0(Dst* p1, int p2, int p3)
 }   // namespace f3m_006214c0
 
 // @f3 0x0062b620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuConsole::Idle
 extern "C" void* __cdecl __RTDynamicCast(void*,long,void*,void*,int);
 namespace f3m_0062b620 {
 extern char DAT_00f50c20,DAT_00f50fe4,DAT_00f6a380,DAT_00f6a41c;
@@ -27630,6 +27723,7 @@ namespace Adjust240 {
 }
 
 // @f3 0x0062ac00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuConsole::DumpTextures
 namespace f3m_0062ac00 {
 struct Rtti62 {
     const char* name;
@@ -27848,6 +27942,7 @@ void DumpConsole62::FUN_0062ac00()
 }
 
 // @f3 0x00625d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::InitSecond
 namespace f3m_00625d30 {
 struct TlsState25 {
     unsigned int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c, unk020, unk024, unk028, unk02c, unk030, unk034, unk038, unk03c, unk040, unk044, unk048, unk04c, unk050, unk054, unk058, unk05c, unk060, unk064, unk068, unk06c, unk070, unk074, unk078, unk07c, unk080, unk084, unk088, unk08c, unk090, unk094, unk098, unk09c, unk0a0, unk0a4, unk0a8, unk0ac, unk0b0, unk0b4, unk0b8, unk0bc, unk0c0, unk0c4, unk0c8, unk0cc, unk0d0, unk0d4, unk0d8, unk0dc, unk0e0, unk0e4, unk0e8, unk0ec, unk0f0, unk0f4, unk0f8, unk0fc, unk100, unk104, unk108, unk10c, unk110, unk114, unk118, unk11c, unk120, unk124, unk128, unk12c, unk130, unk134, unk138, unk13c, unk140, unk144, unk148, unk14c, unk150, unk154, unk158, unk15c, unk160, unk164, unk168, unk16c, unk170, unk174, unk178, unk17c, unk180, unk184, unk188, unk18c, unk190, unk194, unk198, unk19c, unk1a0, unk1a4, unk1a8, unk1ac, unk1b0, unk1b4, unk1b8, unk1bc, unk1c0, unk1c4, unk1c8, unk1cc, unk1d0, unk1d4, unk1d8, unk1dc, unk1e0, unk1e4, unk1e8, unk1ec, unk1f0, unk1f4, unk1f8, unk1fc, unk200, unk204, unk208, unk20c, unk210, unk214, unk218, unk21c, unk220, unk224, unk228, unk22c, unk230, unk234, unk238, unk23c, unk240, unk244, unk248, unk24c, unk250, unk254, unk258, unk25c, unk260, unk264, unk268, unk26c, unk270, unk274, unk278, unk27c, unk280, unk284, unk288, unk28c, unk290, unk294;
@@ -28062,6 +28157,7 @@ void Manager25::FUN_00625d30()
 }
 
 // @f3 0x00638350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ComputersMenu::DisplayTerminal
 namespace f3m_00638350 {
 struct Heap38 { void Free(void* p); };
 extern Heap38 g_heap38;
@@ -28237,6 +28333,7 @@ void ComputersMenu38::FUN_00638350(bool abAddRecent)
 }
 
 // @f3 0x00639da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::InitContainerMode
 namespace f3m_00639da0 {
 struct Tile86 {
     void FUN_00bee190(int trait, float value, bool notify);
@@ -28867,6 +28964,7 @@ bool Menu::FUN_0063a010(Item* item, Actor* who, Actor* target)
 }
 
 // @f3 0x006392e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ComputersMenu::DoClick
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 namespace task3065 {
 struct TileF;
@@ -29130,6 +29228,7 @@ void __thiscall HostF::FUN_006392e0(int aiTileIndex, TileF* apTile)
 }
 
 // @f3 0x00632c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::FilterModeFunc
 namespace w632c20 {
 struct Form { int unk00; unsigned char typeID; };
 struct Entry {
@@ -29355,6 +29454,7 @@ void Menu6386::FUN_006386b0()
 }   // namespace f3m_006386b0
 
 // @f3 0x0063e3f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialogMenu::LoadTopicsList
 namespace f3m_0063e3f0 {
 
 struct DlgTile
@@ -29993,6 +30093,7 @@ void __cdecl FUN_0063d0a0() {
 }
 
 // @f3 0x00634b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::DoClick
 namespace f3m_00634b00 {
 
 struct BcTile
@@ -30223,6 +30324,7 @@ void BcMenu::FUN_00634b00(int iTileIndex, BcTile* pkTile)
 }  // namespace f3m_00634b00
 
 // @f3 0x0063bd00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::DoClick
 namespace f3m_0063bd00 {
 // ContainerMenu::DoClick: handle a click on the container menu (take item / take all / close / filter buttons).
 
@@ -30459,6 +30561,7 @@ unsigned int __fastcall FUN_00625ae0(F3Owner_625ae0* pThis, int iUnused)
 }   // namespace f3m_00625ae0
 
 // @f3 0x006351c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BookMenu::DoClick
 namespace f3m_006351c0 {
 
 struct Sub40 {
@@ -31011,6 +31114,7 @@ void Owner621430::FUN_00621430(Menu621430* menu, int key, Tile621430* tile)
 }
 
 // @f3 0x0062ab70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuConsole::OnEnterMenuMode
 extern int DAT_01075d58,DAT_01075d2c;extern char DAT_00e03fdc[];
 namespace f3m_0062ab70 {
 namespace Update62ab70 {
@@ -31021,6 +31125,7 @@ void Object::FUN_0062ab70(){if(enabled>0){FUN_00bfb7c0(1)->FUN_00bfb050(DAT_00e0
 }   // namespace f3m_0062ab70
 
 // @f3 0x00625b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileImage::TileImage
 namespace f3m_00625b80 {
 namespace Construct625b80 {
 extern char DAT_00e03b0c;extern long (__stdcall* DAT_00d9b064)(volatile long*);
@@ -31043,6 +31148,7 @@ extern char DAT_00e04bc0[];int FUN_00becd70(const char*,int);struct Object{bool 
 }   // namespace f3m_00635ac0
 
 // @f3 0x00625a40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SystemColorManager::SystemColor::SystemColor
 extern void* DAT_00e03908[];
 extern const char DAT_00e03ad0[];
 namespace f3m_00625a40 {
@@ -31558,6 +31664,7 @@ void Menu::FUN_0063a660(void* selected,Entry* entry,int count)
 }
 
 // @f3 0x00639cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::PlayContainerSound
 struct Sound639cd0 {
     unsigned int unk00;
     unsigned char unk04;
@@ -31626,6 +31733,7 @@ void __stdcall FUN_00639cd0(Ref639cd0* container, bool open) {
 }
 
 // @f3 0x006358d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::SetAttributesFunc
 namespace c3_006358d0 {
 
 struct Tile
@@ -33364,6 +33472,7 @@ void InventoryMenu::FUN_0063b190(TESForm* filter)
 }
 
 // @f3 0x0063e730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialogMenu::LoadNextScreen
 extern "C" void _ReadWriteBarrier();
 namespace Dialogue63E730 {
 struct Speaker;
@@ -34204,6 +34313,7 @@ released:
 }
 
 // @f3 0x0063ce90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CreditsMenu::Create
 #include <typeinfo.h>
 extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
 class TileMenu {
@@ -34319,6 +34429,7 @@ bool __cdecl FUN_0063ce90()
 }
 
 // @f3 0x0063ef10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialogMenu::DoClick
 namespace f3m_0063ef10 {
 struct Tile {
     float FUN_00becf40(int);
@@ -34420,6 +34531,7 @@ void Menu::FUN_0063ef10(int id, Tile* clicked)
 }
 
 // @f3 0x0063bad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::Create
 namespace ContainerMenuF3
 {
 struct ContainerMenu;
@@ -34871,6 +34983,7 @@ Tile* __cdecl FUN_0063bad0(void* container, int mode)
 }
 
 // @f3 0x006325d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::CompleteTransaction
 #include <math.h>
 namespace f3m_006325d0 {
 
@@ -35070,6 +35183,7 @@ void BarterMenu6325::FUN_006325d0()
 }   // namespace f3m_006325d0
 
 // @f3 0x0062b190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuConsole::PrintLine
 namespace f3m_0062b190 {
 struct Heap90 { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
 extern Heap90 DAT_01090a78;
@@ -37447,6 +37561,7 @@ void CursorManager::FUN_00620590(float normalizedX, float normalizedY)
 }   // namespace f3m_00620590
 
 // @f3 0x0063a640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::DoKey
 namespace f3m_0063a640 {
 bool __stdcall FUN_0063a640(int kind)
 {
@@ -37793,6 +37908,7 @@ int InterfaceManager::FUN_00622a80(bool abVertical, bool abHorizontal, bool* apR
 }
 
 // @f3 0x0063a400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::Close
 // FUN_0063a400 = ContainerMenu::Close (static), ported fresh from the New Vegas twin
 // ContainerMenu::Close @fnv 0x0075b750 (fnv_decomp src\fallout\interface\menus\containermenu.cpp).
 namespace f3m_0063a400 {
@@ -38800,6 +38916,7 @@ void InterfaceManager::FUN_00626070(int aiButton)
 }
 
 // @f3 0x00636030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::DoClick
 namespace CharGen636030 {
 struct Tile {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
@@ -38889,6 +39006,7 @@ void Menu::FUN_00636030(int id, Tile* tile)
 }
 
 // @f3 0x00635f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::DoEnter
 namespace f3m_00635f30 {
 // Community match, 2026-11-19.
 namespace f3w_635f30 {
@@ -38958,6 +39076,7 @@ void CharGenMenu::FUN_00635f30(int tileID, Tile* tile)
 }   // namespace f3m_00635f30
 
 // @f3 0x0063ab60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::DoEnter
 namespace n63ab60 {
 struct Tile
 {
@@ -39062,6 +39181,7 @@ void Menu::FUN_0063ab60(int index, Tile* t)
 }
 
 // @f3 0x00634850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::`scalar deleting destructor'
 extern void* g_heap_00634850;
 namespace f3m_00634850 {
 namespace fn_00634850 {
@@ -39083,6 +39203,7 @@ void* Target::FUN_00634850(unsigned int flags) {
 }   // namespace f3m_00634850
 
 // @f3 0x0063f7b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HackingMenu::CommonPositions
 #include <string.h>
 namespace f3m_0063f7b0 {
 namespace fn_0063f7b0 {
@@ -39105,6 +39226,7 @@ unsigned int __stdcall FUN_0063f7b0(const char* strA, const char* strB) {
 }   // namespace f3m_0063f7b0
 
 // @f3 0x00634870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::Create
 extern const char DAT_00e04a7c[], DAT_00e04a5c[], DAT_00e04a4c[], DAT_00db9364[];
 extern const char* DAT_00f62cb8;
 extern const char* DAT_00f62e50;
@@ -39242,6 +39364,7 @@ BarterTile* __cdecl FUN_00634870(Vendor* vendor, int discount)
 }   // namespace f3m_00634870
 
 // @f3 0x0063e250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialogMenu::DialogMenu
 extern bool g_dialogOpen_0063e250;
 extern float g_dialogZoom_0063e250;
 namespace f3m_0063e250 {

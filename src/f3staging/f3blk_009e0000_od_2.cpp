@@ -652,6 +652,7 @@ void S009f9eb0_caller()
 }   // namespace f3m_009f9eb0
 
 // @f3 0x009eb8c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): getIsBoxGeometry
 #include <math.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_009eb8c0 {

@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00988180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpEntityCallbackUtil::fireContactPointAddedInternal
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d880[];
 extern const char DAT_00e32798[];
@@ -465,6 +466,7 @@ void __cdecl FUN_00999b70(void* owner,Track& track,const Input& context) {
 }   // namespace f3m_00999b70
 
 // @f3 0x009841b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleWorldRayCaster::addBroadPhaseHandle
 namespace f3m_009841b0 {
 // FUN_009841b0 = Havok 5.5.0 hkpSimpleWorldRayCaster::addBroadPhaseHandle (protected virtual, hkpCollide.lib, hkpSimpleWorldRayCaster.obj;
 // ?addBroadPhaseHandle@hkpSimpleWorldRayCaster@@MAEMPBVhkpBroadPhaseHandle@@H@Z). The stock release object is byte-identical to the game.
@@ -1015,6 +1017,7 @@ void FUN_0098b8c0()
 }   // namespace f3m_0098b8c0
 
 // @f3 0x00996690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::queryBatchAabbSub
 namespace f3m_00996690 {
 // FUN_00996690 = Havok 5.5.0 hkp3AxisSweep::queryBatchAabbSub (hkpInternal.lib, hkp3AxisSweep.obj).
 // Written from the SDK headers and the library objects' debug records (hkp3AxisSweep.h/.cpp are not shipped: the

@@ -226,6 +226,7 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 }
 // Invokes HandleContactPointEvent on each non-null contact point listener in world->contactPointListeners, then removes null entries via FUN_00cff9b0.
 // @f3 0x009884d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpEntityCallbackUtil::fireContactPointCallbackInternal
 class ActionListenerF3
 {
   public:
@@ -685,6 +686,7 @@ struct Class_00cffab0
 
 // Calls vfn2 on the container's listeners, then vfn4 / vfn6 on the other listener arrays until each is empty, with UpdateNodeSlotIndices in between.
 // @f3 0x00987de0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpEntityCallbackUtil::fireEntityRemoved
 void __cdecl FUN_00cffab0(Class_00cffab0* obj)
 {
     Container_00cffab0* container = obj->m_container214;
@@ -1383,6 +1385,7 @@ struct ProfOwner_cffa00
 
 // Iterates pOwner->m_pItems in reverse, writing TtentAddCb/Et rdtsc ticks to the TLS ProfBuf and calling vtbl04 on each item.
 // @f3 0x00987d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpEntityCallbackUtil::fireEntityAdded
 void __cdecl FUN_00cffa00(ProfOwner_cffa00* pOwner)
 {
     LPVOID(WINAPI * pfnTlsGetValue)(DWORD) = TlsGetValue;

@@ -12,6 +12,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00bfc280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileMenu::PostParse
 class Tile;
 class Menu
 {
@@ -170,6 +171,7 @@ void Menu_c570::FUN_00bfc570(Tile_c570* newTile, bool dontAddToStack)
 }
 
 // @f3 0x00bf9950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileRect::Init
 struct Owner383 {
     void FUN_00bef5a0(unsigned int first, unsigned int second, unsigned int third);
     void FUN_00bee190(unsigned int trait, float value, bool update);
@@ -741,6 +743,7 @@ void GQFont::FUN_00bf3d60(GQGlyph* apGlyph, unsigned int auiIndex, GQGeometry* a
 }   // namespace f3m_00bf3d60
 
 // @f3 0x00bf55f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Font::MakeTriShape
 namespace fo3_00bf55f0 {
 struct BSShaderAccumulator;
 struct BSShaderProperty;
@@ -1018,6 +1021,7 @@ void FontIcons::FUN_00bf3f30(int aiIconIndex, GQGeometry* shape, GQPoint3& posit
 }   // namespace f3m_00bf3f30
 
 // @f3 0x00bfd530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileImage::ConvertToActualFilename
 namespace fo3_00bfd530 {
 struct Interface
 {
@@ -1152,6 +1156,7 @@ void FUN_00bfd530(const char* apFilename, float* afScale, float afZoom, char* ax
 }
 
 // @f3 0x00bfe400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile3D::SetupShaderPropertiesRecurse
 namespace f3m_00bfe400 {
 namespace fo3_bfe400 {
 void* __cdecl FUN_0089eb90(unsigned int);
@@ -1744,6 +1749,7 @@ bool SearchText::FUN_00bf9d40(char* destination, float x, float y, int flags)
 }   // namespace f3m_00bf9d40
 
 // @f3 0x00bebd10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::LoadTextTable
 // Registers XML entity names used by the menu and UI expression parser.
 struct UIEntityRegistry { void FUN_008a8ef0(const char* name, int value); };
 extern UIEntityRegistry DAT_0106a3b4;
@@ -2180,6 +2186,7 @@ void FUN_00bebd10()
 }
 
 // @f3 0x00bfcb40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Menu::GetMaxDepth
 extern double DAT_00dba730;
 extern double DAT_00e037e8;
 namespace f3m_00bfcb40 {
@@ -4348,6 +4355,7 @@ QVec& QVec::FUN_00be1040(const QVec& _Right)
 }   // namespace f3m_00be1040
 
 // @f3 0x00bf1d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::BuildAndNameTree
 extern const char* DAT_011796bc;
 namespace f3m_00bf1d30 {
 class TileX;
@@ -5489,6 +5497,7 @@ TextNode* TextTile::FUN_00bfea20()
 }
 
 // @f3 0x00bf14c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::GetTextureAtlasInfo
 void* __cdecl operator new(unsigned);void* __cdecl operator new[](unsigned);void __cdecl operator delete(void*);void __cdecl operator delete[](void*);
 namespace task1237 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -6421,6 +6430,7 @@ void Tile3DX::FUN_00bfe5d0()
 }   // namespace f3m_00bfe5d0
 
 // @f3 0x00bf57d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Font::MakeIconsTriShape
 namespace f3m_00bf57d0 {
 struct MemoryManager { void* FUN_0086b930(unsigned int); };
 extern MemoryManager DAT_01090a78;
@@ -8711,6 +8721,7 @@ QMenu::~QMenu()
 }
 
 // @f3 0x00bf4120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Font::Load
 #include <stdio.h>
 void* __cdecl FUN_0089eb90(unsigned int);
 namespace Task671 {
@@ -9388,6 +9399,7 @@ FUN_00ab54f0* TQOwner::FUN_00bf5c80(TQStr kPath, TQPoint3 kPosition, int iWidth,
 }
 
 // @f3 0x00bfd6b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileImage::AddToTesTextures
 #include <windows.h>
 extern "C" unsigned long __readfsdword(unsigned long);
 namespace Task0678 {
@@ -9450,6 +9462,7 @@ void FUN_00bfd6b0(const char* filename,float& scale,TexturePtr& texture,float zo
 }
 
 // @f3 0x00be9c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Controls::Rumble
 #include <string.h>
 namespace f3m_00be9c50 {
 namespace task1401 {
@@ -11335,6 +11348,7 @@ use=false;for(int i=0;i<8;++i){if(fonts[i]->data!=0)break;}
 }   // namespace f3m_00bf5a50
 
 // @f3 0x00bfa310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DebugText::CreateDebugText
 #include <windows.h>
 extern __declspec(thread) int g_tls_298;
 namespace task1411 {
@@ -15517,6 +15531,7 @@ ValueRecord* ValueOwner::FUN_00bee080(int id)
 }
 
 // @f3 0x00bf1040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::~Tile
 extern char DAT_01179690;extern int DAT_01179664;extern char DAT_00eaa128[];
 namespace f3m_00bf1040 {
 struct _RTL_CRITICAL_SECTION;
@@ -15632,6 +15647,7 @@ GetDebrisManager()->GetFont(0)->icons.FUN_00a1bfa0(true);
 }   // namespace f3m_00bf7840
 
 // @f3 0x00beece0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::TileTemplate::AddPair
 namespace fnv_00a0a410 {
 extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" int __cdecl sscanf(const char*, const char*, ...);
@@ -17845,6 +17861,7 @@ LayoutLine* FUN_00bf60e0::FUN_00bf65f0(LayoutItem* apItem, bool start) {
 }
 
 // @f3 0x00be9e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Controls::Controls
 #include <windows.h>
 #include <string.h>
 namespace task1968 {
@@ -19337,6 +19354,7 @@ Mgr* Mgr::FUN_00be9e80(int arg)
 }
 
 // @f3 0x00bf4890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FontManager::CalculateStringDimensions
 #include <string.h>
 #include <math.h>
 namespace task2010 {
@@ -19515,6 +19533,7 @@ Point Manager::FUN_00bf4890(const char* strText, int aiFont, float afWrapwidth, 
 }
 
 // @f3 0x00bfe1b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile3D::UpdateSequence
 #include <windows.h>
 #include <string.h>
 extern float DAT_01179830;
@@ -19945,6 +19964,7 @@ void FUN_00bfb870() {
 }
 
 // @f3 0x00bf3580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::UpdateAll
 namespace Native2078 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -20129,6 +20149,7 @@ void FUN_00bee1c0()
 }
 
 // @f3 0x00bfe740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile3D::MakeNode
 namespace f3m_00bfe5d0 {
 namespace task1260 {
 
@@ -20352,6 +20373,7 @@ void ClipTile::FUN_00bed540(float left, float top, float right, float bottom)
 }   // namespace f3m_00bed540
 
 // @f3 0x00be4b10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FutBinaryFileC::openForOverwrite
 #include <string>
 #include <stdio.h>
 extern const char kModeWriteBinary[];
@@ -20574,6 +20596,7 @@ DebugText::~DebugText() {
 }
 
 // @f3 0x00bf05a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::AddFadeControl
 namespace nbf05a0 {
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -20782,6 +20805,7 @@ void Atlas::FUN_00bf6980(const char* name)
 }   // namespace f3m_00bf6980
 
 // @f3 0x00beea70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::SetParent
 namespace f3m_00beea70 {
 
 struct Heap { void FUN_0086ba60(void* memory); };
@@ -20883,6 +20907,7 @@ void Tile::FUN_00beea70(Tile* newParent, Tile* sibling) {
 }
 
 // @f3 0x00bf00f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::FinalPostParse
 namespace NBF00F0 {
 
 struct TileBF;
@@ -21213,6 +21238,7 @@ void FUN_00bf3930(unsigned char* p) {
 }   // namespace f3m_00bf3930
 
 // @f3 0x00bfd070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Menu::GetXML
 struct FUN_00bfd070_Map
 {
     bool FUN_00bea7b0(unsigned int key, unsigned int& val);
@@ -23581,6 +23607,7 @@ unsigned int __stdcall FUN_00be7060(
 }   // namespace f3m_00be7060
 
 // @f3 0x00bf9c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DebugText::PrintLine
 namespace f3m_00bf9c70 {
 struct OwnerBF9C70 {
     virtual void vf00();
@@ -25793,6 +25820,7 @@ void* Obj::FUN_00beb3d0()
 }   // namespace f3m_00beb3d0
 
 // @f3 0x00bfcfe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Menu::Menu
 namespace f3m_00bfcfe0 {
 struct StandIn_bfcfe0 {
     unsigned int unk00;
@@ -25989,6 +26017,7 @@ extern "C" int __cdecl FUN_00bea720(const void* a, const void* b) {
 }   // namespace f3m_00bea720
 
 // @f3 0x00bf1a20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileText::~TileText
 namespace f3m_00bf1a20 {
 class FUN_00bf1040 {
 public:
@@ -26860,6 +26889,7 @@ void __cdecl FUN_00bf9ca0(FUN_00bf9ca0_Target* object, int a, int b, int c, int 
 }   // namespace f3m_00bf9ca0
 
 // @f3 0x00beafa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::Value::ClearActions
 namespace fnv_00a09200 {
 struct MemoryManager_00a09200 { void FUN_0086ba60(void*); };
 extern MemoryManager_00a09200 DAT_01090a78;
@@ -27622,6 +27652,7 @@ void FUN_00be1b40(Entry* first,Entry* last,const Entry& value){for(;first!=last;
 }   // namespace f3m_00be1b40
 
 // @f3 0x00bfe890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileText::Init
 namespace f3m_00bfe890 {
 namespace Worker2518 {
 struct Tile;
@@ -27703,6 +27734,7 @@ void FUN_00bf3960_shell::FUN_00bf3960(FUN_00bf3960_out* apOut, const char* apNam
 }   // namespace f3m_00bf3960
 
 // @f3 0x00beadf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::DeleteModel
 #include <windows.h>
 namespace f3m_00beadf0 {
 namespace Worker2536 {
@@ -28202,6 +28234,7 @@ FUN_00bf0f90::~FUN_00bf0f90()
 }
 
 // @f3 0x00bfc100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileMenu::Init
 namespace f3m_00bfc100 {
 struct MenuTile2535 {
 unsigned int unk00;
@@ -28239,6 +28272,7 @@ void MenuTile2535::FUN_00bfc100(MenuTile2535* parent, const char* name, MenuTile
 }   // namespace f3m_00bfc100
 
 // @f3 0x00be8b50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InputManager::Controls_ClearUserAction
 extern unsigned char DAT_011795a6;
 extern unsigned char DAT_011795a7;
 extern unsigned short DAT_011795a8;
@@ -28820,6 +28854,7 @@ int SB2561::FUN_00be5a40(char* _Ptr, unsigned int _Ptr_size, int _Count)
 }   // namespace f3m_00be5a40
 
 // @f3 0x00bf98b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::Extra::Extra
 namespace f3m_00bf98b0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace task2556 {
@@ -29458,6 +29493,7 @@ void Array::FUN_00bf4bf0(unsigned int newCapacity,unsigned int preserveCount) {
 }   // namespace f3m_00bf4bf0
 
 // @f3 0x00be46a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenBinaryFile::read
 namespace f3m_00be46a0 {
 void __cdecl FUN_00bdc3d0(char const*, int);
 
@@ -29849,6 +29885,7 @@ Elem* __cdecl FUN_00be1840(Elem* _First, Elem* _Last, Elem* _Dest, random_access
 }   // namespace f3m_00be1840
 
 // @f3 0x00bf1990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileText::TileText
 namespace f3m_00bf1990 {
 struct FUN_0053dc10 {
  FUN_0053dc10();
@@ -30099,6 +30136,7 @@ FUN_00be59e0_cls* FUN_00be59e0_cls::FUN_00be59e0(char* pPos, FNVSourceStringX* p
 }   // namespace f3m_00be59e0
 
 // @f3 0x00bea870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::GetValueQ
 namespace f3m_00bea870 {
 struct Lookup2693 { void* FUN_00bea870(int); };
 // @fnv 0x00a00e90
@@ -30623,6 +30661,7 @@ Element* Vector::FUN_00be2ae0(Element* dest,unsigned count,const Element& value)
 }   // namespace f3m_00be2ae0
 
 // @f3 0x00bfd430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileImage::Init
 namespace f3m_00bfd430 {
 class Owner_bfd430 {
 public:
@@ -32622,6 +32661,7 @@ int InputBindings::FUN_00be81c0(int a, int b)
 }   // namespace f3m_00be81c0
 
 // @f3 0x00be4790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FutBinaryFileC::FutBinaryFileC
 namespace f3m_00be4790 {
 namespace task2846 {
 struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -32645,6 +32685,7 @@ FUN_00be4790::FUN_00be4790(String input){name=input;if(name.size()!=8)FUN_00bdc3
 }   // namespace f3m_00be4790
 
 // @f3 0x00bf4c60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Font::GetLineOffsets
 namespace task2852 {
 struct NiPoint3 {float x,y,z;NiPoint3(){}};
 struct FontManagerHelper {NiPoint3 FUN_00bf4890(const char*,int,float,unsigned);};
@@ -34455,6 +34496,7 @@ void __cdecl FUN_00bf9c10(FUN_00bf9c10_Object* object,
 }   // namespace f3m_00bf9c10
 
 // @f3 0x00bfc1b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileMenu::~TileMenu
 extern bool DAT_011797c4[60];
 namespace f3m_00bfc1b0 {
 namespace task2853 {
@@ -34517,6 +34559,7 @@ FUN_00bfc1b0::~FUN_00bfc1b0() {
 }   // namespace f3m_00bfc1b0
 
 // @f3 0x00bed770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::RemoveFadeControl
 namespace f3_00bed770 {
 struct Tile { void FUN_00bed770(int trait); };
 struct FadeItem { int unk00,unk04,unk08,unk0c; int valueId; Tile* tile; };
@@ -34687,6 +34730,7 @@ int Owner::FUN_00be9700(int slot,unsigned char key,int state) {
 }   // namespace f3m_00be9700
 
 // @f3 0x00bf1ab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile3D::Tile3D
 #include <windows.h>
 namespace f3m_00bf1ab0 {
 namespace task2865 {
@@ -35257,6 +35301,7 @@ void Dispatch_be6bd0::FUN_00be6bd0(char* first, char* last, void* output)
 }   // namespace f3m_00be6bd0
 
 // @f3 0x00bf9d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DebugText::PrintLineC
 namespace f3m_00bf9d00 {
 struct Dispatch_bf9d00 {
     virtual void slot00();
@@ -35662,6 +35707,7 @@ FUN_00be56b0::~FUN_00be56b0() throw()
 }   // namespace f3m_00be56b0
 
 // @f3 0x00bfe0e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile3D::~Tile3D
 namespace f3m_00bfe0e0 {
 struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -36449,6 +36495,7 @@ FUN_00be5930::FUN_00be5930()
 }   // namespace f3m_00be5930
 
 // @f3 0x00bfb670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DebugText::PrintFormattedLine
 extern float DAT_00db38b8;
 namespace f3m_00bfb670 {
 
@@ -36488,6 +36535,7 @@ void __thiscall BFB670StandIn::FUN_00bfb670(
 }   // namespace f3m_00bfb670
 
 // @f3 0x00bef5a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::Init
 extern const char FUN_00db3438[];
 #pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_00bef5a0 {
@@ -36559,6 +36607,7 @@ void LocalOwner::FUN_00bef5a0(unsigned int first, unsigned int second, unsigned 
 }   // namespace f3m_00bef5a0
 
 // @f3 0x00bed850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::GetFadeEndFor
 struct Item850 {
     int unk00;
     float f04;
@@ -37192,6 +37241,7 @@ f3m_00beabd0::Tile* f3m_00beabd0::Tile::FUN_00beabd0(const char* key)
 }   // namespace f3m_00beabd0
 
 // @f3 0x00bf9ff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DebugTextExtraData::DebugTextExtraData
 namespace f3m_00bf9ff0 {
 namespace f3m_00bf9ff0 {
 struct FUN_008459f0 {
@@ -37225,6 +37275,7 @@ FUN_00bf9ff0::FUN_00bf9ff0(int a, const char* text, int c, int d) : FUN_008459f0
 }   // namespace f3m_00bf9ff0
 
 // @f3 0x00bfc680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Menu::FreeXMLArchive
 namespace f3m_00bfc680 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -37699,6 +37750,7 @@ float Tile_becfb0::FUN_00becfb0()
 }   // namespace f3m_00becfb0
 
 // @f3 0x00bedc80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::AddNeedsUpdate
 namespace w21 {
 struct Tile;
 struct List { void FUN_006e9670(Tile* const&); int FUN_0066bcc0(Tile* const&); };
@@ -37882,6 +37934,7 @@ void WalkTile::FUN_00bef410(int key, float v)
 }   // namespace f3m_00bef410
 
 // @f3 0x00bed970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::PlayTileSound
 namespace work_bed970 {
 
 struct Sound {
@@ -39229,6 +39282,7 @@ bool __cdecl FUN_00be34c0(const TriString& filename,Model& model) {
 }   // namespace f3m_00be34c0
 
 // @f3 0x00bf1eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::UpdateTile
 extern "C" unsigned long __readfsdword(unsigned long);
 extern "C" unsigned long _tls_index;
 extern "C" void _ReadWriteBarrier();
@@ -40071,6 +40125,7 @@ bool Tile::FUN_00beaca0(int trait)
 }
 
 // @f3 0x00be55d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::ios_base::~ios_base
 namespace f3m_00be55d0 {
 extern const void* DAT_00ea9244;
 void __cdecl FUN_00bff70a(void* obj);
@@ -40293,6 +40348,7 @@ int FileBuf::FUN_00be6430(int _Meta)
 }   // namespace f3m_00be6430
 
 // @f3 0x00bed0d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::InsertIncludedFiles
 #include <string.h>
 namespace f3m_00bed0d0 {
 struct Heap {
@@ -40655,6 +40711,7 @@ QLines* FontShell::FUN_00bf9520(QStr* str, QParams* p)
 }
 
 // @f3 0x00bef620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::Release
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
@@ -41088,6 +41145,7 @@ void __cdecl FUN_00bfc7e0(const char* path, Owner* owner)
 }
 
 // @f3 0x00bef8f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::ParseFile
 extern bool DAT_01179654;
 extern const char DAT_00eaa110[],DAT_00eaa0dc[],DAT_00eaa078[],DAT_00eaa060[],DAT_00eaa038[],DAT_00eaa01c[],DAT_00ea9fe0[],DAT_00ea9fb8[],DAT_00eaa088[],DAT_00eaa0b8[];
 namespace f3m_00bef8f0 {
@@ -41215,6 +41273,7 @@ S_00be5760* S_00be5760::FUN_00be5760(int p0, int p1)
 }   // namespace f3m_00be5760
 
 // @f3 0x00be5010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenBinaryFile::openForRead
 #include <string>
 #include <vector>
 #include <windows.h>
@@ -41290,6 +41349,7 @@ bool File::FUN_00be5010(std::string filename, bool flag) {
 }
 
 // @f3 0x00bfd920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileImage::MakeNode
 namespace f3m_00bfd920 {
 
 struct MemoryHeap
@@ -41591,6 +41651,7 @@ NiNode* TileImage::FUN_00bfd920()
 }
 
 // @f3 0x00be97a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Controls::GetUserAction
 namespace f3m_00be97a0 {
 extern bool DAT_011795c0;
 extern volatile int DAT_011795a4;
@@ -41765,6 +41826,7 @@ int Input97A0::FUN_00be97a0(int control, int state)
 }
 
 // @f3 0x00bfb050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DebugText::Print
 namespace f3m_00bfb050 {
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -42036,6 +42098,7 @@ int Font::FUN_00bf4d20(Text* text,int* piMaxWidth,int* piTotalHeight,int lineLim
 }   // namespace f3m_00bf4d20
 
 // @f3 0x00be4cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FutBinaryFileC::openForRead
 #include <string>
 #include <vector>
 #include <stdio.h>
@@ -42450,6 +42513,7 @@ void Owner::FUN_00be7910(int unused) {
 }
 
 // @f3 0x00bf6260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Font::MakeString
 #include <math.h>
 #include <string.h>
 extern double DAT_010731a8;
@@ -42836,6 +42900,7 @@ void __cdecl FUN_00bedcd0()
 }
 
 // @f3 0x00bf11d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::ConnectTraitsToTree
 namespace fo3_00bf11d0 {
 extern CRITICAL_SECTION DAT_01179690;
 extern const char DAT_00eaa21c[];
@@ -44948,6 +45013,7 @@ void S00bf6b80_Font::FUN_00bf6b80(const char* text, S00bf6b80_Info* info)
 }   // namespace f3m_00bf6b80
 
 // @f3 0x00bfa6d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DebugTextExtraData::`scalar deleting destructor'
 namespace f3m_00bfa6d0 {
 namespace f3m_00bfa6d0 {
 void __cdecl FUN_0089ec10(void*, unsigned);

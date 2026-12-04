@@ -2258,6 +2258,7 @@ struct FUN_00d9fb30_Stub {
     void FUN_00d9fb30();
 };
 // @fnv 0x00d9fb30
+// Proposed name (inferred, high confidence): BGSRepairItemList::~BGSRepairItemList
 void FUN_00d9fb30_Stub::FUN_00d9fb30()
 {
     *(int*)this = (int)&DAT_0102e388;
@@ -4032,6 +4033,7 @@ struct S00d944d0_Arg1 {
 
 // Records two timing entries (LtIntegrate, lt) in the TLS stream, calls FUN_00d89ed0, then invokes a2->ProcessCallback(a3, a3, 0).
 // @f3 0x00a234f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuSolveApplyGravityJob
 namespace timer3182 { extern char DAT_00e7d35c[]; extern char DAT_00e855cc[]; extern char DAT_00e0811c[]; }
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int dwTlsIndex);
@@ -5425,6 +5427,7 @@ struct D94Obj {
 };
 // Records two timing markers in a TLS buffer, calls FUN_00d29830 with a3 fields, then returns a2->ProcessCallback(a3, a3, 0).
 // @f3 0x00a23da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuBuildAccumulatorsJob
 struct D94BodyF3 {
     int u00;
     int u04;

@@ -242,6 +242,7 @@ struct S00d4da60_DashpotAction
 };
 
 // @f3 0x009da680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDashpotAction::applyAction
 extern "C" unsigned __int64 __rdtsc(void);
 extern unsigned long DAT_0116913c;
 extern char DAT_00e80290[];

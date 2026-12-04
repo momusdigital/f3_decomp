@@ -1923,6 +1923,7 @@ struct FUN_00ca90c0_cls
 };
 
 // @f3 0x0090d3e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::clone
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
 extern int DAT_0126988c;
@@ -2211,6 +2212,7 @@ struct S_00ca84b0_Entity
 
 // Sets the entity's collision shape, updating penetration depth and notifying the owning world of the change.
 // @f3 0x0090cc60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::setShape
 extern const double FUN_00de7348;
 
 struct S_00ca84b0_WorldStub
@@ -3036,6 +3038,7 @@ extern void __cdecl NotifyEntityRemoved(World* world, Entity* entity);
 
 // Processes an entity by dispatching an operation, updating the world manager, and handling post-processing callbacks based on world state.
 // @f3 0x0090d520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody
 struct ManagerFix;
 struct FlagByte
 {

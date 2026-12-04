@@ -56,6 +56,7 @@ void WorkerSet_724c90::FUN_00724c90()
 }
 
 // @f3 0x00724ba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AITaskThreadManager::AddThread
 #include <new>
 
 class TaskHeap
@@ -675,6 +676,7 @@ void Owner274::FUN_0072a4e0() {
 }
 
 // @f3 0x00727aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPlayerDistanceCheckController::BSPlayerDistanceCheckController
 class FUN_00837e10 {
 public:
     virtual ~FUN_00837e10();
@@ -1836,6 +1838,7 @@ void FUN_007246b0(void) {
 }   // namespace f3m_007246b0
 
 // @f3 0x00720f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::UpdateAnimation
 struct Fo3Proc;
 struct Fo3Item;
 struct Fo3Ext { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; float unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; float unk48; };
@@ -4574,6 +4577,7 @@ finish:
 }
 
 // @f3 0x00726210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PackageUpdateTaskData::HandleMobMessage
 namespace ReferenceUpdate {
 
 struct Reference;
@@ -5100,6 +5104,7 @@ void Updater::FUN_00726210(Reference* reference)
 } // namespace ReferenceUpdate
 
 // @f3 0x00727c60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InitCameraShake
 #include <stdio.h>
 
 extern "C" __declspec(dllimport) long __stdcall fnv_InterlockedDecrement(long volatile* lpAddend);
@@ -5732,6 +5737,7 @@ void __thiscall FUN_0073b570_Obj::FUN_0073b570(unsigned int value) {
 }   // namespace f3m_0073b570
 
 // @f3 0x007214b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::CastAlchemy
 namespace f3m_007214b0 {
 class MagicItem {
 public:
@@ -8081,6 +8087,7 @@ int Owner0073b4f0::FUN_0073b4f0() {
 }   // namespace f3m_0073b4f0
 
 // @f3 0x00723f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorValueStore::InvalidateDependentValues
 namespace f3m_00723f40 {
 // FNV reference 10110: ActorValueStore::InvalidateDependentValues.
 namespace Task0501 {
@@ -18167,6 +18174,7 @@ void FUN_00728230_Obj::FUN_00728230(unsigned char value) {
 }   // namespace f3m_00728230
 
 // @f3 0x007255a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MovementTaskData::HandleCountMessage
 struct CriticalSection_7255a0
 {
     void* DebugInfo;
@@ -18199,6 +18207,7 @@ void Cls_7255a0::FUN_007255a0(int arg)
 }
 
 // @f3 0x007213f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::DrinkPotion
 // Fallout 3 actor item/caster dispatch. FNV reference: EquipItemWithCaster.
 namespace f3_0373 {
 struct ItemForm {
@@ -18747,6 +18756,7 @@ void Obj73bb70::FUN_0073bb70(float v)
 }   // namespace f3m_0073bb70
 
 // @f3 0x007255c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MovementTaskData::HandleEndMessage
 namespace f3m_007255c0 {
 extern void (__stdcall *FUN_00d9b0a0)(void*);
 
@@ -26372,6 +26382,7 @@ Slot Owner::FUN_0073b6f0(unsigned int index){return slots[index];}
 }   // namespace f3m_0073b6f0
 
 // @f3 0x00723ff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AILinearTaskThread::OnStartup
 extern void* DAT_010f3400;extern unsigned long DAT_010f3170;
 namespace f3m_00723ff0 {
 namespace SmallThreadMemory {
@@ -26866,6 +26877,7 @@ void Owner7397::FUN_007397b0(Target7397* value) {
 }   // namespace f3m_007397b0
 
 // @f3 0x00727b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPlayerDistanceCheckController::Update
 namespace Proximity727b {
 struct Vector {float x,y,z;float FUN_00432bd0();};
 struct Object {
@@ -27686,12 +27698,14 @@ void Queue73a6::FUN_0073a6e0(Message73a6 message)
 }   // namespace f3m_0073a6e0
 
 // @f3 0x00726060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorsScriptTaskData::`scalar deleting destructor'
 namespace f3m_00726060 {
 namespace Delete6060 { struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; extern int DAT_00e1396c; struct Object { void* table; void FUN_00725eb0(); Object* FUN_00726060(unsigned); };
 Object* Object::FUN_00726060(unsigned mode) { table=&DAT_00e1396c; FUN_00725eb0(); if(mode&1) DAT_01090a78.FUN_0086ba60(this); return this; } }
 }   // namespace f3m_00726060
 
 // @f3 0x00725550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorsScriptTaskData::HandleCountMessage
 namespace LockAllA {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 struct Lock {void* debugInfo;long lockCount;long recursionCount;void* owner;void* semaphore;unsigned long spinCount;};
@@ -28593,6 +28607,7 @@ void Owner729ED0::FUN_00729ed0(unsigned index,float value) { if(N729ED0::DAT_010
 }   // namespace f3m_00729ed0
 
 // @f3 0x00725f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AnimationTaskData::`scalar deleting destructor'
 namespace f3m_00725f60 {
 namespace AnimationDataHeapA {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
 class MobileObjectTaskletData {public:virtual ~MobileObjectTaskletData();};
@@ -29657,6 +29672,7 @@ void __cdecl FUN_00727a80(void* value) {
 }
 
 // @f3 0x00725fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorUpdateTaskData::`scalar deleting destructor'
 namespace f3m_00725fe0 {
 namespace AnimationDataHeapA {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
 class MobileObjectTaskletData {public:virtual ~MobileObjectTaskletData();};
@@ -31062,6 +31078,7 @@ void Owner::FUN_0072a420(void*){DAT_0107a104->FUN_00454330(&entry->state,1);DAT_
 }
 
 // @f3 0x00724ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorsScriptTaskData::HandleMobMessage
 namespace f3m_00724ed0 {
 namespace N724ED0 {
 struct Target;struct Table{
@@ -31784,6 +31801,7 @@ void Ownerbb90::FUN_0072bb90(void* value) { if(!unk40) table->initialize(this,va
 }   // namespace f3m_0072bb90
 
 // @f3 0x00727bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPlayerDistanceCheckController::CreateClone
 extern void* DAT_00e1425c[];
 namespace f3m_00727bc0 {
 void* __cdecl FUN_0089eb90(unsigned int);
@@ -31819,6 +31837,7 @@ void Owner::FUN_00739940(bool retain){void* old=current;current=0;active=false;i
 }   // namespace f3m_00739940
 
 // @f3 0x00727020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BaseProcess::BaseProcess
 namespace f3m_00727020 {
 namespace G7270 {extern void* DAT_00e13a34;}
 struct Member7270 {
@@ -32967,6 +32986,7 @@ void Owner::FUN_007399d0(bool apply){unsigned old=current;current=0;pending=fals
 }   // namespace f3m_007399d0
 
 // @f3 0x007254c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorUpdateTaskData::HandleCountMessage
 namespace f3m_007254c0 {
 namespace Lock54c0 { extern int DAT_0107b118; extern void (__stdcall* DAT_00d9b09c)(void*); struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38; void FUN_007254c0(void*); };
 void Owner::FUN_007254c0(void*) { unk38=0; DAT_00d9b09c(&DAT_0107b118); } }
@@ -35459,6 +35479,7 @@ float Actor::FUN_007302c0(int first,unsigned index,int third) {
 }
 
 // @f3 0x00724e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorUpdateTaskData::HandleMobMessage
 namespace f3m_00724e90 {
 struct Receiver;
 struct ReceiverTable {
@@ -35729,6 +35750,7 @@ void Owner::FUN_00724e90(Receiver* receiver) {
 }   // namespace f3m_00724e90
 
 // @f3 0x00724100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSLinearTaskThread::ThreadProc
 namespace f3m_00724100 {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void*,long,long*);
 namespace thread100 {
@@ -35878,6 +35900,7 @@ Object* Object::FUN_00729af0(void* argument) {
 }   // namespace f3m_00729af0
 
 // @f3 0x00725120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetectionTaskData::HandleCountMessage
 namespace f3m_00725120 {
 namespace N725120 {struct Owner{
  int unknown00;
@@ -36648,6 +36671,7 @@ bool Object::FUN_0072f880(int unused,int first,int second,bool alternate){
 }   // namespace f3m_0072f880
 
 // @f3 0x00725580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorsScriptTaskData::HandleEndMessage
 namespace f3m_00725580 {
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 namespace Release7255 {extern int DAT_0107b0d0,DAT_0107b0ec,DAT_0107b118;struct Release{void FUN_00725580(int);};void Release::FUN_00725580(int unused){LeaveCriticalSection(&DAT_0107b0d0);LeaveCriticalSection(&DAT_0107b0ec);LeaveCriticalSection(&DAT_0107b118);}}
@@ -36665,6 +36689,7 @@ void Queue::FUN_0073a610(Node** node){lock.Acquire();(*node)->next=head;head=*no
 }   // namespace f3m_0073a610
 
 // @f3 0x00723fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorValueStore::InvalidateValue
 namespace f3m_00723fc0 {
 namespace InvalidateActorValue {
 struct Entry {bool pending;float value;};
@@ -36674,6 +36699,7 @@ void Values::FUN_00723fc0(unsigned int index){if(index<=72){entries[index].pendi
 }   // namespace f3m_00723fc0
 
 // @f3 0x00727af0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPlayerDistanceCheckController::`scalar deleting destructor'
 namespace current727 {
 extern char DAT_00e1425c;
 extern void __cdecl FUN_0089ec10(void*,unsigned);
@@ -40517,6 +40543,7 @@ bool __stdcall FUN_00721a20(int unk, float* pf, int* pi, int unk2)
 }   // namespace f3m_00721a20
 
 // @f3 0x00725fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PackageUpdateTaskData::`scalar deleting destructor'
 extern int DAT_00e1390c;
 namespace f3m_00725fa0 {
 // 0x00725fa0: scalar deleting destructor for the class whose vtable is 0x00e1390c,
@@ -40590,6 +40617,7 @@ bool ThreadList_73a650::FUN_0073a650(Node_73a650** out)
 }   // namespace f3m_0073a650
 
 // @f3 0x00724a80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AILinearTaskThreadManager::CreateThreads
 extern int DAT_0106cd30;
 extern int DAT_0107b02c;
 extern int DAT_0107b014;
@@ -42198,6 +42226,7 @@ void C734870::FUN_00734870()
 }   // namespace f3m_00734870
 
 // @f3 0x00724e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AnimationTaskData::HandleMobMessage
 namespace f3m_00724e50 {
 namespace N724E50 {
 struct Actor724 {
@@ -45129,6 +45158,7 @@ void C739a10_Obj::FUN_00739a10(bool enable)
 }   // namespace f3m_00739a10
 
 // @f3 0x00725520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PackageUpdateTaskData::HandleEndMessage
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 namespace Finish273{
 extern float DAT_01090bac;extern unsigned char DAT_0107b0d0;
@@ -46004,6 +46034,7 @@ bool __cdecl FUN_0073cdd0(Ref_73cdd0* reference)
 }
 
 // @f3 0x007254a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AnimationTaskData::HandleEndMessage
 namespace f3m_007254a0 {
 void __stdcall FUN_007254a0(int arg)
 {
@@ -46834,6 +46865,7 @@ void Q731320Self::FUN_00731320(Q731320Arg* arg, Q731320Data* data)
 }   // namespace f3m_00731320
 
 // @f3 0x00724b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AITaskThread::AITaskThread
 namespace f3m_00724b30 {
 namespace q724b30 {
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b0f4(void*, int, int, void*);
@@ -52244,6 +52276,7 @@ void Owner::FUN_00723670(){
 }
 
 // @f3 0x00725180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetectionTaskData::HandleMobMessage
 __forceinline const float& MinimumChance(const float& left,const float& right) { return left < right ? left : right; }
 extern const float DAT_00db954c;
 namespace work39 {
@@ -53765,6 +53798,7 @@ notifyTarget:
 }   // namespace f3m_0072edf0
 
 // @f3 0x00725f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetectionTaskData::`scalar deleting destructor'
 namespace n725 {
 struct Heap72{void FUN_0086ba60(void* p);};
 extern Heap72 DAT_01090a78;
@@ -53777,6 +53811,7 @@ struct FUN_00725f20{
 FUN_00725f20::~FUN_00725f20(){FUN_00725eb0();}
 
 // @f3 0x00725150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetectionTaskData::HandleEndMessage
 namespace f3m_00725150 {
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* cs);
@@ -53823,6 +53858,7 @@ int QOwner_729f30::FUN_00729f30(int id, float value, int extra)
 }   // namespace f3m_00729f30
 
 // @f3 0x00726020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MovementTaskData::`scalar deleting destructor'
 namespace f3m_00726020 {
 struct Base726 {
     virtual ~Base726();
@@ -57336,6 +57372,7 @@ void Owner::FUN_00722a10(){if(DAT_0116ef70&&DAT_0116efb0>=2){Lookup* l=GetLookup
 }   // namespace f3m_00722a10
 
 // @f3 0x00723ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorPackage::FinishLoadGame
 namespace f3m_00723ca0 {
 namespace workerB723ca0 {
 struct Item{virtual void slot00();virtual void slot04();virtual void slot08();virtual void slot0c();virtual void slot10();virtual void slot14();virtual void slot18();virtual void slot1c();virtual void slot20();virtual void slot24();virtual void slot28();virtual void slot2c();virtual void slot30();virtual void slot34();virtual void slot38();virtual void slot3c();virtual void slot40();virtual void slot44();virtual void slot48();virtual void slot4c();virtual void slot50();virtual void slot54();virtual void slot58();virtual void slot5c();virtual void slot60();virtual void slot64();virtual void slot68();virtual void slot6c();virtual void slot70();virtual void slot74();virtual void slot78();virtual void slot7c();virtual void slot80();virtual void Process(void*); void Update(void* const volatile& arg){Process(arg);}virtual void slot88();virtual void slot8c();virtual void slot90();virtual void slot94();virtual void slot98();virtual void slot9c();virtual void slota0();virtual void slota4();virtual void slota8();virtual void slotac();virtual void slotb0();virtual void slotb4();virtual void slotb8();virtual void slotbc();virtual void slotc0();virtual void slotc4();virtual void slotc8();virtual void slotcc();virtual void slotd0();virtual void slotd4();virtual void slotd8();virtual void slotdc();virtual void slote0();virtual void slote4();virtual void slote8();virtual void slotec();virtual void slotf0();virtual void slotf4();virtual void slotf8();virtual void slotfc();virtual void slot100();virtual void slot104();virtual void slot108();virtual void slot10c();virtual void slot110();virtual void slot114();virtual void slot118();virtual void slot11c();virtual void slot120();virtual void slot124();virtual void slot128();virtual void slot12c();virtual const char* Name();int unk04,unk08;int data;int unk10,unk14,unk18,unk1c;signed char type;int Type(){return type;}};
@@ -70868,6 +70905,7 @@ bool Fader739::FUN_007392e0(Actor739* a)
 }
 
 // @f3 0x00723100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::UpdateMagic
 #include <intrin.h>
 #include <string.h>
 extern unsigned long _tls_index;
@@ -72461,6 +72499,7 @@ void Owner::FUN_007250b0(unsigned count, Node* nodes) {
 }   // namespace f3m_007250b0
 
 // @f3 0x007240a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSLinearTaskThread::BSLinearTaskThread
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void*, long, long, const char*);
 namespace Imports544 {
 extern int DAT_00e13788;
@@ -75336,6 +75375,7 @@ void ProcessEatProcess008e3140::FUN_0073c620(Ref2102* actor, Ref2102* preferred)
 }   // namespace f3m_0073c620
 
 // @f3 0x0072aeb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighActorCuller::Operate
 #include <intrin.h>
 struct Bound16 { float a; float b; float c; float d; };
 struct Struct12 { int a; int b; int c; };
@@ -75753,6 +75793,7 @@ void Self::FUN_0072aeb0(Arg* arg)
 }
 
 // @f3 0x0072a7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InitGunWobble
 #include <string.h>
 
 namespace f3m_0072a7e0 {
@@ -77054,6 +77095,7 @@ void Owner::FUN_00731080(Subject* subject, Context* context) {
 }   // namespace f3m_00731080
 
 // @f3 0x0072f170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::ProcessWanderOneHour
 #include <stdio.h>
 namespace f3m_0072f170 {
 namespace f3m_0072f170 {
@@ -77554,6 +77596,7 @@ void n7224c0::Actor::FUN_007224c0()
 }   // namespace f3m_007224c0
 
 // @f3 0x0072fa30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::AimAtTarget
 #include <intrin.h>
 namespace f3m_0072fa30 {
 struct Vec { float x,y,z; Vec operator-(const Vec& rhs) const { Vec v; v.x=x-rhs.x; v.y=y-rhs.y; v.z=z-rhs.z; return v; } float LengthSquared() const { return x*x+y*y+z*z; } }; struct Subject; struct Item { int unk00; }; struct Resource { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64; float scale; };
@@ -89996,6 +90039,7 @@ bool Obj_00730160::FUN_00730160(unsigned char* p)
 }   // namespace f3m_00730160
 
 // @f3 0x00725480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AnimationTaskData::HandleCountMessage
 extern CriticalSection_7255a0 g_aiLock0;
 extern CriticalSection_7255a0 g_aiLock1;
 namespace f3m_00725480 {
@@ -90864,6 +90908,7 @@ bool Object::FUN_0072f0e0(Item* item,int){Handle* h=get();if(!h)return false;{se
 }   // namespace f3m_0072f0e0
 
 // @f3 0x00724f10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MovementTaskData::HandleMobMessage
 namespace f3m_00724f10 {
 namespace Update343 {
 struct Manager{int FUN_0076c8e0();};extern Manager* DAT_0107a104;
@@ -90943,6 +90988,7 @@ void Pool::FUN_00725d60(Node** incoming){volatile long* guard=&lock;Exchange exc
 }
 
 // @f3 0x00726140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AITaskThread::ThreadProc
 namespace c3_00726140 {
 
 extern unsigned long (__stdcall* DAT_00d9b08c)(void* handle, unsigned long milliseconds);
@@ -91024,6 +91070,7 @@ int Worker::FUN_00726140()
 }
 
 // @f3 0x0072ff10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::FindSpecialIdletoPlay
 namespace f3m_0072ff10 {
 namespace c4_0072ff10 {
 
@@ -94833,6 +94880,7 @@ bool Owner::FUN_00721ed0(Entry* entry, Target* target, Actor* actor, bool* flag)
 }   // namespace f3m_00721ed0
 
 // @f3 0x007348d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::EvaluateBoneLod
 #include <math.h>
 
 namespace BoneLodUpdate {
@@ -98710,6 +98758,7 @@ void mode::FUN_007337d0(unk60* actor, bool complete, int direction, bool retry)
 } // namespace Rebuild7337
 
 // @f3 0x00726970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ArrowProjectile::PickSceneGraph
 extern int DAT_010f2ee0;
 extern int DAT_010f33b4;
 namespace f3m_00726970 {
@@ -99195,6 +99244,7 @@ SceneObject* __cdecl FUN_00726970(SceneObject* object, Point3 start, Point3 dire
 }   // namespace f3m_00726970
 
 // @f3 0x00727fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): UpdateCameraShake
 #include <math.h>
 namespace n727fb0 {
 // 3x3 rotation matrix, row-major. The three helpers below are header inline functions of the matrix class
@@ -99685,6 +99735,7 @@ Item* Manager::FUN_0073f410(Actor* a1, int a2, bool a3, int a4, int a5, bool a6,
 }
 
 // @f3 0x00725f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PackageUpdateTaskData::~PackageUpdateTaskData
 extern int DAT_00e1390c;
 namespace f3m_00725f90 {
 namespace f3m_00725f90 {
@@ -99700,6 +99751,7 @@ void Cls_725f90::FUN_00725f90() {
 }   // namespace f3m_00725f90
 
 // @f3 0x00725f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AnimationTaskData::~AnimationTaskData
 extern void* const DAT_00e138ec;
 namespace f3m_00725f50 {
 
@@ -99718,6 +99770,7 @@ void Obj::FUN_00725f50() {
 }   // namespace f3m_00725f50
 
 // @f3 0x00725f10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetectionTaskData::~DetectionTaskData
 extern const void* DAT_00e138cc;
 namespace f3m_00725f10 {
 namespace f3_00725f10 {
@@ -99748,6 +99801,7 @@ FUN_00729a50::FUN_00729a50() {
 }   // namespace f3m_00729a50
 
 // @f3 0x00725fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorUpdateTaskData::~ActorUpdateTaskData
 extern int FUN_00e1392c;
 namespace f3m_00725fd0 {
 namespace Dtor_00725fd0
@@ -99768,6 +99822,7 @@ void Owner::FUN_00725fd0()
 }   // namespace f3m_00725fd0
 
 // @f3 0x00726010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MovementTaskData::~MovementTaskData
 extern int FUN_00e1394c;
 namespace f3m_00726010 {
 namespace Dtor_00726010
@@ -99788,6 +99843,7 @@ void Owner::FUN_00726010()
 }   // namespace f3m_00726010
 
 // @f3 0x00726050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorsScriptTaskData::~ActorsScriptTaskData
 extern int DAT_00e1396c;
 namespace f3m_00726050 {
 namespace Dtor_00726050
@@ -99958,6 +100014,7 @@ bool __stdcall FUN_00721a40(int p0, int p1, int p2, int p3)
 }   // namespace f3m_00721a40
 
 // @f3 0x00721a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicCaster::GetMagicEffectivenessModifier
 namespace f3m_00721a50 {
 float __stdcall FUN_00721a50(int p0, int p1)
 {

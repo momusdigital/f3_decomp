@@ -109,6 +109,7 @@ __forceinline int read24(const Byte* p) { return (int(p[0])*256+p[1])*256+p[2]; 
 __forceinline int read32(const Byte* p) { return ((int(p[0])*256+p[1])*256+p[2])*256+p[3]; }
 
 // @f3 0x00a9ce90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppModifyVirtualMachine::queryModicationPointsRecursive
 struct SplitWorkspace { int leftJump,rightJump; BoolResult c4,c2,c1,c3; };
 struct MatchStream {
  int unk00,unk04,unk08;
@@ -343,6 +344,7 @@ struct S00e67230_Machine {
 };
 
 // @f3 0x00a9d740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppModifyVirtualMachine::queryAabb
 extern Byte DAT_0116d0a2;
 Byte __cdecl FUN_00a284b0(int value);
 struct FUN_00a9ce90_cls

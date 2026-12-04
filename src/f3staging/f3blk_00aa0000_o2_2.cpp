@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00ab46c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPortalGraph::AttachAlwaysRenderChild
 extern CRITICAL_SECTION DAT_0116daf4;
 namespace f3m_00ab46c0 {
 
@@ -277,6 +278,7 @@ PtrC5BB ArrayC5BB::FUN_00ab3dd0(unsigned int index)
 }   // namespace f3m_00ab3dd0
 
 // @f3 0x00aa7510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): INISettingCollection::WriteSetting
 namespace f3m_00aa7510 {
 struct Setting56 {
     const char* name;
@@ -1018,6 +1020,7 @@ void Owner_c5b5f0::FUN_00ab48d0(RefObj* pkObj)
 }   // namespace f3m_00ab48d0
 
 // @f3 0x00aaa120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundNode::~BSMultiBoundNode
 #include <windows.h>
 namespace f3m_00aaa120 {
 namespace task2533 {
@@ -1712,6 +1715,7 @@ void Collector::FUN_00ab8cc0(NiAVObject* obj)
 }   // namespace f3m_00ab8cc0
 
 // @f3 0x00aaf800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBSBoneLODController::NiBSBoneLODController
 #include <windows.h>
 extern int DAT_00e30c9c;
 namespace f3m_00aaf800 {

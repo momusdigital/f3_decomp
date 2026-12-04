@@ -402,6 +402,7 @@ struct MotionMassView : hkpMotionC864F
 
 // Reads the inverse-mass component from m_kInertiaAndMassInv, returns 0.0f if it is zero, otherwise returns its reciprocal as the mass.
 // @f3 0x008f8410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMotion::getMass
 float MotionMassView::FUN_00c86430()
 {
     float invMass = m_kInertiaAndMassInv.m_vComponents.m128_f32[3];

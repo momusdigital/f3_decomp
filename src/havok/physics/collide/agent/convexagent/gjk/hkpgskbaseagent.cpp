@@ -1151,6 +1151,7 @@ struct S_00dac0b0_Agent : hkpGskBaseAgent
 };
 
 // @f3 0x00a34ac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGskBaseAgent::getPenetrations
 extern const char DAT_00e85ff8[], DAT_00e85ff0[], DAT_00e85fe4[], DAT_00e0811c[];
 struct S_00dac0b0_Transform;
 struct S_00dac0b0_PackedCache;

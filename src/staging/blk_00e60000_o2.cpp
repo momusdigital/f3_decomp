@@ -37,6 +37,7 @@ struct FUN_00e7d230_cls
 
 // Calls FUN_00e7d1b0, then deletes this (size 0x24) when bit 0 of a is set, and returns this.
 // @fnv 0x00e7d230
+// Proposed name (inferred, high confidence): NiDX9TextureBufferData::`scalar deleting destructor'
 FUN_00e7d230_cls* __thiscall FUN_00e7d230_cls::DestroyIfFlagged(int aiFlags)
 {
     FUN_00e7d1b0();
@@ -821,6 +822,7 @@ struct FUN_00e7d1b0_Class
 };
 
 // @fnv 0x00e7d1b0
+// Proposed name (inferred, high confidence): NiDX9TextureBufferData::~NiDX9TextureBufferData
 void FUN_00e7d1b0_Class::FUN_00e7d1b0()
 {
     void* p = *(void**)((char*)this + 0x20);
@@ -858,6 +860,7 @@ struct FUN_00e7d690_Class
 
 // Calls FUN_00e7d4e0, frees this with operator delete when flags has bit 1 set, and returns this.
 // @fnv 0x00e7d690
+// Proposed name (inferred, high confidence): NiPSysSphereEmitter::`scalar deleting destructor'
 FUN_00e7d690_Class* FUN_00e7d690_Class::FUN_00e7d690(int flags)
 {
     FUN_00e7d4e0();
@@ -894,6 +897,7 @@ struct FUN_00e7dbc0_Class
 };
 
 // @fnv 0x00e7dbc0
+// Proposed name (inferred, high confidence): NiDX9AdditionalDepthStencilBufferData::~NiDX9AdditionalDepthStencilBufferData
 void FUN_00e7dbc0_Class::FUN_00e7dbc0()
 {
     *(int*)this = (int)&DAT_010ef184;
@@ -2828,6 +2832,7 @@ class FUN_00e68830 : public E68830Base
 
 // Destructor for FUN_00e68830; the body is empty and the compiler-generated member cleanup handles the NiPointer member.
 // @fnv 0x00e68830
+// Proposed name (inferred, high confidence): NiDX9SourceTextureData::~NiDX9SourceTextureData
 FUN_00e68830::~FUN_00e68830() throw()
 {}
 
@@ -3238,6 +3243,7 @@ struct FUN_00e68ea0_cls
 };
 
 // @fnv 0x00e68ea0
+// Proposed name (inferred, high confidence): NiDX9SourceTextureData::`scalar deleting destructor'
 FUN_00e68ea0_cls* FUN_00e68ea0_cls::FUN_00e68ea0(unsigned char acFlags)
 {
     *(void* volatile*)&m_vptr = DAT_010ed37c;
@@ -4565,6 +4571,7 @@ struct FUN_00e7d4e0_cls
 
 // Resets the vtable, releases m_58 and m_14, frees m_0c via the pool, and decrements DAT_011f4400.
 // @fnv 0x00e7d4e0
+// Proposed name (inferred, high confidence): NiDX9ImplicitBufferData::~NiDX9ImplicitBufferData
 void FUN_00e7d4e0_cls::FUN_00e7d4e0()
 {
     m_vptr = (int)&DAT_010ef06c;
@@ -4630,6 +4637,7 @@ struct FUN_00e7d620_cls
 
 // Resets the vtable, releases m_14, frees m_0c via the pool, decrements DAT_011f4400 and optionally frees this with size 0x20.
 // @fnv 0x00e7d620
+// Proposed name (inferred, high confidence): NiDX92DBufferData::`scalar deleting destructor'
 FUN_00e7d620_cls* FUN_00e7d620_cls::FUN_00e7d620(unsigned char acFlags)
 {
     m_vptr = (int)&DAT_010eeed4;
@@ -5071,6 +5079,7 @@ struct FUN_00e687a0 : Mid_00e687a0
 };
 // Constructs the object by forwarding p1 and p2 to the base constructor and leaving the Q74 member default-initialized.
 // @fnv 0x00e687a0
+// Proposed name (inferred, high confidence): NiDX9SourceTextureData::NiDX9SourceTextureData
 FUN_00e687a0::FUN_00e687a0(int p1, int p2) : Mid_00e687a0(p1, p2)
 {}
 

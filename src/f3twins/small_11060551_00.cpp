@@ -399,6 +399,7 @@ void __fastcall FUN_00ab0350(void*);
 void __fastcall FUN_00aba0b0(void*);
 
 struct C_00898ad0 { void* FUN_00898ad0(unsigned char); };
+// Proposed name (inferred, high confidence): NiD3DShaderProgramFactory::`scalar deleting destructor'
 void* C_00898ad0::FUN_00898ad0(unsigned char f)
 {
     FUN_008989a0(this);
@@ -407,6 +408,7 @@ void* C_00898ad0::FUN_00898ad0(unsigned char f)
 }
 
 struct C_008be510 { void* FUN_008be510(unsigned char); };
+// Proposed name (inferred, high confidence): BSGrabIKNote::`scalar deleting destructor'
 void* C_008be510::FUN_008be510(unsigned char f)
 {
     FUN_008be9e0(this);
@@ -415,6 +417,7 @@ void* C_008be510::FUN_008be510(unsigned char f)
 }
 
 struct C_008d1e00 { void* FUN_008d1e00(unsigned char); };
+// Proposed name (inferred, high confidence): NiBSplineInterpolator::`scalar deleting destructor'
 void* C_008d1e00::FUN_008d1e00(unsigned char f)
 {
     FUN_008d1ba0(this);
@@ -423,6 +426,7 @@ void* C_008d1e00::FUN_008d1e00(unsigned char f)
 }
 
 struct C_0092dc70 { void* FUN_0092dc70(unsigned char); };
+// Proposed name (inferred, high confidence): bhkRagdollTemplate::`scalar deleting destructor'
 void* C_0092dc70::FUN_0092dc70(unsigned char f)
 {
     FUN_0092da70(this);
@@ -431,6 +435,7 @@ void* C_0092dc70::FUN_0092dc70(unsigned char f)
 }
 
 struct C_00aaa8f0 { void* FUN_00aaa8f0(unsigned char); };
+// Proposed name (inferred, high confidence): BSWindModifier::`scalar deleting destructor'
 void* C_00aaa8f0::FUN_00aaa8f0(unsigned char f)
 {
     FUN_00ac5e40(this);
@@ -439,6 +444,7 @@ void* C_00aaa8f0::FUN_00aaa8f0(unsigned char f)
 }
 
 struct C_00ab04c0 { void* FUN_00ab04c0(unsigned char); };
+// Proposed name (inferred, high confidence): BSFurnitureMarker::`scalar deleting destructor'
 void* C_00ab04c0::FUN_00ab04c0(unsigned char f)
 {
     FUN_00ab0350(this);
@@ -447,6 +453,7 @@ void* C_00ab04c0::FUN_00ab04c0(unsigned char f)
 }
 
 struct C_00aba250 { void* FUN_00aba250(unsigned char); };
+// Proposed name (inferred, high confidence): BSTextureData::`scalar deleting destructor'
 void* C_00aba250::FUN_00aba250(unsigned char f)
 {
     FUN_00aba0b0(this);

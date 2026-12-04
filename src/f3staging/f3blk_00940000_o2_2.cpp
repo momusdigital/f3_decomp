@@ -67,6 +67,7 @@ void Owner04f0::FUN_009504f0(int a, int b, float c)
 }   // namespace f3m_009504f0
 
 // @f3 0x00944050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpHavokSnapshot::ConvertListener::~ConvertListener
 namespace f3m_00944050 {
 
 
@@ -112,6 +113,7 @@ FUN_00944050::~FUN_00944050() throw()
 }   // namespace f3m_00944050
 
 // @f3 0x0095aec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpResponseModifier::disableConstraint
 #include <windows.h>
 extern unsigned long hkMonitorStreamTls;
 extern unsigned long DAT_010f3170;
@@ -253,6 +255,7 @@ void __cdecl FUN_0095aec0(hkpConstraintInstance* apInstance, ConstraintInput* ap
 }   // namespace f3m_0095aec0
 
 // @f3 0x00949bf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkRagdollConstraintCinfo::CloneData
 #include <windows.h>
 extern DWORD DAT_010f3170;
 namespace f3m_00949bf0 {
@@ -825,6 +828,7 @@ void Owner::FUN_009459c0(Arg* arg)
 }   // namespace f3m_009459c0
 
 // @f3 0x00946380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkSpringAction::Init
 #include <windows.h>
 namespace f3m_00946380 {
 
@@ -948,6 +952,7 @@ void World946380::FUN_00946380(SpringDesc946380* desc) {
 }   // namespace f3m_00946380
 
 // @f3 0x00946970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMotorAction::Init
 #include <windows.h>
 extern DWORD DAT_010f3170;
 namespace f3m_00946970 {
@@ -1055,6 +1060,7 @@ void Owner::FUN_00946970(Input* input) {
 }   // namespace f3m_00946970
 
 // @f3 0x0094ea60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkPlaneShape::Init
 #include <windows.h>
 extern DWORD DAT_010f3170;
 namespace f3m_0094ea60 {
@@ -1129,6 +1135,7 @@ void Owner::FUN_0094ea60(Info* info){
 }   // namespace f3m_0094ea60
 
 // @f3 0x00942cf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldRayCaster::castRayGroup
 #include <windows.h>
 extern unsigned long DAT_0116913c;
 extern unsigned long DAT_010f3170;
@@ -1295,6 +1302,7 @@ void Owner::FUN_00942cf0(Obj* a1, Blk* a2, int a3, char* a4, int a5, int a6)
 }   // namespace f3m_00942cf0
 
 // @f3 0x00945a80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCachingShapePhantomRay::castRay
 namespace f3m_00945a80 {
 
 

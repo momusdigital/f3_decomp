@@ -248,6 +248,7 @@ struct __declspec(align(16)) FUN_00c9ce00_cls
     void FUN_00c9ce00(int);
 };
 // @f3 0x009d4840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): getVtablehkpEntity
 struct FUN_0090b6c0_arg
 {
     int iValue;

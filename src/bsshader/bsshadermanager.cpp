@@ -2290,6 +2290,7 @@ struct FUN_00b55b00_prop
 };
 
 // @f3 0x00adbf10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderManager::RecursiveSetForcedDarkness
 void __cdecl FUN_00b55b00(PropHelper* pPropHelper, float fValue)
 {
     FUN_00b55b00_prop* prop = (FUN_00b55b00_prop*)pPropHelper->GetProperty(3);
@@ -3668,6 +3669,7 @@ RefShader* __cdecl CreateTreeShader();
 
 // Returns the cached RefShader for the given index, lazily creating it via a switch on the index if it is not yet initialized.
 // @f3 0x00adb960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderManager::GetShader
 Shader* __cdecl FUN_00b55560(void* aiIndex)
 {
     if (!DAT_011f9508 || (unsigned int)aiIndex > 0x22)
@@ -4669,6 +4671,7 @@ extern "C" void* memmove(void*, const void*, unsigned int);
 extern "C" void* FUN_00ec61c0(void*, int, unsigned int);
 // Copies tangent and binormal data from extra data when present; otherwise computes per-vertex vectors from UVs and normals and updates geometry data.
 // @f3 0x00adaf60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderManager::CreateTangentSpaceSimple
 __forceinline void AddSecond(NiPoint3& d,const NiPoint3& s) { d.x+=s.x; d.y+=s.Y(); d.z+=s.z; }
 __forceinline void AddBasis(NiPoint3& d,const NiPoint3& s) { float dx=d.x; d.x=dx+s.x; float dy=d.y; d.y=dy+s.Y(); float sz=s.z; d.z=d.z+sz; }
 __forceinline NiPoint3 CrossAccess(const NiPoint3& a,const NiPoint3& b) { NiPoint3 r(a.y*b.z-a.z*b.y,a.z*b.x-a.X()*b.z,a.X()*b.y-a.y*b.x); return r; }

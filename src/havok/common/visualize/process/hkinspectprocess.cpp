@@ -128,6 +128,7 @@ class FUN_00ddb600 : public hkRefObjDDB6, public hkListenerDDB6
 };
 
 // @f3 0x00a63380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkInspectProcess::hkInspectProcess
 void __cdecl FUN_00a63350(void* userData);
 
 struct hkSourceStandInDDB6

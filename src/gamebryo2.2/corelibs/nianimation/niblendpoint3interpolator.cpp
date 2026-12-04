@@ -265,6 +265,7 @@ struct FUN_00a55a10
 };
 
 // @fnv 0x00a55a10
+// Proposed name (inferred, high confidence): NiBlendPoint3Interpolator::NiBlendPoint3Interpolator
 FUN_00a55a10::FUN_00a55a10(void* apArg, float f, void* c)
 {
     ((FUN_00a370b0_tgt*)this)->Init(apArg, f, c);

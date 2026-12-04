@@ -448,6 +448,7 @@ struct FUN_00eacd60
 
 // Constructor: calls Init(0), zeroes several fields, stores pointers to DAT_010f18bc and values from DAT_011f426c/4270/4274, and sets m_24=2, m_28=3.
 // @f3 0x0080fa90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiCollisionData::NiCollisionData
 FUN_00eacd60::FUN_00eacd60()
 {
     Init(0);

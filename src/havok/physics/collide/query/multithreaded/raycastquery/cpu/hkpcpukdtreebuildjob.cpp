@@ -583,6 +583,7 @@ void __cdecl FUN_00df0680(void* a, int b, int c, int d);
 
 // Writes profiler records, clears a buffer, calls FUN_00d8d030, queues an S00d947e0_Cmd via a2->FUN_00d04b50, calls FUN_00df0680, then calls a2->ProcessCallback.
 // @f3 0x00a23820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuSolveConstraintsJob
 // 0x00a23820 - hkCpuSolveConstraintsJob (Havok thread pool): monitor-stream timer begin, solver
 // temporaries cleared, constraints solved, integrate-motion job queued, solver results exported, job finished.
 #include <new>

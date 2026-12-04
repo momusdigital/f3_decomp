@@ -1134,6 +1134,7 @@ inline void clear(hkUint32* bits, int i) {
     bits[idx] &= ~(1u << (i & 31));
 }
 // @f3 0x00991290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::setBitsBasedOnXInterval
 void S_00d112c0::FUN_00d112c0(int numNodes, int key, const S_00d112c0_Node* aabb, hkUint16 skip, hkUint32* bits)
 {
     unsigned minX = aabb->m_min0;
@@ -2987,6 +2988,7 @@ __forceinline void S4ef0Owner::_querySingleAabb(const S4ef0Aabb& aabb,int type,S
  querySingleAabbSub(object,bitField,refNode,type,pairsOut,nodesOut,collector);
 }
 // @f3 0x00991ee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::querySingleAabb
 extern unsigned int DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern const float DAT_01060dd0[4];

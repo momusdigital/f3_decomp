@@ -856,6 +856,7 @@ int __cdecl FUN_00a57ba0(const f3m_00a57ba0::Vec4Array& planesIn,f3m_00a57ba0::V
 }   // namespace f3m_00a57ba0
 
 // @f3 0x00a51540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBallSocketChainBuildJacobian
 namespace f3m_00a51540 {
 // FUN_00a51540 = Havok 5.5.0 hkBallSocketChainBuildJacobian (hkpConstraintSolver.lib, hkpChainBuildJacobian.obj).
 // Written from the Havok 5.5.0 SDK headers and the library objects' debug records;

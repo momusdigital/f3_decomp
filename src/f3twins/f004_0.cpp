@@ -1425,192 +1425,224 @@ extern const char DAT_00ea954c;
 extern S_00430ff0 DAT_01179610;
 void __cdecl FUN_00d9a3f0(void);
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODBoundRadiusMult''
 void FUN_00c85a20()
 {
     DAT_0106cad4.FUN_00430ff0(&DAT_00db8854, DAT_00db886c);
     atexit(FUN_00d86c00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutPercent''
 void FUN_00c85a50()
 {
     DAT_0106caac.FUN_00430ff0(&DAT_00db8870, DAT_00db8888);
     atexit(FUN_00d86c10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHavokMoveLimitMass''
 void FUN_00c85da0()
 {
     DAT_0106cc18.FUN_00430ff0(&DAT_00db90f8, DAT_00db9110);
     atexit(FUN_00d86cd0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMaxPickTime''
 void FUN_00c85df0()
 {
     DAT_0106cce8.FUN_00430ff0(&DAT_00db9134, DAT_00db9148);
     atexit(FUN_00d86cf0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMaxPickTimeVATS''
 void FUN_00c85e20()
 {
     DAT_0106cd1c.FUN_00430ff0(&DAT_00db914c, DAT_00db9164);
     atexit(FUN_00d86d00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMaxPickTimeDebug''
 void FUN_00c85e50()
 {
     DAT_0106cc70.FUN_00430ff0(&DAT_00db9168, DAT_00db9180);
     atexit(FUN_00d86d10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMaxPickTimeDebugVATS''
 void FUN_00c85e80()
 {
     DAT_0106cc64.FUN_00430ff0(&DAT_00db9184, DAT_00db91a0);
     atexit(FUN_00d86d20);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fChaseDeltaMult''
 void FUN_00c85ed0()
 {
     DAT_0106cbf4.FUN_00430ff0(&DAT_00db91c4, DAT_00db91dc);
     atexit(FUN_00d86d40);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDistanceMultiplier''
 void FUN_00c85fc0()
 {
     DAT_0106cc28.FUN_00430ff0(&DAT_00db9208, DAT_00db9220);
     atexit(FUN_00d86d50);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fFadeOutThreshold''
 void FUN_00c85ff0()
 {
     DAT_0106ccac.FUN_00430ff0(&DAT_00db9224, DAT_00db8b4c);
     atexit(FUN_00d86d60);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fFadeInThreshold''
 void FUN_00c86020()
 {
     DAT_0106cbd0.FUN_00430ff0(&DAT_00db923c, DAT_00db9254);
     atexit(FUN_00d86d70);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fFadeInTime''
 void FUN_00c86050()
 {
     DAT_0106cc8c.FUN_00430ff0(&DAT_00db9258, DAT_00db9220);
     atexit(FUN_00d86d80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fFadeOutTime''
 void FUN_00c86080()
 {
     DAT_0106cb48.FUN_00430ff0(&DAT_00db9268, DAT_00db9220);
     atexit(FUN_00d86d90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutMultActors''
 void FUN_00c86370()
 {
     DAT_0106cd48.FUN_0043b950(&DAT_00db94f4, DAT_00db9510);
     atexit(FUN_00d86ea0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutMultItems''
 void FUN_00c863a0()
 {
     DAT_0106cbdc.FUN_0043b950(&DAT_00db9514, DAT_00db886c);
     atexit(FUN_00d86eb0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODFadeOutMultObjects''
 void FUN_00c863d0()
 {
     DAT_0106cc34.FUN_0043b950(&DAT_00db9530, DAT_00db954c);
     atexit(FUN_00d86ec0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fAnimationDefaultBlend''
 void FUN_00c8a640()
 {
     DAT_0106de3c.FUN_00430ff0(&DAT_00dbe600, DAT_00dbe620);
     atexit(FUN_00d87750);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BGSDecalManager::fDecalLifetime''
 void FUN_00c8a900()
 {
     DAT_0106df58.FUN_00430ff0(&DAT_00dbeb88, DAT_00db8ea4);
     atexit(FUN_00d877d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsRefCountBudgetCap''
 void FUN_00c8b300()
 {
     DAT_0106e240.FUN_00430ff0(&DAT_00dbf828, DAT_00dbf840);
     atexit(FUN_00d87b70);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsActorRefCountBudgetCap''
 void FUN_00c8b330()
 {
     DAT_0106e0f4.FUN_00430ff0(&DAT_00dbf844, DAT_00dbf860);
     atexit(FUN_00d87b80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsActiveRefCountBudgetCap''
 void FUN_00c8b360()
 {
     DAT_0106e1a8.FUN_00430ff0(&DAT_00dbf864, DAT_00db91dc);
     atexit(FUN_00d87b90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsAnimatedObjectsCountBudgetCap''
 void FUN_00c8b390()
 {
     DAT_0106e034.FUN_00430ff0(&DAT_00dbf884, DAT_00db91dc);
     atexit(FUN_00d87ba0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsParticlesCountBudgetCap''
 void FUN_00c8b3c0()
 {
     DAT_0106e0cc.FUN_00430ff0(&DAT_00dbf8a8, DAT_00db7df0);
     atexit(FUN_00d87bb0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsEmittersCountBudgetCap''
 void FUN_00c8b3f0()
 {
     DAT_0106e078.FUN_00430ff0(&DAT_00dbf8c8, DAT_00db75c8);
     atexit(FUN_00d87bc0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsGeometryCountBudgetCap''
 void FUN_00c8b420()
 {
     DAT_0106e2b0.FUN_00430ff0(&DAT_00dbf8e4, DAT_00db75c8);
     atexit(FUN_00d87bd0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsTriangleCountBudgetCap''
 void FUN_00c8b450()
 {
     DAT_0106e160.FUN_00430ff0(&DAT_00dbf900, DAT_00dbf91c);
     atexit(FUN_00d87be0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsWaterCountBudgetCap''
 void FUN_00c8b480()
 {
     DAT_0106e2dc.FUN_00430ff0(&DAT_00dbf920, DAT_00dbe8fc);
     atexit(FUN_00d87bf0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsLightExcessGeometryBudgetCap''
 void FUN_00c8b4b0()
 {
     DAT_0106e0c0.FUN_00430ff0(&DAT_00dbf93c, DAT_00db75c8);
     atexit(FUN_00d87c00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsLightCountBudgetCap''
 void FUN_00c8b4e0()
 {
     DAT_0106e098.FUN_00430ff0(&DAT_00dbf960, DAT_00db75c8);
     atexit(FUN_00d87c10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsDecalCountBudgetCap''
 void FUN_00c8b510()
 {
     DAT_0106e28c.FUN_00430ff0(&DAT_00dbf97c, DAT_00db7df0);
     atexit(FUN_00d87c20);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMsHavokTriCountBudgetCap''
 void FUN_00c8b540()
 {
     DAT_0106e1f8.FUN_00430ff0(&DAT_00dbf998, DAT_00db7df0);
     atexit(FUN_00d87c30);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMaxMsUsagePerFrame''
 void FUN_00c8b570()
 {
     DAT_0106e204.FUN_00430ff0(&DAT_00dbf9b4, DAT_00dbf9d4);
@@ -1641,144 +1673,168 @@ void FUN_00c8bc20()
     atexit(FUN_00d87d60);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDialogueHeadPitchExaggeration''
 void FUN_00c8c080()
 {
     DAT_0106ead0.FUN_00430ff0(&DAT_00dc0d0c, DAT_00dbcbd0);
     atexit(FUN_00d87dc0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDialogueHeadRollExaggeration''
 void FUN_00c8c0b0()
 {
     DAT_0106eadc.FUN_00430ff0(&DAT_00dc0d34, DAT_00dbcbd0);
     atexit(FUN_00d87dd0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDialogueHeadYawExaggeration''
 void FUN_00c8c0e0()
 {
     DAT_0106eac4.FUN_00430ff0(&DAT_00dc0d58, DAT_00dbcbd0);
     atexit(FUN_00d87de0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniBlurRadius''
 void FUN_00c8c970()
 {
     DAT_0106fb38.FUN_00430ff0(&DAT_00dc1b80, DAT_00db9164);
     atexit(FUN_00d87f80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniAlphaAddInterior''
 void FUN_00c8c9c0()
 {
     DAT_0106fa18.FUN_00430ff0(&DAT_00dc1bb0, DAT_00dbe1e0);
     atexit(FUN_00d87fa0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniAlphaAddExterior''
 void FUN_00c8c9f0()
 {
     DAT_0106f718.FUN_00430ff0(&DAT_00dc1bd0, DAT_00dbe620);
     atexit(FUN_00d87fb0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniSkyBrightness''
 void FUN_00c8ca50()
 {
     DAT_0106fc58.FUN_00430ff0(&DAT_00dc1c0c, DAT_00dbe1e0);
     atexit(FUN_00d87fd0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniGetHitShader_HitTexOffset''
 void FUN_00c8cae0()
 {
     DAT_0106fc28.FUN_00430ff0(&DAT_00dc1c60, DAT_00dc1c7c);
     atexit(FUN_00d88000);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniGetHitShader_BlockedTexOffset''
 void FUN_00c8cb10()
 {
     DAT_0106f874.FUN_00430ff0(&DAT_00dc1c80, DAT_00db7df0);
     atexit(FUN_00d88010);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniGetHitShader_BlurAmount''
 void FUN_00c8cb40()
 {
     DAT_0106f85c.FUN_00430ff0(&DAT_00dc1ca0, DAT_00dbe1e0);
     atexit(FUN_00d88020);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniBlurRadiusHDR''
 void FUN_00c8cce0()
 {
     DAT_0106f9e4.FUN_00430ff0(&DAT_00dc1e04, DAT_00dbe7bc);
     atexit(FUN_00d880d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fBrightClamp''
 void FUN_00c8cd10()
 {
     DAT_0106f724.FUN_00430ff0(&DAT_00dc1e20, DAT_00dc1e3c);
     atexit(FUN_00d880e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fBrightScale''
 void FUN_00c8cd40()
 {
     DAT_0106f754.FUN_00430ff0(&DAT_00dc1e40, DAT_00dc1e5c);
     atexit(FUN_00d880f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniSkyBrightnessHDR''
 void FUN_00c8cda0()
 {
     DAT_0106fad8.FUN_00430ff0(&DAT_00dc1e80, DAT_00dbe1e0);
     atexit(FUN_00d88110);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fSunlightDimmerHDR''
 void FUN_00c8ce30()
 {
     DAT_0106f9a8.FUN_00430ff0(&DAT_00dc1ee0, DAT_00dc1f00);
     atexit(FUN_00d88140);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fEyeAdaptSpeed''
 void FUN_00c8ce60()
 {
     DAT_0106f784.FUN_00430ff0(&DAT_00dc1f04, DAT_00db9254);
     atexit(FUN_00d88150);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fTreeDimmer''
 void FUN_00c8cec0()
 {
     DAT_0106fa90.FUN_00430ff0(&DAT_00dc1f44, DAT_00db9220);
     atexit(FUN_00d88170);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fGrassDimmer''
 void FUN_00c8cef0()
 {
     DAT_0106fa30.FUN_00430ff0(&DAT_00dc1f60, DAT_00dc1f00);
     atexit(FUN_00d88180);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fTargetLUM''
 void FUN_00c8cf50()
 {
     DAT_0106f70c.FUN_00430ff0(&DAT_00dc1f9c, DAT_00db9220);
     atexit(FUN_00d881a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fIniBlurRadiusHDRInterior''
 void FUN_00c8cfa0()
 {
     DAT_0106fc00.FUN_00430ff0(&DAT_00dc1fe0, DAT_00db9a04);
     atexit(FUN_00d881c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fBrightClampInterior''
 void FUN_00c8cfd0()
 {
     DAT_0106fbbc.FUN_00430ff0(&DAT_00dc2004, DAT_00dc2028);
     atexit(FUN_00d881d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fBrightScaleInterior''
 void FUN_00c8d000()
 {
     DAT_0106f9cc.FUN_00430ff0(&DAT_00dc202c, DAT_00dc2050);
     atexit(FUN_00d881e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fEyeAdaptSpeedInterior''
 void FUN_00c8d030()
 {
     DAT_0106f730.FUN_00430ff0(&DAT_00dc2054, DAT_00dbe1e0);
     atexit(FUN_00d881f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fLightLODDefaultStartFade''
 void FUN_00c8d0f0()
 {
     DAT_0106f96c.FUN_00430ff0(&DAT_00dc20f0, DAT_00db4cd4);
@@ -1791,24 +1847,28 @@ void FUN_00c8d120()
     atexit(FUN_00d885e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fLightLODRange''
 void FUN_00c8d150()
 {
     DAT_0106fbcc.FUN_00430ff0(&DAT_00dc2130, DAT_00dc2148);
     atexit(FUN_00d88240);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fLightLODMinStartFade''
 void FUN_00c8d180()
 {
     DAT_0106f7d0.FUN_00430ff0(&DAT_00dc214c, DAT_00dc216c);
     atexit(FUN_00d88250);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fLightLODMaxStartFade''
 void FUN_00c8d1b0()
 {
     DAT_0106fa0c.FUN_00430ff0(&DAT_00dc2170, DAT_00dc2190);
     atexit(FUN_00d88260);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fShadowLODDefaultStartFade''
 void FUN_00c8d1e0()
 {
     DAT_0106f79c.FUN_00430ff0(&DAT_00dc2194, DAT_00dc216c);
@@ -1821,24 +1881,28 @@ void FUN_00c8d210()
     atexit(FUN_00d885f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fShadowLODRange''
 void FUN_00c8d240()
 {
     DAT_0106f924.FUN_00430ff0(&DAT_00dc21d4, DAT_00dc216c);
     atexit(FUN_00d88280);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fShadowLODMinStartFade''
 void FUN_00c8d270()
 {
     DAT_0106f7b8.FUN_00430ff0(&DAT_00dc21ec, DAT_00dc0bc8);
     atexit(FUN_00d88290);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fShadowLODMaxStartFade''
 void FUN_00c8d2a0()
 {
     DAT_0106f6dc.FUN_00430ff0(&DAT_00dc220c, DAT_00dc222c);
     atexit(FUN_00d882a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fSpecularLODDefaultStartFade''
 void FUN_00c8d2d0()
 {
     DAT_0106f9b4.FUN_00430ff0(&DAT_00dc2230, DAT_00dc2148);
@@ -1851,174 +1915,203 @@ void FUN_00c8d300()
     atexit(FUN_00d88600);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fSpecularLODRange''
 void FUN_00c8d330()
 {
     DAT_0106fb50.FUN_00430ff0(&DAT_00dc2278, DAT_00dc222c);
     atexit(FUN_00d882c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fSpecularLODMinStartFade''
 void FUN_00c8d360()
 {
     DAT_0106f960.FUN_00430ff0(&DAT_00dc2294, DAT_00dc216c);
     atexit(FUN_00d882d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fSpecularLODMaxStartFade''
 void FUN_00c8d390()
 {
     DAT_0106f6f4.FUN_00430ff0(&DAT_00dc22b8, DAT_00db8d10);
     atexit(FUN_00d882e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fEnvMapLODStartFade''
 void FUN_00c8d3c0()
 {
     DAT_0106f898.FUN_00430ff0(&DAT_00dc22dc, DAT_00dc22f0);
     atexit(FUN_00d882f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fEnvMapLODEnd''
 void FUN_00c8d3f0()
 {
     DAT_0106f90c.FUN_00430ff0(&DAT_00dc22f4, DAT_00dc2308);
     atexit(FUN_00d88300);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fEyeEnvMapLODStartFade''
 void FUN_00c8d420()
 {
     DAT_0106f688.FUN_00430ff0(&DAT_00dc230c, DAT_00dc2324);
     atexit(FUN_00d88310);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fEyeEnvMapLODEnd''
 void FUN_00c8d450()
 {
     DAT_0106f814.FUN_00430ff0(&DAT_00dc2328, DAT_00dc2340);
     atexit(FUN_00d88320);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fDecalLODStart''
 void FUN_00c8d480()
 {
     DAT_0106fcb4.FUN_00430ff0(&DAT_00dc2344, DAT_00dc2358);
     atexit(FUN_00d88330);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fDecalLODStartFade''
 void FUN_00c8d4b0()
 {
     DAT_0106f7f0.FUN_0043b950(&DAT_00dc235c, DAT_00db4cd4);
     atexit(FUN_00d88610);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fDecalLODEnd''
 void FUN_00c8d4e0()
 {
     DAT_0106f948.FUN_0043b950(&DAT_00dc2370, DAT_00dc22f0);
     atexit(FUN_00d88620);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fSkinnedDecalLODStart''
 void FUN_00c8d510()
 {
     DAT_0106faa4.FUN_00430ff0(&DAT_00dc2384, DAT_00dc222c);
     atexit(FUN_00d88340);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fSkinnedDecalLODStartFade''
 void FUN_00c8d540()
 {
     DAT_0106f820.FUN_00430ff0(&DAT_00dc23a0, DAT_00dc2148);
     atexit(FUN_00d88350);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fSkinnedDecalLODEnd''
 void FUN_00c8d570()
 {
     DAT_0106f868.FUN_00430ff0(&DAT_00dc23bc, DAT_00dc2358);
     atexit(FUN_00d88360);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fLandLOFadeSeconds''
 void FUN_00c8d610()
 {
     DAT_0106fafc.FUN_00430ff0(&DAT_00dc2424, DAT_00dbe7b8);
     atexit(FUN_00d883a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fInterfaceTintR''
 void FUN_00c8d920()
 {
     DAT_0106fb14.FUN_00430ff0(&DAT_00dc26b8, DAT_00dc26d4);
     atexit(FUN_00d884b0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fInterfaceTintG''
 void FUN_00c8d950()
 {
     DAT_0106fcd8.FUN_00430ff0(&DAT_00dc26d8, DAT_00dc26f4);
     atexit(FUN_00d884c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::fInterfaceTintB''
 void FUN_00c8d980()
 {
     DAT_0106f8f4.FUN_00430ff0(&DAT_00dc26f8, DAT_00dc2714);
     atexit(FUN_00d884d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::fSurfaceTileSize''
 void FUN_00c8eb00()
 {
     DAT_0106fdfc.FUN_00430ff0(&DAT_00dc2f90, DAT_00db97e0);
     atexit(FUN_00d88b80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::fTileTextureDivisor''
 void FUN_00c8eb30()
 {
     DAT_0106ffa8.FUN_00430ff0(&DAT_00dc2fa8, DAT_00dc2fc4);
     atexit(FUN_00d88b90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::fWadingWaterQuadSize''
 void FUN_00c8ed40()
 {
     DAT_0106fe3c.FUN_00430ff0(&DAT_00dc3178, DAT_00db97e0);
     atexit(FUN_00d88c90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::fWadingWaterTextureRes''
 void FUN_00c8ed70()
 {
     DAT_0106ff80.FUN_00430ff0(&DAT_00dc3194, DAT_00dc31b4);
     atexit(FUN_00d88ca0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::fWaterGroupHeightRange''
 void FUN_00c8eda0()
 {
     DAT_0106fd68.FUN_00430ff0(&DAT_00dc31b8, DAT_00db8ea4);
     atexit(FUN_00d88cb0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::fExteriorWaterReflectionThreshold''
 void FUN_00c8ee10()
 {
     DAT_0106fda4.FUN_00430ff0(&DAT_00dc3220, DAT_00dc222c);
     atexit(FUN_00d88ce0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::fInteriorWaterReflectionThreshold''
 void FUN_00c8ee40()
 {
     DAT_0106ff1c.FUN_00430ff0(&DAT_00dc3248, DAT_00db8ea4);
     atexit(FUN_00d88cf0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::fNearWaterUnderFreq''
 void FUN_00c8ef40()
 {
     DAT_0106ff4c.FUN_00430ff0(&DAT_00dc330c, DAT_00db8b4c);
     atexit(FUN_00d88d60);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::fNearWaterUnderVolMult''
 void FUN_00c8ef70()
 {
     DAT_0106ffb4.FUN_00430ff0(&DAT_00dc332c, DAT_00db8888);
     atexit(FUN_00d88d70);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::fNearWaterIndoorTol''
 void FUN_00c8efa0()
 {
     DAT_0106febc.FUN_00430ff0(&DAT_00dc3350, DAT_00dc31b4);
     atexit(FUN_00d88d80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::fNearWaterOutdoorTol''
 void FUN_00c8efd0()
 {
     DAT_0106fe88.FUN_00430ff0(&DAT_00dc3370, DAT_00dbf408);
     atexit(FUN_00d88d90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRefractionWaterPlaneBias''
 void FUN_00c8f0f0()
 {
     DAT_0106fef0.FUN_00430ff0(&DAT_00dc33b4, DAT_00db886c);
@@ -2031,54 +2124,63 @@ void FUN_00c94b90()
     atexit(FUN_00d89950);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fFlickerMovement''
 void FUN_00c95450()
 {
     DAT_01070714.FUN_00430ff0(&DAT_00dc8344, DAT_00dc8368);
     atexit(FUN_00d899c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ATTENUATION_SETTINGS::fLinearValue''
 void FUN_00c954c0()
 {
     DAT_010707c4.FUN_00430ff0(&DAT_00dc83b0, DAT_00db886c);
     atexit(FUN_00d899f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ATTENUATION_SETTINGS::fQuadraticValue''
 void FUN_00c954f0()
 {
     DAT_0107077c.FUN_00430ff0(&DAT_00dc83d0, DAT_00dbe7b4);
     atexit(FUN_00d89a00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLandTextureTilingMult''
 void FUN_00c96f00()
 {
     DAT_0107140c.FUN_00430ff0(&DAT_00dccbfc, DAT_00dbcbd0);
     atexit(FUN_00d89b90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fTexturePctThreshold''
 void FUN_00c96fb0()
 {
     DAT_01071418.FUN_00430ff0(&DAT_00dccc98, DAT_00db8b4c);
     atexit(FUN_00d89be0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fGrassMinStartFadeDistance''
 void FUN_00c97a90()
 {
     DAT_010717d0.FUN_00430ff0(&DAT_00dcf5ac, DAT_00dcf5d0);
     atexit(FUN_00d89e20);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fGrassMaxStartFadeDistance''
 void FUN_00c97ac0()
 {
     DAT_010717f8.FUN_00430ff0(&DAT_00dcf5d4, DAT_00dcf5f8);
     atexit(FUN_00d89e30);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fGrassDefaultStartFadeDistance''
 void FUN_00c97af0()
 {
     DAT_010717ec.FUN_00430ff0(&DAT_00dcf5fc, DAT_00dcf624);
     atexit(FUN_00d89e40);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fGrassFadeRange''
 void FUN_00c97b20()
 {
     DAT_010717c0.FUN_00430ff0(&DAT_00dcf628, DAT_00db4cd4);
@@ -2091,216 +2193,252 @@ void FUN_00c97b50()
     atexit(FUN_00d89e60);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fGrassWindMagnitudeMin''
 void FUN_00c97ba0()
 {
     DAT_010717b4.FUN_00430ff0(&DAT_00dcf674, DAT_00db954c);
     atexit(FUN_00d89e80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fGrassWindMagnitudeMax''
 void FUN_00c97bd0()
 {
     DAT_0107182c.FUN_00430ff0(&DAT_00dcf694, DAT_00dcf6b4);
     atexit(FUN_00d89e90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fQuestScriptDelayTime''
 void FUN_00c98b60()
 {
     DAT_01071b84.FUN_00430ff0(&DAT_00dd4074, DAT_00db954c);
     atexit(FUN_00d89fc0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fCameraCasterFadeSittingRadius''
 void FUN_00c9c250()
 {
     DAT_01072748.FUN_00430ff0(&DAT_00de6e84, DAT_00dc2324);
     atexit(FUN_00d8a2f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLandFriction''
 void FUN_00c9c2d0()
 {
     DAT_0107278c.FUN_00430ff0(&DAT_00de70a4, DAT_00db9510);
     atexit(FUN_00d8a330);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMinSoundVel''
 void FUN_00c9c500()
 {
     DAT_010727f4.FUN_00430ff0(&DAT_00de7114, DAT_00db8ea4);
     atexit(FUN_00d8a340);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::fKnockDownTime''
 void FUN_00c9d2e0()
 {
     DAT_01072c04.FUN_00575370(&DAT_00de7740, DAT_00dbea4c);
     atexit(FUN_00d8a400);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::fMinVelGain''
 void FUN_00c9d310()
 {
     DAT_01072b4c.FUN_00575370(&DAT_00de7754, DAT_00dc0a84);
     atexit(FUN_00d8a410);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::fMinHeirGain''
 void FUN_00c9d340()
 {
     DAT_01072db8.FUN_00575370(&DAT_00de7764, DAT_00db8b4c);
     atexit(FUN_00d8a420);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::fHighTrans''
 void FUN_00c9d9f0()
 {
     DAT_01072d70.FUN_00575370(&DAT_00de7af0, DAT_00de7b04);
     atexit(FUN_00d8a750);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::fHighRot''
 void FUN_00c9da20()
 {
     DAT_01072d04.FUN_00575370(&DAT_00de7b08, DAT_00dc1c7c);
     atexit(FUN_00d8a760);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::fLowTrans''
 void FUN_00c9da50()
 {
     DAT_01072dc4.FUN_00575370(&DAT_00de7b1c, DAT_00db9254);
     atexit(FUN_00d8a770);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::fLowRot''
 void FUN_00c9da80()
 {
     DAT_01072b98.FUN_00575370(&DAT_00de7b30, DAT_00dbe620);
     atexit(FUN_00d8a780);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::fPassOutTime''
 void FUN_00c9dab0()
 {
     DAT_01072d64.FUN_00575370(&DAT_00de7b40, DAT_00db9220);
     atexit(FUN_00d8a790);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::fPassOutForce''
 void FUN_00c9dae0()
 {
     DAT_01072de8.FUN_00575370(&DAT_00de7b58, DAT_00de7b70);
     atexit(FUN_00d8a7a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Sun::fSunBaseSize''
 void FUN_00c9f520()
 {
     DAT_0107312c.FUN_00430ff0(&DAT_00de80e0, DAT_00dc0a88);
     atexit(FUN_00d8a960);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Sun::fSunGlareSize''
 void FUN_00c9f550()
 {
     DAT_01073108.FUN_00430ff0(&DAT_00de80f8, DAT_00dca964);
     atexit(FUN_00d8a970);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMenuBackgroundOpacity''
 void FUN_00ccab50()
 {
     DAT_01073290.FUN_00430ff0(&DAT_00df40bc, DAT_00de20b0);
     atexit(FUN_00d90ad0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSFaceGenManager::fLodDistance''
 void FUN_00cdf3e0()
 {
     DAT_01073b34.FUN_00430ff0(&DAT_00dfc010, DAT_00dc2148);
     atexit(FUN_00d948d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSFaceGenManager::fTalkingDistance''
 void FUN_00cdf410()
 {
     DAT_01073b40.FUN_00430ff0(&DAT_00dfc024, DAT_00db4cd0);
     atexit(FUN_00d948e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSTreeManager::fTreeForceLLA''
 void FUN_00cdff00()
 {
     DAT_01073cec.FUN_00430ff0(&DAT_00dfcb60, DAT_00db38b8);
     atexit(FUN_00d949c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSTreeManager::fTreeForceCS''
 void FUN_00cdff30()
 {
     DAT_01073ca8.FUN_00430ff0(&DAT_00dfcb78, DAT_00db38b8);
     atexit(FUN_00d949d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSTreeManager::fTreeForceBranchDimming''
 void FUN_00cdff60()
 {
     DAT_01073d0c.FUN_00430ff0(&DAT_00dfcb90, DAT_00db38b8);
     atexit(FUN_00d949e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSTreeManager::fTreeForceLeafDimming''
 void FUN_00cdff90()
 {
     DAT_01073cb8.FUN_00430ff0(&DAT_00dfcbb4, DAT_00db38b8);
     atexit(FUN_00d949f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSTreeManager::fTreeForceMinBudAngle''
 void FUN_00cdffc0()
 {
     DAT_01073c44.FUN_00430ff0(&DAT_00dfcbd4, DAT_00db38b8);
     atexit(FUN_00d94a00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSTreeManager::fTreeForceMaxBudAngle''
 void FUN_00cdfff0()
 {
     DAT_01073c2c.FUN_00430ff0(&DAT_00dfcbf4, DAT_00db38b8);
     atexit(FUN_00d94a10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fPOVSmootherAvoidNodeCost''
 void FUN_00ce49b0()
 {
     DAT_0107465c.FUN_00430ff0(&DAT_00e01388, DAT_00db9a04);
     atexit(FUN_00d952e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fObstacleUpdateDeltaWhenUnknown''
 void FUN_00ce4c20()
 {
     DAT_010746b4.FUN_00430ff0(&DAT_00e01dcc, DAT_00db954c);
     atexit(FUN_00d95310);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fFindClosestEdgesRadius''
 void FUN_00ce4fc0()
 {
     DAT_0107491c.FUN_00430ff0(&DAT_00e02168, DAT_00dc31b4);
     atexit(FUN_00d953c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fSplitDistanceMult''
 void FUN_00ce5f80()
 {
     DAT_010758a0.FUN_0043b950(&DAT_00e0307c, DAT_00e010d8);
     atexit(FUN_00d95610);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMorphStartDistanceMult''
 void FUN_00ce5fb0()
 {
     DAT_01075908.FUN_00430ff0(&DAT_00e030a0, DAT_00db9254);
     atexit(FUN_00d95620);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMorphEndDistanceMult''
 void FUN_00ce5fe0()
 {
     DAT_01075894.FUN_00430ff0(&DAT_00e030c8, DAT_00dc3594);
     atexit(FUN_00d95630);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fBlockLoadDistance''
 void FUN_00ce6010()
 {
     DAT_0107592c.FUN_0043b950(&DAT_00e030f0, DAT_00e03114);
     atexit(FUN_00d95640);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultBlockLoadDistanceLow''
 void FUN_00ce6040()
 {
     DAT_010758c8.FUN_00430ff0(&DAT_00e03118, DAT_00e03144);
     atexit(FUN_00d95650);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLowBlockLoadDistanceLow''
 void FUN_00ce6070()
 {
     DAT_01075888.FUN_00430ff0(&DAT_00e03148, DAT_00e03170);
     atexit(FUN_00d95660);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHighBlockLoadDistanceLow''
 void FUN_00ce60a0()
 {
     DAT_010758ac.FUN_00430ff0(&DAT_00e03174, DAT_00e031a0);
@@ -2313,18 +2451,21 @@ void FUN_00ce60d0()
     atexit(FUN_00d95680);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultTreeLoadDistance''
 void FUN_00ce6100()
 {
     DAT_01075920.FUN_00430ff0(&DAT_00e031cc, DAT_00e03170);
     atexit(FUN_00d95690);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLowTreeLoadDistance''
 void FUN_00ce6130()
 {
     DAT_010758ec.FUN_00430ff0(&DAT_00e031f4, DAT_00dc27f8);
     atexit(FUN_00d956a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHighTreeLoadDistance''
 void FUN_00ce6160()
 {
     DAT_010758d4.FUN_00430ff0(&DAT_00e03218, DAT_00e03240);
@@ -2337,1278 +2478,1491 @@ void FUN_00ce6190()
     atexit(FUN_00d956c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDetailTextureScale''
 void FUN_00ce61c0()
 {
     DAT_010758b8.FUN_00430ff0(&DAT_00e03268, DAT_00db886c);
     atexit(FUN_00d956d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMenuPackerBufferSize''
 void FUN_00ce62d0()
 {
     DAT_01075964.FUN_00430ff0(&DAT_00e033e0, DAT_00db8d0c);
     atexit(FUN_00d95700);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMenuPackerOverflowZone''
 void FUN_00ce6300()
 {
     DAT_01075954.FUN_00430ff0(&DAT_00e03404, DAT_00dbe7b8);
     atexit(FUN_00d95710);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fXenonMenuMouseXYMult''
 void FUN_00ce69b0()
 {
     DAT_01075cb8.FUN_00430ff0(&DAT_00e03be4, DAT_00e03c04);
     atexit(FUN_00d95810);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fXenonMenuStickSpeed''
 void FUN_00ce6a00()
 {
     DAT_01075bb0.FUN_00430ff0(&DAT_00e03c2c, DAT_00dc222c);
     atexit(FUN_00d95830);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fXenonMenuDpadRepeatSpeed''
 void FUN_00ce6a30()
 {
     DAT_01075b44.FUN_00430ff0(&DAT_00e03c4c, DAT_00de20ac);
     atexit(FUN_00d95840);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fActivatePickSphereRadius''
 void FUN_00ce6a60()
 {
     DAT_01075bf8.FUN_00430ff0(&DAT_00e03c70, DAT_00dbe7b4);
     atexit(FUN_00d95850);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fKeyRepeatTime''
 void FUN_00ce6ab0()
 {
     DAT_01075bc8.FUN_00430ff0(&DAT_00e03cbc, DAT_00dc2148);
     atexit(FUN_00d95870);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fKeyRepeatInterval''
 void FUN_00ce6ae0()
 {
     DAT_01075c04.FUN_00430ff0(&DAT_00e03cd8, DAT_00dcf7dc);
     atexit(FUN_00d95880);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMenuPlayerLightAmbientRed''
 void FUN_00ce6b30()
 {
     DAT_01075c5c.FUN_00430ff0(&DAT_00e03d10, DAT_00dbea4c);
     atexit(FUN_00d958a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMenuPlayerLightAmbientGreen''
 void FUN_00ce6b60()
 {
     DAT_01075bec.FUN_00430ff0(&DAT_00e03d38, DAT_00dbea4c);
     atexit(FUN_00d958b0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMenuPlayerLightAmbientBlue''
 void FUN_00ce6b90()
 {
     DAT_01075ba4.FUN_00430ff0(&DAT_00e03d60, DAT_00dbea4c);
     atexit(FUN_00d958c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMenuPlayerLightDiffuseRed''
 void FUN_00ce6bc0()
 {
     DAT_01075c9c.FUN_00430ff0(&DAT_00e03d88, DAT_00de20b0);
     atexit(FUN_00d958d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMenuPlayerLightDiffuseGreen''
 void FUN_00ce6bf0()
 {
     DAT_01075c2c.FUN_00430ff0(&DAT_00e03db0, DAT_00de20b0);
     atexit(FUN_00d958e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMenuPlayerLightDiffuseBlue''
 void FUN_00ce6c20()
 {
     DAT_01075b5c.FUN_00430ff0(&DAT_00e03dd8, DAT_00de20b0);
     atexit(FUN_00d958f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fXenonMenuStickSpeedMaxMod''
 void FUN_00ce6cd0()
 {
     DAT_01075b68.FUN_00430ff0(&DAT_00e03e68, DAT_00db954c);
     atexit(FUN_00d95940);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fCreditsScrollSpeed''
 void FUN_00ce7a30()
 {
     DAT_0107611c.FUN_00430ff0(&DAT_00e04fa8, DAT_00dcd2ac);
     atexit(FUN_00d95a00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHackingMinSkillEasy''
 void FUN_00ce7df0()
 {
     DAT_0107626c.FUN_00430ff0(&DAT_00e05448, DAT_00de20ac);
     atexit(FUN_00d95a30);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHackingMinSkillAverage''
 void FUN_00ce7e20()
 {
     DAT_01076280.FUN_00430ff0(&DAT_00e05468, DAT_00dcf7dc);
     atexit(FUN_00d95a40);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHackingMinSkillHard''
 void FUN_00ce7e50()
 {
     DAT_010761f0.FUN_00430ff0(&DAT_00e05488, DAT_00dcd610);
     atexit(FUN_00d95a50);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHackingMinSkillVeryHard''
 void FUN_00ce7e80()
 {
     DAT_01076250.FUN_00430ff0(&DAT_00e054a8, DAT_00dc0bc8);
     atexit(FUN_00d95a60);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fXenonMenuStickSpeedPlayerRotMod''
 void FUN_00ce8070()
 {
     DAT_01076384.FUN_00430ff0(&DAT_00e05e80, DAT_00dcd5f4);
     atexit(FUN_00d95b00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'HUDMainMenu::fHUDShakeMult''
 void FUN_00ce80a0()
 {
     DAT_01076330.FUN_00430ff0(&DAT_00e05eac, DAT_00db8ea4);
     atexit(FUN_00d95b10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'LoadingMenu::fLoadingTextUpdateInterval''
 void FUN_00ce8820()
 {
     DAT_01076a04.FUN_00430ff0(&DAT_00e064c0, DAT_00db8ea4);
     atexit(FUN_00d95be0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'LoadingMenu::fLoadingBkgdUpdateInterval''
 void FUN_00ce8850()
 {
     DAT_01076a7c.FUN_00430ff0(&DAT_00e064e4, DAT_00db8ea4);
     atexit(FUN_00d95bf0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'LoadingMenu::fMainMenuBkgdUpdateInterval''
 void FUN_00ce8880()
 {
     DAT_01076a6c.FUN_00430ff0(&DAT_00e06508, DAT_00db8ea4);
     atexit(FUN_00d95c00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'LoadingMenu::fLoadingInitUpdateInterval''
 void FUN_00ce88b0()
 {
     DAT_01076a40.FUN_00430ff0(&DAT_00e0652c, DAT_00db954c);
     atexit(FUN_00d95c10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'RaceSexMenu::fStartingZoom''
 void FUN_00ce92a0()
 {
     DAT_01076e60.FUN_00430ff0(&DAT_00e07488, DAT_00db9254);
     atexit(FUN_00d95df0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRSMFaceSliderDefaultMin''
 void FUN_00ce92d0()
 {
     DAT_01076e40.FUN_00430ff0(&DAT_00e074a4, DAT_00e074c8);
     atexit(FUN_00d95e00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRSMFaceSliderDefaultMax''
 void FUN_00ce9300()
 {
     DAT_01076e70.FUN_00430ff0(&DAT_00e074cc, DAT_00db954c);
     atexit(FUN_00d95e10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fGammaMin''
 void FUN_00ce9bd0()
 {
     DAT_01077130.FUN_00430ff0(&DAT_00e08328, DAT_00e0833c);
     atexit(FUN_00d95f70);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fGammaMax''
 void FUN_00ce9c00()
 {
     DAT_01077108.FUN_00430ff0(&DAT_00e08340, DAT_00db91a0);
     atexit(FUN_00d95f80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fObjectLODMax''
 void FUN_00ce9c60()
 {
     DAT_01077120.FUN_00430ff0(&DAT_00e08368, DAT_00dbe7b8);
     atexit(FUN_00d95fa0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fObjectLODDefault''
 void FUN_00ce9c90()
 {
     DAT_01077114.FUN_00430ff0(&DAT_00e0837c, DAT_00db954c);
     atexit(FUN_00d95fb0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fItemLODMax''
 void FUN_00ce9cf0()
 {
     DAT_010771a0.FUN_00430ff0(&DAT_00e083a4, DAT_00dbe7b8);
     atexit(FUN_00d95fd0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fItemLODDefault''
 void FUN_00ce9d20()
 {
     DAT_0107714c.FUN_00430ff0(&DAT_00e083b4, DAT_00dbcbd0);
     atexit(FUN_00d95fe0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fActorLODMin''
 void FUN_00ce9d50()
 {
     DAT_010770e4.FUN_00430ff0(&DAT_00e083c8, DAT_00dbcbd0);
     atexit(FUN_00d95ff0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fActorLODMax''
 void FUN_00ce9d80()
 {
     DAT_010770c8.FUN_00430ff0(&DAT_00e083dc, DAT_00dbe7b8);
     atexit(FUN_00d96000);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fActorLODDefault''
 void FUN_00ce9db0()
 {
     DAT_010771b4.FUN_00430ff0(&DAT_00e083f0, DAT_00e08408);
     atexit(FUN_00d96010);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fSurgerySkinScale''
 void FUN_00cea1f0()
 {
     DAT_010773c0.FUN_00430ff0(&DAT_00e08918, DAT_00db91dc);
     atexit(FUN_00d96130);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fSurgerySkinZoom''
 void FUN_00cea220()
 {
     DAT_010773ac.FUN_00430ff0(&DAT_00e08934, DAT_00e08950);
     atexit(FUN_00d96140);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fSurgerySkinHPos''
 void FUN_00cea250()
 {
     DAT_01077350.FUN_00430ff0(&DAT_00e08954, DAT_00e08970);
     atexit(FUN_00d96150);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fSurgeryPlayerZoom''
 void FUN_00cea2b0()
 {
     DAT_0107730c.FUN_00430ff0(&DAT_00e08990, DAT_00db99c8);
     atexit(FUN_00d96170);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fSurgeryPlayerDefaultHPos''
 void FUN_00cea2e0()
 {
     DAT_0107736c.FUN_00430ff0(&DAT_00e089b0, DAT_00e089d4);
     atexit(FUN_00d96180);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fSurgeryPlayerDefaultVPos''
 void FUN_00cea310()
 {
     DAT_01077338.FUN_00430ff0(&DAT_00e089d8, DAT_00e089fc);
     atexit(FUN_00d96190);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fSurgeryPlayerDefaultScale''
 void FUN_00cea340()
 {
     DAT_01077344.FUN_00430ff0(&DAT_00e08a00, DAT_00e08a28);
     atexit(FUN_00d961a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHUDShudderDefaultFrequencyX''
 void FUN_00cea710()
 {
     DAT_01077570.FUN_00430ff0(&DAT_00e08c4c, DAT_00db91dc);
     atexit(FUN_00d96250);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHUDShudderDefaultFrequencyY''
 void FUN_00cea740()
 {
     DAT_01077524.FUN_00430ff0(&DAT_00e08c78, DAT_00db9164);
     atexit(FUN_00d96260);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHUDShudderDefaultDuration''
 void FUN_00cea770()
 {
     DAT_0107758c.FUN_00430ff0(&DAT_00e08ca4, DAT_00dc2148);
     atexit(FUN_00d96270);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHUDShudderDefaultIntensity''
 void FUN_00cea7a0()
 {
     DAT_01077598.FUN_00430ff0(&DAT_00e08ccc, DAT_00dbe8fc);
     atexit(FUN_00d96280);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fBlurRadiusHUD''
 void FUN_00cea800()
 {
     DAT_0107754c.FUN_00430ff0(&DAT_00e08d18, DAT_00dbcbd0);
     atexit(FUN_00d962a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fBlurIntensityHUD''
 void FUN_00cea830()
 {
     DAT_01077580.FUN_00430ff0(&DAT_00e08d34, DAT_00dc1e5c);
     atexit(FUN_00d962b0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fBlurRadiusMenus''
 void FUN_00cea890()
 {
     DAT_0107753c.FUN_00430ff0(&DAT_00e08d78, DAT_00dbcbd0);
     atexit(FUN_00d962d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fBlurIntensityMenus''
 void FUN_00cea8c0()
 {
     DAT_01077564.FUN_00430ff0(&DAT_00e08d98, DAT_00dc1e5c);
     atexit(FUN_00d962e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fScanlineScalePipboy''
 void FUN_00ceaae0()
 {
     DAT_010775b8.FUN_00430ff0(&DAT_00e08f1c, DAT_00dc0bc8);
     atexit(FUN_00d96310);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fBlurRadiusPipboy''
 void FUN_00ceab40()
 {
     DAT_0107765c.FUN_00430ff0(&DAT_00e08f58, DAT_00dbcbd0);
     atexit(FUN_00d96330);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fTabKnobMoveRate''
 void FUN_00ceab70()
 {
     DAT_010775cc.FUN_00430ff0(&DAT_00e08f74, DAT_00e08f8c);
     atexit(FUN_00d96340);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fTabKnobMinPosition''
 void FUN_00ceaba0()
 {
     DAT_01077670.FUN_00430ff0(&DAT_00e08f90, DAT_00dc27fc);
     atexit(FUN_00d96350);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fTabKnobMaxPosition''
 void FUN_00ceabd0()
 {
     DAT_01077680.FUN_00430ff0(&DAT_00e08fac, DAT_00dc1e5c);
     atexit(FUN_00d96360);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fScrollKnobIncrement''
 void FUN_00ceac00()
 {
     DAT_01077628.FUN_00430ff0(&DAT_00e08fc8, DAT_00e08fe4);
     atexit(FUN_00d96370);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fScrollKnobRate''
 void FUN_00ceac30()
 {
     DAT_0107768c.FUN_00430ff0(&DAT_00e08fe8, DAT_00e09000);
     atexit(FUN_00d96380);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLightEffectFadeDuration''
 void FUN_00ceac60()
 {
     DAT_010775fc.FUN_00430ff0(&DAT_00e09004, DAT_00dc2358);
     atexit(FUN_00d96390);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLightEffectLightFadeDuration''
 void FUN_00ceac90()
 {
     DAT_01077640.FUN_00430ff0(&DAT_00e09024, DAT_00dc2148);
     atexit(FUN_00d963a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultBurstDuration''
 void FUN_00ceae70()
 {
     DAT_010777a8.FUN_00430ff0(&DAT_00e09188, DAT_00dc216c);
     atexit(FUN_00d963b0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultBurstIntensity''
 void FUN_00ceaea0()
 {
     DAT_01077768.FUN_00430ff0(&DAT_00e091ac, DAT_00db886c);
     atexit(FUN_00d963c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMiniBurstDuration''
 void FUN_00ceaed0()
 {
     DAT_01077780.FUN_00430ff0(&DAT_00e091d0, DAT_00e00d1c);
     atexit(FUN_00d963d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMiniBurstIntensity''
 void FUN_00ceaf00()
 {
     DAT_010776b0.FUN_00430ff0(&DAT_00e091f0, DAT_00dbcbd0);
     atexit(FUN_00d963e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultVertHoldDuration''
 void FUN_00ceaf30()
 {
     DAT_0107780c.FUN_00430ff0(&DAT_00e09210, DAT_00dc2148);
     atexit(FUN_00d963f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultVertHoldSpeed''
 void FUN_00ceaf60()
 {
     DAT_01077728.FUN_00430ff0(&DAT_00e09238, DAT_00e0925c);
     atexit(FUN_00d96400);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultShudderDuration''
 void FUN_00ceaf90()
 {
     DAT_01077740.FUN_00430ff0(&DAT_00e09260, DAT_00dc0a88);
     atexit(FUN_00d96410);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultShudderIntensity''
 void FUN_00ceafc0()
 {
     DAT_010776ec.FUN_00430ff0(&DAT_00e09284, DAT_00db91dc);
     atexit(FUN_00d96420);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultShudderFrequency''
 void FUN_00ceaff0()
 {
     DAT_010776e0.FUN_00430ff0(&DAT_00e092ac, DAT_00db91dc);
     atexit(FUN_00d96430);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fPulseBrightenIntensity''
 void FUN_00ceb020()
 {
     DAT_010776d4.FUN_00430ff0(&DAT_00e092d4, DAT_00dbe8fc);
     atexit(FUN_00d96440);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fPulseRadiusIntensity''
 void FUN_00ceb050()
 {
     DAT_01077750.FUN_00430ff0(&DAT_00e092f8, DAT_00dcc204);
     atexit(FUN_00d96450);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fPulseRate''
 void FUN_00ceb080()
 {
     DAT_01077734.FUN_00430ff0(&DAT_00e0931c, DAT_00e09334);
     atexit(FUN_00d96460);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVertHoldChance''
 void FUN_00ceb0b0()
 {
     DAT_010777d8.FUN_00430ff0(&DAT_00e09338, DAT_00db91dc);
     atexit(FUN_00d96470);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fShudderChance''
 void FUN_00ceb0e0()
 {
     DAT_01077800.FUN_00430ff0(&DAT_00e09354, DAT_00dbe620);
     atexit(FUN_00d96480);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fScreenLightBurstModifier''
 void FUN_00ceb110()
 {
     DAT_0107775c.FUN_00430ff0(&DAT_00e09370, DAT_00dbea4c);
     atexit(FUN_00d96490);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fScreenLightVertHoldRate''
 void FUN_00ceb170()
 {
     DAT_01077714.FUN_00430ff0(&DAT_00e093c0, DAT_00db91dc);
     atexit(FUN_00d964b0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fScreenLightBaseIntensity''
 void FUN_00ceb1a0()
 {
     DAT_010776c4.FUN_00430ff0(&DAT_00e093e8, DAT_00db8b4c);
     atexit(FUN_00d964c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fScreenLightRadius''
 void FUN_00ceb1d0()
 {
     DAT_01077834.FUN_00430ff0(&DAT_00e09410, DAT_00dbeb38);
     atexit(FUN_00d964d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultBlurRadius''
 void FUN_00ceb200()
 {
     DAT_01077774.FUN_00430ff0(&DAT_00e09430, DAT_00db8b4c);
     atexit(FUN_00d964e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultBlurIntensity''
 void FUN_00ceb230()
 {
     DAT_01077798.FUN_00430ff0(&DAT_00e09450, DAT_00dbe620);
     atexit(FUN_00d964f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultScanlineScale''
 void FUN_00ceb260()
 {
     DAT_010777b4.FUN_00430ff0(&DAT_00e09474, DAT_00dc0bc8);
     atexit(FUN_00d96500);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultDistortVerticalScale''
 void FUN_00ceb290()
 {
     DAT_01077840.FUN_00430ff0(&DAT_00e0949c, DAT_00db954c);
     atexit(FUN_00d96510);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDefaultDistortDuration''
 void FUN_00ceb2f0()
 {
     DAT_010777f0.FUN_00430ff0(&DAT_00e094e4, DAT_00dc2148);
     atexit(FUN_00d96530);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRaceSexMenuDistortDuration''
 void FUN_00ceb510()
 {
     DAT_010778c0.FUN_00430ff0(&DAT_00e095f4, DAT_00dcf7dc);
     atexit(FUN_00d96560);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRaceSexMenuVPos''
 void FUN_00ceb570()
 {
     DAT_010778a4.FUN_00430ff0(&DAT_00e09644, DAT_00e09668);
     atexit(FUN_00d96580);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRaceSexMenuZoom''
 void FUN_00ceb5a0()
 {
     DAT_01077888.FUN_00430ff0(&DAT_00e0966c, DAT_00e09690);
     atexit(FUN_00d96590);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRaceSexMenuScale''
 void FUN_00ceb5d0()
 {
     DAT_01077860.FUN_00430ff0(&DAT_00e09694, DAT_00dbe1e0);
     atexit(FUN_00d965a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRenderedTerminalScanlineScale''
 void FUN_00ceb650()
 {
     DAT_01077978.FUN_00430ff0(&DAT_00e09724, DAT_00e05b54);
     atexit(FUN_00d965e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRenderedTerminalZoom''
 void FUN_00ceb680()
 {
     DAT_01077960.FUN_00430ff0(&DAT_00e09754, DAT_00db8d0c);
     atexit(FUN_00d965f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRenderedTerminalVPos''
 void FUN_00ceb6e0()
 {
     DAT_0107791c.FUN_00430ff0(&DAT_00e097a4, DAT_00e09668);
     atexit(FUN_00d96610);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRenderedTerminalFOV''
 void FUN_00ceb710()
 {
     DAT_010778f4.FUN_00430ff0(&DAT_00e097cc, DAT_00e00f1c);
     atexit(FUN_00d96620);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fTermScreenLightBaseIntensity''
 void FUN_00ceb760()
 {
     DAT_01077954.FUN_00430ff0(&DAT_00e0981c, DAT_00db8b4c);
     atexit(FUN_00d96640);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fTermScreenLightRadius''
 void FUN_00ceb790()
 {
     DAT_01077948.FUN_00430ff0(&DAT_00e09848, DAT_00dbeb38);
     atexit(FUN_00d96650);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSScanlineFrequency''
 void FUN_00ceba10()
 {
     DAT_01077a6c.FUN_00430ff0(&DAT_00e09970, DAT_00dcf6b4);
     atexit(FUN_00d96690);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSBlurRadius''
 void FUN_00ceba40()
 {
     DAT_01077a14.FUN_00430ff0(&DAT_00e09988, DAT_00dbe7bc);
     atexit(FUN_00d966a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSBlurIntensity''
 void FUN_00ceba70()
 {
     DAT_01077a08.FUN_00430ff0(&DAT_00e0999c, DAT_00dbe1e0);
     atexit(FUN_00d966b0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSDistortVerticalScale''
 void FUN_00cebaa0()
 {
     DAT_010779e0.FUN_00430ff0(&DAT_00e099b0, DAT_00db954c);
     atexit(FUN_00d966c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSDistortDuration''
 void FUN_00cebb00()
 {
     DAT_010779b8.FUN_00430ff0(&DAT_00e099ec, DAT_00dc2148);
     atexit(FUN_00d966e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSScanDuration''
 void FUN_00cebb50()
 {
     DAT_01077a24.FUN_00430ff0(&DAT_00e09a20, DAT_00dc0a88);
     atexit(FUN_00d96700);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSScanVerticalScale''
 void FUN_00cebb80()
 {
     DAT_01077aa4.FUN_00430ff0(&DAT_00e09a38, DAT_00dbcbd0);
     atexit(FUN_00d96710);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSScanScanlineFrequency''
 void FUN_00cebbb0()
 {
     DAT_01077994.FUN_00430ff0(&DAT_00e09a54, DAT_00e00d1c);
     atexit(FUN_00d96720);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSBurstDuration''
 void FUN_00cebbe0()
 {
     DAT_010779d4.FUN_00430ff0(&DAT_00e09a74, DAT_00dc216c);
     atexit(FUN_00d96730);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSBurstIntensity''
 void FUN_00cebc10()
 {
     DAT_01077a44.FUN_00430ff0(&DAT_00e09a88, DAT_00db954c);
     atexit(FUN_00d96740);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSPulseIntensity''
 void FUN_00cebc40()
 {
     DAT_01077ab4.FUN_00430ff0(&DAT_00e09aa0, DAT_00db8b4c);
     atexit(FUN_00d96750);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSPulseRadius''
 void FUN_00cebc70()
 {
     DAT_010779c4.FUN_00430ff0(&DAT_00e09ab8, DAT_00db91dc);
     atexit(FUN_00d96760);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSPulseRate''
 void FUN_00cebca0()
 {
     DAT_01077ac8.FUN_00430ff0(&DAT_00e09acc, DAT_00e09adc);
     atexit(FUN_00d96770);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSTargetPulseRate''
 void FUN_00cebcd0()
 {
     DAT_01077a80.FUN_00430ff0(&DAT_00e09ae0, DAT_00dc1c7c);
     atexit(FUN_00d96780);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSColorR''
 void FUN_00cebd00()
 {
     DAT_010779ec.FUN_00430ff0(&DAT_00e09afc, DAT_00e09b10);
     atexit(FUN_00d96790);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSColorG''
 void FUN_00cebd30()
 {
     DAT_01077a5c.FUN_00430ff0(&DAT_00e09b14, DAT_00e09b28);
     atexit(FUN_00d967a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fVATSColorB''
 void FUN_00cebd60()
 {
     DAT_010779f8.FUN_00430ff0(&DAT_00e09b2c, DAT_00e09b40);
     atexit(FUN_00d967b0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'FalloutAudio::fMainMenuMusicVolume''
 void FUN_00cf1710()
 {
     DAT_010790d4.FUN_00430ff0(&DAT_00e0c668, DAT_00db91a0);
     atexit(FUN_00d96810);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'FalloutAudio::fASFadeInTime''
 void FUN_00cf1740()
 {
     DAT_010790b8.FUN_00430ff0(&DAT_00e0c684, DAT_00db886c);
     atexit(FUN_00d96820);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'FalloutAudio::fASFadeOutTime''
 void FUN_00cf1770()
 {
     DAT_01079090.FUN_00430ff0(&DAT_00e0c698, DAT_00db954c);
     atexit(FUN_00d96830);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'FalloutAudio::fRegionLoopFadeInTime''
 void FUN_00cf17a0()
 {
     DAT_010790a0.FUN_00430ff0(&DAT_00e0c6b0, DAT_00db91a0);
     atexit(FUN_00d96840);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRadioStaticAtOuterRadiusPct''
 void FUN_00cf1c60()
 {
     DAT_01079310.FUN_00430ff0(&DAT_00e0ca34, DAT_00dbe8fc);
     atexit(FUN_00d96910);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRadioDialogMute''
 void FUN_00cf1c90()
 {
     DAT_01079330.FUN_00430ff0(&DAT_00e0ca58, DAT_00dbe1e0);
     atexit(FUN_00d96920);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fCreatureRadioMin''
 void FUN_00cf1cc0()
 {
     DAT_0107933c.FUN_00430ff0(&DAT_00e0ca70, DAT_00dc216c);
     atexit(FUN_00d96930);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fCreatureRadioMax''
 void FUN_00cf1cf0()
 {
     DAT_010793a4.FUN_00430ff0(&DAT_00e0ca88, DAT_00db4cd0);
     atexit(FUN_00d96940);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fWoodMediumMass''
 void FUN_00cf1f60()
 {
     DAT_010795e0.FUN_00430ff0(&DAT_00e0d10c, DAT_00db9a04);
     atexit(FUN_00d96980);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fWoodLargeMass''
 void FUN_00cf1f90()
 {
     DAT_01079670.FUN_00430ff0(&DAT_00e0d128, DAT_00dbe7b8);
     atexit(FUN_00d96990);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fStoneMediumMass''
 void FUN_00cf1fc0()
 {
     DAT_01079660.FUN_00430ff0(&DAT_00e0d140, DAT_00db954c);
     atexit(FUN_00d969a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fStoneLargeMass''
 void FUN_00cf1ff0()
 {
     DAT_01079648.FUN_00430ff0(&DAT_00e0d15c, DAT_00db99c8);
     atexit(FUN_00d969b0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fEarthMediumMass''
 void FUN_00cf2020()
 {
     DAT_010795c8.FUN_00430ff0(&DAT_00e0d178, DAT_00db954c);
     atexit(FUN_00d969c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fEarthLargeMass''
 void FUN_00cf2050()
 {
     DAT_01079654.FUN_00430ff0(&DAT_00e0d194, DAT_00db99c8);
     atexit(FUN_00d969d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fSkinMediumMass''
 void FUN_00cf2080()
 {
     DAT_01079638.FUN_00430ff0(&DAT_00e0d1b0, DAT_00db954c);
     atexit(FUN_00d969e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fSkinLargeMass''
 void FUN_00cf20b0()
 {
     DAT_010795d4.FUN_00430ff0(&DAT_00e0d1cc, DAT_00db99c8);
     atexit(FUN_00d969f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fChainMediumMass''
 void FUN_00cf20e0()
 {
     DAT_010796b4.FUN_00430ff0(&DAT_00e0d1e4, DAT_00db954c);
     atexit(FUN_00d96a00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fChainLargeMass''
 void FUN_00cf2110()
 {
     DAT_010796d0.FUN_00430ff0(&DAT_00e0d200, DAT_00db99c8);
     atexit(FUN_00d96a10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fMetalMediumMass''
 void FUN_00cf2140()
 {
     DAT_010795a4.FUN_00430ff0(&DAT_00e0d21c, DAT_00dc8368);
     atexit(FUN_00d96a20);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fMetalLargeMass''
 void FUN_00cf2170()
 {
     DAT_01079580.FUN_00430ff0(&DAT_00e0d238, DAT_00de20ac);
     atexit(FUN_00d96a30);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fGlassMediumMass''
 void FUN_00cf21a0()
 {
     DAT_0107968c.FUN_00430ff0(&DAT_00e0d254, DAT_00dc8368);
     atexit(FUN_00d96a40);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fGlassLargeMass''
 void FUN_00cf21d0()
 {
     DAT_010795ec.FUN_00430ff0(&DAT_00e0d270, DAT_00de20ac);
     atexit(FUN_00d96a50);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fMedWpnWeight''
 void FUN_00cf2200()
 {
     DAT_01079680.FUN_00430ff0(&DAT_00e0d28c, DAT_00dc8368);
     atexit(FUN_00d96a60);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fLargeWpnWeight''
 void FUN_00cf2230()
 {
     DAT_0107969c.FUN_00430ff0(&DAT_00e0d2ac, DAT_00de20ac);
     atexit(FUN_00d96a70);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fMedWpnSpeed''
 void FUN_00cf2260()
 {
     DAT_01079570.FUN_00430ff0(&DAT_00e0d2c8, DAT_00e06900);
     atexit(FUN_00d96a80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fLargeWpnSpeed''
 void FUN_00cf2290()
 {
     DAT_01079618.FUN_00430ff0(&DAT_00e0d2e4, DAT_00dc0a84);
     atexit(FUN_00d96a90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fCollisionSoundHeavyThreshold''
 void FUN_00cf22c0()
 {
     DAT_01079598.FUN_00430ff0(&DAT_00e0d300, DAT_00dc0bc8);
     atexit(FUN_00d96aa0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fPlayerFootVolume''
 void FUN_00cf22f0()
 {
     DAT_01079624.FUN_00430ff0(&DAT_00e0d324, DAT_00db8888);
     atexit(FUN_00d96ab0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::fMaxFootstepDistance''
 void FUN_00cf2320()
 {
     DAT_010795b0.FUN_00430ff0(&DAT_00e0d33c, DAT_00e0d358);
     atexit(FUN_00d96ac0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLocalTreeMipMapLODBiasINI''
 void FUN_00cf4a50()
 {
     DAT_0107a2ac.FUN_00430ff0(&DAT_00e11a8c, DAT_00e11ab0);
     atexit(FUN_00d971c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODTreeMipMapLODBiasINI''
 void FUN_00cf4a80()
 {
     DAT_0107a218.FUN_00430ff0(&DAT_00e11ab4, DAT_00e11ad4);
     atexit(FUN_00d971d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODLandDropAmount''
 void FUN_00cf4ab0()
 {
     DAT_0107a440.FUN_00430ff0(&DAT_00e11ad8, DAT_00e11af0);
     atexit(FUN_00d971e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMenuBGBlurRadius''
 void FUN_00cf4ae0()
 {
     DAT_0107a45c.FUN_00430ff0(&DAT_00e11af4, DAT_00db75c8);
     atexit(FUN_00d971f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fScopeScissorAmount''
 void FUN_00cf4ef0()
 {
     DAT_0107a150.FUN_00430ff0(&DAT_00e11f20, DAT_00db8b4c);
     atexit(FUN_00d973a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIUpgradeTexturesDistance''
 void FUN_00cf5310()
 {
     DAT_0107a2f8.FUN_00430ff0(&DAT_00e12048, DAT_00dc22f0);
     atexit(FUN_00d973e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIDegradeTexturesDistance''
 void FUN_00cf5340()
 {
     DAT_0107a248.FUN_00430ff0(&DAT_00e1206c, DAT_00e12090);
     atexit(FUN_00d973f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHitVectorDelay''
 void FUN_00cf5fc0()
 {
     DAT_0107ad44.FUN_00430ff0(&DAT_00e1346c, DAT_00dc2f0c);
     atexit(FUN_00d97600);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fJumpAnimDelay''
 void FUN_00cf6040()
 {
     DAT_0107ad2c.FUN_00430ff0(&DAT_00e134bc, DAT_00e010d8);
     atexit(FUN_00d97630);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fUpdateDelaySecondsMax''
 void FUN_00cf61c0()
 {
     DAT_0107adf0.FUN_00430ff0(&DAT_00e13604, DAT_00dc1e5c);
     atexit(FUN_00d976e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fUpdateDelayNewTargetSecondsMin''
 void FUN_00cf61f0()
 {
     DAT_0107ad0c.FUN_00430ff0(&DAT_00e13628, DAT_00e070e0);
     atexit(FUN_00d976f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fUpdateDelayNewTargetSecondsMax''
 void FUN_00cf6220()
 {
     DAT_0107ad6c.FUN_00430ff0(&DAT_00e13658, DAT_00db8ea4);
     atexit(FUN_00d97700);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHardLandingDamageThreshold''
 void FUN_00cf6250()
 {
     DAT_0107acf8.FUN_00430ff0(&DAT_00e13688, DAT_00dc2148);
     atexit(FUN_00d97710);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHealthBarWidth''
 void FUN_00cf7dd0()
 {
     DAT_0107b598.FUN_00430ff0(&DAT_00e15b70, DAT_00e00d5c);
     atexit(FUN_00d97840);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHealthBarHeight''
 void FUN_00cf7e00()
 {
     DAT_0107b584.FUN_00430ff0(&DAT_00e15b8c, DAT_00dbe7bc);
     atexit(FUN_00d97850);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHealthBarEmittanceTime''
 void FUN_00cf7e90()
 {
     DAT_0107b62c.FUN_00430ff0(&DAT_00e15be4, DAT_00dc1e5c);
     atexit(FUN_00d97880);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHealthBarEmittanceFadeTime''
 void FUN_00cf7ec0()
 {
     DAT_0107b578.FUN_00430ff0(&DAT_00e15c08, DAT_00dbe1e0);
     atexit(FUN_00d97890);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIDetectDoorsForPathingTime''
 void FUN_00cf7ef0()
 {
     DAT_0107b608.FUN_00430ff0(&DAT_00e15c30, DAT_00dbe1e0);
     atexit(FUN_00d978a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fAimUpDegrees''
 void FUN_00cf84a0()
 {
     DAT_0107b788.FUN_00430ff0(&DAT_00e170c0, DAT_00dc418c);
     atexit(FUN_00d978e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fAimDownDegrees''
 void FUN_00cf84d0()
 {
     DAT_0107b794.FUN_00430ff0(&DAT_00e170d8, DAT_00dc418c);
     atexit(FUN_00d978f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fAimChaseLookingMult''
 void FUN_00cf8500()
 {
     DAT_0107b770.FUN_00430ff0(&DAT_00e170f0, DAT_00db886c);
     atexit(FUN_00d97900);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fCameraCasterSize''
 void FUN_00cf8c00()
 {
     DAT_0107bbb8.FUN_00430ff0(&DAT_00e18a74, DAT_00db8ea4);
     atexit(FUN_00d97a10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fAnalogMaxRunZonePercent''
 void FUN_00cf8cb0()
 {
     DAT_0107bafc.FUN_00430ff0(&DAT_00e18ae0, DAT_00dc0a84);
     atexit(FUN_00d97a50);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fAnalogRunZonePercent''
 void FUN_00cf8ce0()
 {
     DAT_0107bce8.FUN_00430ff0(&DAT_00e18b04, DAT_00de20b0);
     atexit(FUN_00d97a60);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMinAnalogWalkSpeed''
 void FUN_00cf8d10()
 {
     DAT_0107bb30.FUN_00430ff0(&DAT_00e18b24, DAT_00dbe8fc);
     atexit(FUN_00d97a70);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMaxAnalogWalkSpeed''
 void FUN_00cf8d40()
 {
     DAT_0107bdd8.FUN_00430ff0(&DAT_00e18b44, DAT_00e18b64);
     atexit(FUN_00d97a80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMinAnalogRunSpeed''
 void FUN_00cf8d70()
 {
     DAT_0107bc3c.FUN_00430ff0(&DAT_00e18b68, DAT_00db9254);
     atexit(FUN_00d97a90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fMouseSensitivity''
 void FUN_00cf8e50()
 {
     DAT_0107bcdc.FUN_004913e0(&DAT_00e18c20, DAT_00e18c3c);
     atexit(FUN_00d97af0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fJoystickLookUDMult''
 void FUN_00cf8ee0()
 {
     DAT_0107bd60.FUN_00430ff0(&DAT_00e18c80, DAT_00dcc204);
     atexit(FUN_00d97b20);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fJoystickLookLRMult''
 void FUN_00cf8f10()
 {
     DAT_0107bae0.FUN_00430ff0(&DAT_00e18ca0, DAT_00dcc204);
     atexit(FUN_00d97b30);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fPC360ControllerMouseXMult''
 void FUN_00cf8f40()
 {
     DAT_0107bc18.FUN_00430ff0(&DAT_00e18cc0, DAT_00e18cdc);
     atexit(FUN_00d97b40);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fPC360ControllerMouseYMult''
 void FUN_00cf8f70()
 {
     DAT_0107bac4.FUN_00430ff0(&DAT_00e18ce0, DAT_00e18cfc);
     atexit(FUN_00d97b50);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDlgFocus''
 void FUN_00cf8fc0()
 {
     DAT_0107bde4.FUN_00430ff0(&DAT_00e18d18, DAT_00e18d2c);
     atexit(FUN_00d97b70);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDlgLookDegStart''
 void FUN_00cf8ff0()
 {
     DAT_0107bbd0.FUN_00430ff0(&DAT_00e18d30, DAT_00e18d4c);
     atexit(FUN_00d97b80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDlgLookDegStop''
 void FUN_00cf9020()
 {
     DAT_0107bb84.FUN_00430ff0(&DAT_00e18d50, DAT_00dbe620);
     atexit(FUN_00d97b90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDlgHeadingDegStart''
 void FUN_00cf9050()
 {
     DAT_0107bd88.FUN_00430ff0(&DAT_00e18d6c, DAT_00e18d4c);
     atexit(FUN_00d97ba0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDlgHeadingDegStop''
 void FUN_00cf9080()
 {
     DAT_0107bb48.FUN_00430ff0(&DAT_00e18d8c, DAT_00dbe620);
     atexit(FUN_00d97bb0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDlgLookAdj''
 void FUN_00cf90b0()
 {
     DAT_0107bb54.FUN_00430ff0(&DAT_00e18dac, DAT_00e074c8);
     atexit(FUN_00d97bc0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDlgLookMult''
 void FUN_00cf90e0()
 {
     DAT_0107bbdc.FUN_00430ff0(&DAT_00e18dc4, DAT_00dbcbd0);
     atexit(FUN_00d97bd0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fIronSightsZoomDefault''
 void FUN_00cf9150()
 {
     DAT_0107bbf4.FUN_00430ff0(&DAT_00e18e1c, DAT_00dcf7dc);
     atexit(FUN_00d97c00);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fZoom3rdPersonSnapDist''
 void FUN_00cf9180()
 {
     DAT_0107bcf4.FUN_00430ff0(&DAT_00e18e3c, DAT_00dcf7dc);
     atexit(FUN_00d97c10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fForwardBias''
 void FUN_00cf9210()
 {
     DAT_0107bdf4.FUN_00430ff0(&DAT_00e18eac, DAT_00e18ec4);
     atexit(FUN_00d97c50);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fXenonMinLookSpeed''
 void FUN_00cf9240()
 {
     DAT_0107bab8.FUN_00430ff0(&DAT_00e18ec8, DAT_00db91dc);
     atexit(FUN_00d97c60);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fXenonHorizLookSpeed''
 void FUN_00cf9270()
 {
     DAT_0107bbac.FUN_004913e0(&DAT_00e18ee4, DAT_00dc22f0);
     atexit(FUN_00d97c70);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fXenonVertLookSpeed''
 void FUN_00cf92a0()
 {
     DAT_0107bb3c.FUN_004913e0(&DAT_00e18f04, DAT_00dc2190);
     atexit(FUN_00d97c80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fPlayerCharacterTurnMult''
 void FUN_00cf9330()
 {
     DAT_0107bbe8.FUN_00430ff0(&DAT_00e18f84, DAT_00dcc204);
     atexit(FUN_00d97cc0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHiPerfPCTargetLOSTimer''
 void FUN_00cfad60()
 {
     DAT_0108ca40.FUN_00430ff0(&DAT_00e1af40, DAT_00dbea4c);
     atexit(FUN_00d97e70);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLowPerfPCTargetLOSTimer''
 void FUN_00cfad90()
 {
     DAT_0108ca8c.FUN_00430ff0(&DAT_00e1af60, DAT_00dbe1e0);
     atexit(FUN_00d97e80);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHiPerfNPCTargetLOSTimer''
 void FUN_00cfadc0()
 {
     DAT_0108ca2c.FUN_00430ff0(&DAT_00e1af80, DAT_00dbe1e0);
     atexit(FUN_00d97e90);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLowPerfCombatantVoiceDistance''
 void FUN_00cfb370()
 {
     DAT_0108cc28.FUN_00430ff0(&DAT_00e1b100, DAT_00db4cd4);
     atexit(FUN_00d97ed0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDebugCombatTextSize''
 void FUN_00cfb3c0()
 {
     DAT_0108cc08.FUN_00430ff0(&DAT_00e1b144, DAT_00dbe1e0);
     atexit(FUN_00d97ef0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fDebugCombatProjectileLOSTime''
 void FUN_00cfb410()
 {
     DAT_0108cbc4.FUN_00430ff0(&DAT_00e1b184, DAT_00db954c);
     atexit(FUN_00d97f10);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fProjectileDebugDuration''
 void FUN_00cfc360()
 {
     DAT_0108cf6c.FUN_00430ff0(&DAT_00e1cccc, DAT_00db954c);
     atexit(FUN_00d97f70);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'VATS::fVATSLightDistance''
 void FUN_00cfc7c0()
 {
     DAT_0108d06c.FUN_00430ff0(&DAT_00e1cef4, DAT_00dc0bc8);
     atexit(FUN_00d97fd0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'VATS::fVATSLightElevation''
 void FUN_00cfc7f0()
 {
     DAT_0108d050.FUN_00430ff0(&DAT_00e1cf0c, DAT_00dc0bc8);
     atexit(FUN_00d97fe0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIAvoidanceDefaultWaitTime''
 void FUN_00cfe4b0()
 {
     DAT_0108d7e4.FUN_00430ff0(&DAT_00e1eb60, DAT_00db954c);
     atexit(FUN_00d98080);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIAvoidanceMinWaitTime''
 void FUN_00cfe4e0()
 {
     DAT_0108d7b0.FUN_00430ff0(&DAT_00e1eb88, DAT_00dbea4c);
     atexit(FUN_00d98090);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIAvoidanceIgnoreTime''
 void FUN_00cfe510()
 {
     DAT_0108d7bc.FUN_00430ff0(&DAT_00e1ebac, DAT_00db954c);
     atexit(FUN_00d980a0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIAvoidanceIgnoreMinTime''
 void FUN_00cfe540()
 {
     DAT_0108d834.FUN_00430ff0(&DAT_00e1ebd0, DAT_00db9510);
     atexit(FUN_00d980b0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIAvoidanceTimeCheck''
 void FUN_00cfe570()
 {
     DAT_0108d808.FUN_00430ff0(&DAT_00e1ebf4, DAT_00e010d8);
     atexit(FUN_00d980c0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIAvoidanceDetectionTime''
 void FUN_00cfe5a0()
 {
     DAT_0108d7a0.FUN_00430ff0(&DAT_00e1ec14, DAT_00dbe1e0);
     atexit(FUN_00d980d0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIAvoidanceConeAngle''
 void FUN_00cfe5d0()
 {
     DAT_0108d818.FUN_00430ff0(&DAT_00e1ec38, DAT_00dc2324);
     atexit(FUN_00d980e0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIWiderAvoidanceConeAngle''
 void FUN_00cfe600()
 {
     DAT_0108d77c.FUN_00430ff0(&DAT_00e1ec58, DAT_00e05de4);
     atexit(FUN_00d980f0);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIAvoidanceAvoidNodeCost''
 void FUN_00cfe690()
 {
     DAT_0108d7cc.FUN_00430ff0(&DAT_00e1ecc8, DAT_00dbcbd0);
     atexit(FUN_00d98120);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINIAvoidanceAvoidAllRadius''
 void FUN_00cfe6c0()
 {
     DAT_0108d7fc.FUN_00430ff0(&DAT_00e1ece0, DAT_00dc0bc8);
     atexit(FUN_00d98130);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINITurnSpeedScale''
 void FUN_00cfe6f0()
 {
     DAT_0108d760.FUN_00430ff0(&DAT_00e1ed08, DAT_00dc1e5c);
     atexit(FUN_00d98140);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINICombatTurnSpeedScale''
 void FUN_00cfe720()
 {
     DAT_0108d74c.FUN_00430ff0(&DAT_00e1ed28, DAT_00db9510);
     atexit(FUN_00d98150);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINICreatureTurnSpeedScale''
 void FUN_00cfe750()
 {
     DAT_0108d86c.FUN_00430ff0(&DAT_00e1ed4c, DAT_00e1ed70);
     atexit(FUN_00d98160);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fINICreatureCombatTurnSpeedScale''
 void FUN_00cfe780()
 {
     DAT_0108d794.FUN_00430ff0(&DAT_00e1ed74, DAT_00e1ed70);
     atexit(FUN_00d98170);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fLODActorAvoidanceDistance''
 void FUN_00cfe7b0()
 {
     DAT_0108d840.FUN_00430ff0(&DAT_00e1eda0, DAT_00dc2148);
     atexit(FUN_00d98180);
 }
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fRotationSpeedIncrease''
 void FUN_00cfe7e0()
 {
     DAT_0108d73c.FUN_00430ff0(&DAT_00e1edc4, DAT_00e1ede8);

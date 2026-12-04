@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0040edd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraDataList::Save
 namespace serializer40edd0 {
 struct Form { unsigned int unk00,unk04,unk08,id; };
 struct Node { Form* item; Node* next; unsigned int FUN_0049fa20(); };

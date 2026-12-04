@@ -31,6 +31,7 @@ struct FUN_00c89c80_obj
 };
 
 // @f3 0x008fc420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTArray<>::AddFirstEmpty
 struct Ref549 {virtual ~Ref549();unsigned short size;short references;unsigned int owner;};
 struct Destination549 {unsigned int unk00;Ref549* reference;unsigned int kind,value0c,value10;void FUN_008fbbb0(void*);};
 struct Source549 {unsigned int unk00,unk04,unk08;void* node;unsigned int unk10,value14,value18;unsigned char kind;};

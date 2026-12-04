@@ -2047,6 +2047,7 @@ static void send_tree(deflate_state *s, ct_data *tree, int max_code)
     }
 }
 
+// Proposed name (inferred, high confidence): build_bl_tree
 static int FUN_00ba0b60(deflate_state *s)
 {
     int max_blindex;  
@@ -2432,6 +2433,7 @@ FUN_00ba1c50::FUN_00ba1c50() : m_38(-1.0f), m_74(-1.0f)
 }   // namespace f3m_00ba1c50
 
 // @f3 0x00bb3070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CLeafGeometry::FreeLODDataArrays
 namespace f3m_00bb3070 {
 struct LodB28
 {
@@ -2498,6 +2500,7 @@ void CB28::FUN_00bb3070()
 }   // namespace f3m_00bb3070
 
 // @f3 0x00bae3d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CLightingEngine::CLightingEngine
 #include <string.h>
 namespace f3m_00bae3d0 {
 namespace fo3_00bae3d0 {
@@ -2911,6 +2914,7 @@ void Owner::FUN_00bbfa10(float dt) {
 }   // namespace f3m_00bbfa10
 
 // @f3 0x00ba4bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetFrondGeometry
 #include <vector>
 namespace f3m_00ba4bd0 {
 namespace tree_ba4bd0 {
@@ -3098,6 +3102,7 @@ void Target5::FUN_00bb4860(float scale) {
 }   // namespace f3m_00bb4860
 
 // @f3 0x00ba4820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetBranchGeometry
 #include <vector>
 extern unsigned char DAT_01178274;
 struct Log4820 { void FUN_0042f100(const char*, int); };
@@ -3291,6 +3296,7 @@ void __cdecl FUN_00bb6850(QElem39* _First, QElem39* _Mid, QElem39* _Last)
 }   // namespace f3m_00bb6850
 
 // @f3 0x00bbe370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CTreeEngine::ParseFlareInfo
 #include <vector>
 #include <string>
 #include <stdexcept>
@@ -3385,6 +3391,7 @@ void FlareOwner1540::FUN_00bbe370(FlareReader1540* reader)
 }   // namespace f3m_00bbe370
 
 // @f3 0x00ba40c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::ParseTextureCoordInfo
 #include <new>
 #include <vector>
 #include <string>
@@ -3573,6 +3580,7 @@ void Q3d00Owner::FUN_00bb3d00(int a, int b, const QSrc3d00* src)
 }   // namespace f3m_00bb3d00
 
 // @f3 0x00ba4560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetCollisionObject
 #include <string.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -5130,6 +5138,7 @@ void TreeRuntime::FUN_00ba23d0(TreeOutput* output, short forcedLod)
 }
 
 // @f3 0x00ba89c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::ParseCollisionObjects
 #include <vector>
 namespace f3m_00ba89c0 {
 namespace worker06_2038 {
@@ -5232,6 +5241,7 @@ void Tree::FUN_00ba89c0(Parser* p)
 }   // namespace f3m_00ba89c0
 
 // @f3 0x00ba3d80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::ParseLodInfo
 #include <stdexcept>
 #include <string>
 extern const char DAT_00ea70b0[], DAT_00ea709c[];
@@ -5362,6 +5372,7 @@ void List::FUN_00ba3010(const Mat& M)
 }   // namespace f3m_00ba3010
 
 // @f3 0x00bbe150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CTreeEngine::ParseTextureControls
 #include <vector>
 #include <string>
 #include <stdexcept>
@@ -5434,6 +5445,7 @@ void TextureOwner150::FUN_00bbe150(TextureReader150* reader)
 }   // namespace f3m_00bbe150
 
 // @f3 0x00ba3fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::ParseWindInfo
 #include <string>
 #include <stdexcept>
 namespace f3m_00ba3fa0 {
@@ -5537,6 +5549,7 @@ void SpdWindReader::FUN_00ba3fa0(SpdParser3fa0* pParser)
 }   // namespace f3m_00ba3fa0
 
 // @f3 0x00bbca30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CFrondEngine::Compute
 #include <vector>
 #include <string>
 #include <stdexcept>
@@ -5660,6 +5673,7 @@ void FrondEngine::FUN_00bbca30(FrondGeometry* output, void* context)
 }   // namespace f3m_00bbca30
 
 // @f3 0x00bbf5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CTreeEngine::ParseBranchInfo
 #include <vector>
 #include <string>
 #include <stdexcept>
@@ -5947,6 +5961,7 @@ void __cdecl FUN_00bb6600(Entry* left, Entry* right)
 }   // namespace f3m_00bb6600
 
 // @f3 0x00bbf6f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CTreeEngine::ParseLeafCluster
 #include <vector>
 #include <string>
 #include <stdexcept>
@@ -6179,6 +6194,7 @@ Vector& Vector::FUN_00bb1310(const Vector& right)
 }   // namespace f3m_00bb1310
 
 // @f3 0x00baeee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIndexedGeometry::ComputeExtents
 #include <vector>
 namespace f3m_00baeee0 {
 namespace nbaeee0 {
@@ -6217,6 +6233,7 @@ void Shape::FUN_00baeee0(Bound* bound)
 }   // namespace f3m_00baeee0
 
 // @f3 0x00bbc300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CFrondEngine::CFrondEngine
 #include <new>
 extern const char DAT_00ea7d00[];
 extern const float DAT_00db91dc;
@@ -9451,6 +9468,7 @@ void f3m_00ba2fb0::Data::FUN_00ba2fb0()
 }
 
 // @f3 0x00ba2e10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::vector<float,std::allocator<float> >::clear
 #include <vector>
 namespace f3m_00ba2e10 {
 
@@ -9770,6 +9788,7 @@ f3m_00ba37a0::Str::Str(String s) : String(s)
 }
 
 // @f3 0x00ba3850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObject_ConcatenateStrings
 #include <string>
 
 namespace f3m_00ba3850 {
@@ -9925,6 +9944,7 @@ f3m_00ba3bb0::Error* f3m_00ba3bb0::Error::FUN_00ba3bb0(unsigned int flags)
 }
 
 // @f3 0x00ba3f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::runtime_error::runtime_error
 #include <string>
 
 namespace f3m_00ba3f00 {
@@ -9973,6 +9993,7 @@ FUN_00ba3f00::FUN_00ba3f00(const FUN_00ba3f00& other) : std::exception(other), m
 }
 
 // @f3 0x00ba60e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetCamera
 #include <string>
 
 namespace f3m_00ba60e0 {
@@ -12472,6 +12493,7 @@ return (float)acos(value);
 }   // namespace f3m_00baa4e0
 
 // @f3 0x00ba6b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetLodLevel
 namespace f3m_00ba6b90 {
 namespace task2908 {
 struct Lod {int unk00,unk04,unk08,unk0c;float value10,value14;};
@@ -12735,6 +12757,7 @@ void ReceiverView_bbdb60::FUN_00bbdb60(SourceView_ba92d0* source) { value54 = so
 }   // namespace f3m_00bbdb60
 
 // @f3 0x00ba9530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIdvCamera::CIdvCamera
 extern char DAT_00ea7c04;
 namespace f3m_00ba9530 {
 struct State00ba9530 {
@@ -13288,6 +13311,7 @@ Iter Vec::FUN_00bbab80(Iter where, const Elem48& val)
 }   // namespace f3m_00bbab80
 
 // @f3 0x00ba92a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): D3DXShader::CFragmentRegisterAllocator::GetElement
 namespace f3m_00ba92a0 {
 namespace f3m_00ba92a0 {
 void __cdecl FUN_00c01e8b();
@@ -14371,6 +14395,7 @@ void GroupBuilder::FUN_00bb36a0(unsigned short count, PointVector* input)
 }   // namespace f3m_00bb36a0
 
 // @f3 0x00bac610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIdvBranch::ComputeFlareEntries
 extern float DAT_01068b40;
 extern const double DAT_00e31f80;
 extern const double DAT_00dc8dc8;
@@ -14860,6 +14885,7 @@ void FrondGeometryB2a70::FUN_00bb2a70(unsigned short n)
 }   // namespace f3m_00bb2a70
 
 // @f3 0x00bae4f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CLightingEngine::ComputeLeafStaticLighting
 #include <vector>
 #include <math.h>
 
@@ -16142,6 +16168,7 @@ Iter Vec::FUN_00bb9c60(Iter where)
 }   // namespace f3m_00bb9c60
 
 // @f3 0x00ba2a00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIndexedGeometry::GetNumStrips
 namespace f3m_00ba2a00 {
 namespace f3m_00ba2a00 {
 struct Owner {
@@ -17562,6 +17589,7 @@ void __cdecl FUN_00bab300()
 }   // namespace f3m_00bab300
 
 // @f3 0x00bbfd70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CTreeEngine::ParseTreeInfo
 #include <vector>
 #include <string>
 #include <stdexcept>
@@ -18469,6 +18497,7 @@ void Self::FUN_00ba1720()
 }   // namespace f3m_00ba1720
 
 // @f3 0x00bb3f10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CLeafGeometry::ComputeExtents
 namespace f3m_00bb3f10 {
 void __cdecl operator delete(void*);
 namespace T2107 {
@@ -18998,6 +19027,7 @@ void RowVector::FUN_00bbbf90(iterator _Where, size_type _Count, const Row& _Val)
 }   // namespace f3m_00bbbf90
 
 // @f3 0x00ba50e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetTextures
 #include <exception>
 #include <stdio.h>
 #include <stdarg.h>
@@ -19196,6 +19226,7 @@ void Vec::FUN_00ba57f0(Iter28 where,unsigned int count,const Elem28& value) {
 }
 
 // @f3 0x00ba7d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetCamera
 #include <exception>
 #include <math.h>
 #include <stdio.h>
@@ -19262,6 +19293,7 @@ void FUN_00ba7d10(const float* position,const float* direction) {
 }
 
 // @f3 0x00ba6f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::NotifyAllTreesOfEvent
 #include <vector>
 #include <string>
 #include <exception>
@@ -20554,6 +20586,7 @@ Outer* __cdecl FUN_00bbbc90(Outer* first, Outer* last, Outer* dest, Alloc& al,
 }   // namespace f3m_00bbbc90
 
 // @f3 0x00ba4f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetLeafLodSizeAdjustments
 #include <string.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -21140,6 +21173,7 @@ Elem* __cdecl FUN_00bbefe0(Elem* _First, Elem* _Last, Elem* _Dest, std::allocato
 }   // namespace f3m_00bbefe0
 
 // @f3 0x00ba5fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetFrondLightingMethod
 #include <string>
 #include <exception>
 #include <stdio.h>
@@ -21313,6 +21347,7 @@ void VectorE16a::FUN_00bb15b0(unsigned _Count, const Elem& _Val)
 }   // namespace f3m_00bb15b0
 
 // @f3 0x00ba7fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetTime
 #include <exception>
 namespace f3m_00ba7fd0 {
 
@@ -21335,6 +21370,7 @@ void FUN_00ba7fd0(float time)
 }   // namespace f3m_00ba7fd0
 
 // @f3 0x00ba6d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetLeafBillboardTable
 #include <exception>
 namespace f3m_00ba6d10 {
 
@@ -21407,6 +21443,7 @@ unsigned int Tree::FUN_00ba5c50() const {
 }   // namespace f3m_00ba5c50
 
 // @f3 0x00ba5d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetBranchLightingMethod
 #include <exception>
 namespace f3m_00ba5d50 {
 
@@ -21451,6 +21488,7 @@ void CSpeedTreeRT::FUN_00ba5d50(int method)
 }   // namespace f3m_00ba5d50
 
 // @f3 0x00ba5e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetLeafLightingMethod
 #include <exception>
 namespace f3m_00ba5e80 {
 
@@ -21495,6 +21533,7 @@ void CSpeedTreeRT::FUN_00ba5e80(ELightingMethod method) {
 }   // namespace f3m_00ba5e80
 
 // @f3 0x00ba88b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::MakeInstance
 #include <exception>
 extern const char DAT_00ea7a8c[];
 namespace f3m_00ba88b0 {
@@ -21530,6 +21569,7 @@ CSpeedTreeRT* CSpeedTreeRT::FUN_00ba88b0()
 }   // namespace f3m_00ba88b0
 
 // @f3 0x00ba6be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::DeleteBranchGeometry
 #include <exception>
 extern const char DAT_00ea78b8[];
 namespace f3m_00ba6be0 {
@@ -21575,6 +21615,7 @@ void Tree::FUN_00ba6be0() {
 }   // namespace f3m_00ba6be0
 
 // @f3 0x00ba46f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::DeleteFrondGeometry
 #include <exception>
 namespace f3m_00ba46f0 {
 
@@ -21612,6 +21653,7 @@ void CSpeedTreeRT::FUN_00ba46f0()
 }   // namespace f3m_00ba46f0
 
 // @f3 0x00ba63b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetBranchWindMethod
 #include <string>
 #include <exception>
 #include <stdio.h>
@@ -21732,6 +21774,7 @@ void CSpeedTreeRT::FUN_00ba63b0(int method)
 }
 
 // @f3 0x00ba6500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetFrondWindMethod
 #include <string>
 #include <exception>
 #include <stdio.h>
@@ -21852,6 +21895,7 @@ void CSpeedTreeRT::FUN_00ba6500(int method)
 }
 
 // @f3 0x00ba67f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetNumWindMatrices
 #include <string>
 #include <exception>
 #include <stdio.h>
@@ -21900,6 +21944,7 @@ void CSpeedTreeRT::FUN_00ba67f0(int count)
 }
 
 // @f3 0x00ba6150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetNumLeafRockingGroups
 #include <string>
 #include <exception>
 #include <stdio.h>
@@ -22012,6 +22057,7 @@ void CSpeedTreeRT::FUN_00ba6150(int groups)
 }
 
 // @f3 0x00ba6280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetLeafWindMethod
 #include <string>
 #include <exception>
 #include <stdio.h>
@@ -22123,6 +22169,7 @@ void CSpeedTreeRT::FUN_00ba6280(int method)
 }
 
 // @f3 0x00ba6a30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::ComputeLodLevel
 #include <exception>
 extern const char DAT_00ea785c[];
 namespace f3m_00ba6a30 {
@@ -22221,6 +22268,7 @@ FUN_00bb9a30::FUN_00bb9a30(const FUN_00bb9a30& right)
 }   // namespace f3m_00bb9a30
 
 // @f3 0x00ba68f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetLocalMatrices
 #include <exception>
 extern unsigned short DAT_01178308;
 namespace f3m_00ba68f0 {
@@ -22508,6 +22556,7 @@ void VectorE16a::FUN_00bb1670(unsigned _Count, const Elem& _Val)
 }   // namespace f3m_00bb1670
 
 // @f3 0x00ba5b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetTreeSize
 #include <exception>
 #include <stdio.h>
 #include <stdarg.h>
@@ -22556,6 +22605,7 @@ void Tree::FUN_00ba5b00(float size, float variance) {
 }
 
 // @f3 0x00ba6e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::ComputeLeafStaticLighting
 #include <exception>
 #include <stdio.h>
 #include <stdarg.h>
@@ -22634,6 +22684,7 @@ void CSpeedTreeRT::FUN_00ba6e00()
 }   // namespace f3m_00ba6e00
 
 // @f3 0x00ba71d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetGeometry
 #include <exception>
 #include <stdio.h>
 #include <stdarg.h>
@@ -22710,6 +22761,7 @@ void CSpeedTreeRT::FUN_00ba71d0(Geometry* g, unsigned long flags, unsigned short
 }   // namespace f3m_00ba71d0
 
 // @f3 0x00ba6650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::SetWindStrength
 #include <exception>
 #include <stdio.h>
 #include <stdarg.h>
@@ -23045,6 +23097,7 @@ bool CSpeedTreeRT::FUN_00ba8c40(const char* block, int size)
 }   // namespace f3m_00ba8c40
 
 // @f3 0x00ba7860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::Compute
 #include <string.h>
 #include <exception>
 #include <stdio.h>

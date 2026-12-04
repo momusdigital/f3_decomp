@@ -38,6 +38,7 @@ struct OutBa
     InBa* fC;
 };
 // @f3 0x00b284e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParticleShader::SetupGeometryTextures
 void __stdcall FUN_00ba6240(OutBa* a1)
 {
     InBa* p = a1->fC;
@@ -301,6 +302,7 @@ bool FUN_00c75460_S::FUN_00c75460()
 void __cdecl FUN_00b97e80(int, int);
 
 // @f3 0x00b28080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParticleShader::SetupGeometryRenderStates
 void __stdcall FUN_00ba5de0(OutBa* a1, int unused)
 {
     InBa* p = a1->fC;
@@ -778,6 +780,7 @@ struct FUN_00c86d20_Class
     void __thiscall FUN_00c86d20(OutputData* dest);
 };
 // @f3 0x008f8cf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMouseSpringAction::CopyCinfo
 struct Base532 {void FUN_008f8840(OutputData*);};
 __forceinline float X532(FUN_00c86d20_Class* owner){return owner && owner->inner?owner->inner->x40:0.0f;}
 __forceinline float Y532(FUN_00c86d20_Class* owner){return owner && owner->inner?owner->inner->y44:0.0f;}
@@ -1155,6 +1158,7 @@ void __cdecl DevCallbackMode(int, int);
 void __cdecl AddToTwoCounters(int, int, int);
 
 // @f3 0x00b28100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParticleShader::SetupGeometryAlphaBlending
 void __stdcall FUN_00ba5e60(OutBa* a1)
 {
     InBaFull* p = reinterpret_cast<InBaFull*>(a1->fC);
@@ -1747,6 +1751,7 @@ inline int isSource(Source* p)
     return p->unk1c == 17;
 }
 // @f3 0x00b28180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParticleShader::SetupGeometryConstants
 struct Transform_b28180
 {
     float unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
@@ -1983,6 +1988,7 @@ class FUN_00c87010_cls : public FUN_00c86800_Class
 };
 
 // @f3 0x008f8e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMouseSpringAction::CreateClone
 void* operator new(unsigned int);
 void operator delete(void*);
 void* __cdecl FUN_0089eb90(unsigned int);
@@ -2142,6 +2148,7 @@ struct bhkUnaryActionS
     void FUN_00c86940(hkpActionS* action);
 };
 // @f3 0x008f8a00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkUnaryAction::ProcessEntity
 struct F3ActionView
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -2943,6 +2950,7 @@ class FUN_00c86e80_t
     void FUN_00c86e80(NiStream86* pkStream);
 };
 // @f3 0x008f8f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMouseSpringAction::LoadBinary
 struct FUN_008f88e0_t
 {
     void FUN_008f88e0(NiStream86* pkStream);
@@ -3153,6 +3161,7 @@ class FUN_00c86f10_cls
 };
 
 // @f3 0x008f8fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMouseSpringAction::SaveBinary
 void FUN_00c86f10_cls::FUN_00c86f10(FUN_00c86f10_arg* a1)
 {
     unsigned int tmp;

@@ -317,6 +317,7 @@ class FUN_00d065e0 : public hkRefObjD065
 
 // Initializes the object's name, m_3c to 0 and m_40 to true, leaving the four arrays default-constructed.
 // @f3 0x009b02d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkTypeInfoRegistry::hkTypeInfoRegistry
 extern unsigned long DAT_010f3170;
 namespace f3m_009b02d0 {
 extern void* (__stdcall* DAT_00d9b080)(unsigned long index);

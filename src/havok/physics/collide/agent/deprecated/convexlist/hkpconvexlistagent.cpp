@@ -286,6 +286,7 @@ inline void D338e0Dispatch(D338e0Local* local, int* ownerField, int result)
 
 // If unk84 is zero, fills a D338e0Local from the parameters and unk08, calls vf10 on the agent at param2, and dispatches the result with unk30.
 // @f3 0x009bd6a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexListAgent::updateShapeCollectionFilter
 struct D338e0AgentF3
 {
     virtual void vf00();

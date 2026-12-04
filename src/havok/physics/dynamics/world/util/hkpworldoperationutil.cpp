@@ -92,6 +92,7 @@ void __cdecl FUN_00d27ac0(FUN_00cb3ca0_object* object, int* value);
 void __cdecl FUN_00d00960(FUN_00cb3ca0_object* object, int* value);
 
 // @f3 0x00926420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::addConstraintImmediately
 int* __cdecl FUN_00cb3ca0(FUN_00cb3ca0_object* object, int* value, int shouldNotify)
 {
     ++object->unk84;
@@ -342,6 +343,7 @@ void __cdecl NotifyTargets(CB3DD0World* world, CB3DD0Entity* entity);
 void __cdecl DetachRecord(CB3DD0Entity* entity);
 
 // @f3 0x009264b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::removeConstraintImmediately
 void __cdecl FUN_00cb3dd0(CB3DD0World* world, CB3DD0Entity* entity, int fireCallbacks)
 {
     CB3DD0Collidable* collidable = entity->m_kCollidable;
@@ -433,6 +435,7 @@ __declspec(nothrow) void __cdecl RemoveListItem(Obj* o, Agent* a);
 
 // Clears o->m_8, calls the agent's RemoveItem, and if the agent's m_20 is not 0xffff, m_4c is 0 and ctx->m_c8 is set, calls RemoveListItem and v0(1).
 // @f3 0x00927460 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::removeEntitySI
 struct AgentF3
 {
     virtual void v0(int);
@@ -1838,6 +1841,7 @@ struct FUN_00cb5570_arg
 void __cdecl FUN_00cb4c60(ObjA* a1, int a2, int a3);
 
 // @f3 0x00928630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::mergeIslands
 void __cdecl FUN_00cb5570(ObjA* apObjA, ObjB* apOwner, ObjB* apOther)
 {
     int iOwnerValue = apOwner->unkB8;
@@ -6370,6 +6374,7 @@ static inline bool S00cb5100_lt(unsigned char a, unsigned char b)
 
 // Moves b from w's data34 list to arr28, resets its entries, then merges it with another body via FUN_00cb4c60 if merge allows, else may swap it to the front.
 // @f3 0x00926c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::internalActivateIsland
 // The fixed boundary symbol uses stand-ins shared with a different, longer routine.
 // Keep those declarations intact and name the native layouts used by this implementation.
 struct IslandEntity926c70
@@ -8686,6 +8691,7 @@ static __forceinline void tallyAll(Cb4890_RemapTable* remap_, Cb4890_ElemArray* 
 }
 // Tallies element weights per remap index, then greedily packs them into output slots bounded by owner->unk0b4 and calls RemapAndAccumulate.
 // @f3 0x00927640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): mergeSmallSubgroups
 namespace ns_00927640 {
 
 struct MW_World
@@ -9363,6 +9369,7 @@ extern "C" void __cdecl FUN_00cb5570(S55Owner* owner, ObjB* first, ObjB* second)
 
 // Sorts owner->m_40, then drains it by popping items, compacting their m_38 arrays, and applying state changes via FUN_00cb5100, FUN_00cb5310, or FUN_00cb5570.
 // @f3 0x00927c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldMemoryUtil::checkMemoryForIntegration
 namespace f3m_00927c80 {
 void __cdecl FUN_00990430(void** items, int low, int high, int (*less)(void*, void*));
 int FUN_00926640(void*, void*);

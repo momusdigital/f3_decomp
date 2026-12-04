@@ -27,6 +27,7 @@ void T_00b46bb0::FUN_00b46bb0(float* pf)
 
 struct O_00b47d20 { void** vt; };
 struct S_00b47d20 { char pad[0x28]; int f28; char pad2[0xb8 - 0x2c]; O_00b47d20* a; O_00b47d20* b; void __thiscall FUN_0088e2a0(void); void __thiscall FUN_00b47d20(void); };
+// Proposed name (inferred, high confidence): BeamShader::RecreateRendererData
 void S_00b47d20::FUN_00b47d20(void)
 {
     if (f28) {

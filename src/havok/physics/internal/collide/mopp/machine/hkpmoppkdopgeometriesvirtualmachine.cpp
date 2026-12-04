@@ -357,6 +357,7 @@ struct FUN_00e65080_cls
 
 // Adds item to m_34 if absent, calls FUN_00e65040 when m_b8 is clear or item matches m_bc, and sets m_c0 when m_b0 is true.
 // @f3 0x00a9b5f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppKDopGeometriesVirtualMachine::addHit
 void __cdecl FUN_00901f10(void* list, unsigned int stride);
 
 struct ListW130
@@ -609,6 +610,7 @@ struct hkpMoppFindAllVirtualMachine
 
 // Interprets a MOPP bytecode stream, updating primitiveOffset and properties, and appends decoded primitive indices to results.
 // @f3 0x00a9c450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppFindAllVirtualMachine::queryOnTree
 void __cdecl FUN_00901f10(void*, unsigned int);
 void hkpMoppFindAllVirtualMachine::FUN_00e65ee0(const MoppState* state, const unsigned char* code)
 
@@ -1070,6 +1072,7 @@ struct S_00e65140_VM
 
 // Executes a Mopp byte-code stream, updating the DOP bounds and recording primitive hits via FUN_00e65080.
 // @f3 0x00a9b6a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppKDopGeometriesVirtualMachine::queryMoppKDopGeometriesRecurse
 void S_00e65140_VM::FUN_00e65140(const S_00e65140_Query* query, const unsigned char* PC)
 {
     S_00e65140_Query scaledQuery;

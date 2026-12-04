@@ -424,6 +424,7 @@ struct FUN_00dbaaf0_cls
 };
 
 // @f3 0x00550350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::SetActorValue
 struct Disp101
 {
     virtual void v0();

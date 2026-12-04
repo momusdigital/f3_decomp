@@ -272,6 +272,7 @@ static __declspec(noinline) int helper(int a, void* b, int* c)
     return dispatch(&p, c, a, b);
 }
 // @f3 0x00934d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSerializeUtil::saveTagfile
 struct D871A0Array;
 struct FUN_00d873b0_t
 {

@@ -300,6 +300,7 @@ void __cdecl FUN_00d1a330(int a, int* ints, int n);
 
 // Picks FUN_00d28a30 or FUN_00d29bf0 by item->m_flag to set item->m_result, calls FUN_00d1a330, then obj->ProcessCallback.
 // @f3 0x00a23410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuIntegrateMotionJob
 struct RItem
 {
     int unk00;

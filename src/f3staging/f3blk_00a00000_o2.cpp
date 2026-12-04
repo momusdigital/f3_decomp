@@ -115,6 +115,7 @@ FUN_00a093d0* FUN_00a093d0::Assign(const FUN_00a093d0& source) {
 }   // namespace f3m_00a093d0
 
 // @f3 0x00a04370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _SharedShapeData::recursivelyParseShapeReferences
 extern int DAT_010f3170;
 namespace f3m_00a04370 {
 namespace f3m_00a04370 {
@@ -228,6 +229,7 @@ void FUN_00a04370_cls::FUN_00a04370(QKey* k) throw()
 }   // namespace f3m_00a04370
 
 // @f3 0x00a09840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPointToPathConstraintCinfo::CloneData
 extern int DAT_010f3170;
 namespace f3m_00a09840 {
 struct AllocB0 { void* FUN_008f6d30(int size, int tag); };
@@ -282,6 +284,7 @@ float* p = &dest->m2.cells[12];
 }   // namespace f3m_00a09840
 
 // @f3 0x00a09ae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPointToPathConstraintCinfo::SaveBinary
 #include <stdlib.h>
 namespace f3m_00a09ae0 {
 void SwapEndianBlocks(unsigned int*);
@@ -671,6 +674,7 @@ void __cdecl FUN_00a06df0(Owner_a06df0* p) {
 }   // namespace f3m_00a06df0
 
 // @f3 0x00a08e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexVerticesConnectivity::`scalar deleting destructor'
 namespace f3m_00a08e50 {
 
 struct A08e50Object {
@@ -743,6 +747,7 @@ void __cdecl FUN_00a08b30(unsigned int* param_1)
 }   // namespace f3m_00a08b30
 
 // @f3 0x00a08200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPointToPathConstraintData::`scalar deleting destructor'
 namespace f3m_00a08200 {
 
 struct A08200 {
@@ -874,6 +879,7 @@ void __cdecl FUN_00a09010(Obj09010* p)
 }   // namespace f3m_00a09010
 
 // @f3 0x00a07d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDisableEntityCollisionFilter::`scalar deleting destructor'
 extern int DAT_010f3170;
 namespace f3m_00a07d40 {
 struct A07d40Allocator {
@@ -938,6 +944,7 @@ void __cdecl FUN_00a07a20(unsigned int* param_1) {
 }   // namespace f3m_00a07a20
 
 // @f3 0x00a068f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSerializedAgentNnEntry::`scalar deleting destructor'
 namespace f3m_00a068f0 {
 struct FUN_00a068f0_Obj {
     unsigned int unk00;
@@ -1269,6 +1276,7 @@ Shape::Shape(hkFinishLoadedObjectFlag flag) : Mid(flag), third(flag)
 }   // namespace f3m_00a06e30
 
 // @f3 0x00a09180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxShape::hkpBoxShape
 extern int g_unk01269ec8;
 namespace f3m_00a09180 {
 namespace f3m_00a09180 {
@@ -2270,6 +2278,7 @@ void* FUN_00a08810()
 }   // namespace f3m_00a08810
 
 // @f3 0x00a07540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiRayShape::hkpMultiRayShape
 #include <new>
 namespace f3m_00a07540 {
 namespace f3m_00a07540 {
@@ -2329,6 +2338,7 @@ void FUN_00a07600(void* p)
 }   // namespace f3m_00a07600
 
 // @f3 0x00a08570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintChainInstanceAction::`scalar deleting destructor'
 namespace f3m_00a08570 {
 struct FUN_00a08570_Obj {
     int unk00;
@@ -2359,6 +2369,7 @@ int FUN_00a08570_Class::FUN_00a08570(unsigned char flag)
 }   // namespace f3m_00a08570
 
 // @f3 0x00a06970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSerializedDisplayRbTransforms::`scalar deleting destructor'
 namespace f3m_00a06970 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2382,6 +2393,7 @@ D00a06970* D00a06970::FUN_00a06970(unsigned int flags)
 }
 
 // @f3 0x00a07a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSerializedDisplayMarker::`scalar deleting destructor'
 namespace f3m_00a07a50 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2405,6 +2417,7 @@ D00a07a50* D00a07a50::FUN_00a07a50(unsigned int flags)
 }
 
 // @f3 0x00a06c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPairwiseCollisionFilter::`scalar deleting destructor'
 namespace f3m_00a06c20 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2428,6 +2441,7 @@ D00a06c20* D00a06c20::FUN_00a06c20(unsigned int flags)
 }
 
 // @f3 0x00a074e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleMeshShape::`scalar deleting destructor'
 namespace f3m_00a074e0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2451,6 +2465,7 @@ D00a074e0* D00a074e0::FUN_00a074e0(unsigned int flags)
 }
 
 // @f3 0x00a078b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexPieceStreamData::`scalar deleting destructor'
 namespace f3m_00a078b0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2474,6 +2489,7 @@ D00a078b0* D00a078b0::FUN_00a078b0(unsigned int flags)
 }
 
 // @f3 0x00a079e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSerializedDisplayMarkerList::`scalar deleting destructor'
 namespace f3m_00a079e0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2497,6 +2513,7 @@ D00a079e0* D00a079e0::FUN_00a079e0(unsigned int flags)
 }
 
 // @f3 0x00a07e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstrainedSystemFilter::`scalar deleting destructor'
 namespace f3m_00a07e80 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2520,6 +2537,7 @@ D00a07e80* D00a07e80::FUN_00a07e80(unsigned int flags)
 }
 
 // @f3 0x00a083f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpLinearParametricCurve::`scalar deleting destructor'
 namespace f3m_00a083f0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2543,6 +2561,7 @@ D00a083f0* D00a083f0::FUN_00a083f0(unsigned int flags)
 }
 
 // @f3 0x00a085f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintChainInstance::`scalar deleting destructor'
 namespace f3m_00a085f0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2566,6 +2585,7 @@ D00a085f0* D00a085f0::FUN_00a085f0(unsigned int flags)
 }
 
 // @f3 0x00a08ab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRemoveTerminalsMoppModifier::`scalar deleting destructor'
 namespace f3m_00a08ab0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2589,6 +2609,7 @@ D00a08ab0* D00a08ab0::FUN_00a08ab0(unsigned int flags)
 }
 
 // @f3 0x00a08c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGroupFilter::`scalar deleting destructor'
 namespace f3m_00a08c80 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2612,6 +2633,7 @@ D00a08c80* D00a08c80::FUN_00a08c80(unsigned int flags)
 }
 
 // @f3 0x00a090b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollisionFilterList::`scalar deleting destructor'
 namespace f3m_00a090b0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2833,6 +2855,7 @@ Info& Info::FUN_00a00c20(const Info& o)
 }   // namespace f3m_00a00c20
 
 // @f3 0x00a088d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTriangleShape::hkpTriangleShape
 #include <new>
 namespace f3m_00a088d0 {
 namespace f3m_00a088d0 {
@@ -3118,6 +3141,7 @@ void FUN_00a073e0(void* p)
 }   // namespace f3m_00a073e0
 
 // @f3 0x00a08a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRemoveTerminalsMoppModifier::hkpRemoveTerminalsMoppModifier
 namespace f3m_00a08a60 {
 namespace f3m_00a08a60 {
 struct FinishFlag { int finishing; };
@@ -3222,6 +3246,7 @@ void* __cdecl FUN_00a0a2c0()
 }   // namespace f3m_00a0a2c0
 
 // @f3 0x00a0a410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStatisticsCollectorClassListener::`scalar deleting destructor'
 namespace f3m_00a0a410 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3521,6 +3546,7 @@ Entry2370* __cdecl FUN_00a089b0(Entry2370* entry)
 }   // namespace f3m_00a089b0
 
 // @f3 0x00a06b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPairwiseCollisionFilter::hkpPairwiseCollisionFilter
 namespace f3m_00a06b80 {
 class BE468B0Base {
 public:
@@ -4053,6 +4079,7 @@ void w06_emit_integrate() { w06_result = FUN_00a0a450(w06_solver, *w06_step, w06
 }   // namespace f3m_00a0a450
 
 // @f3 0x00a0af50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintSolverSetup_calcBufferSize
 namespace f3m_00a0af50 {
 struct Scratch {
     unsigned int unk00;
@@ -4108,6 +4135,7 @@ void* __cdecl FUN_00a0af50(void* input) {
 }   // namespace f3m_00a0af50
 
 // @f3 0x00a07570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiRayShape::`scalar deleting destructor'
 struct Alloc07570 {
     void FUN_008f6d90(void* data, unsigned int size, int tag);
 };
@@ -4190,6 +4218,7 @@ int __cdecl FUN_00a05610(f3m_00a04370::QKey* pkEntity, void* iA, void* iB)
 }   // namespace f3m_00a05610
 
 // @f3 0x00a08cc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpFastMeshShape::hkpFastMeshShape
 namespace f3m_00a08cc0 {
 struct Flag8cc0 {
     int v;
@@ -4502,6 +4531,7 @@ Obj* Obj::FUN_00a06790(unsigned int flags)
 }
 
 // @f3 0x00a08f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexPieceMeshShape::`scalar deleting destructor'
 namespace f3m_00a08f80 {
 namespace f3m_00a08f80 {
 
@@ -4530,6 +4560,7 @@ A08f80* A08f80::FUN_00a08f80(unsigned char flag)
 }   // namespace f3m_00a08f80
 
 // @f3 0x00a06af0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPoweredChainMapper::`scalar deleting destructor'
 namespace f3m_00a06af0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned int DAT_010f3170;
@@ -4581,6 +4612,7 @@ int __cdecl FUN_00a072f0(Object72f0* a_pObject) {
 }   // namespace f3m_00a072f0
 
 // @f3 0x00a084f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSpatialRigidBodyDeactivator::`scalar deleting destructor'
 extern int DAT_010f3170;
 
 namespace f3m_00a084f0 {
@@ -4691,6 +4723,7 @@ void FUN_00a029e0(FUN_00a029e0_Input* in, float* out) {
 }   // namespace f3m_00a029e0
 
 // @f3 0x00a099f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPointToPathConstraintCinfo::LoadBinary
 #include <intrin.h>
 namespace f3m_00a099f0 {
 
@@ -7006,6 +7039,7 @@ void FUN_00a0b990(S0a0b990_Info* info, void* unused, char* accums, S0a0b990_Chai
 }   // namespace f3m_00a0b990
 
 // @f3 0x00a00ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSimpleContactConstraintDataBuildJacobian
 extern const hkReal hkUFloat8_intToReal[256];
 	extern hkReal hkTransformIdentity[];
 extern hkReal HK_CONTACT_LINEAR_ERROR_RECOVERY_VELOCITY;

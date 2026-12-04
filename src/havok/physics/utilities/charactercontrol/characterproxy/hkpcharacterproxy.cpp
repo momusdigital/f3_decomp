@@ -227,6 +227,7 @@ struct FNVOwner {
 };
 // Ensures the buffers exist, stores value into the first empty element slot or appends it, growing the array when full.
 // @f3 0x0090b880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpEntity::addEntityListener
 #include <windows.h>
 extern DWORD DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);
@@ -452,6 +453,7 @@ struct ArgminState {
 };
 
 // @f3 0x0091e630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::findSurface
 struct ArgminLocal {
     volatile float best;
     volatile int idx;
@@ -1486,6 +1488,7 @@ struct FUN_00cadb00 : HkReferencedObject289, HkEntityListener289, HkPhantomListe
 
 // Removes this listener from every entity and phantom, clears both arrays, then calls FUN_00cd2a50 and FUN_00c905b0 on m_pOwningWorld.
 // @f3 0x0091f0b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::~hkpCharacterProxy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 
@@ -2762,6 +2765,7 @@ __forceinline void S_00cad500_Normalize3(S_00cad500_V4& v, float zero, float thr
 
 // Copies fields from a, normalizes m_40, zeroes m_20, runs FUN_00c9c670/RemoveListener over the m_8c and m_98 entries, then registers 0x1300 on m_30 unless present.
 // @f3 0x0091df10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::updateFromCinfo
 struct S_00cad500_RefStub
 {
     void FUN_009316e0();
@@ -2924,6 +2928,7 @@ struct hkpCharacterProxy {
 };
 
 // @f3 0x0091ddf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::getCinfo
 static void CopyVec(hkVector4& dst, const hkVector4& src)
 {
     float* d = reinterpret_cast<float*>(&dst);

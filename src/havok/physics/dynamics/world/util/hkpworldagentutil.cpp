@@ -181,6 +181,7 @@ S_00cc10b0_Island* __cdecl PickIslandByValue(S_00cc10b0_Agent* agent, S_00cc10b0
 void __cdecl FUN_00cfea30(int* p, S_00cc10b0_Agent* agent, int w, S_00cc10b0_Island* island);
 
 // @f3 0x00944730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldAgentUtil::removeAgent
 struct S_00cc10b0_EntityF3
 {
     int unk000;

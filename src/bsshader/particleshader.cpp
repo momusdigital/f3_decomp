@@ -787,6 +787,7 @@ NiObject* __cdecl FUN_00ba64e0();
 void __cdecl FUN_00b57e30(NiObject*, int, int);
 
 // @f3 0x00b28b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParticleShader::Start
 void __cdecl FUN_00ade300(NiObject*, int, int);
 extern int DAT_01176174;
 

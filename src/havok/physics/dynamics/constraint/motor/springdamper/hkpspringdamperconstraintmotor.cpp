@@ -97,6 +97,7 @@ class S00d862a0_Spring : public S00d862a0_Limited
 
 // Allocates a new S00d862a0_Spring via the Havok heap and initializes it as a copy of the current object.
 // @f3 0x00a097e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSpringDamperConstraintMotor::clone
 #include <windows.h>
 #include <new>
 extern DWORD DAT_010f3170;

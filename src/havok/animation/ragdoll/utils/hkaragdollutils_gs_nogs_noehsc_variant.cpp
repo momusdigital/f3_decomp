@@ -161,6 +161,7 @@ extern char str_010cbd34[];
 extern char str_010cbd50[];
 
 // @f3 0x0095e420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _accessConstraintPivotA
 struct Shape95e420
 {
     virtual void v00();

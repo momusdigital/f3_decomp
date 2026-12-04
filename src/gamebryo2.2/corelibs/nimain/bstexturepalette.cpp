@@ -384,6 +384,7 @@ __declspec(noinline) bool __cdecl FUN_00a616e0(TexMapIter& it)
 
 // Iterates texture cache entries, removes entries whose object ref count is 2 up to a limit, then decrements the last object's ref count.
 // @f3 0x008294a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTexturePalette::PurgeUnusedTextures
 void __cdecl FUN_00a61cd0()
 {
     if (DAT_011f4468)

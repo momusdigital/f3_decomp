@@ -499,6 +499,7 @@ class hkBsdSocketDA30
 
 // Binds the socket to the given port, sets it to listen with backlog 2, and logs the host name and port.
 // @f3 0x00a28d90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBsdSocket::listen
 int __stdcall FUN_00c2090a(unsigned int,const void*,int);
 int __stdcall FUN_00c20904(unsigned int,int);
 int __stdcall FUN_00c208fe(char*,int);

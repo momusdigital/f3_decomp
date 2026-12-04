@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a634a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkInspectProcess::writeObject
 struct hkBoolQ
 {
     char value;

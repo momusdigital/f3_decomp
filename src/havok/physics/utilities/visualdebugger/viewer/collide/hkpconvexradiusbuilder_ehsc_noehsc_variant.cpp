@@ -176,6 +176,7 @@ void __cdecl FUN_00d5a6a0(const VertexSource* src, hkArray<hkVector4>* verticesO
 void __cdecl InitAndSetB(const FloatArrayDescriptor& vertices, hkGeometry& geometryOut);
 
 // @f3 0x00a692e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _createConvexDisplayFromPlanes
 #include <xmmintrin.h>
 // 0x00a692e0 - Havok _createConvexDisplayFromPlanes (FNV 0x00de3360): vertices from plane
 // equations, transform them, build a convex hkGeometry and wrap it in a display shape.

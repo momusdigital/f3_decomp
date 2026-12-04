@@ -316,6 +316,7 @@ struct FUN_00c9da80_cls
 };
 // Builds a temporary hkpCdBody wrapping m_pChildShape with kParent as parent and forwards the ray cast to the child shape's castRayWithCollector.
 // @f3 0x00916070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvShape::castRayWithCollectorImpl
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();

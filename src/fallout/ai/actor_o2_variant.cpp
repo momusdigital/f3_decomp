@@ -44,6 +44,7 @@ struct FUN_00c7fa70_Class
 };
 
 // @fnv 0x00c7fa70
+// Proposed name (inferred, high confidence): bhkUnaryAction::`scalar deleting destructor'
 void* __thiscall FUN_00c7fa70_Class::FUN_00c7fa70(int flags)
 {
     FUN_00cc58c0();
@@ -264,6 +265,7 @@ struct FUN_00c6ffc0_Class
 };
 
 // @f3 0x008ecaa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::KillDisplayGeometry
 void FUN_00c6ffc0_Class::FUN_00c6ffc0()
 {
     Target* p = FUN_00c6e0b0();
@@ -414,6 +416,7 @@ inline unsigned char GetFlag6(unsigned short w)
 }
 
 // @f3 0x008e7690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::CopyPoseTo3D
 void __cdecl FUN_00c7d3b0(NiNode* param_1, void* param_2, void* param_3, char* param_4, unsigned int* param_5)
 {
     MyNode* node = FUN_00c802d0((MyNode*)param_1);
@@ -552,6 +555,7 @@ struct FUN_00c7d630_t
 };
 
 // @f3 0x008e7b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::DoRagdollAnim
 namespace f3m_008e7b20 {
 struct WorkArea { int unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c; };
 struct Node {
@@ -1201,6 +1205,7 @@ struct FUN_00c7f9e0 : MiddleObject
 };
 
 // @fnv 0x00c7f9e0
+// Proposed name (inferred, high confidence): bhkHingeConstraint::bhkHingeConstraint
 FUN_00c7f9e0::FUN_00c7f9e0(void* context) : MiddleObject()
 {
     classTable = DAT_010c52bc;
@@ -1449,6 +1454,7 @@ __forceinline bool IsNode_c9b(Obj_c9b* pkObj)
 }
 
 // @f3 0x00915d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendController::DoGetUp
 extern unsigned char DAT_0108f200;
 extern int DAT_01092a48;
 extern float DAT_01092a50;
@@ -1632,6 +1638,7 @@ struct FUN_00c7bfd0
     FUN_00c7bfd0();
 };
 // @f3 0x007c2870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HitData::ClearData
 extern int DAT_0108ec68;
 extern int DAT_0108ec6c;
 extern int DAT_0108ec70;
@@ -1818,6 +1825,7 @@ struct RagController
     void FUN_00c75580(unsigned char enabled);
 };
 // @f3 0x008dc2e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::SetLookIKActive
 void RagController::FUN_00c75580(unsigned char enabled)
 {
     int state;
@@ -2096,6 +2104,7 @@ struct Cls
 };
 
 // @f3 0x008e6750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::DoPoseMatching
 struct Native2030Pt3{float x,y,z;};struct Native2030NodeC{unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;Native2030Pt3 trans;};
 struct Native2030InnerC{unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned count;};struct Native2030MidC{unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;Native2030InnerC* inner;void FUN_00960f40(void*,void*);};struct Native2030Obj248{int FUN_00960820(void*,float*);};struct Native2030Obj250{void FUN_00944c30(void*,void*,int);};__int64 __cdecl FUN_0086c140();extern float DAT_00f7975c;extern float DAT_00f75448;extern DWORD DAT_010f3170;
 struct Native2030Arena{virtual void v00();virtual void v04();virtual void v08();virtual void v0c();virtual void v10();virtual char* Allocate(unsigned);virtual void Release(char*);unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;char* top;unsigned unk24;char* base;char* limit;};
@@ -2850,6 +2859,7 @@ struct RagdollCtl
 };
 
 // @f3 0x008e6bf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::DisableRagdollAnim
 namespace n8e6bf0 {
 struct RMotion8e { char pad[0x14]; bool unk14; };
 struct RRigid8e {
@@ -3051,6 +3061,7 @@ inline S_Elem* GetPhantom(S_Obj* c)
     return c->unk18 == 2 ? (S_Elem*)GetOwner(c) : 0;
 }
 // @f3 0x008f1bf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkUtilFunctions::GetNiAVObject
 struct S_InnerCall;
 extern int DAT_010f2c30;
 struct S_ElemCall
@@ -3840,6 +3851,7 @@ struct KNode : KObject
 __declspec(noalias) void* FUN_00c81c50(void* node);
 
 // @f3 0x008f3e60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendCollisionObject::SetBipTransform
 void* __cdecl FUN_008f3950(void* pNode);
 
 struct KRigidBodyView

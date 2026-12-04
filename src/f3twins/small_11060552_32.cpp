@@ -53,6 +53,7 @@ struct X_008da1d0 { int FUN_0082a280(); };
 
 struct Y_008da1d0 { char p[0x30]; unsigned f; };
 struct C_008da1d0 { int a0; int a4; Y_008da1d0* y; void FUN_0084a750(X_008da1d0*); void FUN_008da000(int); void FUN_008da1d0_(X_008da1d0* a); };
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::LinkObject
 void C_008da1d0::FUN_008da1d0_(X_008da1d0* a)
 {
     FUN_0084a750(a);

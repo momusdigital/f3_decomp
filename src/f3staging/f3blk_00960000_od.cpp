@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00970580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollideTriangleUtil::closestPointTriangle
 #include <math.h>
 
 template <typename T>
@@ -1112,6 +1113,7 @@ void __cdecl FUN_009769e0(const Shape* shape, float mass, BodyInfo& bodyInfo)
 }   // namespace f3m_009769e0
 
 // @f3 0x0097df50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTransformShape::castRayImpl
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d25c[];
 extern const char DAT_00e32798[];
@@ -1388,6 +1390,7 @@ void f3m_0096cac0::Rotation::FUN_0096cac0()
 }   // namespace f3m_0096cac0
 
 // @f3 0x0096ba00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterStateJumping::Update
 // Jumping state Update: swing the character's up-row and drive the jump lift.
 
 #include <math.h>
@@ -1486,6 +1489,7 @@ void __stdcall FUN_0096ba00(S96ae60_Ctrl* ctrl)
 }
 
 // @f3 0x0096c050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterStateOnGround::Update
 extern const double DAT_00db88e8;
 extern float DAT_00e7c748;
 extern float DAT_00dc2148;
@@ -3197,6 +3201,7 @@ hkResult hkpInertiaTensorComputer::FUN_00975310(const hkVector4& startAxis, cons
 }  // namespace f3m_00975310
 
 // @f3 0x00974950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeCapsuleVolumeMassProperties
 // 0x00974950: hkpInertiaTensorComputer::computeCapsuleVolumeMassProperties(const hkVector4& startAxis,
 // const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result) of Havok 5.5.0 (hkpUtilities,
 // compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -4174,6 +4179,7 @@ hkResult hkpInertiaTensorComputer::FUN_00974950(const hkVector4& startAxis, cons
 }  // namespace f3m_00974950
 
 // @f3 0x0097fef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::processAgentsOfEntities
 // 0x0097fef0: hkpSimulation::processAgentsOfEntities(hkpEntity** entities, int numEntities,
 // const hkpProcessCollisionInput& processInput, AgentEntryProcessFunction processingFunction,
 // FindContacts findExtraContacts) of Havok 5.5.0 (hkpDynamics, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -5919,6 +5925,7 @@ void hkpSimulation::FUN_0097fef0( hkpEntity** entities, int numEntities, const h
 }  // namespace f3m_0097fef0
 
 // @f3 0x00962a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaSkeletonMapper::mapPose
 // 0x00962a60: hkaSkeletonMapper::mapPose(const hkQsTransform* poseAModelSpace, const hkQsTransform* originalPoseBLocalSpace,
 // hkQsTransform* poseBModelSpace, ConstraintSource source) const of Havok 5.5.0 (hkaAnimation, compiled with
 // /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -7171,6 +7178,7 @@ void hkaSkeletonMapper::FUN_00962a60( const hkQsTransform* poseAModelSpace, cons
 }  // namespace f3m_00962a60
 
 // @f3 0x00964cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaSkeletonMapperUtils::createMapping
 // FUN_00964cd0: Havok 5.5.0 hkaSkeletonMapperUtils::createMapping (hkaAnimation): builds the two skeleton mappings
 // (A to B and B to A) from the user's simple mappings and chains, then by name or position matching and chain
 // detection, and lists the unmapped bones of each skeleton.
@@ -10913,6 +10921,7 @@ edges:
 }  // namespace f3m_0096e450
 
 // @f3 0x00973c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeTriangleSurfaceMassProperties
 // 0x00973c80: hkpInertiaTensorComputer::computeTriangleSurfaceMassProperties(const hkVector4& v0, const hkVector4& v1,
 // const hkVector4& v2, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result) of Havok 5.5.0 (hkpUtilities,
 // compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).

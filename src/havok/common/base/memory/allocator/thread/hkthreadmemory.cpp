@@ -223,6 +223,7 @@ struct D2C520ThreadMemory
 };
 
 // @f3 0x008f6960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkThreadMemory::clearRow
 struct TMAllocW130
 {
     virtual void unk00();
@@ -355,6 +356,7 @@ struct FUN_00d2c7a0_class
 
 // Iterates the 17 slots backwards and calls FUN_00d2c520 on each index whose slot holds an object.
 // @f3 0x008f6d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkThreadMemory::releaseCachedMemory
 struct SlotOrig
 {
     void* object;
@@ -773,6 +775,7 @@ struct Owner219
 };
 // Uses blockSizes[index] to release out directly when batchThreshold is zero; otherwise trims cache batches and pushes out onto its head.
 // @f3 0x008f6890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkThreadMemory::onRowFull
 struct AllocSlots219
 {
     virtual void s0();
@@ -1002,6 +1005,7 @@ ThreadMemoryView* ThreadMemoryView::FUN_00d2c760(void* allocator)
 }  // namespace fnv_00d2c760
 
 // @f3 0x008f6a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkThreadMemory::hkThreadMemory
 extern const void* DAT_00e33ea8;
 namespace f3m_008f6a50 {
 namespace n8f6a50 {

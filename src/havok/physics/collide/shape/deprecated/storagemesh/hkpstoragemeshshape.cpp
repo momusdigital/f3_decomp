@@ -440,6 +440,7 @@ class FUN_00d4b400 : public FUN_00d4bd60
 
 // Destructor that calls FUN_00c905b0 on each element of m_children.
 // @f3 0x009d6380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageMeshShape::~hkpStorageMeshShape
 namespace Native925 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
@@ -754,6 +755,7 @@ struct Storage480
 
 // Copies a mesh subpart's vertex, index, material, and extra data into owned storage arrays and updates the subpart's pointers and strides.
 // @f3 0x009d6410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageMeshShape::addSubpart
 extern "C" void _ReadWriteBarrier(void);
 namespace storage_mesh_subpart {
 extern unsigned int DAT_010f3170;

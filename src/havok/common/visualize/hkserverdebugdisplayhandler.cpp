@@ -141,6 +141,7 @@ struct FUN_00dd9be0_cls
 };
 
 // @f3 0x00a62120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::sendMemStatsDump
 bool FUN_00dd9be0_cls::FUN_00dd9be0(unsigned int value, unsigned int length)
 {
     static_cast<WorldLockStub*>(m_cs)->FUN_00908a00();
@@ -180,6 +181,7 @@ struct S_00dd9c60
     bool FUN_00dd9c60();
 };
 // @f3 0x00a621a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::holdImmediate
 struct CS_w137
 {
     void FUN_00908a00();
@@ -623,6 +625,7 @@ struct DD97E0DisplayHandler
 
 // Locks m_pSynchronizationLock, checks m_pDisplayStream and its IsStreamValid, then returns 0 if valid or 1 otherwise.
 // @f3 0x00a61900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::addGeometryInstance
 struct DD97E0LockF3
 {
     CRITICAL_SECTION m_kCriticalSection;
@@ -794,6 +797,7 @@ struct DD9950DisplayServer
 };
 
 // @f3 0x00a61bb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::removeGeometry
 struct DD9950LockF3
 {
     CRITICAL_SECTION m_kCriticalSection;

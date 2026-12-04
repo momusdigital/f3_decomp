@@ -3077,6 +3077,7 @@ struct FUN_00c9c700_Class
 
 // Initializes the internal array if needed, then inserts value into the first empty slot or appends it, growing capacity when full.
 // @f3 0x0090ba10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpEntity::addEntityActivationListener
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 extern "C" void* __stdcall FUN_008f6800(int a, int b);

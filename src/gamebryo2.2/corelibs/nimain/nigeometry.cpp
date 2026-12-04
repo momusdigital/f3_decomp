@@ -1666,6 +1666,7 @@ struct S00a7ff70_Geom : NiAVObject
 };
 // Updates vertex and normal arrays using kMat and kTrn, with a different calculation when bOnLeft is true, then calls ComputeBoundingSphere.
 // @f3 0x0084ab10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiGeometry::ApplyTransform
 struct MatrixInverseProxy
 {
     float m_afEntries[3][3];

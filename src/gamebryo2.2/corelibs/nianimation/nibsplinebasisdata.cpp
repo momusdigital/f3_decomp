@@ -31,6 +31,7 @@ void __fastcall FUN_00a5d3d0(void* pThis);
 void __cdecl FUN_00aa1460(void* pMem, unsigned int uiSize);
 
 // @fnv 0x00a52be0
+// Proposed name (inferred, high confidence): NiBSplineBasisData::`scalar deleting destructor'
 void* __fastcall FUN_00a52be0(void* pThis, int, unsigned char flags)
 {
     *reinterpret_cast<int**>(pThis) = &DAT_01099f24;

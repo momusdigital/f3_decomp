@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00772370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetCurrentPotionCount
 #include <string.h>
 namespace f3m_00772370 {
 extern "C" void* __cdecl _alloca(size_t);

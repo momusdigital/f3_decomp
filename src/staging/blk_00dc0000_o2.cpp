@@ -971,6 +971,7 @@ struct FUN_00dd51a0
 };
 
 // @fnv 0x00dd51a0
+// Proposed name (inferred, high confidence): hkpMoppCostFunction::hkpMoppCostFunction
 FUN_00dd51a0::FUN_00dd51a0(const int* data)
 {
     enabled06 = 1;

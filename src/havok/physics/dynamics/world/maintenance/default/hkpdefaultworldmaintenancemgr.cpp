@@ -485,6 +485,7 @@ struct TimeRebaser
 };
 
 // @f3 0x0098ba90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDefaultWorldMaintenanceMgr::resetWorldTime
 struct F3World
 {
     int unk00;

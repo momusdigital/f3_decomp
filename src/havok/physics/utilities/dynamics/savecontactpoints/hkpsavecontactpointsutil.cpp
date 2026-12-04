@@ -1901,6 +1901,7 @@ static inline S_00dcdd80_WorldObj* S_00dcdd80_getRigidBody(S_00dcdd80_Collidable
 
 // For each item, allocates a FUN_00dce930, tests it against world->unk78 via FUN_00dcd720, notifies the listener on failure, then calls FUN_00c905b0.
 // @f3 0x00a4d670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSaveContactPointsUtil::saveContactPoints
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct HeapDCDDF3
@@ -3163,6 +3164,7 @@ int __cdecl FUN_00dcd550(const void* cur, hkBool_dcd flag, void* context, int* p
 
 // Iterates over chunks, calls FUN_00dcd550 to parse sub-structures, and populates out->arr1 with Block512 copies and out->arr2 with child nodes.
 // @f3 0x00a4d000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSaveContactPointsUtil::serialize1nTrack
 extern "C" void _ReadWriteBarrier();
 struct NativeChunkChild;
 struct NativeChunk512;
@@ -3525,6 +3527,7 @@ int __cdecl FUN_00dce180(Resolver* a1, SpawnedItem* item, unsigned int edi, unsi
                          void* p);
 
 // @f3 0x00a4e040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSaveContactPointsUtil::loadContactPointsInternal
 struct SpawnedItemX
 {
     virtual void v00(char deleting);
@@ -3663,6 +3666,7 @@ extern "C" void* __cdecl FUN_00d32ad0(void*, void*);
 extern "C" int __cdecl FUN_00dcdf70(void*, DCD6A0Context**, int);
 // Resolves the collision data pointer and type for a CollisionRecordHeader entry, writing results to output, size, and type out-parameters.
 // @f3 0x00a4cc20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSaveContactPointsUtil::serializeEntry
 int __cdecl FUN_00dcd550(CollisionRecordHeader* apRecord, char abOffset, DCD6A0Context** context, int* size, int* type,
                          void** output, int arg)
 {
@@ -3732,6 +3736,7 @@ static inline S00dcd720_Part* S00dcd720_get(S00dcd720_Part* p)
 
 // Calls FUN_00dcd550 on src, then copies shape header and arrays into out and sets the part fields via cb->m_fn or by storing them and calling FUN_00c90510.
 // @f3 0x00a4cdf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSaveContactPointsUtil::serializeCollisionEntry
 extern "C" void __cdecl FUN_00901e90(void* array, unsigned int count, int elementSize);
 extern "C" int __cdecl FUN_00a4cc20(S00dcd720_Src* src, S00dcd720_Bool flag, int context,
                                      int* count, int* value, void** result, void* output);
@@ -7570,6 +7575,7 @@ inline void CountDce::AccumulateStats(S00dce180_Instance* constraint, CountInfoD
 
 // Swaps constraint ends if needed, copies state from p1 into p5's work object, calls per-contact handlers for each contact id, returns 0 on success else 1.
 // @f3 0x00a4d880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSaveContactPointsUtil::deserializeCollisionEntry
 struct BodyF3;
 struct IslandF3;
 

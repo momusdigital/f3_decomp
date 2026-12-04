@@ -125,6 +125,7 @@ struct FUN_00b60420_class
     void* FUN_00b60620(int flags);
 };
 // @fnv 0x00b60620
+// Proposed name (inferred, high confidence): MagicItemForm::`scalar deleting destructor'
 void* FUN_00b60420_class::FUN_00b60620(int flags)
 {
     FUN_00b60420();
@@ -280,6 +281,7 @@ struct FUN_00b6b160_class
 
 // Calls FUN_00b6aef0, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00b6b160
+// Proposed name (inferred, high confidence): NiExtraDataController::`scalar deleting destructor'
 FUN_00b6b160_class* __thiscall FUN_00b6b160_class::FUN_00b6b160(int flags)
 {
     FUN_00b6aef0();
@@ -794,6 +796,7 @@ struct FUN_00b60f30_class
 };
 // Calls FUN_00b60b50, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00b60f30
+// Proposed name (inferred, high confidence): AnimIdle::`scalar deleting destructor'
 FUN_00b60f30_class* __thiscall FUN_00b60f30_class::FUN_00b60f30(int flags)
 {
     FUN_00b60b50();
@@ -8212,6 +8215,7 @@ static __forceinline void AppendCopy(CopyList* dest, void* const& value, unsigne
 }
 // Copies base fields and a fixed set of member values into dst, reassigns the reference-counted pointers, and deep-copies the list into dst->list.
 // @f3 0x00aeda60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): WaterShaderProperty::CopyMembers
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* Destination, long Exchange, long Comparand);
 struct PoolLockF3
 {
@@ -9033,6 +9037,7 @@ extern OwnerMap* GetArrayHolder();
 
 // Finds and removes the StringOwner with matching m_uiKeyA and m_uiKeyB from the owner map, removing its strings from the bucket's string map.
 // @f3 0x00adf670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TallGrassShaderProperty::RemoveFromCell
 #include <intrin.h>
 #include <stddef.h>
 struct NativeThreadData {
@@ -9933,6 +9938,7 @@ void __cdecl ResetColorSlots(int);
 void __cdecl FUN_00b71360(unsigned int index, FUN_00b71360_water* light, float scale);
 
 // @f3 0x00ae6be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderAccumulator::RenderPassImmediately
 struct FUN_00826590_geo
 {
     FUN_00b63320_Property* FUN_00826590(unsigned int type);
@@ -12644,6 +12650,7 @@ struct RendererCleanup
 
 // Calls FUN_00b7fc50, deallocates this via g_memoryManager when the low bit of flags is set, and returns this.
 // @fnv 0x00b7fd20
+// Proposed name (inferred, high confidence): ExtraHavok::`scalar deleting destructor'
 RendererCleanup* RendererCleanup::FUN_00b7fd20(unsigned int flags)
 {
     FUN_00b7fc50();
@@ -14692,6 +14699,7 @@ __forceinline int B61Promote(const unsigned short& a)
 }
 // Loads or creates a B61Entry for the given particle name, building duplicated vertex/index data and shader properties, then returns the entry.
 // @f3 0x00adfcd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TallGrassShaderProperty::GetCachedGeometry
 struct GrassLoadedAccess : B61Loaded {
  NiPointer<B61AVObject> FUN_00adea40() {
  return NiPointer<B61AVObject>(m_uiTopSize ? m_ppkTop[0] : 0);
@@ -15194,6 +15202,7 @@ struct S00b7ba70_Updater
 };
 // Updates global shader color and alpha based on property flags, light falloff, and shader type, then applies mode-specific overrides.
 // @f3 0x00afe420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::SetupGeometryConstants_AmbientEmittance
 extern FadeConfig* DAT_011749bc;
 extern float DAT_011736dc;
 extern float DAT_0116fffc;

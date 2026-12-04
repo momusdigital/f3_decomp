@@ -580,6 +580,7 @@ struct FUN_004d7440_Class
     void __thiscall FUN_004d7440();
 };
 // @f3 0x004c1150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellLoaderTask::Run
 struct ReleaseTarget {
     void FUN_004d81b0(int mode);
 };

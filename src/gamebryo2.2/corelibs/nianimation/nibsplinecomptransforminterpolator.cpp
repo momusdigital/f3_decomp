@@ -92,6 +92,7 @@ struct NiMemObject_DeleteHelper : public NiMemObject
 
 // Calls FUN_00a57f80 on pThis, then frees pThis with the delete helper when flags has bit 0 set, and returns pThis.
 // @fnv 0x00a50e50
+// Proposed name (inferred, high confidence): NiBSplineCompTransformInterpolator::`scalar deleting destructor'
 void* __fastcall FUN_00a50e50(void* pThis, int, unsigned int flags)
 {
     FUN_00a57f80(pThis);

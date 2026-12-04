@@ -117,6 +117,7 @@ struct CbfOwner
 };
 
 // @f3 0x00942be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldRayCaster::castRay
 #include <xmmintrin.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);

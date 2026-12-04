@@ -26,6 +26,7 @@ void Owner434::FUN_00a29490(Sparse434* source) {
 }
 
 // @f3 0x00a26260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleContactConstraintData::collisionResponseBeginCallback
 struct Node472 {
     unsigned short type,unk02; unsigned int unk04,unk08,unk0c,unk10; Node472* next;
     void FUN_009a1a90(void*,float,void*,void*,void*,void*);
@@ -655,6 +656,7 @@ void __stdcall FUN_00a3b750(RecordA3* record,int first,int second) {
 }   // namespace f3m_00a3b750
 
 // @f3 0x00a28f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBsdSocket::pollForNewClient
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace na28f90 {
@@ -2195,6 +2197,7 @@ void caller_of_FUN_00a2b7c0() { FUN_00a2b7c0(g_in, g_out); }
 }
 
 // @f3 0x00a28370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDefaultToiResourceMgr::hkpDefaultToiResourceMgr
 namespace f3m_00a28370 {
 struct StandIn_a28370 {
     unsigned int unk00;
@@ -2214,6 +2217,7 @@ StandIn_a28370* StandIn_a28370::FUN_00a28370() {
 }   // namespace f3m_00a28370
 
 // @f3 0x00a28450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDefaultToiResourceMgr::`scalar deleting destructor'
 extern unsigned long DAT_010f3170;
 namespace f3m_00a28450 {
 namespace f3m_00a28450 {
@@ -2264,6 +2268,7 @@ void A2227Storage::FUN_00a22270()
 }   // namespace f3m_00a22270
 
 // @f3 0x00a29170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBsdSocket::`scalar deleting destructor'
 extern unsigned long DAT_010f3170;
 namespace f3m_00a29170 {
 namespace f3m_00a29170 {
@@ -2289,6 +2294,7 @@ D00a29170* D00a29170::FUN_00a29170(unsigned int flags)
 }   // namespace f3m_00a29170
 
 // @f3 0x00a2a280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBindingClassNameRegistry::`scalar deleting destructor'
 extern unsigned long DAT_010f3170;
 namespace f3m_00a2a280 {
 namespace f3m_00a2a280 {
@@ -2534,6 +2540,7 @@ void A25ceObj::FUN_00a25ce0()
 }   // namespace f3m_00a25ce0
 
 // @f3 0x00a2a060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBindingClassNameRegistry::~hkBindingClassNameRegistry
 extern void* DAT_00e85ac4[];
 namespace f3m_00a2a060 {
 namespace f3m_00a2a060 {
@@ -2561,6 +2568,7 @@ void A2a06Obj::FUN_00a2a060()
 }   // namespace f3m_00a2a060
 
 // @f3 0x00a25ba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBroadPhase::hkpBroadPhase
 extern void* DAT_00e8568c[];
 namespace f3m_00a25ba0 {
 namespace f3m_00a25ba0 {
@@ -2749,6 +2757,7 @@ void FUN_00a261d0::Dispatch(int a,int b,int c,int d,int e) {
 }   // namespace f3m_00a261d0
 
 // @f3 0x00a23770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuSolveExportResultsJob
 #include <intrin.h>
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d35c[],DAT_00e855ec[],DAT_00e0811c[];
@@ -2776,6 +2785,7 @@ void __cdecl FUN_00a23770(Context* context,Target* target,Arg* arg){
 }   // namespace f3m_00a23770
 
 // @f3 0x00a25e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkTraceStream::`scalar deleting destructor'
 struct Alloc25e90 {
     void FUN_008f6d90(void* data, unsigned int size, int tag);
 };
@@ -3051,6 +3061,7 @@ void caller_of_FUN_00a28480() { g_out28480 = FUN_00a28480((char*)g_in28480, g_ch
 }   // namespace f3m_00a28480
 
 // @f3 0x00a28320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDefaultToiResourceMgr::calcContentStatistics
 extern const char DAT_00e85744[];
 namespace f3m_00a28320 {
 
@@ -3076,6 +3087,7 @@ void FUN_00a28320_This::FUN_00a28320(FUN_00a28320_Obj* obj) {
 }   // namespace f3m_00a28320
 
 // @f3 0x00a28830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplayGeometry::~hkDisplayGeometry
 extern unsigned long DAT_010f3170;
 namespace f3m_00a28830 {
 class hkBaseObject
@@ -3307,6 +3319,7 @@ f3m_00a22d40_Obj* f3m_00a22d40_Obj::FUN_00a22d40(unsigned int flags)
 }   // namespace f3m_00a22d40
 
 // @f3 0x00a28390 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDefaultToiResourceMgr::beginToiAndSetupResources
 namespace f3m_00a28390 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex) throw();
 extern unsigned long DAT_010f3170;
@@ -3519,6 +3532,7 @@ void f3m_00a221b0_Obj::FUN_00a221b0()
 }
 
 // @f3 0x00a29fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBindingClassNameRegistry::hkBindingClassNameRegistry
 namespace f3m_00a29fb0 {
 namespace f3m_00a29fb0 {
 struct Tag
@@ -4096,6 +4110,7 @@ void f3m_00a29b90_Obj::FUN_00a29b90(f3m_00a29b90::Entry* entries, int count, f3m
 }
 
 // @f3 0x00a22ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSingleThreadedJobsOnIsland::cpuBroadPhaseJob
 namespace f3m_00a22ec0 {
 typedef unsigned long DWORD;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -4535,6 +4550,7 @@ void __thiscall Obj21470::FUN_00a21470(int unused)
 }   // namespace f3m_00a21470
 
 // @f3 0x00a25600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpProcessCollisionInput::hkpProcessCollisionInput
 namespace f3m_00a25600 {
 namespace f3m_00a25600 {
 class FUN_00921790 {
@@ -5136,6 +5152,7 @@ void Owner::FUN_00a3afd0(const Record* p){if(!active || p->time<record.time){act
 }   // namespace f3m_00a3afd0
 
 // @f3 0x00a2a560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgent1nMachine_Create
 #include <new>
 extern unsigned long DAT_010f3170;
 namespace f3m_00a2a560 {
@@ -5587,6 +5604,7 @@ int FUN_00a288a0(const char* basePath, Listing& listingOut)
 }   // namespace f3m_00a288a0
 
 // @f3 0x00a284b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ValidateHavokKeyCode
 #include <string.h>
 extern unsigned int DAT_00e31f14;
 extern char DAT_00e31edc[];
@@ -6512,6 +6530,7 @@ void __cdecl FUN_00a27550(const Point& point,float time,Params& params,Motion* a
 }   // namespace f3m_00a27550
 
 // @f3 0x00a24db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): integrateJob
 typedef unsigned char byte;
 
 extern const char DAT_00e7d35c[];
@@ -7113,6 +7132,7 @@ int __cdecl FUN_00a24db0(TaskOwner& owner, Queue& queue, JobQueueEntry& nextJobO
 }
 
 // @f3 0x00a2d530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppAabbCastVirtualMachine::queryRayOnTree
 namespace N_A2D530 {
 typedef float hkReal_X;
 typedef unsigned int hkUint32_X;
@@ -8097,6 +8117,7 @@ void hkpGskCache::FUN_00a3b260(const hkpConvexShape* shapeA, const hkpTriangleSh
 }   // namespace f3m_00a3b260
 
 // @f3 0x00a3cc40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoxBoxCollisionDetection::TestEdgeEdgeContact
 namespace f3m_00a3cc40 {
 // FUN_00a3cc40: edge-edge contact test of a box-box collision detector (Havok, x87 build of the math library).
 // The contact's feature bytes give, for each box, the vertex sign index (bits 5-7) and the edge axis (bits 0-3).
@@ -8837,6 +8858,7 @@ int hkGskManifoldCallerStandIn(const hkpGskManifoldWork& w, const hkpGskManifold
 }   // namespace f3m_00a36950
 
 // @f3 0x00a25d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBroadPhase::`scalar deleting destructor'
 extern unsigned long DAT_010f3170;
 namespace f3m_00a25d10 {
 // claim clm_62d6abb583da42379aa0 -- FUN_00a25d10 at 0x00a25d10, 48 bytes
@@ -11357,6 +11379,7 @@ void caller_of_FUN_00a25450(hkpBuildJacobianTaskHeader* taskHeader, const JobQue
 }   // namespace f3m_00a25450
 
 // @f3 0x00a30440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGsk::processEdgeTriangle
 namespace f3m_00a30440 {
 // FUN_00a30440 = Havok 5.5.0 hkpGsk::processEdgeTriangle (hkpInternal.lib, hkpGsk.obj; hkpGsk.cpp lines 361-501).
 // Written from the SDK headers and the library objects' debug records (hkpGsk.cpp and hkpGsk.h are not shipped);
@@ -11874,6 +11897,7 @@ remove_b2:
 }   // namespace f3m_00a30440
 
 // @f3 0x00a23aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuBuildJacobiansJob
 #include <float.h>
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d35c[], DAT_00e855fc[], DAT_00e0811c[];

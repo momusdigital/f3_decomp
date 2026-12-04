@@ -175,6 +175,7 @@ Entry item=entries[i];entries[i]=entries[k];entries[k]=item;
 }
 
 // @f3 0x007be880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Explosion::Init3D
 namespace ExplosionScene {
 inline float Abs(float x) {return (float)fabs((double)x);}
 struct Point { float x,y,z; Point() {} Point(float a,float b,float c):x(a),y(b),z(c) {} float Len() { float f=x*x+y*y+z*z;return (float)sqrt((double)f); } };

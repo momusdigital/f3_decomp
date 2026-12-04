@@ -1130,6 +1130,7 @@ struct FUN_00b9dcb0_Class
 };
 
 // @f3 0x00b20030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneLight::SetCastShadow
 struct TLSDataFixed
 {
     char pad[0x298];
@@ -1839,6 +1840,7 @@ struct SSN_b5
 };
 
 // @f3 0x00ae32a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneNode::AddAllLightsFromNode_Recurse
 int SSN_b5::FUN_00b5ca70(Node_b5* node, float time)
 {
     int count = 0;
@@ -3033,6 +3035,7 @@ class MultiBoundManagerB5D
 };
 
 // @f3 0x00ae39b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneNode::RemoveAllLights
 typedef long (__stdcall * CompareExchangeFn)(long volatile*, long, long);
 extern void* DAT_00d9b06c;
 void MultiBoundManagerB5D::FUN_00b5d180()
@@ -7922,6 +7925,7 @@ struct S00b5d9f0_Owner
 
 // Adds obj to m_list108 or m_list114 based on flag, then decrements obj's reference count and deletes it if zero.
 // @f3 0x00ae4250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TaskQueueInterface::QueueObjectUpdate
 typedef LONG (WINAPI *CompareExchange2844)(volatile LONG*,LONG,LONG);
 namespace Import2844 { extern CompareExchange2844 DAT_00d9b06c; }
 struct NativeLock2844 { volatile long owner; long count; void FUN_00409a80(int); };
@@ -9549,6 +9553,7 @@ struct S00b5eca0_Node : public ShadowSceneNode
 
 // Adds pkLight to the lights list, assigning a shadow texture if it casts shadows, and returns an existing light with the same lightData or null.
 // @f3 0x00ae5ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneNode::AddQueuedLight
 extern void* DAT_0116ef98;
 extern void* DAT_0116f2f8;
 

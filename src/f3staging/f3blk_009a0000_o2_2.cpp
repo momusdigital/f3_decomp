@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009b5e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeStreamAgent::hkpBvTreeStreamAgent
 namespace f3m_009b5e00 {
 namespace f3m_009b5e00 {
 struct Vec4_5e00 {
@@ -53,6 +54,7 @@ FUN_009b5e00::FUN_009b5e00(int p1, int p2, const Key_5e00& k, int userData) : Ba
 }   // namespace f3m_009b5e00
 
 // @f3 0x009a7f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTriSampledHeightFieldCollection::getChildShape
 #include <new>
 namespace f3m_009a7f50 {
 namespace HeightTriangles2051 {
@@ -196,6 +198,7 @@ bool UsePlane47(const Plane47* plane, const Vec47* velocity)
 }   // namespace f3m_009a47c0
 
 // @f3 0x009a79b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RotateNormalHitCollector@?A0x44619379::addRayHit
 namespace f3m_009a79b0 {
 namespace f3m_009a79b0 {
 struct __declspec(align(16)) Vec {
@@ -1303,6 +1306,7 @@ void LineSegment::FUN_009a1f90(const hkVector4& direction, hkVector4& supportOut
 }   // namespace f3m_009a1f90
 
 // @f3 0x009bbd50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkHeightFieldRayForwardingCollector::addRayHit
 namespace f3m_009bbd50 {
 namespace f3m_009bbd50 {
 
@@ -1910,6 +1914,7 @@ void SymmetricAgent::FUN_009bf2b0(int bodyA, int bodyB, int input, ProcessOutput
 }   // namespace f3m_009bf2b0
 
 // @f3 0x009bfd60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiRayConvexAgent::staticGetPenetrations
 extern unsigned long DAT_0116913c;
 namespace f3m_009bfd60 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -2213,6 +2218,7 @@ void MultiSphere9ada30::FUN_009ada30(const Transform9ada30& transform, float tol
 }   // namespace f3m_009ada30
 
 // @f3 0x009a9660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldConstraintUtil::addConstraint
 namespace f3m_009a9660 {
 // 0x009a9660: hkpWorldConstraintUtil::addConstraint(hkpWorld*, hkpConstraintInstance*) of Havok 5.5.0
 // (hkpDynamics, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -2569,6 +2575,7 @@ void __cdecl FUN_009a9660(hkpWorld* world, hkpConstraintInstance* constraint)
 }   // namespace f3m_009a9660
 
 // @f3 0x009bb7d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpHeightFieldAgent_ProcessSphereQueries
 extern unsigned long DAT_0116913c;
 extern unsigned long DAT_010f3170;
 namespace f3m_009bb7d0 {
@@ -3064,6 +3071,7 @@ void __cdecl hkpCapsuleShape::FUN_009a2230(const hkVector4& A, const hkVector4& 
 }   // namespace f3m_009a2230
 
 // @f3 0x009bf990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiRayConvexAgent::staticGetClosestPoints
 namespace f3m_009bf990 {
 // 0x009bf990: hkpMultiRayConvexAgent::staticGetClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
 // const hkpCollisionInput& input, hkpCdPointCollector& collector) of Havok 5.5.0 (hkpCollide, a static member,
@@ -4325,6 +4333,7 @@ void __cdecl hkpMultiRayConvexAgent::FUN_009bf990( const hkpCdBody& bodyA, const
 }   // namespace f3m_009bf990
 
 // @f3 0x009b7950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppAgent::staticLinearCast
 #include <windows.h>
 namespace f3m_009b7950 {
 
@@ -4583,6 +4592,7 @@ void __cdecl FUN_009b7950(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const 
 }   // namespace f3m_009b7950
 
 // @f3 0x009baf20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpHeightFieldAgent::staticGetPenetrations
 #include <windows.h>
 namespace f3m_009baf20 {
 
@@ -4910,6 +4920,7 @@ void __cdecl FUN_009baf20(const hkpCdBody& csBody, const hkpCdBody& hfBody, cons
 }   // namespace f3m_009baf20
 
 // @f3 0x009bf5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiRayConvexAgent::getClosestPoints
 #include <windows.h>
 namespace f3m_009bf5c0 {
 
@@ -5394,6 +5405,7 @@ void __cdecl FUN_009a7a80(const hkTransform& localToWorld, const hkVector4& half
 }   // namespace f3m_009a7a80
 
 // @f3 0x009bb290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpHeightFieldAgent::staticGetClosestPoints
 namespace f3m_009bb290 {
 // 0x009bb290: hkpHeightFieldAgent::staticGetClosestPoints(const hkpCdBody& csBody, const hkpCdBody& hfBody,
 // const hkpCollisionInput& input, hkpCdPointCollector& collector) of Havok 5.5.0 (hkpCollide, compiled with
@@ -7714,6 +7726,7 @@ hkBool hkpTriangleShape::FUN_009a09c0(const hkpShapeRayCastInput& input, hkpShap
 }   // namespace f3m_009a09c0
 
 // @f3 0x009abb20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkRigidMotionUtilApplyForcesAndBuildAccumulators
 namespace f3m_009abb20 {
 // 0x009abb20: hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStepInfo& info, hkpMotion*const* motions,
 // int numMotions, int motionOffset, hkpVelocityAccumulator* accumulatorsOut) of Havok 5.5.0 (hkpDynamics, compiled
@@ -8804,6 +8817,7 @@ buildRigidBodyAccumulator:
 }   // namespace f3m_009abb20
 
 // @f3 0x009a52d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSimplexSolverSolve3d
 #include <math.h>
 extern volatile int g_sink_009a52d0;
 namespace f3m_009a52d0 {
@@ -9096,6 +9110,7 @@ int probe_call() { return FUN_009ad740(v_p, v_v, v_f, v_n, v_i, v_r); }
 }   // namespace f3m_009ad740
 
 // @f3 0x009b4c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBvTreeAgent3::calcAabbAndQueryTree
 namespace f3m_009b4c50 {
 // 0x009b4c50: hkBvTreeAgent3::calcAabbAndQueryTree(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkTransform& bTa,
 // const hkVector4& linearTimInfo, const hkpProcessCollisionInput& input, hkAabb* cachedAabb, hkpShapeKey* hitListOut,
@@ -10924,6 +10939,7 @@ returnFalse:
 }   // namespace f3m_009a28f0
 
 // @f3 0x009ae220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkOrientHingedBodyAction::applyAction
 extern const float hkUFloat8_intToReal[256];
 namespace f3m_009ae220 {
 // 0x009ae220: hinged-body reorientation wrapper.
@@ -12616,6 +12632,7 @@ Obj::Obj(void* p)
 }   // namespace f3m_009a4660
 
 // @f3 0x009afd60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkLiquidAction::applyAction
 namespace f3m_009afd60 {
 namespace f3m_009afd60 {
 
@@ -12883,6 +12900,7 @@ void hkpSymmetricAgent::FUN_009bc7b0(const hkpCdBody& bodyA, const hkpCdBody& bo
 }   // namespace f3m_009bc7b0
 
 // @f3 0x009bcad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkConvexListAgent3::process
 #include <string.h>
 extern unsigned long DAT_0116913c;
 extern unsigned long DAT_010f3170;
@@ -13580,6 +13598,7 @@ hkpBvTreeAgent::hkpBvTreeAgent(hkpContactMgr* mgr)
 }   // namespace f3m_009b81b0
 
 // @f3 0x009a60f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSampledHeightFieldShape::getAabbImpl
 namespace f3m_009a60f0 {
 namespace f3m_009a60f0 {
 typedef float hkReal;

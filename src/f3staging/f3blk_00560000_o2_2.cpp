@@ -576,6 +576,7 @@ State578210::State578210()
 }   // namespace f3m_00578210
 
 // @f3 0x0056fc20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESHavokUtilities::ScaleGameplayImpulseForce
 extern const float DAT_00f62004,DAT_00f62010,DAT_00f6201c,DAT_00f62028,DAT_00f62034,DAT_00f62040,DAT_00f6204c;
 namespace f3m_0056fc20 {
 struct Properties56 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; unsigned unk1C;};

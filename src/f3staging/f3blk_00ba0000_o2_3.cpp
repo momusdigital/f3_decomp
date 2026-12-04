@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00baea20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CLightingEngine::Parse
 #include <string.h>
 namespace f3m_00baea20 {
 namespace Lighting1804 {

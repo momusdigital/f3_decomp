@@ -112,6 +112,7 @@ public:
 
 // Initializes solver parameters such as m_maxIterations, m_fScalar, and tolerance values to their default values.
 // @f3 0x0050d260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DecalData::DecalData
 namespace f3m_0050d260 {
 struct SolverSettingsView50d260
 {

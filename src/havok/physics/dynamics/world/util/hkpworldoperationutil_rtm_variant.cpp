@@ -6096,6 +6096,7 @@ __forceinline void SplitIsland_Vec48::SplitIsland_appendNodeUnchecked(SplitIslan
     ++cnt;
 }
 // @f3 0x009287f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::splitSimulationIsland
 // Fallout 3 0x009287f0: Havok 5.5.0 hkpWorldOperationUtil::splitSimulationIsland( currentIsland, world, newIslandsOut,
 // oldEntitiesOut ) (hkpDynamics.lib, hkpWorldOperationUtil.obj) plus the two island lock calls of the game's build around
 // the agent move. Namespace hk550 holds declarations cut from the Havok 5.5.0 SDK headers (preprocessed text): every

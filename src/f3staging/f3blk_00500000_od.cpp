@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00515c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESGlobal::Load
 namespace f3m_00515c10 {
 extern "C" void* __cdecl _alloca(unsigned int);
 
@@ -141,6 +142,7 @@ char Matrix44_shell::FUN_00515c10(CB20B0_Class* a2)
 }   // namespace f3m_00515c10
 
 // @f3 0x0050ae40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSMenuIcon::Load
 namespace f3m_0050ae40 {
 extern "C" void* __cdecl _alloca(unsigned);
 struct File50ae{
@@ -302,6 +304,7 @@ bool Owner50ae::FUN_0050ae40(File50ae*file){if(file->FUN_00448cc0()!=5)return fa
 }   // namespace f3m_0050ae40
 
 // @f3 0x0050aa60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSListForm::Load
 namespace f3m_0050aa60 {
 extern "C" void* __cdecl _alloca(unsigned);
 struct File50aa{
@@ -463,6 +466,7 @@ bool Owner50aa::FUN_0050aa60(File50aa*file){FUN_00454410(file);FUN_00454240(0);u
 }   // namespace f3m_0050aa60
 
 // @f3 0x0050b9a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSMusicType::Load
 #include <malloc.h>
 namespace f3m_0050b9a0 {
 extern "C" void* __cdecl _alloca(unsigned);
@@ -474,6 +478,7 @@ bool Owner50b9::FUN_0050b9a0(Stream50b9* stream){FUN_00454410(stream);FUN_004542
 }   // namespace f3m_0050b9a0
 
 // @f3 0x005066c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSCameraPath::Load
 #include <stdlib.h>
 #include <string.h>
 

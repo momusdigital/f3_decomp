@@ -971,6 +971,7 @@ void Cls_007f3560::FUN_007f3560(int arg)
 }
 
 // @f3 0x007e88f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerMover::PlayerMover
 extern int DAT_00e1ee04;
 extern float DAT_00db38b8;
 struct Vector420 { float x, y, z; };
@@ -2014,6 +2015,7 @@ Point PathController::FUN_007f0c70(ActorContext* actor)
 }
 
 // @f3 0x007e5a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::UpdateWhilePlayerWaits
 namespace PathSetup {
 
 struct Point {
@@ -2631,6 +2633,7 @@ void Q81::FUN_007ed0d0()
 }
 
 // @f3 0x007e2440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::ComputeApproximateLocation
 namespace f3m_007e2440 {
 struct QPt3 { float x, y, z; };
 
@@ -2827,6 +2830,7 @@ QPt3 QOwnerA::FUN_007e2440(float scale)
 }   // namespace f3m_007e2440
 
 // @f3 0x007e50d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::SaveGame
 namespace f3m_007e50d0 {
 namespace Task0674 {
 struct Point3
@@ -3567,6 +3571,7 @@ void O_7e1220::FUN_007e1220(int x) { v = x; }
 }   // namespace f3m_007e1220
 
 // @f3 0x007f1410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpectatorPackage::GetSaveSize
 namespace f3m_007f1410 {
 unsigned short __cdecl FUN_005a6960();
 unsigned short __cdecl FUN_007f1410() { unsigned short r = FUN_005a6960(); r += 8; return r; }
@@ -3933,6 +3938,7 @@ bool Obj7eefa0::FUN_007eefa0()
 }   // namespace f3m_007eefa0
 
 // @f3 0x007f9530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GetInitObj
 namespace f3m_007f9530 {
 namespace task0842 {
 struct FUN_007f97c0 {
@@ -4058,6 +4064,7 @@ FUN_007f9370* FUN_007f92a0() {
 }   // namespace f3m_007f92a0
 
 // @f3 0x007f95a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSGameDataSystemUtility_GetSingleton
 namespace f3m_007f95a0 {
 // Native constructor initializes the vtable, flags at 4/5, and fields at 8 and 0x84c.
 // The static occupies 0x850 bytes; unexamined fields retain explicit offsets.
@@ -4609,6 +4616,7 @@ FUN_007f9830* __cdecl FUN_007f95a0()
 }   // namespace f3m_007f95a0
 
 // @f3 0x007e90d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::ComputeApproximateLocation
 namespace f3m_007e90d0 {
 struct Data3 { unsigned int a; volatile unsigned int b; volatile unsigned int c; };
 struct Getter_007e90d0 {
@@ -4826,6 +4834,7 @@ void Obj7eaad0::FUN_007eaad0(void* item)
 }   // namespace f3m_007eaad0
 
 // @f3 0x007e8f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerMover::ClearMoveModePreference
 namespace f3m_007e8f30 {
 struct O_7e8f30 { char pad[0x94]; unsigned int v; void FUN_007e8f30(unsigned int m); };
 void O_7e8f30::FUN_007e8f30(unsigned int m) { v &= ~m; }
@@ -4874,6 +4883,7 @@ void FUN_007f3370_t::FUN_007f3370() {
 }
 
 // @f3 0x007ee1f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GuardActorPackageData::LoadGame
 namespace f3m_007ee1f0 {
 namespace Read338{
 struct Stream338{void FUN_006e0750(void*,unsigned int);void FUN_006e06d0(void*);};
@@ -4883,6 +4893,7 @@ void Owner338::FUN_007ee1f0(Stream338*stream){stream->FUN_006e0750(&first,4);str
 }   // namespace f3m_007ee1f0
 
 // @f3 0x007ee920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PatrolActorPackageData::HandleDeletedReference
 namespace f3m_007ee920 {
 namespace Remove348{struct List348{void FUN_00413560(int);};struct Object348{
 virtual void v0();
@@ -5032,6 +5043,7 @@ void Owner348::FUN_007ee920(Object348*object){if(object==selected){if(index<arra
 }   // namespace f3m_007ee920
 
 // @f3 0x007e9080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::UpdateWhilePlayerWaits
 namespace f3m_007e9080 {
 struct O_7e9080 { virtual void t0(); virtual void t1(); virtual void t2(); virtual void v3(float f); void FUN_007e9080(float f); };
 void O_7e9080::FUN_007e9080(float f) { v3(f); }
@@ -5127,6 +5139,7 @@ void O_7ee180::FUN_007ee180(int a) { if (a == v) v = 0; }
 }   // namespace f3m_007ee180
 
 // @f3 0x007e9260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::Init
 namespace f3m_007e9260 {
 namespace Reset359{
 struct Clock{float FUN_00604d50();};
@@ -5143,6 +5156,7 @@ int O_7ef480::FUN_007ef480() { int k = v; if (k == -1) return k; return DAT_00e1
 }   // namespace f3m_007ef480
 
 // @f3 0x007e8e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerMover::SaveGame
 namespace f3m_007e8e00 {
 namespace task0883 {
 struct SaveBuffer { void FUN_006e1830(void*, int, int); };
@@ -5389,6 +5403,7 @@ char O_7e1260::FUN_007e1260(V3_7e1260* out) { *out = v; return 1; }
 }   // namespace f3m_007e1260
 
 // @f3 0x007e8e60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerMover::LoadGame
 namespace f3m_007e8e60 {
 struct LoadBuffer { void FUN_006e0750(void*, unsigned); };
 struct Vec3 { float x,y,z; };
@@ -5443,6 +5458,7 @@ void Mover::FUN_007e8e60(LoadBuffer* b) {
 }   // namespace f3m_007e8e60
 
 // @f3 0x007ee1a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GuardActorPackageData::SaveGame
 namespace f3m_007ee1a0 {
 namespace n7ee1a0 {
 struct Stream {
@@ -5502,6 +5518,7 @@ void* Cls7f25e0::FUN_007f25e0(unsigned int size)
 }   // namespace f3m_007f25e0
 
 // @f3 0x007eca70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): EscortActorPackageData::EscortActorPackageData
 namespace f3m_007eca70 {
 class FUN_007eca70 {
 public:
@@ -5555,6 +5572,7 @@ FUN_007f2900::~FUN_007f2900()
 }   // namespace f3m_007f2900
 
 // @f3 0x007ee230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GuardActorPackageData::InitLoadGame
 namespace f3m_007ee230 {
 class Actor : public TESForm { public: void FUN_004e6a90(bool); };
 struct GuardActorPackageData {
@@ -5634,6 +5652,7 @@ void FUN_007fa960_cls::FUN_007fa960()
 }   // namespace f3m_007fa960
 
 // @f3 0x007f9250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSaveDataSystemUtility::BSSaveDataSystemUtility
 namespace f3m_007f9250 {
 class FUN_007f9250 { public: virtual void v0(); char b4; int a8; char bc; char pad[0x1f]; int a2c; char pad2[0x14]; int a44; FUN_007f9250(); };
 FUN_007f9250::FUN_007f9250() { b4 = 0; a8 = 0; bc = 0; a2c = 0; a44 = 0; }
@@ -5832,6 +5851,7 @@ void Owner::FUN_007f3410() { FUN_005a6e40(); if(form88) form88=FUN_00455190(form
 }   // namespace f3m_007f3410
 
 // @f3 0x007e9100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::SaveGame
 namespace f3m_007e9100 {
 struct F3Pilot_007e9100_BGSSaveFormBuffer;
 struct F3Pilot_007e9100_VirtualActorPathHandlerS;
@@ -5896,6 +5916,7 @@ void FUN_007f2eb0_c::FUN_007f2eb0(n7f2eb0::Stream* s)
 }
 
 // @f3 0x007e9140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::LoadGame
 namespace f3m_007e9140 {
 struct Load985 { void FUN_006e0750(void*, unsigned int); };
 struct Path985 {
@@ -5913,6 +5934,7 @@ void Path985::FUN_007e9140(Load985* buffer)
 }   // namespace f3m_007e9140
 
 // @f3 0x007ecc90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): EscortActorPackageData::HandleDeletedReference
 namespace f3m_007ecc90 {
 namespace task1021 {
 struct Ref{
@@ -5988,6 +6010,7 @@ void Object::FUN_007ecc90(Ref* p){Actor* actor;if(!p->IsActor())return;actor=sta
 }   // namespace f3m_007ecc90
 
 // @f3 0x007f96a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSystemUtilitiesStrings::Destroy
 extern MemoryManager DAT_01090a78;
 namespace f3m_007f96a0 {
 namespace task0993 {
@@ -5998,6 +6021,7 @@ void Strings::FUN_007f96a0() { for(unsigned i=0;i<8;++i) {if(values[i]) {void* p
 }   // namespace f3m_007f96a0
 
 // @f3 0x007eece0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SandBoxChoiceListItem::SandBoxChoiceListItem
 namespace f3m_007eece0 {
 struct Target998 { void FUN_004e6a90(bool); };
 struct FUN_007eece0 {
@@ -6069,6 +6093,7 @@ bool FUN_007e30f0_c::FUN_007e30f0(unsigned int i, n7e30f0::Vec3* out)
 }   // namespace f3m_007e30f0
 
 // @f3 0x007eb0a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialoguePackage::Copy
 namespace f3m_007eb0a0 {
 namespace task1052 {
 struct Form;extern char DAT_00f46078;extern char DAT_00f5c844;
@@ -6145,6 +6170,7 @@ void Cls_007ef130::FUN_007ef130()
 }   // namespace f3m_007ef130
 
 // @f3 0x007e8dd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerMover::SetSideVec
 namespace f3m_007e8dd0 {
 namespace task1076 {
 struct Vec{float x,y,z;};struct Object{
@@ -6582,6 +6608,7 @@ Vector3Words Owner::FUN_007f13d0() const {return position;}
 }   // namespace f3m_007f13d0
 
 // @f3 0x007f25a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpectatorPackage::InitLoadGame
 namespace f3m_007f25a0 {
 namespace n7f25a0 {
 struct Elem { char data[0x34]; void FUN_007f1340(void* arg); };
@@ -6799,6 +6826,7 @@ Struct_00ebfd20* __cdecl FUN_007fa220(void* device, unsigned int width, unsigned
 }
 
 // @f3 0x007ea8e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AlarmPackage::AlarmPackage
 namespace f3m_007ea8e0 {
 class B_7ea8e0 { public: virtual void v0(); B_7ea8e0(); char pad[0x7c]; };
 struct P2_7ea8e0 { int a, b; P2_7ea8e0() : a(0), b(0) {} };
@@ -6807,6 +6835,7 @@ FUN_007ea8e0::FUN_007ea8e0() {}
 }   // namespace f3m_007ea8e0
 
 // @f3 0x007f9890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSDiscBootSystemUtility::BSDiscBootSystemUtility
 extern int DAT_00e20098;
 namespace f3m_007f9890 {
 struct Reset1113 {
@@ -6873,6 +6902,7 @@ int Owner::FUN_007e0260(Actor* actor,float f,int arg) { int x=actor->unk3c; int 
 }   // namespace f3m_007e0260
 
 // @f3 0x007e9180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::VirtualActorPathHandler
 namespace f3m_007e9180 {
 namespace task7e9180 {
 extern long (__stdcall *DAT_00d9b068)(long volatile*);
@@ -6955,6 +6985,7 @@ void Allocator::FUN_007f1740(Element* elements,unsigned int count) {
 }   // namespace f3m_007f1740
 
 // @f3 0x007ef780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SandBoxActorPackageData::HandleDeletedReference
 namespace f3m_007ef780 {
 namespace n7ef780 {
 struct Entry { void* key; int m4, m8, mc; };
@@ -7103,6 +7134,7 @@ void BoundsHolder::FUN_007f1830() {
 }
 
 // @f3 0x007e1290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::UpdateLooking
 #include <cmath>
 namespace f3m_007e1290 {
 namespace task1217 {
@@ -7375,6 +7407,7 @@ void ActivitySelector::FUN_007eefe0()
 }   // namespace f3m_007eefe0
 
 // @f3 0x007e5df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::LoadGame
 namespace f3m_007e5df0 {
 class BGSLoadFormBuffer
 {
@@ -7928,6 +7961,7 @@ void O::FUN_007fb1e0() {
 }   // namespace f3m_007fb1e0
 
 // @f3 0x007e0fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorPathHandler::ActorPathHandler
 namespace f3m_007e0fe0 {
 namespace f3m_007e0fe0 {
 __declspec(dllimport) long __stdcall FUN_00d9b068(long volatile* value) throw();
@@ -7998,6 +8032,7 @@ FUN_007ee840::~FUN_007ee840(){table=DAT_00e1f59c;char flag=DAT_0106cdcc->unk5a9;
 }
 
 // @f3 0x007eca90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): EscortActorPackageData::~EscortActorPackageData
 extern int DAT_00dfeae0;
 namespace f3m_007eca90 {
 namespace Task1338 {
@@ -8040,6 +8075,7 @@ PatrolActorPackageData::PatrolActorPackageData(){unk04=0;unk10=0;unk14=0;unk18=0
 }   // namespace f3m_007ee7d0
 
 // @f3 0x007f3280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TrespassPackage::GetSaveSize
 namespace adjusted_short_size {
 struct GlobalState {
  unsigned int unk00;
@@ -8269,6 +8305,7 @@ void Owner::FUN_007ed610(void* value){if(!list.Find(value))list.FUN_0049fac0(val
 }   // namespace f3m_007ed610
 
 // @f3 0x007e5cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::HandleDoorOpening
 namespace f3m_007e5cd0 {
 namespace task1381 {
 struct Actor;
@@ -8799,6 +8836,7 @@ bool Cls_4620::FUN_007e4620()
 }   // namespace f3m_007e4620
 
 // @f3 0x007f2be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpectatorPackage::Copy
 extern int DAT_00f71218;
 extern int DAT_00f46078;
 namespace f3m_007f2be0 {
@@ -8864,6 +8902,7 @@ void QHost7f::FUN_007f2be0(void* p)
 }   // namespace f3m_007f2be0
 
 // @f3 0x007e23e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::GetPercentTraveled
 namespace f3m_007e23e0 {
 class Obj007e23e0
 {
@@ -10294,11 +10333,13 @@ Registry registry;};extern Manager*DAT_0107a104;struct FUN_005a84f0{void*vtable;
 }   // namespace f3m_007f3200
 
 // @f3 0x007eca10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): EscortActorPackageData::SaveGame
 namespace f3m_007eca10 {
 namespace Write372{struct Stream{void FUN_006e17e0(void*,int);unsigned int FUN_006e16c0();void FUN_006e16e0(unsigned int,unsigned int);};struct Link{void*item;Link*next;};struct Owner{unsigned int unk00,unk04;void*object;unsigned int unk0c;Link list;void FUN_007eca10(Stream*);};void Owner::FUN_007eca10(Stream*stream){stream->FUN_006e17e0(object,0);unsigned int count=0;unsigned int position=stream->FUN_006e16c0();for(Link*node=&list;node;node=node->next){if(node->item){stream->FUN_006e17e0(node->item,0);++count;}}stream->FUN_006e16e0(count,position);}}
 }   // namespace f3m_007eca10
 
 // @f3 0x007e55c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::~DetailedActorPathHandler
 namespace f3m_007e55c0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* addend);
 
@@ -10580,6 +10621,7 @@ void Owner::FUN_007eaa10(Stream*stream){FUN_005a6f80(stream);unsigned int size=s
 }   // namespace f3m_007eaa10
 
 // @f3 0x007e2fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::ClearMovement
 namespace f3m_007e2fa0 {
 class PathRefObject {
 public:
@@ -10654,6 +10696,7 @@ void PathAction::FUN_007e2fa0()
 }   // namespace f3m_007e2fa0
 
 // @f3 0x007e9640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::PrintCurrentStatus
 namespace f3m_007e9640 {
 namespace Describe425{extern char DAT_00e1ef80,DAT_00e1ef64,DAT_00e1ef5c;struct Vector{float x,y,z;};struct Ref{
 virtual void v000();
@@ -11102,6 +11145,7 @@ void DialoguePackageState::FUN_007eb7f0()
 }   // namespace f3m_007eb7f0
 
 // @f3 0x007ee9f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PatrolActorPackageData::LoadGame
 namespace f3m_007ee9f0 {
 class TESPackage : public TESForm {};
 struct ArrayEE {
@@ -11940,6 +11984,7 @@ void emit_quad() { FUN_007fa0a0(deviceInput,xInput,yInput,sxInput,syInput,widthI
 }
 
 // @f3 0x007e1060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorPathHandler::~ActorPathHandler
 namespace f3m_007e1060 {
 namespace task1691 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -11952,6 +11997,7 @@ FUN_007e1060::~FUN_007e1060(){}
 }   // namespace f3m_007e1060
 
 // @f3 0x007e9bb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AlarmPackage::GetSaveSize
 namespace PackageListSave {
 
 extern const char DAT_00e1efc4[];
@@ -12091,6 +12137,7 @@ setvalue:
 }   // namespace f3m_007eda90
 
 // @f3 0x007e94e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::ClearMovement
 namespace f3m_007e94e0 {
 // FUN_007e94e0 @ 0x007e94e0
 namespace f3x_007e94e0 {
@@ -12139,6 +12186,7 @@ void Holder::FUN_007e94e0()
 }   // namespace f3m_007e94e0
 
 // @f3 0x007eb0e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialoguePackage::GetSaveSize
 namespace PackageListSave {
 
 extern const char DAT_00db4360[];
@@ -12418,6 +12466,7 @@ FUN_007f35e0::FUN_007f35e0(Ref*ref,int a,int b,int c){value=0;unk84=0;unk88=a;un
 }   // namespace f3m_007f35e0
 
 // @f3 0x007eff10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SandBoxActorPackageData::LoadGame
 namespace task1860 {
 struct Buffer {void FUN_006e0750(void*,unsigned);void FUN_006e06d0(void*);unsigned FUN_006e08a0();};
 struct Item {unsigned ref,a,b,c;void Load(Buffer* p){p->FUN_006e0750(&a,4);p->FUN_006e0750(&b,4);p->FUN_006e0750(&c,4);p->FUN_006e06d0(&ref);}};
@@ -12844,6 +12893,7 @@ void This::FUN_007eb3f0()
 }
 
 // @f3 0x007e9530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::GetPercentTraveled
 namespace f3m_007e9530 {
 namespace Progress2044 {
 struct Record;
@@ -12867,6 +12917,7 @@ float Owner::FUN_007e9530() {
 }   // namespace f3m_007e9530
 
 // @f3 0x007e1180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::GetDistanceRemaining
 namespace f3m_007e1180 {
 namespace ClampedValue2045 {
 struct Owner {
@@ -12890,6 +12941,7 @@ float Owner::FUN_007e1180() {
 }   // namespace f3m_007e1180
 
 // @f3 0x007e19c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::InitRotationOnly
 namespace f3m_007e19c0 {
 extern "C" void _ReadWriteBarrier();
 struct Ref7e19c0 {
@@ -13383,6 +13435,7 @@ Construct7ed::Command7ed::Command7ed(void* form,void* reference,void* owner) {
 }   // namespace f3m_007ed3c0
 
 // @f3 0x007e13a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::InitRotationMode
 extern const float DAT_00e1e888;
 extern const float DAT_00e1e88c;
 extern const float DAT_00e010dc;
@@ -13507,6 +13560,7 @@ bool Cls::FUN_007e13a0(float time, bool force, bool useWeaponLimit)
 }   // namespace f3m_007e13a0
 
 // @f3 0x007ef850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SandBoxActorPackageData::SaveGame
 namespace Save514
 {
 extern unsigned int DAT_01090bb0;
@@ -13586,6 +13640,7 @@ void Owner::FUN_007ef850(Stream* stream)
 }
 
 // @f3 0x007e5400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::DetailedActorPathHandler
 namespace PathCtor2115 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -13608,6 +13663,7 @@ f8c=1.0f; u60=0; f94=-1.0f; df=0; e0=0; f78=0; e2=0; fb8=0; e1=0; if (!p.p && !d
 }
 
 // @f3 0x007f00c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<SandBoxChoiceListItem,1024>::Add
 namespace f3m_007f00c0 {
 struct FUN_007f00c0_Entry {
     unsigned int unk00;
@@ -13929,6 +13985,7 @@ bool EC1060File::FUN_007fa9b0(bool arg1, bool abLoop, bool abNoClip)
 }   // namespace f3m_007fa9b0
 
 // @f3 0x007f0140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SandBoxActorPackageData::AddChoiceForReference
 namespace Task1999 {
 struct ChoiceTargetRef;
 struct ChoicePermissions {
@@ -15863,6 +15920,7 @@ int UpdateHandler::FUN_007e8080(float afDeltaTime)
 }
 
 // @f3 0x007f0470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SandBoxActorPackageData::BuildChoiceList
 namespace n7f0470 {
 struct NiPoint3 { float x, y, z; };
 struct Ext { char pad[8]; int f8; };
@@ -16336,6 +16394,7 @@ bool FUN_007ecd70(A1* a1, A1* a2)
 }
 
 // @f3 0x007ed020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FleePackage::GetSaveSize
 namespace PackageListSave {
 
 extern const char DAT_00db4360[];
@@ -16375,6 +16434,7 @@ unsigned short Q81Ex::FUN_007ed020()
 }
 
 // @f3 0x007ec020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialoguePackage::Speak
 // Dialogue response advancement and audio dispatch.
 #include <string.h>
 struct Text {
@@ -17382,6 +17442,7 @@ finishPartner:
 }
 
 // @f3 0x007e3f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::CheckDetection
 #include <math.h>
 extern float DAT_0108d800;
 namespace f3m_007e3f20 {
@@ -17966,6 +18027,7 @@ bool __cdecl FUN_007e3f20(Ref* apActor, Group* apGroup, Ref* apTarget, const Pt3
 }   // namespace f3m_007e3f20
 
 // @f3 0x007e2a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::ComputePathPassesThroughPlayersArea
 namespace f3m_007e2a70 {
 
 struct TESObjectCELL;
@@ -18163,6 +18225,7 @@ void Player::FUN_007facb0(void* parameter, bool flag, int priority) {
 }
 
 // @f3 0x007ee690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PatrolActorPackageData::InitLoadGame
 extern int DAT_00f46078;
 extern int DAT_00f47aa8;
 namespace f3m_007ee690 {
@@ -18382,6 +18445,7 @@ void Owner::FUN_007ee690(Target* buffer)
 }   // namespace f3m_007ee690
 
 // @f3 0x007e1aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::NoPathUpdate
 #include <cmath>
 namespace task2175 {
 struct Point { float x,y,z; Point() {} Point(float a,float b,float c):x(a),y(b),z(c){} Point operator-(const Point& b) const { return Point(x-b.x,y-b.y,z-b.z); } float SquaredXY() const { return (float)((double)x*x+(double)y*y); } };
@@ -19627,6 +19691,7 @@ void Owner::FUN_007e3130(float step)
 }   // namespace f3m_007e3130
 
 // @f3 0x007e1fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DoorInPathFilter::CanCrossEdge
 namespace f3m_007e1fe0 {
 namespace n7e1fe0 {
 struct Entry {
@@ -19717,6 +19782,7 @@ bool Pair7e1fe0::FUN_007e1fe0(
 }   // namespace f3m_007e1fe0
 
 // @f3 0x007e1730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::PrintCurrentStatus
 #include <string.h>
 #include <stdio.h>
 namespace f3m_007e1730 {
@@ -20632,6 +20698,7 @@ bool Mover::FUN_007e25c0(float delta)
 }
 
 // @f3 0x007e0d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorMover::Update
 namespace f3m_007e0d40 {
 namespace f3w_2275 {
 struct Point {float x,y,z;};
@@ -22153,6 +22220,7 @@ bool QOwner765::FUN_007e9e80()
 }   // namespace f3m_007e9e80
 
 // @f3 0x007fb3a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MoviePlayer::PlaySequence
 #include <string.h>
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void*, long, long*);
@@ -22311,6 +22379,7 @@ SandBoxActorPackageData::SandBoxActorPackageData()
 }   // namespace f3m_007efda0
 
 // @f3 0x007ee3a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PatrolActorPackageData::SaveGame
 namespace f3m_007ee3a0 {
 namespace Write323 {
 
@@ -22675,6 +22744,7 @@ bool Owner::FUN_007ecf20(Actor* actor, Actor* target)
 }
 
 // @f3 0x007e74f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::UpdateActorAvoidance
 // FO3 0x007e74f0: avoidance update of the detailed path handler (FNV twin AvoidHandler::UpdateAvoidance 0x009e5ae0,
 // detailedactorpathhandler.cpp). Literal port: FNV's statement order, with FO3's inline getters and direct callees.
 #include <math.h>
@@ -25238,6 +25308,7 @@ float Q::FUN_007e1510(float dt)
 }   // namespace f3m_007e1510
 
 // @f3 0x007e9750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::Update
 #include <math.h>
 
 namespace N7e9750 {
@@ -25782,6 +25853,7 @@ void __fastcall FUN_007f0610(void* input, int unused, MActor* actor, MArg2* arg)
 }
 
 // @f3 0x007e9570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::GetNextNodeLocation
 namespace f3m_007e9570 {
 struct Vec3 { float x, y, z; };
 struct Sub { int unk00; Vec3 pos; };
@@ -25932,6 +26004,7 @@ Vec3 Owner7e::FUN_007e9570() {
 }   // namespace f3m_007e9570
 
 // @f3 0x007e6a90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::InitLoadGame
 namespace f3m_007e6a90 {
 namespace Task7e6a90 {
 TESForm* __cdecl FUN_00455190(unsigned int id);
@@ -27553,6 +27626,7 @@ PathingAvoidNodeArray* ActorPathing::FUN_007edf30()
 }   // namespace f3m_007edf30
 
 // @f3 0x007efa30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SandBoxActorPackageData::InitLoadGame
 extern int DAT_00f46078;
 extern int DAT_00f47aa8;
 extern double DAT_00e061d0;
@@ -27978,6 +28052,7 @@ Actor* Manager::FUN_007ede60(Actor* target)
 }   // namespace f3m_007ede60
 
 // @f3 0x007f98f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSDiscBootSystemUtility::Initialize
 namespace f3m_007f98f0 {
 namespace Set7f98f0 {
 int __cdecl FUN_00c007fc(char*,unsigned,const char*);
@@ -27996,6 +28071,7 @@ void Object::FUN_007f98f0(const char* text,int newValue) {
 }   // namespace f3m_007f98f0
 
 // @f3 0x007e8ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerMover::Revert
 namespace f3m_007e8ed0 {
 namespace Reset7e8ed0 {
 struct Vec3 {unsigned x,y,z;};extern Vec3 DAT_0108ec68;extern float DAT_00db38b8;
@@ -28046,6 +28122,7 @@ FUN_007df970(value);double initial=DAT_00db38b8;position=DAT_0108ec68;scalar=ini
 }   // namespace f3m_007e8ed0
 
 // @f3 0x007f94a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSystemUtility::Destroy
 namespace f3m_007f94a0 {
 // Model of FUN_007f94a0 (135 bytes) - claim clm_39aac7b082924f56b6bc ✓✓ A thiscall member with NO stack parameters ('retn' with no cleanup count, receiver in ECX ✓✗→✓✓ ) that resets an object: it walks SIX accessor
 // routines, calls a virtual slot on each returned object, then clears the objects own fields. The packs own declarations show these accessors take nothing and are cdecl - prelude line 3709 'FUN_007f9930* __cdecl
@@ -28122,6 +28199,7 @@ void Owner7F9::FUN_007f94a0() {
 }   // namespace f3m_007f94a0
 
 // @f3 0x007ea980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AlarmPackage::Copy
 namespace f3m_007ea980 {
 namespace Copy7ea980 {
 struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;extern char DAT_00f46078,DAT_00f6e984;
@@ -28408,6 +28486,7 @@ void RefPairOwner::FUN_007f2cc0(Ref* ref)
 }   // namespace f3m_007f2cc0
 
 // @f3 0x007f93f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSystemUtility::Initialize
 #include <string.h>
 namespace f3m_007f93f0 {
 
@@ -28557,6 +28636,7 @@ bool Owner7ee::FUN_007eedf0()
 }   // namespace f3m_007eedf0
 
 // @f3 0x007e6990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::HandleDeletedReference
 namespace Removal726 {
 struct Ref {
  virtual void slot000();
@@ -28716,6 +28796,7 @@ void Owner::FUN_007e6990(Ref* ref) {
 }
 
 // @f3 0x007e3050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::GetNextNodeLocation
 namespace f3m_007e3050 {
 namespace f3m_007e3050 {
 
@@ -29926,6 +30007,7 @@ void __cdecl FUN_007e6bd0(ScanActor* source,ScanContext* context,unsigned int fl
 }
 
 // @f3 0x007e92d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualActorPathHandler::UseDoorAtNode
 namespace N7e9750 {
 
 struct DoorMoveMgr
@@ -30791,6 +30873,7 @@ void Owner::FUN_007e0ae0(float elapsed)
 }
 
 // @f3 0x007e4e10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::WarpToNextNode
 #pragma intrinsic(_ReadWriteBarrier)
 #include <math.h>
 namespace f3m_007e4e10 {
@@ -31204,6 +31287,7 @@ bool Handler::FUN_007e4e10()
 }   // namespace f3m_007e4e10
 
 // @f3 0x007fbff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiCollisionTraversals::FindIntersectionsOneStripFastPath
 #include <math.h>
 #include <string.h>
 namespace fo3_007fbff0 {
@@ -32408,6 +32492,7 @@ FUN_007f3aa0::FUN_007f3aa0() {
 }   // namespace f3m_007f3aa0
 
 // @f3 0x007e4ac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::CheckGoalReached
 namespace native2108 {
 
 struct S007e4ac0_Waypoint
@@ -33735,6 +33820,7 @@ void __cdecl FUN_007e7090(void* context, Request* request, Handler* inputHandler
 }
 
 // @f3 0x007f9310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMsgDialogSystemUtility::BSMsgDialogSystemUtility
 extern int DAT_00e20034;
 namespace f3m_007f9310 {
 namespace f3m_007f9310 {
@@ -33752,6 +33838,7 @@ Obj* Obj::FUN_007f9310() {
 }   // namespace f3m_007f9310
 
 // @f3 0x007f9320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMsgDialogSystemUtility::~BSMsgDialogSystemUtility
 extern int DAT_00e20034;
 namespace f3m_007f9320 {
 namespace f3m_007f9320 {
@@ -33766,6 +33853,7 @@ void Obj::FUN_007f9320() {
 }   // namespace f3m_007f9320
 
 // @f3 0x007f9930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSysInfoSystemUtility::BSSysInfoSystemUtility
 extern int DAT_00e200a8;
 namespace f3m_007f9930 {
 namespace f3m_007f9930 {
@@ -33783,6 +33871,7 @@ Obj* Obj::FUN_007f9930() {
 }   // namespace f3m_007f9930
 
 // @f3 0x007f9940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSysInfoSystemUtility::~BSSysInfoSystemUtility
 extern int DAT_00e200a8;
 namespace f3m_007f9940 {
 namespace f3m_007f9940 {
@@ -33797,6 +33886,7 @@ void Obj::FUN_007f9940() {
 }   // namespace f3m_007f9940
 
 // @f3 0x007e8d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerMover::UpdateTurnTimer
 namespace f3m_007e8d40 {
 namespace f3m_007e8d40 {
 struct Target {
@@ -33845,6 +33935,7 @@ void Obj::FUN_007e8d40(float delta) {
 }   // namespace f3m_007e8d40
 
 // @f3 0x007e8950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerMover::Update
 #include <math.h>
 extern Form* DAT_0107a104;
 extern Vector420 DAT_0108ec68;

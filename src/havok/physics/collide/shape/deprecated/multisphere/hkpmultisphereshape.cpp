@@ -310,6 +310,7 @@ static __declspec(noinline) int FUN_00d2a610(hkVector4* spheres, RayCtx* keyB, R
 
 // Performs a raycast against m_kSpheres using in and p3, storing whether a hit was found in *ok and returning ok.
 // @f3 0x009ae000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereShape::castRayImpl
 static __declspec(noinline) int My_Helper(hkVector4* spheres, RayCtx* keyB, RayCtx* keyA, void* r, RayCtx* in, void* extra)
 {
     s00d2ab90_addr[4] = (void*)&spheres;
@@ -377,6 +378,7 @@ static inline __m128 Sph_sum3(__m128 t)
 
 // Finds all spheres in an array that the segment intersects, storing their indices and normalized hit parameters, and returns the count.
 // @f3 0x009add70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): castRayInternal
 #include <math.h>
 
 extern const char str_00e7e0bc[];
@@ -567,6 +569,7 @@ struct DummyMultiSphere : hkpMultiSphereShape
 
 // Ray-casts against the multi-sphere shape, transforms each hit normal into world space, and reports hits to the collector.
 // @f3 0x009ae050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereShape::castRayWithCollectorImpl
 extern int g_extern();
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

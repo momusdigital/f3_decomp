@@ -701,6 +701,7 @@ static __forceinline WorkObj* ToWork(WorkObj* p)
 }
 
 // @f3 0x00b0c180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceEffectWaterFFT::Render
 namespace f3m_00b0c180 { struct OwnerShim { void FUN_00b0c110(); }; }
 static __forceinline WorkObj* WorkRef(WorkObj* const& p)
 

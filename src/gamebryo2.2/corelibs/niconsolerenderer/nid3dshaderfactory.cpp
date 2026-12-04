@@ -278,6 +278,7 @@ struct Obj_00e92690
     void Destroy();
 };
 // @fnv 0x00e92690
+// Proposed name (inferred, high confidence): ExtraFollowerSwimBreadcrumbs::`scalar deleting destructor'
 Obj_00e92690* __fastcall FUN_00e92690(Obj_00e92690* self, int, unsigned int flags)
 {
     self->Destroy();
@@ -292,6 +293,7 @@ struct Obj_00e92cd0
 };
 // Calls the object's cleanup method, frees it via g_memoryManager when flags has bit 0 set, and returns the object pointer.
 // @fnv 0x00e92cd0
+// Proposed name (inferred, high confidence): NiTMap<WaterZone *,int>::`scalar deleting destructor'
 Obj_00e92cd0* __fastcall FUN_00e92cd0(Obj_00e92cd0* self, int, unsigned int flags)
 {
     self->FUN_00e925a0();
@@ -1006,6 +1008,7 @@ struct ShaderFactoryShell : NiD3DShaderFactory
 };
 // Iterates the shader library map and, for each non-default shader, releases its resources and notifies the renderer.
 // @f3 0x0089b770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderFactory::RestoreAllShaderRendererData
 namespace f3m_0089b770 {
 struct Renderer89b770;
 struct Shader89b770 {

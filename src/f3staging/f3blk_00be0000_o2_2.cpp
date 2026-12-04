@@ -235,6 +235,7 @@ FUN_00bfe9f0::~FUN_00bfe9f0()
 }   // namespace f3m_00bfe9f0
 
 // @f3 0x00bee440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::UpdateFadeControls
 namespace f3m_00bee440 {
 
 

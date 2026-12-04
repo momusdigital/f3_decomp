@@ -329,6 +329,7 @@ struct D01D20Holder
 
 // If GetA is non-null and vtbl24 returns false, records profiler ticks around a vtbl10 call, then calls FUN_00d88040(0) if DAT_01269200 is set.
 // @f3 0x00902ea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldMemoryUtil::watchHeapMemory
 #include <windows.h>
 
 extern "C" void _ReadWriteBarrier(void);

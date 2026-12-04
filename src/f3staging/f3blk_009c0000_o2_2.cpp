@@ -861,6 +861,7 @@ void __cdecl FUN_009c3590(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const 
 }   // namespace f3m_009c3590
 
 // @f3 0x009c4120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleTriangleAgent::processCollision
 namespace f3m_009c4120 {
 // 0x009c4120: contacts between a capsule (body A) and a triangle (body B), hkpCapsuleTriangleAgent::processCollision
 // in Havok terms. Capsule end points and triangle are moved to world space, the capsule against triangle routine
@@ -1524,6 +1525,7 @@ void __cdecl FUN_009c5400(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const 
 }   // namespace f3m_009c5400
 
 // @f3 0x009c7b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereTriangleAgent::processCollision
 namespace f3m_009c7b80 {
 // 0x009c7b80: contact between a sphere (body A) and a triangle (body B), hkpSphereTriangleAgent::processCollision in
 // Havok terms. The triangle is moved to world space, the closest point on it to the sphere centre is found, and one
@@ -1904,6 +1906,7 @@ void hkpSphereTriangleAgent::FUN_009c7b80(const hkpCdBody& bodyA, const hkpCdBod
 }   // namespace f3m_009c7b80
 
 // @f3 0x009c8710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereCapsuleAgent::getClosestPoints
 #include <math.h>
 namespace f3m_009c8710 {
 

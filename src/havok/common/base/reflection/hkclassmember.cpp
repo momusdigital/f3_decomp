@@ -55,6 +55,7 @@ void __stdcall FUN_00d86bc0(int apTarget, int aiValue)
 }
 
 // @f3 0x004b2630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObject::IsOcclusionMarker
 extern hkClassMember::Type DAT_01071650, DAT_01071654, DAT_01071658;
 bool __fastcall FUN_00d868b0(hkClassMember::Type t) {
     if (t && ((unsigned char*)t)[4] == 0x20 &&

@@ -131,6 +131,7 @@ void __cdecl FUN_0093d030(void* object)
 }   // namespace f3m_0093d030
 
 // @f3 0x0092c520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkOrientHingedBodyAction::GetViewerStrings
 extern int DAT_010f33e8;
 namespace f3m_0092c520 {
 
@@ -376,6 +377,7 @@ void __cdecl FUN_00932ce0(void* oldObject, void* newObject)
 }   // namespace f3m_00932ce0
 
 // @f3 0x00928050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::addEntityBP
 namespace f3m_00928050 {
 typedef void* (__stdcall* TlsGetValue2352)(unsigned long slot);
 extern TlsGetValue2352 DAT_00d9b080;
@@ -737,6 +739,7 @@ unsigned char* Trn::FUN_00924fe0(unsigned char* out, const Trn* other, float eps
 }   // namespace f3m_00924fe0
 
 // @f3 0x009258b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBodyT::GetCenterOfMassInWorld
 namespace f3m_009258b0 {
 struct __declspec(align(16)) V4_9258b0 {
     float x, y, z, w;
@@ -1294,6 +1297,7 @@ void Tracker::FUN_0092dd80(const Vec4* v)
 }   // namespace f3m_0092dd80
 
 // @f3 0x00925e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBodyT::CreateDisplayGeometry
 namespace f3m_00925e70 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
@@ -1533,6 +1537,7 @@ void Owner::FUN_00925e70(ArgObj* arg)
 }   // namespace f3m_00925e70
 
 // @f3 0x00921660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::surfaceDistance
 extern double DAT_00dc0ac8;
 extern double DAT_00dc2d10;
 namespace f3m_00921660 {
@@ -1789,6 +1794,7 @@ void Cls::FUN_00925cd0(V4& out, V4& in)
 }   // namespace f3m_00925cd0
 
 // @f3 0x00927010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::replaceMotionObject
 namespace f3m_00927010 {
 namespace n927010 {
 struct Pool1884 { void* FUN_008f6d30(unsigned int,int); };
@@ -2539,6 +2545,7 @@ e0:
 }   // namespace f3m_00927010
 
 // @f3 0x00925300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgentMachine_processTransformedShapes
 namespace f3m_00925300 {
 namespace N925300 {
 
@@ -3459,6 +3466,7 @@ void hkQuaternion::FUN_00924760(const hkVector4& axis)
 }   // namespace f3m_00924760
 
 // @f3 0x00921e40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBSHeightFieldShape::collideSpheres
 namespace f3m_00921e40 {
 
 
@@ -3885,6 +3893,7 @@ void __cdecl FUN_00937e00(void* oldObject, void* newObject)
 }   // namespace f3m_00937e00
 
 // @f3 0x00920730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::checkSupportDeprecated
 #include <math.h>
 extern unsigned long DAT_0116913c;
 extern unsigned long DAT_010f3170;
@@ -4742,6 +4751,7 @@ void FUN_00939770(const hkVariant& oldObj, const hkVariant& newObj, hkObjectUpda
 }   // namespace f3m_00939770
 
 // @f3 0x00928190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::addPhantomBP
 namespace f3m_00928190 {
 namespace f3m_00928190 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long) throw();

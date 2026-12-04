@@ -819,6 +819,7 @@ extern "C" MbcInfo* __cdecl FUN_00c0ce55(void)
 }   // namespace f3m_00c0ce55
 
 // @f3 0x00c0c0f3 (community match, verified in this file)
+// Proposed name (inferred, high confidence): __initptd
 namespace f3m_00c0c0f3 {
 namespace f3m_00c0c0f3 {
 struct MbcInfo { long refcount; };

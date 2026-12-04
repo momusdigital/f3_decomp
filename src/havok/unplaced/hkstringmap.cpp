@@ -272,6 +272,7 @@ struct FUN_00d87790
 };
 
 // @f3 0x009b1110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);
 extern DWORD DAT_010f3170;
@@ -426,6 +427,7 @@ class FUN_00d874d0_s
 
 // Grows the primitive element array to iNewCap, re-inserts existing pairs via FUN_00d874d0, and releases the old block.
 // @f3 0x009b1190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::insert
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 extern "C" void* FUN_00923500(void*, int, unsigned int);

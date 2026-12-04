@@ -1258,6 +1258,7 @@ return true;
 }
 return false;}
 // @f3 0x00a34e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGskBaseAgent::staticGetClosestPoints
 struct CollisionInputLayout { void* dispatcher; float tolerance; };
 extern unsigned long DAT_0116913c;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);

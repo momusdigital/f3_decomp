@@ -90,6 +90,7 @@ void FUN_009d29b0(const Body_x& a,const Body_x& b,const Input_x* volatile input,
 }   // namespace f3m_009d29b0
 
 // @f3 0x009d1840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeCollectionAgent::staticLinearCast
 #include <intrin.h>
 extern unsigned DAT_0116913c;
 namespace f3m_009d1840 {
@@ -917,6 +918,7 @@ void FUN_009c5c30(S009c5c30_A* a, S009c5c30_B* b, unsigned int unk10, S009c5c30_
 }
 
 // @f3 0x009ca130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBoxBoxAgent3::process
 #include <intrin.h>
 namespace f3m_009ca130 {
 // 0x009ca130: hkBoxBoxAgent3::process(const hkpAgent3ProcessInput& input, hkpAgentEntry* entry, hkpAgentData*
@@ -1214,6 +1216,7 @@ void* __cdecl FUN_009ca130(const f3m_009ca130::hkpAgent3ProcessInput& input, f3m
 }   // namespace f3m_009ca130
 
 // @f3 0x009ca610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxBoxAgent::processCollision
 #include <intrin.h>
 namespace f3m_009ca610 {
 // 0x009ca610: hkpBoxBoxAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
@@ -1931,6 +1934,7 @@ void S009c4bb0_caller()
 }   // namespace f3m_009c4bb0
 
 // @f3 0x009d5360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageExtendedMeshShape::addTrianglesSubpart
 // 0x009d5360: hkpStorageExtendedMeshShape::addTrianglesSubpart(const hkpExtendedMeshShape::TrianglesSubpart& partIn) of
 // Havok 5.5.0 (hkpCollide, hkpStorageExtendedMeshShape.cpp; compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-): adds a
 // triangles subpart whose data the shape stores itself. It appends a fresh subpart, creates a MeshSubpartStorage,

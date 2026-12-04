@@ -111,6 +111,7 @@ struct FNVNiD3DPassStandIn
 
 // Calls FUN_00be0f10, then if bit 0 of flags is set calls FUN_00aa1460 on this with size 0x6c, and returns this.
 // @fnv 0x00be2290
+// Proposed name (inferred, high confidence): MagicShaderHitEffect::`scalar deleting destructor'
 void* __thiscall FNVNiD3DPassStandIn::FUN_00be2290(unsigned int flags)
 {
     FUN_00be0f10();

@@ -178,6 +178,7 @@ Holder::Holder() : tail(0) {  }
 }   // namespace f3m_005c31a0
 
 // @f3 0x005c6320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshPOVSearch::GetNodeConnections
 namespace f3m_005c6320 {
 
 

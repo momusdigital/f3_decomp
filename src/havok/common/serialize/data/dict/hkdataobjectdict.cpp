@@ -7996,6 +7996,7 @@ class ClassADA0
 
 // Searches the class hierarchy for a member by name and returns its computed index, or -1 if not found.
 // @f3 0x006f8e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDataClassDict::getMemberIndexByName
 struct Node_006f8e30 { int unk00, unk04, unk08, unk0c, unk10, unk14; Node_006f8e30* parent; };
 struct Holder_006f8e30 {
     virtual void h000();

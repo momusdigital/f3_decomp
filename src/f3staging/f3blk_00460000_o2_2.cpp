@@ -142,6 +142,7 @@ BGSPrimitiveBox::BGSPrimitiveBox()
 }   // namespace f3m_0046dbe0
 
 // @f3 0x0046c8c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPrimitivePlane::Build
 #include <windows.h>
 extern char* g_nullStringHandleAL;
 namespace f3m_0046c8c0 {
@@ -396,6 +397,7 @@ Obj46c770::Obj46c770() : unk14(0.0f)
 }   // namespace f3m_0046c770
 
 // @f3 0x00470960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BipedAnim::GetSkinBipedObject
 #include <string.h>
 extern const char* DAT_00f4c434[5];
 extern const char DAT_00dbfbfc[];
@@ -2476,6 +2478,7 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
 }   // namespace f3m_00462020
 
 // @f3 0x0046df60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPrimitiveSphere::Build
 namespace f3m_0046df60 {
 // ---------------------------------------------------------------------------
 // stand-ins for the unnamed code and data this function uses

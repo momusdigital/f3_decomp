@@ -156,6 +156,7 @@ struct FUN_00a8af40_cls
 };
 
 // @f3 0x00855d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPalette::IsEqual
 #include <string.h>
 struct Base529 {unsigned char FUN_008258d0(void*);};
 unsigned char FUN_00a8af40_cls::Equals(FUN_00a8af40_cls* other) {

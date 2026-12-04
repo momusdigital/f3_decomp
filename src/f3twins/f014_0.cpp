@@ -85,6 +85,7 @@ void* C_004272e0::FUN_004272e0(unsigned char f)
 }
 
 struct C_0045c190 { void* vt; void* FUN_0045c190(unsigned char f); };
+// Proposed name (inferred, high confidence): AnimSequenceBase::`scalar deleting destructor'
 void* C_0045c190::FUN_0045c190(unsigned char f)
 {
     vt = &DAT_00dbdfe0;
@@ -109,6 +110,7 @@ void* C_0049e980::FUN_0049e980(unsigned char f)
 }
 
 struct C_004a1770 { void* vt; void* FUN_004a1770(unsigned char f); };
+// Proposed name (inferred, high confidence): TESRegionGrassObject::`scalar deleting destructor'
 void* C_004a1770::FUN_004a1770(unsigned char f)
 {
     vt = &DAT_00dc3aa4;
@@ -117,6 +119,7 @@ void* C_004a1770::FUN_004a1770(unsigned char f)
 }
 
 struct C_004c10f0 { void* vt; void* FUN_004c10f0(unsigned char f); };
+// Proposed name (inferred, high confidence): LockFreeMap<unsigned int,NiPointer<ExteriorCellLoaderTask> >::LockFreeMapIterator::`scalar deleting destructor'
 void* C_004c10f0::FUN_004c10f0(unsigned char f)
 {
     vt = &DAT_00dcb9fc;
@@ -125,6 +128,7 @@ void* C_004c10f0::FUN_004c10f0(unsigned char f)
 }
 
 struct C_004c8eb0 { void* vt; void* FUN_004c8eb0(unsigned char f); };
+// Proposed name (inferred, high confidence): hkBaseObject::`scalar deleting destructor'
 void* C_004c8eb0::FUN_004c8eb0(unsigned char f)
 {
     vt = &DAT_00dcc494;
@@ -157,6 +161,7 @@ void* C_0056a2f0::FUN_0056a2f0(unsigned char f)
 }
 
 struct C_0056ac60 { void* vt; void* FUN_0056ac60(unsigned char f); };
+// Proposed name (inferred, high confidence): hkpIslandActivationListener::`scalar deleting destructor'
 void* C_0056ac60::FUN_0056ac60(unsigned char f)
 {
     vt = &DAT_00de7138;
@@ -173,6 +178,7 @@ void* C_0056f830::FUN_0056f830(unsigned char f)
 }
 
 struct C_00570bf0 { void* vt; void* FUN_00570bf0(unsigned char f); };
+// Proposed name (inferred, high confidence): hkpPhantomListener::`scalar deleting destructor'
 void* C_00570bf0::FUN_00570bf0(unsigned char f)
 {
     vt = &DAT_00de7434;
@@ -181,6 +187,7 @@ void* C_00570bf0::FUN_00570bf0(unsigned char f)
 }
 
 struct C_00570dc0 { void* vt; void* FUN_00570dc0(unsigned char f); };
+// Proposed name (inferred, high confidence): BSListBase<TriggerEntry::TriggerEvent *>::`scalar deleting destructor'
 void* C_00570dc0::FUN_00570dc0(unsigned char f)
 {
     vt = &DAT_00de7458;
@@ -189,6 +196,7 @@ void* C_00570dc0::FUN_00570dc0(unsigned char f)
 }
 
 struct C_0058a1e0 { void* vt; void* FUN_0058a1e0(unsigned char f); };
+// Proposed name (inferred, high confidence): BSFaceGenKeyframe::`scalar deleting destructor'
 void* C_0058a1e0::FUN_0058a1e0(unsigned char f)
 {
     vt = &DAT_00dfbb8c;
@@ -197,6 +205,7 @@ void* C_0058a1e0::FUN_0058a1e0(unsigned char f)
 }
 
 struct C_00597010 { void* vt; void* FUN_00597010(unsigned char f); };
+// Proposed name (inferred, high confidence): BSFaceGenMorph::`scalar deleting destructor'
 void* C_00597010::FUN_00597010(unsigned char f)
 {
     vt = &DAT_00dfc2f8;
@@ -205,6 +214,7 @@ void* C_00597010::FUN_00597010(unsigned char f)
 }
 
 struct C_005aafd0 { void* vt; void* FUN_005aafd0(unsigned char f); };
+// Proposed name (inferred, high confidence): TESPackageData::`scalar deleting destructor'
 void* C_005aafd0::FUN_005aafd0(unsigned char f)
 {
     vt = &DAT_00dfe930;
@@ -221,6 +231,7 @@ void* C_005ab1f0::FUN_005ab1f0(unsigned char f)
 }
 
 struct C_005af650 { void* vt; void* FUN_005af650(unsigned char f); };
+// Proposed name (inferred, high confidence): BSListBase<BSTempEffectDebris *>::`scalar deleting destructor'
 void* C_005af650::FUN_005af650(unsigned char f)
 {
     vt = &DAT_00dff7a0;
@@ -229,6 +240,7 @@ void* C_005af650::FUN_005af650(unsigned char f)
 }
 
 struct C_005e2f90 { void* vt; void* FUN_005e2f90(unsigned char f); };
+// Proposed name (inferred, high confidence): BSTasklet::`scalar deleting destructor'
 void* C_005e2f90::FUN_005e2f90(unsigned char f)
 {
     vt = &DAT_00e01b54;
@@ -253,6 +265,7 @@ void* C_005e31a0::FUN_005e31a0(unsigned char f)
 }
 
 struct C_005e9c30 { void* vt; void* FUN_005e9c30(unsigned char f); };
+// Proposed name (inferred, high confidence): BSTaskletData::`scalar deleting destructor'
 void* C_005e9c30::FUN_005e9c30(unsigned char f)
 {
     vt = &DAT_00e01e28;
@@ -325,6 +338,7 @@ void* C_006e4ec0::FUN_006e4ec0(unsigned char f)
 }
 
 struct C_006ef230 { void* vt; void* FUN_006ef230(unsigned char f); };
+// Proposed name (inferred, high confidence): IMemoryManagerFile::`scalar deleting destructor'
 void* C_006ef230::FUN_006ef230(unsigned char f)
 {
     vt = &DAT_00e12120;
@@ -333,6 +347,7 @@ void* C_006ef230::FUN_006ef230(unsigned char f)
 }
 
 struct C_006f09d0 { void* vt; void* FUN_006f09d0(unsigned char f); };
+// Proposed name (inferred, high confidence): SeenData::`scalar deleting destructor'
 void* C_006f09d0::FUN_006f09d0(unsigned char f)
 {
     vt = &DAT_00e12534;
@@ -533,6 +548,7 @@ void* C_0089fcb0::FUN_0089fcb0(unsigned char f)
 }
 
 struct C_008d33b0 { void* vt; void* FUN_008d33b0(unsigned char f); };
+// Proposed name (inferred, high confidence): hkpCollidableCollidableFilter::`scalar deleting destructor'
 void* C_008d33b0::FUN_008d33b0(unsigned char f)
 {
     vt = &DAT_00e32018;
@@ -541,6 +557,7 @@ void* C_008d33b0::FUN_008d33b0(unsigned char f)
 }
 
 struct C_008d33e0 { void* vt; void* FUN_008d33e0(unsigned char f); };
+// Proposed name (inferred, high confidence): hkpRayCollidableFilter::`scalar deleting destructor'
 void* C_008d33e0::FUN_008d33e0(unsigned char f)
 {
     vt = &DAT_00e32024;
@@ -549,6 +566,7 @@ void* C_008d33e0::FUN_008d33e0(unsigned char f)
 }
 
 struct C_008d3410 { void* vt; void* FUN_008d3410(unsigned char f); };
+// Proposed name (inferred, high confidence): hkpShapeCollectionFilter::`scalar deleting destructor'
 void* C_008d3410::FUN_008d3410(unsigned char f)
 {
     vt = &DAT_00e32030;
@@ -557,6 +575,7 @@ void* C_008d3410::FUN_008d3410(unsigned char f)
 }
 
 struct C_008d3440 { void* vt; void* FUN_008d3440(unsigned char f); };
+// Proposed name (inferred, high confidence): hkpRayShapeCollectionFilter::`scalar deleting destructor'
 void* C_008d3440::FUN_008d3440(unsigned char f)
 {
     vt = &DAT_00e32044;
@@ -565,6 +584,7 @@ void* C_008d3440::FUN_008d3440(unsigned char f)
 }
 
 struct C_008d3470 { void* vt; void* FUN_008d3470(unsigned char f); };
+// Proposed name (inferred, high confidence): hkpBroadPhaseCastCollector::`scalar deleting destructor'
 void* C_008d3470::FUN_008d3470(unsigned char f)
 {
     vt = &DAT_00e32050;
@@ -597,6 +617,7 @@ void* C_008dba20::FUN_008dba20(unsigned char f)
 }
 
 struct C_0090efd0 { void* vt; void* FUN_0090efd0(unsigned char f); };
+// Proposed name (inferred, high confidence): hkpShapeContainer::`scalar deleting destructor'
 void* C_0090efd0::FUN_0090efd0(unsigned char f)
 {
     vt = &DAT_00e35eec;
@@ -613,6 +634,7 @@ void* C_00917210::FUN_00917210(unsigned char f)
 }
 
 struct C_00942920 { void* vt; void* FUN_00942920(unsigned char f); };
+// Proposed name (inferred, high confidence): hkpPhantomOverlapListener::`scalar deleting destructor'
 void* C_00942920::FUN_00942920(unsigned char f)
 {
     vt = &DAT_00e7a1a0;

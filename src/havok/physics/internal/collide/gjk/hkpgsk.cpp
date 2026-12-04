@@ -3056,6 +3056,7 @@ class S00daac40_FUN_00daac40_cls
 
 // Records a GJK ray-cast profile tick, runs FUN_00da9b30 with an identity matrix, and sets out true when hit and local.m_v08.z is non-zero.
 // @f3 0x00a32c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGsk::castRay
 struct F3MirrorTarget
 {
     void FUN_00a30fb0(bool* hit, int p2, int zero, S00daac40_Mat3* m, int p3, S00daac40_RayParams* p);

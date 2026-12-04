@@ -376,6 +376,7 @@ void Box::FUN_00a9fa20(Plane* planes) const {
 }   // namespace f3m_00a9fa20
 
 // @f3 0x00a908d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintUtils::getConstraintPivots
 namespace f3m_00a908d0 {
 namespace wa908d0 {
 struct hkError {
@@ -439,6 +440,7 @@ int __cdecl FUN_00a908d0(wa908d0::ConstraintInstance* inst, wa908d0::Vec4* pivot
 }   // namespace f3m_00a908d0
 
 // @f3 0x00a82c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkXmlObjectReader::ReadBase64
 extern const unsigned char DAT_00e88470[128];
 namespace f3m_00a82c50 {
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);

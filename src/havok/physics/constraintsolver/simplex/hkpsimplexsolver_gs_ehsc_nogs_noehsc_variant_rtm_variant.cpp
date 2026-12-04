@@ -151,6 +151,7 @@ static __declspec(noinline) void FUN_00d23f50(SolverMotionState& info)
 }
 
 // @f3 0x009a5ae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSimplexSolverSolve
 #include <xmmintrin.h>
 namespace ScalarMotionDetail {
 

@@ -3581,6 +3581,7 @@ struct VecArg
     }
 };
 // @f3 0x009cb440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPredGskCylinderAgent3::process
 extern unsigned long DAT_010f3170;
 extern unsigned long DAT_0116913c;
 extern const double FUN_00e7f380;

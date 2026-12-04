@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0061e7d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::PlayMenuSound
 namespace f3m_0061e7d0 {
 struct QSnd {
     int id;

@@ -347,6 +347,7 @@ struct SpawnedObject
 
 // Allocates a 0x64-byte SpawnedObject, runs InitBase, sets its vtable and initializes its fields, returning the object or null on allocation failure.
 // @f3 0x008c5220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPathController::CreateObject
 extern "C" void _ReadWriteBarrier(void);
 
 SpawnedObject* __cdecl FUN_00a4b270() throw()

@@ -307,6 +307,7 @@ struct VisualDebugger523 : DebuggerReference523
     void FUN_00cd0ec0(float timeStep);
 };
 // @f3 0x00953150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkVisualDebugger::step
 namespace Task1679 {
 TickCount FUN_009ee520();TickCount FUN_009ee530();double FUN_009ee500(TickCount,TickCount);
 extern DebugReport* DAT_010f3364;

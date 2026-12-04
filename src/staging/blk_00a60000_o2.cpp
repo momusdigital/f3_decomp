@@ -3347,6 +3347,7 @@ extern FUN_0040fbf0_Class DAT_011f4480;
 extern int DAT_011f4484;
 
 // @f3 0x00829820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTexturePalette::RemoveAll
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* Destination, long Exchange, long Comperand);
 struct TexLockF3
 {
@@ -3906,6 +3907,7 @@ struct FUN_00a60160_cls : FUN_00a5fca0_cls
 extern "C" void __cdecl _delete(void* p, unsigned int size);
 // Calls FUN_00a5fca0, then if bit 0 of flags is set frees this with size 0x48, and returns this.
 // @fnv 0x00a60160
+// Proposed name (inferred, high confidence): NiSourceTexture::`scalar deleting destructor'
 void* FUN_00a60160_cls::DestroyIfFlagged(unsigned int flags)
 {
     FUN_00a5fca0();

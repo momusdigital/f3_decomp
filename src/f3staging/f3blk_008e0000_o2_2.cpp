@@ -394,6 +394,7 @@ void Controller::FUN_008e6210(const Transform48* input) {
 }   // namespace f3m_008e6210
 
 // @f3 0x008fe050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkTransformShape::Init
 namespace f3m_008fe050 {
 
 
@@ -608,6 +609,7 @@ void TargetHolder::FUN_008fe050(SourceObject* source)
 }   // namespace f3m_008fe050
 
 // @f3 0x008f3ae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkBlendCollisionObject::hktoNiTransform
 namespace f3m_008f3ae0 {
 
 namespace BlendTransformDetail {
@@ -1334,6 +1336,7 @@ bool R8e3570::Controller::FUN_008e3570(EffectOutput* pkOutput, EffectRequest* pk
 }   // namespace f3m_008e3570
 
 // @f3 0x008ffac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::ApplyHardKeyframe
 namespace f3m_008ffac0 {
 // 0x008ffac0 (1944 bytes), __thiscall, 2 stack arguments. Offline MATCH under /MT,/O2,/GS,/EHsc,/Gy (pack lists /Od: flag proof).
 // Lineage: best_agent.cpp (this account, 4 off) plus one statement and one helper; that chain is a rewrite of stored draft

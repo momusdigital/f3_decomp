@@ -23,6 +23,7 @@ struct FUN_00eea750_shell
 
 // Calls ReleaseStrings, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00eea750
+// Proposed name (inferred, high confidence): NiMaterialResource::`scalar deleting destructor'
 void* FUN_00eea750_shell::Destroy(unsigned int flags)
 {
     ReleaseStrings();

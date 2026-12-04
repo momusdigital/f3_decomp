@@ -516,6 +516,7 @@ struct QQ
 };
 // Multiplies this quaternion by q using the Hamilton product and returns the resulting quaternion.
 // @f3 0x00836e40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiQuaternion::operator*
 QQ QQ::FUN_00a2bcf0(const QQ& q) const
 {
     QQ r;

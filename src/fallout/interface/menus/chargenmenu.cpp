@@ -83,6 +83,7 @@ struct PC7d
 };
 extern PC7d* g_thePlayer;
 // @f3 0x00635990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CharGenMenu::TagSkillsFunc
 extern int DAT_01075fdc;
 extern int DAT_01075f70;
 void __cdecl FUN_00754530(Tile* tile, ActorValue::Index index)

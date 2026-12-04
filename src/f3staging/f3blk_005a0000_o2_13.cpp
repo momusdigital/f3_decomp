@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x005a9b40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESPackage::CreatePackage
 namespace f3m_005a9b40 {
 struct Heap5a9b40 { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* p); };
 namespace n5a9b40 { extern Heap5a9b40 DAT_01090a78; }

@@ -1497,6 +1497,7 @@ struct FUN_00a5a040_Class
 };
 
 // @f3 0x008268a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiAVObject::UpdateProperties
 __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 
 void FUN_00a5a040_Class::FUN_00a5a040()

@@ -80,6 +80,7 @@ GlobalObjX* FUN_00a50b70()
 void __fastcall FUN_00a57f80(void*);
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // @fnv 0x00a50b80
+// Proposed name (inferred, high confidence): BSFaceGenImage::`scalar deleting destructor'
 void* __fastcall FUN_00a50b80(void* self, int, unsigned int flags)
 {
     FUN_00a57f80(self);

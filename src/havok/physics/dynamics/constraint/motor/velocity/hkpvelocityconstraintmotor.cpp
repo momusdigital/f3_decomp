@@ -87,6 +87,7 @@ class hkpVelocityConstraintMotor_d861 : public hkpLimitedForceConstraintMotor_d8
 
 // Allocates a chunk from the thread memory holder and constructs a copy of this hkpVelocityConstraintMotor_d861 in it.
 // @f3 0x00a09700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpVelocityConstraintMotor::clone
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

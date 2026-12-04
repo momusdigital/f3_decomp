@@ -506,6 +506,7 @@ struct FUN_00a4da20_cls : FUN_00a6d220
 
 // Default constructor for a class that embeds a Map_a4d, which initialises its hash table with the default size.
 // @f3 0x006cb0f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructFormsMap::BGSReconstructFormsMap
 extern char DAT_00e0e018;
 extern char DAT_00e0e1c0;
 

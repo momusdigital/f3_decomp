@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006d1c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGlobalData::SaveGlobalData
 namespace f3m_006d1c50 {
 namespace task1849 {
 struct Buffer;

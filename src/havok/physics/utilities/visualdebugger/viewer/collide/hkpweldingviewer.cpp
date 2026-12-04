@@ -248,6 +248,7 @@ class FUN_00d62720 : public D62720Base, public D62720Listener
 
 // Destructor that unregisters this listener from every island in the world, if a world is set.
 // @f3 0x009f6040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintViewer::~hkpConstraintViewer
 #include <windows.h>
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern DWORD DAT_010f3170;

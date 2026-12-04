@@ -447,6 +447,7 @@ inline void V4::FUN_00c74b70(const V4* left, const V4* right)
 }
 
 // @f3 0x00a910d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintChainUtil::buildPoweredChain
 extern const char str_00e88ca0[],str_00e88c10[],str_00e88bd8[],str_00e88c70[];
 extern Reporter* DAT_010f3364;
 typedef void* (__stdcall *TLSF3)(unsigned long);
@@ -1042,6 +1043,7 @@ struct S5ba30_EntityInfo
 }
 
 // @f3 0x00a91730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintChainUtil::findConstraintLinkBetweenEntities
 // Exact match under the supplied /MT /O2 /GS- /EHs-c- /Gy flags.
 extern const char str_00e88cdc[];
 template <typename K, typename V> struct OldPointerMap

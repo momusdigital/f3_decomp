@@ -32,6 +32,7 @@ struct FUN_00e4e400_class {
 };
 
 // @f3 0x00424f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSStream::BSStream
 struct A8AE50Stream
 {
     virtual void unk00();
@@ -1250,6 +1251,7 @@ struct FUN_00e53180_cls {
 };
 
 // @f3 0x005686c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AssignMatrix
 FUN_00e53180_cls::FUN_00e53180_cls(const float* pSrc)
 {
     m_00 = pSrc[0];
@@ -1294,6 +1296,7 @@ struct FUN_00e531d0_cls {
 
 // Subtracts the four floats pointed to by pOther from m_00..m_0c and returns this.
 // @f3 0x00432ba0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiPoint3::operator-=
 FUN_00e531d0_cls* FUN_00e531d0_cls::FUN_00e531d0(const float* other) {
     m_00 -= other[0];
     m_04 -= other[1];
@@ -3826,6 +3829,7 @@ struct FUN_00e48400 {
     FUN_00e48400(const SourceData* source);
 };
 // @fnv 0x00e48400
+// Proposed name (inferred, high confidence): hkpCallbackConstraintMotor::hkpCallbackConstraintMotor
 FUN_00e48400::FUN_00e48400(const SourceData* source) {
     m_ppVirtualMethodTable = &DAT_010cb76c;
     m_flags = 1;
@@ -4509,6 +4513,7 @@ struct LoadedObject {
 };
 // Calls FUN_00e46f20, sets vtable to DAT_010ec004, sets type to 4 when flag.finishing is true, and returns this.
 // @f3 0x00bce490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSWin32TaskletData::~BSWin32TaskletData
 namespace f3m_00bce490 {
 namespace f3m_00bce490 {
 struct Holder00bce490 {

@@ -30,6 +30,7 @@ struct Owner
 };
 // Calls v2(value) on the VtableObject at this+0x40 when mode is true, otherwise calls v1(value).
 // @f3 0x005512f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESFaction::SetFactionFlag
 void Owner::FUN_00d87c20(int value, bool mode)
 {
     if (mode)

@@ -23,6 +23,7 @@ void __cdecl RegisterSnapshotCommands();
 void __cdecl RegisterWeldingViewer();
 
 // @f3 0x009542b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhysicsContext::registerAllPhysicsProcesses
 void __cdecl FUN_00d6ad40();
 void __cdecl FUN_009f7490();
 void __cdecl FUN_009f6a60();
@@ -1068,6 +1069,7 @@ class CD2260World : public CD2260Primary, public CD2260Interface
 
 // If object is in the array, removes this as its owner, notifies listeners via objectRemovedCallback, calls removeInternal and removes it from the array.
 // @f3 0x00954710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhysicsContext::removeWorld
 class WorldView954 : public CD2260Primary, public CD2260Interface
 {
   public:
@@ -1348,6 +1350,7 @@ struct FUN_00cd2530_cls
 
 // If value is not already in m_items, appends it, notifies each sink via vfunc04 and calls RegisterWithRegistry.
 // @f3 0x00954790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhysicsContext::addWorld
 struct RCls
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
@@ -1582,6 +1585,7 @@ struct FUN_00cd25d0 : hkReferencedObject,
 
 // Constructs the object; the base classes and member arrays are initialized by their own constructors.
 // @f3 0x00954890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhysicsContext::hkpPhysicsContext
 FUN_00cd25d0::FUN_00cd25d0() : m_84(m_84)
 {}
 

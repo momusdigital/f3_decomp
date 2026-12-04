@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006337c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BarterMenu::DoGamepad
 namespace f3m_006337c0 {
 namespace task1521 {
 extern bool __cdecl FUN_0061c490(int);

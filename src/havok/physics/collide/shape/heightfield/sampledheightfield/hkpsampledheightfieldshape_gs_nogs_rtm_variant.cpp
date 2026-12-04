@@ -833,6 +833,7 @@ triangleIndexOut=0;
 }
 }
 // @f3 0x009a6260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSampledHeightFieldShape::castRayInternal
 // Diagnostic reconstruction of the heightfield ray cast at 0x009a6260 (audit variant 2: pack-native integer/vector member reads, SDK direct-member lane access in operator=, setAll3, add4, mul4(scalar); dead declarations removed; SDK term order in the height helper; twin parentheses).
 // The walk retains the control-flow jumps from the SDK debug records and the New Vegas twin.
 extern "C" double __cdecl sqrt(double);

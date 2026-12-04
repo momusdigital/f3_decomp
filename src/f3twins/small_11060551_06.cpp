@@ -102,6 +102,7 @@ void __fastcall FUN_00aa2220(void*);
 void __fastcall FUN_00b54360(void*);
 
 struct C_00602270 { void* FUN_00602270(unsigned char f); };
+// Proposed name (inferred, high confidence): PathingRequestCover::`scalar deleting destructor'
 void* C_00602270::FUN_00602270(unsigned char f)
 {
     FUN_00600ff0(this);
@@ -110,6 +111,7 @@ void* C_00602270::FUN_00602270(unsigned char f)
 }
 
 struct C_00aa2530 { void* FUN_00aa2530(unsigned char f); };
+// Proposed name (inferred, high confidence): BSMultiBoundRoom::`scalar deleting destructor'
 void* C_00aa2530::FUN_00aa2530(unsigned char f)
 {
     FUN_00aa2220(this);
