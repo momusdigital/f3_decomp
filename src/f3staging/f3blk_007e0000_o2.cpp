@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x007f2f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpectatorPackage::Update
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
 class WatchRef
@@ -1680,6 +1681,7 @@ void Package::FUN_007eb1b0()
 }
 
 // @f3 0x007f0c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SearchPackage::CalculateLocationToExamine
 namespace PathPointSelection {
 
 struct Point {
@@ -3701,6 +3703,7 @@ void Package::FUN_007f34e0(LoadBuffer* buffer) {
 }   // namespace f3m_007f34e0
 
 // @f3 0x007fb000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MoviePlayer::CalculateScale
 namespace f3m_007fb000 {
 struct RatioSource0811
 {
@@ -5498,6 +5501,7 @@ void FUN_007ee1a0_c::FUN_007ee1a0(n7ee1a0::Stream* s)
 }   // namespace f3m_007ee1a0
 
 // @f3 0x007fb0d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MoviePlayer::CalculateYOffset
 namespace f3m_007fb0d0 {
 struct Centering907 {
     virtual void v00();
@@ -7073,6 +7077,7 @@ void C7ef780::FUN_007ef780(void* ref)
 }   // namespace f3m_007ef780
 
 // @f3 0x007f1830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpectatorPackage::ComputeCenterPoint
 #include <math.h>
 struct BoundPoint {
  float x,y,z;
@@ -9250,6 +9255,7 @@ FUN_007f15d0::~FUN_007f15d0()
 }   // namespace f3m_007f15d0
 
 // @f3 0x007f2470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpectatorPackage::LookAtCombatants
 namespace f3m_007f2470 {
 // FUN_007f2470 @ 0x007f2470
 
@@ -11244,6 +11250,7 @@ void OwnerEE::FUN_007ee9f0(BufferEE* b) {
 }   // namespace f3m_007ee9f0
 
 // @f3 0x007fa0a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): DrawTexturedQuad
 namespace task1641 {
 struct EC0280Vertex
 {
@@ -12300,6 +12307,7 @@ void Mtx::FUN_007e1110(float angle)
 }   // namespace f3m_007e1110
 
 // @f3 0x007ee300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PatrolActorPackageData::SetCurrentReference
 namespace f3m_007ee300 {
 struct WatchSub40
 {
@@ -19229,6 +19237,7 @@ void Handler::FUN_007e41e0(Request* apRequest)
 }   // namespace f3m_007e41e0
 
 // @f3 0x007fb230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MoviePlayer::Play
 namespace n7fb230 {
 struct TlsBlock { char unk000[0x298]; int allocTag; };
 extern __declspec(thread) TlsBlock g_tls;
@@ -32396,6 +32405,7 @@ bool Handler::FUN_007e2090(unsigned int auiFlags)
 }   // namespace f3m_007e2090
 
 // @f3 0x007fa450 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Blit_RAD_3D_image
 #include <d3d9.h>
 namespace f3m_007fa450 {
 

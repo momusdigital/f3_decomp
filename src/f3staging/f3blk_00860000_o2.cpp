@@ -4625,6 +4625,7 @@ void* Reservation::FUN_0086d4c0(unsigned int reserveSize, unsigned int commitSiz
 }   // namespace f3m_0086d4c0
 
 // @f3 0x0086ccf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSReadWriteLock::TryLockForRead
 namespace f3m_0086ccf0 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dst, long xchg, long cmp);
@@ -4849,6 +4850,7 @@ Obj87e360::Obj87e360()
 }   // namespace f3m_0087e360
 
 // @f3 0x0086c640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScrapHeapManager::ExpandBuffer
 namespace f3m_0086c640 {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*,unsigned long,unsigned long,unsigned long);
 namespace Task0874 {
@@ -5840,6 +5842,7 @@ void ScrapHeap::FUN_0086c7b0(void* memory)
 }   // namespace f3m_0086c7b0
 
 // @f3 0x0086ce90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSThread::Initialize
 namespace f3m_0086ce90 {
 struct CriticalSection86ce90 { int unk00, unk04, unk08, unk0c, unk10, unk14; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection86ce90* section);
@@ -8131,6 +8134,7 @@ void* Heap::FUN_0086bae0(void* oldBlock, unsigned newSize)
 }   // namespace f3m_0086bae0
 
 // @f3 0x0086cc50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSReadWriteLock::LockForWrite
 namespace f3m_0086cc50 {
 namespace f3m_0086cc50 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();

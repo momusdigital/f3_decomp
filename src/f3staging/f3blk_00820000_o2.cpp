@@ -1149,6 +1149,7 @@ void __stdcall FUN_00827350(FUN_00827350_owner* apOwner, void* apList, void* apC
 }   // namespace f3m_00827350
 
 // @f3 0x00824170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiGlobalStringTable::InsertString
 namespace f3m_00824170 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

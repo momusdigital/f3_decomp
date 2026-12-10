@@ -177,6 +177,7 @@ FUN_008557a0::FUN_008557a0() { value = 0; }
 }   // namespace f3m_008557a0
 
 // @f3 0x0085e250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTriStripsDynamicData::CreateObject
 extern unsigned int FUN_00e2562c;
 namespace f3m_0085e250 {
 
@@ -217,6 +218,7 @@ void O848ed0::FUN_00848ed0(P848ed0* p) { FUN_00848700(p->f); FUN_0082d9f0(p); }
 }   // namespace f3m_00848ed0
 
 // @f3 0x0084be60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTriShapeDynamicData::CreateObject
 namespace f3m_0084be60 {
 void* __cdecl FUN_0089eb90(unsigned int n) throw();
 struct B84be60 { virtual ~B84be60(); virtual void v4(); int pad[21]; B84be60() throw(); };
