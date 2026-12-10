@@ -1290,6 +1290,7 @@ void EffectManager::FUN_00b19570() {
 }   // namespace f3m_00b19570
 
 // @f3 0x00b104b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBatchRenderer::RenderNextRenderPass
 extern bool DAT_0116f211;
 extern int DAT_01175aac, DAT_01175a70, DAT_01175ab0;
 namespace f3m_00b104b0 {
@@ -1474,6 +1475,7 @@ bool BatchRenderer::FUN_00b104b0(unsigned& key, int& bucket, bool& kind, int fla
 }   // namespace f3m_00b104b0
 
 // @f3 0x00b0f700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBatchRenderer::RenderBatches
 namespace fo3_b0f700 {
 extern unsigned char DAT_0116f296;
 extern unsigned char DAT_0116f211;
@@ -1777,6 +1779,7 @@ void BatchRendererQ::FUN_00b0f700(unsigned int uiMinPass, unsigned int uiMaxPass
 }
 
 // @f3 0x00b0ee50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBatchRenderer::RenderPassImmediately_Skinned
 namespace fo3_b0ee50 {
 extern bool __cdecl FUN_00ae6910(unsigned int);
 extern bool DAT_01067ee4;
@@ -3669,6 +3672,7 @@ void Owner::FUN_00b0cf00(int index,unsigned affinity,void (__cdecl* task)(),cons
 }
 
 // @f3 0x00b0c890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceEffectNoise::Render
 extern float DAT_011756b4;
 extern float DAT_011756b8;
 extern float DAT_011756bc;
@@ -7048,6 +7052,7 @@ void ListB0F::FUN_00b0f580(void** parameter) {
 }   // namespace f3m_00b0f580
 
 // @f3 0x00b0fad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSBatchRenderer::GeometryGroup::Render
 namespace f3m_00b0fad0 {
 namespace ActionB0fad0 {
 struct State { void FUN_00ae8980(); };
@@ -7140,6 +7145,7 @@ FUN_00b0fa10::~FUN_00b0fa10(){if(target){delete target;target=0;}}
 }   // namespace f3m_00b0fa10
 
 // @f3 0x00b10420 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSBatchRenderer::PrepareNextRenderPass
 namespace f3m_00b10420 {
 namespace Query299 {
 struct Leaf {int unk00;char unk04,unk05,unk06,value;};struct Value {int unk00,unk04;Leaf* leaf;};struct Cell {int unk00;Value* value;int unk08,unk0c,unk10;};struct Row {Cell cells[5];int tail;};struct Map {void FUN_00bea7b0(void*,int*);};

@@ -4441,6 +4441,7 @@ class FUN_00bbc640 : public FUN_00be2200
 };
 
 // @fnv 0x00bbc640
+// Proposed name (inferred, high confidence): Lighting30Shader::Lighting30Shader
 FUN_00bbc640::FUN_00bbc640(NiD3DVertexDeclaration* apDecl, NiD3DVertexDeclaration* apSkinned,
                            NiD3DVertexDeclaration* apDeclVC, NiD3DVertexDeclaration* apSkinnedVC)
 {

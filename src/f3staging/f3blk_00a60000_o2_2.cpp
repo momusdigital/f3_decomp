@@ -345,6 +345,7 @@ void Shape740::FUN_00a740c0() {
 }   // namespace f3m_00a740c0
 
 // @f3 0x00a6f9f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpPoweredChainMapper::setTargetOrientation
 namespace f3m_00a6f9f0 {
 struct FUN_00a6f9f0_Object {
     int unk00;
@@ -617,6 +618,7 @@ void StandIn_a61170::FUN_00a61170() {
 }   // namespace f3m_00a61170
 
 // @f3 0x00a64790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDebugDisplayProcess::create
 #include <windows.h>
 extern "C" unsigned int DAT_010f3170;
 namespace f3m_00a64790 {
@@ -646,6 +648,7 @@ void* __cdecl FUN_00a64790(void)
 }   // namespace f3m_00a64790
 
 // @f3 0x00a76d80 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpConvexVerticesConnectivity::addFace
 namespace f3m_00a76d80 {
 template <class T>
 struct Arr00a76d80 {
@@ -687,6 +690,7 @@ void Writer00a76d80::FUN_00a76d80(const Entry00a76d80* entries, int count) {
 }   // namespace f3m_00a76d80
 
 // @f3 0x00a61800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::sendGeometryData
 namespace f3m_00a61800 {
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* cs);
@@ -814,6 +818,7 @@ void Setter6ba40::FUN_00a6ba40(float first, float second, int kind, const float*
 }   // namespace f3m_00a6ba40
 
 // @f3 0x00a692a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpUserConvexRadiusBuildercreate
 extern unsigned int DAT_010f3170;
 namespace f3m_00a692a0 {
 namespace f3m_00a692a0 {
@@ -1550,6 +1555,7 @@ void Owner::FUN_00a74650(const Vector4& a, const Vector4& b, Referenced* object)
 }   // namespace f3m_00a74650
 
 // @f3 0x00a6a7b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintDrawer::drawBodyFrames
 namespace f3m_00a6a7b0 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
@@ -2363,6 +2369,7 @@ void Shape::FUN_00a75dd0(float t, Vec4* out)
 }   // namespace f3m_00a75dd0
 
 // @f3 0x00a6ada0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDisplaySemiCircle::generatePoints
 namespace f3m_00a6ada0 {
 namespace c_00a6ada0 {
 
@@ -3368,6 +3375,7 @@ void hkpLinearParametricCurve::FUN_00a75860(hkReal t, hkVector4& tangent)
 }   // namespace f3m_00a75860
 
 // @f3 0x00a72450 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpPointToPlaneConstraintData::setInWorldSpace
 #include <math.h>
 namespace f3m_00a72450 {
 // Real flags /MT /O2 /GS /EHsc /Gy (listed /Od). 12 diff lines: inlined cross-product products load the other memory operand first (same pattern as 0x924ca0/0x924760).
@@ -4203,6 +4211,7 @@ void hkpPulleyDrawer::FUN_00a6d020(hkpConstraintInstance* constraint, hkDebugDis
 }   // namespace f3m_00a6d020
 
 // @f3 0x00a6d890 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpPointToPlaneDrawer::drawConstraint
 extern const double DAT_010b7e90;
 namespace f3m_00a6d890 {
 // 0x00a6d890: hkpPointToPlaneDrawer::drawConstraint(hkpConstraintInstance* constraint,
@@ -5362,6 +5371,7 @@ void PointToPathData::FUN_00a74b00(const QueryIn& in, QueryOut& out)
 }   // namespace f3m_00a74b00
 
 // @f3 0x00a61e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::displayTriangle
 namespace f3m_00a61e50 {
 
 struct Vec4 { float x, y, z, w; };
@@ -5700,6 +5710,7 @@ void DbgLineViewer::FUN_00a6dbd0(DbgLineInput* input, DbgLineDrawer* drawer, int
 }   // namespace f3m_00a6dbd0
 
 // @f3 0x00a6e460 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpStiffSpringDrawer::drawConstraint
 #include <math.h>
 namespace f3m_00a6e460 {
 unsigned int PackColorBigEndian(float r, float g, float b, float a);
@@ -5769,6 +5780,7 @@ void QThis::FUN_00a6e460(QArg* a, QDisplay* d, int tag)
 }   // namespace f3m_00a6e460
 
 // @f3 0x00a6f090 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpHingeDrawer::drawConstraint
 namespace f3m_00a6f090 {
 unsigned int __cdecl PackColorBigEndian(float r, float g, float b, float a);
 

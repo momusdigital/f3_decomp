@@ -66,6 +66,7 @@ unsigned int Owner874::FUN_0094efa0(int argument) {
 }   // namespace f3m_0094efa0
 
 // @f3 0x00944a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkPoseArray::BoneMatch
 #include <string.h>
 namespace f3m_00944a70 {
 
@@ -609,6 +610,7 @@ void Sub987::FUN_009543b0(Event987* event) {
 }   // namespace f3m_009543b0
 
 // @f3 0x009465d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMotorAction::CopyCinfo
 namespace f3m_009465d0 {
 struct Quat {
     float x, y, z, w;
@@ -659,6 +661,7 @@ void Constraint::FUN_009465d0(Info* pkInfo) {
 }
 
 // @f3 0x00952530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConvexListShape::CopyCinfo
 namespace f3m_00952530 {
 void __cdecl FUN_00901e90(void* arr, int capacity, int stride);
 
@@ -995,6 +998,7 @@ void FUN_00954ef0_owner::FUN_00954ef0(const int& a)
 }   // namespace f3m_00954ef0
 
 // @f3 0x009476b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAngularDashpotActionCinfo::hkAngularDashpotActionCinfo
 struct V4f { float x; float y; float z; float w; };
 
 extern V4f DAT_012683b0;
@@ -1315,6 +1319,7 @@ FUN_00943bb0::FUN_00943bb0(hkArrayChar* buffer, int flags)
 }   // namespace f3m_00943bb0
 
 // @f3 0x0095bac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaFootPlacementIkSolver::Setup::Setup
 struct Quad4 {
     unsigned int x;
     unsigned int y;
@@ -1794,6 +1799,7 @@ void Owner::FUN_00946a90(Args* a) {
 }   // namespace f3m_00946a90
 
 // @f3 0x0094f840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkExtendedMeshSubPart::SaveBinary
 namespace f3m_0094f840 {
 
 struct NiBinaryStream {
@@ -4353,6 +4359,7 @@ FUN_00941f40::FUN_00941f40() : a(0), b(1), c(4000000), d(true), e(0), f(0)
 }   // namespace f3m_00941f40
 
 // @f3 0x0094d4a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppBvTreeShape::getContainer
 namespace f3m_0094d4a0 {
 struct Tgt_0094d4a0 {
     virtual void t00();
@@ -4724,6 +4731,7 @@ int Owner303::FUN_00942700(){int limit=root->type>=3?6:1;if(count<limit){Slot303
 }   // namespace f3m_00942700
 
 // @f3 0x0094f130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkExtendedMeshShape::CopyCinfo
 namespace f3m_0094f130 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -5851,6 +5859,7 @@ void O_00954310::FUN_00954310(int a) { S_00954310* s = *(S_00954310**)((char*)th
 }   // namespace f3m_00954310
 
 // @f3 0x00954340 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpPhysicsContext::phantomAddedCallback
 extern char DAT_00e32744; extern char DAT_01169914;
 namespace f3m_00954340 {
 struct S_00954340 { void FUN_00953550(int a, void* p, void* q); };
@@ -11000,6 +11009,7 @@ void* FUN_009440c0(const char* name, void** out)
 }
 
 // @f3 0x00944860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMonitorStream::quit
 extern unsigned long DAT_010f3170;
 extern unsigned long DAT_0116913c;
 namespace f3m_00944860 {
@@ -13753,6 +13763,7 @@ FUN_00950180* Owner::FUN_00950300(unsigned int argument) {
 }
 
 // @f3 0x00957c00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkaSkeletonUtils::enforceSkeletonConstraintsLocalSpace
 namespace f3m_00957c00 {
 namespace n957c00 {
 struct V4 {
@@ -14466,6 +14477,7 @@ void CE340Obj::FUN_00950dc0(CE340Stream* stream)
 }   // namespace f3m_00950dc0
 
 // @f3 0x00955fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaPose::getModelSpaceAabb
 namespace f3m_00955fc0 {
 namespace f3m_00955fc0 {
 struct Vec4 {
@@ -14609,6 +14621,7 @@ FUN_00953c80::~FUN_00953c80() throw()
 }   // namespace f3m_00953c80
 
 // @f3 0x00959300 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkaSkeletonUtils::getDescendants
 extern unsigned long DAT_010f3170;
 namespace f3m_00959300 {
 namespace n959300 {
@@ -16654,6 +16667,7 @@ void bhkSaveOwner::FUN_00952ae0(SaveStreamFields* stream)
 }   // namespace f3m_00952ae0
 
 // @f3 0x009406e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkVersionUtil::updateBetweenVersions
 extern unsigned long DAT_010f3170;
 namespace f3m_009406e0 {
 namespace f3m_009406e0 {
@@ -18933,6 +18947,7 @@ void* C947c10::FUN_00947c10(n947c10::Obj* dst, int arg) throw() {
 }
 
 // @f3 0x009550e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaPose::calculateBoneModelSpace
 namespace f3m_009550e0 {
 // 0x009550e0: returns a bone's model space transform in a pose that keeps local and model space transforms with
 // dirty flags per bone (hkaPose::calculateBoneModelSpace in Havok terms). Going up from the bone, every ancestor whose
@@ -19411,6 +19426,7 @@ void hkaPose::FUN_00955d90()
 }   // namespace f3m_00955d90
 
 // @f3 0x00955370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaPose::syncLocalSpace
 namespace f3m_00955370 {
 // 0x00955370: brings every bone's local space transform up to date in a pose that keeps local and model space
 // transforms with dirty flags per bone (hkaPose::syncLocalSpace in Havok terms): a bone whose local transform is out
@@ -19918,6 +19934,7 @@ B Owner::FUN_0095bbe0(Shape* shape,const V& from,const V& to,V& point,V& normal)
 }   // namespace f3m_0095bbe0
 
 // @f3 0x00956b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaPose::accessBoneModelSpace
 namespace f3m_00956b90 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 namespace f3m_00956b90 {
@@ -21409,6 +21426,7 @@ void __cdecl FUN_00958ec0(const hkaSkeleton& skeleton, hkQsTransform* poseModelS
 }   // namespace f3m_00958ec0
 
 // @f3 0x009584e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkaSkeletonUtils::transformWorldPoseToLocalPose
 namespace f3m_009584e0 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 namespace f3m_009584e0 {
@@ -21566,6 +21584,7 @@ void __cdecl FUN_009584e0(int numTransforms, const short* parentIndices,
 }   // namespace f3m_009584e0
 
 // @f3 0x00958ae0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkaSkeletonUtils::transformWorldPoseToModelPose
 namespace f3m_00958ae0 {
 // 0x00958ae0: moves a pose from world space to model space (hkaSkeletonUtils::transformWorldPoseToModelPose in Havok
 // terms): every bone transform is multiplied on the left by the inverse of the world-from-model transform.
@@ -21777,6 +21796,7 @@ void __cdecl FUN_00958ae0(int numTransforms, const hkQsTransform& worldFromModel
 }   // namespace f3m_00958ae0
 
 // @f3 0x0094bab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkFixedConstraintCinfo::Fix
 extern float DAT_00dbe8fc;
 namespace f3m_0094bab0 {
 
@@ -23594,6 +23614,7 @@ void __cdecl FUN_009590a0(const hkaSkeleton& skeleton, const hkQsTransform* cons
 }   // namespace f3m_009590a0
 
 // @f3 0x00955810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaPose::syncModelSpace
 namespace f3m_00955810 {
 namespace f3m_00955810 {
 
@@ -23817,6 +23838,7 @@ Format943* Format943::FUN_009438c0(int a, int b)
 }   // namespace f3m_009438c0
 
 // @f3 0x009535d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkVisualDebugger::addTrackedObjectCallback
 namespace f3m_009535d0 {
 namespace f3m_009535d0 {
 namespace n9535d0 {

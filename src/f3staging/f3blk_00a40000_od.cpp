@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a564b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpTriangleUtil::isDegenerate
 namespace f3m_00a564b0 {
 struct hkBool
 {
@@ -413,6 +414,7 @@ void __cdecl FUN_00a5b5d0(f3m_00a5b5d0::VecArray* points, float tolerance)
 }   // namespace f3m_00a5b5d0
 
 // @f3 0x00a55e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMeshWeldingUtility::calcBitcodeForTriangleEdge
 #include <windows.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_00a55e90 {
@@ -4974,6 +4976,7 @@ void FUN_00a419b0( const hkp4dGskVertexCollidePointsInput& input, const hkp4dGsk
 }   // namespace f3m_00a419b0
 
 // @f3 0x00a5fae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeomConvexHullBuilder::generateConvexHull
 // FUN_00a5fae0 = Havok 5.5.0 hkpGeomConvexHullBuilder::generateConvexHull (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the SDK headers and the library objects' debug records (the .cpp and the hkpGeomConvexHull* headers
 // are not shipped); reduced from sdk.cpp with hktrim.py. Inline bodies are SDK text. See note.txt.

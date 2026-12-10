@@ -325,6 +325,7 @@ void Owner1177::FUN_00a59730() {
 }   // namespace f3m_00a59730
 
 // @f3 0x00a56a80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexTranslateShape::getCollisionSpheresImpl
 namespace f3m_00a56a80 {
 struct V4a56 { float x, y, z, w; };
 struct Src_a56 {

@@ -82,6 +82,7 @@ __declspec(noinline) bool __cdecl FUN_00ae6910(unsigned a)
 extern int g1, g2;
 struct S_00b59540 { char pad[0x12]; unsigned short n; char pad2[4]; void** arr; void __thiscall FUN_00b59480(int); unsigned __thiscall FUN_00b59540(void* p); };
 __declspec(noinline) void S_00b59540::FUN_00b59480(int i) { g1 = (int)(((__int64)g2 * g1) >> 32); }
+// Proposed name (inferred, high confidence): TallGrassGroup::RemoveTerrainChunk
 unsigned S_00b59540::FUN_00b59540(void* p)
 {
     for (int i = n - 1; i >= 0; --i) {

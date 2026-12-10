@@ -994,6 +994,7 @@ void MoppObbVirtualMachine::FUN_00a52bd0(const MoppCode* code, const MoppTransfo
 }   // namespace f3m_00a52bd0
 
 // @f3 0x00a5f950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeomConvexHullBuilder::buildConvexHull
 namespace f3m_00a5f950 {
 namespace f3m_00a5f950 {
 struct __declspec(align(16)) Vec4 { float x, y, z, w; Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
@@ -1070,6 +1071,7 @@ void __cdecl FUN_00a5f950(const f3m_00a5f950::Options* opts, const f3m_00a5f950:
 }   // namespace f3m_00a5f950
 
 // @f3 0x00a55b40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMeshWeldingUtility::calcAntiClockwiseTriangleNormal
 #include <math.h>
 namespace f3m_00a55b40 {
 namespace f3m_00a55b40 {
@@ -3618,6 +3620,7 @@ void Obj::FUN_00a56c10(const Rotation& rotation, float margin, Aabb& out)
 }   // namespace f3m_00a56c10
 
 // @f3 0x00a56e20 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkAlgorithm::quickSortRecursive<hkVector4,hkBool (__cdecl *)(hkVector4 const &,hkVector4 const &)>
 namespace f3m_00a56e20 {
 namespace f3m_00a56e20 {
 struct hkBool

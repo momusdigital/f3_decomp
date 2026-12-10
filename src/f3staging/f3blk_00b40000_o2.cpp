@@ -127,6 +127,7 @@ FUN_00b54940* FUN_00b54b30()
 }   // namespace f3m_00b54b30
 
 // @f3 0x00b53190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SkinShader::CreateShader
 extern void* DAT_0116f2f8;
 namespace f3m_00b53190 {
 void* FUN_0087e9a0(void* renderer, int a, int b);
@@ -3625,6 +3626,7 @@ FUN_00b54360::~FUN_00b54360()
 }   // namespace f3m_00b54360
 
 // @f3 0x00b5e7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddAmbDiff3Pass_2x
 namespace f3m_00b5e7e0 {
 class NiGeometry;
 class ShadowSceneLight;
@@ -4125,6 +4127,7 @@ int ShaderPassBuilder::FUN_00b5f7e0(NiGeometry* geometry, ShadowSceneLight* ligh
 }   // namespace f3m_00b5f7e0
 
 // @f3 0x00b5fce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddDiffusePt2Pass_2x
 namespace f3m_00b5fce0 {
 namespace f3_0248 {
 struct NiGeometry;
@@ -4544,6 +4547,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
 }   // namespace f3m_00b5f310
 
 // @f3 0x00b583a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): SpeedTreeBranchShader::CreateConstantMaps
 namespace f3m_00b583a0 {
 namespace task0250 {
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -5091,6 +5095,7 @@ FUN_00b5a2a0::~FUN_00b5a2a0()
 }   // namespace f3m_00b5a2a0
 
 // @f3 0x00b5ba60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddDiffusePass_1x
 namespace f3m_00b5ba60 {
 namespace task0256 {
 struct NiGeometry;
@@ -6937,6 +6942,7 @@ FUN_00b54940::FUN_00b54940(Ref_bd12c0* apRefA, Ref_bd12c0* apRefB) : FUN_00afc48
 }   // namespace f3m_00b54940
 
 // @f3 0x00b5fe80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddDiffusePt3Pass_2x
 namespace f3m_00b5fe80 {
 namespace fo3_b5fe80 {
 struct NiGeometry; struct ShadowSceneLight;
@@ -8644,6 +8650,7 @@ void FUN_00bd4ba0_class::FUN_00b58210(PassArg* pPassArg)
 }
 
 // @f3 0x00b57dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpeedTreeBranchShader::CreateShader
 extern void* DAT_0116f2f8;
 namespace f3m_00b57dc0 {
 namespace f3_0268 {
@@ -9327,6 +9334,7 @@ FUN_00b50a20* __cdecl FUN_00b50d10()
 }  // namespace f3_0271
 
 // @f3 0x00b5bde0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddFogPass_1x
 namespace f3m_00b5bde0 {
 namespace f3_0276 {
 struct NiGeometry;
@@ -9507,6 +9515,7 @@ void FUN_00bc5070_shell::FUN_00b48730()
 }   // namespace f3m_00b48730
 
 // @f3 0x00b52e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SkinShader::SkinShader
 namespace f3m_00b52e80 {
 namespace f3_00b52e80 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -9614,6 +9623,7 @@ FUN_00b52e80::FUN_00b52e80(ShaderRefObject* pPixel, ShaderRefObject* pVertex) : 
 }   // namespace f3m_00b52e80
 
 // @f3 0x00b5d130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddLandscapePasses_1x
 namespace f3_0563 {
 inline unsigned short CapCount(unsigned short value, unsigned int limit) { return value < limit ? value : limit; }
 struct SelectColor { float r,g,b; };
@@ -10036,6 +10046,7 @@ void __thiscall ShaderBdaf10::FUN_00b5d130(NiGeometry* geom, ShadowSceneLight* l
 }
 
 // @f3 0x00b459e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DistantLODGroup::UpdateGroupBound
 #include <math.h>
 namespace f3_0568 {
 struct BoundPoint
@@ -10246,6 +10257,7 @@ void ParticleBounds0568::FUN_00b459e0()
 }
 
 // @f3 0x00b41030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Lighting30Shader::SetupGeometryConstants_MaterialAlpha
 namespace f3m_00b41030 {
 struct P36 { float x,y,z; __declspec(noinline) P36 FUN_004229a0(const P36& other) { P36 out; out.x=x-other.x; out.y=y-other.y; out.z=z-other.z; return out; } float FUN_00432bd0(); };
 struct C36 { float r,g,b; float FUN_00af4630(); C36 FUN_00575500(float scale); float ComputeWeightedSum() { return FUN_00af4630(); } C36 ScaleTo(float s) { return FUN_00575500(s); } };
@@ -11022,6 +11034,7 @@ FUN_00b561d0* __cdecl FUN_00b564e0()
 }  // namespace f3_0262
 
 // @f3 0x00b5d6d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::GetRenderPasses_1x
 extern unsigned int DAT_00e8ff6c;
 extern unsigned char DAT_0116ef97;
 extern unsigned char DAT_0116f212;
@@ -12430,6 +12443,7 @@ NiNew* Holder::FUN_00b46d10(CloningProcess* process)
 }   // namespace f3m_00b46d10
 
 // @f3 0x00b46360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSOrderedNode::CreateObject
 namespace f3m_00b46360 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -12493,6 +12507,7 @@ SpawnedObject* FUN_00b46360()
 }   // namespace f3m_00b46360
 
 // @f3 0x00b46fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VolumetricFogShaderProperty::CreateObject
 namespace f3m_00b46fa0 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -12648,6 +12663,7 @@ FUN_00b472a0_cls* FUN_00b47a30()
 }   // namespace f3m_00b47a30
 
 // @f3 0x00b440d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoltShaderProperty::CreateClone
 namespace f3m_00b440d0 {
 void* FUN_0089eb90(unsigned int size);
 
@@ -12772,6 +12788,7 @@ BB0ED0Base* BB0ED0Base::FUN_00b440d0(BB0ED0CloningProcess& process)
 }   // namespace f3m_00b440d0
 
 // @f3 0x00b47040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VolumetricFogShaderProperty::GetViewerStrings
 extern int DAT_0126bea0;
 extern const char* const DAT_010babec;
 namespace f3m_00b47040 {
@@ -12817,6 +12834,7 @@ void Owner_b47040::FUN_00b47040(ViewerStrings_b47040* strings)
 }   // namespace f3m_00b47040
 
 // @f3 0x00b44150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoltShaderProperty::CreateSegment
 extern "C" double __cdecl sqrt(double);
 
 class NiPoint3 { public: float x, y, z; };
@@ -13219,6 +13237,7 @@ unsigned int __cdecl FUN_00b42bd0()
 }   // namespace f3m_00b42bd0
 
 // @f3 0x00b5c1b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddZOnlyTextureEffectPass_1x
 namespace f3m_00b5c1b0 {
 struct SceneGeometry;
 struct ShaderPassEntry;
@@ -13259,6 +13278,7 @@ ShaderPassEntry* ShaderSelector::FUN_00b5c1b0(SceneGeometry* geometry, unsigned 
 }   // namespace f3m_00b5c1b0
 
 // @f3 0x00b5e2e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddTextureEffectPass_2x
 namespace f3m_00b5e2e0 {
 
 struct PassArray {
@@ -13420,6 +13440,7 @@ void Owner::FUN_00b45cf0()
 }   // namespace f3m_00b45cf0
 
 // @f3 0x00b46e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VolumetricFogShaderProperty::VolumetricFogShaderProperty
 extern int DAT_00ea1680;
 extern int DAT_011a9be0;
 extern int DAT_011a9be4;
@@ -13718,6 +13739,7 @@ void Object::FUN_00b474a0(Object* dst,int value){FUN_00ae99b0(dst,value);Ref* ol
 }   // namespace f3m_00b474a0
 
 // @f3 0x00b46f10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VolumetricFogShaderProperty::CreateClone
 namespace f3m_00b46f10 {
 namespace Clone284 {
 void* FUN_0089eb90(unsigned);
@@ -13928,6 +13950,7 @@ void ShaderState::FUN_00b5b2b0(int arg)
 }   // namespace f3m_00b5b2b0
 
 // @f3 0x00b59570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TallGrassGroup::SetGrassParam
 #include <string.h>
 namespace f3m_00b59570 {
 namespace f3m_00b59570 {
@@ -13972,6 +13995,7 @@ void O00b59570::FUN_00b59570(const char* name)
 }   // namespace f3m_00b59570
 
 // @f3 0x00b5bfc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddRenderNormalsPass_1x
 namespace f3m_00b5bfc0 {
 namespace Select394 {
 struct Passes { void FUN_00b2c0b0(void*,unsigned short,bool,unsigned char,void*,void*,void*,void*); };
@@ -14045,6 +14069,7 @@ unsigned int Owner::FUN_00b59480(unsigned short index) {
 }   // namespace f3m_00b59480
 
 // @f3 0x00b44640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BoltShaderProperty::ExtendSegments
 namespace f3m_00b44640 {
 struct OwnerB44640 {
     int a00, a04, a08, a0C, a10, a14, a18, a1C, a20, a24, a28, a2C;
@@ -14109,6 +14134,7 @@ void OwnerB44640::FUN_00b44640(int steps) {
 }   // namespace f3m_00b44640
 
 // @f3 0x00b44b40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSClearZNode::CreateClone
 extern const float DAT_00dc0bc8,DAT_00ea10f4;
 extern void* DAT_00ea10f8[];
 namespace f3m_00b44b40 {
@@ -14222,6 +14248,7 @@ void* Owner::FUN_00b5b990(void* geometry,void* light0,void* light1,unsigned shor
 }   // namespace f3m_00b5b990
 
 // @f3 0x00b5c120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddZOnlyPass_1x
 namespace f3m_00b5c120 {
 namespace Select432 {
 struct Passes { void FUN_00b2c0b0(void*,unsigned int,bool,unsigned char,void*,void*,void*,void*); };
@@ -14370,6 +14397,7 @@ Scalar* __cdecl FUN_00b42c00() {
 }
 
 // @f3 0x00b5c080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddRenderNormalsClearPass_1x
 namespace f3m_00b5c080 {
 // Model of FUN_00b5c080 (154 B, thiscall, ret 14h) - ported from the verified sibling body this same unit
 // carries at line 9220 (f3m_00b5c1b0::ShaderSelector plus RenderPassSink::FUN_00b2c0b0), whose shipped
@@ -14604,6 +14632,7 @@ void Ring216_b43c50::FUN_00b43c50(float value)
 }   // namespace f3m_00b43c50
 
 // @f3 0x00b59620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TallGrassGroup::UpdateGroupBound
 #include <math.h>
 extern float FUN_00ea1280;
 namespace ns_00b59620 {
@@ -14689,6 +14718,7 @@ void Worker::FUN_00b59620() {
 }
 
 // @f3 0x00b5b4d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceEffectRefraction::Render
 namespace f3m_b5b4d0 {
 struct Sub58 {
     void* FUN_00b22300();

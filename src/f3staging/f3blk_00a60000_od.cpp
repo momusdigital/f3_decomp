@@ -310,6 +310,7 @@ void __cdecl FUN_00a7d850(const Frames* f, const Body* a, const Body* b, hkVecto
 }   // namespace f3m_00a7d850
 
 // @f3 0x00a6c820 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpHingeLimitsDrawer::drawConstraint
 unsigned int __cdecl PackColorBigEndian(float, float, float, float);
 namespace ZA6C820 {
 struct TransformQ;
@@ -2533,6 +2534,7 @@ void __cdecl FUN_00a7bcf0( int numConstraints, const hkpCfmParam& cfm, hkp3dAngu
 }   // namespace f3m_00a7bcf0
 
 // @f3 0x00a72e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiRayShape::getAabbImpl
 // 0x00a72e90: hkpMultiRayShape::getAabbImpl(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const
 // of Havok 5.5.0 (hkpCollide, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Transforms the start and end points of all rays into world space (into a local 16-ray inplace array) and returns

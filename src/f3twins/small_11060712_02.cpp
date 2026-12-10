@@ -98,6 +98,7 @@ extern bool DAT_0116f29a;
 float __cdecl FUN_00401e20(float,float);
 float __cdecl FUN_0090d870(float,float);
 // @fnv 0x00b791f0
+// Proposed name (inferred, high confidence): ShadowLightShader::SetupGeometryConstants_LODLandParams
 void __stdcall FUN_00afbd40(unsigned int mode, Params* first, Params* second) {
  if(!reinterpret_cast<Gate*>(DAT_011749ac.m_pObject)->enabled) return;
  if(mode==254) { (*reinterpret_cast<Quad*>(const_cast<float*>(DAT_0116fe30)))=Quad(first->value80,DAT_01067b48,0.0f,0.0f); return; }

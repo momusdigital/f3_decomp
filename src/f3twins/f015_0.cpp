@@ -299,6 +299,7 @@ struct C_00a89190 { void FUN_00a89190(); };
 void C_00a89190::FUN_00a89190() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00aa2570 { void FUN_00aa2570(); };
+// Proposed name (inferred, high confidence): LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::LockFreeMapIterator::~LockFreeMapIterator
 void C_00aa2570::FUN_00aa2570() { *(void**)this = (void*)&DAT_00e895e0; }
 
 struct C_00ba9550 { void FUN_00ba9550(); };

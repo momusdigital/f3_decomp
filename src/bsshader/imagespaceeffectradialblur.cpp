@@ -297,6 +297,7 @@ struct FUN_00b5a590 : ImageSpaceEffect
 };
 
 // @fnv 0x00b5a590
+// Proposed name (inferred, medium confidence): ImageSpaceEffectDepthRadialBlur::ImageSpaceEffectDepthRadialBlur
 FUN_00b5a590::FUN_00b5a590()
 {
     m_effectTextures.SetSize(4);

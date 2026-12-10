@@ -512,6 +512,7 @@ void AccumS::FUN_00ae7ca0()
 }
 
 // @f3 0x00ae4e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneNode::SetPortalGraph
 typedef long (__stdcall* CompareExchange)(long volatile*, long, long);
 extern "C" CompareExchange const FUN_00d9b06c;
 
@@ -1980,6 +1981,7 @@ FUN_00afc720::~FUN_00afc720()
 }  // namespace task0228
 
 // @f3 0x00afccc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::CreateShader
 extern void* DAT_0116f2f8;
 namespace f3m_00afccc0 {
 namespace f3_0229 {
@@ -2215,6 +2217,7 @@ FUN_00afc480* __cdecl FUN_00afccc0()
 }   // namespace f3m_00afccc0
 
 // @f3 0x00afd070 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ShadowLightShader::LoadStagesAndPasses
 namespace fnv_00b7a730 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -2422,6 +2425,7 @@ void __cdecl FUN_00afc280()
 }
 
 // @f3 0x00afbf60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::SetupGeometryConstants_LandTextureMask
 struct ConstantEntryPtr { void* m_pObject; };
 extern ConstantEntryPtr DAT_011749b8;
 struct Vec4

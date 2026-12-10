@@ -44,6 +44,7 @@ void Owner417::FUN_00a6a750(int id) {
 }
 
 // @f3 0x00a632e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkInspectProcess::removeTopLevelObject
 namespace f3m_00a632e0 {
 struct Pair_b0065 { unsigned int key; unsigned int value; };
 
@@ -1140,6 +1141,7 @@ FUN_00a64b10::FUN_00a64b10(unsigned int a)
 }   // namespace f3m_00a64b10
 
 // @f3 0x00a630b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkInspectProcess::addTopLevelObject
 namespace f3m_00a630b0 {
 namespace task1345 {
 class Bool {char value;public:operator bool() const {return value!=0;}};
@@ -2049,6 +2051,7 @@ void __stdcall FUN_00a76280(unsigned char* data, int unused)
 }   // namespace f3m_00a76280
 
 // @f3 0x00a60f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkProcessFactory::getProcessId
 namespace f3m_00a60f80 {
 struct SlotEntry;
 int MatchSlotKey(void* key, SlotEntry* entry);
@@ -2889,6 +2892,7 @@ void Collector::FUN_00a7e220(const Contact& contact)
 }   // namespace f3m_00a7e220
 
 // @f3 0x00a63780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkInspectProcess::create
 namespace f3m_00a63780 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3095,6 +3099,7 @@ void __cdecl FUN_00a6f530(BridgeAtom* atom) {
 }   // namespace f3m_00a6f530
 
 // @f3 0x00a63350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): myTrackedObjectCallback
 namespace f3m_00a63350 {
 struct FUN_00a63350_Owner {
     void FUN_00a630b0(unsigned int a, unsigned int b);
@@ -3950,6 +3955,7 @@ void Obj::FUN_00a745b0(RefObj* o)
 }   // namespace f3m_00a745b0
 
 // @f3 0x00a6a700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintDrawer::hkpConstraintDrawer
 namespace f3m_00a6a700 {
 struct FUN_00a8f450 {
     int unk00;
@@ -4791,6 +4797,7 @@ Dst67* Dst67::FUN_00a67d60(Vec4* src) {
 }   // namespace f3m_00a67d60
 
 // @f3 0x00a65700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpUserShapeDisplayBuildercreate
 namespace f3m_00a65700 {
 extern char off_00e86f34;                                  // the handler/vtable object ORIG stores at +0x00
 extern void* (__stdcall * const DAT_00d9b080)(unsigned long);
@@ -5916,6 +5923,7 @@ FUN_00a6f800::~FUN_00a6f800() throw()
 }
 
 // @f3 0x00a61250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkProcessFactory::registerProcess
 #include <new>
 #include <windows.h>
 
@@ -6134,6 +6142,7 @@ int Owner60::FUN_00a61050(SlotEntry* entry, int param) {
 }   // namespace f3m_00a61050
 
 // @f3 0x00a71350 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQuaternion::estimateAngleTo
 namespace f3m_00a71350 {
 namespace f3w_a71350 {
 struct hkVector4 {

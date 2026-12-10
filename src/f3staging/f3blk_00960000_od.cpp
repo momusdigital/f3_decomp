@@ -328,6 +328,7 @@ ClosestPointTriangleStatus __cdecl FUN_00970580(
 }
 
 // @f3 0x0096fee0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpCollideTriangleUtil::calcTrianglePlaneDirections
 namespace f3m_0096fee0 {
 struct S0096fee0_TriCache
 {
@@ -460,6 +461,7 @@ void S0096de30_caller()
 }
 
 // @f3 0x009644a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQsTransform::isApproximatelyEqual
 namespace f3m_009644a0 {
 class S009644a0_Bool
 {
@@ -1037,6 +1039,7 @@ bool __cdecl FUN_009792a0(const Vec4& a, const Vec4& b)
 }   // namespace f3m_009792a0
 
 // @f3 0x009769e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::setShapeVolumeMassProperties
 namespace f3m_009769e0 {
 namespace c4_009769e0 {
 
@@ -1276,6 +1279,7 @@ Bool TransformShape::FUN_0097df50(const RayInput& input, RayOutput& out)
 }   // namespace f3m_0097df50
 
 // @f3 0x0097de00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTransformShape::getMaximumProjection
 namespace f3m_0097de00 {
 namespace f3m_0097de00 {
 
@@ -1349,6 +1353,7 @@ float hkpTransformShape::FUN_0097de00(const Vec4& direction) const
 }   // namespace f3m_0097de00
 
 // @f3 0x0096cac0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkMatrix3::invertSymmetric
 extern const double DAT_00e7c750;
 extern const float DAT_00e7c74c;
 namespace f3m_0096cac0 {
@@ -1583,6 +1588,7 @@ void State::FUN_0096c050(CtrlX* ctrl)
 }   // namespace f3m_0096c050
 
 // @f3 0x009738d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::computeVertexCloudMassProperties
 // 0x009738d0: hkpInertiaTensorComputer::computeVertexCloudMassProperties(const hkReal* vertexIn, int striding,
 // int numVertices, hkReal mass, hkpMassProperties& result) of Havok 5.5.0 (hkpUtilities, a static member, compiled
 // with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -2270,6 +2276,7 @@ hkResult __cdecl hkpInertiaTensorComputer::FUN_009738d0(const hkReal* vertexIn, 
 }  // namespace f3m_009738d0
 
 // @f3 0x00975310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeCylinderVolumeMassProperties
 // 0x00975310: hkpInertiaTensorComputer::computeCylinderVolumeMassProperties(const hkVector4& startAxis,
 // const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result)
 // of Havok 5.5.0 (hkpUtilities, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).

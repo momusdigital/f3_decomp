@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0099ddd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxMotion::applyPointImpulse
 extern double _gModifierZero;
 namespace f3m_0099ddd0 {
 
@@ -669,6 +670,7 @@ void hkpContinuousSimulation::FUN_0098e4c0(hkpEntity** entities, int numEntities
 }
 
 // @f3 0x0098bd20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBroadPhaseBorder::hkpBroadPhaseBorder
 // 0x0098bd20: hkpBroadPhaseBorder::hkpBroadPhaseBorder(hkpWorld* world, hkpWorldCinfo::BroadPhaseBorderBehaviour
 // type) of Havok 5.5.0 (hkpDynamics, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-), the constructor of the world's
 // broadphase border: it registers as a world deletion listener and puts six AABB phantoms, one on each face of the

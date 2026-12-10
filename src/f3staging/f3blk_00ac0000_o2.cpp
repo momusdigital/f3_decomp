@@ -160,6 +160,7 @@ void NiPSysAirFieldModifier::FUN_00ad0800(ViewerStrings* strings)
 }   // namespace f3m_00ad0800
 
 // @f3 0x00adec60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TallGrassShaderProperty::GetRenderPasses
 #include <intrin.h>
 extern volatile unsigned int DAT_01179af4;
 extern unsigned char DAT_0116f43c, DAT_0116f217, DAT_0116f20e;

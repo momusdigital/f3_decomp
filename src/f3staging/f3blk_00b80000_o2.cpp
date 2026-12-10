@@ -435,6 +435,7 @@ void caller_of_FUN_00b9f7b0() {
 }   // namespace f3m_00b9f7b0
 
 // @f3 0x00b9ed90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): inflate_table
 extern unsigned short DAT_00ea4538[];
 extern unsigned short DAT_00ea4578[];
 extern unsigned short DAT_00ea45b8[];
@@ -2486,6 +2487,7 @@ unsigned long __cdecl FUN_00b9f270(unsigned long adler, const unsigned char* buf
 }   // namespace f3m_00b9f270
 
 // @f3 0x00b82f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetRenderNormalsPasses_2x
 namespace f3_00b82f60 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -2870,6 +2872,7 @@ void FUN_00b78980_shell::FUN_00b82f60()
 }  // namespace f3_00b82f60
 
 // @f3 0x00b83700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetDepthPasses_2x
 namespace fo3_b83700 {
 struct RefObject
 {
@@ -3282,6 +3285,7 @@ static __declspec(noinline) void FUN_00b9daa0(DeflateState* s)
 }   // namespace f3m_00b9daa0
 
 // @f3 0x00b83b60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetVelocityPasses_2x
 namespace f3_0230 {
 struct ShaderMap0230 {
     virtual void unused();
@@ -6306,6 +6310,7 @@ void PassManager::FUN_00b88770()
 }
 
 // @f3 0x00b82b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetTextureEffectPasses_2x
 namespace fo3_b82b20 {
 struct GraphicsResource
 {
@@ -6522,6 +6527,7 @@ void __cdecl FUN_00b82b20()
 }
 
 // @f3 0x00b83ea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetLocalMapPasses_2x
 #include <windows.h>
 namespace fo3_b83ea0 {
 
@@ -6726,6 +6732,7 @@ void FUN_00b83ea0()
 }
 
 // @f3 0x00b9f3b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): crc32_little
 extern const unsigned long DAT_00ea4638[8][256];
 namespace f3m_00b9f3b0 {
 namespace crc1408 {
@@ -6791,6 +6798,7 @@ int __cdecl FUN_00b9bd50(z_streamp strm,const char* version,int stream_size)
 }   // namespace f3m_00b9bd50
 
 // @f3 0x00b9e870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): deflateInit_
 namespace f3m_00b9e870 {
 struct F650Obj;
 int __cdecl FUN_00b9e650(F650Obj* obj,int a2,int a3,int a4,int a5,int a6,char* a7,int a8);

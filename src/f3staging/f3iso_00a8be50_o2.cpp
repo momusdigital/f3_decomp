@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a8be50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): drawNumber
 extern const unsigned int* DAT_010661dc[];
 namespace f3m_00a8be50 {
 static __declspec(noinline) void FUN_00a8be00(int digit,int stride,int* pixels) {

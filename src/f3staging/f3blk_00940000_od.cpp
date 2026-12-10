@@ -84,6 +84,7 @@ void Owner::FUN_00950780(Arr* a)
 }   // namespace f3m_00950780
 
 // @f3 0x00957110 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQuaternion::setShortestRotationDamped
 #include <math.h>
 namespace f3m_00957110 {
 namespace f3m_00957110 {

@@ -135,6 +135,7 @@ void RefHandleObj::FUN_0098b7d0()
 }   // namespace f3m_0098b7d0
 
 // @f3 0x00998850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgentNnMachine_AllocateEntry
 extern unsigned long DAT_010f3170;
 namespace f3m_00998850 {
 namespace n998850 {

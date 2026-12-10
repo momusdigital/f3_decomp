@@ -1262,6 +1262,7 @@ void Packfile::FUN_00a80290() {
 }   // namespace f3m_00a80290
 
 // @f3 0x00a9e7b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSOcclusionPlane::ViewerOnCorrectSide
 namespace f3m_00a9e7b0 {
 namespace f3m_00a9e7b0 {
 struct QPt { float x, y, z; };
@@ -5812,6 +5813,7 @@ FUN_00a85d20_Obj* FUN_00a85d20_Owner::FUN_00a85d20()
 }   // namespace f3m_00a85d20
 
 // @f3 0x00a97860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexPieceShape::getCollisionSpheresImpl
 namespace f3m_00a97860 {
 namespace f3m_00a97860 {
 struct Vec4_7860 { float x, y, z, w; };
@@ -6002,6 +6004,7 @@ void Array::FUN_00a91fc0(int index, const Record* records, int count) {
 }   // namespace f3m_00a91fc0
 
 // @f3 0x00a8ad60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _subdivideRecursive
 #include <math.h>
 namespace f3m_00a8ad60 {
 
@@ -6122,6 +6125,7 @@ void FUN_00a8ad60(DisplayGeometry1561* geometry, int triangle, float radius, flo
 }   // namespace f3m_00a8ad60
 
 // @f3 0x00a8d1f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): mergeSubTree
 #include <new>
 namespace f3m_00a8d1f0 {
 
@@ -6225,6 +6229,7 @@ void __cdecl FUN_00a8d1f0(S00a8d1f0_Node* apDestNode, S00a8d1f0_Node* apSrcNode,
 }
 
 // @f3 0x00a9db40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Setting::GetViewerStrings
 #include <string.h>
 extern const char DAT_00e0f6e0[];
 namespace f3m_00a9db40 {
@@ -6621,6 +6626,7 @@ int Caller_00a80550() { return FUN_00a80550((char*)g_p, g_cls, g_ctx, g_cnt); }
 }   // namespace f3m_00a80550
 
 // @f3 0x00a87cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppDefaultAssembler::calcTerminalIdsForChunks
 namespace f3m_00a87cd0 {
 namespace NativeMoppAssembly {
 struct Ec8Elem { int first; int second; };

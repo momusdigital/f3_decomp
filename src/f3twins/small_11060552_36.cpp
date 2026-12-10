@@ -406,6 +406,7 @@ void S_00afc6f0::FUN_00afc6f0(int x, char y)
 struct A_00afd030 { char p[0xbc]; int f; };
 struct B_00afd030 { char p[0x20]; unsigned f; };
 struct C_00afd030 { char p[0x6c]; int f6c, f70, f74, f78; int FUN_00afd030_(A_00afd030* a, B_00afd030* b); };
+// Proposed name (inferred, medium confidence): ShadowLightShader::GetShaderDecl
 int C_00afd030::FUN_00afd030_(A_00afd030* a, B_00afd030* b)
 {
     if (a->f) return f70;

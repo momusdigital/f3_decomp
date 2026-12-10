@@ -1804,6 +1804,7 @@ exportAngularFriction1d:
 }   // namespace f3m_00a77a70
 
 // @f3 0x00a68e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _addBoundingPlanes
 namespace f3m_00a68e30 {
 // 0x00a68e30: appends the six face planes of a shape's AABB to an array of plane equations.
 // /O2 gives this static function a private convention: the shape arrives in ecx, the array in edi,

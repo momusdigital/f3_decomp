@@ -235,6 +235,7 @@ void __stdcall FUN_0082d9f0(P_00b44bf0*);
 
 struct S_00b44bf0 { char pad1[0x34]; int m34; char pad2[0x4c]; char b84; };
 struct P_00b44bf0 { char pad[0xc4]; S_00b44bf0* mc4; };
+// Proposed name (inferred, high confidence): BSClearZNode::OnVisible
 __declspec(noinline) void __stdcall FUN_00b44bf0(P_00b44bf0* p)
 {
     S_00b44bf0* s = p->mc4;
@@ -272,6 +273,7 @@ void FUN_00b458f0()
 
 struct V_00b45910 { int a, b, c, d; };
 struct C_00b45910 { char pad[0xc]; unsigned short cap; unsigned short n; V_00b45910* items; int* vals; bool FUN_00b45910(V_00b45910*, int); };
+// Proposed name (inferred, high confidence): DistantLODGroup::Add
 bool C_00b45910::FUN_00b45910(V_00b45910* p, int v)
 {
     if (n != cap && p) {
@@ -289,6 +291,7 @@ bool C_00b45910::FUN_00b45910(V_00b45910* p, int v)
 
 struct O_00b463d0 { char d[16]; bool FUN_007ff810(O_00b463d0* o); };
 struct C_00b463d0 { char pad[0xac]; O_00b463d0 obj; char bbc; bool FUN_00b463d0(C_00b463d0* o); bool FUN_0082e460(C_00b463d0* o); };
+// Proposed name (inferred, high confidence): BSOrderedNode::IsEqual
 bool C_00b463d0::FUN_00b463d0(C_00b463d0* o)
 {
     bool r = FUN_0082e460(o);

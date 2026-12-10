@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b72650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetADTSPasses_2x
 struct StateGroup {
     void FUN_008905a0(unsigned state, unsigned value, bool enabled);
 };
@@ -2757,6 +2758,7 @@ failure:
 }
 
 // @f3 0x00b69ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetTexturePasses_1x
 namespace f3_00b69ec0 {
 struct RefObject
 {
@@ -3068,6 +3070,7 @@ void FUN_00b69ec0()
 }
 
 // @f3 0x00b7de40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetEnvMapPasses_2x
 namespace f3_0206 {
 struct NiRefObject0206
 {
@@ -4667,6 +4670,7 @@ Pass91* Shader91::FUN_00b60c70(Geometry91* geometry, Light91* light, unsigned sh
 }  // namespace task0215
 
 // @f3 0x00b600d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddSpecularPt2Pass_2x
 namespace f3m_00b600d0 {
 namespace fo3_b600d0 {
 struct NiGeometry; struct ShadowSceneLight;
@@ -4767,6 +4771,7 @@ int ShaderPassSelector::FUN_00b600d0(NiGeometry* geom, ShadowSceneLight* light0,
 }   // namespace f3m_00b600d0
 
 // @f3 0x00b60270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddSpecularPt3Pass_2x
 namespace f3m_00b60270 {
 namespace fo3_b60270 {
 struct NiGeometry;
@@ -4865,6 +4870,7 @@ int Shader_bddfb0::FUN_00b60270(NiGeometry* geom, ShadowSceneLight* pLight0, Sha
 }   // namespace f3m_00b60270
 
 // @f3 0x00b7e740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetLandscape_2x
 namespace f3m_00b7e740 {
 
 
@@ -6515,6 +6521,7 @@ void __cdecl FUN_00b7e740() {
 }   // namespace f3m_00b7e740
 
 // @f3 0x00b6a8f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetSpecularPasses_1x
 namespace f3m_00b6a8f0 {
 struct Property {
     virtual void unused();
@@ -6714,6 +6721,7 @@ void __cdecl FUN_00b6a8f0() {
 }   // namespace f3m_00b6a8f0
 
 // @f3 0x00b7b590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetSpecularPasses_2x
 namespace f3m_00b7b590 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -8587,6 +8595,7 @@ void FUN_00b65960()
 }   // namespace f3m_00b65960
 
 // @f3 0x00b6dcc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetADTPasses_2x
 namespace f3m_00b6dcc0 {
 struct ShaderConstantMap {
     virtual void Unused();
@@ -10114,6 +10123,7 @@ void __cdecl FUN_00b6dcc0() {
 }   // namespace f3m_00b6dcc0
 
 // @f3 0x00b78590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetADPasses_2x
 namespace f3m_00b78590 {
 struct Resource {
     virtual void unused();
@@ -10886,6 +10896,7 @@ void FUN_00b78590() {
 }   // namespace f3m_00b78590
 
 // @f3 0x00b64220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetAmbientPasses_1x
 namespace f3m_00b64220 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -11339,6 +11350,7 @@ void __cdecl FUN_00b64220() {
 }   // namespace f3m_00b64220
 
 // @f3 0x00b7ae40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetDiffusePtPasses_2x
 namespace f3m_00b7ae40 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -11862,6 +11874,7 @@ void __cdecl FUN_00b69860()
 }   // namespace f3m_00b69860
 
 // @f3 0x00b61a20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::GetRenderPasses_2x
 namespace nativeB61A20 {
 struct RuntimeType {const char* name;const RuntimeType* parent;};
 struct NiColor;
@@ -13020,6 +13033,7 @@ afterLighting:
 }
 
 // @f3 0x00b60040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddTexturePass_2x
 namespace f3m_00b60040 {
 namespace f3m_b60040 {
 struct PassSink {

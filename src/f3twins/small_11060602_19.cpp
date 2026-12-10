@@ -6,6 +6,7 @@
 
 struct Ob_00b60430 { char pad[0x10]; int f10; void FUN_00b2c0b0(int, int, int, int, int, int, int, int); };
 struct C_00b60430 { char pad[0x48]; Ob_00b60430* o; void FUN_00b60430(int, bool, bool); };
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::AddLocalMapPass_2x
 void C_00b60430::FUN_00b60430(int a, bool b, bool c)
 {
     if (o->f10 == 0) {

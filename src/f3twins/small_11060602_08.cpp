@@ -13,6 +13,7 @@ extern float DAT_0116f3f0;
 extern float DAT_0108f04c;
 extern float DAT_0108f050;
 
+// Proposed name (inferred, high confidence): ShadowLightShader::SetupGeometryConstants_HighDetailRange
 void __stdcall FUN_00afbc50(int)
 {
     if (DAT_01174998->v) {

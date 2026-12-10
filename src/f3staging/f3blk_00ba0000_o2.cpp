@@ -356,6 +356,7 @@ unsigned char __thiscall FUN_00bb5830_Obj::FUN_00bb5830(unsigned int count) {
 }   // namespace f3m_00bb5830
 
 // @f3 0x00baad80 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::_Unguarded_partition
 #include <algorithm>
 #include <utility>
 namespace f3m_00baad80 {
@@ -3872,6 +3873,7 @@ void Stream::FUN_00bbd8d0(int value,bool reraise) {
 }   // namespace f3m_00bbd8d0
 
 // @f3 0x00ba9890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CRotTransform::RotateAxis
 #include <math.h>
 extern const double DAT_00e31f80;
 namespace f3m_00ba9890 {
@@ -8172,6 +8174,7 @@ void Obj::FUN_00bb0a40(const Vec3& v)
 }   // namespace f3m_00bb0a40
 
 // @f3 0x00ba1ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetDiscreteBranchLodLevel
 namespace f3m_00ba1ec0 {
 namespace f3m_00ba1ec0 {
 struct Tree { int unk00, unk04, unk08, unk0c, unk10; float distance; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; unsigned short levels; };
@@ -8360,6 +8363,7 @@ Owner_00bbd270* Owner_00bbd270::FUN_00bbd270()
 }   // namespace f3m_00bbd270
 
 // @f3 0x00ba3300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append
 #include <string>
 namespace f3m_00ba3300 {
 namespace f3m_00ba3300 {
@@ -10108,6 +10112,7 @@ void Geometry::FUN_00bb09b0(const Vector3& point){
 }   // namespace f3m_00bb09b0
 
 // @f3 0x00bab3f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::_Sort
 namespace f3m_00bab3f0 {
 namespace task2407 {
 struct Entry { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28; float key; };
@@ -10407,6 +10412,7 @@ void __cdecl FUN_00bab3f0(Entry** first, Entry** last, int ideal, Predicate pred
 }   // namespace f3m_00bab3f0
 
 // @f3 0x00ba1f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetDiscreteLeafLodLevel
 extern float DAT_00db38b8;
 extern unsigned char DAT_01178274;
 namespace f3m_00ba1f80 {
@@ -11076,6 +11082,7 @@ void __cdecl FUN_00baf710(Elem16* first, Elem16* last, Vec16& alloc, vec16_bb146
 }   // namespace f3m_00baf710
 
 // @f3 0x00ba2e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append
 namespace f3m_00ba2e70 {
 namespace Task2499 {
 extern "C" char* __cdecl FUN_00c01c20(char* pcDst, unsigned int uiDstSize, const char* pcSrc, unsigned int uiCount);
@@ -12499,6 +12506,7 @@ void S00bbda40::FUN_00bbda40(float a, float b)
 }   // namespace f3m_00bbda40
 
 // @f3 0x00baa4e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CVec3::AngleBetween
 #include <math.h>
 namespace f3m_00baa4e0 {
 namespace task2888 {
@@ -12569,6 +12577,7 @@ std::vector<Leaf>::iterator Iterator::FUN_00bb51e0(int n) const {return *this+n;
 }   // namespace f3m_00bb51e0
 
 // @f3 0x00ba1f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CSpeedTreeRT::GetDiscreteFrondLodLevel
 namespace f3_2899 {
 extern const float DAT_00db38b8;
 struct Primary { unsigned int unk00,unk04,unk08,unk0c,unk10; float level; };
@@ -16684,6 +16693,7 @@ void __cdecl FUN_00bb9ba0(Element* first, Element* last, unsigned compare)
 }   // namespace f3m_00bb9ba0
 
 // @f3 0x00ba9ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIdvBranch::ComputeVolume
 namespace f3m_00ba9ed0 {
 namespace work_ba9ed0 {
 
@@ -18204,6 +18214,7 @@ char S_00bb45c0::FUN_00bb45c0()
 }   // namespace f3m_00bb45c0
 
 // @f3 0x00ba7530 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): CSpeedTreeRT::~CSpeedTreeRT
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 #include <vector>
@@ -19196,6 +19207,7 @@ void Vector::FUN_00bab8d0(Iterator where,unsigned count,const Element& value){
 }   // namespace f3m_00bab8d0
 
 // @f3 0x00ba57f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 namespace sol_ba57 {
 struct Elem28 { int unk00, unk04, unk08, unk0C, unk10, unk14, unk18; };
 struct Iter28 { void* cont; Elem28* ptr; };

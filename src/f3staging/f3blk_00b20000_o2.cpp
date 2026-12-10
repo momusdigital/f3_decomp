@@ -256,6 +256,7 @@ void FUN_00b33320_shell::FUN_00b33320(SettingArray* pArray)
 }   // namespace f3m_00b33320
 
 // @f3 0x00b34130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpeedTreeLeafShader::UpdatePipelineForInstance
 #include <math.h>
 namespace ShaderDraw {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -1038,6 +1039,7 @@ Owner17::Owner17() {
 }
 
 // @f3 0x00b33240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PrecipitationShaderProperty::CreateClone
 namespace f3m_00b33240 {
 // Stand-in declarations for FUN_00b33240.
 //

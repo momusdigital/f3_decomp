@@ -1637,6 +1637,7 @@ struct FUN_00ba15e0 : ISEffectBase
 };
 
 // @fnv 0x00ba15e0
+// Proposed name (inferred, medium confidence): ImageSpaceEffectWaterFFT::ImageSpaceEffectWaterFFT
 FUN_00ba15e0::FUN_00ba15e0()
 {
     arr28.SetSize(10);
@@ -19378,6 +19379,7 @@ struct FUN_00bb8ea0 : ISEffectBase
 
 // Destructor that nulls spObjA and spObjB, then deletes and clears texture swap list entries 1-3 and the first effect param.
 // @fnv 0x00bb8ea0
+// Proposed name (inferred, medium confidence): ImageSpaceEffectTV::~ImageSpaceEffectTV
 FUN_00bb8ea0::~FUN_00bb8ea0()
 {
     spObjA = 0;

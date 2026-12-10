@@ -513,6 +513,7 @@ void Sim13::FUN_0097f4f0() {
 }   // namespace f3m_0097f4f0
 
 // @f3 0x0097adb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListShape::setShapes
 namespace f3m_0097adb0 {
 struct Shape25 { unsigned int unk00; unsigned short enabled, references; void AddReference() { if(enabled) ++references; } };
 struct Child25 { Shape25* shape; int filter; int zero; int count; };
@@ -557,6 +558,7 @@ void Owner25::FUN_0097adb0(Shape25** shapes, int count, int* filters) {
 }   // namespace f3m_0097adb0
 
 // @f3 0x0097a820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConstraintManager::GetInfo
 namespace creator_factory_1589 {
 struct Heap { void* FUN_0086b930(unsigned int bytes); };
 extern Heap DAT_01090a78;
@@ -637,18 +639,21 @@ extern G97e8e0* DAT_011693a8;
 void __cdecl FUN_0097e8e0(int a) { DAT_011693a8->Target(a); }
 
 // @f3 0x00970e90 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSphereShape::getCentreImpl
 namespace f3m_00970e90 {
 struct V970e90 { float x, y, z, w; };
 void __stdcall FUN_00970e90(V970e90* v) { v->x = v->y = v->z = v->w = 0.0f; }
 }   // namespace f3m_00970e90
 
 // @f3 0x00970eb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSphereShape::getFirstVertex
 namespace f3m_00970eb0 {
 struct V970eb0 { float x, y, z, w; };
 void __stdcall FUN_00970eb0(V970eb0* v) { v->x = v->y = v->z = v->w = 0.0f; }
 }   // namespace f3m_00970eb0
 
 // @f3 0x00970e40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSphereShape::getSupportingVertexImpl
 namespace f3m_00970e40 {
 struct V970e40 { float x, y, z, w; };
 void __stdcall FUN_00970e40(int unused, V970e40* v) { v->x = v->y = v->z = v->w = 0.0f; }
@@ -1092,6 +1097,7 @@ void __cdecl FUN_009715a0(const n9715a0::Src* a, float dt, n9715a0::Dst* d)
 }   // namespace f3m_009715a0
 
 // @f3 0x0097a9e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConstraintManager::LoadBinary
 namespace f3m_0097a9e0 {
 namespace n97a9e0 {
 struct Stream;
@@ -1155,6 +1161,7 @@ FUN_00960b80::FUN_00960b80(unsigned short a_, unsigned short b_, unsigned short 
 }   // namespace f3m_00960b80
 
 // @f3 0x00979df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBinaryAction::setEntityB
 namespace f3m_00979df0 {
 namespace Task0925 {
 struct Action;
@@ -1407,6 +1414,7 @@ FUN_00962480::~FUN_00962480() throw()
 }
 
 // @f3 0x0096c880 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkMatrix3::setCrossSkewSymmetric
 namespace f3m_0096c880 {
 namespace n96c880 {
 struct Vec {
@@ -1727,6 +1735,7 @@ Obj97e690::Obj97e690() {
 }   // namespace f3m_0097e690
 
 // @f3 0x00973640 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::computeVertexHullVolumeMassProperties
 extern unsigned long DAT_010f3170;
 namespace f3m_00973640 {
 
@@ -1965,6 +1974,7 @@ C97::C97() : Base97(1)
 }   // namespace f3m_0097e370
 
 // @f3 0x009767c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::optimizeInertiasOfConstraintTree
 namespace f3m_009767c0 {
 namespace f3m_009767c0 {
 class ThreadMem_67c0 {
@@ -2886,6 +2896,7 @@ void Mat::FUN_0096c510(float s, const Mat& a)
 }   // namespace f3m_0096c510
 
 // @f3 0x0097edb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStatisticsCollectorUtil::addClassContentsAll
 extern void* DAT_0116bf44;
 namespace f3m_0097edb0 {
 namespace class_chain_walk {
@@ -3625,6 +3636,7 @@ bool Cd2Owner::FUN_0096ac50(void* key)
 }   // namespace f3m_0096ac50
 
 // @f3 0x00977fc0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkSweptTransformUtil::warpTo
 namespace f3m_00977fc0 {
 namespace f3m_00977fc0 {
 struct __declspec(align(16)) QVec4 {
@@ -3750,6 +3762,7 @@ Q3Bool Q3Track::FUN_0097e570(Q3Other* o)
 }   // namespace f3m_0097e570
 
 // @f3 0x009768c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeShapeVolumeMassProperties
 namespace f3m_009768c0 {
 
 struct __declspec(align(16)) Mat16
@@ -3837,6 +3850,7 @@ void FUN_009768c0(void* p1, float t, int* p3)
 }   // namespace f3m_009768c0
 
 // @f3 0x0097aae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListShape::recalcAabbExtents
 extern const char DAT_010f3370[];
 namespace f3m_0097aae0 {
 namespace CombinedShapeBounds {
@@ -3910,6 +3924,7 @@ int __cdecl FUN_00979770(Owner* owner,const Array* array){int count=array->count
 }   // namespace f3m_00979770
 
 // @f3 0x00978250 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkSweptTransformUtil::keyframeMotionState
 #include <math.h>
 #include <float.h>
 namespace f3m_00978250 {
@@ -4919,6 +4934,7 @@ void C::FUN_00970aa0(P* p, float s, V* out)
 }   // namespace f3m_00970aa0
 
 // @f3 0x00960c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollInstance::getPoseWorldSpace
 namespace f3m_00960c70 {
 
 __forceinline void accum(float& d, float r, float m) { d += r * m; }
@@ -5158,6 +5174,7 @@ void F3Owner::FUN_00960c70(F3Qs* poses) {
 }   // namespace f3m_00960c70
 
 // @f3 0x00972930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::combineMassProperties
 namespace f3m_00972930 {
 struct __declspec(align(16)) hkVector4
 {
@@ -5300,6 +5317,7 @@ int __cdecl FUN_00972930(hkMassElementArray* elements, hkpMassProperties* result
 }   // namespace f3m_00972930
 
 // @f3 0x00975d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): computeRecursiveShapeVolumeMassProperties
 extern unsigned long DAT_010f3170;
 namespace f3m_00975d50 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -5912,6 +5930,7 @@ void __stdcall FUN_0096b1c0(f3m_0096b1c0::Controller* c)
 }   // namespace f3m_0096b1c0
 
 // @f3 0x00975790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeGeometrySurfaceMassProperties
 namespace f3m_00975790 {
 static int clampCount(int n){if(n<0)return 0;return n;}
 
@@ -6548,6 +6567,7 @@ void Owner970b70::FUN_00970b70(Arg970b70* arg)
 }   // namespace f3m_00970b70
 
 // @f3 0x00961cd0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkaRagdollInstance::getWorldFromBoneTransform
 namespace f3m_00961cd0 {
 struct __declspec(align(16)) V1cd0
 {
@@ -7638,6 +7658,7 @@ void __cdecl FUN_009776f0(hkTime time, hkMotionState& motionState)
 }   // namespace f3m_009776f0
 
 // @f3 0x00970190 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpCollideTriangleUtil::calcBarycentricCoordinates
 namespace f3m_00970190 {
 // 0x00970190: hkpCollideTriangleUtil::calcBarycentricCoordinates(hkVector4Parameter pos, hkVector4Parameter t0,
 // hkVector4Parameter t1, hkVector4Parameter t2, hkPadSpu<hkReal> result[3]) of Havok 5.5.0 (hkpInternal, compiled
@@ -7998,6 +8019,7 @@ returnFalse:
 }   // namespace f3m_00971020
 
 // @f3 0x00976cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSweptTransformUtil::lerp2
 #include <math.h>
 namespace f3m_00976cd0 {
 // 0x00976cd0: hkSweptTransformUtil::lerp2(const hkSweptTransform& sweptTrans, hkTime t, hkTransform& transformOut)
@@ -8232,6 +8254,7 @@ void __cdecl FUN_00976cd0(const hkSweptTransform& sweptTrans, hkTime t, hkTransf
 }   // namespace f3m_00976cd0
 
 // @f3 0x009773a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSweptTransformUtil::lerp2Rel
 #include <math.h>
 namespace f3m_009773a0 {
 // 0x009773a0: hkSweptTransformUtil::lerp2Rel(const hkSweptTransform& sweptTrans, hkReal r, hkTransform& transformOut)
@@ -8815,6 +8838,7 @@ void hkMatrix3::FUN_0096ce80(const hkMatrix3& aTb, const hkMatrix3& bTc)
 }   // namespace f3m_0096ce80
 
 // @f3 0x0096cf70 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkMatrix3::setMulInverse
 namespace f3m_0096cf70 {
 // 0x0096cf70: hkMatrix3::setMulInverse(const hkMatrix3& aTb, const hkRotation& cTb) of Havok 5.5.0 (hkBase, compiled
 // with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -13417,6 +13441,7 @@ void hkpAabbPhantom::FUN_009789b0(const hkpWorldRayCastInput& input, hkpWorldRay
 }   // namespace f3m_009789b0
 
 // @f3 0x00960f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollInstance::getPoseModelSpace
 namespace f3m_00960f40 {
 // 0x00960f40: gives the pose of a ragdoll in model space (hkaRagdollInstance::getPoseModelSpace in Havok terms): the
 // pose is read in world space, then every bone transform is multiplied on the left by the inverse of the
@@ -13660,6 +13685,7 @@ void hkaRagdollInstance::FUN_00960f40(hkQsTransform* poseModelSpaceOut, const hk
 }   // namespace f3m_00960f40
 
 // @f3 0x00972180 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::convertInertiaTensorToPrincipleAxis
 namespace f3m_00972180 {
 // 0x00972180: hkpInertiaTensorComputer::convertInertiaTensorToPrincipleAxis(hkMatrix3& inertia, hkRotation& principleAxisOut)
 // of Havok 5.5.0 (hkpUtilities, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -16337,6 +16363,7 @@ int FUN_0096fa60(const Vfa60& p, const Vfa60& a, const Vfa60& b, Vfa60& out)
 }   // namespace f3m_0096fa60
 
 // @f3 0x00960820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaPoseMatchingUtility::findBestCandidatePoseIndex
 namespace f3m_00960820 {
 
 
@@ -16472,6 +16499,7 @@ int Owner_960820::FUN_00960820(const QsTransform_960820* pose, float* outDist)
 }   // namespace f3m_00960820
 
 // @f3 0x009608e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaPoseMatchingUtility::computeReferenceFrame
 #include <math.h>
 namespace f3m_009608e0 {
 namespace pose9608 {

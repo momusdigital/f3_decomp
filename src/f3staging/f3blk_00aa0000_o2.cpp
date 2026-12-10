@@ -1136,6 +1136,7 @@ bool Self::FUN_00aa6940()
 }
 
 // @f3 0x00aa0c60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundAABB::GetVertices
 struct CornerVec {
     float x,y,z;
     CornerVec() {}
@@ -3686,6 +3687,7 @@ void FUN_00aa8e30_cls::FUN_00aa8e30(FUN_00aa8e30_cls* arg)
 }   // namespace f3m_00aa8e30
 
 // @f3 0x00aabd50 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSUtilities::GetInverseWorldMatrix
 namespace f3_00aabd50 {
 struct NiPoint3 { float x, y, z; };
 struct ThreeByThreeMatrix {
@@ -6050,6 +6052,7 @@ void StandNode::FUN_00aa9660(float f)
 }   // namespace f3m_00aa9660
 
 // @f3 0x00ab0630 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTArray<FurnitureMark,NiTNewInterface<FurnitureMark> >::SetSize
 namespace qab0630 {
 struct Heap {void FUN_0086ba60(void*);};
 extern Heap DAT_01090a78;
@@ -6498,6 +6501,7 @@ void Controller::FUN_00ab8b90(ViewerStrings* strings)
 }   // namespace f3m_00ab8b90
 
 // @f3 0x00ab7f60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPSysArrayEmitter::GetPointFromObject
 namespace EmissionInterpolation {
 extern "C" int __cdecl rand();
 struct EmissionPoint {
@@ -7215,6 +7219,7 @@ void Worker::FUN_00aa3eb0()
 }   // namespace f3m_00aa3eb0
 
 // @f3 0x00ab4d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPSysMultiTargetEmitterCtlr::EmitParticles
 extern unsigned short DAT_01066b84;
 namespace f3m_00ab4d70 {
 namespace Task1953 {
@@ -8293,6 +8298,7 @@ void Self::FUN_00aad4e0(Target* target, Other* other, void* override)
 }
 
 // @f3 0x00aac080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPolygon2D::Area
 namespace f3m_00aac080 {
 namespace fo3_aac080 {
 struct Vertex { float x, y, z; };
@@ -8449,6 +8455,7 @@ void Owner::FUN_00aa9c80(ViewerStrings* strings)
 }   // namespace f3m_00aa9c80
 
 // @f3 0x00aa4b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): IOManager::LoadQueuedPriority
 extern bool DAT_01066430;
 namespace f3m_00aa4b30 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
@@ -9006,6 +9013,7 @@ bool FUN_00aa0010_Box::FUN_00aa0010(const NiPoint3* p)
 }   // namespace f3m_00aa0010
 
 // @f3 0x00aac680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPolygon2D::StoreConcaveVertices
 namespace f3m_00aac680 {
 struct Pt { float x, y, z; };
 struct PtArray {
@@ -10450,6 +10458,7 @@ void FUN_00aad310_Owner::FUN_00aad310()
 }   // namespace f3m_00aad310
 
 // @f3 0x00aaadc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiObjectGarbage::Update
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace f3m_00aaadc0 {
 extern "C" __declspec(dllimport) long __stdcall FUN_00d9b06c(volatile long* dest, long exchange, long comparand);
@@ -11800,6 +11809,7 @@ char f3m_00ab8ea0::Data::FUN_00ab8ea0(const Data* other)
 }   // namespace f3m_00ab8ea0
 
 // @f3 0x00aa6bb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSNodeReferences::BSNodeReferences
 namespace f3m_00aa6bb0 {
 struct Heap { void* FUN_0086b930(unsigned int bytes); };
 extern Heap DAT_01090a78;
@@ -12419,6 +12429,7 @@ f3m_00ab5680::Light* f3m_00ab5680::Light::FUN_00ab5680(void* cloning)
 }   // namespace f3m_00ab5680
 
 // @f3 0x00aba270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTextureData::CreateObject
 namespace f3m_00aba270 {
 void* __cdecl FUN_0089eb90(unsigned int size);
 
@@ -14968,6 +14979,7 @@ void __thiscall Ab0cc0Owner::FUN_00ab0cc0(int value)
 }   // namespace f3m_00ab0cc0
 
 // @f3 0x00aaeaf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSceneGraph::SetCameraFOV
 #include <math.h>
 extern double DAT_00dc2df0,DAT_00db7de8;
 extern float DAT_0116d9f4,DAT_0116d9e8;
@@ -17474,6 +17486,7 @@ S_00c4aca0_Obj* __thiscall S_00c4aca0_Self::FUN_00aab060(int arg)
 }   // namespace f3m_00aab060
 
 // @f3 0x00ab61a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPSysSimpleColorModifier::CopyMembers
 namespace f3m_00ab61a0 {
 namespace Worker2580 {
 struct CloneProcess;
@@ -18091,6 +18104,7 @@ void Owner::FUN_00aae450(int arg)
 }   // namespace f3m_00aae450
 
 // @f3 0x00aabe60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPolygon2D::CreateTriShape
 namespace f3m_00aabe60 {
 namespace task2627 {
 void* __cdecl FUN_0089eb90(unsigned int);
@@ -19537,6 +19551,7 @@ void FUN_00ab78d0_cls::FUN_00ab78d0(float* pfValue, int b)
 }   // namespace f3m_00ab78d0
 
 // @f3 0x00aabca0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSUtilities::ProcessSelectiveUpdate
 namespace f3m_00aabca0 {
 namespace f3_2710 {
 struct Node { virtual void v0(); virtual void v1(); virtual void v2(); virtual Node* GetNode();
@@ -19811,6 +19826,7 @@ int FUN_00aa2040_cls::FUN_00aa2040(int a1)
 }   // namespace f3m_00aa2040
 
 // @f3 0x00aaee20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSceneGraph::UpdateCameraFOV
 namespace f3m_00aaee20 {
 namespace task2708 {
 struct CameraViewportC52
@@ -23288,6 +23304,7 @@ FUN_00aa6010::FUN_00aa6010(int v):IntData(v){FUN_008245d0(DAT_0116d6e0);}
 }   // namespace f3m_00aa6010
 
 // @f3 0x00aa5120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): QueuedFileEntry::SetFileName
 #include <string.h>
 extern "C" char DAT_01090a78;
 namespace f3m_00aa5120 {
@@ -24644,6 +24661,7 @@ State00ab5db0* State00ab5db0::FUN_00ab5db0(unsigned int flags) {
 }   // namespace f3m_00ab5db0
 
 // @f3 0x00aa6910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSStream::FreeAllObjects
 namespace f3m_00aa6910 {
 struct Object_aa6910 {
     unsigned int unk000;
@@ -26172,6 +26190,7 @@ void __thiscall FUN_00ab4120_cls::FUN_00ab4120(RefQ* pObj)
 }   // namespace f3m_00ab4120
 
 // @f3 0x00ab7400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMasterParticleSystem::UpdateParticleSystemList
 namespace f3m_00ab7400 {
 struct Array00ab7400 {
     void* table;
@@ -32009,6 +32028,7 @@ bool Owner::FUN_00aa70e0(){
 }   // namespace f3m_00aa70e0
 
 // @f3 0x00aa42d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): IOManager::RequeuePrioritiesToNewPriority
 namespace f3m_00aa42d0 {
 namespace S00aa42d0_ns {
 
@@ -34166,6 +34186,7 @@ void Owner::FUN_00aaf920(Context* context){
 }   // namespace f3m_00aaf920
 
 // @f3 0x00aab8c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSUtilities::ReflectCameraAboutArbitraryPlane
 #include <math.h>
 namespace f3m_00aab8c0 {
 namespace f3m_00aab8c0 {
@@ -34462,6 +34483,7 @@ bool ScannerAA26::FUN_00aa26f0(unsigned int auiBucket, __int64& arKey, PtrAA26& 
 }   // namespace f3m_00aa26f0
 
 // @f3 0x00ab2d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTestObjects::CreateCappedCylinder
 extern float FUN_00e8af38;
 namespace f3m_00ab2d70 {
 struct NiPoint3

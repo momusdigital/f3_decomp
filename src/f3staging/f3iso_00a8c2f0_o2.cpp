@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a8c2f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): findChildWithHint
 extern unsigned long DAT_010f3170;
 namespace f3m_00a8c2f0 {
 namespace monitor_stream {

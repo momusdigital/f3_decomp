@@ -1517,6 +1517,7 @@ void MoppMachine::FUN_00a96780(const MoppState* state, const unsigned char* code
 }   // namespace f3m_00a96780
 
 // @f3 0x00a8fe00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpPrimitiveDrawer::displayPlane
 #include <math.h>
 extern const double DAT_00e889a0;
 extern const float DAT_00dc076c;

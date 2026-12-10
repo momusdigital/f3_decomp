@@ -4595,6 +4595,7 @@ struct S_00b7ac20_Callable
 {
     // Empty virtual no-op body; does nothing.
 // @f3 0x00afd570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::DisableNonVolatileConstantsForPass
 struct C_00afd570_Owner {
     struct NodeView {
         int f00;
@@ -13422,6 +13423,7 @@ struct Setup051
 };
 // Acquires render targets and calls FUN_00b6da10 on them, then adds acquired kinds 17, 9, 22 and 19 to the active lists and calls Slot37 on their textures.
 // @f3 0x00af1500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTextureManager::PrecreateTextures
 // Current context provides Setup051, Target051, TextureOf, FencePtr and typed pool Insert helpers.
 struct AcquireAF1500 {
     Target051* FUN_00af1470(NiRenderer_b6d170*,int kind,int flags,Target051* reference,unsigned int bytes);
