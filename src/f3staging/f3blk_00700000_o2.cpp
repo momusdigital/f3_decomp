@@ -6172,6 +6172,7 @@ void SaveActor::FUN_007003c0(unsigned flags) {
 }
 
 // @f3 0x00707450 (community match, verified in this file)
+ // Proposed name (inferred, high confidence): Actor::PostAnimBlock
  extern int DAT_00f4eb6c[]; extern float DAT_0106de40; extern double DAT_00dbe1e8;
 namespace f3m_00707450 {
 extern "C" void _ReadWriteBarrier();
@@ -8420,6 +8421,7 @@ bool Owner::FUN_00703b50(){List* list=query.FUN_0040bfa0();if(!list||(!list->nex
 }   // namespace f3m_00703b50
 
 // @f3 0x00701ab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::ReloadTargets
 namespace f3m_00706310 { namespace batch12_20 {
 struct ObjectExt : Object { void FUN_0045e360(int); };
 struct Arg701ab0 { int value; Arg701ab0(int x):value(x){} };
@@ -12269,6 +12271,7 @@ unsigned short Actor2::FUN_00700230(unsigned flags) {
 }   // namespace f3m_00700230
 
 // @f3 0x00701ff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::InitiateDialogue
 namespace z701ff0 {
 struct Owner; struct Task;
 struct Process {
@@ -17211,6 +17214,7 @@ bool Owner::FUN_00700a80(unsigned flags){Context* context;if(this==tls.current)c
 }   // namespace f3m_00700a80
 
 // @f3 0x0070a6c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::UnhideDismemberedLimb
 namespace f3m_0070a6c0 {
 namespace updatea6 {
 struct Owner;
@@ -32232,6 +32236,7 @@ void N70f4c0::Actor::FUN_0070f4c0(unsigned int arg0, unsigned int arg1)
 }   // namespace f3m_0070f4c0
 
 // @f3 0x007086f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetDetectionLevelAgainstActor
 namespace N71a690 {
 
 struct DetectionPackage708 : Package
@@ -32689,6 +32694,7 @@ __declspec(noalias) int ActorMethods708::FUN_007086f0(bool calculate, ActorMetho
 }
 
 // @f3 0x00701c60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetGunSkill
 namespace w9_701c60 {
 struct Obj148 {
     int unk00;
@@ -46363,6 +46369,7 @@ void Actor::FUN_00702a80(float elapsed) {
 }
 
 // @f3 0x00702db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::GetClosestBone
 extern __declspec(thread) void* g_S00702db0_tlsCell;
 extern __declspec(thread) void* g_S00702db0_tlsRef;
 extern float flt_00dc31b4;
@@ -51686,6 +51693,7 @@ bool Actor708::FUN_00708bf0(Actor708* actor) {
 }
 
 // @f3 0x0070aeb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::QueueReplacementLocomotions
 namespace ModelUpdate369 {
 extern const char* __cdecl FUN_00c01ef0(const char* path, const char* fragment);
 
@@ -62007,6 +62015,7 @@ void Character::FUN_0071e7d0(bool action,bool enabled) {
 }
 
 // @f3 0x007041b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::MoveToSafePoint
 namespace Local7041 {
 struct FormData;
 struct Vec {float x,y,z;
@@ -67669,6 +67678,7 @@ void GameObject70::FUN_0070a070(const Point70* input,float angle,void* cell,void
 }
 
 // @f3 0x00704fd0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Actor::UpdateMovement
 namespace f3m_00704fd0 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 
@@ -70420,6 +70430,7 @@ bool Actor::FUN_00718a90()
 }
 
 // @f3 0x0070a7a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::UpdateDismemberedLimbVel
 extern char* DAT_00e207a8;
 extern const char* DAT_00f5a4a0[];
 extern float DAT_00f60d20;
@@ -70590,7 +70601,6 @@ void Owner70a7a0::FUN_0070a7a0()
 }   // namespace f3m_0070a7a0
 
 // @f3 0x00705930 (community match, verified in this file)
-// Proposed name (inferred, high confidence): Actor::LineOfSight
 // Actor::LineOfSight (FO3 0x00705930). Port of the New Vegas twin fallout/ai/actor_magic.cpp (Actor_LineOfSight).
 // Optimised code: matches under /MT /O2 /GS /EHsc /Gy (the pack lists /Od).
 namespace co4_705 {
@@ -71885,6 +71895,7 @@ bool S705Actor::FUN_00705930(bool force, S705Actor* other, bool mode, int* resul
 }
 
 // @f3 0x00701460 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::DoWeaponKillForce
 #include <math.h>
 namespace S701460 {
 
@@ -80343,6 +80354,7 @@ void f3m_007084f0::Actor::FUN_007084f0(Actor* target)
 }
 
 // @f3 0x007060d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::LineOfSight
 namespace ns_007060d0 {
 struct FNV_ALIGN(16) HkVec4
 {

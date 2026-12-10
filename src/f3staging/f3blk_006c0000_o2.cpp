@@ -299,6 +299,7 @@ void __cdecl FUN_006d1930(unsigned int first, unsigned int last) {
 }
 
 // @f3 0x006d47a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSSaveLoadManager::GetFullPath
 extern "C" int __cdecl strcat_s(char*,unsigned int,const char*);
 extern const char DAT_00e0f198[];
 struct FUN_006d47a0 {
@@ -5237,6 +5238,7 @@ void FUN_006d4660()
 }
 
 // @f3 0x006d4d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::EndLoadGame
 namespace f3m_006d4d70 {
 
 struct QMgrA {
@@ -5385,6 +5387,7 @@ void __stdcall FUN_006dac90(Item* p,char a,int b) { p->a=a; p->b=b; }
 }   // namespace f3m_006dac90
 
 // @f3 0x006d62a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSCellNumericIDArrayMap::Clear
 namespace f3m_006d62a0 {
 namespace f3m_006d62a0 {
 
@@ -5636,6 +5639,7 @@ void Saver6d2c00::FUN_006d2c00(int aValue)
 }   // namespace f3m_006d2c00
 
 // @f3 0x006d6c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadReferencesMap::AddReference
 namespace f3m_006d6c20 {
 struct FUN_006d6a10
 {
@@ -6131,6 +6135,7 @@ void Owner::FUN_006ddf40(void* p) { void* converted=FUN_00455190(p); if(converte
 }   // namespace f3m_006ddf40
 
 // @f3 0x006d6320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadReferencesMap::Clear
 namespace f3m_006d6320 {
 
 class F3Value6d6320
@@ -10672,6 +10677,7 @@ bool Owner::FUN_006dcdd0(unsigned* out,unsigned bytes){bool missing=false;FUN_00
 }   // namespace f3m_006dcdd0
 
 // @f3 0x006d4bf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::StartLoadGame
 namespace f3m_006d4bf0 {
 struct Queue4bf0 { void FUN_004c18d0(); };
 struct Loader4bf0 { void FUN_00431ba0(); };
@@ -11967,6 +11973,7 @@ bool SaveNameParser::FUN_006da780(File* file, int* piNumber, char* location, cha
 }   // namespace f3m_006da780
 
 // @f3 0x006d5d20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::GetPlayerLocationName
 #include <string.h>
 
 namespace n6d5d20 {
@@ -15749,6 +15756,7 @@ void SaveFormatter::FUN_006d85d0(char* buffer, SaveForm* form, unsigned int flag
 }
 
 // @f3 0x006d7120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadStatsMap::OutputStats
 namespace f3m_006d7120 {
 // FO3 0x006d7120: save/load statistics text dump (FNV twin SaveLoadStatsDump::FUN_00853e10, bgssaveloadstructs.cpp).
 // Literal port of the FNV body; FO3 inlines the stream write, the size measure, the map's first position, the
@@ -19159,6 +19167,7 @@ int __cdecl FUN_006d3bf0(Context* context,TESObjectREFR* ref,Flags flags){
 }
 
 // @f3 0x006dc880 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): SaveStats::~SaveStats
 namespace n6dc880 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -22564,6 +22573,7 @@ void Packed::FUN_006d6d10(unsigned input) {
 }
 
 // @f3 0x006d3200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ReferenceInitialData::GetOriginalLocationCellAndWorld
 namespace f3m_006d3200 {
 namespace Resolve6d3200 {
 struct Form {void* FUN_00501d20(unsigned,unsigned);};
@@ -29327,6 +29337,7 @@ next:
 }
 
 // @f3 0x006dae50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SaveStats::PrintStats
 #include <string.h>
 struct RefNameAccess { const char* FUN_004e9a10(); };
 namespace R6dae50 {

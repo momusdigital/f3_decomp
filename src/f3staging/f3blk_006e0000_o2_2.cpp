@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006e2c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Calendar::GetSeason
 namespace f3m_006e2c20 {
 namespace Mode6e2c {
 struct Data {

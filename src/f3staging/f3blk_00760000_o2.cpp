@@ -18679,6 +18679,7 @@ int FUN_0076c870_c::Slot0()
 }
 
 // @f3 0x00763dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleLowProcess::SaveGame
 extern bool DAT_01079d20;
 namespace f3m_00763dc0 {
 struct QSubSave { void FUN_0076a960(); };
@@ -24548,6 +24549,7 @@ bool Ref_50c0::FUN_007650c0()
 }
 
 // @f3 0x00763c00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): MiddleLowProcess::DamageModActorValueF
 struct AvOwner7 {
     int unk00;
     int unk04;
@@ -47186,6 +47188,7 @@ tail:
 }
 
 // @f3 0x00763550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::ProcessEat
 namespace f3m_00763550 {
 namespace T2089 {
 struct Ref { void* FUN_004f26c0(); };
@@ -82968,6 +82971,7 @@ void Manager::FUN_00772620(void* poison)
 }   // namespace f3m_00772620
 
 // @f3 0x00761620 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): MiddleHighProcess::UpdateDeferredHideDismemberedLimbs
 namespace f3m_00761620 {
 struct Heap {void FUN_0086ba60(void* pointer);};
 extern Heap DAT_01090a78;
@@ -106455,6 +106459,7 @@ void PlayerCharacter::FUN_0077d670(bool force)
 }  // namespace n77d670
 
 // @f3 0x007618c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::GetTargetForPackage
 namespace f3m_007618c0 {
 namespace n7618c0 {
 struct Obj30

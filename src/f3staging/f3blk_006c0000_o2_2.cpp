@@ -31,6 +31,7 @@ void __stdcall FUN_006d4190(char* output,unsigned int capacity) {
 }   // namespace f3m_006d4190
 
 // @f3 0x006deb90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::PrepForLoadSave
 namespace f3m_006deb90 {
 
 
@@ -305,6 +306,7 @@ FUN_006c09c0::~FUN_006c09c0() {
 }   // namespace f3m_006c09c0
 
 // @f3 0x006d4900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::CloseSaveFile
 #include <windows.h>
 #include <string.h>
 extern int DAT_01079b70;

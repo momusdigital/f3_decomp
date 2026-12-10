@@ -1407,6 +1407,7 @@ void Owner479::FUN_00754410(Actor479* actor) {
 }
 
 // @f3 0x007544d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::SetAnimation
 namespace f3m_007544d0 {
 extern "C" void* __cdecl memset(void*,int,unsigned int);
 void __cdecl FUN_006e33e0(void*);
@@ -7304,6 +7305,7 @@ void Obj_00749fb0::FUN_00749fb0()
 }   // namespace f3m_00749fb0
 
 // @f3 0x00749e80 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): LowProcess::DamageModActorValueF
 namespace N749E80 {
 struct Info749 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; unsigned int flags; bool IsFlag8() const { return (flags >> 8) & 1; } };
 extern Info749* DAT_01073eb8[];
@@ -8653,6 +8655,7 @@ unsigned short LowProcess::FUN_0074bf30(unsigned int flags, int arg)
 }
 
 // @f3 0x007537b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::ProcessCombat
 extern float DAT_00f5ebd8;
 namespace f3m_007537b0 {
 struct Proc7537b0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void Reset();
@@ -14635,6 +14638,7 @@ void FleeProcedure::FUN_00752bb0(Actor* actor)
 }   // namespace f3m_00752bb0
 
 // @f3 0x007563d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::ClearLastHitData
 namespace Task1139 {
 struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -14653,6 +14657,7 @@ void Process::FUN_007563d0() {
 }
 
 // @f3 0x00756340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::SetLastHitData
 namespace f3m_00756340 {
 namespace task1155 {
 struct Memory {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Memory DAT_01090a78;
@@ -21566,6 +21571,7 @@ void Process::FUN_00753c60(Actor* actor,int increment) {
 }   // namespace f3m_00753c60
 
 // @f3 0x00754250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::ProcessDialogueActivate
 namespace Native1606 {
 struct Actor; struct Package; struct Process;
 extern Actor* DAT_0107a104;
@@ -22551,6 +22557,7 @@ void AssignedOwner::FUN_0074c8c0(AssignedTarget* t){if(t)t->FUN_004e6a90(true);A
 }   // namespace f3m_0074c8c0
 
 // @f3 0x00754680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::ReloadDynamicIdleOn1stPerson
 namespace f3m_00754680 {
 struct Player754680;
 struct Target754680;
@@ -23596,6 +23603,7 @@ void Process::FUN_0074aad0(Actor* actor,bool flag,int value,bool other) {
 }
 
 // @f3 0x0074cb30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LowProcess::ProcessPatrolStartTravelToNextRef
 namespace Event74 {
 struct Actor;
 struct Form { void** table; unsigned char type; };
@@ -28840,6 +28848,7 @@ void f3m_00740df0::Owner::FUN_00740df0(int a, int b, int c)
 }
 
 // @f3 0x0074a480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LowProcess::CreateFollowforEscort
 #include <windows.h>
 namespace f3m_0074a480 {
 
@@ -29881,6 +29890,7 @@ bool LowProcess::FUN_0074b1c0(Actor* actor, bool acquire)
 }
 
 // @f3 0x00753220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::ProcessFollowOneHour
 #include <math.h>
 namespace f3m_00753220 {
 namespace Follow1970 {
@@ -35058,6 +35068,7 @@ void Proc::FUN_00753f40(Actor* target)
 }   // namespace f3m_00753f40
 
 // @f3 0x0074e000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LowProcess::ProcessPatrolTravelingToNextRef
 #include <math.h>
 namespace F74E000 {
 struct Vec3 { float x; float y; float z; };
@@ -37226,6 +37237,7 @@ FUN_00749ae0::~FUN_00749ae0() {
 }
 
 // @f3 0x00753560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::ProcessActivateOneHour
 #include <math.h>
 namespace activation2051 {
 struct Actor;struct Package;
@@ -40590,6 +40602,7 @@ void Process::FUN_00755f50(Ref* actor, Data* data)
 }   // namespace f3m_00755f50
 
 // @f3 0x0075f960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::ProcessAcquire
 namespace f3m_0075f960 {
 namespace N75f960 { struct Ref75f960; }
 class TESBoundObject : public TESForm {};
@@ -51552,6 +51565,7 @@ void Owner::FUN_00758880(Ref* a, Ref* b)
 }
 
 // @f3 0x007553c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::UpdateAimSequences
 extern float DAT_01090bac, DAT_0107b774, DAT_0106de64, DAT_0107b78c, DAT_0107b798;
 namespace f3m_007553c0 {
 namespace q7553c0 {
@@ -68494,6 +68508,7 @@ void Owner::FUN_0075eb10(Actor* actor) {
 }
 
 // @f3 0x00742790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::ProcessGuard
 extern float DAT_00db38b8;
 extern float DAT_00db99c8;
 namespace f3m_00742790 {
@@ -74895,6 +74910,7 @@ int QThis::FUN_00750600(QForm* actor, QForm* pkg, bool direct)
 }
 
 // @f3 0x0075a4c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::GetSaveSize
 namespace Match74af00 {
 extern RuntimeTypeInfo DAT_00f47c40;
 }
@@ -76142,6 +76158,7 @@ int Owner::FUN_007561f0(Argument* arg){if(!data)return 0;Weapon* weapon=data->we
 }   // namespace f3m_007561f0
 
 // @f3 0x0075c9c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): MiddleHighProcess::StoreDamageNodes
 namespace f3m_0075c9c0 {
 namespace f3m_0075c9c0 {
 
@@ -76721,6 +76738,7 @@ void Owner::FUN_0074c620(int a,int b,int c) {
 }   // namespace f3m_0074c620
 
 // @f3 0x007564f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): MiddleHighProcess::CheckCachedValueFlags
 namespace f3m_007564f0 {
 namespace f3m_007564f0 {
 struct Extra {unsigned unk;bool FUN_0040aec0();};
@@ -83844,6 +83862,7 @@ bool Owner::FUN_00749920(unsigned int a, unsigned int b)
 }   // namespace f3m_00749920
 
 // @f3 0x0074ceb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LowProcess::ProcessGuard
 extern float DAT_00db38b8;
 extern float DAT_00db99c8;
 namespace f3m_0074ceb0 {
@@ -88347,6 +88366,7 @@ void Owner::FUN_00749ba0()
 }
 
 // @f3 0x00750010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LowProcess::ClearData
 namespace f3m_00750010 {
 
 struct Heap750010 { void FUN_0086ba60(void* p); };
@@ -88443,6 +88463,7 @@ void Owner750010::FUN_00750010()
 }
 
 // @f3 0x0075cbe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MiddleHighProcess::TryReserveProjectileClones
 namespace n75cbe0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };

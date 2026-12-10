@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006315e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuManager::CreateMenuByClass
 namespace f3m_006315e0 {
 // Menu factory: each menu has its own out-of-line constructor.
 struct MenuHeap { void* FUN_0086b930(unsigned size); void Free(void* p); };

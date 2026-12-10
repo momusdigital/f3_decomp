@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0063c810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CreditsMenu::InitCreditsRoot
 int __cdecl FUN_00c047de(const char*);
 extern const char DAT_00e04f58[];
 extern const float DAT_00e04f54;

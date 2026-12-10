@@ -10335,6 +10335,7 @@ void* Owner::FUN_0060ab80(unsigned int count){return allocator->FUN_0086c710(cou
 }   // namespace f3m_0060ab80
 
 // @f3 0x0061f8c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::UpdateCursor
 #include <intrin.h>
 #include <string.h>
 extern "C" unsigned long _tls_index;

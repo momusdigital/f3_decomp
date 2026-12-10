@@ -15918,6 +15918,7 @@ int Owner0073bd70::FUN_0073bd70() {
 }   // namespace f3m_0073bd70
 
 // @f3 0x00739980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::ClearCombatHeadTrackTarget
 namespace f3m_00739980 {
 // FNV recovery:1803 and HighProcess::RefreshTargetState.
 namespace Task0512 {
@@ -21478,6 +21479,7 @@ void Foo_0073afd0::FUN_0073afd0(int a) {
 }   // namespace f3m_0073afd0
 
 // @f3 0x0073aeb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): LowProcess::SetEssentialDownTimer
 namespace f3m_0073aeb0 {
 struct S73aeb0 { char pad[0xa4]; float v; void FUN_0073aeb0(float x); };
 
@@ -25812,6 +25814,7 @@ void Owner73ae10::FUN_0073ae10(unsigned char a)
 }   // namespace f3m_0073ae10
 
 // @f3 0x0073ae50 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): LowProcess::SetFollower
 namespace f3m_0073ae50 {
 struct Owner0073ae50
 {
@@ -25907,6 +25910,7 @@ void Owner0073af50::FUN_0073af50(unsigned char a)
 }   // namespace f3m_0073af50
 
 // @f3 0x0073af80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LowProcess::SetAlert
 namespace f3m_0073af80 {
 struct Owner0073af80
 {
@@ -28107,6 +28111,7 @@ void Target397f0::FUN_007397f0(unsigned int index, Item397f0* item)
 }   // namespace f3m_007397f0
 
 // @f3 0x00730970 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): HighProcess::GetCurrentHeadTrackType
 namespace f3m_00730970 {
 struct Owner7309 {
     int unk000;
@@ -31190,6 +31195,7 @@ void N724ED0::Owner::FUN_00724ed0(Target* target){if(target&&target->Enabled()&&
 }   // namespace f3m_00724ed0
 
 // @f3 0x0072fff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::StopSoundHandle
 namespace f3m_0072fff0 {
 namespace N72FFF0 {
 struct Entry{int handle;bool active;int value;bool FUN_00bd0390();bool FUN_00bd0160();void FUN_00bd0140();void FUN_00bd03b0();
@@ -32591,6 +32597,7 @@ unsigned char Owner::FUN_00730130(void* first,void* second){if(!DAT_00f6e688[kin
 }
 
 // @f3 0x007399d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): HighProcess::ClearDialogHeadTrackTarget
 extern float DAT_00f5e8fc;
 namespace f3m_007399d0 {
 namespace ClearState {
@@ -35947,6 +35954,7 @@ void N725120::Owner::FUN_00725120(unsigned unused){value=0;count=0;EnterCritical
 }   // namespace f3m_00725120
 
 // @f3 0x00730040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::StartTorchSound
 namespace f3m_00730040 {
 namespace Cached{struct Value{void*object;bool valid;void*extra;bool FUN_00bd0390();Value&operator=(const Value&other){object=other.object;valid=other.valid;extra=other.extra;return *this;}};struct Source{Value FUN_00766c00(void*,bool,unsigned,bool);};struct Setting{unsigned unk00,unk04,unk08;void*value;void*Value(){return value;}};struct Manager{Setting*FUN_0043bcc0(const char*);};extern Manager*DAT_0106cdcc;extern const char DAT_00e150b8[];struct Owner{
 unsigned unk000;
@@ -43211,6 +43219,7 @@ void Q8b30::FUN_00728b30(int a)
 }   // namespace f3m_00728b30
 
 // @f3 0x007382e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::GetSaveSize
 extern char str_00db4360[];
 namespace f3m_007382e0 {
 struct QNode { void* item; QNode* next; };
@@ -47412,6 +47421,7 @@ float Owner::FUN_00729bd0() {
 }   // namespace f3m_00729bd0
 
 // @f3 0x007396c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): HighProcess::SetDefaultHeadTrackTarget
 namespace f3m_007396c0 {
 namespace Task0617 {
 struct Reference { void FUN_004e6a90(bool); };
@@ -53935,6 +53945,7 @@ void Owner729e70::FUN_00729e70(int index, int unused) {
 }   // namespace f3m_00729e70
 
 // @f3 0x007305a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): HighProcess::DamageModActorValueF
 namespace f3m_007305a0 {
 namespace f3m_007305a0 {
 struct Heap7305a0 { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
@@ -57920,6 +57931,7 @@ void N72BBC0::Owner::FUN_0072bbc0(Actor* actor){Object* object=0;Object* initial
 }   // namespace f3m_0072bbc0
 
 // @f3 0x00731ad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::InitBoneLOD
 extern "C" void _ReadWriteBarrier();
 struct Rtti731 { int unk00; };
 extern Rtti731 DAT_0116da58;
@@ -63725,6 +63737,7 @@ bool Proc104::FUN_0072f370(Actor104* actor, int unused)
 }   // namespace f3m_0072f370
 
 // @f3 0x0072dac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::ProcessDialogueActivate
 namespace Interaction1889 {
 struct InteractionActor;
 struct InteractionProcess;
@@ -70560,6 +70573,7 @@ void Requirement::FUN_0072bcb0(Actor* actor)
 } // namespace ActorRequirement
 
 // @f3 0x007392e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::FadeUpdate
 struct Actor739 {
     virtual void v00();
     virtual void v01();
@@ -86269,6 +86283,7 @@ bool Process::FUN_0073f910(Actor* actor)
 }
 
 // @f3 0x0072e6e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HighProcess::ProcessDialogue
 #include <math.h>
 namespace interaction1991 {
 struct Obj; struct Task;
@@ -100424,6 +100439,7 @@ void Owner::FUN_0073f500(Owner* actor)
 }
 
 // @f3 0x00739f10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): HighProcess::ProcessGuardWaitToAttack
 #include <math.h>
 extern unsigned int DAT_01071664;
 extern float DAT_00e12830;

@@ -198,6 +198,7 @@ struct C_0073a4c0 { void FUN_0073a4c0(); };
 void C_0073a4c0::FUN_0073a4c0() { *(void**)this = (void*)&DAT_00e150f0; }
 
 struct C_00748e20 { void FUN_00748e20(); };
+// Proposed name (inferred, high confidence): LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapIterator::~LockFreeMapIterator
 void C_00748e20::FUN_00748e20() { *(void**)this = (void*)&DAT_00e15ca8; }
 
 struct C_007d17f0 { void FUN_007d17f0(); };
