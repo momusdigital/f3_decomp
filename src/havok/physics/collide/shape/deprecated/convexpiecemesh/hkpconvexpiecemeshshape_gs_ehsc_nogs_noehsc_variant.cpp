@@ -340,6 +340,7 @@ class PieceSourceE49 : public PieceBaseE49, public PieceAgentE49
 };
 
 // @f3 0x00a77090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexPieceMeshShape::getChildShape
 struct VecF49 {
     float x, y, z, w;
     inline VecF49& operator=(const VecF49& v)

@@ -1017,6 +1017,7 @@ struct ViewerPrefix {
 };
 struct Viewer : ViewerPrefix, ViewerPart {};
 // @f3 0x009f4270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBodyInertiaViewer::postSimulationCallback
 #include <new>
 extern unsigned long DAT_010f3170;
 void FUN_00901e90(void*, int, int);

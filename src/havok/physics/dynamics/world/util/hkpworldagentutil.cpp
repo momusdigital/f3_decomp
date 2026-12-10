@@ -181,6 +181,7 @@ S_00cc10b0_Island* __cdecl PickIslandByValue(S_00cc10b0_Agent* agent, S_00cc10b0
 void __cdecl FUN_00cfea30(int* p, S_00cc10b0_Agent* agent, int w, S_00cc10b0_Island* island);
 
 // @f3 0x00944730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldAgentUtil::removeAgent
 struct S_00cc10b0_EntityF3
 {
     int unk000;
@@ -403,6 +404,7 @@ struct Owner
 void __cdecl FUN_00cc10b0(Owner* owner);
 // Calls Invoke on the interface object reached through root's displacement-indexed entry, then calls FUN_00cc10b0.
 // @f3 0x009447d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldAgentUtil::removeAgentAndItsToiEvents
 void __cdecl FUN_00944730(Owner* owner);
 
 void __cdecl FUN_00cc1160(Owner* owner)
@@ -578,6 +580,7 @@ struct ItemOwner
 void __cdecl FUN_00cfdbe0(void* pItem, void* pContext);
 
 // @f3 0x007a6d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroupStrategyAdvance::Execute
 struct ItemOwner;
 struct Call7a6d70 { void FUN_0079fc80(void* item, int n); };
 struct Ent7a6d70 { int key; void* item; };

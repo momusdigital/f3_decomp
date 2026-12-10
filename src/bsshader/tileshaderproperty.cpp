@@ -313,6 +313,7 @@ struct FUN_00bb7c30 : FUN_00ba8e50
 
 // Initializes the object's texture pointers, color, float fields, flags and integer fields to their default values.
 // @f3 0x00b39a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TileShaderProperty::TileShaderProperty
 FUN_00bb7c30::FUN_00bb7c30(bool bFlag)
 {
     m_spTexture = 0;

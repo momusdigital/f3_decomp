@@ -50,6 +50,7 @@ struct FUN_00e022d0_cls : SpawnedBase
 
 // Frees the data array via the audio allocator, resets the members, destroys the base and optionally frees the object itself.
 // @f3 0x00775310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::RemoveSpell
 namespace f3m_00775310 {
 struct Base775310 {
     void FUN_004068c0(int a);

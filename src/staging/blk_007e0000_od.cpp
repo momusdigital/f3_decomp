@@ -221,6 +221,7 @@ extern int DAT_011a0bb0;
 extern Flt g_011db63c;
 // If g_011db63c is nonzero, calls the model loader with DAT_011a0bb0, true, true, then sets g_011db63c to 0.
 // @f3 0x00452cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESContainer::RemoveContainerObject
 struct A1450MemoryManager { void Deallocate(void*); };
 extern A1450MemoryManager DAT_011f6238;
 struct FUN_00cbc810_cls { void RemoveKey(unsigned int* key); };

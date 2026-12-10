@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b11470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceManager::GetDepthRenderedTexture
 namespace f3m_00b11470 {
 namespace Sb11470_ {
 

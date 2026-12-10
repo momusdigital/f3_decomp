@@ -202,6 +202,7 @@ struct FUN_00a8d750 : NiImageReader
     virtual void vfn_x();
 };
 // @fnv 0x00a8d750
+// Proposed name (inferred, high confidence): NiTGAReader::NiTGAReader
 FUN_00a8d750::FUN_00a8d750()
 {
     b100 = 0;

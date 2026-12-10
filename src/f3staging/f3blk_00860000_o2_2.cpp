@@ -32,6 +32,7 @@ void Heap398::FUN_0086e540(void* memory) {
 }   // namespace f3m_0086e540
 
 // @f3 0x0086d9d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AbstractHeap::AbstractHeap
 #include <windows.h>
 extern int DAT_00e2804c;
 namespace f3m_0086d9d0 {

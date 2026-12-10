@@ -8,6 +8,7 @@ struct O_005cbfb0 { int u1, u2; RC_005cbfb0* sp; };
 struct P_005cbfb0 { void FUN_0086ba60(O_005cbfb0*); };
 extern P_005cbfb0 DAT_01090a78;
 
+// Proposed name (inferred, high confidence): NiTMap<unsigned int,NiPointer<ReferenceObstacleArray> >::DeleteItem
 void __stdcall FUN_005cbfb0(O_005cbfb0* o)
 {
     RC_005cbfb0** pp = &o->sp;
@@ -85,6 +86,7 @@ void* __cdecl FUN_0089eb90(unsigned int);
 extern char DAT_00e2165c;
 
 struct S_00830700 { void* v; char pad[0x44]; int f48; void __thiscall FUN_0082f3d0(void); };
+// Proposed name (inferred, high confidence): NiSourceCubeMap::CreateObject
 void* FUN_00830700()
 {
     S_00830700* p = (S_00830700*)FUN_0089eb90(0x4c);
@@ -195,6 +197,7 @@ D_00864dc0* FUN_00864dc0()
 
 
 
+// Proposed name (inferred, high confidence): SetModeFlags
 bool __cdecl FUN_0086e610(int sel, int* out, unsigned* fl)
 {
     *fl &= 0xffffff0f;

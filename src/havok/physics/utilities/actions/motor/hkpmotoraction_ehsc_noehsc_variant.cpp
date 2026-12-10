@@ -64,6 +64,7 @@ class hkpMotorActionMA : public hkpMotorAction
 };
 
 // @f3 0x009da400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMotorAction::clone
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned int DAT_010f3170;
 

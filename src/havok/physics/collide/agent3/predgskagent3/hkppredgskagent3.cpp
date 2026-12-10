@@ -466,6 +466,7 @@ void __cdecl FUN_00db60c0(Request*, float, float, float, ResultData*, AlignedVec
 void __cdecl ProcessCollision(Request*, unsigned char*, ResultData*, ResultData*, Cache*, AlignedVec*, Output*);
 void __cdecl FUN_00dae3a0(Cache*, AlignedVec*, int, Output*, void*);
 // @f3 0x009cc270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPredGskAgent3::process
 // 0x009cc270: predictive GSK agent (agent3) process, x87 build of the vector maths.
 extern unsigned long DAT_0116913c;
 extern char DAT_00e7f388[];

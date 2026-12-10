@@ -337,6 +337,7 @@ struct hkGskAgentS
 };
 
 // @f3 0x00a35890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGskfAgent::processCollision
 extern "C" void* DAT_00fdf044;
 typedef void* (__stdcall* Getter00a3)(DWORD);
 extern char DAT_00e8603c[];

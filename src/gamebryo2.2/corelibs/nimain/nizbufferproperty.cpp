@@ -43,6 +43,7 @@ struct FUN_00a5f480_cls
 };
 
 // @fnv 0x00a5f480
+// Proposed name (inferred, high confidence): NiZBufferProperty::IsEqual
 bool FUN_00a5f480_cls::IsEquivalent(void* other)
 {
     if (!reinterpret_cast<FUN_00a62140_shell*>(this)->FUN_00a62140(other))

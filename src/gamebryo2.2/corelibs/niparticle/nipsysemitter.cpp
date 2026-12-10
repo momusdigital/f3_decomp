@@ -29,6 +29,7 @@ struct FUN_00c220a0_shell
 };
 
 // @fnv 0x00c220a0
+// Proposed name (inferred, high confidence): NiFlipController::`scalar deleting destructor'
 void* __thiscall FUN_00c220a0_shell::FUN_00c220a0(unsigned int flags)
 {
     FUN_00c31750();

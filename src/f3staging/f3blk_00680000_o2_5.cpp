@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00683980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StartMenu::DoGamepad
 namespace f3m_00683980 {
 namespace Task1882 {
 struct Tile{bool FUN_00beac40();bool FUN_00becf80(int);float FUN_00becf40(int);void FUN_00bed970(int);Tile* FUN_00bed3c0(int);void FUN_00bee190(int,float,bool);void FUN_00bf11a0(int,const char*,bool);};

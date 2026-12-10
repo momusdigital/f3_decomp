@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00894b50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderConstantMap::SetupDefinedConstantValue
 #include <math.h>
 struct __declspec(align(16)) MapMatrix {
  float m[4][4];

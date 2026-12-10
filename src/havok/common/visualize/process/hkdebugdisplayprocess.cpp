@@ -108,6 +108,7 @@ class Process
     void FUN_00ddcb50();
 };
 // @f3 0x00a64750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDebugDisplayProcess::~hkDebugDisplayProcess
 extern char DAT_00e86e68;
 extern char DAT_00e86e48;
 extern char DAT_00e86dfc;

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00986650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpReportContactMgr::hkpReportContactMgr
 extern char DAT_00e7d734[];
 namespace f3m_00986650 {
 struct Entity { char prefix[0x96]; unsigned short priority; };

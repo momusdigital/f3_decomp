@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00970580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollideTriangleUtil::closestPointTriangle
 #include <math.h>
 
 template <typename T>
@@ -327,6 +328,7 @@ ClosestPointTriangleStatus __cdecl FUN_00970580(
 }
 
 // @f3 0x0096fee0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpCollideTriangleUtil::calcTrianglePlaneDirections
 namespace f3m_0096fee0 {
 struct S0096fee0_TriCache
 {
@@ -459,6 +461,7 @@ void S0096de30_caller()
 }
 
 // @f3 0x009644a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQsTransform::isApproximatelyEqual
 namespace f3m_009644a0 {
 class S009644a0_Bool
 {
@@ -535,6 +538,7 @@ S009644a0_Bool S009644a0_QsTransform::FUN_009644a0(const S009644a0_QsTransform& 
 }   // namespace f3m_009644a0
 
 // @f3 0x0096ae60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterStateFlying::Update
 struct S96ae60_Input
 {
     float m00;
@@ -926,6 +930,7 @@ void __stdcall FUN_0096ae60(S96ae60_Ctrl* ctrl)
 }
 
 // @f3 0x00977e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSweptTransformUtil::warpTo
 namespace f3m_00977e70 {
 
 
@@ -1034,6 +1039,7 @@ bool __cdecl FUN_009792a0(const Vec4& a, const Vec4& b)
 }   // namespace f3m_009792a0
 
 // @f3 0x009769e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::setShapeVolumeMassProperties
 namespace f3m_009769e0 {
 namespace c4_009769e0 {
 
@@ -1112,6 +1118,7 @@ void __cdecl FUN_009769e0(const Shape* shape, float mass, BodyInfo& bodyInfo)
 }   // namespace f3m_009769e0
 
 // @f3 0x0097df50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTransformShape::castRayImpl
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d25c[];
 extern const char DAT_00e32798[];
@@ -1272,6 +1279,7 @@ Bool TransformShape::FUN_0097df50(const RayInput& input, RayOutput& out)
 }   // namespace f3m_0097df50
 
 // @f3 0x0097de00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTransformShape::getMaximumProjection
 namespace f3m_0097de00 {
 namespace f3m_0097de00 {
 
@@ -1345,6 +1353,7 @@ float hkpTransformShape::FUN_0097de00(const Vec4& direction) const
 }   // namespace f3m_0097de00
 
 // @f3 0x0096cac0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkMatrix3::invertSymmetric
 extern const double DAT_00e7c750;
 extern const float DAT_00e7c74c;
 namespace f3m_0096cac0 {
@@ -1388,6 +1397,7 @@ void f3m_0096cac0::Rotation::FUN_0096cac0()
 }   // namespace f3m_0096cac0
 
 // @f3 0x0096ba00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterStateJumping::Update
 // Jumping state Update: swing the character's up-row and drive the jump lift.
 
 #include <math.h>
@@ -1486,6 +1496,7 @@ void __stdcall FUN_0096ba00(S96ae60_Ctrl* ctrl)
 }
 
 // @f3 0x0096c050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterStateOnGround::Update
 extern const double DAT_00db88e8;
 extern float DAT_00e7c748;
 extern float DAT_00dc2148;
@@ -1577,6 +1588,7 @@ void State::FUN_0096c050(CtrlX* ctrl)
 }   // namespace f3m_0096c050
 
 // @f3 0x009738d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::computeVertexCloudMassProperties
 // 0x009738d0: hkpInertiaTensorComputer::computeVertexCloudMassProperties(const hkReal* vertexIn, int striding,
 // int numVertices, hkReal mass, hkpMassProperties& result) of Havok 5.5.0 (hkpUtilities, a static member, compiled
 // with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -2264,6 +2276,7 @@ hkResult __cdecl hkpInertiaTensorComputer::FUN_009738d0(const hkReal* vertexIn, 
 }  // namespace f3m_009738d0
 
 // @f3 0x00975310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeCylinderVolumeMassProperties
 // 0x00975310: hkpInertiaTensorComputer::computeCylinderVolumeMassProperties(const hkVector4& startAxis,
 // const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result)
 // of Havok 5.5.0 (hkpUtilities, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -3197,6 +3210,7 @@ hkResult hkpInertiaTensorComputer::FUN_00975310(const hkVector4& startAxis, cons
 }  // namespace f3m_00975310
 
 // @f3 0x00974950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeCapsuleVolumeMassProperties
 // 0x00974950: hkpInertiaTensorComputer::computeCapsuleVolumeMassProperties(const hkVector4& startAxis,
 // const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result) of Havok 5.5.0 (hkpUtilities,
 // compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -4174,6 +4188,7 @@ hkResult hkpInertiaTensorComputer::FUN_00974950(const hkVector4& startAxis, cons
 }  // namespace f3m_00974950
 
 // @f3 0x0097fef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulation::processAgentsOfEntities
 // 0x0097fef0: hkpSimulation::processAgentsOfEntities(hkpEntity** entities, int numEntities,
 // const hkpProcessCollisionInput& processInput, AgentEntryProcessFunction processingFunction,
 // FindContacts findExtraContacts) of Havok 5.5.0 (hkpDynamics, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -5919,6 +5934,7 @@ void hkpSimulation::FUN_0097fef0( hkpEntity** entities, int numEntities, const h
 }  // namespace f3m_0097fef0
 
 // @f3 0x00962a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaSkeletonMapper::mapPose
 // 0x00962a60: hkaSkeletonMapper::mapPose(const hkQsTransform* poseAModelSpace, const hkQsTransform* originalPoseBLocalSpace,
 // hkQsTransform* poseBModelSpace, ConstraintSource source) const of Havok 5.5.0 (hkaAnimation, compiled with
 // /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -7171,6 +7187,7 @@ void hkaSkeletonMapper::FUN_00962a60( const hkQsTransform* poseAModelSpace, cons
 }  // namespace f3m_00962a60
 
 // @f3 0x00964cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaSkeletonMapperUtils::createMapping
 // FUN_00964cd0: Havok 5.5.0 hkaSkeletonMapperUtils::createMapping (hkaAnimation): builds the two skeleton mappings
 // (A to B and B to A) from the user's simple mappings and chains, then by name or position matching and chain
 // detection, and lists the unmapped bones of each skeleton.
@@ -10913,6 +10930,7 @@ edges:
 }  // namespace f3m_0096e450
 
 // @f3 0x00973c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeTriangleSurfaceMassProperties
 // 0x00973c80: hkpInertiaTensorComputer::computeTriangleSurfaceMassProperties(const hkVector4& v0, const hkVector4& v1,
 // const hkVector4& v2, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result) of Havok 5.5.0 (hkpUtilities,
 // compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -11804,6 +11822,7 @@ void hkpInertiaTensorComputer::FUN_00971660(hkVector4& shift, hkReal mass, hkMat
 }  // namespace f3m_00973c80
 
 // @f3 0x0097cd50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpListShape::getAabbWithChildShapesForAgent
 // 0x0097cd50: hkpListShape::getAabbWithChildShapesForAgent(const hkpCollisionInput& collisionInput, const
 // hkpAabbUtil::OffsetAabbInput& input, hkBool32 useContinuousPhysics, const hkTransform& localToWorld, hkReal
 // tolerance, hkAabb& rootAabb, hk1AxisSweep::AabbInt* aabbs, int numAabbs) const of Havok 5.5.0 (hkpCollide,
@@ -13284,6 +13303,7 @@ int hkpListShape::FUN_0097cd50( const hkpCollisionInput& collisionInput, const h
 }  // namespace f3m_0097cd50
 
 // @f3 0x00977030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSweptTransformUtil::lerp2Ha
 namespace f3m_00977030 {
 // FUN_00977030 = Havok 5.5.0 hkSweptTransformUtil::lerp2Ha (hkBase.lib, hkSweptTransformUtil.obj; the stock release
 // object is byte-exact against the game). No .cpp ships: the two statements are rebuilt from the library's line records

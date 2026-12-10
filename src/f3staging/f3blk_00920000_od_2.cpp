@@ -72,6 +72,7 @@ void FUN_00934030(void *a, void *b)
 }   // namespace f3m_00934030
 
 // @f3 0x00925970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBodyT::GetPosition
 namespace f3m_00925970 {
 typedef float hkReal;
 

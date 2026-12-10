@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006e2c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Calendar::GetSeason
 namespace f3m_006e2c20 {
 namespace Mode6e2c {
 struct Data {
@@ -47,6 +48,7 @@ int Owner::FUN_006e2c20() {
 }   // namespace f3m_006e2c20
 
 // @f3 0x006fb550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Actor::ChangeProcessLevel
 namespace f3m_006fb550 {
 namespace f3m_006fb550 {
 struct Q6Proc { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18; };

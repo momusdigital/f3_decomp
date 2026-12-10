@@ -419,6 +419,7 @@ struct Obj_00c9f830
 };
 
 // @f3 0x0090e280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkAabbPhantom::CopyCinfo
 struct FUN_008f9940_Stand {
     void FUN_008f9940(Arg_00c9f830* value);
 };

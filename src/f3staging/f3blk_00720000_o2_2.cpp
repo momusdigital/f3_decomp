@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00723d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorPackageData::CreateActorPackageData
 namespace f3m_00723d70 {
 
 namespace object_factory_1592 {

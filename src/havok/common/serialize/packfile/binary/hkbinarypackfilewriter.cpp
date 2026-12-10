@@ -1285,6 +1285,7 @@ extern int DAT_0126c6c8;
 
 // Builds a Dbc860Header and initializes a Dbc860Frame, then calls sink->Call with the value, header, DAT_0126c6c8, and frame.
 // @f3 0x009d7ac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): saveFileHeader
 namespace task1446 {
 struct Dbc860Triple
 {
@@ -1419,6 +1420,7 @@ template <class T> __forceinline void S00dbcdd0_Construct(T* p, int n, const T& 
 
 // Fills count bytes with -1, calls obj->unk10 when r is nonzero, then frees the buffer if heap-allocated.
 // @f3 0x009d7980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): padUp
 extern "C" void __cdecl FUN_00901e90(void** buffer, int capacity, int flag);
 struct S00dbcdd0_Tls
 {
@@ -1793,6 +1795,7 @@ template <class T> __forceinline void ArrayBase<T>::releaseOnly()
 }
 // Writes global and local fixup data for each section, then serializes each section and writes the root object header to the stream.
 // @f3 0x009d7bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBinaryPackfileWriter::doDeferredWrites
 struct OutputArrayRouter {
     void FUN_008f6d90(void* data, int bytes, int tag);
 };
@@ -2342,6 +2345,7 @@ __forceinline MapIter NextPair(PairMap* map, MapIter previous)
 }
 // Calls WriteNodeDiff for four globals and unseen entries, writes per-counter data, records timings, and resizes two arrays.
 // @f3 0x009d7fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBinaryPackfileWriter::writeAllObjects
 // Writes every pending object of a binary packfile, section by section, and collects the fixups of each section.
 // The container and stream types below are the inline library code this function was built from.
 namespace pfw9d7fd0 {

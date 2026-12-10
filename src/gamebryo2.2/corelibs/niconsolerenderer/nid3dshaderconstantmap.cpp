@@ -170,6 +170,7 @@ unsigned int __stdcall UpdateEntryFromKey(FUN_00e82ac0_e* pEntry)
 void __fastcall FUN_00e81c00(void*);
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // @fnv 0x00e83630
+// Proposed name (inferred, high confidence): NiShaderConstantMapEntry::`scalar deleting destructor'
 void* __fastcall FUN_00e83630(void* self, int unused, unsigned int flags)
 {
     FUN_00e81c00(self);
@@ -214,6 +215,7 @@ struct FUN_00e84b60_prog
 const void* __stdcall GetConstantData(void*);
 // Looks up data for entry via GetConstantData and, if found, calls prog->SetConstant with it, returning 0 on success, 1 if no data, or 0x50 on failure.
 // @f3 0x008939a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderConstantMap::SetConstantConstant
 const void* __stdcall FUN_008928d0(void*);
 
 unsigned int __stdcall FUN_00e84b60(FUN_00e84b60_prog* prog, void* entry, unsigned int pass)
@@ -4371,6 +4373,7 @@ struct ConstantMap
 };
 // Writes a shader constant (matrix, vector, or scalar) to the program based on the entry type, applying optional inverse or transpose to renderer matrices.
 // @f3 0x00892bf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiD3DShaderConstantMap::SetDefinedConstant
 S83_Matrix* __stdcall FUN_00c20844(S83_Matrix*, float*, const S83_Matrix*);
 S83_Matrix* __stdcall FUN_00c2083e(S83_Matrix*, const S83_Matrix*);
 S83_Matrix* __stdcall FUN_00c2082c(S83_Matrix*, const S83_Matrix*, const S83_Matrix*);

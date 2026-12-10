@@ -94,6 +94,7 @@ struct D362Script {
 };
 extern unsigned char DAT_01268ad5;
 // @f3 0x009d1070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollectionCollectionAgent3::registerAgent3
 void FUN_00d362c0(D362Script* script)
 {
     D36270Data data;
@@ -158,6 +159,7 @@ extern "C" void __cdecl FUN_00da4900(void*, void*);
 
 // Fills a Local struct with a3 through a7 and the m10() results of the objects at a3 and a4, then calls FUN_00da4900 with a2 and the struct.
 // @f3 0x009ce320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollectionCollectionAgent3::updateFilter
 struct Obj6 {
     virtual void* m00();
     virtual void* m04();

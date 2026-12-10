@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006d32f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadInitialData::CreateReference
 namespace f3m_006d32f0 {
 
 class FUN_007bc0b0;
@@ -260,6 +261,7 @@ done:
 }   // namespace f3m_006d32f0
 
 // @f3 0x006cef40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::ClearForm
 namespace f3m_006cef40 {
 namespace N6CEF40 {
 struct TypeInfo6ce { const char* name; int unk04; int unk08; };

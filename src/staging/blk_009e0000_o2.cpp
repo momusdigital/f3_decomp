@@ -278,6 +278,7 @@ struct FUN_009fdeb0_class
 };
 
 // @fnv 0x009fdeb0
+// Proposed name (inferred, high confidence): hkProcessContext::`scalar deleting destructor'
 int __thiscall FUN_009fdeb0_class::FUN_009fdeb0(int flag)
 {
     FUN_009fdc10(this);
@@ -584,6 +585,7 @@ struct FUN_009fdd70_class
 };
 // Initialises the object: constructs the embedded FUN_009fc890 sub-object with "Output", sets vtable and member pointers, and stores b and c.
 // @fnv 0x009fdd70
+// Proposed name (inferred, high confidence): CAsyncOutputPin::CAsyncOutputPin
 FUN_009fdd70_class::FUN_009fdd70_class(int a, int b, int c, int d)
 {
     ((FUN_009fc890_class*)((char*)this + 8))->FUN_009fc890(0, b, d, a, L"Output", 1);
@@ -675,6 +677,7 @@ struct FUN_009fa560_class
     void __thiscall FUN_009fa560();
 };
 // @fnv 0x009fa560
+// Proposed name (inferred, high confidence): CMediaSample::~CMediaSample
 void FUN_009fa560_class::FUN_009fa560()
 {
     *(int*)this = (int)&DAT_01093c9c;
@@ -790,6 +793,7 @@ struct FUN_009fcc20_class
     int __thiscall Initialize(int a, int b, int c);
 };
 // @fnv 0x009fcc20
+// Proposed name (inferred, high confidence): CMemAllocator::CMemAllocator
 int __thiscall FUN_009fcc20_class::Initialize(int a, int b, int c)
 {
     FUN_009fcb90(a, b, c, 1, 1);
@@ -1060,6 +1064,7 @@ class FUN_009f9f70_cls
 
 // Destructor that fetches the leaf callback from m_0c and invokes it with the leaf and the holder's m_0c address.
 // @fnv 0x009f9f70
+// Proposed name (inferred, high confidence): CEnumPins::~CEnumPins
 FUN_009f9f70_cls::~FUN_009f9f70_cls()
 {
     FUN_009f9f70_holder* pLeafHolder = m_0c;
@@ -1211,6 +1216,7 @@ struct FUN_009fa100_cls
 };
 
 // @fnv 0x009fa100
+// Proposed name (inferred, high confidence): CEnumMediaTypes::~CEnumMediaTypes
 void FUN_009fa100_cls::InitVTableAndInvokeCallback()
 {
     m_pVTable = DAT_01093c74;
@@ -2304,6 +2310,7 @@ class FUN_009fdc10 : public FDC10BaseFilter, public FDC10InterfaceA, public FDC1
 
 // Destructor for the filter object; the body is empty, member destructors run automatically.
 // @fnv 0x009fdc10
+// Proposed name (inferred, high confidence): CAsyncReader::~CAsyncReader
 FUN_009fdc10::~FUN_009fdc10()
 {}
 
@@ -4206,6 +4213,7 @@ struct FUN_009fc780 : RecBase
 };
 
 // @fnv 0x009fc780
+// Proposed name (inferred, high confidence): CEnumMediaTypes::CEnumMediaTypes
 FUN_009fc780::FUN_009fc780(RecOwner* owner, RecSource* src) : RecBase(owner)
 {
     m_ppVirtualMethodTable = DAT_01093c74;

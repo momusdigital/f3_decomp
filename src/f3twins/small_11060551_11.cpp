@@ -22,6 +22,7 @@ void FUN_0089ec10(void*, int);
 void __fastcall FUN_00b35cd0(void*);
 
 struct C_005bae10 { void* FUN_005bae10(unsigned char); };
+// Proposed name (inferred, high confidence): NavMesh::`scalar deleting destructor'
 void* C_005bae10::FUN_005bae10(unsigned char f)
 {
     FUN_005bab10(this);
@@ -94,6 +95,7 @@ void __fastcall FUN_00ab5d80(void*);
 extern char DAT_00ea1288;
 
 struct C_006ef570 { void* FUN_006ef570(unsigned char); };
+// Proposed name (inferred, high confidence): SceneGraph::`scalar deleting destructor'
 void* C_006ef570::FUN_006ef570(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e12164;

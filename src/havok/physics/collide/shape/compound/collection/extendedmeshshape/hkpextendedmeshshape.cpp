@@ -462,6 +462,7 @@ struct FUN_00d55a90_cls
 };
 
 // @f3 0x009e3420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpExtendedMeshShape::calcSizeForSpu
 struct ChildF3
 {
     virtual void v00();

@@ -203,6 +203,7 @@ struct FUN_00d5e1c0_Collection
 };
 // Writes each element's data into destination, advancing the cursor by each element's element count times 16 bytes.
 // @f3 0x009edbd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexListShape::getCollisionSpheresImpl
 struct StandInShape
 {
     virtual void slot00();
@@ -1099,6 +1100,7 @@ struct FUN_00d5e600_Class : hkpConvexShape, hkpShapeContainerV
 
 // Iterates child shape keys, builds a child hkpCdBody for each, and calls castRayWithCollector on every child shape.
 // @f3 0x009ee2f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexListShape::castRayWithCollectorImpl
 struct hkpShapeRayF3
 {
     virtual void v00();
@@ -1232,6 +1234,7 @@ struct ConvexListShapeQ : hkpConvexListShape
 
 // Finds the child convex shape with the maximum dot product against direction, sets supportingVertex, and encodes the child index into the vertex's w component.
 // @f3 0x009ede70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexListShape::getSupportingVertexImpl
 __declspec(align(16)) struct ScalarVector
 {
     float x, y, z;

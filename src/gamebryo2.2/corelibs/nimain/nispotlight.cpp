@@ -25,6 +25,7 @@ struct NiSpotLightShell
 
 // Calls _FUN_00a72010, then if flags has bit 1 set calls __Dummy_00b6fef0 on this with size 0x114, and returns this.
 // @fnv 0x00a94d60
+// Proposed name (inferred, high confidence): NiSpotLight::`scalar deleting destructor'
 NiSpotLightShell* __thiscall NiSpotLightShell::FUN_00a94d60(unsigned int flags)
 {
     _FUN_00a72010();

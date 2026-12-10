@@ -78,6 +78,7 @@ struct FUN_00dd9ab0_cls
 };
 
 // @f3 0x00a61db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::displayLine
 struct WorldLockStub
 {
     int unk00;
@@ -141,6 +142,7 @@ struct FUN_00dd9be0_cls
 };
 
 // @f3 0x00a62120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::sendMemStatsDump
 bool FUN_00dd9be0_cls::FUN_00dd9be0(unsigned int value, unsigned int length)
 {
     static_cast<WorldLockStub*>(m_cs)->FUN_00908a00();
@@ -180,6 +182,7 @@ struct S_00dd9c60
     bool FUN_00dd9c60();
 };
 // @f3 0x00a621a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::holdImmediate
 struct CS_w137
 {
     void FUN_00908a00();
@@ -317,6 +320,7 @@ struct FUN_00dd9df0_cls
 
 // Locks the critical section, applies the given values to config and parent, then returns whether the config's check fails.
 // @f3 0x00a61950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::displayGeometry
 struct Bool95{char value;operator bool()const{return value!=0;}};
 struct Stream95{
     void FUN_009ee8d0(int value);
@@ -514,6 +518,7 @@ struct FUN_00dda290_cls
 };
 
 // @f3 0x00a61f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::displayText
 #include <windows.h>
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
 struct FUN_00dda290_lock
@@ -623,6 +628,7 @@ struct DD97E0DisplayHandler
 
 // Locks m_pSynchronizationLock, checks m_pDisplayStream and its IsStreamValid, then returns 0 if valid or 1 otherwise.
 // @f3 0x00a61900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::addGeometryInstance
 struct DD97E0LockF3
 {
     CRITICAL_SECTION m_kCriticalSection;
@@ -794,6 +800,7 @@ struct DD9950DisplayServer
 };
 
 // @f3 0x00a61bb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerDebugDisplayHandler::removeGeometry
 struct DD9950LockF3
 {
     CRITICAL_SECTION m_kCriticalSection;

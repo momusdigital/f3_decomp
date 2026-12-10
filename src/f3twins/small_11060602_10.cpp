@@ -75,6 +75,7 @@ void FUN_00b0e750();
 struct S_00b0ea50 { void FUN_00b0ea50(void (*)()); };
 
 struct C_00b0f3f0 { void FUN_00b0f3f0(int a, char b); };
+// Proposed name (inferred, high confidence): BSBatchRenderer::SortAlphaPasses
 void C_00b0f3f0::FUN_00b0f3f0(int a, char b)
 {
     DAT_01175ec0 = a;

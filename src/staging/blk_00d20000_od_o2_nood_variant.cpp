@@ -54,6 +54,7 @@ struct ContactBody
 };
 
 // @f3 0x009a9ba0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkRigidMotionUtilCanDeactivateFinal
 bool FUN_00d28560(void* unused, char** items, int count, int offset)
 {
     for (int i = count - 1; i >= 0; i--)
@@ -1161,6 +1162,7 @@ void FUN_00d39150();
 void FUN_00d39390();
 
 // @f3 0x009c29f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCapsuleTriangleAgent3::registerAgent3
 void FUN_009c2530();
 void FUN_009c2240();
 void FUN_009c2190();

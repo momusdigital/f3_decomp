@@ -2127,6 +2127,7 @@ struct FUN_00d98390 {
 
 // Default-constructs the four hkRecordD983 entries, each initialising m_00 to 1.0f and m_04, m_10 to -1 and m_30 to 0.
 // @f3 0x005fc3f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingLocation::PathingLocation
 // Constructor of the pack's own record FUN_00d98390. The pack declares the class and this constructor,
 // so nothing is declared or redefined at file level here. unk00 holds the address of the class's
 // function table (DAT_00dc4dc0).
@@ -2258,6 +2259,7 @@ struct FUN_00d9fb30_Stub {
     void FUN_00d9fb30();
 };
 // @fnv 0x00d9fb30
+// Proposed name (inferred, high confidence): BGSRepairItemList::~BGSRepairItemList
 void FUN_00d9fb30_Stub::FUN_00d9fb30()
 {
     *(int*)this = (int)&DAT_0102e388;
@@ -2472,6 +2474,7 @@ struct FUN_00d86220_Class {
 };
 // Initializes the object's vtable pointer, sets m_word06 to 1, m_byte08 to 3, m_float0C to -1000000.0f, m_float10 to 1000000.0f, and m_float14/m_float18 to 0.0f.
 // @fnv 0x00d86220
+// Proposed name (inferred, high confidence): hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor
 FUN_00d86220_Class::FUN_00d86220_Class()
 {
     m_word06 = 1;
@@ -2590,6 +2593,7 @@ public:
 
 // Sets or clears the bits in the last word of the bit field that extend beyond m_iNumBits based on value.
 // @f3 0x009b20f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBitField::fillUnusedBits
 void hkBitFieldD867::FUN_00d867e0(int value)
 {
     int lastWordIndex = ((m_iCapacityState & 0x7fffffff) - 1) >> 5;
@@ -2630,6 +2634,7 @@ int S_00d87a60::GetValue() {
 
 extern void* DAT_012691fc;
 // @fnv 0x00d880a0
+// Proposed name (inferred, medium confidence): hkpSweptTransformDisplayViewer::getProcessTag
 void* __cdecl FUN_00d880a0()
 {
     return DAT_012691fc;
@@ -4032,6 +4037,7 @@ struct S00d944d0_Arg1 {
 
 // Records two timing entries (LtIntegrate, lt) in the TLS stream, calls FUN_00d89ed0, then invokes a2->ProcessCallback(a3, a3, 0).
 // @f3 0x00a234f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuSolveApplyGravityJob
 namespace timer3182 { extern char DAT_00e7d35c[]; extern char DAT_00e855cc[]; extern char DAT_00e0811c[]; }
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int dwTlsIndex);
@@ -5425,6 +5431,7 @@ struct D94Obj {
 };
 // Records two timing markers in a TLS buffer, calls FUN_00d29830 with a3 fields, then returns a2->ProcessCallback(a3, a3, 0).
 // @f3 0x00a23da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuBuildAccumulatorsJob
 struct D94BodyF3 {
     int u00;
     int u04;

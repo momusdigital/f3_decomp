@@ -305,6 +305,7 @@ class FUN_00e05b40 : public hkRefObjE05B
 
 // Stores size and external flag; if not external, allocates size bytes from the router heap and copies data into it, otherwise keeps the data pointer.
 // @f3 0x00a84f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMemoryStreamReader::hkMemoryStreamReader
 #include <windows.h>
 
 extern DWORD DAT_010f3170;

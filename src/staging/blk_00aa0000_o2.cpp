@@ -660,6 +660,7 @@ struct FUN_00aa24d0
 };
 
 // @fnv 0x00aa24d0
+// Proposed name (inferred, high confidence): NiSearchPath::NiSearchPath
 FUN_00aa24d0::FUN_00aa24d0()
 {
     unk00 = DAT_010a2554;
@@ -679,6 +680,7 @@ struct FUN_00aa24f0_cls
 };
 
 // @fnv 0x00aa24f0
+// Proposed name (inferred, medium confidence): InterfacedClass::~InterfacedClass
 void FUN_00aa24f0_cls::FUN_00aa24f0()
 {
     m_vptr00 = (int)&DAT_010a2554;
@@ -984,6 +986,7 @@ struct FUN_00aa14b0_Obj
 };
 
 // @fnv 0x00aa14b0
+// Proposed name (inferred, high confidence): NiFile::NiFile
 unsigned int* FUN_00aa14b0_Obj::Reset()
 {
     FUN_00aa1d10();

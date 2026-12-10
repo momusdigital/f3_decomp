@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x005a2aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorValueInfo::Load
 namespace f3m_005a2aa0 {
 extern "C" void* __cdecl _alloca(unsigned int size);
 

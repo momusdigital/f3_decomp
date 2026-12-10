@@ -225,6 +225,7 @@ struct FUN_0048b720_Cls : ProduceFormData
 
 // Resolves pIngredient's form ID through the file, re-looks it up as an IngredientItem, and warns if the lookup fails.
 // @f3 0x00452510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerObject::InitItem
 struct TESBoundObject {
     virtual ~TESBoundObject();
 };

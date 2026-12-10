@@ -122,6 +122,7 @@ inline void Scale(V3& result, const V3& v, float s)
 
 // Sets pos from *a scaled by s0 plus in->a, b, c, and d weighted by k0, k1, and k2, then stores in->Compute's result in out.
 // @f3 0x00816790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBoxCapsuleIntersector::ComputeContactInformation
 extern "C" void _ReadWriteBarrier();
 static __forceinline void Acc1(V3& result, const V3& v) { result.x += v.x; float& r0 = result.y; const float& v0 = v.y; float& r1 = r0; const float& v1 = v0; float& r2 = r1; const float& v2 = v1; float& r3 = r2; const float& v3 = v2; r3 = v3 + r3; result.z += v.z; }
 static __forceinline void Acc2(V3& result, const V3& v) { result.x += v.x; float& s0 = result.y;  (void)s0; float& r0 = result.y; const float& v0 = v.y; float& r1 = r0; const float& v1 = v0; r1 = v1 + r1; result.z += v.z; }

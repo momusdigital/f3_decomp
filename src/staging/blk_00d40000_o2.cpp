@@ -11,6 +11,7 @@ struct FUN_00c9ce00_cls
 extern int DAT_010c7888;
 
 // @f3 0x009d4820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): finishLoadedObjecthkpRigidBody
 struct FUN_0090b6c0_arg
 {
     int iValue;
@@ -319,6 +320,7 @@ struct FUN_00d532a0_cls
 };
 
 // @f3 0x009e0cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConstraintChain::RegisterStreamables
 void __thiscall FUN_00d532a0_cls::ApplyToAllEntries(int aiValue)
 {
     int* p = this ? *(int**)((char*)this + 8) : 0;
@@ -984,6 +986,7 @@ struct FUN_00d49c50_cls
 
 // Calls FUN_00d569c0, sets both vtables, and initializes the six fields at offsets 0xF0-0x104, returning this.
 // @f3 0x009d5190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape
 extern int DAT_00e7fa88;
 extern int DAT_00e7fa64;
 
@@ -1932,6 +1935,7 @@ struct D51760Stats
 };
 
 // @f3 0x009df600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintConstructionKit::computeConstraintInfo
 void __cdecl FUN_00d51760(D51760Buffer* buf, D51760Stats* stats)
 {
     unsigned int* p = buf->data;
@@ -3197,6 +3201,7 @@ struct FUN_00d536a0_shell
 };
 
 // @f3 0x009e0e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConstraintChain::ProcessEntities
 namespace co_9e0e70_ns {
 // FO3 layouts (the pack's D53 types are the New Vegas ones, one vtable slot off)
 struct WorldObj { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; void* entity; };
@@ -3746,6 +3751,7 @@ struct FUN_00d47730_cls
 };
 
 // @f3 0x0044bed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDestructibleObjectForm::ClearDataComponent
 struct View44 { void* m_pad; FUN_00c90510_Obj* m_04; };
 struct Obj44 { void FUN_0044bbd0(); };
 struct Global44 { void FUN_0086ba60(void* o); };
@@ -5106,6 +5112,7 @@ inline hkpListShapeD53* ToListShapeD53(hkpShapeContainerD53* pkContainer)
 }
 
 // @f3 0x009e1350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkConstraintChain::CopyMembers
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct hkThreadMemoryD53
@@ -7121,6 +7128,7 @@ __declspec(noinline) void hkpRagdollDataS::setConeStab(hkBool b)
 
 // Initializes bridge ragdoll atoms with identity rotations, twist limits of ±0.5236 rad, cone limits, and plane limits with tau factor 0.8.
 // @f3 0x009dc8c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRagdollLimitsData::hkpRagdollLimitsData
 extern float FUN_00e7c0cc;
 extern float FUN_00e7c0c8;
 extern float FUN_00dc3b0c;
@@ -7406,6 +7414,7 @@ void __thiscall C9E1A70::FUN_009e1a70(const void* kTransformA, const void* kTran
 }   // namespace f3m_009e1a70
 
 // @f3 0x009e1a40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBallSocketChainData::`scalar deleting destructor'
 namespace f3m_009e1a40 {
 extern unsigned long DAT_010f3170;
 typedef void* (__stdcall* TlsGetter)(unsigned long);

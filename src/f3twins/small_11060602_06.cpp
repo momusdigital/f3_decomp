@@ -7,6 +7,7 @@ struct Y_008da420 { void __thiscall FUN_008f9be0(int); };
 struct O_008da420 { void** vt; };
 struct R_008da420 { char pad[0x10]; Y_008da420* y; };
 struct S_008da420 { char pad[0x1c]; O_008da420* o; };
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::EnableCollision
 void FUN_008da420(S_008da420* p, int q)
 {
     O_008da420* o = p->o;

@@ -16,6 +16,7 @@ struct FUN_00cd12b0_cls
 
 // Scans the entries from the last index down to 0 and calls RemovePair for each entry whose first word is zero.
 // @f3 0x00953520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkVisualDebugger::endCapture
 void FUN_00cd12b0_cls::FUN_00cd12b0() {
     for (int index = (int)m_10 - 1; index >= 0; --index)
         if (!((unsigned int*)m_iThirdValue)[index * 2])
@@ -323,6 +324,7 @@ class hkpEntityTrackerCD11
 
 // Finds pkEntity in the entity array and, if present, removes it and the matching entry from m_entityData.
 // @f3 0x009533c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkVisualDebugger::removeTrackedObjectCallback
 namespace Task1561 {struct View {int padding[12];hkArrayCD11<hkpEntityCD11*> entries;hkArrayCD11<void*> details;};}
 void hkpEntityTrackerCD11::FUN_00cd1140(hkpEntityCD11* entity){
  Task1561::View* self=(Task1561::View*)this;
@@ -1599,6 +1601,7 @@ struct hkVisualDebuggerCD15
 
 // Stops the timer, reports a message and client data when available, then restarts the timer if frame timing is enabled.
 // @f3 0x00953760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkVisualDebugger::pollForNewClients
 unsigned __int64 __cdecl FUN_009ee520();
 struct Timer488 {
     unsigned __int64 started,elapsed,previous,total;
@@ -1851,6 +1854,7 @@ class FUN_00cd1780 : public hkReferencedObjectC17
 };
 
 // @f3 0x00953a90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkVisualDebugger::hkVisualDebugger
 // 0x00953a90 - hkVisualDebugger's constructor.
 //
 // The unit's FUN_00cd1780 keeps the later engine's member order: a bool directly after m_pServer,

@@ -321,6 +321,7 @@ struct DynCastHelper
 };
 // Reads a float from the morph data array at usIndex and passes it to the interpolator's SetFloatValue after a dynamic cast.
 // @f3 0x008b4e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiGeomMorpherController::SynchronizePoseInterpolator
 struct RTTI440 { const char* name; const RTTI440* base; };
 extern const RTTI440 DAT_01091f90;
 struct Interpolator440 {
@@ -1961,6 +1962,7 @@ Obj_b10413::Obj_b10413(MorphData_b10413* pkData) throw() : m_spMorphTargetData(p
 
 // Allocates and constructs an Obj_b10413 with a null MorphData pointer, returning the new object.
 // @f3 0x008b5540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiGeomMorpherController::CreateObject
 void* __cdecl FUN_0089eb90(unsigned int size);
 extern int DAT_00e2d764;
 struct Base_b10413F3

@@ -253,6 +253,7 @@ struct FUN_00c319e0_cls : ParticleModifierBinary
 
 // Appends the modifier's name, order and active flag as formatted strings to the given string array.
 // @f3 0x00ab5420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSPSysMultiTargetEmitterCtlr::GetViewerStrings
 struct Array482 {
     void* table;char** data;unsigned short capacity,size,effective,growth;
     void FUN_00555790(unsigned int);void FUN_005b3880(unsigned int,char*&);

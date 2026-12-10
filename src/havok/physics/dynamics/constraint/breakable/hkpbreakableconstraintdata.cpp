@@ -451,6 +451,7 @@ struct S00d4e0f0_Object : hkpBreakableConstraintData
 
 // If the runtime flag is clear, saves body velocities and calls FUN_00d72190 or FUN_00d6f460; else calls FUN_00d4de30 and optionally removes the constraint.
 // @f3 0x009db0b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBreakableConstraintData::buildJacobian
 struct hkpVtW130 : hkReferencedObject
 {
     virtual void vf04();

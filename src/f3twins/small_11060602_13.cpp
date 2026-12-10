@@ -21,6 +21,7 @@ D_00b48f60::D_00b48f60()
 
 
 struct C_00b4fc20 { void FUN_00afeaf0(int); void FUN_00afeb10(int); void FUN_00aff930(int); void FUN_00b4fc20(int); };
+// Proposed name (inferred, high confidence): ParallaxShader::SetupPassTextures
 void C_00b4fc20::FUN_00b4fc20(int sel)
 {
     switch (sel) {

@@ -1254,6 +1254,7 @@ struct Manager
     }
 };
 // @f3 0x00af0de0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTextureManager::ReturnRenderedTexture
 struct NativeItemList {
     int head, tail, count;
     void FUN_00af0680(const Ref&);

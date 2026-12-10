@@ -335,6 +335,7 @@ struct Shape_ddba
 };
 
 // @f3 0x00a637e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkInspectProcess::step
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 

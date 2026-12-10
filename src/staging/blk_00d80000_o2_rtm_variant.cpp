@@ -2776,6 +2776,7 @@ struct MemberD86 {
     __declspec(noinline) int FUN_00d86b30() { return subType; }
 };
 // @f3 0x0093dc30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkClassMember::getTypeName
 extern "C" unsigned int __cdecl FUN_009233f0(const char*);
 extern "C" char str_00e797fc[],str_00e797f4[],str_00e797ec[],str_00e797e4[],str_00e797d8[],str_00e797cc[],str_00e797bc[],str_00e797b4[],str_00e797a4[],str_00e79744[],str_00e79794[],str_00e79784[],str_00e79770[];
 extern unsigned int DAT_010f3170;

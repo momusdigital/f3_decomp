@@ -134,6 +134,7 @@ struct FUN_00e48580_Obj
 };
 // Appends a packed entry to the array, growing it via the allocator when full, then stores 0 in the low 8 bits and value in the high 24 bits.
 // @f3 0x00a76540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRemoveTerminalsMoppModifier::addTerminalRemoveInfo
 void __cdecl FUN_00901f10(void* array, int elementSize);
 
 void FUN_00e48580_Obj::AppendPackedValue(int value)

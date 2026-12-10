@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00955ac0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkaPose::enforceSkeletonConstraintsLocalSpace
 namespace f3m_00955ac0 {
 namespace pose_constraints {
 typedef float hkReal;

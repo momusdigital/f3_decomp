@@ -96,6 +96,7 @@ int FUN_009f5ab0()
     return DAT_01169828;
 }
 
+// Proposed name (inferred, medium confidence): hkpConstraintViewer::getProcessTag
 int FUN_009f6340()
 {
     return DAT_01169834;

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00962a40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaSkeletonMapper::~hkaSkeletonMapper
 extern int DAT_00e7c424;
 extern int DAT_00dcc494;
 namespace f3m_00962a40 {

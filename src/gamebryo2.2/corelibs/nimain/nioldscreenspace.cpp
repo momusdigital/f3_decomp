@@ -136,6 +136,7 @@ struct Holder
     void FUN_00ba4530(int);
 };
 // @f3 0x00b23040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceEffectFullScreenBlur::BorrowTextures
 void Holder::FUN_00ba4530(int)
 {
     ImageSpaceTexture* p = (ImageSpaceTexture*)((char*)this + 0x58);
@@ -422,6 +423,7 @@ struct FUN_00a90560_host : NiRefObject
     void* __thiscall FUN_00a90560(unsigned int);
 };
 // @fnv 0x00a90560
+// Proposed name (inferred, high confidence): NiScreenPolygon::`scalar deleting destructor'
 void* __thiscall FUN_00a90560_host::FUN_00a90560(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_0109f914;
@@ -1084,6 +1086,7 @@ struct FUN_00a90640_cls
 
 // Calls FUN_00a89af0, then iterates src's items and stores each item with GetKind() <= 7 into m_08 by kind, releasing the previous entry.
 // @fnv 0x00a90640
+// Proposed name (inferred, high confidence): NiScreenPolygon::LinkObject
 void FUN_00a90640_cls::AddPropsFromSource(PropSrc* pSource)
 {
     FUN_00a89af0(pSource);

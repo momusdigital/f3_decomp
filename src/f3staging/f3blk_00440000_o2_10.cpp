@@ -10,6 +10,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x0045bab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESTexture::LoadTextureChunk
 extern char DAT_011f6238;
 namespace f3m_0045bab0 {
 

@@ -66,6 +66,7 @@ struct FUN_00a7f820_Class
 };
 
 // @fnv 0x00a7f820
+// Proposed name (inferred, high confidence): NiGeometryGroupManager::~NiGeometryGroupManager
 void __thiscall FUN_00a7f820_Class::FUN_00a7f820()
 {
     *reinterpret_cast<int*>(this) = (int)&DAT_0109df2c;
@@ -123,6 +124,7 @@ extern RecursiveSpinLock g_011c5f80;
 extern unsigned int DAT_011c5f84;
 extern void* DAT_011c5f58;
 // @f3 0x00471210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTPointerMap<>::DeleteItem
 void __stdcall FUN_00a638c0(void* pNode)
 {
     ((unsigned char*)pNode)[8] = 0;
@@ -200,6 +202,7 @@ struct NiTriBasedGeomData;
 NiTriBasedGeomData* __fastcall InitializeTriBasedGeomData(NiTriBasedGeomData*);
 extern int DAT_0109dac4;
 // @f3 0x00845e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTriShapeData::CreateObject
 void* __cdecl FUN_00a7b790()
 {
     char* p = (char*)BSFadeNode::operator new(0x58);
@@ -672,6 +675,7 @@ struct FUN_00a7f810
 };
 
 // @fnv 0x00a7f810
+// Proposed name (inferred, high confidence): NiGeometryGroupManager::NiGeometryGroupManager
 FUN_00a7f810::FUN_00a7f810()
 {
     m_p = (int)&DAT_0109df2c;
@@ -1212,6 +1216,7 @@ void __stdcall Init_b9725(void* p, unsigned int size, int count, void* cb);
 
 // Allocates two blocks via the TLS heap, zeroes the first and initializes the second with Init_b9725, storing both in globals and restoring the TLS field.
 // @f3 0x00829290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTexturePalette::Init
 namespace n829290
 {
 extern __declspec(thread) char g_tls[];
@@ -3347,6 +3352,7 @@ extern FUN_0040fbf0_Class DAT_011f4480;
 extern int DAT_011f4484;
 
 // @f3 0x00829820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTexturePalette::RemoveAll
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* Destination, long Exchange, long Comperand);
 struct TexLockF3
 {
@@ -3906,6 +3912,7 @@ struct FUN_00a60160_cls : FUN_00a5fca0_cls
 extern "C" void __cdecl _delete(void* p, unsigned int size);
 // Calls FUN_00a5fca0, then if bit 0 of flags is set frees this with size 0x48, and returns this.
 // @fnv 0x00a60160
+// Proposed name (inferred, high confidence): NiSourceTexture::`scalar deleting destructor'
 void* FUN_00a60160_cls::DestroyIfFlagged(unsigned int flags)
 {
     FUN_00a5fca0();
@@ -4682,6 +4689,7 @@ bool __cdecl FUN_00a61f30(const void* pvTexture) throw();
 
 // If DAT_011f4468 is set, locks DAT_011f4480, looks up pcName via fnv_NiStreamGetTexture, and returns FUN_00a61f30 of the result if found, else false.
 // @f3 0x00829790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTexturePalette::RemoveTexture
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dest, long exchange, long comparand);
 __declspec(noalias) bool __cdecl NiStreamGetTexture829350(const char* pcName, A61F::NiPointer* apTextureOutput);
 

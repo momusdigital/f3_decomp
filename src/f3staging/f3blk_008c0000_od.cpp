@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008d2b00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkVector4::setTransformedPos
 namespace f3m_008d2b00 {
 namespace f3m_008d2b00 {
 

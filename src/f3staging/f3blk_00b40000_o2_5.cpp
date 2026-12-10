@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b53970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RenderShader625::SetShaderPasses
 extern unsigned int DAT_0116efd4;
 namespace f3m_00b53970 {
 namespace event_dispatch_1591 {

@@ -46,6 +46,7 @@ class FUN_00d4dbe0 : public FUN_00cf4d80
 };
 
 // @f3 0x009da8b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpAngularDashpotAction::hkpAngularDashpotAction
 FUN_00d4dbe0::FUN_00d4dbe0(void* pkEntityA, void* pkEntityB, unsigned long ulUserData) throw()
     : FUN_00cf4d80(pkEntityA, pkEntityB, ulUserData), m_fSpringStrength(0.1f), m_fMotorDamping(0.01f)
 {

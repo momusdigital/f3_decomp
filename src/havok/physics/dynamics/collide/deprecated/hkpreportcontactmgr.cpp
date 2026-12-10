@@ -14,6 +14,7 @@ struct FUN_00cfca20
 };
 
 // @fnv 0x00cfca20
+// Proposed name (inferred, high confidence): hkpReportContactMgr::Factory::Factory
 FUN_00cfca20::FUN_00cfca20(void* data)
 {
     m_flag = 1;
@@ -947,6 +948,7 @@ struct CollisionOwner
 
 // Builds a CollisionPoint, passes it to FUN_00d01850 and to FUN_00d00110 for bodies with unk204 set; calls vf20 if unk020 is 1, else sets a8->unk000.
 // @f3 0x009867e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpReportContactMgr::addToiImpl
 void FUN_00988bb0(int a, void* b);
 void FUN_00988180(void* a, void* b);
 int CollisionOwner::FUN_00cfc760(Word a1, int a2, int a3, CollisionStateData* apStateData, float a5, int a6, int a7,

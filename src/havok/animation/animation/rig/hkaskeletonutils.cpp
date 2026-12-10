@@ -10,6 +10,7 @@ struct FUN_00cdd3f0_s
 };
 
 // @f3 0x00957b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaSkeletonUtils::unlockTranslations
 void FUN_00cdd3f0(FUN_00cdd3f0_s* entries) {
     int count = entries->a[4];
     for (int index = 0; index < count; ++index)

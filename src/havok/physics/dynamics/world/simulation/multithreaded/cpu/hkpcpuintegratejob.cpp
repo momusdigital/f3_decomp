@@ -1537,6 +1537,7 @@ FINISH_BROAD_PHASE:
 }  // namespace fnv_00d95cf0
 
 // @f3 0x00a240d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): createBuildJacobianAndSolveJacobianTaskCollection
 // Havok 5.5.0 createBuildJacobianAndSolveJacobianTaskCollection (hkpDynamics, hkpCpuIntegrateJob.cpp) for game 0x00a240d0.
 // The hk* declarations and inline definitions below are the SDK's own, cut to what this function uses; the classes
 // marked "stand-in" keep only the members read here at their offsets.
@@ -2898,6 +2899,7 @@ void hkCpuIntegrateJobCaller( SceneIsland* island, JobHeader* taskHeader, FlagBy
 }
 
 // @f3 0x00a23e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): createAndAppendNewTask
 namespace f3m_00a23e70 {
 namespace f3m_00a23e70
 {

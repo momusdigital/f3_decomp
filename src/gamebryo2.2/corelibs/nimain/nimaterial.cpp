@@ -140,6 +140,7 @@ struct FUN_00a8f950 : CountedObject
 
 // Constructs a CountedObject-derived object holding a copy of name and registers it with g_pObjectRegistry.
 // @fnv 0x00a8f950
+// Proposed name (inferred, high confidence): NiMaterial::NiMaterial
 FUN_00a8f950::FUN_00a8f950(const String& name) : m_name(name)
 {
     g_pObjectRegistry->Register(&m_name, this);
@@ -200,6 +201,7 @@ class NamedA8F9 : public NiRefObjectA8F9
 
 // Calls the destructor and, when uiFlags has bit 0 set, frees the object via operator delete, then returns this.
 // @fnv 0x00a8f9b0
+// Proposed name (inferred, high confidence): NiMaterial::`scalar deleting destructor'
 NamedA8F9* NamedA8F9::FUN_00a8f9b0(unsigned int uiFlags)
 {
     this->NamedA8F9::~NamedA8F9();

@@ -17,6 +17,7 @@ void FUN_008f15a0(float x, float y)
 extern char DAT_00e3385c;
 
 struct C_008f1780 { void* vt; int f4; char b8; int fc; int f10; void* FUN_008f1780(); };
+// Proposed name (inferred, high confidence): bhkWindListener::bhkWindListener
 void* C_008f1780::FUN_008f1780()
 {
     fc = 0;
@@ -41,6 +42,7 @@ extern char DAT_00e1c2e4;
 struct T_008fbbb0 { void FUN_008fbbb0(int); };
 
 struct C_008fa350 { void FUN_008fa350(); };
+// Proposed name (inferred, high confidence): hkConstraintCinfo::~hkConstraintCinfo
 void C_008fa350::FUN_008fa350()
 {
     *(void**)this = (void*)&DAT_00e1c2e4;
@@ -72,6 +74,7 @@ int __cdecl FUN_009232c0(const char* a, const char* b)
 extern char DAT_00e36c54;
 
 struct S_00929c70 { void* v; int a; char b; int c; int d; void* __thiscall FUN_00929c70(void); };
+// Proposed name (inferred, high confidence): bhkWaterListener::bhkWaterListener
 void* S_00929c70::FUN_00929c70(void)
 {
     c = 0;

@@ -4,6 +4,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00924630 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQuaternion::setFlippedRotation
 #include <math.h>
 namespace f3m_00924630 {
 
@@ -98,6 +99,7 @@ Derived::Derived(void* info) : Base(info)
 }   // namespace f3m_0092a8f0
 
 // @f3 0x0092ded0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMouseSpringAction::applyAction
 #include <math.h>
 extern float DAT_00e3723c;
 namespace f3m_0092ded0 {
@@ -370,6 +372,7 @@ void setBallSocketAtomData(hkClassAccessor& ballSocket)
 }   // namespace f3m_00936710
 
 // @f3 0x00929670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::setRigidBodyMotionType
 namespace f3m_00929670 {
 // FUN_00929670 = Havok 5.5.0 hkpWorldOperationUtil::setRigidBodyMotionType (hkpDynamics.lib, hkpWorldOperationUtil.obj).
 // Written from the SDK headers and the library objects' debug records (the .cpp is not shipped); reduced from

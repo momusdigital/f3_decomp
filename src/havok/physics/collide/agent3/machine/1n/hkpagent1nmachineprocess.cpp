@@ -451,6 +451,7 @@ struct DaResultArg
 void* __cdecl FUN_00cf1510(void*, float, void*);
 // Calls FUN_00cf1510 to fill dest+0x20 and dest+0x60, sets up dest, its node and result from source, then calls FUN_00cb22f0 on result+0x20.
 // @f3 0x00a2b820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgent1nMachine_initInputAtTime
 namespace wa2b820 {
 struct Src {
     DaSub* unk00;

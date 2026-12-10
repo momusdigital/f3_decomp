@@ -593,6 +593,7 @@ struct FUN_00d64650_cls
 };
 
 // @f3 0x009f1190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSweptTransformDisplayViewer::addWorld
 extern "C" void* DAT_010f3170;
 extern "C" void* (__stdcall* DAT_00d9b080)(void*);
 struct PoolD64650 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44; void* free48; int count4c; void* FUN_008f6800(int sizeClass, int type); };
@@ -659,6 +660,7 @@ struct D65610Self : D65610Prim, D65610Sec
 
 // Calls v10 on the stored object with the entity's offset 0xf0 pointer, the result of GetProperty1134(e), and DAT_01268fe0.
 // @f3 0x009f2580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeDisplayViewer::inactiveEntityMovedCallback
 extern int DAT_01269cd8;
 void D65610Self::FUN_00d65610(D66180Entity* pEntity)
 {
@@ -1471,6 +1473,7 @@ class S00d653f0_Obj
 
 // Calls a1->v04 with each item's SweepTransform result and property pointer, using m_68 (or a2->FUN_00c91020() if m_68 is not positive), between v18 and v19.
 // @f3 0x009f2350 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpShapeDisplayViewer::synchronizeTransforms
 // The pack's Item carries three more dwords than this image's item, and the
 // float->vec sweep sub-object sits at 0xd0 here. ItemFix restates the image layout.
 struct CpuObject
@@ -1741,6 +1744,7 @@ void* __cdecl GetProperty1134(D66180Entity* e);
 // hands it the sound in EAX and keeps the two other arguments on the stack.
 // Resolves a display result for pParam, notifies the voice host, adjusts the audio buffer, and removes the matching item from the item list.
 // @f3 0x009f25b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeDisplayViewer::entityRemovedCallback
 namespace Native933 {
 struct Count {
     int value;
@@ -1941,6 +1945,7 @@ struct S_00d65970_Obj : S_00d65970_Base0, S_00d65970_B28, S_00d65970_B2c
 
 // Creates a node from arg, appends it to the nodes array, and calls vfn1 on all items in arg's element arrays.
 // @f3 0x009f2870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeDisplayViewer::addWorld
 struct Slot7RegistrationView
 {
     void FUN_00903ae0(S_00d65970_B28* listener);

@@ -127,6 +127,7 @@ struct FUN_004d3f10_Owner {
 unsigned char FUN_004d3f10_Owner::FUN_004d3f10() const { return unkD0; }
 
 // @f3 0x004c1f10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceTemp::IsExpired
 extern float DAT_01070bfc;
 struct FUN_004c1f10_t
 {
@@ -325,6 +326,7 @@ FUN_004da550::~FUN_004da550()
 }
 
 // @f3 0x004d4e60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetDataFogColor
 union PackedRgbColor4d { unsigned int value; unsigned char channels[4]; };
 struct PackedColorSource { int unk00; int unk04; unsigned int color; };
 struct RuntimeColorSource { unsigned int FUN_004c0140(); };
@@ -404,6 +406,7 @@ void ColorProvider4d::FUN_004d4e60(float* out)
 }
 
 // @f3 0x004c2d60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClimate::InitializeData
 extern "C" void _ReadWriteBarrier(void);
 class ResetState4c {
 public:
@@ -456,6 +459,7 @@ void FlagOwner::FUN_004d3320(bool enabled)
 }
 
 // @f3 0x004d4480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CheckWithinMultiBoundTask::CheckWithinMultiBoundTask
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
@@ -955,6 +959,7 @@ void __thiscall FNV_Owner::FUN_004d70f0() {
 }
 
 // @f3 0x004ce270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetMainTexture
 struct LookupRec4ce {
     int unk00[6];
     int unk18;
@@ -1090,6 +1095,7 @@ int Obj4d93d0::FUN_004d93d0()
 }
 
 // @f3 0x004c1170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellLoaderTask::PostProcess
 struct Target4c1170 {
     int FUN_004d5230();
 };
@@ -1143,6 +1149,7 @@ void Owner4c1170::FUN_004c1170()
 }
 
 // @f3 0x004c0b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LoadedReferenceMap::LoadedReferenceMap
 #include <string.h>
 
 void *AllocBlock(unsigned int size);
@@ -1622,6 +1629,7 @@ FUN_004ce020::~FUN_004ce020()
 }   // namespace f3m_004ce020
 
 // @f3 0x004d8fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapMap<TESObjectREFR *,bool>::~BSScrapMap<TESObjectREFR *,bool>
 class MemoryManager
 {
   public:
@@ -1699,6 +1707,7 @@ float LevelOwnerM::FUN_004c8f40()
 }
 
 // @f3 0x004c0050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSLightingTemplate::Compare
 #include <string.h>
 
 class TESForm {
@@ -1886,6 +1895,7 @@ FUN_004ce3e0::FUN_004ce3e0(unsigned short usVertexCount)
 }
 
 // @f3 0x004c8df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPoint3::UnitCross
 #include <math.h>
 
 struct Point3_4c8df0 {
@@ -2073,6 +2083,7 @@ void EndianDataStandIn4c4::FUN_004c45e0()
 }
 
 // @f3 0x004df8d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetFormDetailedString
 int FUN_00403a00(char* buffer, const char* format, ...);
 
 struct CellCoords_df8d {
@@ -2234,6 +2245,7 @@ bool FUN_004d4cc0_Owner::FUN_004d4cc0(int bit) {
 }
 
 // @f3 0x004d4cf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetDataAmbientColor
 struct Vec3_4cf0 {
     float x;
     float y;
@@ -2323,6 +2335,7 @@ void Cell_4cf0::FUN_004d4cf0(Vec3_4cf0* out)
 }
 
 // @f3 0x004d3260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLIGH::GetNoFlicker
 struct AeFlagHolder
 {
     int unk00;
@@ -2433,6 +2446,7 @@ unsigned char Obj004d3b30::FUN_004d3b30()
 }
 
 // @f3 0x004d3aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::FindInFileFast
 struct AeRefD3AA0
 {
     int unk000;
@@ -2810,6 +2824,7 @@ void __thiscall FUN_004d3790_Obj::FUN_004d3790(int value) {
 }
 
 // @f3 0x004c6700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::Save
 #include <string.h>
 #include <stdlib.h>
 extern unsigned char DAT_0106dd0e;
@@ -3362,6 +3377,7 @@ unsigned int RecordLookup::FUN_004c8f00() {
 }
 
 // @f3 0x004c0f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSWorldLocation::SaveGame
 struct FUN_006e1830_Obj {
     int unk00;
     int unk04;
@@ -3471,6 +3487,7 @@ int Outer::FUN_004d3690() { return inner.method(); }
 }   // namespace f3m_004d3690
 
 // @f3 0x004d5240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetEncounterZone
 class ParentValue {
 public:
     unsigned int unk00;
@@ -3593,6 +3610,7 @@ int ValueOwner::FUN_004d5240() {
 }
 
 // @f3 0x004d62c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetFirstRefr
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* destination, long exchange, long comparand);
 
 extern const char DAT_00dcd0a8[];
@@ -3782,6 +3800,7 @@ float FUN_004d3800(float firstX, float firstY, float secondX, float secondY) {
 }
 
 // @f3 0x004c2fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClimate::Copy
 namespace f3m_004c2fc0 {
 class TESForm {
 public:
@@ -3827,6 +3846,7 @@ void TESClimate::FUN_004c2fc0(TESForm* source) {
 }   // namespace f3m_004c2fc0
 
 // @f3 0x004c0a60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): FindObjectIterator::FindObjectIterator
 class ConstructorMemberBase {
 public:
     unsigned int unk00, unk04, unk08;
@@ -3854,6 +3874,7 @@ FUN_004c0a60::FUN_004c0a60(void* firstValue, void* secondValue)
 }
 
 // @f3 0x004d2ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESLandTexture::TESLandTexture
 class FormConstructorBase {
 public:
     virtual ~FormConstructorBase();
@@ -4118,6 +4139,7 @@ void Derived004d34b0::FUN_004d34b0()
 }
 
 // @f3 0x004dcd70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::Pick
 struct Glob4dcd70;
 struct Sub4dcd70 {
     int unk00;
@@ -4279,6 +4301,7 @@ int Owner4dcd70::FUN_004dcd70(Arg4dcd70* arg)
 }
 
 // @f3 0x004d5660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetClimate
 struct Sub4d5660 {
     int FUN_0040bc60();
 };
@@ -4402,6 +4425,7 @@ void __thiscall C::FUN_004d2ad0()
 }
 
 // @f3 0x004c0180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSLightingTemplate::BGSLightingTemplate
 #include <string.h>
 namespace f3m_004c0180 {
 struct Base4c0180 {
@@ -4479,6 +4503,7 @@ FUN_004c8dc0_Point FUN_004c8dc0_Point::FUN_004c8dc0(float scalar) const
 }
 
 // @f3 0x004c1ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceDRB::PrintInfo
 extern const char DAT_00dcbb3c[];
 void __cdecl FUN_00403230(unsigned int a, unsigned int b, const char* text);
 
@@ -4880,6 +4905,7 @@ void Owner638::FUN_004d37c0(unsigned int input){if(flags&1)value=input;}
 }   // namespace f3m_004d37c0
 
 // @f3 0x004d75b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::Revert
 struct FUN_004d75b0_Global {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
@@ -5072,6 +5098,7 @@ Point4c8ff0 FUN_004c8ff0_Obj::FUN_004c8ff0(int unused)
 }   // namespace f3m_004c8ff0
 
 // @f3 0x004dd510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::InitLoadGame
 namespace f3m_004dd510 {
 namespace f3m_004dd510 {
 void* FUN_00455190(void* p);
@@ -5176,6 +5203,7 @@ float C4c8f80::FUN_004c8f80()
 }   // namespace f3m_004c8f80
 
 // @f3 0x004d3c60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESObjectCELL::IsFormTypeCellChild
 namespace f3m_004d3c60 {
 typedef unsigned char uchar;
 
@@ -5200,6 +5228,7 @@ bool FUN_004d3c60(uchar c)
 }   // namespace f3m_004d3c60
 
 // @f3 0x004d3b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SetFormEditorID
 #include <string.h>
 namespace f3m_004d3b70 {
 namespace f3m_004d3b70 {
@@ -5324,6 +5353,7 @@ void Owner4d32c0::FUN_004d32c0()
 }   // namespace f3m_004d32c0
 
 // @f3 0x004d4d60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetDataDirectionalColor
 namespace f3m_004d4d60 {
 struct C00be0ad0 {
     int unk00;
@@ -5418,6 +5448,7 @@ void ColorProvider4d4d60::FUN_004d4d60(float* out)
 }   // namespace f3m_004d4d60
 
 // @f3 0x004c3390 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpace::InitializeData
 namespace f3m_004c3390 {
 void __cdecl FUN_00c00610(void* destination, int value, unsigned int size);
 struct Owner650 {
@@ -5477,6 +5508,7 @@ void Owner653::FUN_004d8f90(Entry653* entry)
 }   // namespace f3m_004d8f90
 
 // @f3 0x004ca550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBinaryExtraData::NiBinaryExtraData
 extern unsigned int FUN_00dcc4ec;
 namespace f3m_004ca550 {
 struct FUN_004ca550_Obj {
@@ -6469,6 +6501,7 @@ bool Owner4ce320::FUN_004ce320(int key, float* out)
 }   // namespace f3m_004ce320
 
 // @f3 0x004d60c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::AttachLights
 namespace f3m_004d60c0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dest, long exchange, long comparand);
 
@@ -6515,6 +6548,7 @@ void FUN_004d60c0_Cell::FUN_004d60c0(bool flag)
 }   // namespace f3m_004d60c0
 
 // @f3 0x004d7380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetLandHeight
 namespace f3m_004d7380 {
 struct Target843 { bool FUN_004ce320(int kind, float* output); };
 struct Owner843 {
@@ -6531,6 +6565,7 @@ bool Owner843::FUN_004d7380(int kind, float* output) {
 }   // namespace f3m_004d7380
 
 // @f3 0x004c1120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellLoaderTask::ExteriorCellLoaderTask
 extern int DAT_00dcba08;
 namespace f3m_004c1120 {
 struct Owner856 {
@@ -6551,6 +6586,7 @@ Owner856* Owner856::FUN_004c1120(void* first, void* second) {
 }   // namespace f3m_004c1120
 
 // @f3 0x004d31c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantomListener::phantomShapeSetCallback
 namespace f3m_004d31c0 {
 struct Argument867 { int unk00, unk04, count08; };
 struct Owner867 {
@@ -6568,6 +6604,7 @@ void Owner867::FUN_004d31c0(Argument867* argument) {
 }   // namespace f3m_004d31c0
 
 // @f3 0x004c0fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellLoaderTask::GetDescription
 extern const char DAT_00dcb9cc[];
 namespace f3m_004c0fa0 {
 int __cdecl FUN_00403230(char* output, unsigned int capacity, const char* format, ...);
@@ -6584,6 +6621,7 @@ bool Owner891::FUN_004c0fa0(char* output, unsigned int capacity) {
 }   // namespace f3m_004c0fa0
 
 // @f3 0x004c8fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::CreateDuplicateForm
 extern const char DAT_00f46078[], DAT_00f4f004[];
 namespace f3m_004c8fc0 {
 void* __cdecl FUN_00c0050a(void* object, int unused, const void* baseType, const void* targetType, int flags);
@@ -6597,6 +6635,7 @@ void* Owner892::FUN_004c8fc0(void* unused, void* source) {
 }   // namespace f3m_004c8fc0
 
 // @f3 0x004ddf20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<NiAVObject *,TESObjectCELL::QUEUED_ATTACH> >,NiAVObject *,TESObjectCELL::QUEUED_ATTACH>::SetValue
 namespace f3m_004ddf20 {
 namespace f3m_004ddf20 {
 
@@ -6871,6 +6910,7 @@ Color4 Color4::FUN_004c3790(const Color4& c) const
 }   // namespace f3m_004c3790
 
 // @f3 0x004c0b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSLoadedReferenceCollection::BGSLoadedReferenceCollection
 namespace f3m_004c0b70 {
 
 namespace f3m_004c0b70 {
@@ -6902,6 +6942,7 @@ FUN_004c0b70::FUN_004c0b70()
 }   // namespace f3m_004c0b70
 
 // @f3 0x004c94b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::CreateGroupData
 extern const int DAT_00f4a768;
 namespace f3m_004c94b0 {
 
@@ -7065,6 +7106,7 @@ Range_4cd550 FUN_004cd550_cls::FUN_004cd550(int group)
 }   // namespace f3m_004cd550
 
 // @f3 0x004d4e20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiLight::SetSpecularColor
 namespace f3m_004d4e20 {
 namespace f3m_004d4e20 {
 struct Target4c0130 {
@@ -7102,6 +7144,7 @@ int Object4d4e20::FUN_004d4e20()
 }   // namespace f3m_004d4e20
 
 // @f3 0x004c2050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceForm::~ImageSpaceModifierInstanceForm
 namespace f3m_004c2050 {
 class Base_4c2050
 {
@@ -7124,6 +7167,7 @@ FUN_004c2050::~FUN_004c2050()
 }   // namespace f3m_004c2050
 
 // @f3 0x004c9430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::BelongsInGroup
 namespace f3m_004c9430 {
 
 
@@ -7243,6 +7287,7 @@ bool Owner::FUN_004c9430(Item* item, bool flag, int arg3)
 }   // namespace f3m_004c9430
 
 // @f3 0x004c3740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpace::TESImageSpace
 extern int DAT_00dcc0c4;
 namespace f3m_004c3740 {
 void* __cdecl FUN_00c00610(void* destination, int value, unsigned int size);
@@ -7306,6 +7351,7 @@ void Owner932::FUN_004d35c0(Target932* target) {
 }   // namespace f3m_004d35c0
 
 // @f3 0x004de410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::RemoveActivatingRef
 namespace f3m_004de410 {
 struct Thing4de410 {
     virtual void v00();
@@ -7449,6 +7495,7 @@ void FUN_004de410_Obj::FUN_004de410(Thing4de410* thing)
 }
 
 // @f3 0x004ce500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppCode::hkpMoppCode
 extern char DAT_00dcc864;
 namespace f3m_004ce500 {
 struct Owner953 {
@@ -7472,6 +7519,7 @@ Owner953* Owner953::FUN_004ce500() {
 }   // namespace f3m_004ce500
 
 // @f3 0x004ca590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBinaryExtraData::~NiBinaryExtraData
 namespace f3m_004ca590 {
 void NiFree(void* p);
 
@@ -7533,6 +7581,7 @@ void OwnerB0045::FUN_004cad20(TargetObjB0045* p)
 }   // namespace f3m_004cad20
 
 // @f3 0x004d3be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetFormEditorID
 extern const char DAT_00db3438[];
 extern const char* DAT_00f4fa9c;
 namespace f3m_004d3be0 {
@@ -7552,6 +7601,7 @@ const char* Owner974::FUN_004d3be0() {
 }   // namespace f3m_004d3be0
 
 // @f3 0x004ce5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppCode::`scalar deleting destructor'
 namespace f3m_004ce5b0 {
 struct Allocator { void FUN_008f6d90(void* block, int bytes, int tag); };
 extern "C" __declspec(dllimport) Allocator* __stdcall TlsGetValue(unsigned int);
@@ -7912,6 +7962,7 @@ void Cell_4d3740::FUN_004d3740()
 }
 
 // @f3 0x004c1e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceDOF::PrintInfo
 extern const char DAT_00dcbacc[];
 namespace f3m_004c1e70 {
 void __cdecl FUN_00403230(char* output, unsigned int size, const char* format, ...);
@@ -8216,6 +8267,7 @@ void Owner1016::FUN_004de3b0(void* value) {
 }   // namespace f3m_004de3b0
 
 // @f3 0x004c0aa0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): FindObjectIterator::FindObjectIterator
 namespace f3m_004c0aa0 {
 // FUN_004c0aa0: thiscall, returns this. Stores a byte flag from arg1 and two pointers,
 // constructs the tail member (0x1c..0x31), zeroes its fields, then calls FUN_004c0580.
@@ -8301,6 +8353,7 @@ Node_004ca620* __cdecl FUN_004ca620(int a, int b, int c, int d, int e)
 }   // namespace f3m_004ca620
 
 // @f3 0x004dd780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::InitLoadGame
 namespace f3m_004dd780 {
 namespace f3m_004dd780 {
 struct Param004dd780 {
@@ -8345,6 +8398,7 @@ void Obj004dd780::FUN_004dd780(Param004dd780* p)
 }   // namespace f3m_004dd780
 
 // @f3 0x004d3c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SetAltered
 namespace f3m_004d3c10 {
 // FUN_004d3c10: thiscall(int), 1 stack param. No earlier draft: written from the listing.
 // Layout known from the listing: +0x08 flags, +0x24 byte flag, +0xc0 pointer to a virtual object (slot 0xc8 = index 50).
@@ -8443,6 +8497,7 @@ FUN_004c09b0::~FUN_004c09b0() {
 }   // namespace f3m_004c09b0
 
 // @f3 0x004c2170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceForm::Apply
 extern float DAT_01070bfc;
 namespace f3m_004c2170 {
 
@@ -8509,6 +8564,7 @@ void Owner4c2170::FUN_004c2170()
 }   // namespace f3m_004c2170
 
 // @f3 0x004d4c00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetGroupBlockKey
 namespace f3m_004d4c00 {
 struct FUN_004d4c00_Pair
 {
@@ -8556,6 +8612,7 @@ unsigned int FUN_004d4c00_Owner::FUN_004d4c00()
 }   // namespace f3m_004d4c00
 
 // @f3 0x004c2cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClimate::~TESClimate
 namespace f3m_004c2cd0 {
 
 struct FUN_00458160 { int m[6]; FUN_00458160(); ~FUN_00458160(); };
@@ -8661,6 +8718,7 @@ void Obj4d33b0::FUN_004d33b0()
 }
 
 // @f3 0x004d5120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetPortalGraph
 namespace f3m_004d5120 {
 
 class A42D00Interpolator {
@@ -8784,6 +8842,7 @@ void* FUN_004d5120_obj::FUN_004d5120() {
 }   // namespace f3m_004d5120
 
 // @f3 0x004c92a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::SetAltered
 namespace f3m_004c92a0 {
 namespace f3m_004c92a0 {
 struct Child {
@@ -8900,6 +8959,7 @@ float Location::FUN_004c0e20(const Location& other)
 }   // namespace f3m_004c0e20
 
 // @f3 0x004d7050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): UpdateControllersRecursive
 namespace f3m_004d7050 {
 struct Rtti_4d7050 { int unk00; };
 struct Params_4d7050
@@ -8968,6 +9028,7 @@ void FUN_004d7050(Obj_4d7050* obj)
 }
 
 // @f3 0x004c1dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceForm::PrintInfo
 #include <stddef.h>
 extern const char DAT_dcbabc[];
 extern const char DAT_dcbaa4[];
@@ -9101,6 +9162,7 @@ void __thiscall FUN_004c1dc0_Obj::FUN_004c1dc0(char* output)
 }   // namespace f3m_004c1dc0
 
 // @f3 0x004d50c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::RemoveEmittanceRef
 namespace f3m_004d50c0 {
 struct Type {
     int unk00;
@@ -9184,6 +9246,7 @@ float Owner4c95d0::FUN_004c95d0(unsigned char group, unsigned short slot, unsign
 }   // namespace f3m_004c95d0
 
 // @f3 0x004c3550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpace::Copy
 #include <string.h>
 namespace f3m_004c3550 {
 
@@ -9207,6 +9270,7 @@ void TESImageSpace::FUN_004c3550(TESForm* form)
 }   // namespace f3m_004c3550
 
 // @f3 0x004c1eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceRB::PrintInfo
 extern const char DAT_00dcbaf8[];
 namespace f3m_004c1eb0 {
 int __cdecl FUN_00403230(char* output, unsigned int size, const char* format, ...);
@@ -9223,6 +9287,7 @@ void Owner1115::FUN_004c1eb0(char* output) {
 }   // namespace f3m_004c1eb0
 
 // @f3 0x004d2c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESLandTexture::Save
 namespace f3m_004d2c10 {
 struct FUN_004d2c10_cls;
 
@@ -9281,6 +9346,7 @@ void FUN_004d2c10_cls::FUN_004d2c10()
 }   // namespace f3m_004d2c10
 
 // @f3 0x004c2f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClimate::Save
 namespace f3m_004c2f50 {
 struct Comp18 {
     int unk00;
@@ -9414,6 +9480,7 @@ bool FUN_004c46e0_t::FUN_004c46e0(float t)
 }   // namespace f3m_004c46e0
 
 // @f3 0x004ccb20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetLandNormal
 namespace f3m_004ccb20 {
 struct Record1130 {
     int unk00;
@@ -9548,6 +9615,7 @@ int Cell1145::FUN_004d4bb0() {
 }   // namespace f3m_004d4bb0
 
 // @f3 0x004d4fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::AddEmittanceRef
 // stand-ins (offsets from orig listing)
 struct Node
 {
@@ -9869,6 +9937,7 @@ void Owner1172::FUN_004ca500(Item1172* value) {
 }
 
 // @f3 0x004d2d90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESLandTexture::Copy
 namespace f3m_004d2d90 {
 struct MasterHeap_a78 {
     void* FUN_0086b930(unsigned int bytes);
@@ -9929,6 +9998,7 @@ void TESLandTexture::FUN_004d2d90(TESForm* form)
 }   // namespace f3m_004d2d90
 
 // @f3 0x004c0f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSWorldLocation::LoadGame
 namespace f3m_004c0f50 {
 struct FUN_004c0f50_Result {
     int unk00;
@@ -9985,6 +10055,7 @@ void __thiscall FUN_004c0f50_Class::FUN_004c0f50(int arg) {
 }   // namespace f3m_004c0f50
 
 // @f3 0x004ddfc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkEntityListener::~bhkEntityListener
 extern char DAT_00dcd094;
 namespace f3m_004ddfc0 {
 struct Base1206 { void* vtable;int unk04,unk08;~Base1206(){vtable=&DAT_00dcd094;} };
@@ -9994,6 +10065,7 @@ FUN_004ddfc0::~FUN_004ddfc0() {}
 }   // namespace f3m_004ddfc0
 
 // @f3 0x004c11d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellLoaderTask::Cancel
 struct Form4c11d0;
 
 struct Data4c11d0 {
@@ -10051,6 +10123,7 @@ void Owner4c11d0::FUN_004c11d0(int a1, int a2)
 }
 
 // @f3 0x004c0000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSLightingTemplate::Copy
 namespace f3m_004c0000 {
 extern "C" void* __cdecl FUN_00c0050a(void* obj, int offset, void* from, void* to, int isRef);
 void* __cdecl FUN_00bffa60(void* dst, const void* src, unsigned int size);
@@ -10084,6 +10157,7 @@ void LightingTemplate::FUN_004c0000(Form* other)
 }
 
 // @f3 0x004dd550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SaveGame
 namespace f3m_004dd550 {
 namespace f3m_004dd550 {
 struct Buffer {
@@ -10240,6 +10314,7 @@ void Obj_4d9370::FUN_004d9370(void *item)
 }   // namespace f3m_004d9370
 
 // @f3 0x004c2110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm
 namespace f3m_004c2110 {
 class NiBaseObject {
 public:
@@ -10520,6 +10595,7 @@ void Owner4da6c0::FUN_004da6c0(Key4da6c0* key)
 }   // namespace f3m_004da6c0
 
 // @f3 0x004c35a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpace::Compare
 #include <string.h>
 namespace f3m_004c35a0 {
 class TESImageSpace : public TESForm {};
@@ -10626,6 +10702,7 @@ void FloatSettings::FUN_004c3670()
 }   // namespace f3m_004c3670
 
 // @f3 0x004c2490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceDRB::Apply
 extern char DAT_0108edc8;
 extern const float DAT_00dcbc90;
 namespace f3m_004c2490 {
@@ -10638,6 +10715,7 @@ void Owner1293::FUN_004c2490(){if(value0C>0.0f){if(time14<Sentinel1293())time14=
 }   // namespace f3m_004c2490
 
 // @f3 0x004d5540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SetWaterHeight
 extern const double FUN_00dbbcb0;
 extern const float FUN_00db9568;
 namespace f3m_004d5540 {
@@ -10726,6 +10804,7 @@ void __cdecl FUN_004d8b00(int value, void* context)
 }   // namespace f3m_004d8b00
 
 // @f3 0x004c1da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceForm::IsExpired
 namespace f3m_004c1da0 {
 class ImageSpaceModifier
 {
@@ -10758,6 +10837,7 @@ bool ImageSpaceModifierInstanceForm::FUN_004c1da0()
 }   // namespace f3m_004c1da0
 
 // @f3 0x004c3920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::FlushData
 namespace f3m_004c3920 {
 struct xA
 {
@@ -10936,6 +11016,7 @@ void xSkyX::FUN_004c3920()
 }   // namespace f3m_004c3920
 
 // @f3 0x004d45e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NavMesh::GetTriangleCenter
 namespace f3m_004d45e0 {
 struct Vec3C { float x, y, z; };
 struct TriC { unsigned short v[3]; unsigned short unk06; int unk08, unk0c; };
@@ -11057,6 +11138,7 @@ int Owner1261::FUN_004ce2c0(int key){
 }   // namespace f3m_004ce2c0
 
 // @f3 0x004c8c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::~TESImageSpaceModifier
 namespace f3m_004c8c50 {
 namespace f3_004c8c50 {
 struct FUN_00455a70 { virtual ~FUN_00455a70();
@@ -11158,6 +11240,7 @@ FUN_004c8c50::~FUN_004c8c50() { FUN_004c58b0(); }
 }   // namespace f3m_004c8c50
 
 // @f3 0x004c3050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClimate::Compare
 #include <string.h>
 namespace f3m_004c3050 {
 struct ClimateTexture
@@ -11222,6 +11305,7 @@ bool TESClimate::FUN_004c3050(TESForm* apCompare)
 }   // namespace f3m_004c3050
 
 // @f3 0x004d6f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SyncActorNodeToHavok
 namespace f3m_004d6f30 {
 struct FUN_004d6f30_Process {
     char pad[0x41];
@@ -11336,6 +11420,7 @@ void __cdecl FUN_004d6f30(FUN_004d6f30_Cell* cell)
 }   // namespace f3m_004d6f30
 
 // @f3 0x004c58b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::ClearData
 namespace f3m_004c58b0 {
 struct RefK {
     virtual ~RefK();
@@ -11539,6 +11624,7 @@ void OwnerK::FUN_004c58b0()
 }   // namespace f3m_004c58b0
 
 // @f3 0x004d35f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetRegionList
 class MemoryManagerAA2 {
 public:
     void* RawAllocate(unsigned int size);
@@ -11593,6 +11679,7 @@ void* __thiscall Obj4d35f0::FUN_004d35f0(char force) {
 }
 
 // @f3 0x004da2c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::BelongsInGroup
 namespace f3m_004da2c0 {
 typedef f3m_004c9430::f3m_004c9430::Item CellEventDA2;
 typedef f3m_004c9430::f3m_004c9430::Handler EventHandlerDA2;
@@ -11701,6 +11788,7 @@ bool CellDA2::FUN_004da2c0(CellEventDA2* item, bool active, int arg3)
 }   // namespace f3m_004da2c0
 
 // @f3 0x004c7800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::Apply
 struct Color4 { float r,g,b,a; Color4() : r(0),g(0),b(0),a(0) {} };
 struct Vec2 { float x,y; Vec2(float a,float b):x(a),y(b){} };
 struct SampleTrack {
@@ -11963,6 +12051,7 @@ void EffectOwner::FUN_004c7800(float inputTime,float strength,EffectSource* sour
 }
 
 // @f3 0x004d1770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::FillLands8
 struct NeighborWorld;
 struct LoadedNeighborData { int unk00; int unk04; };
 struct NeighborData {
@@ -12126,6 +12215,7 @@ void NeighborOwner::FUN_004d1770(NeighborData** out,bool initialize,bool* initia
 }
 
 // @f3 0x004c6ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::Copy
 #include <new>
 #include <string.h>
 extern void* FUN_00bffa60(void*,const void*,unsigned int);
@@ -12324,6 +12414,7 @@ void TESImageSpaceModifier::FUN_004c6ec0(TESForm* form)
 }
 
 // @f3 0x004cd5d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetMinMaxLandHeight
 namespace f3m_004cd5d0 {
 namespace f3m_004cd5d0 {
 struct Range5d0
@@ -12703,6 +12794,7 @@ void QSelf::FUN_004ce0d0()
 }
 
 // @f3 0x004d2b40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESLandTexture::Compare
 #include <string.h>
 namespace f3m_004d2b40 {
 
@@ -12768,6 +12860,7 @@ yes:
 }   // namespace f3m_004d2b40
 
 // @f3 0x004dd5f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::LoadGame
 namespace f3m_004dd5f0 {
 
 struct HeapA78 {
@@ -13073,6 +13166,7 @@ void FUN_004d46f0()
 }   // namespace f3m_004d46f0
 
 // @f3 0x004c01d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSLightingTemplate::`scalar deleting destructor'
 namespace f3m_004c01d0 {
 struct Heap890 { void FUN_0086ba60(void* memory); };
 extern Heap890 DAT_01090a78;
@@ -13196,6 +13290,7 @@ void B0Owner::FUN_004d8650(char flag)
 }   // namespace f3m_004d8650
 
 // @f3 0x004d5270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetLand
 namespace f3m_004d5270 {
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -13292,6 +13387,7 @@ RefHolder::~RefHolder()
 }   // namespace f3m_004d4540
 
 // @f3 0x004d46b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::ClearData
 namespace f3m_004d46b0 {
 struct List1069 { int head00; void FUN_0040a740(); };
 struct Heap1069 { void FUN_0086ba60(void* data); };
@@ -13365,6 +13461,7 @@ void Owner1069::FUN_004d46b0() {
 }   // namespace f3m_004d46b0
 
 // @f3 0x004c2910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceForm::Stop
 namespace f3m_004c2910 {
 class NiRefObject {
 public:
@@ -14170,6 +14267,7 @@ void Owner4d5f10::FUN_004d5f10()
 }   // namespace f3m_004d5f10
 
 // @f3 0x004c0c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSLoadedReferenceCollection::Create
 namespace f3m_004c0c20 {
 struct Heap {
     void* FUN_0086b930(unsigned int size);
@@ -14283,6 +14381,7 @@ void FUN_004c1cf0() {
 }   // namespace f3m_004c1cf0
 
 // @f3 0x004d48c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::Copy
 namespace f3m_004d48c0 {
 struct FUN_004d48c0_CopyData {
     int unk00;
@@ -14496,6 +14595,7 @@ void FUN_004d48c0_Owner::FUN_004d48c0(unsigned int param) {
 }   // namespace f3m_004d48c0
 
 // @f3 0x004d42f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMapBase<TESObjectREFR *,bool>::`scalar deleting destructor'
 namespace f3m_004d42f0 {
 extern int DAT_00dcd244;
 struct CleanupAllocatorFO3
@@ -14775,6 +14875,7 @@ FUN_004de270::FUN_004de270():referenceNodes(37),formReferences(37),auxiliaryNode
 }   // namespace f3m_004de270
 
 // @f3 0x004c0580 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): FindObjectIterator::Reset
 namespace f3m_004c0580 {
 struct List0580 {int unk00;unsigned count;int* items;
 int First(){unsigned n=count;unsigned i=0;if(i<n){int* values=items;int* p=values;do{if(*p)return values[i];++i;++p;}while(i<n);}return 0;}};
@@ -14784,6 +14885,7 @@ void Owner0580::FUN_004c0580(){unk10=0;unk14=0;unk34=0;List0580* selected;switch
 }   // namespace f3m_004c0580
 
 // @f3 0x004c8ad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::TESImageSpaceModifier
 namespace ctor1390 {
 struct Base {virtual ~Base(); unsigned char type,b5,b6,b7; unsigned f08,f0c,f10,f14; Base(); void FUN_004553b0();};
 struct FloatInterpolator {virtual ~FloatInterpolator(); unsigned refs;float last,value;void* data;unsigned key;FloatInterpolator(void* p=0);};
@@ -14819,6 +14921,7 @@ FUN_004c8ad0::FUN_004c8ad0(){type=0x54;FUN_004c4f00();if(this==&DAT_01070c40)FUN
 }
 
 // @f3 0x004c2010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm
 extern char DAT_00dcbbf4;
 namespace f3m_004c2010 {
 extern "C" void _ReadWriteBarrier(void);
@@ -14836,6 +14939,7 @@ O* O::FUN_004c2010() {
 }   // namespace f3m_004c2010
 
 // @f3 0x004d9fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SavesBefore
 namespace f3m_004d9fe0 {
 class TESObjectCELL;
 class TESWorldSpace;
@@ -15023,6 +15127,7 @@ bool TESObjectCELL::FUN_004d9fe0(TESForm* form)
 }   // namespace f3m_004d9fe0
 
 // @f3 0x004d5390 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetWaterHeight
 namespace f3m_004d5390 {
 struct Vec { float x,y,z; };
 struct Obj; struct Hit; struct Shape; struct NodeInner5390; struct Body; struct Wrapper; struct Link; struct Owner;
@@ -15474,6 +15579,7 @@ bool Owner::FUN_004d5390(Vec* input, float* out) {
 }   // namespace f3m_004d5390
 
 // @f3 0x004de5f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SaveGameTest
 namespace f3m_004de5f0 {
 
 extern const char DAT_00dcd0a8[];
@@ -15645,6 +15751,7 @@ void Owner1294::FUN_004dca90(){if(flags24&1){Primary1294* p=holder28.FUN_00410f0
 }   // namespace f3m_004dca90
 
 // @f3 0x004ca090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::VertexInRect
 extern double DAT_00db7de0;
 namespace f3m_004ca090 {
 struct CellBounds4ca090 {
@@ -15787,6 +15894,7 @@ FUN_004c1bf0::~FUN_004c1bf0()
 }   // namespace f3m_004c1bf0
 
 // @f3 0x004d3dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetIntSeenSection
 extern char DAT_00f4faf4,DAT_00f4fadc;
 namespace f3m_004d3dc0 {
 namespace q4d3dc0 {
@@ -15829,6 +15937,7 @@ if(!node && create){if(previous){previous->next=new FUN_006f0600(a,b);node=previ
 }   // namespace f3m_004d3dc0
 
 // @f3 0x004d8120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::UpdateFadeNodes
 namespace f3m_004d8120 {
 struct CellRefTargetBase;
 
@@ -16079,6 +16188,7 @@ void FUN_004d8120_Cell::FUN_004d8120() {
 }   // namespace f3m_004d8120
 
 // @f3 0x004c4730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::EvaluateInterpolators
 namespace f3m_004c4730 {
 struct Color4Z {float r,g,b,a;Color4Z():r(0),g(0),b(0),a(0){}void scale(float w){r*=w;g*=w;b*=w;a*=w;}};
 struct PairZ {float x,y;PairZ(){}PairZ(float a,float b):x(a),y(b){}PairZ operator*(float w)const{PairZ result=*this;result.x*=w;result.y*=w;return result;}};
@@ -16200,6 +16310,7 @@ void BlendZ::FUN_004c4730(float time,float weight){
 }   // namespace f3m_004c4730
 
 // @f3 0x004c18d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellLoader::ClearData
 namespace f3m_004c18d0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
@@ -16255,6 +16366,7 @@ void Map4c18d0::FUN_004c18d0()
 }   // namespace f3m_004c18d0
 
 // @f3 0x004d6fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::UpdateParticlesOnly
 extern float DAT_0106caf8;
 namespace f3m_004d6fc0 {
 namespace q4d6fc0 {
@@ -16307,6 +16419,7 @@ void FUN_004d6fc0(QObj* obj)
 }   // namespace f3m_004d6fc0
 
 // @f3 0x004dda30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::ClearLocationMarkers
 #include <string.h>
 namespace f3m_004dda30 {
 
@@ -16625,6 +16738,7 @@ void Owner::FUN_004db2a0(Visitor* visitor)
 }   // namespace f3m_004db2a0
 
 // @f3 0x004c2660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstance::Stop
 namespace f3m_004c2660 {
 class NiRefObject {
 public:
@@ -16671,6 +16785,7 @@ void FUN_004c2660(NiRefObject* param)
 }
 
 // @f3 0x004c9910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetTextureUsePercent
 namespace f3m_004c9910 {
 
 namespace f3m_004c9910 {
@@ -16810,6 +16925,7 @@ void FUN_004d6120_t::FUN_004d6120()
 }   // namespace f3m_004d6120
 
 // @f3 0x004c23d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceRB::Apply
 namespace n4c2{
 struct Mgr4c2{void FUN_00b11f20(float a,float b,float c,float d,float e,const char* name);void FUN_00b112e0(float a,float b,float c,float d,float e,const char* name);};
 extern char DAT_0108edc8[];
@@ -16839,6 +16955,7 @@ void Snd4c2::FUN_004c23d0(){
 }
 
 // @f3 0x004d3850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetDistanceFromPoint
 extern double FUN_00db8d70;
 namespace f3m_004d3850 {
 extern float FUN_004d3800(float,float,float,float);
@@ -16859,6 +16976,7 @@ if(p->y>maxy)return p->y-maxy;if(p->y<y)return y-p->y;return 0.0f;}
 }   // namespace f3m_004d3850
 
 // @f3 0x004c0420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSLoadedReferenceCollection::RemoveReference
 namespace Remove4c {
 extern unsigned int DAT_01090bb0;
 struct Form {unsigned int unk00;unsigned char type;};
@@ -16892,6 +17010,7 @@ void Remove4c::Owner::FUN_004c0420(Entry* entry) {
 }
 
 // @f3 0x004c2bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceDRB::Trigger
 namespace Drb2100 {
 void* __cdecl FUN_0089eb90(unsigned int);
 struct __declspec(novtable) Base {virtual void v0();virtual void DeleteThis();volatile long references;unsigned int unk08;void FUN_00825800();Base(){FUN_00825800();}};
@@ -16929,6 +17048,7 @@ Effect* __cdecl FUN_004c2bc0(float distance,float range,int mode,float strength,
 }
 
 // @f3 0x004c1990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellLoader::PostProcessCompletedTasks
 namespace f3m_004c1990 {
 struct Guard4c1990 {
     Guard4c1990() : unk04(0), unk08(0), flags(0) {}
@@ -16984,6 +17104,7 @@ void Owner4c1990::FUN_004c1990()
 }   // namespace f3m_004c1990
 
 // @f3 0x004c1b10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellLoader::WaitForTasks
 namespace f3m_004c1b10 {
 namespace f3m_004c1b10 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
@@ -17031,6 +17152,7 @@ void FUN_004c1b10_Obj::FUN_004c1b10()
 }   // namespace f3m_004c1b10
 
 // @f3 0x004dab30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::IsActorCellOwner
 namespace f3m_004dab30 {
 
 class TESBoundObject : public TESForm {
@@ -17254,6 +17376,7 @@ bool Owner::FUN_004dab30(TESObjectREFR* ref)
 }   // namespace f3m_004dab30
 
 // @f3 0x004d2fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESLandTexture::InitItem
 class TESFile;
 namespace f3m_004d2fb0 {
 class BSTextureSet {
@@ -17652,6 +17775,7 @@ bool Land::FUN_004ce6b0()
 }
 
 // @f3 0x004cfe50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::Attach3D
 void* operator new[](unsigned int size) { return g_kMemoryManagerAA2.RawAllocate(size); }
 
 namespace f3m_004cfe50 {
@@ -17965,6 +18089,7 @@ void Land::FUN_004cfe50()
 }
 
 // @f3 0x004c90a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::MakeLandTriStrips
 #include <string.h>
 
 struct NiGlobalStringTable
@@ -18452,6 +18577,7 @@ void MarkerCell::FUN_004d63a0(MarkerPoint* position, MarkerPoint* angle)
 }
 
 // @f3 0x004c3bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::Compare
 #include <string.h>
 namespace f3m_004c3bd0 {
 namespace f3m_004c3bd0 {
@@ -18507,6 +18633,7 @@ bool Imod::FUN_004c3bd0(::TESForm* other)
 }   // namespace f3m_004c3bd0
 
 // @f3 0x004dc950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SetupMopp
 struct NiQuaternion
 {
     float m_fW;
@@ -18678,6 +18805,7 @@ Map::Map(unsigned int threads,unsigned int count,unsigned int batch){
 }   // namespace f3m_004c15b0
 
 // @f3 0x004dbee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::TakeInteriorLocalMapPicture
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
@@ -19205,6 +19333,7 @@ void TESObjectCELL::FUN_004dbee0(int iGridX, int iGridY, NiPointer<BSRenderedTex
 }
 
 // @f3 0x004c93c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::SavesBefore
 namespace ev4c93c0 {
 extern const int DAT_00f4a768;
 extern char DAT_00f46078;
@@ -19256,6 +19385,7 @@ bool Owner::FUN_004c93c0(Item* item)
 }
 
 // @f3 0x004d0330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::~TESObjectLAND
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
 class FUN_00455a70 {
@@ -19364,6 +19494,7 @@ FUN_004d0330::~FUN_004d0330() {
 }
 
 // @f3 0x004d04b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::CreateLandscape
 namespace f3m_004d04b0 {
 
 
@@ -19498,6 +19629,7 @@ bool TESObjectLAND::FUN_004d04b0()
 }   // namespace f3m_004d04b0
 
 // @f3 0x004c2ac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceRB::Trigger
 extern char DAT_00dcbd3c;
 extern float DAT_00dcbe78;
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -19588,6 +19720,7 @@ unkObj* FUN_004c2ac0(float a0, float a1, float a2, float a3, float a4, const unk
 }
 
 // @f3 0x004d34f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SetDetachTime
 // 0x004d34f0 - __thiscall, 173 bytes. Sets a pair of state flags on an
 // object, first re-syncing the sub-object at +0x28 when the global bit is
 // clear, the argument is null, or the force flag is set.
@@ -19657,6 +19790,7 @@ void Object4d34f0::FUN_004d34f0(int value, bool force)
 }
 
 // @f3 0x004cd3e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetLandHeight
 namespace f3m_004cd3e0 {
 namespace w4cd3e0 {
 struct Pt { float x, y, z; };
@@ -19702,6 +19836,7 @@ bool Owner::FUN_004cd3e0(Cell* c, float* out)
 }   // namespace f3m_004cd3e0
 
 // @f3 0x004cc450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetLandNormal
 #include <math.h>
 
 namespace f3_4cc450 {
@@ -19860,6 +19995,7 @@ bool TerrainOwner::FUN_004cc450(TerrainInput* input, Pt* normal, Pt* tangent)
 }  // namespace f3_4cc450
 
 // @f3 0x004cad60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetVertex
 extern float FUN_00dcc48c;
 namespace f3m_004cad60 {
 namespace n4cad60 {
@@ -20012,6 +20148,7 @@ void Cell::FUN_004d81b0(bool check)
 }
 
 // @f3 0x004c4f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::InitializeData
 #include <string.h>
 extern float DAT_00f4ef28[2];
 extern float DAT_00f4ef30[2];
@@ -20444,6 +20581,7 @@ bool Cell_4D7180::FUN_004d7180(
 }   // namespace f3m_004d7180
 
 // @f3 0x004d3f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SaveRenderFailureData
 namespace f3m_004d3f20 {
 
 
@@ -20765,6 +20903,7 @@ void FUN_004d72b0(F3Vec3* pos)
 }   // namespace f3m_004d72b0
 
 // @f3 0x004c2d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClimate::Load
 extern "C" void* __cdecl _alloca(unsigned int);
 namespace n4c2d70 {
 struct TlsBlock { char pad[0x29c]; int warnings; };
@@ -20946,6 +21085,7 @@ bool Form::FUN_004c2d70(File* file)
 }
 
 // @f3 0x004c9f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetVertexLocation
 namespace f3m_004c9f80 {
 namespace n4c9f80 {
 struct Point {
@@ -21004,6 +21144,7 @@ Point Obj::FUN_004c9f80(unsigned char flags, unsigned short index, int* gridX, i
 }   // namespace f3m_004c9f80
 
 // @f3 0x004ddd90 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTMapBase<DFALL<NiTMapItem<NiAVObject *,TESObjectCELL::QUEUED_ATTACH> >,NiAVObject *,TESObjectCELL::QUEUED_ATTACH>::SetAt
 namespace f3m_004ddd90 {
 namespace f3m_004ddd90_w {
 struct Key_4ddd;
@@ -21070,6 +21211,7 @@ void Map_4ddd::FUN_004ddd90(Key_4ddd* key, Value_4ddd value)
 }   // namespace f3m_004ddd90
 
 // @f3 0x004d6de0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SetLowestProcessToMiddleLow
 class TESObjectREFR {
 public:
     virtual ~TESObjectREFR();
@@ -21179,6 +21321,7 @@ void Owner::FUN_004d8b10(int value)
 }
 
 // @f3 0x004d5760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::CreateCanopyShadowMaskForCell
 extern char DAT_00dcd298[], DAT_00f745ec;
 extern char* DAT_00e207a8;
 extern void* DAT_0106f8d8;
@@ -21249,6 +21392,7 @@ int __cdecl FUN_004d5760(Owner* owner, Texture** output, Rect** rect)
 }   // namespace f3m_004d5760
 
 // @f3 0x004d4770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::Save
 namespace f3m_004d4770 {
 extern bool DAT_0106dd0e;
 void __cdecl FUN_004556a0(unsigned int type, unsigned char value);
@@ -21335,6 +21479,7 @@ bool Cell::FUN_004d4770()
 }
 
 // @f3 0x004dd130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::LoadGame
 #include <string.h>
 
 namespace cell2242 {
@@ -21977,6 +22122,7 @@ bool __cdecl FUN_004d8960(int arg0, P3* pos, M3* rot, Limits* lim)
 }
 
 // @f3 0x004df340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetInteriorLocalMapTexture
 namespace f3m_004df340 {
 
 struct Texture : public NiRefObject {
@@ -22018,6 +22164,7 @@ void Cell_f340::FUN_004df340(int arg1, int arg2, NiPointer<NiRefObject>* pOut)
 }   // namespace f3m_004df340
 
 // @f3 0x004d49b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::Compare
 #include <string.h>
 namespace f3m_004d49b0 {
 namespace CellCompare4d49 {
@@ -22500,6 +22647,7 @@ void Cell930::FUN_004db930(NiPointer<BSRenderedTexture>* pspOut)
 } // namespace f3m_004db930
 
 // @f3 0x004d2e60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESLandTexture::Load
 namespace f3m_004d2e60 {
 extern "C" void* __cdecl _alloca(unsigned int);
 struct File2429 {
@@ -22786,6 +22934,7 @@ bool Land2429::FUN_004d2e60(File2429* file) {
 }   // namespace f3m_004d2e60
 
 // @f3 0x004c33b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpace::Load
 #include <malloc.h>
 #include <string.h>
 namespace f3m_004c33b0 {
@@ -22982,6 +23131,7 @@ bool Form::FUN_004c33b0(File*file){
 }   // namespace f3m_004c33b0
 
 // @f3 0x004c1320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellLoaderTask::`scalar deleting destructor'
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace task2877 {
 struct Heap2877 { void FUN_0086ba60(void*); };
@@ -23006,6 +23156,7 @@ ResourceObject2877* ResourceObject2877::FUN_004c1320(unsigned flags) {
 }
 
 // @f3 0x004d7490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetSaveSize
 #include <string.h>
 
 namespace f3_004d7490 {
@@ -23334,6 +23485,7 @@ void Owner4d::FUN_004d6b80(void* level)
 }
 
 // @f3 0x004c27e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceForm::TriggerIfNotActive
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace f3_3029 {
@@ -23463,6 +23615,7 @@ FUN_004c2110* __cdecl FUN_004c27e0(Modifier* modifier,float strength,Object* tar
 }
 
 // @f3 0x004cae90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetNormal
 namespace f3m_004cae90 {
 extern "C" void _ReadWriteBarrier(void);
 struct Vec4cae90 {
@@ -23528,6 +23681,7 @@ void Owner4cae90::FUN_004cae90(int i, int j, Vec4cae90* out)
 }   // namespace f3m_004cae90
 
 // @f3 0x004ccbb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::CalculateEdgeNormal
 namespace f3m_004ccbb0 {
 namespace N4ccbb0 {
 
@@ -23760,6 +23914,7 @@ void Land::FUN_004ccbb0(int row, int col, Vec3* result, LandNeighborTable* worke
 }   // namespace f3m_004ccbb0
 
 // @f3 0x004c7dd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::BlendModifiers
 namespace f3m_004c7dd0 {
 
 struct NiColorA
@@ -24189,6 +24344,7 @@ void FUN_004c7dd0(float fT, EffectData* pA, EffectData* pB, float fC, float fD, 
 }
 
 // @f3 0x004cb000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetColorA
 struct RgbaColor { float r, g, b, a; };
 extern RgbaColor DAT_00f73220;
 namespace n4cb000 {
@@ -24291,6 +24447,7 @@ void Owner4cb000::FUN_004cb000(int index, int vert, n4cb000::Color* out)
 }
 
 // @f3 0x004dcf50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SaveGame
 #include <string.h>
 
 namespace my_004dcf50 {
@@ -24454,6 +24611,7 @@ void OwnerX::FUN_004dcf50(unsigned changedFlags)
 }
 
 // @f3 0x004c9800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::SetNewDefaultTexture
 namespace f3m_004c9800 {
 namespace f3m_004c9800 {
 struct LandData {
@@ -24501,6 +24659,7 @@ void Land::FUN_004c9800(unsigned char quad, unsigned short layer)
 }   // namespace f3m_004c9800
 
 // @f3 0x004dcb60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::PickWorldDistance
 namespace f3m_004dcb60 {
 namespace f3m_004dcb60 {
 struct Node;
@@ -24550,6 +24709,7 @@ bool Cell::FUN_004dcb60(void* a, void* b, void* c, float d, char mask)
 }   // namespace f3m_004dcb60
 
 // @f3 0x004d6810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetScaleBasedOnLocation
 namespace f3m_004d6810 {
 namespace region3102 {
 struct RegionData;struct RegionQuery;struct RegionDataRecord;
@@ -24670,6 +24830,7 @@ float RegionCell::FUN_004d6810(void* point, int kind, RegionQuery* query)
 }   // namespace f3m_004d6810
 
 // @f3 0x004c5ae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpaceModifier::Load
 #include <malloc.h>
 #pragma intrinsic(_byteswap_ulong)
 namespace f3m_004c5ae0 {
@@ -25104,6 +25265,7 @@ bool S004de740_Owner::FUN_004de740(bool includeAll, bool unused)
 }
 
 // @f3 0x004d7c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetSeenValue
 namespace f3m_004d7c50 {
 struct Point4d7c {float x,y,z;};
 struct SeenData4d7c {bool FUN_006f0a00(int x,int y);};
@@ -25262,6 +25424,7 @@ int FUN_004d7c50(const Point4d7c* position) {
 }   // namespace f3m_004d7c50
 
 // @f3 0x004c0260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSLoadedReferenceCollection::AddReference
 extern int DAT_01090bb0;
 
 namespace f3m_004c0260 {
@@ -25408,6 +25571,7 @@ void BGSLoadedReferenceCollection::FUN_004c0260(TESObjectREFR* ref)
 }
 
 // @f3 0x004cb250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::AdjustTextureArrays
 namespace land4cb250 {
 struct Heap {
     void* FUN_0086b930(unsigned int bytes);
@@ -25502,6 +25666,7 @@ void LandOwner4cb250::FUN_004cb250()
 }
 
 // @f3 0x004d0820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::UpdateMesh
 #include <string.h>
 
 // stand-in declarations reconstructed from the pack's matched neighbours
@@ -25736,6 +25901,7 @@ void W27Land::FUN_004d0820(bool bFirst, bool bSecond)
 }
 
 // @f3 0x004ca180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::InvalidateNormals
 struct Vec3 { float x, y, z; };
 inline void Sub(Vec3& r, const Vec3& a, const Vec3& b) { r.x = a.x - b.x; r.y = a.y - b.y; r.z = a.z - b.z; }
 inline void Cross(Vec3& r, const Vec3& a, const Vec3& b) { r.x = a.y * b.z - a.z * b.y; r.y = a.z * b.x - a.x * b.z; r.z = a.x * b.y - a.y * b.x; }
@@ -25960,6 +26126,7 @@ void LandOwner4cdb00::FUN_004cdb00()
 }   // namespace f3m_004cdb00
 
 // @f3 0x004cfbe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::UnLoadVertices
 namespace f3m_004cfbe0 {
 
 struct Heap4cfbe0 {
@@ -26109,6 +26276,7 @@ bool Self4cfbe0::FUN_004cfbe0()
 }
 
 // @f3 0x004c1450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellLoader::QueueCellLoad
 namespace f3new {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -26145,6 +26313,7 @@ void Cls::FUN_004c1450(void* p, int a, int b) {
 using namespace f3new;
 
 // @f3 0x004d6cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetLootBag
 namespace f3m_004d6cb0 {
 // Model of FUN_004d6cb0 (94 bytes) - thiscall with ECX=this, no stack parameters (retn).
 // v2 reached EQUAL extents with 8 differing lines, all naming/resolution rather than shape: their build pushes the existing .rdata
@@ -26746,6 +26915,7 @@ void Map::FUN_004d4330(){
 }   // namespace f3m_004d4330
 
 // @f3 0x004d5710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetWaterType
 namespace Select4d5710 {
 struct Form {
 int unk00;
@@ -26970,6 +27140,7 @@ bool FUN_004ddb90(void* a0, const Point3* a1, void* a2)
 }   // namespace f3m_004ddb90
 
 // @f3 0x004c92e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::SavesBefore
 namespace f3m_004c92e0 {
 extern const char DAT_00f46078[];
 extern const char DAT_00f4efe8[];
@@ -27076,6 +27247,7 @@ Derived::~Derived()
 }   // namespace f3m_004ce530
 
 // @f3 0x004d4260 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTMapBase<>::SetAt
 namespace f3m_004d4260 {
 namespace Map287 {
 struct Node {Node* next;int key,value;};
@@ -27085,6 +27257,7 @@ void Object::FUN_004d4260(int key,int value){unsigned index=bucket(key);Node* n=
 }   // namespace f3m_004d4260
 
 // @f3 0x004c2330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstanceDOF::Apply
 namespace f3m_004c2330 {
 extern float DAT_01070bfc;
 extern char DAT_0108edc8[];
@@ -27288,6 +27461,7 @@ void Cell::FUN_004d8360()
 }
 
 // @f3 0x004d55b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetMusicType
 namespace f3m_004d55b0 {
 extern const char DAT_00dcd0a8[];
 extern long (__stdcall* DAT_00d9b06c)(long volatile*, long, long);
@@ -27449,6 +27623,7 @@ void Owner::FUN_004c0fe0(Entry* e)
 using namespace NS4c0fe0;
 
 // @f3 0x004d7620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::Revert
 namespace f3m_004d7620 {
 
 
@@ -27546,6 +27721,7 @@ void Owner4D7::vf4C(unsigned int value) { (void)value; }
 }   // namespace f3m_004d7620
 
 // @f3 0x004c3500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESImageSpace::Save
 namespace f3m_004c3500 {
 
 
@@ -27603,6 +27779,7 @@ int Owner4c3::FUN_004c3500() {
 }   // namespace f3m_004c3500
 
 // @f3 0x004c1a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExteriorCellLoader::TryCancelTasks
 namespace c3_004c1a50 {
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
@@ -27668,6 +27845,7 @@ int Owner::FUN_004c1a50()
 }
 
 // @f3 0x004ce5e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::ReadMoppCodeFromBuffer
 extern unsigned long DAT_010f3170;
 namespace f3m_004ce5e0 {
 namespace c3_004ce5e0 {
@@ -27975,6 +28153,7 @@ void Owner::FUN_004d8b70() {
 }   // namespace f3m_004d8b70
 
 // @f3 0x004c3190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClimate::TESClimate
 #include <string.h>
 namespace f3m_004c3190 {
 namespace Small4c3190 {
@@ -28018,6 +28197,7 @@ FUN_004c3190::FUN_004c3190() {
 }   // namespace f3m_004c3190
 
 // @f3 0x004ddea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<NiAVObject *,TESObjectCELL::QUEUED_ATTACH> >,NiAVObject *,TESObjectCELL::QUEUED_ATTACH>::GetNext
 namespace f3m_004ddea0 {
 namespace f3m_004ddea0 {
 struct Value { unsigned unk00; Value& FUN_004d9180(const Value&); };
@@ -28044,6 +28224,7 @@ void Map::FUN_004ddea0(Entry*& iterator,unsigned& key,Value& value) {
 }   // namespace f3m_004ddea0
 
 // @f3 0x004ca670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::InitializeStatics
 namespace f3m_004ca670 {
 struct F3Pool {
     void* FUN_0086b930(unsigned int n);
@@ -28320,6 +28501,7 @@ void FUN_004ca670()
 }
 
 // @f3 0x004d66e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::EnumReferencesCloseToPoint
 namespace f3m_004d66e0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dest, long exchange, long comparand);
 extern double FUN_00dc2d78;
@@ -28547,6 +28729,7 @@ bool Cell66::FUN_004d66e0(Actor66* a, float fa, Actor66* b, float fb, Callback66
 }
 
 // @f3 0x004d8880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::FadeToLowDetail
 namespace f3m_004d8880 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 extern "C" unsigned long __readfsdword(unsigned long);
@@ -28645,6 +28828,7 @@ void Owner::FUN_004d8880()
 }
 
 // @f3 0x004cea70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::DrawLandBorder
 namespace f3m_004cea70 {
 
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -28966,6 +29150,7 @@ void HostMesh53::FUN_004cea70(bool show)
 }
 
 // @f3 0x004cb170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetMainTexture
 extern float flt_00db7260;
 namespace f3m_004cb170 {
 
@@ -29024,6 +29209,7 @@ void* C4cb170::FUN_004cb170(unsigned char type, unsigned short idx)
 }   // namespace f3m_004cb170
 
 // @f3 0x004d1e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::SetLandNormals
 namespace f3m_004d1e30 {
 struct Point4d1e30 {float x,y,z;};
 struct Terrain4d1e30 {int unk00; Point4d1e30** points;Point4d1e30** normals;};
@@ -29077,6 +29263,7 @@ void Owner::FUN_004d8520(){lock.FUN_00409a80(DAT_00dcd0a8);for(Node* node=&head;
 }   // namespace f3m_004d8520
 
 // @f3 0x004da9f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::AttachMultiBoundNodes
 namespace f3m_004da9f0 {
 namespace n4da9f0 {
 struct NiRefObject {
@@ -29246,6 +29433,7 @@ Effect* __cdecl FUN_004c2700(void* source, float value, int mode)
 }
 
 // @f3 0x004d21b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::Copy
 #include <string.h>
 extern const char DAT_00f46078[], DAT_00f4f004[];
 namespace f3m_004d21b0 {
@@ -29317,6 +29505,7 @@ void Land_4d21b0::FUN_004d21b0(void* form)
 }   // namespace f3m_004d21b0
 
 // @f3 0x004da900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::GetMultiBoundNode
 extern void* DAT_0107164c;
 extern void* DAT_01071654;
 namespace f3m_004da900 {
@@ -29600,6 +29789,7 @@ void Owner::FUN_004dc860() {
 }   // namespace f3m_004dc860
 
 // @f3 0x004c3240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClimate::MakeDefault
 namespace f3m_004c3240 {
 
 extern const char DAT_00dcc0a8[];
@@ -30023,6 +30213,7 @@ int S_004d2b10::FUN_004d2b10()
 }   // namespace f3m_004d2b10
 
 // @f3 0x004de010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SaveReferences
 namespace f3m_004de5f0 {
 
 extern char DAT_00dcd39c[];
@@ -30676,6 +30867,7 @@ bool CellShell::FUN_004dec50()
 }
 
 // @f3 0x004d9470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::Load
 extern "C" void* __cdecl _alloca(unsigned int);
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 namespace Task1909 {
@@ -31677,6 +31869,7 @@ bool CellLoader::FUN_004d9470(CellFile* file)
 }
 
 // @f3 0x004cd700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetLandColor
 #include <math.h>
 namespace f3m_004cd700 {
 namespace w9_4cd700 {
@@ -31785,6 +31978,7 @@ bool Owner::FUN_004cd700(const Point* pos, Color* out)
 }   // namespace f3m_004cd700
 
 // @f3 0x004d5980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::PlaceCanopyShadow
 #include <math.h>
 namespace Z4598 {
 struct GridCriticalSectionZ { void* debugInfo; long lockCount; long recursionCount; void* owningThread; void* lockSemaphore; unsigned long spinCount; };
@@ -33875,6 +34069,7 @@ void Cell::FUN_004daff0(Ref* source, Target* target)
 }
 
 // @f3 0x004df550 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESObjectCELL::RemoveNonPersistentRefs
 namespace c4df550 {
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -34290,6 +34485,7 @@ void Cell4ddab0::FUN_004ddab0(bool flag, int kind)
 }
 
 // @f3 0x004c9980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::MergeSameFileTextures
 #include <string.h>
 extern const char DAT_00f46024[], DAT_00f49498[];
 namespace f3m_004c9980 {
@@ -34425,6 +34621,7 @@ void LandscapeOwner::FUN_004c9980()
 }   // namespace f3m_004c9980
 
 // @f3 0x004c1230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTaskManager<__int64>::TryCancelTask
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* Destination, long Exchange, long Comperand);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* Addend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* Addend);
@@ -34770,6 +34967,7 @@ bool Cell4dac10::FUN_004dac10(Actor4dac10* actor)
 }   // namespace f3m_004dac10
 
 // @f3 0x004d1f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::ForceGoodNormals
 namespace f3m_004d1f50 {
 
 // NiPoint3: one vertex position or normal
@@ -35160,6 +35358,7 @@ bool Land::FUN_004d1f50()
 }
 
 // @f3 0x004d9bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::InitItem
 extern const char DAT_00dcd598[];
 extern const char DAT_00dcd508[];
 extern const char DAT_00dcd480[];
@@ -35645,6 +35844,7 @@ void C4d9bd0::FUN_004d9bd0() {
 }
 
 // @f3 0x004de880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::RemoveReference
 // Based on the prior near-miss by another contributor, context generation 1.
 namespace f3m_004de880 {
 extern long (__stdcall* DAT_00d9b06c)(volatile long*,long,long);
@@ -36020,6 +36220,7 @@ void Cell::FUN_004de880(Ref* ref)
 }
 
 // @f3 0x004cba00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::CalculateGrasParams
 #include <string.h>
 void operator delete[](void* memory) { ::DAT_01090a78.FUN_0086ba60(memory); }
 
@@ -36300,6 +36501,7 @@ bool TESLand::FUN_004cba00()
 }
 
 // @f3 0x004d2320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::Save
 namespace f3m_004d2320 {
 // 0x004d2320 TESObjectLAND save. Structure from fnv_decomp src\fallout_shared\tesland_od_variant.cpp
 // This538110::TESObjectLAND_Save (New Vegas 0x00538110); FO3 inlines its accessors (flag tests, endian swaps,
@@ -36615,6 +36817,7 @@ void TESObjectLAND::FUN_004d2320()
 }   // namespace f3m_004d2320
 
 // @f3 0x004dc410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::LoadTempDataFromFile
 // 0x004dc410: reads the group of temporary references that follows a cell's own record in a file. Returns false
 // when the file is missing or is not positioned on what the cell expects, true when there is nothing to read or
 // everything was read; a reference that cannot be built clears the result but the loop goes on.
@@ -36809,6 +37012,7 @@ bool Cell::FUN_004dc410(File* file)
 }  // namespace f3m_004dc410
 
 // @f3 0x004d7680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::UpdateSeenData
 extern float DAT_00f4faa8;
 namespace f3m_004d7680 {
 namespace f3m_004d7680 {
@@ -37144,6 +37348,7 @@ void FUN_004dd7d0()
 }
 
 // @f3 0x004cb4f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::GetCoordData
 #include <math.h>
 namespace f3m_004cb4f0 {
 
@@ -37317,6 +37522,7 @@ bool LandObject::FUN_004cb4f0(LandCoordData& kData, const LandPoint3& kPos, bool
 }   // namespace f3m_004cb4f0
 
 // @f3 0x004d0b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::Load
 #include <intrin.h>
 #include <stdlib.h>
 #include <string.h>
@@ -37860,6 +38066,7 @@ void Array::FUN_004ce3b0() {
 }   // namespace f3m_004ce3b0
 
 // @f3 0x004d9430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CheckWithinMultiBoundTask::`scalar deleting destructor'
 extern void* g_heap_004d9430;
 namespace f3m_004d9430 {
 namespace fn_004d9430 {
@@ -37881,6 +38088,7 @@ void* Target::FUN_004d9430(unsigned int flags) {
 }   // namespace f3m_004d9430
 
 // @f3 0x004ce390 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTPointerMap<unsigned int,TESGrassAreaParam * *>::`scalar deleting destructor'
 extern void* g_heap_004ce390;
 namespace f3m_004ce390 {
 namespace fn_004ce390 {
@@ -37902,6 +38110,7 @@ void* Target::FUN_004ce390(unsigned int flags) {
 }   // namespace f3m_004ce390
 
 // @f3 0x004c0600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSLoadedReferenceCollection::GetNextObject
 namespace f3m_004c0600 {
 namespace loaded_reference_4c0600 {
 
@@ -38300,6 +38509,7 @@ bool BGSLoadedReferenceCollection::FUN_004c0600(State* arIterator, Ref** arpRef,
 }   // namespace f3m_004c0600
 
 // @f3 0x004d7420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::IsFormTypeChild
 namespace f3m_004d7420 {
 namespace f3m_004d7420 {
 struct Cell {
@@ -38378,6 +38588,7 @@ bool __cdecl FUN_004d73b0(const Event* event)
 }   // namespace f3m_004d73b0
 
 // @f3 0x004da3c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::CreateGroupData
 namespace f3m_004da3c0 {
 extern const int DAT_00f4a768; // GRUP
 extern int DAT_00f4a9fc;       // CELL

@@ -370,6 +370,7 @@ hkpModifierConstraintAtom* __cdecl FUN_00d277f0(hkpConstraintInstance* instance)
 
 // Splices newModifier into the modifier atom chain of instance, updating child pointers and accumulating solver stats on the owner.
 // @f3 0x009a9550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldConstraintUtil::addModifier
 struct hkpConstraintInstanceF3
 {
     int unk00;

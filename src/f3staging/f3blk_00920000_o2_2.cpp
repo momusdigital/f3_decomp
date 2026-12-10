@@ -131,6 +131,7 @@ void __cdecl FUN_0093d030(void* object)
 }   // namespace f3m_0093d030
 
 // @f3 0x0092c520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkOrientHingedBodyAction::GetViewerStrings
 extern int DAT_010f33e8;
 namespace f3m_0092c520 {
 
@@ -259,6 +260,7 @@ void __cdecl FUN_0093c340(const View* destination, const View* source)
 }   // namespace f3m_0093c340
 
 // @f3 0x009243a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQuaternion::setSlerp
 #include <math.h>
 extern const double DAT_00dd1fa0;
 namespace f3m_009243a0 {
@@ -376,6 +378,7 @@ void __cdecl FUN_00932ce0(void* oldObject, void* newObject)
 }   // namespace f3m_00932ce0
 
 // @f3 0x00928050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::addEntityBP
 namespace f3m_00928050 {
 typedef void* (__stdcall* TlsGetValue2352)(unsigned long slot);
 extern TlsGetValue2352 DAT_00d9b080;
@@ -737,6 +740,7 @@ unsigned char* Trn::FUN_00924fe0(unsigned char* out, const Trn* other, float eps
 }   // namespace f3m_00924fe0
 
 // @f3 0x009258b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBodyT::GetCenterOfMassInWorld
 namespace f3m_009258b0 {
 struct __declspec(align(16)) V4_9258b0 {
     float x, y, z, w;
@@ -930,6 +934,7 @@ void __cdecl FUN_00939fc0(void* oldObject, void* newObject, f3m_00939fc0::RgTrac
 }   // namespace f3m_00939fc0
 
 // @f3 0x00925480 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkTransform::setMulEq
 namespace f3m_00925480 {
 namespace f3m_00925480 {
 struct __declspec(align(16)) Vec4 {
@@ -954,6 +959,7 @@ void Mat4::FUN_00925480(int arg)
 }   // namespace f3m_00925480
 
 // @f3 0x009251b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkTransform::setMul
 namespace f3m_009251b0 {
 namespace F3Transform2282 {
 struct __declspec(align(16)) Vector {
@@ -999,6 +1005,7 @@ void Transform::FUN_009251b0(const Transform& left, const Transform& right)
 
 
 // @f3 0x00921990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpAllCdPointCollector::addCdPoint
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_00921990 {
@@ -1294,6 +1301,7 @@ void Tracker::FUN_0092dd80(const Vec4* v)
 }   // namespace f3m_0092dd80
 
 // @f3 0x00925e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBodyT::CreateDisplayGeometry
 namespace f3m_00925e70 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
@@ -1533,6 +1541,7 @@ void Owner::FUN_00925e70(ArgObj* arg)
 }   // namespace f3m_00925e70
 
 // @f3 0x00921660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::surfaceDistance
 extern double DAT_00dc0ac8;
 extern double DAT_00dc2d10;
 namespace f3m_00921660 {
@@ -1660,6 +1669,7 @@ float S00921660_Cls::FUN_00921660(S00921660_Body* a, S00921660_Body* b)
 }   // namespace f3m_00921660
 
 // @f3 0x009215d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::checkSupport
 extern const float DAT_00de6e60;
 extern unsigned long DAT_010f3170;
 namespace f3m_009215d0 {
@@ -1789,6 +1799,7 @@ void Cls::FUN_00925cd0(V4& out, V4& in)
 }   // namespace f3m_00925cd0
 
 // @f3 0x00927010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::replaceMotionObject
 namespace f3m_00927010 {
 namespace n927010 {
 struct Pool1884 { void* FUN_008f6d30(unsigned int,int); };
@@ -2539,6 +2550,7 @@ e0:
 }   // namespace f3m_00927010
 
 // @f3 0x00925300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgentMachine_processTransformedShapes
 namespace f3m_00925300 {
 namespace N925300 {
 
@@ -2632,6 +2644,7 @@ void hkTransform::FUN_00925300(const hkTransform& bTa, const hkTransform& bTc)
 }   // namespace f3m_00925300
 
 // @f3 0x0092bbe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkForceController::TestForce2
 namespace f3m_0092bbe0 {
 namespace f3m_0092bbe0 {
 typedef float hkReal;
@@ -2728,6 +2741,7 @@ void FUN_0092bbe0(f3m_0092bbe0::Host* host, const f3m_0092bbe0::hkVector4* color
 }   // namespace f3m_0092bbe0
 
 // @f3 0x00924ca0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkRotation::isOrthonormal
 #include <math.h>
 namespace f3m_00924ca0 {
 // 0x00924ca0: hkRotation::isOrthonormal(hkReal epsilon) const of Havok 5.5.0 (hkBase, compiled with
@@ -2918,6 +2932,7 @@ hkBool hkRotation::FUN_00924ca0(hkReal epsilon) const
 }   // namespace f3m_00924ca0
 
 // @f3 0x0092b430 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpLimitedHingeConstraintData::setInWorldSpace
 #include <math.h>
 namespace f3m_0092b430 {
 // 0x0092b430: hkpLimitedHingeConstraintData::setInWorldSpace(const hkTransform& bodyATransform,
@@ -3274,6 +3289,7 @@ void Owner::FUN_009310d0(Loader* loader, Block* block)
 }   // namespace f3m_009310d0
 
 // @f3 0x00924760 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQuaternion::removeAxisComponent
 #include <math.h>
 namespace f3m_00924760 {
 
@@ -3459,6 +3475,7 @@ void hkQuaternion::FUN_00924760(const hkVector4& axis)
 }   // namespace f3m_00924760
 
 // @f3 0x00921e40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBSHeightFieldShape::collideSpheres
 namespace f3m_00921e40 {
 
 
@@ -3885,6 +3902,7 @@ void __cdecl FUN_00937e00(void* oldObject, void* newObject)
 }   // namespace f3m_00937e00
 
 // @f3 0x00920730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::checkSupportDeprecated
 #include <math.h>
 extern unsigned long DAT_0116913c;
 extern unsigned long DAT_010f3170;
@@ -4367,6 +4385,7 @@ void hkpCharacterProxy::FUN_00920730(const hkVector4& direction, hkpSurfaceInfoD
 }   // namespace f3m_00920730
 
 // @f3 0x00939770 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): RagdollConstraintData_400b1_400b2
 extern short DAT_0105f5d4;
 extern short DAT_0105f588;
 extern short DAT_0105f580;
@@ -4742,6 +4761,7 @@ void FUN_00939770(const hkVariant& oldObj, const hkVariant& newObj, hkObjectUpda
 }   // namespace f3m_00939770
 
 // @f3 0x00928190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::addPhantomBP
 namespace f3m_00928190 {
 namespace f3m_00928190 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long) throw();
@@ -4833,6 +4853,7 @@ void __cdecl FUN_00928190(void* world, void* phantom)
 }   // namespace f3m_00928190
 
 // @f3 0x0092e3c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMouseSpringAction::hkpMouseSpringAction
 extern unsigned long DAT_010f3170;
 extern int DAT_00e37244;
 extern int DAT_00e3365c;
@@ -5435,6 +5456,7 @@ QMouseSpring* QMouseSpring::FUN_0092e3c0(QVec* apPos, QVec* apMouse, float afDam
 }   // namespace f3m_0092e3c0
 
 // @f3 0x00930640 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpHingeConstraintData::setInWorldSpace
 namespace f3m_00930640 {
 
 

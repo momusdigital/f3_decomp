@@ -202,6 +202,7 @@ class FUN_00ddccb0_cls : public BDDCCB0ReferencedObject, public BDDCCB0Process, 
 };
 
 // @f3 0x00a648d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldViewerBase::hkpWorldViewerBase
 FUN_00ddccb0_cls::FUN_00ddccb0_cls(const BDDCCB0Array<BDDCCB0ProcessContext*>& kContexts) throw()
     : BDDCCB0Process(true), m_pkContext(0)
 {

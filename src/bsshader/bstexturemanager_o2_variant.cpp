@@ -48,6 +48,7 @@ struct FUN_00b6dd00_Owner
 };
 
 // @f3 0x00af1070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTextureManager::Update
 void FUN_00b6dd00_Owner::FUN_00b6dd00(int iArg1, bool bArg2)
 {
     typedef NiTPointerListBase<NiTPointerAllocator<unsigned int>, char*> ListT;
@@ -242,6 +243,7 @@ struct FUN_00b6dd80
     FUN_00b6dd80();
 };
 // @f3 0x00af10f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTextureManager::BSTextureManager
 FUN_00b6dd80::FUN_00b6dd80()
 {
     Renderer* renderer = DAT_011f9508;
@@ -682,6 +684,7 @@ struct MultiBoundOwner
 };
 
 // @f3 0x00af08b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTextureManager::ReturnFrustumShadowTexture
 struct NativeOwner1765
 {
     int unk00;

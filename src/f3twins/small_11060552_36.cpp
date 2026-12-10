@@ -406,6 +406,7 @@ void S_00afc6f0::FUN_00afc6f0(int x, char y)
 struct A_00afd030 { char p[0xbc]; int f; };
 struct B_00afd030 { char p[0x20]; unsigned f; };
 struct C_00afd030 { char p[0x6c]; int f6c, f70, f74, f78; int FUN_00afd030_(A_00afd030* a, B_00afd030* b); };
+// Proposed name (inferred, medium confidence): ShadowLightShader::GetShaderDecl
 int C_00afd030::FUN_00afd030_(A_00afd030* a, B_00afd030* b)
 {
     if (a->f) return f70;
@@ -476,6 +477,7 @@ __declspec(noinline) void FUN_00b0e120(int a)
 struct E_00ae7440 { void FUN_00ae7440(); int f0; int f4; int f8; int fc; unsigned int f10; };
 
 struct C_00b0f540 { E_00ae7440 e[5]; int f64; void FUN_00b0f540(int a); };
+// Proposed name (inferred, high confidence): ClearPassGroups
 void C_00b0f540::FUN_00b0f540(int a)
 {
     for (int i = 0; i < 5; i++) {

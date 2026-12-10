@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x005c8b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,NiPointer<ObstacleData> > >,bhkRigidBody *,NiPointer<ObstacleData> >::SetValue
 namespace f3m_005c8b90 {
 
 
@@ -178,6 +179,7 @@ Holder::Holder() : tail(0) {  }
 }   // namespace f3m_005c31a0
 
 // @f3 0x005c6320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshPOVSearch::GetNodeConnections
 namespace f3m_005c6320 {
 
 
@@ -633,6 +635,7 @@ bool SearchC::FUN_005c6320(QueryC* query,OutputC* output) {
 }   // namespace f3m_005c6320
 
 // @f3 0x005d31c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmootherPOVSearch::DoubleCheckArcAgainstNavMesh
 #include <math.h>
 extern float DAT_00e00ea4;
 extern float DAT_00e00ea0;
@@ -816,6 +819,7 @@ bool PathSmootherPOVSearch::FUN_005d31c0(const NavMeshEdgePoint& edge, Sphere& s
 }   // namespace f3m_005d31c0
 
 // @f3 0x005dbc20 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): AStarSearch<CombatPlanNode *,CombatPlanLink *>::GetOrCreateAStarNode
 extern unsigned int DAT_00e27ed4;
 namespace f3m_005dbc20 {
 
@@ -950,6 +954,7 @@ int AStarSearch::FUN_005dbc20(unsigned int nKey, float fWeight, AStarNode*& rNod
 }   // namespace f3m_005dbc20
 
 // @f3 0x005d25a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmootherPOVSearch::TripleCheckSegmentAgainstNavMesh
 #include <math.h>
 #include <float.h>
 namespace f3m_005d25a0 {

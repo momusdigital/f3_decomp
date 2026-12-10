@@ -123,6 +123,7 @@ struct FUN_00e2ea20_class
     FUN_00e2ea20_class* FUN_00e2ea20(int a);
 };
 // @f3 0x00600920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingNode::PathingNode
 namespace f3m_00600920 {
 struct Helper { void FUN_005fc430(int*); char pad[0x28]; };
 struct X { int m_p; Helper h; int unk2c; int unk30; int unk34; int unk38; X* FUN_00600920(int*, int*); };
@@ -1086,6 +1087,7 @@ extern int DAT_010eb288;
 
 // Initializes the object handle, class pointer, reference count, target, and flags, then returns this.
 // @f3 0x00422160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ExtraWaterZoneMap::~ExtraWaterZoneMap
 extern char DAT_00db5760;
 struct Target1203 {void* FUN_0041fd10();};
 struct Reset1203 { void** vtable; Reset1203(void** slot):vtable(slot){} ~Reset1203(){*vtable=&DAT_00db5760;} };

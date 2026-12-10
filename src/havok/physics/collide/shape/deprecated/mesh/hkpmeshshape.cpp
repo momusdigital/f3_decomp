@@ -872,6 +872,7 @@ static __declspec(noinline) void ExpandAabbWithVertex(MeshAabb& b, const hkTrans
 }
 // Computes the world-space AABB of all subpart triangles, then expands it by margin plus m_fSphereRadius.
 // @f3 0x00a457b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMeshShape::getAabbImpl
 void MeshShapeHelper::FUN_00dccdd0(const hkTransform& transform, hkReal tolerance, MeshAabb& out) const
 {
     out.m_kMinimumCorner.m_vComponents.m128_f32[0] = kRealMax;

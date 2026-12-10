@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009214d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpCharacterProxy::integrate
 namespace f3m_009214d0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

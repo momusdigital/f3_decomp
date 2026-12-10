@@ -55,6 +55,7 @@ struct FUN_00e09ba0
 
 // Initializes the object: sets m_06 to 1, points m_00 at DAT_010ea610, and zeroes m_10, m_14, m_18, m_1c, m_08 and m_0c.
 // @fnv 0x00e09ba0
+// Proposed name (inferred, high confidence): hkpMoppDefaultSplitter::hkpMoppDefaultSplitter
 FUN_00e09ba0::FUN_00e09ba0()
 {
     m_06 = 1;
@@ -589,6 +590,7 @@ struct Cls_00e0a950
 
 // Switches on a0 (0-3) to adjust the pointers a3-a8 and swap or copy E records; case 3 calls unk28->v20 with a vector and its negation.
 // @f3 0x00a89f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppDefaultSplitter::sortLeftAndRight
 void Cls_00e0a950::FUN_00e0a950(int a0, FUN_00e0a950_Src* a1, int a2, int* a3, int* a4, FUN_00e0a950_E** a5,
                                 FUN_00e0a950_E** a6, FUN_00e0a950_E** a7, FUN_00e0a950_E** a8)
 {
@@ -1040,6 +1042,7 @@ class hkProcessorE0A5
 
 // Configures the processor with input, output, settings and buffers, allocates a stack, runs FUN_00e0a270, and finalizes the output.
 // @f3 0x00a89b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppDefaultSplitter::buildTree
 struct ProcessorCallE0A5 { int FUN_00a89840(int a,hkJobE0A5* job,int b,int c); };
 struct StackAllocatorE0A5
 {
@@ -1801,6 +1804,7 @@ class QuadSplitter
 
 // Partitions elements in in into outA and outB by quadrant relative to center, updating capacities and totals.
 // @f3 0x00a89680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppDefaultSplitter::groupPrimitives
 struct QuadAxisInfo {int unk00,unk04,unk08,unk0c,unk10;int axis;};
 struct QuadCenterView
 {

@@ -14,6 +14,7 @@ struct FUN_00a409b0_class
     FUN_00a409b0_class();
 };
 // @fnv 0x00a409b0
+// Proposed name (inferred, high confidence): NiBlendTransformInterpolator::NiBlendTransformInterpolator
 FUN_00a409b0_class::FUN_00a409b0_class()
 {
     FUN_00a36890(this);
@@ -80,6 +81,7 @@ struct FUN_00a42f60
 };
 
 // @fnv 0x00a42f60
+// Proposed name (inferred, high confidence): BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator
 FUN_00a42f60::FUN_00a42f60()
 {
     FUN_00a36890(this);
@@ -141,6 +143,7 @@ struct FUN_00a51af0_class
 
 // Calls FUN_00a57f80 on this, then frees this with _delete when bit 0 of flags is set, and returns this.
 // @fnv 0x00a51af0
+// Proposed name (inferred, high confidence): NiInterpController::`scalar deleting destructor'
 void* __thiscall FUN_00a51af0_class::FUN_00a51af0(unsigned char flags)
 {
     FUN_00a57f80(this);
@@ -1792,6 +1795,7 @@ class A5B660StringTable
 
 // Deletes the static string table instance and clears the pointer to null.
 // @fnv 0x00a5b660
+// Proposed name (inferred, high confidence): BGSDecalManager::DeleteInstance
 void A5B660StringTable::FUN_00a5b660()
 {
     delete ms_pStringTable;
@@ -1991,6 +1995,7 @@ class FUN_00a5f4d0 : public A5F4D0Property
 };
 
 // @fnv 0x00a5f4d0
+// Proposed name (inferred, high confidence): NiZBufferProperty::NiZBufferProperty
 FUN_00a5f4d0::FUN_00a5f4d0()
 {
     m_usFlags = 0xf;
@@ -2024,6 +2029,7 @@ struct FUN_00a5fca0_cls
 };
 
 // @fnv 0x00a5fca0
+// Proposed name (inferred, high confidence): NiSourceTexture::~NiSourceTexture
 void FUN_00a5fca0_cls::FUN_00a5fca0()
 {
     *(void* volatile*)&m_vptr = (void*)&DAT_0109b9ec;
@@ -3193,6 +3199,7 @@ struct FUN_00a44840_stub
     void* __thiscall FUN_00a44840(unsigned int);
 };
 // @fnv 0x00a44840
+// Proposed name (inferred, medium confidence): NiObject::CreateClone
 void* __thiscall FUN_00a44840_stub::FUN_00a44840(unsigned int)
 {
     return this;

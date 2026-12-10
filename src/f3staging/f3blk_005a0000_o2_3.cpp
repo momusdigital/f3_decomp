@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x005a2430 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ActorValue::GetActorValueForSectionIndex
 namespace f3m_005a2430 {
 int FUN_005a2430(int code, char ch)
 {

@@ -129,6 +129,7 @@ struct FUN_00cdf620_cls
 };
 
 // @f3 0x0095b060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMalleableConstraintData::getConstraintInfo
 namespace task1470 {
 class FUN_00cdf620_Target {
 public:
@@ -320,6 +321,7 @@ struct Cdf7c0Self
 
 // Copies src, scales the copy's unk24 by m_fSpringStrength, then calls FUN_00d72190 for a contact atom or FUN_00d6f460 otherwise.
 // @f3 0x0095b220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMalleableConstraintData::buildJacobian
 struct __declspec(align(16)) Cdf7c0Buf96
 {
     int unk00;

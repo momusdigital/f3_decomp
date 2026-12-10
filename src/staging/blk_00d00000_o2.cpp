@@ -66,6 +66,7 @@ struct FUN_00d107b0
 };
 
 // @fnv 0x00d107b0
+// Proposed name (inferred, high confidence): hkpNullAgent::hkpNullAgent
 FUN_00d107b0::FUN_00d107b0()
 {
     b = 1;
@@ -203,6 +204,7 @@ class FUN_00d07910_cls
 
 // Iterates the m_98 element array backwards and calls v10(this) on each non-null element.
 // @f3 0x009897e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantom::firePhantomDeleted
 void FUN_00d07910_cls::NotifyElements() {
     for (int index = unk90 - 1; index >= 0; --index) {
         FUN_00d07910_elem** slot = &reinterpret_cast<FUN_00d07910_elem**>(unk8C)[index];
@@ -404,6 +406,7 @@ struct FUN_00d1f730 : S_00d1f730_Base
 
 // Constructs the object from the base constructor and stores the third argument into unk2c.
 // @f3 0x0099e9b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleShapePhantom::hkpSimpleShapePhantom
 FUN_00d1f730::FUN_00d1f730(int aiArg1, int aiArg2, int aiValue) : S_00d1f730_Base(aiArg1, aiArg2)
 {
     unk2c = aiValue;
@@ -934,6 +937,7 @@ struct FUN_00d107d0_t
 
 // Sets b to 1, points p8a/p0/p8b at DAT_010c63bc/DAT_010cd598/DAT_010cd588, stores v in c, and returns this.
 // @fnv 0x00d107d0
+// Proposed name (inferred, high confidence): hkpEntityEntityBroadPhaseListener::hkpEntityEntityBroadPhaseListener
 FUN_00d107d0_t* FUN_00d107d0_t::FUN_00d107d0(int v)
 {
     b = 1;

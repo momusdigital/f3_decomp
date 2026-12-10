@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004a5d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPlaceableWater::Compare
 #include <string.h>
 namespace f3m_004a5d30 {
 
@@ -175,6 +176,7 @@ void FUN_004bfd80() {
 }   // namespace f3m_004bfd80
 
 // @f3 0x004a8c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSTerminal::GetMinSkillRequiredToHack
 extern float DAT_01076230;
 extern float DAT_01076270;
 extern float DAT_01076284;
@@ -201,6 +203,7 @@ float __fastcall FUN_004a8c80(void* a, void* b, int c)
 }   // namespace f3m_004a8c80
 
 // @f3 0x004ae610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESGrass::Load
 #include <stdlib.h>
 #include <string.h>
 namespace f3m_004ae610 {
@@ -520,6 +523,7 @@ bool Form::FUN_004ae610(File* file) {
 }   // namespace f3m_004ae610
 
 // @f3 0x004bb210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectTREE::Load
 #include <malloc.h>
 #include <string.h>
 #include <stdlib.h>
@@ -563,6 +567,7 @@ bool Tree::FUN_004bb210(File*file){
 }   // namespace f3m_004bb210
 
 // @f3 0x004bd470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectWEAP::Load
 #include <string.h>
 #include <malloc.h>
 #include <stdlib.h>

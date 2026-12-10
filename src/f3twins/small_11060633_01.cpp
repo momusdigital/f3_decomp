@@ -43,6 +43,7 @@ struct C_00b44710 { char p0[0x70]; float f70; char p1[0x84 - 0x74]; float f84; c
     void __thiscall M(int); void FUN_00b44710_(float a, float b); };
 
 
+// Proposed name (inferred, high confidence): BoltShaderProperty::ExtendBolt
 void C_00b44710::FUN_00b44710_(float a, float b)
 {
     f70 = a + f70;

@@ -392,6 +392,7 @@ struct FUN_00c9c390_Class
 };
 // Returns the entry at index from the inline array when index is below m_b0, otherwise from the m_b4 array offset by m_b0.
 // @f3 0x0090b220 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpEntity::getConstraint
 int FUN_00c9c390_Class::GetEntry(int index)
 {
     if (index < *(unsigned short*)(m_auiShapeKeys + 0x9c))
@@ -1502,6 +1503,7 @@ struct FUN_00c9bff0_Class
 
 // Writes a 2-bit value extracted from byte 0x26 of m_cc into out, or 0 if m_cc is null.
 // @f3 0x0090b0e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpEntity::isActive
 unsigned char* FUN_00c9bff0_Class::FUN_00c9bff0(unsigned char* out) {
     struct FlagSource {
         unsigned int unk00;
@@ -2083,6 +2085,7 @@ class hkpEntityC9C
 };
 
 // @f3 0x0090b500 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpEntity::activate
 struct hkpWorldC9CF3
 {
     int unk000;
@@ -3077,6 +3080,7 @@ struct FUN_00c9c700_Class
 
 // Initializes the internal array if needed, then inserts value into the first empty slot or appends it, growing capacity when full.
 // @f3 0x0090ba10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpEntity::addEntityActivationListener
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 extern "C" void* __stdcall FUN_008f6800(int a, int b);

@@ -173,6 +173,7 @@ Owner::Owner(void* first,void* second,Source* source) {
 }   // namespace f3m_006ba480
 
 // @f3 0x006b3930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicProjectile::KillAreaEffectGeometry
 #include <windows.h>
 namespace f3m_006b3930 {
 

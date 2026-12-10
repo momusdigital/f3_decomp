@@ -115,6 +115,7 @@ struct FUN_00cf2a60_t : hkpAabbPhantom
 };
 // Searches the phantom's collidable list for the given collidable, notifies via NotifyAll whether it was present, and removes it by swapping in the last entry.
 // @f3 0x00978c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpAabbPhantom::removeOverlappingCollidable
 struct AabbPhantomLayout
 {
     int unk00;

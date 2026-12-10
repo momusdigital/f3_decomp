@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0097a770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GetConstraintTypeName
 extern const char DAT_00e7d118[],DAT_00e7d104[],DAT_00e7d0e8[],DAT_00e7d0d0[];
 extern const char DAT_00e7d0b8[],DAT_00e7d0a4[],DAT_00e7d088[],DAT_00e7d074[];
 extern const char DAT_00e7d060[],DAT_00e7d048[],DAT_00e7d030[],DAT_00e0398c[];

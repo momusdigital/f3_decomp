@@ -815,6 +815,7 @@ struct ConstraintViewer : public ViewerBase, public ConstraintListener
 
 // Iterates active and inactive simulation islands, calling FUN_00d69260 for each entity's constraint masters, with timing entries.
 // @f3 0x009f60d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintViewer::postSimulationCallback
 extern unsigned long DAT_0116913c;
 
 struct F3EntityView

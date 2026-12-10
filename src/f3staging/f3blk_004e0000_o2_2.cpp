@@ -54,6 +54,7 @@ void Owner::FUN_004fecc0(RefPtr<RefObject>& out)
 }   // namespace f3m_004fecc0
 
 // @f3 0x004f18c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::CreateGroupData
 extern int DAT_00f4a768;
 namespace f3m_004f18c0 {
 // FUN_004f18c0: thiscall (Out* out, Req* req). Writes a 0x14-byte result, switch on req->kind.
@@ -238,6 +239,7 @@ void __cdecl FUN_004e2320()
 }   // namespace f3m_004e2320
 
 // @f3 0x004f85a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::InitHavokForAcousticSpace
 #include <windows.h>
 #include <math.h>
 extern void* DAT_01071564;

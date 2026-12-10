@@ -23,6 +23,7 @@ struct NiControllerSequence : BaseH
 extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 
 // @fnv 0x00a35820
+// Proposed name (inferred, high confidence): BSTempEffectParticle::`scalar deleting destructor'
 void* NiControllerSequence::FUN_00a35820(unsigned int flags)
 {
     BaseH::~BaseH();
@@ -3172,6 +3173,7 @@ static __forceinline unsigned short AddTarget31910(Controller31910* c, Node31910
     return DAT_01096320;
 }
 // @f3 0x008ab870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiControllerSequence::ResolveTransformInterpolators
 extern Rtti31910 DAT_01091f0c, DAT_01091f6c, DAT_0108f3f4;
 extern unsigned int DAT_01091f18, DAT_01091f20;
 extern const char* DAT_01091f14;
@@ -3975,6 +3977,7 @@ extern "C" void __cdecl ConvertOldSequence(DynCastHelper*, S00a35700_NodeRef*) t
 
 // Retrieves a NiNode by index from a BinaryDataRecord, using version-specific lookup, and assigns it to the output pointer with a reference count adjustment.
 // @f3 0x008af710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiControllerSequence::CreateSequenceFromFile
 extern void* DAT_011f36dc;
 NiNode* __cdecl FUN_00424d50(void** type, DynCastHelper* value);
 void __cdecl FUN_00a35700(BinaryDataRecord* stream, unsigned int index, NiPtrNode& out)
@@ -4472,6 +4475,7 @@ struct BindSequence
 };
 // Resolves interpolators, objects, and controllers for each BindItem, creating blends and updating the owner's target.
 // @f3 0x008acc40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiControllerSequence::StoreTargets
 bool BindSequence::FUN_00a32c70(bool abUpdate)
 {
     BindObj* root = owner->root;

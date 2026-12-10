@@ -32,6 +32,7 @@ void __stdcall FUN_00c22390(void* p)
 }   // namespace f3m_00c22390
 
 // @f3 0x00c22400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiShaderDeclaration::~NiShaderDeclaration
 extern void* DAT_00eb9d64;
 namespace f3m_00c22400 {
 struct DispatchTransitionA233 {

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x007c4480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MissileProjectile::MissileProjectile
 namespace f3m_007c4480 {
 // f3decomp candidate for 0x007c4480 (??0FUN_007c4480@@QAE@H@Z)
 // MissileProjectile ABI projection: the secondary ChildCell interface is at +18.

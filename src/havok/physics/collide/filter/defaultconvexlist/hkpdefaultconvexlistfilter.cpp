@@ -4,6 +4,7 @@
 #include "havok/hkpDefaultConvexListFilter.h"
 
 // @f3 0x00984190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDefaultConvexListFilter::getConvexListCollisionType
 int __stdcall FUN_00cf6dc0(void* apUnused, void* a2, void* a3)
 {
     int* p1 = *(int**)a2;

@@ -42,6 +42,7 @@ struct E_00b0f540 { void FUN_00b0f540(int); };
 struct T_00b10420 { void FUN_00b10420(int*, int, int); };
 
 struct C_00b10750 { void FUN_00b10750(int* a1, int a2, int a3, int a4); };
+// Proposed name (inferred, high confidence): BSBatchRenderer::SkipNextRenderPass
 void C_00b10750::FUN_00b10750(int* a1, int a2, int a3, int a4)
 {
     int idx = 0;
@@ -192,6 +193,7 @@ D_00b46280::D_00b46280()
 
 
 struct S_00b46300 { char pad[0xac]; int a; int b; int c; float f; char g; void __thiscall FUN_00ab5d90(S_00b46300*, int); void __thiscall FUN_00b46300(S_00b46300*, int); };
+// Proposed name (inferred, high confidence): BSOrderedNode::`scalar deleting destructor'
 void S_00b46300::FUN_00b46300(S_00b46300* p, int q)
 {
     this->FUN_00ab5d90(p, q);

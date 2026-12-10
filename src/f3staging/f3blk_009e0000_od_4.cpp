@@ -4,6 +4,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009e97e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): getVolumeFromAxes
 #include <math.h>
 namespace f3m_009e97e0 {
 // getVolumeFromAxes (Havok 5.5.0, hkpInternal hkpGeometryUtility.cpp): a file-local function, so /O2 gives it a

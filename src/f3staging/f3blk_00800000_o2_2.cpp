@@ -4,6 +4,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00817a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CaseNoZeros
 namespace f3m_00817a50 {
 namespace fn_00817a50 {
 

@@ -4045,6 +4045,7 @@ struct ReviewedContext {
     void InsertOrUpdate(ReviewedNode*, unsigned int);
 };
 // @f3 0x008e5520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::CreateSGSkeletonRec
 namespace Task2996Heap { struct Heap {void* FUN_0086b930(unsigned int);}; extern Heap DAT_01090a78; }
 extern ReviewedNode* __cdecl FUN_008f1d20(ReviewedNode*);
 struct F8e_ReviewedAttachX {void FUN_0056ca80(ReviewedNode*, unsigned int);};
@@ -4458,6 +4459,7 @@ struct FNVAnimationController {
     void FUN_00c7cb50(int side);
 };
 // @f3 0x008e5710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::UpdateDebugLines
 struct BoundHeap {
     void* FUN_0086b930(unsigned int);
 };

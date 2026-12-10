@@ -250,6 +250,7 @@ extern "C"
 }
 
 // @f3 0x00a90b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintUtils::checkAndFixConstraint
 class Motion_a90b30
 {
 public:

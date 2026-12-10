@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006875c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::UpdateActorValue
 namespace f3m_006875c0 {
 __declspec(selectany) extern const char DAT_00e055d0[]="Interface\\Stats\\face_%02d.dds";
 __declspec(selectany) extern const char DAT_00e06008[]="%d/%d";

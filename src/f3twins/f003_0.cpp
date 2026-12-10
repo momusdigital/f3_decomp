@@ -506,6 +506,7 @@ void __fastcall FUN_00beb650(void*);
 void __fastcall FUN_00bf1a20(void*);
 
 struct C_00408d90 { void* FUN_00408d90(unsigned char f); };
+// Proposed name (inferred, high confidence): SpellItem::`scalar deleting destructor'
 void* C_00408d90::FUN_00408d90(unsigned char f)
 {
     FUN_00408d00(this);
@@ -3106,6 +3107,7 @@ void* C_006b8d90::FUN_006b8d90(unsigned char f)
 }
 
 struct C_006ba390 { void* FUN_006ba390(unsigned char f); };
+// Proposed name (inferred, high confidence): ScriptEffect::`scalar deleting destructor'
 void* C_006ba390::FUN_006ba390(unsigned char f)
 {
     FUN_006ba260(this);

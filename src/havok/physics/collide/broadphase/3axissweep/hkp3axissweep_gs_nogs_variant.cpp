@@ -1663,6 +1663,7 @@ struct SweepSpace {
 };
 
 // @f3 0x009949b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::castRay
 #include <string.h>
 struct __declspec(align(16)) ScalarRayVector {
     union { float v[4]; unsigned words[4]; };

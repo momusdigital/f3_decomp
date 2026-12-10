@@ -168,6 +168,7 @@ struct VectorPairResult
 
 // Computes the closest points on two line segments defined by A/dA and B/dB, storing them and the squared distance in result.
 // @f3 0x0096f780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkLineSegmentUtil::closestLineSegLineSeg
 #include <math.h>
 
 typedef float hkReal;

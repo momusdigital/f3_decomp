@@ -109,6 +109,7 @@ void __cdecl FUN_00ec825b(char* p, unsigned int a, char const* b, char const* c,
 
 // Calls FUN_00ec825b, passing through p, a, b, c, d and e unchanged.
 // @f3 0x0074b5a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LowProcess::EnterCombat
 namespace f3m_0074b5a0 {
 struct Obj74b5a0 {
     virtual void v0();

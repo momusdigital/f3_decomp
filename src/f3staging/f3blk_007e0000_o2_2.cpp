@@ -5,12 +5,14 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x007f97c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSCacheDriveSystemUtility::BSCacheDriveSystemUtility
 namespace f3m_007f97c0 {
 class FUN_007f97c0 { public: virtual void v0(); char b4; int a8; FUN_007f97c0(); };
 FUN_007f97c0::FUN_007f97c0() { b4 = 0; a8 = 0; }
 }   // namespace f3m_007f97c0
 
 // @f3 0x007f9370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSystemUtility::BSSystemUtility
 namespace f3m_007f9370 {
 namespace n7f9370 {
 void* __cdecl FUN_00c00610(void* dst, int val, unsigned int size);
@@ -32,6 +34,7 @@ FUN_007f9370::FUN_007f9370() : m84(0), m88(0), m8c(0), m90(0), m94(0), m95(0) {
 }   // namespace f3m_007f9370
 
 // @f3 0x007f9830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSGameDataSystemUtility::BSGameDataSystemUtility
 namespace f3m_007f9830 {
 struct FUN_007f9830 {
     char m4;
@@ -541,6 +544,7 @@ unsigned int ForceCall_007f9990(unsigned int v) { return FUN_007f9990(v); }
 }   // namespace f3m_007f9990
 
 // @f3 0x007e3ac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::UpdateHeading
 #include <math.h>
 namespace f3m_007e3ac0 {
 

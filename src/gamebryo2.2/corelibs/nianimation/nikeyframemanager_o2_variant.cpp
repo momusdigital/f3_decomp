@@ -25,6 +25,7 @@ struct Holder_00a4da90
     void* FUN_00a4da90(unsigned int);
 };
 // @fnv 0x00a4da90
+// Proposed name (inferred, high confidence): NiKeyframeManager::`scalar deleting destructor'
 void* Holder_00a4da90::FUN_00a4da90(unsigned int flags)
 {
     _map.FUN_00a4d660();

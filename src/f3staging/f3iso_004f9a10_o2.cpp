@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004f9a10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::CreateReference
 class MemoryManager
 {
   public:

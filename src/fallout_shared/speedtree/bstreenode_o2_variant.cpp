@@ -196,6 +196,7 @@ struct H_00c8c810
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 // @f3 0x008fdf30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkTransformShape::Link
 extern "C" __declspec(dllimport) long __stdcall FUN_00d9b068(long*);
 extern "C" __declspec(dllimport) long __stdcall FUN_00d9b064(long*);
 typedef void (__thiscall* Release8f)(S_00c8c810_A*);
@@ -517,6 +518,7 @@ struct C8C330Owner
 };
 
 // @f3 0x008fde90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkTransformShape::LinkObject
 void C8C330Owner::FUN_00c8c330(C8C330Node* pkNode)
 {
     bool bCreated;
@@ -931,6 +933,7 @@ struct S_00cb79d0
 };
 
 // @f3 0x008fcba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkListShape::CreateClone
 extern "C" void (__stdcall* _fnv_EnterCriticalSection)(void*);
 extern "C" void (__stdcall* _fnv_LeaveCriticalSection)(void*);
 extern int DAT_010f3194;
@@ -1385,6 +1388,7 @@ struct FUN_00caaea0_shell
     void FUN_00caaea0(void* context, SourceObject* source);
 };
 // @f3 0x0091d1c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCapsuleShape::CopyMembers
 struct CapsuleVector4 {float x,y,z,w; void Mul(float s){x*=s;y*=s;z*=s;w*=s;} };
 struct CapsuleGeometry {float unknown00;float radius;float unknown08,unknown0c;CapsuleVector4 vertexA,vertexB;};
 
@@ -2640,6 +2644,7 @@ struct FUN_00cb7790_class
 };
 
 // @f3 0x00929e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkSPCollisionObject::NitohkTransform
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* apDest, long aExchange, long aComperand);
 
 struct NodeStub
@@ -2822,6 +2827,7 @@ void FUN_00cf0930(int* a, int b, int* c);
 void FUN_00cf0f40(Pass* pass, int* b);
 
 // @f3 0x0092a140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMultiSphereShape::LoadBinary
 void Shader::FUN_00cb7b20(Pass* pass)
 {
     FUN_00c84d00(pass);
@@ -3749,6 +3755,7 @@ struct FUN_00cb8010_cls
 };
 
 // @f3 0x0092a3e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkMultiSphereShape::SaveBinary
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 struct FUN_008f74e0_cls
@@ -3929,6 +3936,7 @@ inline bool Walk(CObj* o, int v, bool r)
     return r;
 }
 // @f3 0x008fdfb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkTransformShape::CanShare
 bool __stdcall FUN_008f7650(void* value);
 
 struct FUN_00c8c3d0_Target
@@ -4568,6 +4576,7 @@ inline void* C8C260GetTarget(C8C260Shader* p)
 }
 
 // @f3 0x008fddc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkTransformShape::SaveBinary
 struct FUN_00c84d50_cls
 {
     void FUN_00c84d50(void* p);

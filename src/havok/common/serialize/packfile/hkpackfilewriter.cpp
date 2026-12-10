@@ -173,6 +173,7 @@ struct FUN_00dbda80_s
     void FUN_00dbda80(void* key, int value);
 };
 // @f3 0x00a4a5d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPackfileWriter::addImport
 struct HashMap397 {
     int FUN_009227d0(const void* key, int defaultValue);
     void FUN_00922710(void* key, int value);
@@ -599,6 +600,7 @@ extern char DAT_0126cae8;
 
 // Calls FUN_00dbddc0, builds an S00dbde40_Entry, appends it to arr, and increments unk98 or unk94 depending on b.
 // @f3 0x00a4a8a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPackfileWriter::addPendingWrite
 struct RBase
 {
     int FUN_00a4a820(int a, int b, int c);
@@ -1369,6 +1371,7 @@ struct OwnerE150
 
 // Processes a1 and a2 using map14, may recurse through buffered entries, and logs a message when FUN_00dbd9f0 returns null.
 // @f3 0x00a4ac50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPackfileWriter::addObject
 struct TupleE150 { void* unk00; void* b; void* c; };
 struct TupleListE150
 {

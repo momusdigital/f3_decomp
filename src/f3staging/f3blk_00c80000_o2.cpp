@@ -58,6 +58,7 @@ void __cdecl FUN_00c99510() {
 }
 
 // @f3 0x00c8afc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uGeometryCountBudgetCap''
 struct FUN_0043b7f0_Obj {
     void __thiscall FUN_0043b7f0(const char* text, int value);
 };
@@ -74,6 +75,7 @@ void __cdecl FUN_00c8afc0() {
 }
 
 // @f3 0x00c8a990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BGSDecalManager::iMaxSkinDecals''
 extern FUN_0043b7f0_Obj DAT_0106dfc0;
 extern int DAT_00d87810;
 namespace f3m_00c8a990 {
@@ -92,6 +94,7 @@ void __cdecl FUN_00c8a990()
 }   // namespace f3m_00c8a990
 
 // @f3 0x00c8afa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uEmittersCountBudgetCap''
 struct FNVEmitterBudgetCaps {
     void __thiscall FUN_0043b7f0(const char* text, int value);
 };
@@ -108,6 +111,7 @@ void __cdecl FUN_00c8afa0() {
 }
 
 // @f3 0x00c8b2c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uDecalCountBudgetCapInterior''
 extern FUN_0043b7f0_Obj DAT_0106e084;
 namespace f3m_00c8b2c0 {
 
@@ -127,6 +131,7 @@ void __cdecl FUN_00c8b2c0() {
 }   // namespace f3m_00c8b2c0
 
 // @f3 0x00c8b080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uLightCountBudgetCap''
 extern FUN_0043b7f0_Obj DAT_0106e210;
 extern const char DAT_00dbf584[];
 namespace f3m_00c8b080 {
@@ -139,6 +144,7 @@ void __cdecl FUN_00c8b080() {
 }   // namespace f3m_00c8b080
 
 // @f3 0x00c9d7f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::LUpperArm''
 extern void __cdecl FUN_00c00d1f(void (__cdecl*)());
 
 extern void __cdecl FUN_00d8a650();
@@ -155,6 +161,7 @@ void __cdecl FUN_00c9d7f0() {
 }
 
 // @f3 0x00c8af20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uActorRefCountBudgetCap''
 struct F3ActorRefCountCaps {
     void __thiscall FUN_0043b7f0(const char* text, int value);
 };
@@ -188,6 +195,7 @@ void __cdecl FUN_00c85c80() {
 }
 
 // @f3 0x00c862f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sSysUtil_DiscEject''
 struct FUN_00c862f0_Obj
 {
     void __thiscall FUN_0043b7f0(const char* name, const char* text);
@@ -205,6 +213,7 @@ void __cdecl FUN_00c862f0()
 }
 
 // @f3 0x00c9d990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::Shield''
 struct FUN_00c9d990_Obj
 {
     void __thiscall FUN_005752c0(const char* name, const char* text);
@@ -222,6 +231,7 @@ void __cdecl FUN_00c9d990()
 }
 
 // @f3 0x00c85d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sLerpCloseColor''
 extern FUN_0043b7f0_Obj DAT_0106cb3c;
 extern int DAT_00d86c90;
 namespace f3m_00c85d10 {
@@ -233,6 +243,7 @@ void __cdecl FUN_00c85d10() {
 }   // namespace f3m_00c85d10
 
 // @f3 0x00c8b160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uAnimatedObjectsCountBudgetCapInterior''
 extern FUN_0043b7f0_Obj DAT_0106e050;
 extern const char DAT_00dbf658[];
 namespace f3m_00c8b160 {
@@ -249,6 +260,7 @@ void __cdecl FUN_00c8b160() {
 }   // namespace f3m_00c8b160
 
 // @f3 0x00c8b020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uGeometryMemoryBudgetCap''
 extern FUN_0043b7f0_Obj DAT_0106e24c;
 extern int DAT_00d87a00;
 namespace f3m_00c8b020 {
@@ -269,6 +281,7 @@ void __cdecl FUN_00c8b020()
 }   // namespace f3m_00c8b020
 
 // @f3 0x00c9d450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::sHitStart''
 extern FUN_005752c0_Obj DAT_01072cb0;
 namespace f3m_00c9d450 {
 
@@ -299,6 +312,7 @@ void __cdecl FUN_00c8b9b0() {
 }
 
 // @f3 0x00c8b180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uParticlesCountBudgetCapInterior''
 extern FUN_0043b7f0_Obj DAT_0106e21c;
 namespace f3m_00c8b180 {
 
@@ -312,6 +326,7 @@ void __cdecl FUN_00c8b180()
 }   // namespace f3m_00c8b180
 
 // @f3 0x00c9d5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::sHitSpot''
 namespace f3m_00c9d5b0 {
 struct Setting {
     void FUN_005752c0(const char* name, const char* value);
@@ -327,6 +342,7 @@ void __cdecl FUN_00c9d5b0() {
 }
 
 // @f3 0x00c8c850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::iWaterReflectWidth''
 struct F3WaterReflectWidthObject {
     void __thiscall FUN_00491570(const char* text, int value);
 };
@@ -342,6 +358,7 @@ void __cdecl FUN_00c8c850() {
 }
 
 // @f3 0x00c9d930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::RCalf''
 namespace f3m_00c9d930 {
 
 struct FNV_01072c80_Obj {
@@ -362,6 +379,7 @@ void __cdecl FUN_00c9d930() {
 }   // namespace f3m_00c9d930
 
 // @f3 0x00c86290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sSysUtil_GameDataCorrupt''
 namespace f3m_00c86290 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };
 extern Setting DAT_0106cbb4;
@@ -375,6 +393,7 @@ void FUN_00c86290() {
 }
 
 // @f3 0x00c8b260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uWaterMemoryBudgetCapInterior''
 namespace f3m_00c8b260 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };
 extern Setting DAT_0106e114;
@@ -388,6 +407,7 @@ void FUN_00c8b260() {
 }
 
 // @f3 0x00c86350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sDPad''
 #include <stdlib.h>
 
 namespace f3m_00c86350 {
@@ -3975,6 +3995,7 @@ void __cdecl FUN_00c88090()
 }
 
 // @f3 0x00c970c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESObjectLAND::sDefaultLandNormalTexture''
 #include <stdlib.h>
 
 namespace f3m_00c970c0 {
@@ -4094,6 +4115,7 @@ void __cdecl FUN_00c881b0()
 }
 
 // @f3 0x00c8b040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uTextureMemoryBudgetCap''
 #include <stdlib.h>
 
 namespace f3m_00c8b040 {
@@ -13313,6 +13335,7 @@ void __cdecl FUN_00c9ffd0()
 }
 
 // @f3 0x00c954a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ATTENUATION_SETTINGS::eQuadraticMethod''
 extern FUN_0043b7f0_Obj DAT_010707b4;
 namespace f3m_00c954a0 {
 struct FUN_0043b7f0_Obj {
@@ -13328,6 +13351,7 @@ void FUN_00c954a0() {
 }   // namespace f3m_00c954a0
 
 // @f3 0x00c85c60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iInteriorBufferSize''
 namespace f3m_00c85c60 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106cccc;
@@ -13341,6 +13365,7 @@ void __cdecl FUN_00c85c60()
 }
 
 // @f3 0x00c85eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iEntityBatchRemoveRate''
 namespace f3m_00c85eb0 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_0106cb28;
@@ -13354,6 +13379,7 @@ void __cdecl FUN_00c85eb0()
 }
 
 // @f3 0x00c8a930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BGSDecalManager::iMaxDecalsPerFrame''
 namespace f3m_00c8a930 {
 struct Setting { void FUN_00491570(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_0106df70;
@@ -13367,6 +13393,7 @@ void __cdecl FUN_00c8a930()
 }
 
 // @f3 0x00c8a950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BGSDecalManager::iMaxSkinDecalsPerFrame''
 namespace f3m_00c8a950 {
 struct Setting { void FUN_00491570(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_0106df48;
@@ -13380,6 +13407,7 @@ void __cdecl FUN_00c8a950()
 }
 
 // @f3 0x00c8a9b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BGSDecalManager::iMaxSkinDecalPerActor''
 namespace f3m_00c8a9b0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106df7c;
@@ -13393,6 +13421,7 @@ void __cdecl FUN_00c8a9b0()
 }
 
 // @f3 0x00c8af40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uActiveRefCountBudgetCap''
 namespace f3m_00c8af40 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e184;
@@ -13406,6 +13435,7 @@ void __cdecl FUN_00c8af40()
 }
 
 // @f3 0x00c8af60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uAnimatedObjectsCountBudgetCap''
 namespace f3m_00c8af60 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e2a0;
@@ -13419,6 +13449,7 @@ void __cdecl FUN_00c8af60()
 }
 
 // @f3 0x00c8b000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uWaterCountBudgetCap''
 namespace f3m_00c8b000 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e0d8;
@@ -13432,6 +13463,7 @@ void __cdecl FUN_00c8b000()
 }
 
 // @f3 0x00c8b0a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uLightExcessGeometryBudgetCap''
 namespace f3m_00c8b0a0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e148;
@@ -13445,6 +13477,7 @@ void __cdecl FUN_00c8b0a0()
 }
 
 // @f3 0x00c8b120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uActorRefCountBudgetCapInterior''
 namespace f3m_00c8b120 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e274;
@@ -13458,6 +13491,7 @@ void __cdecl FUN_00c8b120()
 }
 
 // @f3 0x00c8b140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uActiveRefCountBudgetCapInterior''
 namespace f3m_00c8b140 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e13c;
@@ -13471,6 +13505,7 @@ void __cdecl FUN_00c8b140()
 }
 
 // @f3 0x00c8b1a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uEmittersCountBudgetCapInterior''
 namespace f3m_00c8b1a0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e19c;
@@ -13484,6 +13519,7 @@ void __cdecl FUN_00c8b1a0()
 }
 
 // @f3 0x00c8b200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uWaterCountBudgetCapInterior''
 namespace f3m_00c8b200 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e16c;
@@ -13497,6 +13533,7 @@ void __cdecl FUN_00c8b200()
 }
 
 // @f3 0x00c8b280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uLightCountBudgetCapInterior''
 namespace f3m_00c8b280 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e258;
@@ -13510,6 +13547,7 @@ void __cdecl FUN_00c8b280()
 }
 
 // @f3 0x00c8c6d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::iShadowMode''
 namespace f3m_00c8c6d0 {
 struct Setting { void FUN_00491570(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_0106fa48;
@@ -13523,6 +13561,7 @@ void __cdecl FUN_00c8c6d0()
 }
 
 // @f3 0x00c8c930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::iIniBlendType''
 namespace f3m_00c8c930 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_0106f760;
@@ -13536,6 +13575,7 @@ void __cdecl FUN_00c8c930()
 }
 
 // @f3 0x00c8cca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::iIniBlendTypeHDR''
 namespace f3m_00c8cca0 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_0106f6c4;
@@ -13549,6 +13589,7 @@ void __cdecl FUN_00c8cca0()
 }
 
 // @f3 0x00c8ccc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::iIniBlurPassesHDR''
 namespace f3m_00c8ccc0 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_0106f8bc;
@@ -13562,6 +13603,7 @@ void __cdecl FUN_00c8ccc0()
 }
 
 // @f3 0x00c8d640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::iActorShadowCountExt''
 namespace f3m_00c8d640 {
 struct Setting { void FUN_00491570(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_0106f808;
@@ -13575,6 +13617,7 @@ void __cdecl FUN_00c8d640()
 }
 
 // @f3 0x00c8edd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::uMaxExteriorWaterReflections''
 namespace f3m_00c8edd0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106fecc;
@@ -13588,6 +13631,7 @@ void __cdecl FUN_00c8edd0()
 }
 
 // @f3 0x00c8eee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::iAnimFPS''
 namespace f3m_00c8eee0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106fd88;
@@ -13601,6 +13645,7 @@ void __cdecl FUN_00c8eee0()
 }
 
 // @f3 0x00c96f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iMaxGrassTypesPerTexture''
 namespace f3m_00c96f70 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_01071450;
@@ -13614,6 +13659,7 @@ void __cdecl FUN_00c96f70()
 }
 
 // @f3 0x00c96f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iGrassDensityEvalSize''
 namespace f3m_00c96f90 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_01071490;
@@ -13627,6 +13673,7 @@ void __cdecl FUN_00c96f90()
 }
 
 // @f3 0x00c97b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iMinGrassSize''
 namespace f3m_00c97b80 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_01071840;
@@ -13640,6 +13687,7 @@ void __cdecl FUN_00c97b80()
 }
 
 // @f3 0x00c9d220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iMaxViewCasterPicksHavok''
 namespace f3m_00c9d220 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_01072aac;
@@ -13653,6 +13701,7 @@ void __cdecl FUN_00c9d220()
 }
 
 // @f3 0x00c9d240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iMaxViewCasterPicksGamebryo''
 namespace f3m_00c9d240 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_01072acc;
@@ -13666,6 +13715,7 @@ void __cdecl FUN_00c9d240()
 }
 
 // @f3 0x00c85cf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sEnvReduceColor''
 namespace f3m_00c85cf0 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cb0c;
@@ -13679,6 +13729,7 @@ void __cdecl FUN_00c85cf0()
 }
 
 // @f3 0x00c85d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sBumpFadeColor''
 namespace f3m_00c85d30 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cca0;
@@ -13692,6 +13743,7 @@ void __cdecl FUN_00c85d30()
 }
 
 // @f3 0x00c861f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sLanguage''
 namespace f3m_00c861f0 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cb90;
@@ -13705,6 +13757,7 @@ void __cdecl FUN_00c861f0()
 }
 
 // @f3 0x00c86210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sFailureMessage''
 namespace f3m_00c86210 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cb60;
@@ -13718,6 +13771,7 @@ void __cdecl FUN_00c86210()
 }
 
 // @f3 0x00c86230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sSysUtil_Retry''
 namespace f3m_00c86230 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106ccdc;
@@ -13731,6 +13785,7 @@ void __cdecl FUN_00c86230()
 }
 
 // @f3 0x00c86250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sSysUtil_AutoSaveWarning''
 namespace f3m_00c86250 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cd3c;
@@ -13744,6 +13799,7 @@ void __cdecl FUN_00c86250()
 }
 
 // @f3 0x00c86270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sSysUtil_GameDataInsufficientSpace''
 namespace f3m_00c86270 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cb78;
@@ -13757,6 +13813,7 @@ void __cdecl FUN_00c86270()
 }
 
 // @f3 0x00c862b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sSysUtil_SaveDataCreateNew''
 namespace f3m_00c862b0 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106ccbc;
@@ -13770,6 +13827,7 @@ void __cdecl FUN_00c862b0()
 }
 
 // @f3 0x00c862d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sSysUtil_SaveDataInsufficientSpace''
 namespace f3m_00c862d0 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cb84;
@@ -13783,6 +13841,7 @@ void __cdecl FUN_00c862d0()
 }
 
 // @f3 0x00c86310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sSysUtil_DirtyDisc''
 namespace f3m_00c86310 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cd04;
@@ -13796,6 +13855,7 @@ void __cdecl FUN_00c86310()
 }
 
 // @f3 0x00c86330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sThumbstick''
 namespace f3m_00c86330 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cd10;
@@ -13809,6 +13869,7 @@ void __cdecl FUN_00c86330()
 }
 
 // @f3 0x00c865d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sLocalMasterPath''
 namespace f3m_00c865d0 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106ceb0;
@@ -13822,6 +13883,7 @@ void __cdecl FUN_00c865d0()
 }
 
 // @f3 0x00c865f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sLocalSavePath''
 namespace f3m_00c865f0 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106ce0c;
@@ -13835,6 +13897,7 @@ void __cdecl FUN_00c865f0()
 }
 
 // @f3 0x00c86630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sMasterMismatch''
 namespace f3m_00c86630 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cea4;
@@ -13848,6 +13911,7 @@ void __cdecl FUN_00c86630()
 }
 
 // @f3 0x00c86650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sGMMismatch''
 namespace f3m_00c86650 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106cec8;
@@ -13861,6 +13925,7 @@ void __cdecl FUN_00c86650()
 }
 
 // @f3 0x00c8af00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uRefCountBudgetCap''
 namespace f3m_00c8af00 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e0e4;
@@ -13874,6 +13939,7 @@ void __cdecl FUN_00c8af00()
 }
 
 // @f3 0x00c8af80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uParticlesCountBudgetCap''
 namespace f3m_00c8af80 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e1cc;
@@ -13887,6 +13953,7 @@ void __cdecl FUN_00c8af80()
 }
 
 // @f3 0x00c8afe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uTriangleCountBudgetCap''
 namespace f3m_00c8afe0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e0b4;
@@ -13900,6 +13967,7 @@ void __cdecl FUN_00c8afe0()
 }
 
 // @f3 0x00c8b060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uWaterMemoryBudgetCap''
 namespace f3m_00c8b060 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e2bc;
@@ -13913,6 +13981,7 @@ void __cdecl FUN_00c8b060()
 }
 
 // @f3 0x00c8b0c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uDecalCountBudgetCap''
 namespace f3m_00c8b0c0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e268;
@@ -13926,6 +13995,7 @@ void __cdecl FUN_00c8b0c0()
 }
 
 // @f3 0x00c8b0e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uHavokTriCountBudgetCap''
 namespace f3m_00c8b0e0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e06c;
@@ -13939,6 +14009,7 @@ void __cdecl FUN_00c8b0e0()
 }
 
 // @f3 0x00c8b1c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uGeometryCountBudgetCapInterior''
 namespace f3m_00c8b1c0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e024;
@@ -13952,6 +14023,7 @@ void __cdecl FUN_00c8b1c0()
 }
 
 // @f3 0x00c8b1e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uTriangleCountBudgetCapInterior''
 namespace f3m_00c8b1e0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e154;
@@ -13965,6 +14037,7 @@ void __cdecl FUN_00c8b1e0()
 }
 
 // @f3 0x00c8b220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uGeometryMemoryBudgetCapInterior''
 namespace f3m_00c8b220 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e2ec;
@@ -13978,6 +14051,7 @@ void __cdecl FUN_00c8b220()
 }
 
 // @f3 0x00c8b240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uTextureMemoryBudgetCapInterior''
 namespace f3m_00c8b240 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e2cc;
@@ -13991,6 +14065,7 @@ void __cdecl FUN_00c8b240()
 }
 
 // @f3 0x00c8b2e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uHavokTriCountBudgetCapInterior''
 namespace f3m_00c8b2e0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e060;
@@ -14004,6 +14079,7 @@ void __cdecl FUN_00c8b2e0()
 }
 
 // @f3 0x00c8b5a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uLoadedAreaNonActorMemoryBudgetCap''
 namespace f3m_00c8b5a0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e1b4;
@@ -14017,6 +14093,7 @@ void __cdecl FUN_00c8b5a0()
 }
 
 // @f3 0x00c8b5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uWastelandLODBudgetAdjustment''
 namespace f3m_00c8b5c0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e178;
@@ -14030,6 +14107,7 @@ void __cdecl FUN_00c8b5c0()
 }
 
 // @f3 0x00c8b5e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uCityLODBudgetAdjustment''
 namespace f3m_00c8b5e0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e280;
@@ -14043,6 +14121,7 @@ void __cdecl FUN_00c8b5e0()
 }
 
 // @f3 0x00c8b600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uActorMemoryBudgetCap''
 namespace f3m_00c8b600 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106e0a8;
@@ -14056,6 +14135,7 @@ void __cdecl FUN_00c8b600()
 }
 
 // @f3 0x00c8c570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::iINIScreenHeight''
 namespace f3m_00c8c570 {
 struct Setting { void FUN_00491570(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_0106f6b4;
@@ -14069,6 +14149,7 @@ void __cdecl FUN_00c8c570()
 }
 
 // @f3 0x00c8c870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::iWaterReflectHeight''
 namespace f3m_00c8c870 {
 struct Setting { void FUN_00491570(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_0106fb98;
@@ -14082,6 +14163,7 @@ void __cdecl FUN_00c8c870()
 }
 
 // @f3 0x00c8c9a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::iIniBlurTexSize''
 namespace f3m_00c8c9a0 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_0106f930;
@@ -14108,6 +14190,7 @@ void __cdecl FUN_00c8d6c0()
 }
 
 // @f3 0x00c8d900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::sD3DDevice''
 namespace f3m_00c8d900 {
 struct Setting { void FUN_00491570(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106f7e4;
@@ -14121,6 +14204,7 @@ void __cdecl FUN_00c8d900()
 }
 
 // @f3 0x00c8ef00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterSystem::iNearWaterRadius''
 namespace f3m_00c8ef00 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };   // non-inline Setting constructor
 extern Setting DAT_0106fe14;
@@ -14134,6 +14218,7 @@ void __cdecl FUN_00c8ef00()
 }
 
 // @f3 0x00c8f0d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sSurfaceTexture''
 namespace f3m_00c8f0d0 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_0106ff6c;
@@ -14147,6 +14232,7 @@ void __cdecl FUN_00c8f0d0()
 }
 
 // @f3 0x00c97000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iLandBorder1G''
 namespace f3m_00c97000 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_01071474;
@@ -14160,6 +14246,7 @@ void __cdecl FUN_00c97000()
 }
 
 // @f3 0x00c970a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESObjectLAND::sDefaultLandDiffuseTexture''
 namespace f3m_00c970a0 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_010714d4;
@@ -14173,6 +14260,7 @@ void __cdecl FUN_00c970a0()
 }
 
 // @f3 0x00c97db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESWaterForm::iWaterNoiseResolution''
 namespace f3m_00c97db0 {
 struct Setting { void FUN_0043b7f0(const char* name, int value); };   // non-inline Setting constructor
 extern Setting DAT_01071884;
@@ -14186,6 +14274,7 @@ void __cdecl FUN_00c97db0()
 }
 
 // @f3 0x00c9b650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESResponse::sFileTypeGame''
 namespace f3m_00c9b650 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_010724b4;
@@ -14199,6 +14288,7 @@ void __cdecl FUN_00c9b650()
 }
 
 // @f3 0x00c9b670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESResponse::sFileTypeSource''
 namespace f3m_00c9b670 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_010724d0;
@@ -14212,6 +14302,7 @@ void __cdecl FUN_00c9b670()
 }
 
 // @f3 0x00c9b690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESResponse::sFileTypeLip''
 namespace f3m_00c9b690 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072498;
@@ -14225,6 +14316,7 @@ void __cdecl FUN_00c9b690()
 }
 
 // @f3 0x00c9b6b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'TESResponse::sFileTypeLTF''
 namespace f3m_00c9b6b0 {
 struct Setting { void FUN_0043b7f0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072470;
@@ -14238,6 +14330,7 @@ void __cdecl FUN_00c9b6b0()
 }
 
 // @f3 0x00c9d430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::sHitSpot''
 namespace f3m_00c9d430 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072d40;
@@ -14251,6 +14344,7 @@ void __cdecl FUN_00c9d430()
 }
 
 // @f3 0x00c9d470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::RHand''
 namespace f3m_00c9d470 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072ca4;
@@ -14264,6 +14358,7 @@ void __cdecl FUN_00c9d470()
 }
 
 // @f3 0x00c9d490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::RForeArm''
 namespace f3m_00c9d490 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072d1c;
@@ -14277,6 +14372,7 @@ void __cdecl FUN_00c9d490()
 }
 
 // @f3 0x00c9d4d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::LHand''
 namespace f3m_00c9d4d0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072bec;
@@ -14290,6 +14386,7 @@ void __cdecl FUN_00c9d4d0()
 }
 
 // @f3 0x00c9d4f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::LForeArm''
 namespace f3m_00c9d4f0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072c10;
@@ -14303,6 +14400,7 @@ void __cdecl FUN_00c9d4f0()
 }
 
 // @f3 0x00c9d510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::LUpperArm''
 namespace f3m_00c9d510 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072d58;
@@ -14316,6 +14414,7 @@ void __cdecl FUN_00c9d510()
 }
 
 // @f3 0x00c9d530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::Spine2''
 namespace f3m_00c9d530 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072b40;
@@ -14329,6 +14428,7 @@ void __cdecl FUN_00c9d530()
 }
 
 // @f3 0x00c9d550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::Spine1''
 namespace f3m_00c9d550 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072b34;
@@ -14342,6 +14442,7 @@ void __cdecl FUN_00c9d550()
 }
 
 // @f3 0x00c9d570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::Body''
 namespace f3m_00c9d570 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072bd4;
@@ -14355,6 +14456,7 @@ void __cdecl FUN_00c9d570()
 }
 
 // @f3 0x00c9d590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::Head''
 namespace f3m_00c9d590 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072d88;
@@ -14368,6 +14470,7 @@ void __cdecl FUN_00c9d590()
 }
 
 // @f3 0x00c9d5d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::sHitStart''
 namespace f3m_00c9d5d0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072d10;
@@ -14381,6 +14484,7 @@ void __cdecl FUN_00c9d5d0()
 }
 
 // @f3 0x00c9d790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::Body''
 #include <stdlib.h>
 
 namespace f3m_00c9d790 {
@@ -14400,6 +14504,7 @@ void __cdecl FUN_00c9d790()
 }
 
 // @f3 0x00c9d5f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::RCalf''
 namespace f3m_00c9d5f0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072cec;
@@ -14413,6 +14518,7 @@ void __cdecl FUN_00c9d5f0()
 }
 
 // @f3 0x00c9d610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::RThigh''
 namespace f3m_00c9d610 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072b74;
@@ -14426,6 +14532,7 @@ void __cdecl FUN_00c9d610()
 }
 
 // @f3 0x00c9d630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::RForeArm''
 namespace f3m_00c9d630 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072c34;
@@ -14439,6 +14546,7 @@ void __cdecl FUN_00c9d630()
 }
 
 // @f3 0x00c9d650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::RUpperArm''
 namespace f3m_00c9d650 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072b64;
@@ -14452,6 +14560,7 @@ void __cdecl FUN_00c9d650()
 }
 
 // @f3 0x00c9d670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::LCalf''
 namespace f3m_00c9d670 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072ddc;
@@ -14465,6 +14574,7 @@ void __cdecl FUN_00c9d670()
 }
 
 // @f3 0x00c9d690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::LThigh''
 namespace f3m_00c9d690 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072dac;
@@ -14478,6 +14588,7 @@ void __cdecl FUN_00c9d690()
 }
 
 // @f3 0x00c9d6b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::LForeArm''
 namespace f3m_00c9d6b0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072cbc;
@@ -14491,6 +14602,7 @@ void __cdecl FUN_00c9d6b0()
 }
 
 // @f3 0x00c9d6d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::LUpperArm''
 namespace f3m_00c9d6d0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072ba4;
@@ -14504,6 +14616,7 @@ void __cdecl FUN_00c9d6d0()
 }
 
 // @f3 0x00c9d710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::Spine1''
 namespace f3m_00c9d710 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072bbc;
@@ -14517,6 +14630,7 @@ void __cdecl FUN_00c9d710()
 }
 
 // @f3 0x00c9d730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::Body''
 namespace f3m_00c9d730 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072d94;
@@ -14530,6 +14644,7 @@ void __cdecl FUN_00c9d730()
 }
 
 // @f3 0x00c9d770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::Head''
 namespace f3m_00c9d770 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072c1c;
@@ -14543,6 +14658,7 @@ void __cdecl FUN_00c9d770()
 }
 
 // @f3 0x00c9d7b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::Spine1''
 namespace f3m_00c9d7b0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072c8c;
@@ -14556,6 +14672,7 @@ void __cdecl FUN_00c9d7b0()
 }
 
 // @f3 0x00c9d7d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::Spine2''
 namespace f3m_00c9d7d0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072be0;
@@ -14569,6 +14686,7 @@ void __cdecl FUN_00c9d7d0()
 }
 
 // @f3 0x00c9d830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::LHand''
 namespace f3m_00c9d830 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072cf8;
@@ -14582,6 +14700,7 @@ void __cdecl FUN_00c9d830()
 }
 
 // @f3 0x00c9d850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::LThigh''
 namespace f3m_00c9d850 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072b28;
@@ -14595,6 +14714,7 @@ void __cdecl FUN_00c9d850()
 }
 
 // @f3 0x00c9d870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::LCalf''
 namespace f3m_00c9d870 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072cc8;
@@ -14608,6 +14728,7 @@ void __cdecl FUN_00c9d870()
 }
 
 // @f3 0x00c9d890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::LFoot''
 namespace f3m_00c9d890 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072d7c;
@@ -14621,6 +14742,7 @@ void __cdecl FUN_00c9d890()
 }
 
 // @f3 0x00c9d8d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::RForeArm''
 namespace f3m_00c9d8d0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072da0;
@@ -14634,6 +14756,7 @@ void __cdecl FUN_00c9d8d0()
 }
 
 // @f3 0x00c9d910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::RThigh''
 namespace f3m_00c9d910 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072c98;
@@ -14647,6 +14770,7 @@ void __cdecl FUN_00c9d910()
 }
 
 // @f3 0x00c9d950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::RFoot''
 namespace f3m_00c9d950 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072b8c;
@@ -14660,6 +14784,7 @@ void __cdecl FUN_00c9d950()
 }
 
 // @f3 0x00c9d970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::Tail''
 namespace f3m_00c9d970 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072c40;
@@ -14673,6 +14798,7 @@ void __cdecl FUN_00c9d970()
 }
 
 // @f3 0x00c9d9b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::Quiver''
 namespace f3m_00c9d9b0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072bc8;
@@ -14686,6 +14812,7 @@ void __cdecl FUN_00c9d9b0()
 }
 
 // @f3 0x00c9d9d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::PonyTail''
 namespace f3m_00c9d9d0 {
 struct Setting { void FUN_005752c0(const char* name, const char* value); };   // non-inline Setting constructor
 extern Setting DAT_01072b58;
@@ -14699,6 +14826,7 @@ void __cdecl FUN_00c9d9d0()
 }
 
 // @f3 0x00c9d8b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::RUpperArm''
 extern FUN_005752c0_Obj DAT_01072bb0;
 namespace f3m_00c9d8b0 {
 
@@ -14715,6 +14843,7 @@ void __cdecl FUN_00c9d8b0() {
 }   // namespace f3m_00c9d8b0
 
 // @f3 0x00c8b100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uRefCountBudgetCapInterior''
 extern FUN_0043b7f0_Obj DAT_0106e190;
 extern const char DAT_00dbf5f0[];
 namespace f3m_00c8b100 {
@@ -14726,6 +14855,7 @@ void __cdecl FUN_00c8b100() {
 }   // namespace f3m_00c8b100
 
 // @f3 0x00c9d6f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::Spine2''
 struct FUN_005752c0_obj {
     void FUN_005752c0(const char* name, const char* value);
 };
@@ -14738,6 +14868,7 @@ void __cdecl FUN_00c9d6f0() {
 }
 
 // @f3 0x00c8c550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'Renderer::iINIScreenWidth''
 namespace task2398 {
 struct Setting {void FUN_00491570(const char*,int);};
 extern Setting DAT_0106f900;
@@ -14748,6 +14879,7 @@ void __cdecl FUN_00c8c550(){DAT_0106f900.FUN_00491570(DAT_00dc1840,640);FUN_00c0
 }
 
 // @f3 0x00c9d750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHitQuad::Head''
 inline void* operator new(unsigned int, void* p) { return p; }
 struct FUN_005752c0 {
     void* vtable;
@@ -14766,6 +14898,7 @@ void __cdecl FUN_00c9d750() {
 }
 
 // @f3 0x00c9d8f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::RHand''
 namespace task2401 {
 struct Setting {void FUN_005752c0(const char*,const char*);};
 extern Setting DAT_01072b80;
@@ -14787,6 +14920,7 @@ void __cdecl FUN_00c955d0() {
 }   // namespace f3m_00c955d0
 
 // @f3 0x00c8a970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BGSDecalManager::iMaxDecals''
 struct FUN_00491570_Obj {
     void __thiscall FUN_00491570(const char* text, int value);
 };
@@ -14802,6 +14936,7 @@ void __cdecl FUN_00c8a970()
 }
 
 // @f3 0x00c9d810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendDefault::LForeArm''
 extern FUN_005752c0_Obj DAT_01072d28;
 extern const char DAT_00de79e4[];
 extern const char DAT_00de77d4[];
@@ -14821,6 +14956,7 @@ void __cdecl FUN_00c9d810() {
 }   // namespace f3m_00c9d810
 
 // @f3 0x00c96fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iLandBorder1R''
 namespace f3m_00c96fe0 {
 struct Setting
 {
@@ -14839,6 +14975,7 @@ void __cdecl FUN_00c96fe0()
 }
 
 // @f3 0x00c9d4b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BlendHit::RUpperArm''
 namespace f3m_00c9d4b0 {
 struct StringSetting
 {

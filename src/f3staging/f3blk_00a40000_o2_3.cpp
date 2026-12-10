@@ -63,6 +63,7 @@ void TranslatedShape::FUN_00a56820(const RayInput& input,const CollisionBody& bo
 }   // namespace f3m_00a56820
 
 // @f3 0x00a56d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexTranslateShape::castRayImpl
 extern "C" unsigned long DAT_0126835c;
 namespace f3m_00a56d10 {
 
@@ -505,6 +506,7 @@ void native_entry_a50cd0()
 }   // namespace f3m_00a50cd0
 
 // @f3 0x00a4dfa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSerializedAgentNnEntry::hkpSerializedAgentNnEntry
 #include <intrin.h>
 extern void* DAT_00e81ac0;
 namespace f3m_00a4dfa0 {
@@ -675,6 +677,7 @@ Holder::~Holder() throw()
 }   // namespace f3m_00a4c9c0
 
 // @f3 0x00a52bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppObbVirtualMachine::queryObb
 #include <math.h>
 namespace f3m_00a52bd0 {
 
@@ -991,6 +994,7 @@ void MoppObbVirtualMachine::FUN_00a52bd0(const MoppCode* code, const MoppTransfo
 }   // namespace f3m_00a52bd0
 
 // @f3 0x00a5f950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeomConvexHullBuilder::buildConvexHull
 namespace f3m_00a5f950 {
 namespace f3m_00a5f950 {
 struct __declspec(align(16)) Vec4 { float x, y, z, w; Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
@@ -1067,6 +1071,7 @@ void __cdecl FUN_00a5f950(const f3m_00a5f950::Options* opts, const f3m_00a5f950:
 }   // namespace f3m_00a5f950
 
 // @f3 0x00a55b40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMeshWeldingUtility::calcAntiClockwiseTriangleNormal
 #include <math.h>
 namespace f3m_00a55b40 {
 namespace f3m_00a55b40 {
@@ -1254,6 +1259,7 @@ void Sa41080_caller()
 }   // namespace f3m_00a41080
 
 // @f3 0x00a542a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMoppLongRayVirtualMachine::queryLongRay
 extern const double DAT_00dfc230;
 namespace f3m_00a542a0 {
 struct VecA542 {
@@ -1304,6 +1310,7 @@ void CastA542::FUN_00a542a0(bool* output,void* user,BodyA542* object,const Bound
 }   // namespace f3m_00a542a0
 
 // @f3 0x00a46dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBinaryPackfileReader::GetContents
 namespace f3m_00a46dc0 {
 namespace S00a46dc0_ns
 {
@@ -1513,6 +1520,7 @@ void __cdecl FUN_00a58ce0(f3m_00a58ce0::Vec4Array* pts, f3m_00a58ce0::Vec4* exte
 }   // namespace f3m_00a58ce0
 
 // @f3 0x00a51e40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): buildConstraintMatrixLuDecompositionForStiffSpringChain
 namespace f3m_00a51e40 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 struct __declspec(align(16)) V51
@@ -2273,6 +2281,7 @@ void __cdecl FUN_00a58180(const Vector& a, const Vector& b, Vector& out)
 }   // namespace f3m_00a58180
 
 // @f3 0x00a4ebf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hk1dLinearBilateralConstraintBuildJacobian
 namespace f3m_00a4ebf0 {
 namespace qa4ebf0 {
 
@@ -3611,6 +3620,7 @@ void Obj::FUN_00a56c10(const Rotation& rotation, float margin, Aabb& out)
 }   // namespace f3m_00a56c10
 
 // @f3 0x00a56e20 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkAlgorithm::quickSortRecursive<hkVector4,hkBool (__cdecl *)(hkVector4 const &,hkVector4 const &)>
 namespace f3m_00a56e20 {
 namespace f3m_00a56e20 {
 struct hkBool
@@ -4091,6 +4101,7 @@ void* __cdecl FUN_00a5d940(void* output,const void* inputA,const void* inputB,
 }   // namespace f3m_00a5d940
 
 // @f3 0x00a59780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeomConvexHullBuilder::weldXsortedVertices
 namespace f3m_00a59780 {
 typedef float hkReal;
 
@@ -4531,6 +4542,7 @@ void FUN_00a59e30(hkVector4* points, Body* body, float angle, hkVector4* dir, un
 }   // namespace f3m_00a59e30
 
 // @f3 0x00a54d90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppShapeMediator::findExtents
 namespace f3m_00a54d90 {
 namespace f3m_00a54d90 {
 
@@ -4638,6 +4650,7 @@ void S00a54d90_Projector::FUN_00a54d90(const S00a54d90_Vector4& direction, int u
 }   // namespace f3m_00a54d90
 
 // @f3 0x00a45660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): meshShape_addToAabb
 namespace f3m_00a45660 {
 
 namespace f3m_00a45660 {
@@ -4703,6 +4716,7 @@ void caller_of_a45660()
 }   // namespace f3m_00a45660
 
 // @f3 0x00a4f230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs
 namespace f3m_00a4f230 {
 namespace f3m_00a4f230 {
 
@@ -5009,6 +5023,7 @@ Result __cdecl FUN_00a59030(float tolerance,Hull& a,Hull& b,Hull& edges) {
 }   // namespace f3m_00a59030
 
 // @f3 0x00a4fe70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStabilizedBallSocketConstraintBuildJacobian_noSchema
 namespace f3m_00a4fe70 {
 
 
@@ -5483,6 +5498,7 @@ void __cdecl FUN_00a4e670(const S00a4e670_In* in, const S00a4e670_Info* info, S0
 }   // namespace f3m_00a4e670
 
 // @f3 0x00a4fb30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hk1dLinearLimitBuildJacobian
 namespace f3m_00a4fb30 {
 namespace f3m_00a4fb30 {
 
@@ -5693,6 +5709,7 @@ void __cdecl FUN_00a4fb30(const BilateralInfo& info, const hkpConstraintQueryIn&
 }   // namespace f3m_00a4fb30
 
 // @f3 0x00a40940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ProcessCollision
 namespace f3m_00a40940 {
 namespace gsk_agent {
 
@@ -6017,6 +6034,7 @@ representative:
 }   // namespace f3m_00a40940
 
 // @f3 0x00a53120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppLongRayVirtualMachine::queryRayOnTree
 namespace f3m_00a53120 {
 // FUN_00a53120 = Havok 5.5.0 hkpMoppLongRayVirtualMachine::queryRayOnTree (hkpInternal.lib,
 // hkpMoppLongRayVirtualMachine.obj; the stock release object is byte-exact against the game): the recursive MOPP

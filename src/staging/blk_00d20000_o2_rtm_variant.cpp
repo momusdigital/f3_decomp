@@ -2292,6 +2292,7 @@ int __cdecl FUN_00cd7850(const S00d386c0_Vector4& position, const S00d386c0_Vect
     const S00d386c0_TriangleCache& cache, S00d386c0_TriangleResult& result, void* featureOutput);
 
 // @f3 0x009c7730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereTriangleAgent::staticGetClosestPoints
 // 0x009c7730: hkpSphereTriangleAgent::staticGetClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
 // const hkpCollisionInput& input, hkpCdPointCollector& collector) of Havok 5.5.0 (hkpCollide, compiled with
 // /MT /Ox /Ob1 /Oi /Ot /GF /GS-).

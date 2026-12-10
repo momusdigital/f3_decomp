@@ -404,6 +404,7 @@ extern void __cdecl ExtractPoint(PointFormat*, const FloatVector*);
 extern void __cdecl AddMotion(InspectorList*, int);
 extern int __cdecl FormatText(char*, unsigned int, const char*, ...);
 // @f3 0x009010b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::GetViewerStrings
 extern const char str_00e348f8[];
 extern const char str_00de0224[];
 extern const char str_00e348f4[];
@@ -902,6 +903,7 @@ struct Q8f6e0_Obj
     int FUN_00c87710(Q8f6e0_Arg* a);
 };
 // @f3 0x009018d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::LoadCInfo
 extern "C" __declspec(dllimport) void* __stdcall fnv_TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 extern Q8f6e0_Report* DAT_010f3364;

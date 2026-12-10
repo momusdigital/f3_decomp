@@ -29,6 +29,7 @@ void FUN_0089ec10(void*, int);
 void __fastcall FUN_00c220f0(void*);
 
 struct C_00ab6c40 { void* FUN_00ab6c40(unsigned char); };
+// Proposed name (inferred, high confidence): BSMultiBoundCapsule::`scalar deleting destructor'
 void* C_00ab6c40::FUN_00ab6c40(unsigned char f)
 {
     FUN_00825830(this);
@@ -37,6 +38,7 @@ void* C_00ab6c40::FUN_00ab6c40(unsigned char f)
 }
 
 struct C_00c22370 { void* FUN_00c22370(unsigned char); };
+// Proposed name (inferred, high confidence): NiRenderTargetGroup::`scalar deleting destructor'
 void* C_00c22370::FUN_00c22370(unsigned char f)
 {
     FUN_00c220f0(this);
@@ -51,6 +53,7 @@ void __cdecl FUN_0089ec10(void*, unsigned int);
 void __fastcall FUN_00b62e90(void*);
 
 struct C_00ab8570 { void* FUN_00ab8570(unsigned char f); };
+// Proposed name (inferred, high confidence): BSPSysArrayEmitter::`scalar deleting destructor'
 void* C_00ab8570::FUN_00ab8570(unsigned char f)
 {
     FUN_00ab8500(this);
@@ -144,6 +147,7 @@ void __cdecl FUN_0089ec10(void*, unsigned int);
 void __fastcall FUN_00aee3c0(void*);
 
 struct C_00acccb0 { void* FUN_00acccb0(unsigned char f); };
+// Proposed name (inferred, high confidence): NiPSysGravityModifier::`scalar deleting destructor'
 void* C_00acccb0::FUN_00acccb0(unsigned char f)
 {
     FUN_00ac5e40(this);

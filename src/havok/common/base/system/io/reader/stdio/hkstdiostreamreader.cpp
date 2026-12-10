@@ -34,6 +34,7 @@ struct FUN_00d2bda0_cls
 
 // Resets the vtable pointers and closes the stored file handle if present.
 // @fnv 0x00d2bda0
+// Proposed name (inferred, high confidence): hkStdioStreamReader::~hkStdioStreamReader
 void __thiscall FUN_00d2bda0_cls::DestroyFileHandle()
 {
     int file = *(int*)((char*)this + 0xc);

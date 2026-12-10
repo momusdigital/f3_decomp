@@ -17,6 +17,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00599370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenNiNode::ApplyFacialModifiers
 namespace f3m_00599370 {
 namespace f3m_00599370 {
 

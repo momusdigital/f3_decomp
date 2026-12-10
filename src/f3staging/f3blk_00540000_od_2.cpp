@@ -4,6 +4,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00552e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::SetFormEditorID
 #include <string.h>
 namespace f3m_00552e30 {
 extern "C" void* __cdecl _alloca(unsigned int size);

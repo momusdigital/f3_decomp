@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006ae540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicCaster::RunExplosionLOSPick
 extern int FUN_00f79e58;
 extern void *DAT_01071564;
 extern const double FUN_00db7de8;
@@ -132,6 +133,7 @@ bool __stdcall FUN_006ae540(V3 pos, MainObj *pObj) {
 }   // namespace f3m_006ae540
 
 // @f3 0x006bbc40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TelekinesisEffect::RemoveSpring
 namespace f3m_006bbc40 {
 struct QPt3 { float x, y, z; };
 extern const QPt3 NiPoint3_ZERO;
@@ -242,6 +244,7 @@ void QThis::FUN_006bbc40() {
 }
 
 // @f3 0x006b1280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicFogProjectile::InitHavok
 #include <string.h>
 
 extern "C" void _ReadWriteBarrier();

@@ -216,6 +216,7 @@ struct FUN_00a82c70_holder
 };
 // Calls FUN_00a824d0, then deletes this with size 0x10 when bit 0 of a is set, and returns this.
 // @fnv 0x00a82c70
+// Proposed name (inferred, high confidence): bhkAction::`scalar deleting destructor'
 void* FUN_00a82c70_holder::DestroyIfFlagged(unsigned int auiFlags)
 {
     FUN_00a824d0();
@@ -387,6 +388,7 @@ struct FUN_00a81ff0_cls
 };
 
 // @fnv 0x00a81ff0
+// Proposed name (inferred, high confidence): NiSkinPartition::IsEqual
 bool FUN_00a81ff0_cls::Equals(const FUN_00a81ff0_cls* other)
 {
     if (!IsSameAs(other))

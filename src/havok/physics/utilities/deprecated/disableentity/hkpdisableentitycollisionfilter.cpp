@@ -231,6 +231,7 @@ class hkpDisableEntityCollisionFilterE46 : public hkpCollisionFilterE46, public 
 
 // If entity is non-null, calls FUN_00e46820(entity) and then FUN_00c9c670(this) on the entity.
 // @f3 0x00a74040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDisableEntityCollisionFilter::entityRemovedCallback
 void hkpDisableEntityCollisionFilterE46::FUN_00e46880(hkpEntityE46* entity)
 {
     if (entity)
@@ -385,6 +386,7 @@ Derived::Derived()
 }  // namespace fnv_00dff9a0
 
 // @f3 0x00a74070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDisableEntityCollisionFilter::hkpDisableEntityCollisionFilter
 namespace f3m_00a74070 {
 struct PartA_a74070
 {

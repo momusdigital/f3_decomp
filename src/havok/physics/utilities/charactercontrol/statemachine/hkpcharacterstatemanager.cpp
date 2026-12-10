@@ -42,6 +42,7 @@ struct FUN_00cbc4a0
 };
 
 // @f3 0x0098bbd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBroadPhaseBorder::~hkpBroadPhaseBorder
 class hkBaseObject
 {
   public:

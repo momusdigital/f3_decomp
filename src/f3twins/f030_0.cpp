@@ -65,6 +65,7 @@ void* C_0062ccf0::FUN_0062ccf0()
 }
 
 struct C_008553b0 { void* vt; void* FUN_008553b0(); };
+// Proposed name (inferred, high confidence): NiTriBasedGeom::NiTriBasedGeom
 void* C_008553b0::FUN_008553b0()
 {
     FUN_0084b0e0(this);

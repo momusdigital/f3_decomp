@@ -414,6 +414,7 @@ struct ListenerInput
     {}
 };
 // @f3 0x0093fdc0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): `anonymous namespace'::copySomeObjects
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 extern int DAT_01061524;

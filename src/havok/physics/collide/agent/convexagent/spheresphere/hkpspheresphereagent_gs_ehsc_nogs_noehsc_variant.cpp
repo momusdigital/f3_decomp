@@ -100,6 +100,7 @@ struct SListener
     virtual void v04(SProxy* a, SProxy* b) = 0;
 };
 // @f3 0x009c9820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereSphereAgent::staticGetPenetrations
 extern unsigned long DAT_0126835c;
 extern unsigned long DAT_0116913c;
 extern char FUN_00e32798[];

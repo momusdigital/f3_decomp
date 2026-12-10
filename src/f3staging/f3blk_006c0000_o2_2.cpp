@@ -11,6 +11,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006d4190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::GetVersionInfo
 extern const char DAT_00e0f130[],DAT_00e0f100[],DAT_00e08284[];
 namespace f3m_006d4190 {
 
@@ -30,6 +31,7 @@ void __stdcall FUN_006d4190(char* output,unsigned int capacity) {
 }   // namespace f3m_006d4190
 
 // @f3 0x006deb90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSaveLoadGame::PrepForLoadSave
 namespace f3m_006deb90 {
 
 
@@ -220,6 +222,7 @@ bool FUN_006d51a0_Owner::FUN_006d51a0()
 }   // namespace f3m_006d51a0
 
 // @f3 0x006d5bf0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSSaveLoadManager::BuildSaveGameList
 namespace f3m_006d5bf0 {
 
 namespace f3m_6d5bf0 {
@@ -282,6 +285,7 @@ void Mgr::FUN_006d5bf0()
 }   // namespace f3m_006d5bf0
 
 // @f3 0x006c09c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CBSAStream::~CBSAStream
 #include <windows.h>
 namespace f3m_006c09c0 {
 namespace N6C09C0 {
@@ -302,6 +306,7 @@ FUN_006c09c0::~FUN_006c09c0() {
 }   // namespace f3m_006c09c0
 
 // @f3 0x006d4900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadManager::CloseSaveFile
 #include <windows.h>
 #include <string.h>
 extern int DAT_01079b70;

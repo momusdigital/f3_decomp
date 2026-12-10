@@ -250,6 +250,7 @@ bool S0049add0_Owner::FUN_0049add0(void* object, const S0049add0_Point* position
 }   // namespace f3m_0049add0
 
 // @f3 0x00481490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::RemoveWorn
 extern void* g_heap_00481490;
 extern void* g_player_00481490;
 extern void* g_taskQueue_00481490;

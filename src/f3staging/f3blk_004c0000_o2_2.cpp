@@ -9,6 +9,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004d8410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::AddReferencesToLoadedReferenceCollection
 namespace f3m_004d8410 {
 
 
@@ -52,6 +53,7 @@ void Cell8410::FUN_004d8410() {
 }   // namespace f3m_004d8410
 
 // @f3 0x004d5fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::AttachSounds
 namespace f3m_004d5fd0 {
 
 
@@ -820,6 +822,7 @@ TESObjectLAND::TESObjectLAND()
 }   // namespace f3m_004cdf90
 
 // @f3 0x004c1f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceModifierInstance::~ImageSpaceModifierInstance
 #include <windows.h>
 namespace f3m_004c1f50 {
 class FUN_00825830 {
@@ -848,6 +851,7 @@ FUN_004c1f50::~FUN_004c1f50() {
 }   // namespace f3m_004c1f50
 
 // @f3 0x004da190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SavesBefore
 extern const int DAT_00f4a768_x;
 extern const char DAT_00f46078_x[];
 extern const char DAT_00f47a3c_x[];
@@ -1101,6 +1105,7 @@ void Cell::FUN_004d8460()
 }   // namespace f3m_004d8460
 
 // @f3 0x004cf050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectLAND::LoadVerticesIntoArrays
 namespace f3m_004cf050 {
 
 
@@ -1624,6 +1629,7 @@ bool LandForm::FUN_004cf050()
 }   // namespace f3m_004cf050
 
 // @f3 0x004d3a10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESObjectCELL::IsPointInCell
 namespace f3m_004d3a10 {
 namespace n4d3a10 {
 struct CellCoords { int x; int y; };
@@ -1654,6 +1660,7 @@ bool CellA10::FUN_004d3a10(const CellPos* pos)
 }   // namespace f3m_004d3a10
 
 // @f3 0x004d3cc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::AdjustCoordForNorthRotation
 namespace f3m_004d3cc0 {
 namespace n4d3cc0 {
 struct NiPoint3 { float x, y, z; };
@@ -1711,6 +1718,7 @@ void Cell::FUN_004d3cc0(const NiPoint3& kIn, NiPoint3& kOut, bool bInvert)
 }   // namespace f3m_004d3cc0
 
 // @f3 0x004db3e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::TakeLocalMapPicture
 namespace f3m_004db3e0 {
 namespace CellMapPicture {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);

@@ -227,6 +227,7 @@ struct FUN_00d68940_cls
 
 // Calls vSlot4 on the target object stored 0x14 bytes before this, passing a1+0xf0, a1+0x13 and DAT_01269010.
 // @f3 0x009f52e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexRadiusViewer::inactiveEntityMovedCallback
 extern void* DAT_01169828;
 
 void FUN_00d68940_cls::DispatchToTarget(char* pData)
@@ -279,6 +280,7 @@ struct FUN_00d68aa0_cls
 };
 
 // @f3 0x009f5440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexRadiusViewer::entityRemovedCallback
 struct FUN_009f5410_cls
 {
     int FindKeyIndex(void* key);
@@ -910,6 +912,7 @@ struct D68970_Viewer : D68970_Primary, D68970_Listener
 
 // Sweeps each body's transform and pushes the result to the display, bracketing the work with two profile records.
 // @f3 0x009f5310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexRadiusViewer::postSimulationCallback
 extern int g_stateResult;
 struct CpuObject
 {

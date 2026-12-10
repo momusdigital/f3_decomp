@@ -4623,6 +4623,7 @@ __declspec(noinline) int __cdecl FUN_00e0da00(int row, int col, const S00e0e4e0_
 }
 
 // @f3 0x00a8d480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): getNodeSampledAtTick
 extern unsigned long g_tlsSlot_00a8d480;
 namespace f3m_00a8d480 {
 extern void* (__stdcall * const g_tlsGet_00a8d480)(unsigned long);

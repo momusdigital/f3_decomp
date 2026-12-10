@@ -1159,6 +1159,7 @@ struct World_d4cc
 
 // Removes the first entry whose m_object matches obj, notifying listeners via NotifyAll and visit, and sets m_bValueAt0C on success.
 // @f3 0x009d95c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCachingShapePhantom::removeOverlappingCollidable
 extern int DAT_00e7d9c4;
 struct hkArrayFn_d4cc
 {

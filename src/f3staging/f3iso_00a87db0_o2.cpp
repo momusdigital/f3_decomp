@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a87db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppDefaultAssembler::calcChunkPoints
 namespace f3m_00a87db0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

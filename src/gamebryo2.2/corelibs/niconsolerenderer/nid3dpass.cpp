@@ -360,6 +360,7 @@ struct MemoryManager
 extern MemoryManager g_memoryManager;
 void __fastcall FUN_00e7ec60(void*);
 // @fnv 0x00e7e7a0
+// Proposed name (inferred, high confidence): ExtraContainerChanges::`scalar deleting destructor'
 void* __fastcall FUN_00e7e7a0(void* self, int edx, unsigned int flags)
 {
     FUN_00e7ec60(self);
@@ -378,6 +379,7 @@ extern MemoryManager g_memoryManager;
 void __fastcall FUN_00e7f070(void*);
 // Calls FUN_00e7f070 on self, then deallocates self via g_memoryManager when flags has bit 1 set, and returns self.
 // @fnv 0x00e7f050
+// Proposed name (inferred, high confidence): ExtraRagDollData::`scalar deleting destructor'
 void* __fastcall FUN_00e7f050(void* self, int edx, unsigned int flags)
 {
     FUN_00e7f070(self);
@@ -450,6 +452,7 @@ struct MemoryManager
 extern MemoryManager g_memoryManager;
 void __fastcall DestroyNode(void*);
 // @fnv 0x00e7f900
+// Proposed name (inferred, high confidence): ExtraMultiBound::`scalar deleting destructor'
 void* __fastcall FUN_00e7f900(void* self, int edx, unsigned int flags)
 {
     DestroyNode(self);
@@ -629,6 +632,7 @@ struct Dummy00e7dc40
 void __cdecl _delete(void*, unsigned int);
 // Calls FUN_00e7dbc0, then if bit 0 of flags is set frees this with _delete, and returns this.
 // @fnv 0x00e7dc40
+// Proposed name (inferred, high confidence): MagicHitEffect::`scalar deleting destructor'
 void* Dummy00e7dc40::FUN_00e7dc40(unsigned int flags)
 {
     FUN_00e7dbc0();
@@ -744,6 +748,7 @@ struct S
     void* FUN_00e7fe70(unsigned int);
 };
 // @fnv 0x00e7fe70
+// Proposed name (inferred, high confidence): NiTArray<NiTexturingProperty::ShaderMap *>::`scalar deleting destructor'
 void* S::FUN_00e7fe70(unsigned int auiFlags)
 {
     void* tmp = ptr;
@@ -1860,6 +1865,7 @@ struct FUN_00e7fea0
 };
 
 // @fnv 0x00e7fea0
+// Proposed name (inferred, high confidence): NiD3DPass::~NiD3DPass
 FUN_00e7fea0::~FUN_00e7fea0()
 {
     ReleaseRenderStateGroup_e7fea0(m_pRenderStateGroup);

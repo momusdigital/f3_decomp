@@ -64,6 +64,7 @@ struct BSTreadTransfInterpolator
 extern "C" void __cdecl __Dummy_00b6fef0(void* ptr, unsigned int flags);
 
 // @fnv 0x00a43a50
+// Proposed name (inferred, high confidence): BSMultiBoundAABB::`scalar deleting destructor'
 void* BSTreadTransfInterpolator::FUN_00a43a50(unsigned int flags)
 {
     this->~BSTreadTransfInterpolator();

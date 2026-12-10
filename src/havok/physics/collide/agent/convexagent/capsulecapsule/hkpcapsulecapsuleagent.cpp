@@ -798,6 +798,7 @@ extern "C" hkResult __cdecl FUN_00cd6260(const CapsulePointVector* capsA, float 
 
 // Transforms two capsule endpoint pairs into world space, queries their contact point, and adds it to the collector on success.
 // @f3 0x009c50d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleCapsuleAgent::getClosestPoints
 struct __declspec(align(16)) CapsuleVec4 {
     float x, y, z, w;
     __forceinline CapsuleVec4() {}

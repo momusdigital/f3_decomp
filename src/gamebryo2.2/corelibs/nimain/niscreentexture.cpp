@@ -496,6 +496,7 @@ struct SpawnedObject
 };
 
 // @f3 0x00860d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiScreenTexture::CreateObject
 SpawnedObject* __cdecl FUN_00a958b0()
 {
     SpawnedObject* p = (SpawnedObject*)FUN_00aa13e0(0x20);

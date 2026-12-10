@@ -130,6 +130,7 @@ void FUN_00b6cc10()
 }   // namespace f3m_00b6cc10
 
 // @f3 0x00b6d010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetZOnlyPasses_1x
 namespace f3m_00b6d010 {
 
 
@@ -240,6 +241,7 @@ void FUN_00b6d010()
 }   // namespace f3m_00b6d010
 
 // @f3 0x00b6b8c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetFogPasses_1x
 namespace f3m_00b6b8c0 {
 
 template <class T> class F3Task210Pointer
@@ -561,6 +563,7 @@ void __cdecl FUN_00b6b8c0()
 }   // namespace f3m_00b6b8c0
 
 // @f3 0x00b6af40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::PresetEnvMapPasses_1x
 namespace f3m_00b6af40 {
 
 namespace fo3_b6af40 {

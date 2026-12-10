@@ -37,6 +37,7 @@ struct FUN_00e7d230_cls
 
 // Calls FUN_00e7d1b0, then deletes this (size 0x24) when bit 0 of a is set, and returns this.
 // @fnv 0x00e7d230
+// Proposed name (inferred, high confidence): NiDX9TextureBufferData::`scalar deleting destructor'
 FUN_00e7d230_cls* __thiscall FUN_00e7d230_cls::DestroyIfFlagged(int aiFlags)
 {
     FUN_00e7d1b0();
@@ -821,6 +822,7 @@ struct FUN_00e7d1b0_Class
 };
 
 // @fnv 0x00e7d1b0
+// Proposed name (inferred, high confidence): NiDX9TextureBufferData::~NiDX9TextureBufferData
 void FUN_00e7d1b0_Class::FUN_00e7d1b0()
 {
     void* p = *(void**)((char*)this + 0x20);
@@ -858,6 +860,7 @@ struct FUN_00e7d690_Class
 
 // Calls FUN_00e7d4e0, frees this with operator delete when flags has bit 1 set, and returns this.
 // @fnv 0x00e7d690
+// Proposed name (inferred, high confidence): NiPSysSphereEmitter::`scalar deleting destructor'
 FUN_00e7d690_Class* FUN_00e7d690_Class::FUN_00e7d690(int flags)
 {
     FUN_00e7d4e0();
@@ -894,6 +897,7 @@ struct FUN_00e7dbc0_Class
 };
 
 // @fnv 0x00e7dbc0
+// Proposed name (inferred, high confidence): NiDX9AdditionalDepthStencilBufferData::~NiDX9AdditionalDepthStencilBufferData
 void FUN_00e7dbc0_Class::FUN_00e7dbc0()
 {
     *(int*)this = (int)&DAT_010ef184;
@@ -2828,6 +2832,7 @@ class FUN_00e68830 : public E68830Base
 
 // Destructor for FUN_00e68830; the body is empty and the compiler-generated member cleanup handles the NiPointer member.
 // @fnv 0x00e68830
+// Proposed name (inferred, high confidence): NiDX9SourceTextureData::~NiDX9SourceTextureData
 FUN_00e68830::~FUN_00e68830() throw()
 {}
 
@@ -3238,6 +3243,7 @@ struct FUN_00e68ea0_cls
 };
 
 // @fnv 0x00e68ea0
+// Proposed name (inferred, high confidence): NiDX9SourceTextureData::`scalar deleting destructor'
 FUN_00e68ea0_cls* FUN_00e68ea0_cls::FUN_00e68ea0(unsigned char acFlags)
 {
     *(void* volatile*)&m_vptr = DAT_010ed37c;
@@ -4565,6 +4571,7 @@ struct FUN_00e7d4e0_cls
 
 // Resets the vtable, releases m_58 and m_14, frees m_0c via the pool, and decrements DAT_011f4400.
 // @fnv 0x00e7d4e0
+// Proposed name (inferred, high confidence): NiDX9ImplicitBufferData::~NiDX9ImplicitBufferData
 void FUN_00e7d4e0_cls::FUN_00e7d4e0()
 {
     m_vptr = (int)&DAT_010ef06c;
@@ -4630,6 +4637,7 @@ struct FUN_00e7d620_cls
 
 // Resets the vtable, releases m_14, frees m_0c via the pool, decrements DAT_011f4400 and optionally frees this with size 0x20.
 // @fnv 0x00e7d620
+// Proposed name (inferred, high confidence): NiDX92DBufferData::`scalar deleting destructor'
 FUN_00e7d620_cls* FUN_00e7d620_cls::FUN_00e7d620(unsigned char acFlags)
 {
     m_vptr = (int)&DAT_010eeed4;
@@ -5071,6 +5079,7 @@ struct FUN_00e687a0 : Mid_00e687a0
 };
 // Constructs the object by forwarding p1 and p2 to the base constructor and leaving the Q74 member default-initialized.
 // @fnv 0x00e687a0
+// Proposed name (inferred, high confidence): NiDX9SourceTextureData::NiDX9SourceTextureData
 FUN_00e687a0::FUN_00e687a0(int p1, int p2) : Mid_00e687a0(p1, p2)
 {}
 
@@ -6002,6 +6011,7 @@ typedef bool(__cdecl* FNVCallbackFn)(void*);
 
 // Calls slot 3 on m_p288, optionally slot 128, and on device-lost codes runs the restore callbacks or FUN_00e736b0.
 // @f3 0x00879b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDX9Renderer::LostDeviceRestore
 void __cdecl FUN_00c24b70(const char* msg);
 
 struct FUN_00e74c00_stub {
@@ -8038,6 +8048,7 @@ struct FUN_00e7b590
 
 // Queries device caps, builds items for formats from ppList, then sets m_flag140 from the b4 flag of the item whose key equals a4.
 // @f3 0x00881790 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9DeviceDesc::NiDX9DeviceDesc
 extern long (__stdcall *DAT_00d9b06c)(long volatile*, long, long);
 struct ListNode;
 extern ListNode* DAT_0106e588;
@@ -10517,6 +10528,7 @@ struct FUN_00e7b7d0
 
 // Reads handle's description, collects unique display modes for each listed format into m_entries, and creates m_stage1 and m_stage2 for stages 1 and 2.
 // @f3 0x008819e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDX9AdapterDesc::NiDX9AdapterDesc
 struct NodePoolView { void* AddHead(); };
 
 extern long (__stdcall *DAT_00d9b06c)(volatile long*, long, long);
@@ -11263,6 +11275,7 @@ struct ModeItemInit
 
 // Initializes the mode map and probes the D3D device for supported render formats, depth formats, and multisample quality for windowed and fullscreen modes.
 // @f3 0x00881460 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9DeviceDesc::DisplayFormatInfo::DisplayFormatInfo
 extern int DAT_00e29b14;
 extern int DAT_010edb5c;
 FUN_00e7b260* ModeItemInit::FUN_00e7b260(S00e7b590_D3D* apD3D, int aiAdapter, D3DDEVTYPE eDeviceType,

@@ -191,6 +191,7 @@ void* StreamStatisticsCollector::FreeIfFlagged(unsigned int flags)
 void __cdecl ResizeAudioStream(void* heap, void* arr, int elemSize);
 
 // @f3 0x00a64bf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): _newCommand
 void __cdecl FUN_00901f10(hkArrayChar* a, int n);
 namespace S_00a64bf0_ns { void __cdecl FUN_00901e90(hkArrayChar* a, int capacity, int elementSize); }
 
@@ -656,6 +657,7 @@ struct StrPacker
 
 // Packs a string into m14 with a 0x50 header, length, and padding when capacity allows.
 // @f3 0x00a64e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStreamStatisticsCollector::pushDir
 void __cdecl FUN_00901f10(hkArrayChar* a, int n);
 static __declspec(noinline) int* FUN_00a64bf0(hkArrayChar* a, int n)
 {
@@ -754,6 +756,7 @@ struct FUN_00ddf640_Cls : Obj
     unsigned char* __thiscall FUN_00ddf640();
 };
 // @f3 0x00a64f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStreamStatisticsCollector::popDir
 namespace Native1471 {
 void __cdecl FUN_00901f10(hkArrayChar*,int);
 void __cdecl FUN_00901e90(hkArrayChar*,int,int);

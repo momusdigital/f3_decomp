@@ -118,6 +118,7 @@ struct S_00a470c0 : S_00a47190
 
 // Compares this object with another: checks the base comparison, matching m_0C and m_10, then byte-compares m_0C bytes at m_08; returns true if all match.
 // @f3 0x008c1250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiStringPalette::IsEqual
 #include <string.h>
 
 bool S_00a470c0::FUN_00a470c0(S_00a470c0* other)

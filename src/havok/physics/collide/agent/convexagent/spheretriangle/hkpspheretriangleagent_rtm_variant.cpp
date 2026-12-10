@@ -343,6 +343,7 @@ public:
     void FUN_00d3d6b0(S00d3d6b0_BodyHolderB* a, S00d3d6b0_BodyHolderB* b, S00d3d6b0_Input* input, S00d3d6b0_Sink* sink);
 };
 // @f3 0x009c74a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereTriangleAgent::getClosestPoints
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7f23c[], DAT_00e32798[];
 namespace f3m_009c74a0 {
@@ -795,6 +796,7 @@ struct S_00d3d520_Out { S_00d3d520_V4 point; union { S_00d3d520_V4 normal; struc
 int __cdecl FUN_00cd7850(const S_00d3d520_V4* pos, const S_00d3d520_V4* tri, int a4, S_00d3d520_Res* out, char* flag);
 
 // @f3 0x009c7290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSphereTriangleAgent::getClosestPoint
 struct S_00d3d520_Tol { int unk00; float distance; };
 
 int __cdecl FUN_00970580(const S_00d3d520_V4* pos, const S_00d3d520_V4* tri, int a4, S_00d3d520_Res* out);

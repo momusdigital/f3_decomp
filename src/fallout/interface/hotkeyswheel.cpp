@@ -149,6 +149,7 @@ int __cdecl HotkeyWheelProbeB(int, int);
 
 // Returns 1 if HotkeyWheelProbeA succeeds and any of HotkeyWheelProbeB(2/1/4/3, 0) is not -1, otherwise 0.
 // @f3 0x00618820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HotKeysWheel::IsDPadPressed
 unsigned char FUN_00702140()
 {
     int result;

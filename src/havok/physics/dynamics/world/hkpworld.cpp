@@ -274,6 +274,7 @@ struct FUN_00caa840_shell {
 };
 
 // @fnv 0x00caa840
+// Proposed name (inferred, high confidence): hkLimitedHingeConstraintCinfo::SaveBinary
 void FUN_00caa840_shell::WriteToStream(Ctx_00caa840* ctx)
 {
     FUN_00c8a280(ctx);
@@ -290,6 +291,7 @@ void FUN_00caa840_shell::WriteToStream(Ctx_00caa840* ctx)
 
 // Calls the virtual at offset 0x18 with "hkpContactMgrFactory", then the virtual at offset 0x1c on self.
 // @f3 0x004241c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): QueuedFile::NotifyChildFinished
 extern long (__stdcall* const DAT_00d9b068)(volatile long* value);
 struct Data788 {
     int unk00; int unk04; int unk08; int unk0c;
@@ -601,6 +603,7 @@ struct FUN_00c97f50_Class {
     void DispatchOrQueue(void* p);
 };
 // @f3 0x009084b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::removeAction
 void FUN_00c97f50_Class::DispatchOrQueue(void* p)
 {
     if (*(unsigned int*)((char*)this + 0x84)) {
@@ -638,6 +641,7 @@ struct FUN_00c983e0_Class {
 
 // Locks the critical section, calls the second virtual method of each object in the array with the five arguments, then unlocks.
 // @f3 0x00909470 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkDebugDisplay::displayTriangle
 struct ForEachLock { void __thiscall FUN_00908a00(); };
 void FUN_00c983e0_Class::ForEachCall(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
 {
@@ -671,6 +675,7 @@ struct FUN_00c984a0_Class {
 
 // Locks the critical section, calls virtual method slot 3 on each of unk0C objects in the unk08 array with a1, a2, a3, then unlocks.
 // @f3 0x00909210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDebugDisplay::setGeometryColor
 struct FUN_00908a00_Class
 {
     unsigned int unk00;
@@ -1990,6 +1995,7 @@ void __cdecl NotifyEntityAdded(hkpWorldC914* pkWorld, hkpEntityC914* pkEntity) t
 void __cdecl FUN_00cffa00(hkpEntityC914* pkEntity) throw();
 
 // @f3 0x009027a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::addEntity
 struct EntityShorts9027a0 {
     short state0;
     unsigned short fieldDa;
@@ -2375,6 +2381,7 @@ public:
 };
 
 // @f3 0x009033f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): enumerateAllConstraintsInIsland
 void __cdecl FUN_00c927f0(hkWorldC927* world, hkSetC927* set)
 {
     for (int i = 0; i < world->m_iActorEntryCount; i++) {
@@ -2637,6 +2644,7 @@ struct FUN_00c936a0_World : hkpWorld {
 };
 
 // @f3 0x00903980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::addPhantom
 // stand-in layout of the world as this function sees it
 struct W29Array { hkpPhantom** data; int count; unsigned int capState; };
 struct W29Ref { void FUN_009316e0(); };
@@ -4703,6 +4711,7 @@ public:
 };
 
 // @f3 0x00909330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDebugDisplay::updateCamera
 struct MyLock {
     char pad[0x18];
     int unk18;
@@ -5215,6 +5224,7 @@ public:
 };
 
 // @f3 0x0090ce30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::applyLinearImpulseAsCriticalOperation
 struct M4_Entity;
 struct M4_World
 {
@@ -5337,6 +5347,7 @@ struct FUN_00ca94c0_Class {
 };
 // Iterates the element array backwards, calling Visit on each non-null element with a context holding self and arg, and returns the accumulated result.
 // @f3 0x0091a520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantom::fireCollidableAdded
 namespace Native1483 {struct Owner {
  int unk00;
  int unk04;
@@ -5514,6 +5525,7 @@ struct FUN_00d53200_class {
 
 // Reads the object's data blocks and floats from the stream, byte-swaps them when needed, and loads a referenced object for stream versions above 0x1d.
 // @f3 0x0091c8f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkLimitedHingeConstraintCinfo::LoadBinary
 struct Base1255 {void FUN_008fc580(NiStream&);hkReferencedObject* FUN_008fc6d0(NiStream&);};
 struct Data1255 {void FUN_0092b2e0(hkReferencedObject*);};
 void __cdecl FUN_008fe580(void*);
@@ -5873,6 +5885,7 @@ public:
 
 // Initializes the object's m_20 field to 0.
 // @fnv 0x00cbfba0
+// Proposed name (inferred, high confidence): hkpCollisionFilter::hkpCollisionFilter
 FUN_00cbfba0::FUN_00cbfba0() throw()
     : m_20(0)
 {
@@ -6207,6 +6220,7 @@ struct WorldC68BF0 {
 
 // While batching, queues pkEntity in the pending-adds array (flushing at 3000); otherwise calls ProcessTarget on the Havok world; true if skipped or added.
 // @f3 0x008d5fe0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): bhkWorld::Remove
 struct WorldFO3
 {
     virtual void v00();
@@ -6385,6 +6399,7 @@ void __cdecl FUN_00cb4740(FUN_00c91620_Class* self, FUN_00c91620_Target* target)
 
 // If m_94 is nonzero, calls FUN_00c91160 with type 2 and writes 0 to *result; otherwise runs the helper calls on target and writes 1 to *result.
 // @f3 0x009037f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::removeEntity
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 struct FO3Target;
@@ -6510,6 +6525,7 @@ public:
 
 // Sets the array slot containing the given entry to null by looking up its index in m_entries.
 // @f3 0x009029c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::removeActionListener
 namespace Native1477 {
 struct World {
  int unk000;
@@ -7549,6 +7565,7 @@ void __cdecl FUN_00cb5570(ListenerC92B* pkThis, WorldC92B* pkWorld, int* pkCurre
 
 // Appends pkEntity to m_kActorEntries; moves it to the fixed island if its island's storage index is 0xffff, else calls FUN_00cb5570 if islands differ.
 // @f3 0x009038e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::attachActionToEntity
 void __cdecl FUN_0098a9f0(void* array, int elementSize);
 
 void ListenerC92B::FUN_00c92bd0(EntityC92B* pkEntity, WorldC92B* pkWorld)
@@ -7681,6 +7698,7 @@ public:
 
 // Removes pkAction from the world's action list, either by queueing a deferred removal or by executing it immediately under a critical lock.
 // @f3 0x009028d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::removePhantom
 struct ActionVt92C {
     virtual void v00();
     virtual void v04();
@@ -8725,6 +8743,7 @@ public:
 };
 
 // @f3 0x00907120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::addAction
 extern unsigned long DAT_010f3170;
 
 struct LocalThreadMemory {
@@ -8867,6 +8886,7 @@ public:
 
 // Allocates a FUN_00cf3ea0 built from the arguments, copies a3->m_08 into its m_2c, passes it to FUN_00c97d30, and returns it.
 // @f3 0x009083a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::createAndAddConstraintInstance
 namespace f3m_009083a0 {
 struct hkThreadMemoryAlloc {
     void* allocateChunk(int nbytes, int cl);
@@ -8981,6 +9001,7 @@ struct FUN_00c987e0_Cls {
 };
 // Builds a pose via FUN_00ce52e0(a1) and passes its address with a2 through a6 to FUN_00c98780 on this.
 // @f3 0x00909520 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkDebugDisplay::displayLineModelSpace
 struct FUN_009094d0_Obj {
     void FUN_009094d0(FUN_00c987e0_Pose* pose, int a2, int a3, int a4, int a5);
 };
@@ -9479,6 +9500,7 @@ struct PhantomSink {
 };
 // Iterates the world's phantoms and sends each to out->FUN_00d064f0, skipping the six border phantoms when a BorderSet is present.
 // @f3 0x00903550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): enumerateAllPhantomsInWorld
 namespace phantom1437 {
 struct Border {int a,b,c,d,e;hkpPhantom* p18;hkpPhantom* p1c;hkpPhantom* p20;hkpPhantom* p24;hkpPhantom* p28;hkpPhantom* p2c;};
 struct World {
@@ -10247,6 +10269,7 @@ return pairs.data[pairs.size++];
 }
 // Updates collision filter state for entity, syncing phantom overlaps and agent pairs, then dispatches new collision pairs.
 // @f3 0x009062d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::updateCollisionFilterOnEntity
 namespace f3m_009062d0 {
 
 extern char DAT_00e34f34[];
@@ -12341,6 +12364,7 @@ struct Mgr {
 extern void* __cdecl FUN_00cb3ca0(Mgr*, Item*, unsigned int);
 // If m_94 is nonzero, queues an op of type 8 for it and returns 0; otherwise sets it up, calls FUN_00cb3ca0 and returns its result.
 // @f3 0x009082b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::addConstraint
 struct SubFix
 {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
@@ -12928,6 +12952,7 @@ struct S96_WorldShell : hkpWorld {
  void FUN_00c96ff0(int mode,int update);
 };
 // @f3 0x00907f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::updateCollisionFilterOnWorld
 struct TimingEntry1135 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
@@ -15750,6 +15775,7 @@ public:
 
 // Allocates a bhkRefObject, calls FUN_00c89730, and if a table entry is set, invokes slot04 on the object from slotb4.
 // @f3 0x0091c220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkLimitedHingeConstraint::CreateClone
 extern int DAT_010f3194;
 extern void (__stdcall* DAT_00d9b09c)(void*);
 extern void (__stdcall* DAT_00d9b0a0)(void*);
@@ -16127,6 +16153,7 @@ struct World_RemovePhantomBatch : hkpWorld {
 
 // Removes a batch of phantoms from the world, updating broad-phase and phantom lists, and defers if a critical lock is held.
 // @f3 0x009078c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::removePhantomBatch
 namespace f3m_009078c0 {
 struct Q78Router {
     virtual void s00() throw(); virtual void s04() throw(); virtual void s08() throw();
@@ -16280,6 +16307,7 @@ struct Cls_00c98780 {
 
 // Builds two vectors from a and b with tr via FUN_00c7f7a0, then passes them with x, y and z to FUN_00c986c0.
 // @f3 0x009094d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkDebugDisplay::displayLineModelSpace
 struct __declspec(align(16)) Vec7 { __m128 q; void FUN_008d2b00(const hkTransform& tr, const hkVector4& v); };
 struct Cls7 { void FUN_00909410(Vec7* a, Vec7* b, int x, int y); };
 
@@ -16693,6 +16721,7 @@ struct WorldHelper : public hkpWorld {
 
 // Adds a batch of phantoms to the world (queued as a pending op if locked), updates broad phase pairs, and passes them to FUN_00cf7080.
 // @f3 0x00907570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::addPhantomBatch
 namespace f3m_00907570 {
 struct Q75Router {
     virtual void s00() throw(); virtual void s04() throw(); virtual void s08() throw();
@@ -16972,6 +17001,7 @@ struct hkpWorldDecomp : ::hkpWorld {
 
 // Removes an hkpAction from its owning world, detaches it from its entities and island, then flushes pending operations if the critical lock count reaches zero.
 // @f3 0x009072a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::removeActionImmediately
 namespace n9072a0 {
 struct Alloc { void FUN_008f6d90(void* p, int size, int tag) throw(); };
 void __cdecl FUN_00901f10(void* arr, int elemSize) throw();

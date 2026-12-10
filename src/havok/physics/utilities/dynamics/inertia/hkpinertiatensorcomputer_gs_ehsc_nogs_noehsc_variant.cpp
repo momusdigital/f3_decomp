@@ -333,6 +333,7 @@ static __declspec(noinline) void FUN_00cebfd0(CE50Body* body, float scale)
     body->inertia.row2.z *= scale;
 }
 // @f3 0x009727c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeBoxSurfaceMassProperties
 struct __declspec(align(16)) FUN_00971350
 {
     float volume, mass;
@@ -602,6 +603,7 @@ inline float MaxVal(float a, float b)
 }
 
 // @f3 0x009733c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInertiaTensorComputer::computeGeometryVolumeMassPropertiesChecked
 static __forceinline float NativeMaximum(float a, float b)
 {
     return b > a ? b : a;

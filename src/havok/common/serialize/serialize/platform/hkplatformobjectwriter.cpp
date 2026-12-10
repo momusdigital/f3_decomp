@@ -143,6 +143,7 @@ struct FUN_00e02bb0_cls
 
 // Sets the vtable and flag, allocates and initialises a blob from a key and a1, and conditionally allocates a small object whose Make result is stored in m_p0c.
 // @f3 0x00a4c8d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkPlatformObjectWriter::hkPlatformObjectWriter
 namespace NativePlatformWriter
 {
 struct Cache;

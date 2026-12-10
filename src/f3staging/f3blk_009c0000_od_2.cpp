@@ -5,6 +5,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009c47e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleCapsuleAgent::staticGetPenetrations
 #include <intrin.h>
 extern unsigned int DAT_0116913c;
 extern const char DAT_00e7f134[], DAT_00e32798[];
@@ -112,6 +113,7 @@ void __cdecl FUN_009c47e0(const Body47& bodyA,const Body47& bodyB,const Input47&
 }   // namespace f3m_009c47e0
 
 // @f3 0x009d4b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpStorageSampledHeightFieldShape::collideSpheres
 namespace f3m_009d4b00 {
 
 

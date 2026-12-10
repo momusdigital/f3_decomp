@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x005596d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESNPC::BuildObjectArray
 class EligibleObject
 {
 public:
@@ -121,6 +122,7 @@ void __stdcall FUN_005596d0(void* context, ObjectSlotOwner* owner, ObjectCollect
 }
 
 // @f3 0x0054e030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::InitItem
 class BGSBodyPartData; class BGSImpactDataSet; class BGSListForm;
 class TESCombatStyle;
 class TESForm { public:
@@ -371,6 +373,7 @@ FUN_00454240(1);
 }
 
 // @f3 0x00548420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSRagdoll::Save
 #include <stdlib.h>
 #include <intrin.h>
 #include <string.h>
@@ -562,6 +565,7 @@ void Owner324::FUN_0054d4a0(unsigned int index, int value) {
 }
 
 // @f3 0x00545320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSNote::ClearData
 namespace f3m_00545320 {
 
 struct MemoryHeap {
@@ -635,6 +639,7 @@ void Words986::FUN_00547cd0() {
 }   // namespace f3m_00547cd0
 
 // @f3 0x0054dcf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::Clone3D
 namespace f3m_0054dcf0 {
 class B0185Obj
 {
@@ -778,6 +783,7 @@ void B0185Owner::FUN_0054dcf0(B0185Item* item)
 }   // namespace f3m_0054dcf0
 
 // @f3 0x00546370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSAbilityPerkEntry::Save
 namespace f3m_00546370 {
 struct Data_546370
 {
@@ -823,6 +829,7 @@ void Owner_546370::FUN_00546370()
 }   // namespace f3m_00546370
 
 // @f3 0x00543ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataActivateChoice::BGSEntryPointFunctionDataActivateChoice
 namespace f3m_00543ec0 {
 struct Sub08Member
 {
@@ -1390,6 +1397,7 @@ char FUN_00552510_owner::FUN_00552510(A2Obj_00552510* a2)
 }   // namespace f3m_00552510
 
 // @f3 0x00546450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSAbilityPerkEntry::ApplyPerkEntry
 #include <cstddef>
 namespace f3m_00546450 {
 
@@ -1459,12 +1467,14 @@ unsigned char Routine_00552a20::FUN_00552a20(){unsigned char value=value038;valu
 }   // namespace f3m_00552a20
 
 // @f3 0x00555580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::GetCombatStyle
 namespace f3m_00555580 {
 struct Routine_00555580{unsigned int unk000;unsigned int unk004;unsigned int unk008;unsigned int unk00C;unsigned int unk010;unsigned int unk014;unsigned int unk018;unsigned int unk01C;unsigned int unk020;unsigned int unk024;unsigned int unk028;unsigned int unk02C;unsigned int unk030;unsigned int unk034;unsigned int unk038;unsigned int unk03C;unsigned int unk040;unsigned int unk044;unsigned int unk048;unsigned int unk04C;unsigned int unk050;unsigned int unk054;unsigned int unk058;unsigned int unk05C;unsigned int unk060;unsigned int unk064;unsigned int unk068;unsigned int unk06C;unsigned int unk070;unsigned int unk074;unsigned int unk078;unsigned int unk07C;unsigned int unk080;unsigned int unk084;unsigned int unk088;unsigned int unk08C;unsigned int unk090;unsigned int unk094;unsigned int unk098;unsigned int unk09C;unsigned int unk0A0;unsigned int unk0A4;unsigned int unk0A8;unsigned int unk0AC;unsigned int unk0B0;unsigned int unk0B4;unsigned int unk0B8;unsigned int unk0BC;unsigned int unk0C0;unsigned int unk0C4;unsigned int unk0C8;unsigned int unk0CC;unsigned int unk0D0;unsigned int unk0D4;unsigned int unk0D8;unsigned int unk0DC;unsigned int unk0E0;unsigned int unk0E4;unsigned int unk0E8;unsigned int unk0EC;unsigned int unk0F0;unsigned int unk0F4;unsigned int unk0F8;unsigned int unk0FC;unsigned int unk100;unsigned int unk104;unsigned int unk108;unsigned int unk10C;unsigned int unk110;unsigned int unk114;unsigned int unk118;unsigned int unk11C;unsigned int unk120;unsigned int unk124;unsigned int unk128;unsigned int unk12C;unsigned int unk130;unsigned int unk134;unsigned int unk138;unsigned int unk13C;unsigned int unk140;unsigned int unk144;unsigned int unk148;unsigned int unk14C;unsigned int unk150;unsigned int unk154;unsigned int unk158;unsigned int unk15C;unsigned int unk160;unsigned int unk164;unsigned int unk168;unsigned int unk16C;unsigned int unk170;unsigned int unk174;unsigned int unk178;unsigned int unk17C;unsigned int unk180;unsigned int unk184;unsigned int unk188;unsigned int unk18C;unsigned int unk190;unsigned int unk194;unsigned int unk198;unsigned int unk19C;unsigned int unk1A0;unsigned int unk1A4;unsigned int unk1A8;unsigned int unk1AC;unsigned int unk1B0;unsigned int value1B4;unsigned int FUN_00555580();};
 unsigned int Routine_00555580::FUN_00555580(){return value1B4;}
 }   // namespace f3m_00555580
 
 // @f3 0x0054a1c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSVoiceType::Compare
 namespace f3m_0054a1c0 {
 class BGSVoiceType : public TESForm
 {
@@ -1494,12 +1504,14 @@ unsigned char Routine_0054de30::FUN_0054de30(){unsigned int value=value004;value
 }   // namespace f3m_0054de30
 
 // @f3 0x0054de60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::GetNoLeftArm
 namespace f3m_0054de60 {
 struct Routine_0054de60{unsigned int unk000;unsigned int value004;unsigned char FUN_0054de60();};
 unsigned char Routine_0054de60::FUN_0054de60(){unsigned int value=value004;value>>=17;unsigned char result=(unsigned char)value;result&=1;return result;}
 }   // namespace f3m_0054de60
 
 // @f3 0x0054de80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::GetNoShadow
 namespace f3m_0054de80 {
 struct Routine_0054de80{unsigned int unk000;unsigned int value004;unsigned char FUN_0054de80();};
 unsigned char Routine_0054de80::FUN_0054de80(){unsigned int value=value004;value>>=19;unsigned char result=(unsigned char)value;result&=1;return result;}
@@ -1542,6 +1554,7 @@ void Routine_0054e920::FUN_0054e920(unsigned int arg0){value144=arg0;}
 }   // namespace f3m_0054e920
 
 // @f3 0x005526f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::InitializeData
 namespace f3m_005526f0 {
 struct Reset5526f0 {
  int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
@@ -1600,6 +1613,7 @@ bool BGSPerk::FUN_00546b50()
 }   // namespace f3m_00546b50
 
 // @f3 0x005513f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::GetSaveSize
 namespace f3m_005513f0 {
 unsigned short __stdcall FUN_00454310(unsigned int flags);
 
@@ -1652,6 +1666,7 @@ bool FlagOwner::FUN_00551030()
 }   // namespace f3m_00551030
 
 // @f3 0x00553c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleManager::GetLooseIdleArray
 namespace f3m_00553c30 {
 struct MapNode;
 
@@ -1685,6 +1700,7 @@ char* Map::FUN_00553c30(MapNode* ref)
 }   // namespace f3m_00553c30
 
 // @f3 0x00555690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::SetNoBloodSpray
 namespace f3m_00555690 {
 struct C_555690
 {
@@ -1701,6 +1717,7 @@ void C_555690::FUN_00555690(int enable)
 }   // namespace f3m_00555690
 
 // @f3 0x0054e910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::GetBodyPartData
 extern void* DAT_01071dcc;
 namespace f3m_0054e910 {
 
@@ -1801,6 +1818,7 @@ void* Obj1DCC::FUN_0054e910()
 }   // namespace f3m_0054e910
 
 // @f3 0x00552450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESHair::Copy
 namespace f3m_00552450 {
 class TESHair : public TESForm
 {
@@ -1836,6 +1854,7 @@ void TESHair::FUN_00552450(TESForm* form)
 }   // namespace f3m_00552450
 
 // @f3 0x00544d90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSIdleMarker::InitItem
 namespace f3m_00544d90 {
 struct Sub30
 {
@@ -1890,6 +1909,7 @@ void __cdecl FUN_00543640(int a, int b, int c, float** out, FloatHolder* src)
 }   // namespace f3m_00543640
 
 // @f3 0x00544d20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSIdleMarker::~BGSIdleMarker
 namespace f3m_00544d20 {
 struct S544d20Base0
 {
@@ -1987,6 +2007,7 @@ bool TESCreatureBits::FUN_0054dea0()
 }   // namespace f3m_0054dea0
 
 // @f3 0x0054ada0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::AddChange
 class HookA { public: bool IsEligible(int id); };
 class HookB { public: bool Accept(void* target, int mode); };
 struct Sub30 { void Apply(int value); };
@@ -2103,6 +2124,7 @@ int ValueHolder::FUN_005550e0()
 }   // namespace f3m_005550e0
 
 // @f3 0x00547340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPerk::~BGSPerk
 namespace f3m_00547340 {
 class Base00_547340
 {
@@ -2566,6 +2588,7 @@ SingletonA* FUN_00540230()
 }   // namespace f3m_00540230
 
 // @f3 0x0054a250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSVoiceType::SetFormEditorID
 namespace f3m_0054a250 {
 // 0x0054A250: __thiscall, 1 stack parameter, returns bool.
 // Disassembly: param -> eax; push 0; push eax; this += 0x1C; call BSStringT<char>::Set;
@@ -2594,6 +2617,7 @@ bool StringOwner::FUN_0054a250(const char* value)
 }   // namespace f3m_0054a250
 
 // @f3 0x00544740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSHeadPart::Compare
 namespace f3m_00544740 {
 class BGSHeadPart;
 
@@ -2751,6 +2775,7 @@ void CSDWriter::FUN_0054a330()
 }   // namespace f3m_0054a330
 
 // @f3 0x00551570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::InitLoadGame
 namespace f3m_00551570 {
 struct NiStreamM;
 
@@ -2836,6 +2861,7 @@ void Routine_00550750::FUN_00550750(unsigned int arg0){value118=arg0;}
 }   // namespace f3m_00550750
 
 // @f3 0x00555590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::SetCombatStyle
 namespace f3m_00555590 {
 struct Routine_00555590{unsigned int unk000;unsigned int unk004;unsigned int unk008;unsigned int unk00C;unsigned int unk010;unsigned int unk014;unsigned int unk018;unsigned int unk01C;unsigned int unk020;unsigned int unk024;unsigned int unk028;unsigned int unk02C;unsigned int unk030;unsigned int unk034;unsigned int unk038;unsigned int unk03C;unsigned int unk040;unsigned int unk044;unsigned int unk048;unsigned int unk04C;unsigned int unk050;unsigned int unk054;unsigned int unk058;unsigned int unk05C;unsigned int unk060;unsigned int unk064;unsigned int unk068;unsigned int unk06C;unsigned int unk070;unsigned int unk074;unsigned int unk078;unsigned int unk07C;unsigned int unk080;unsigned int unk084;unsigned int unk088;unsigned int unk08C;unsigned int unk090;unsigned int unk094;unsigned int unk098;unsigned int unk09C;unsigned int unk0A0;unsigned int unk0A4;unsigned int unk0A8;unsigned int unk0AC;unsigned int unk0B0;unsigned int unk0B4;unsigned int unk0B8;unsigned int unk0BC;unsigned int unk0C0;unsigned int unk0C4;unsigned int unk0C8;unsigned int unk0CC;unsigned int unk0D0;unsigned int unk0D4;unsigned int unk0D8;unsigned int unk0DC;unsigned int unk0E0;unsigned int unk0E4;unsigned int unk0E8;unsigned int unk0EC;unsigned int unk0F0;unsigned int unk0F4;unsigned int unk0F8;unsigned int unk0FC;unsigned int unk100;unsigned int unk104;unsigned int unk108;unsigned int unk10C;unsigned int unk110;unsigned int unk114;unsigned int unk118;unsigned int unk11C;unsigned int unk120;unsigned int unk124;unsigned int unk128;unsigned int unk12C;unsigned int unk130;unsigned int unk134;unsigned int unk138;unsigned int unk13C;unsigned int unk140;unsigned int unk144;unsigned int unk148;unsigned int unk14C;unsigned int unk150;unsigned int unk154;unsigned int unk158;unsigned int unk15C;unsigned int unk160;unsigned int unk164;unsigned int unk168;unsigned int unk16C;unsigned int unk170;unsigned int unk174;unsigned int unk178;unsigned int unk17C;unsigned int unk180;unsigned int unk184;unsigned int unk188;unsigned int unk18C;unsigned int unk190;unsigned int unk194;unsigned int unk198;unsigned int unk19C;unsigned int unk1A0;unsigned int unk1A4;unsigned int unk1A8;unsigned int unk1AC;unsigned int unk1B0;unsigned int value1B4;void FUN_00555590(unsigned int arg0);};
 void Routine_00555590::FUN_00555590(unsigned int arg0){value1B4=arg0;}
@@ -2860,6 +2886,7 @@ unsigned int Routine_00552a10::FUN_00552a10(){unsigned int value=value038;value&
 }   // namespace f3m_00552a10
 
 // @f3 0x005467a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointPerkEntry::Compare
 namespace f3m_005467a0 {
 class BGSPerkEntry {
 public:
@@ -2944,6 +2971,7 @@ unsigned int Routine_0054bee0::FUN_0054bee0(){unsigned int value=value010;value>
 }   // namespace f3m_0054bee0
 
 // @f3 0x00542910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPartData::InitializeData
 namespace f3m_00542910 {
 void* __cdecl FUN_00c00610(void*, int, unsigned);
 struct CodexResetFields {
@@ -2986,6 +3014,7 @@ void CodexResetFields::FUN_00542910() {
 }   // namespace f3m_00542910
 
 // @f3 0x00546210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSQuestPerkEntry::ApplyPerkEntry
 namespace f3m_00546210 {
 struct CodexByteReceiver {
     void FUN_0055c9c0(unsigned value);
@@ -3036,6 +3065,7 @@ struct Component1419{void FUN_006c8220();};struct Owner1419{unsigned int unk00;u
 }   // namespace f3m_005446c0
 
 // @f3 0x00548c90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSRagdoll::Compare
 namespace f3m_00548c90 {
 class BGSBodyPartData;
 class BGSRagdoll : public TESForm
@@ -3187,6 +3217,7 @@ struct Component1420{void FUN_00459b40();};struct Owner1420{unsigned int unk00;u
 }   // namespace f3m_00551350
 
 // @f3 0x005514a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::InitLoadGame
 namespace f3m_005514a0 {
 struct Component1421{void FUN_0045a450();};struct Owner1421{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;Component1421 component24;void FUN_005514a0();};void Owner1421::FUN_005514a0(){component24.FUN_0045a450();}
 }   // namespace f3m_005514a0
@@ -3349,6 +3380,7 @@ unsigned Owner554d90::FUN_00554d90() {
 }
 
 // @f3 0x00541650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSound::InitializeData
 namespace f3m_00541650 {
 namespace match541650 {
 struct Owner541650 {
@@ -3388,6 +3420,7 @@ void Owner541650::FUN_00541650() {
 }   // namespace f3m_00541650
 
 // @f3 0x00541c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSound::GetFormEditorID
 namespace f3m_00541c40 {
 extern char DAT_00db3438[];struct Owner1434{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;const char* text3C;const char* FUN_00541c40();};const char* Owner1434::FUN_00541c40(){if(text3C)return text3C;return DAT_00db3438;}
 }   // namespace f3m_00541c40
@@ -3564,6 +3597,7 @@ void* Owner1439::FUN_005451d0()
 }   // namespace f3m_005451d0
 
 // @f3 0x0054a240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSVoiceType::GetFormEditorID
 extern char DAT_00db3438[];
 namespace f3m_0054a240 {
 struct Owner1440
@@ -3626,6 +3660,7 @@ const char* Owner1441::FUN_0055e320()
 }   // namespace f3m_0055e320
 
 // @f3 0x00551320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::InitItem
 namespace f3m_00551320 {
 struct Action551;
 struct Member551 { void FUN_00459ea0(Action551*); };
@@ -4019,6 +4054,7 @@ bool Owner1449::FUN_0054b840(){unsigned int type=type10;switch(type){case 0x5c:c
 }   // namespace f3m_0054b840
 
 // @f3 0x0054b2c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::SaveGame
 namespace f3m_0054b2c0 {
 struct Stream54b2c0 { void FUN_006e1850(const char*,int); unsigned int Flags() { return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this)+0x17); } bool FormatFlag() { return (Flags()>>5)&1; } };
 struct Member30_54b2c0 { int unk00; void FUN_0044f490(Stream54b2c0*); };
@@ -4099,6 +4135,7 @@ void Object54b2c0::FUN_0054b2c0(Stream54b2c0* file) {
 }   // namespace f3m_0054b2c0
 
 // @f3 0x0054b850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): IsReloadAnimGroup
 namespace f3m_0054b850 {
 bool __cdecl FUN_0054b850(unsigned int type){type+=0xffffff72;if(type<=10)return true;return false;}
 }   // namespace f3m_0054b850
@@ -4418,6 +4455,7 @@ unsigned char Owner1472::FUN_0054a950()
 }   // namespace f3m_0054a950
 
 // @f3 0x00549e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSRagdoll::Copy
 namespace f3m_00549e90 {
 class BGSBodyPartData;
 class TESActorBase;
@@ -4558,6 +4596,7 @@ void FUN_00549e90_shell::FUN_00549e90(TESForm* apCopy)
 }   // namespace f3m_00549e90
 
 // @f3 0x00545010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSIdleMarker::Copy
 extern char DAT_00f46078; extern char DAT_00f5a9c4;
 namespace f3m_00545010 {
 extern "C" void* __cdecl __RTDynamicCast(void*,long,void*,void*,int);
@@ -4610,6 +4649,7 @@ void Record1475::FUN_00545f80(const Record1475* other)
 }   // namespace f3m_00545f80
 
 // @f3 0x005555c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::SaveGame
 namespace f3m_005555c0 {
 struct Owner555 {
  int unk00;
@@ -4686,6 +4726,7 @@ struct Owner555 {
 }   // namespace f3m_005555c0
 
 // @f3 0x00541c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSound::SetFormEditorID
 namespace f3m_00541c50 {
 struct Component1483 { void FUN_004019c0(const char*,int); };
 struct Owner1483
@@ -5024,6 +5065,7 @@ void Owner1484::FUN_00546b30(Target1484* target)
 }   // namespace f3m_00546b30
 
 // @f3 0x0054de40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESCreature::SetNoBloodDecal
 namespace f3m_0054de40 {
 struct Owner1486
 {
@@ -5056,6 +5098,7 @@ ItemE830* OwnerE830::FUN_0055e830(unsigned char kind) { return head.Find(kind); 
 }   // namespace f3m_0055e830
 
 // @f3 0x005416a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSound::Save
 namespace f3m_005416a0 {
 struct CodexSaveSub {
     int unk00;
@@ -5110,6 +5153,7 @@ void CodexSaveObject::FUN_005416a0() {
 }   // namespace f3m_005416a0
 
 // @f3 0x00553cc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleManager::GetRootFilenameList
 extern const char DAT_00db84a0[];
 namespace f3m_00553cc0 {
 template<class T> class BSSimpleList;
@@ -5252,6 +5296,7 @@ void* Owner1487::FUN_0054df30()
 }   // namespace f3m_0054df30
 
 // @f3 0x00548720 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSSimpleArray<short,1024>::_Allocate
 namespace Allocation1489
 {
     struct Heap { void* FUN_0086b930(unsigned int); };
@@ -5320,6 +5365,7 @@ void Owner1498::FUN_005515e0(unsigned int amount)
 }   // namespace f3m_005515e0
 
 // @f3 0x00543110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPartData::BGSBodyPartData
 #include <string.h>
 extern void* DAT_00dc4178[]; extern void* DAT_00de0d34[]; extern void* DAT_00de0d0c[]; extern void* DAT_00de0cf4[];
 namespace f3m_00543110 {
@@ -5346,6 +5392,7 @@ struct FUN_00543110 : Form543, Model543, Preload543 { int unk34;
 }   // namespace f3m_00543110
 
 // @f3 0x00556140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::InitWornObject
 namespace match556140 {
 struct User556140;
 struct Form556140 {int unk00;unsigned char type;};
@@ -5473,6 +5520,7 @@ void Owner55ca80::FUN_0055ca80() {
 }   // namespace f3m_0055ca80
 
 // @f3 0x0055cbd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::GetStage
 namespace f3m_0055cbd0 {
 struct Entry55cb {unsigned char unk00;};struct Node55cb {Entry55cb* unk00;Node55cb* unk04;};
 struct Owner55cb {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; Node55cb unk44;Node55cb* Head(){return &unk44;}Entry55cb* FUN_0055cbd0(unsigned char);};
@@ -5480,6 +5528,7 @@ Entry55cb* Owner55cb::FUN_0055cbd0(unsigned char key){for(Node55cb* node=Head();
 }   // namespace f3m_0055cbd0
 
 // @f3 0x0054bdd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESAnimGroup::IsJumpingLoopAnim
 namespace f3m_0054bdd0 {
 enum CodexCodeBDD { CodexSpecialBDD=0xa9, CodexLowerBDD=0xad, CodexUpperBDD=0xb1 };
 struct CodexTagBDD {
@@ -5499,6 +5548,7 @@ bool CodexTagBDD::FUN_0054bdd0() {
 }   // namespace f3m_0054bdd0
 
 // @f3 0x0054bb40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESAnimGroup::GetTime
 #include <float.h>
 
 struct AnimGroupInfo54bb40 {
@@ -5546,6 +5596,7 @@ Vector54bd40 Owner54bd40::FUN_0054bd40() {return vector;}
 }   // namespace f3m_0054bd40
 
 // @f3 0x005439f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataTwoValue::Save
 extern unsigned char DAT_0106dd0e;
 namespace f3m_005439f0 {
 namespace Save39F0 {
@@ -5754,6 +5805,7 @@ bool __cdecl FUN_0054bd70(unsigned char type) {
 }   // namespace f3m_0054bd70
 
 // @f3 0x0054e7d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::InitWorn
 namespace f3m_0054e7d0 {
 
 class MobileObject;
@@ -6134,6 +6186,7 @@ void __stdcall FUN_0054e7d0(TESObjectREFR* ref)
 }   // namespace f3m_0054e7d0
 
 // @f3 0x0054dbc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorValueOwner::GetPermanentActorValue
 #include <math.h>
 namespace f3m_0054dbc0 {
 
@@ -6194,6 +6247,7 @@ bool __cdecl FUN_0054bf80(unsigned value) {
 }   // namespace f3m_0054bf80
 
 // @f3 0x00552f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::ClearData
 struct Global552f90 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; unsigned char unk5A4; unsigned char unk5A5; unsigned char unk5A6; unsigned char unk5A7; unsigned char unk5A8; unsigned char unk5A9; };
 struct Context552f90 { int unk000; int unk004; int unk008; int unk00C; int unk010; unsigned char unk14; };
 struct Part552f90 { void FUN_005ae160(); };
@@ -6205,6 +6259,7 @@ void Owner552f90::FUN_00552f90() {
 }
 
 // @f3 0x0054e9a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::LoadGame
 namespace f3m_0054e9a0 {
 struct Owner54e9a0 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; unsigned char unk12C; unsigned char unk12D; unsigned char unk12E; unsigned char unk12F; void FUN_0054b3a0(unsigned,int); void FUN_00454340(void*,int); void FUN_0054e9a0(unsigned,int); };
 void Owner54e9a0::FUN_0054e9a0(unsigned flags,int arg) { FUN_0054b3a0(flags,arg); if(flags&0x200) { FUN_00454340(&unk12D,1); FUN_00454340(&unk12E,1); FUN_00454340(&unk12F,1); } }
@@ -6222,6 +6277,7 @@ void Owner54BA::FUN_0054ba50(unsigned index,int value) { if(index<count && entri
 }   // namespace f3m_0054ba50
 
 // @f3 0x00545040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSIdleMarker::Compare
 namespace f3m_00545040 {
 class BGSIdleMarker : public TESForm {
 };
@@ -6240,6 +6296,7 @@ bool FUN_00545040_owner::FUN_00545040(TESForm* form) {
 }   // namespace f3m_00545040
 
 // @f3 0x00551590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::Revert
 namespace f3m_00551590 {
 struct Input1590 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; unsigned flags; };
 struct Owner1590 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int first; int second; void FUN_0078c030(Input1590*); void FUN_00551590(Input1590*); };
@@ -6254,6 +6311,7 @@ float Owner54bd::FUN_0054bd10(){float square=unk1C*unk1C+unk20*unk20+unk24*unk24
 }   // namespace f3m_0054bd10
 
 // @f3 0x00550ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESEyes::Save
 namespace f3m_00550ed0 {
 struct Member550eA {int unk00,unk04,unk08;void FUN_00456390();};struct Member550eB {int unk00,unk04,unk08;void FUN_0045b8e0(unsigned);};struct Owner550e {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; Member550eA unk18;Member550eB unk24;unsigned char unk30;void FUN_004547d0();void FUN_00454860();void FUN_00550ed0();};extern void __cdecl FUN_004556a0(unsigned,unsigned);
 void Owner550e::FUN_00550ed0(){FUN_004547d0();unk18.FUN_00456390();unk24.FUN_0045b8e0('NOCI');FUN_004556a0('ATAD',unk30);FUN_00454860();}
@@ -6291,6 +6349,7 @@ bool Owner552::FUN_00552a40() {
 }   // namespace f3m_00552a40
 
 // @f3 0x0054bf50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESAnimGroup::IsPowerAttackAction
 namespace f3m_0054bf50 {
 namespace LookupBF50 {
 struct Entry { int kind; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; }; extern Entry DAT_00f5acac[];
@@ -6442,6 +6501,7 @@ CodexItemF61* CodexOwnerF61::FUN_0055f610(unsigned id) {
 }   // namespace f3m_0055f610
 
 // @f3 0x005450b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSNote::SetNoteType
 struct Heap5450 { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
 __forceinline Heap5450& HeapAccess5450(){ return *reinterpret_cast<Heap5450*>(&DAT_01090a78); }
 __forceinline void* __cdecl operator new(unsigned size) throw() { return HeapAccess5450().FUN_0086b930(size); }
@@ -6464,6 +6524,7 @@ void Owner547130::FUN_00547130(void* value,unsigned char first,unsigned char sec
 }   // namespace f3m_00547130
 
 // @f3 0x00546070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSQuestPerkEntry::Duplicate
 #include <new>
 namespace f3m_00546070 {
 namespace CodexCloneAllocator { struct Allocator { void* FUN_0086b930(unsigned); }; extern Allocator DAT_01090a78; }
@@ -6504,6 +6565,7 @@ BGSQuestPerkEntry* BGSQuestPerkEntry::FUN_00546070() {
 }   // namespace f3m_00546070
 
 // @f3 0x0054a9b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::GetBodyPartData
 namespace SelectA9B0 {
 struct Owner;
 struct State { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; Owner* owner; };
@@ -6513,6 +6575,7 @@ void* Owner::FUN_0054a9b0() { if(DAT_01071dd0 && this==DAT_0107a104->owner) retu
 }
 
 // @f3 0x00546f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPerk::InitItem
 namespace f3m_00546f50 {
 struct CodexOwner6F5;
 struct CodexListener6F5;
@@ -6596,12 +6659,14 @@ bool Value5414::FUN_00541470(Value5414* other) {
 }   // namespace f3m_00541470
 
 // @f3 0x00541590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSound::Compare
 namespace f3m_00541590 {
 extern void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int); extern char DAT_00f46060[]; extern char DAT_00f46078[]; struct Record5415 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; unsigned char unk44; unsigned char unk45; unsigned char unk46; unsigned char unk47; int unk48; unsigned short unk4C; unsigned short unk4E; unsigned short values[5]; unsigned short unk5A; int unk5C; int unk60; int unk64; unsigned char FUN_00454550(Record5415*); bool FUN_00541590(void*); }; bool Record5415::FUN_00541590(void* input) { Record5415* other=(Record5415*)FUN_00c0050a(input,0,DAT_00f46078,DAT_00f46060,0); if(!other) return true; for(int i=0;i<5;++i) if(other->values[i]!=values[i]) return true; if(other->unk48!=unk48 || other->unk45!=unk45 || other->unk44!=unk44 || other->unk46!=unk46 || other->unk4C!=unk4C || other->unk4E!=unk4E || other->unk5A!=unk5A || other->unk5C!=unk5C || other->unk60!=unk60 || other->unk64!=unk64) return true; if(FUN_00454550(other)) return true; return false; }
 
 }   // namespace f3m_00541590
 
 // @f3 0x0054b620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::LoadGame
 namespace f3m_0054b620 {
 struct Stream54b620 { void FUN_006e07a0(char*); bool HasName() { return (*(unsigned*)((char*)this+0x17)>>5)&1; } };
 struct PartA54b620 { void FUN_0044fb30(Stream54b620*); };
@@ -6642,6 +6707,7 @@ void __cdecl FUN_00543680(int typeA, int typeB, int arg3, float** values,
 }   // namespace f3m_00543680
 
 // @f3 0x005522c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESHair::Save
 namespace f3m_005522c0 {
 struct Member185522c0 {int unk00;int unk04;int unk08;void FUN_00456390();};
 struct Member245522c0 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;void FUN_00457d90(unsigned int,unsigned int);};
@@ -6657,6 +6723,7 @@ void Owner5522c0::FUN_005522c0() {
 }   // namespace f3m_005522c0
 
 // @f3 0x0055c710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::SetFailed
 namespace f3m_0055c710 {
 namespace ToggleC710 {
 struct Owner;
@@ -6705,6 +6772,7 @@ bool Holder::FUN_00552a80(int a1, int a2, bool a3)
 }   // namespace f3m_00552a80
 
 // @f3 0x0055daf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::ClearStageList
 namespace f3m_0055daf0 {
 struct CodexClearItem { void FUN_0055edd0(); };
 struct CodexClearLink {
@@ -6762,6 +6830,7 @@ void CodexClearOwner::FUN_0055daf0() {
 }   // namespace f3m_0055daf0
 
 // @f3 0x00543c90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataActivateChoice::SetLabel
 #include <string.h>
 namespace CodexStringScope3C9 {
 struct CodexHeap3C9 { void FUN_0086ba60(void*); void* FUN_0086b930(unsigned); };
@@ -6783,12 +6852,14 @@ void CodexString3C9::FUN_00543c90(const char* value) {
 }
 
 // @f3 0x0054ead0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::ClearData
 namespace f3m_0054ead0 {
 struct Child54ea {void FUN_0054a790();};namespace Heap54ea {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}struct Owner54ea {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; unsigned unk34;int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; Child54ea* unk128;int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; unsigned char unk15C;bool Owns(){return(unk34>>8)&1;}void FUN_0054ead0();};
 void Owner54ea::FUN_0054ead0(){if(Owns()){Child54ea* child=unk128;if(child){child->FUN_0054a790();Heap54ea::DAT_01090a78.FUN_0086ba60(child);}unk128=0;}unk15C=0xff;}
 }   // namespace f3m_0054ead0
 
 // @f3 0x005555f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::LoadGame
 namespace f3m_005555f0 {
 namespace match5555f0 {
 struct Owner5555f0 {
@@ -6869,6 +6940,7 @@ void Owner5555f0::FUN_005555f0(unsigned flags,void* argument) {FUN_0054b3a0(flag
 }   // namespace f3m_005555f0
 
 // @f3 0x005551e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::GetHeadPartModTextureFileName
 #include <stdio.h>
 namespace f3m_005551e0 {
 
@@ -6981,6 +7053,7 @@ void Owner::FUN_005471f0(void* file,unsigned char category) { for(Node* node=Hea
 }   // namespace f3m_005471f0
 
 // @f3 0x00543b10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataLeveledList::Compare
 namespace f3m_00543b10 {
 class BGSEntryPointFunctionData {
 public:
@@ -7008,6 +7081,7 @@ bool FUN_00543b10_cls::FUN_00543b10(BGSEntryPointFunctionData* other) {
 }   // namespace f3m_00543b10
 
 // @f3 0x005439a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataTwoValue::Compare
 namespace f3m_005439a0 {
 class BGSEntryPointFunctionData
 {
@@ -7504,6 +7578,7 @@ Record55f460* Owner55f460::FUN_0055f460(unsigned int row,unsigned int column) {
 }   // namespace f3m_0055f460
 
 // @f3 0x0054dc40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::InitializeData
 namespace f3m_0054dc40 {
 extern float DAT_00db886c; struct Member54DC {int unk00;void FUN_0044f750(unsigned,int,int);};struct Owner54DC { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; Member54DC member; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128;unsigned char unk12C;unsigned char unk12D;unsigned char unk12E;unsigned char unk12F;unsigned char unk130;unsigned char unk131;unsigned short unk132;
  float unk134;float unk138;float unk13C;int unk140;int unk144;int unk148;int unk14C;unsigned char unk150;unsigned char unk151;unsigned short unk152;int unk154;int unk158;unsigned char unk15C;
@@ -7518,6 +7593,7 @@ void Owner54DC::FUN_0054dc40(){
 }   // namespace f3m_0054dc40
 
 // @f3 0x00543920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataOneValue::Load
 #include <intrin.h>
 namespace f3m_00543920 {
 struct File5439 { unsigned unk000; unsigned unk004; unsigned unk008; unsigned unk00C; unsigned unk010; unsigned unk014; unsigned unk018; unsigned unk01C; unsigned unk020; unsigned unk024; unsigned unk028; unsigned unk02C; unsigned unk030; unsigned unk034; unsigned unk038; unsigned unk03C; unsigned unk040; unsigned unk044; unsigned unk048; unsigned unk04C; unsigned unk050; unsigned unk054; unsigned unk058; unsigned unk05C; unsigned unk060; unsigned unk064; unsigned unk068; unsigned unk06C; unsigned unk070; unsigned unk074; unsigned unk078; unsigned unk07C; unsigned unk080; unsigned unk084; unsigned unk088; unsigned unk08C; unsigned unk090; unsigned unk094; unsigned unk098; unsigned unk09C; unsigned unk0A0; unsigned unk0A4; unsigned unk0A8; unsigned unk0AC; unsigned unk0B0; unsigned unk0B4; unsigned unk0B8; unsigned unk0BC; unsigned unk0C0; unsigned unk0C4; unsigned unk0C8; unsigned unk0CC; unsigned unk0D0; unsigned unk0D4; unsigned unk0D8; unsigned unk0DC; unsigned unk0E0; unsigned unk0E4; unsigned unk0E8; unsigned unk0EC; unsigned unk0F0; unsigned unk0F4; unsigned unk0F8; unsigned unk0FC; unsigned unk100; unsigned unk104; unsigned unk108; unsigned unk10C; unsigned unk110; unsigned unk114; unsigned unk118; unsigned unk11C; unsigned unk120; unsigned unk124; unsigned unk128; unsigned unk12C; unsigned unk130; unsigned unk134; unsigned unk138; unsigned unk13C; unsigned unk140; unsigned unk144; unsigned unk148; unsigned unk14C; unsigned unk150; unsigned unk154; unsigned unk158; unsigned unk15C; unsigned unk160; unsigned unk164; unsigned unk168; unsigned unk16C; unsigned unk170; unsigned unk174; unsigned unk178; unsigned unk17C; unsigned unk180; unsigned unk184; unsigned unk188; unsigned unk18C; unsigned unk190; unsigned unk194; unsigned unk198; unsigned unk19C; unsigned unk1A0; unsigned unk1A4; unsigned unk1A8; unsigned unk1AC; unsigned unk1B0; unsigned unk1B4; unsigned unk1B8; unsigned unk1BC; unsigned unk1C0; unsigned unk1C4; unsigned unk1C8; unsigned unk1CC; unsigned unk1D0; unsigned unk1D4; unsigned unk1D8; unsigned unk1DC; unsigned unk1E0; unsigned unk1E4; unsigned unk1E8; unsigned unk1EC; unsigned unk1F0; unsigned unk1F4; unsigned unk1F8; unsigned unk1FC; unsigned unk200; unsigned unk204; unsigned unk208; unsigned unk20C; unsigned unk210; unsigned unk214; unsigned unk218; unsigned unk21C; unsigned unk220; unsigned unk224; unsigned unk228; unsigned unk22C; unsigned unk230; unsigned unk234; unsigned unk238; unsigned unk23C; unsigned unk240; unsigned unk244; unsigned unk248; unsigned unk24C; unsigned unk250; unsigned unk254; unsigned unk258; unsigned unk25C; unsigned unk260; unsigned unk264; unsigned unk268; unsigned unk26C; unsigned unk270; unsigned unk274; unsigned unk278; unsigned unk27C; unsigned unk280; unsigned unk284; unsigned unk288; unsigned unk28C; unsigned unk290; unsigned unk294; unsigned char unk298; bool swapped; void FUN_00447d60(void*,unsigned); }; struct Value5439 { int unk00; unsigned long value; bool FUN_00543920(File5439*); }; bool Value5439::FUN_00543920(File5439* file){ if(file->unk25C!=4)return false; unsigned long* output=&value;file->FUN_00447d60(output,0);if(file->swapped)*output=_byteswap_ulong(*output);return true;}
@@ -7747,6 +7823,7 @@ void Owner55efa0::FUN_0055efa0(File55efa0* file) {
 }   // namespace f3m_0055efa0
 
 // @f3 0x0055db60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::ClearObjectiveList
 namespace f3m_0055db60 {
 
 namespace f3m_0055db60 {
@@ -7802,6 +7879,7 @@ void f3m_0055db60::Owner::FUN_0055db60()
 }   // namespace f3m_0055db60
 
 // @f3 0x0054f4d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::UnClone3D
 #include <string.h>
 struct CodexPathSource;
 struct CodexPathVtable {
@@ -7906,6 +7984,7 @@ void CodexPathOwner::FUN_0054f4d0(TESFile* argument) {
 }
 
 // @f3 0x00554500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *>::`scalar deleting destructor'
 namespace f3m_00554500 {
 struct FUN_00553f10 {
     virtual ~FUN_00553f10();
@@ -7925,6 +8004,7 @@ Target* Target::FUN_00554500(unsigned char flags)
 }   // namespace f3m_00554500
 
 // @f3 0x00544ff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSIdleMarker::Save
 namespace f3m_00544ff0 {
 struct Part544f {void FUN_0044d3b0();};struct Owner544f {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; Part544f unk30;void FUN_004547d0();void FUN_00454860();void FUN_00544ff0();};
 void Owner544f::FUN_00544ff0(){FUN_004547d0();unk30.FUN_0044d3b0();FUN_00454860();}
@@ -7986,6 +8066,7 @@ Item* Owner55C7D0::FUN_0055c7d0(void* key)
 }   // namespace f3m_0055c7d0
 
 // @f3 0x0054dfe0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESCreature::PickCreatureSound
 namespace f3m_0054dfe0 {
 struct Owner54df {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; unsigned unk34;int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; Owner54df* unk128;bool Owns(){return(unk34>>8)&1;}Owner54df* Parent(){return Owns()?0:unk128;}Owner54df* Child(){return Owns()?unk128:0;}void* FUN_0054a440(int);void* FUN_0054dfe0(int);};
 void* Owner54df::FUN_0054dfe0(int input){Owner54df* current=this;while(!current->Owns()){current=current->Parent();if(!current)return 0;}Owner54df* target=current->Child();if(target)return target->FUN_0054a440(input);return 0;}
@@ -8387,6 +8468,7 @@ void __stdcall FUN_00557430(CodexTransformActor* actor) {
 }
 
 // @f3 0x00546110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSQuestPerkEntry::Save
 #include <intrin.h>
 namespace f3m_00546110 {
 
@@ -8430,6 +8512,7 @@ void* FUN_00553b20_cls::FUN_00553b20(const char* name) {
 }   // namespace f3m_00553b20
 
 // @f3 0x0054eaa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::GetSoundLevelValue
 extern int DAT_00f5e2fc;
 extern int DAT_00f5e308;
 extern int DAT_00f5e314;
@@ -8464,6 +8547,7 @@ int FUN_0054eaa0_cls::FUN_0054eaa0()
 }   // namespace f3m_0054eaa0
 
 // @f3 0x0054b320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::Reset3DForLoadedActors
 namespace f3m_0054b320 {
 
 // Object reached through the +0x60 field: only the virtual at +0x464 is used.
@@ -8857,6 +8941,7 @@ FUN_005498e0::~FUN_005498e0() {
 }   // namespace f3m_005498e0
 
 // @f3 0x005503c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::ModActorValue
 namespace f3m_005503c0 {
 struct Obj5503c0;
 struct Vt5503c0 {
@@ -9041,6 +9126,7 @@ void Obj5503c0::FUN_005503c0(unsigned int index,float delta) {
 }   // namespace f3m_005503c0
 
 // @f3 0x00543d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataActivateChoice::Save
 #include <string.h>
 #include <intrin.h>
 namespace f3m_00543d70 {
@@ -9105,6 +9191,7 @@ FUN_00547be0::FUN_00547be0() {
 }   // namespace f3m_00547be0
 
 // @f3 0x005595d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::FillCharGenPresetList
 #include <stdlib.h>
 
 namespace L5595d0 {
@@ -9177,6 +9264,7 @@ void FUN_005595d0(int owner, int kind, L5595d0::Array* out) {
 }
 
 // @f3 0x00545300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSNote::Revert
 namespace f3m_00545300 {
 struct Input5300 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; unsigned flags; };
 struct Owner5300 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; unsigned char unk7C; bool state; void FUN_0078c030(Input5300*); void FUN_00545300(Input5300*); };
@@ -9244,6 +9332,7 @@ void Owner55c810::FUN_0055c810(int) {
 }   // namespace f3m_0055c810
 
 // @f3 0x00546620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointPerkEntry::InitItem
 namespace f3m_00546620 {
 struct Record546620 { int unk00; int unk04; void FUN_005ade00(void*); };
 struct Provider546620 { void** table; };
@@ -9252,6 +9341,7 @@ void Owner546620::FUN_00546620(void* arg) { for(unsigned i=0;i<count;++i) data[i
 }   // namespace f3m_00546620
 
 // @f3 0x0054e930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::GetSaveSize
 namespace f3m_0054e930 {
 unsigned short __stdcall FUN_0054b030(unsigned);
 unsigned __stdcall FUN_0054e930(unsigned flags) {
@@ -9297,6 +9387,7 @@ CodexResolveRef* CodexResolveOwner::FUN_0055f010(bool follow) {
 }   // namespace f3m_0055f010
 
 // @f3 0x00554d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::GetFaceCoord
 namespace f3m_00554d10 {
 namespace match554d10 {
 void FUN_0058e100(void*);void* FUN_0058f300(void*,int,int);void FUN_0058e170(void*);void FUN_0058e230(void*,void*,void*,int,float);
@@ -9697,6 +9788,7 @@ void Owner554d10::FUN_00554d10(void* argument) {
 }   // namespace f3m_00554d10
 
 // @f3 0x00554cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::GetModel
 extern int DAT_00f63a08;
 extern int DAT_00f639fc;
 namespace f3m_00554cd0 {
@@ -9716,6 +9808,7 @@ int Cls::FUN_00554cd0() {
 }   // namespace f3m_00554cd0
 
 // @f3 0x00551430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::SaveGame
 namespace f3m_00551430 {
 namespace match551430 {
 struct Part551430 {int unk00;void FUN_00459c50(unsigned);};
@@ -9735,12 +9828,14 @@ void Data55f040::FUN_0055f040() {
 }   // namespace f3m_0055f040
 
 // @f3 0x00545fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPerkEntry::Compare
 namespace f3m_00545fa0 {
 struct Pair5FA0 { int unk00; unsigned char first,second; bool FUN_00545fa0(const Pair5FA0* other); };
 bool Pair5FA0::FUN_00545fa0(const Pair5FA0* other) { if(first!=other->first) return true; if(second!=other->second) return true; return false; }
 }   // namespace f3m_00545fa0
 
 // @f3 0x0055eef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuestTarget::InitItem
 extern char DAT_00f47aa8,DAT_00f46078,DAT_00de5648[],DAT_00de560c[];
 namespace f3m_0055eef0 {
 extern void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
@@ -9776,6 +9871,7 @@ bool __cdecl FUN_005435e0(unsigned int kind,unsigned char status,int,unsigned in
 }   // namespace f3m_005435e0
 
 // @f3 0x0055c690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::SetEnabled
 namespace f3m_0055c690 {
 struct FUN_0055c690_Obj {
     int unk04;
@@ -9831,6 +9927,7 @@ void FUN_00544390(int a,int b,int c,Descriptor5443* descriptor,Object5443* objec
 }   // namespace f3m_00544390
 
 // @f3 0x0054dbf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorValueOwner::GetPermanentActorFloatValue
 namespace f3m_0054dbf0 {
 struct Obj54dbf0;
 struct Vt54dbf0 {void* unk00;double (__thiscall* second)(Obj54dbf0*,unsigned int);void* unk08;void* unk0C;void* unk10;void* unk14;double (__thiscall* first)(Obj54dbf0*,unsigned int);};
@@ -9896,6 +9993,7 @@ bool FUN_00551130_cls::FUN_00551130(Form551130* form) {
 }   // namespace f3m_00551130
 
 // @f3 0x0055e200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::ClearData
 namespace f3m_0055e200 {
 struct Sub54 { int unk00; int unk04; void FUN_005ae160(); };
 struct Resource { void FUN_00518ea0(); };
@@ -9942,6 +10040,7 @@ void FUN_0055e200_Obj::FUN_0055e200()
 }   // namespace f3m_0055e200
 
 // @f3 0x0054ea50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::LoadGame
 namespace f3m_0054ea50 {
 struct FlagsEA50 { unsigned char low; unsigned char next; unsigned char third; unsigned char high; };
 struct FileEA50 { int unk00; int unk04; int unk08; int unk0C; int unk10; unsigned char unk14; unsigned char unk15; unsigned char unk16; FlagsEA50 flags; bool Extended() const { return (*(const unsigned*)&flags.low>>9)&1; } void FUN_006e0750(void*,unsigned); };
@@ -9961,6 +10060,7 @@ void Owner::FUN_00552ca0(unsigned index) { if(array) { Element* next=Get(index+1
 }   // namespace f3m_00552ca0
 
 // @f3 0x00551510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::LoadGame
 #include <string.h>
 namespace f3m_00551510 {
 struct Stream5515 {int unk00; int unk04; int unk08; int unk0C; int unk10; unsigned char unk14,unk15,unk16,unk17,unk18,unk19,unk1A;unsigned Flags(){unsigned flags;memcpy(&flags,&unk17,sizeof(flags));return flags;}bool HasFirst(){return(Flags()>>1)&1;}void FUN_006e0750(void*,unsigned);};struct Part5515 {int unk00,unk04,unk08,unk0C;void FUN_0045a4d0(Stream5515*);};struct Owner5515 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; Part5515 unk24;unsigned unk34,unk38,unk3C,unk40,unk44;void FUN_00454390(Stream5515*);void FUN_00551510(Stream5515*);};
@@ -9968,6 +10068,7 @@ void Owner5515::FUN_00551510(Stream5515* stream){FUN_00454390(stream);unk24.FUN_
 }   // namespace f3m_00551510
 
 // @f3 0x0054d290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClass::Save
 extern unsigned char DAT_0106dd0e;
 namespace f3m_0054d290 {
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
@@ -10014,6 +10115,7 @@ void Owner::FUN_0054d290() {
 }   // namespace f3m_0054d290
 
 // @f3 0x005555a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::GetSaveSize
 namespace f3m_005555a0 {
 struct Owner5555a0 { unsigned short FUN_0054b030(unsigned); unsigned FUN_005555a0(unsigned); };
 unsigned Owner5555a0::FUN_005555a0(unsigned flags) { unsigned result=FUN_0054b030(flags); if(flags&0x200) result+=14; return result; }
@@ -10325,6 +10427,7 @@ void Record541380::FUN_00541380(TESFile541380* file)
 }   // namespace f3m_00541380
 
 // @f3 0x00546f10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPerk::ClearData
 namespace f3m_00546f10 {
 namespace match546f10 {
 struct Item;struct Table {void* unk00;void* unk04;void* unk08;void (__thiscall* reset)(Item*,int);};
@@ -10359,6 +10462,7 @@ void Owner::FUN_00546f10(){
 }   // namespace f3m_00546f10
 
 // @f3 0x0054e830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::GetActorValue
 #include <stddef.h>
 namespace f3m_0054e830 {
 namespace ValueE830 {
@@ -10378,6 +10482,7 @@ void Owner1D80::FUN_00541d80(unsigned short id,unsigned char flags) { aggregate=
 }   // namespace f3m_00541d80
 
 // @f3 0x00544cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSIdleMarker::BGSIdleMarker
 namespace f3m_00544cb0 {
 class FUN_004b2ce0 {
 public:
@@ -10488,6 +10593,7 @@ FUN_005498a0::~FUN_005498a0() {
 }   // namespace f3m_005498a0
 
 // @f3 0x005442d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataOneValue::Duplicate
 extern int DAT_00de14f8;
 namespace f3m_005442d0 {
 struct Heap5442d0 { void* FUN_0086b930(unsigned); };
@@ -10496,6 +10602,7 @@ Owner5442d0* Owner5442d0::FUN_005442d0() { Owner5442d0* result=(Owner5442d0*)((H
 }   // namespace f3m_005442d0
 
 // @f3 0x00543cf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataActivateChoice::Compare
 extern const char DAT_00f5a974,DAT_00f5a8b8;
 namespace f3m_00543cf0 {
 namespace match543cf0 {
@@ -10539,6 +10646,7 @@ bool Owner::FUN_00543cf0(void* input){
 }   // namespace f3m_00543cf0
 
 // @f3 0x0054d370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClass::Compare
 #include <string.h>
 namespace f3m_0054d370 {
 
@@ -10592,6 +10700,7 @@ bool ClassComparison::FUN_0054d370(TESForm* other)
 }   // namespace f3m_0054d370
 
 // @f3 0x00543b50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataLeveledList::Save
 namespace f3m_00543b50 {
 struct Byte543b50 { unsigned char value; };
 struct Form543b50 { char pad00[0xc]; unsigned int refID; };
@@ -10615,6 +10724,7 @@ void Entry543b50::FUN_00543b50() {
 }   // namespace f3m_00543b50
 
 // @f3 0x00552010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::ClearRankDataList
 namespace f3m_00552010 {
 namespace Heap5520 {struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
 struct Payload5520{void FUN_00551af0();};
@@ -10624,6 +10734,7 @@ void Owner5520::FUN_00552010(){while(head.next||head.data){Payload5520*data=head
 }   // namespace f3m_00552010
 
 // @f3 0x005510b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESEyes::Compare
 namespace f3m_005510b0 {
 class TESForm { public: virtual ~TESForm(); };
 class TESEyes : public TESForm {};
@@ -10653,6 +10764,7 @@ bool EyeCompare::FUN_005510b0(TESForm* compare)
 }   // namespace f3m_005510b0
 
 // @f3 0x00547ab0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSQuestObjective::BGSQuestObjective
 extern void* DAT_00de2098[];extern char DAT_00db3438[];
 namespace f3m_00547ab0 {
 struct String547A {char* data;unsigned short length;unsigned short capacity;String547A(){data=0;length=0;capacity=0;}~String547A();void FUN_004019c0(const char*,unsigned);};
@@ -10667,6 +10779,7 @@ struct Entry54BA {int unk00;unsigned char flag;unsigned char unk05;unsigned shor
 }   // namespace f3m_0054ba70
 
 // @f3 0x00554530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): IDLE_ANIM_ROOT::IDLE_ANIM_ROOT
 #include <string.h>
 namespace f3m_00554530 {
 struct ArrayBase554530 {
@@ -10710,6 +10823,7 @@ FUN_00554530::FUN_00554530(const char* text) {
 }   // namespace f3m_00554530
 
 // @f3 0x00543a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataTwoValue::Load
 #include <stdlib.h>
 #pragma intrinsic(_byteswap_ulong)
 namespace f3m_00543a60 {
@@ -10904,6 +11018,7 @@ bool Owner69::FUN_00543a60(Reader69* file){
 }   // namespace f3m_00543a60
 
 // @f3 0x00547790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSQuestObjective::InitItem
 namespace f3m_00547790 {
 struct Entry74{void FUN_0055eef0(void*);};
 struct Node74{Entry74* item;Node74* next;};
@@ -10929,6 +11044,7 @@ void Owner74::FUN_00547790(void* value){
 }   // namespace f3m_00547790
 
 // @f3 0x005477e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSQuestObjective::Save
 #include <string.h>
 namespace f3m_005477e0 {
 extern void __cdecl FUN_00454890(unsigned int,unsigned int);
@@ -10996,6 +11112,7 @@ field50=_byteswap_ulong(field50);
 }   // namespace f3m_00541d20
 
 // @f3 0x00543b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataLeveledList::Load
 #include <stdlib.h>
 #pragma intrinsic(_byteswap_ulong)
 namespace f3m_00543b90 {
@@ -11304,6 +11421,7 @@ bool Owner163::FUN_0054a880()const{if(type==0x2b){if(!(static_cast<unsigned char
 }   // namespace f3m_0054a880
 
 // @f3 0x00559ba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::ClearData
 namespace f3m_00559ba0 {
 namespace Heap559b {struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
 struct Manager559b{bool FUN_008257f0();};namespace Global559b{extern Manager559b* DAT_01079ca4;}
@@ -11426,6 +11544,7 @@ void Owner559b::FUN_00559ba0(){if(!Global559b::DAT_01079ca4->FUN_008257f0()){ref
 }   // namespace f3m_00559ba0
 
 // @f3 0x00543ad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataLeveledList::Duplicate
 // 0x00543ad0 - BGSEntryPointFunctionDataLeveledList::Clone (vtable slot 2 of
 // vtable 0x00de13c0). Allocates a fresh 8-byte object from the game memory
 // manager, lets the inlined default constructor set the vtable and clear the
@@ -11467,6 +11586,7 @@ BGSEntryPointFunctionDataLeveledList::FUN_00543ad0()
 }
 
 // @f3 0x00541540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSound::Copy
 extern char DAT_00f46078, DAT_00f46060;
 namespace f3m_00541540 {
 namespace Copy1540 {
@@ -11478,6 +11598,7 @@ void Form::FUN_00541540(void* input) { Form* source=(Form*)__RTDynamicCast(input
 }   // namespace f3m_00541540
 
 // @f3 0x005538c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleManager::GetIdleDirName
 #include <string.h>
 namespace f3m_005538c0 {
 void __cdecl FUN_005538c0(const char* input,char* output){char path[260];output[0]=0;if(input && *input){strcpy_s(path,260,input);char* p=strstr(path,DAT_00db84a0);if(p){p[9]=0;strcpy_s(output,260,path);return;}p=strrchr(path,'\\');if(p){p[1]=0;strcpy_s(output,260,path);strcat_s(output,260,DAT_00db84a0);}}}
@@ -11491,6 +11612,7 @@ float Owner55F::FUN_0055f070(){float result;if(value>0.0f)result=value;else resu
 }   // namespace f3m_0055f070
 
 // @f3 0x0055c910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::Save
 #include <stdlib.h>
 namespace Save188{
 extern bool DAT_0106dd0e;
@@ -11523,6 +11645,7 @@ bool Owner54bd::FUN_0054bdf0(){int type=unk10;if(type==0xaa || (type>0xb2 && typ
 }   // namespace f3m_0054bdf0
 
 // @f3 0x00551040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESEyes::Copy
 namespace f3m_00551040 {
 class TESEyes : public TESForm {
 public:
@@ -11557,6 +11680,7 @@ void TESEyes::FUN_00551040(TESForm* source) {
 }   // namespace f3m_00551040
 
 // @f3 0x005460c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSQuestPerkEntry::Compare
 extern unsigned DAT_00f5aa14;extern unsigned DAT_00f5a9f8;
 namespace f3m_005460c0 {
 struct Owner5460c0 {int unk00;unsigned char unk04;unsigned char unk05;unsigned short unk06;unsigned unk08;unsigned char unk0C;unsigned char FUN_005460c0(Owner5460c0*);};
@@ -11565,6 +11689,7 @@ unsigned char Owner5460c0::FUN_005460c0(Owner5460c0* other){Owner5460c0* cast=(O
 }   // namespace f3m_005460c0
 
 // @f3 0x005463d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSAbilityPerkEntry::Load
 #include <intrin.h>
 namespace f3m_005463d0 {
 struct File5463 { unsigned unk000; unsigned unk004; unsigned unk008; unsigned unk00C; unsigned unk010; unsigned unk014; unsigned unk018; unsigned unk01C; unsigned unk020; unsigned unk024; unsigned unk028; unsigned unk02C; unsigned unk030; unsigned unk034; unsigned unk038; unsigned unk03C; unsigned unk040; unsigned unk044; unsigned unk048; unsigned unk04C; unsigned unk050; unsigned unk054; unsigned unk058; unsigned unk05C; unsigned unk060; unsigned unk064; unsigned unk068; unsigned unk06C; unsigned unk070; unsigned unk074; unsigned unk078; unsigned unk07C; unsigned unk080; unsigned unk084; unsigned unk088; unsigned unk08C; unsigned unk090; unsigned unk094; unsigned unk098; unsigned unk09C; unsigned unk0A0; unsigned unk0A4; unsigned unk0A8; unsigned unk0AC; unsigned unk0B0; unsigned unk0B4; unsigned unk0B8; unsigned unk0BC; unsigned unk0C0; unsigned unk0C4; unsigned unk0C8; unsigned unk0CC; unsigned unk0D0; unsigned unk0D4; unsigned unk0D8; unsigned unk0DC; unsigned unk0E0; unsigned unk0E4; unsigned unk0E8; unsigned unk0EC; unsigned unk0F0; unsigned unk0F4; unsigned unk0F8; unsigned unk0FC; unsigned unk100; unsigned unk104; unsigned unk108; unsigned unk10C; unsigned unk110; unsigned unk114; unsigned unk118; unsigned unk11C; unsigned unk120; unsigned unk124; unsigned unk128; unsigned unk12C; unsigned unk130; unsigned unk134; unsigned unk138; unsigned unk13C; unsigned unk140; unsigned unk144; unsigned unk148; unsigned unk14C; unsigned unk150; unsigned unk154; unsigned unk158; unsigned unk15C; unsigned unk160; unsigned unk164; unsigned unk168; unsigned unk16C; unsigned unk170; unsigned unk174; unsigned unk178; unsigned unk17C; unsigned unk180; unsigned unk184; unsigned unk188; unsigned unk18C; unsigned unk190; unsigned unk194; unsigned unk198; unsigned unk19C; unsigned unk1A0; unsigned unk1A4; unsigned unk1A8; unsigned unk1AC; unsigned unk1B0; unsigned unk1B4; unsigned unk1B8; unsigned unk1BC; unsigned unk1C0; unsigned unk1C4; unsigned unk1C8; unsigned unk1CC; unsigned unk1D0; unsigned unk1D4; unsigned unk1D8; unsigned unk1DC; unsigned unk1E0; unsigned unk1E4; unsigned unk1E8; unsigned unk1EC; unsigned unk1F0; unsigned unk1F4; unsigned unk1F8; unsigned unk1FC; unsigned unk200; unsigned unk204; unsigned unk208; unsigned unk20C; unsigned unk210; unsigned unk214; unsigned unk218; unsigned unk21C; unsigned unk220; unsigned unk224; unsigned unk228; unsigned unk22C; unsigned unk230; unsigned unk234; unsigned unk238; unsigned unk23C; unsigned unk240; unsigned unk244; unsigned unk248; unsigned unk24C; unsigned unk250; unsigned unk254; unsigned unk258; unsigned unk25C; unsigned unk260; unsigned unk264; unsigned unk268; unsigned unk26C; unsigned unk270; unsigned unk274; unsigned unk278; unsigned unk27C; unsigned unk280; unsigned unk284; unsigned unk288; unsigned unk28C; unsigned unk290; unsigned unk294; unsigned char unk298;bool swapped;unsigned FUN_004487d0();bool FUN_00447020();void FUN_00447d60(void*,unsigned);};struct Owner5463 {int unk00;int unk04;unsigned long value;bool FUN_005463d0(File5463*);};bool Owner5463::FUN_005463d0(File5463* file){unsigned tag=file->FUN_004487d0();while(tag){switch(tag){case 0x41544144:{if(file->unk25C!=4)return false;unsigned long data=0;file->FUN_00447d60(&data,0);if(file->swapped)data=_byteswap_ulong(data);value=data;break;}case 0x464b5250:return true;}if(!file->FUN_00447020())break;tag=file->FUN_004487d0();}return true;}
@@ -11578,6 +11703,7 @@ void __cdecl FUN_00543820(int a1,int a2,int a3,float**out,int a5){if(FUN_005435e
 }   // namespace f3m_00543820
 
 // @f3 0x005438e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataOneValue::Save
 namespace f3m_005438e0 {
 namespace match5438e0 {
 struct Flag {unsigned char value;};
@@ -11609,6 +11735,7 @@ float* __stdcall FUN_00559a00(float* dest, unsigned int count, const float* valu
 }   // namespace f3m_00559a00
 
 // @f3 0x00546230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSAbilityPerkEntry::InitItem
 namespace Resolve195{
 extern int DAT_00f46090,DAT_00f46078;extern const char DAT_00de1d30[],DAT_00de1ce8[];
 void* __cdecl FUN_00455190(unsigned int);void __cdecl FUN_00454a40(unsigned int*,void*);
@@ -11719,6 +11846,7 @@ unsigned char Owner4DD::FUN_0054ddc0(){unsigned char result=base;if(part.Bonus()
 }   // namespace f3m_0054ddc0
 
 // @f3 0x005563f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::InitHead
 namespace f3m_005563f0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 namespace N5563f0 {
@@ -11767,6 +11895,7 @@ void N5563f0::Actor::FUN_005563f0(void* arg1, void* arg2) {
 }   // namespace f3m_005563f0
 
 // @f3 0x0054a080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSVoiceType::Save
 namespace f3m_0054a080 {
 void __cdecl FUN_004548c0(unsigned,void*,unsigned);
 struct Owner54a080 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;unsigned char unk18;void FUN_004547d0();bool FUN_00454860();bool FUN_0054a080();};
@@ -11858,6 +11987,7 @@ void Owner55e1b0::FUN_0055e1b0(Target55e1b0* target,Node55e1b0* filter){if(!targ
 }   // namespace f3m_0055e1b0
 
 // @f3 0x0054e9f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::SaveGame
 #include <cstring>
 namespace f3m_0054e9f0 {
 struct File54E9 {unsigned char unk00;unsigned char unk01;unsigned char unk02;unsigned char unk03;unsigned char unk04;unsigned char unk05;unsigned char unk06;unsigned char unk07;unsigned char unk08;unsigned char unk09;unsigned char unk0A;unsigned char unk0B;unsigned char unk0C;unsigned char unk0D;unsigned char unk0E;unsigned char unk0F;unsigned char unk10;unsigned char unk11;unsigned char unk12;unsigned char unk13;unsigned char unk14;unsigned char unk15;unsigned char unk16;unsigned char unk17;unsigned char unk18;unsigned char unk19;unsigned char unk1A;void FUN_006e1830(void*,unsigned,int);__forceinline unsigned Flags(){unsigned flags;memcpy(&flags,&unk17,4);return flags;}};struct Owner54E9{unsigned char unk000;unsigned char unk001;unsigned char unk002;unsigned char unk003;unsigned char unk004;unsigned char unk005;unsigned char unk006;unsigned char unk007;unsigned char unk008;unsigned char unk009;unsigned char unk00A;unsigned char unk00B;unsigned char unk00C;unsigned char unk00D;unsigned char unk00E;unsigned char unk00F;unsigned char unk010;unsigned char unk011;unsigned char unk012;unsigned char unk013;unsigned char unk014;unsigned char unk015;unsigned char unk016;unsigned char unk017;unsigned char unk018;unsigned char unk019;unsigned char unk01A;unsigned char unk01B;unsigned char unk01C;unsigned char unk01D;unsigned char unk01E;unsigned char unk01F;unsigned char unk020;unsigned char unk021;unsigned char unk022;unsigned char unk023;unsigned char unk024;unsigned char unk025;unsigned char unk026;unsigned char unk027;unsigned char unk028;unsigned char unk029;unsigned char unk02A;unsigned char unk02B;unsigned char unk02C;unsigned char unk02D;unsigned char unk02E;unsigned char unk02F;unsigned char unk030;unsigned char unk031;unsigned char unk032;unsigned char unk033;unsigned char unk034;unsigned char unk035;unsigned char unk036;unsigned char unk037;unsigned char unk038;unsigned char unk039;unsigned char unk03A;unsigned char unk03B;unsigned char unk03C;unsigned char unk03D;unsigned char unk03E;unsigned char unk03F;unsigned char unk040;unsigned char unk041;unsigned char unk042;unsigned char unk043;unsigned char unk044;unsigned char unk045;unsigned char unk046;unsigned char unk047;unsigned char unk048;unsigned char unk049;unsigned char unk04A;unsigned char unk04B;unsigned char unk04C;unsigned char unk04D;unsigned char unk04E;unsigned char unk04F;unsigned char unk050;unsigned char unk051;unsigned char unk052;unsigned char unk053;unsigned char unk054;unsigned char unk055;unsigned char unk056;unsigned char unk057;unsigned char unk058;unsigned char unk059;unsigned char unk05A;unsigned char unk05B;unsigned char unk05C;unsigned char unk05D;unsigned char unk05E;unsigned char unk05F;unsigned char unk060;unsigned char unk061;unsigned char unk062;unsigned char unk063;unsigned char unk064;unsigned char unk065;unsigned char unk066;unsigned char unk067;unsigned char unk068;unsigned char unk069;unsigned char unk06A;unsigned char unk06B;unsigned char unk06C;unsigned char unk06D;unsigned char unk06E;unsigned char unk06F;unsigned char unk070;unsigned char unk071;unsigned char unk072;unsigned char unk073;unsigned char unk074;unsigned char unk075;unsigned char unk076;unsigned char unk077;unsigned char unk078;unsigned char unk079;unsigned char unk07A;unsigned char unk07B;unsigned char unk07C;unsigned char unk07D;unsigned char unk07E;unsigned char unk07F;unsigned char unk080;unsigned char unk081;unsigned char unk082;unsigned char unk083;unsigned char unk084;unsigned char unk085;unsigned char unk086;unsigned char unk087;unsigned char unk088;unsigned char unk089;unsigned char unk08A;unsigned char unk08B;unsigned char unk08C;unsigned char unk08D;unsigned char unk08E;unsigned char unk08F;unsigned char unk090;unsigned char unk091;unsigned char unk092;unsigned char unk093;unsigned char unk094;unsigned char unk095;unsigned char unk096;unsigned char unk097;unsigned char unk098;unsigned char unk099;unsigned char unk09A;unsigned char unk09B;unsigned char unk09C;unsigned char unk09D;unsigned char unk09E;unsigned char unk09F;unsigned char unk0A0;unsigned char unk0A1;unsigned char unk0A2;unsigned char unk0A3;unsigned char unk0A4;unsigned char unk0A5;unsigned char unk0A6;unsigned char unk0A7;unsigned char unk0A8;unsigned char unk0A9;unsigned char unk0AA;unsigned char unk0AB;unsigned char unk0AC;unsigned char unk0AD;unsigned char unk0AE;unsigned char unk0AF;unsigned char unk0B0;unsigned char unk0B1;unsigned char unk0B2;unsigned char unk0B3;unsigned char unk0B4;unsigned char unk0B5;unsigned char unk0B6;unsigned char unk0B7;unsigned char unk0B8;unsigned char unk0B9;unsigned char unk0BA;unsigned char unk0BB;unsigned char unk0BC;unsigned char unk0BD;unsigned char unk0BE;unsigned char unk0BF;unsigned char unk0C0;unsigned char unk0C1;unsigned char unk0C2;unsigned char unk0C3;unsigned char unk0C4;unsigned char unk0C5;unsigned char unk0C6;unsigned char unk0C7;unsigned char unk0C8;unsigned char unk0C9;unsigned char unk0CA;unsigned char unk0CB;unsigned char unk0CC;unsigned char unk0CD;unsigned char unk0CE;unsigned char unk0CF;unsigned char unk0D0;unsigned char unk0D1;unsigned char unk0D2;unsigned char unk0D3;unsigned char unk0D4;unsigned char unk0D5;unsigned char unk0D6;unsigned char unk0D7;unsigned char unk0D8;unsigned char unk0D9;unsigned char unk0DA;unsigned char unk0DB;unsigned char unk0DC;unsigned char unk0DD;unsigned char unk0DE;unsigned char unk0DF;unsigned char unk0E0;unsigned char unk0E1;unsigned char unk0E2;unsigned char unk0E3;unsigned char unk0E4;unsigned char unk0E5;unsigned char unk0E6;unsigned char unk0E7;unsigned char unk0E8;unsigned char unk0E9;unsigned char unk0EA;unsigned char unk0EB;unsigned char unk0EC;unsigned char unk0ED;unsigned char unk0EE;unsigned char unk0EF;unsigned char unk0F0;unsigned char unk0F1;unsigned char unk0F2;unsigned char unk0F3;unsigned char unk0F4;unsigned char unk0F5;unsigned char unk0F6;unsigned char unk0F7;unsigned char unk0F8;unsigned char unk0F9;unsigned char unk0FA;unsigned char unk0FB;unsigned char unk0FC;unsigned char unk0FD;unsigned char unk0FE;unsigned char unk0FF;unsigned char unk100;unsigned char unk101;unsigned char unk102;unsigned char unk103;unsigned char unk104;unsigned char unk105;unsigned char unk106;unsigned char unk107;unsigned char unk108;unsigned char unk109;unsigned char unk10A;unsigned char unk10B;unsigned char unk10C;unsigned char unk10D;unsigned char unk10E;unsigned char unk10F;unsigned char unk110;unsigned char unk111;unsigned char unk112;unsigned char unk113;unsigned char unk114;unsigned char unk115;unsigned char unk116;unsigned char unk117;unsigned char unk118;unsigned char unk119;unsigned char unk11A;unsigned char unk11B;unsigned char unk11C;unsigned char unk11D;unsigned char unk11E;unsigned char unk11F;unsigned char unk120;unsigned char unk121;unsigned char unk122;unsigned char unk123;unsigned char unk124;unsigned char unk125;unsigned char unk126;unsigned char unk127;unsigned char unk128;unsigned char unk129;unsigned char unk12A;unsigned char unk12B;unsigned char unk12C;unsigned char first,second,third;void FUN_0054b2c0(File54E9*);void FUN_0054e9f0(File54E9*);};void Owner54E9::FUN_0054e9f0(File54E9* file){FUN_0054b2c0(file);if((unsigned char)(file->Flags()>>9)&1){file->FUN_006e1830(&first,1,0);file->FUN_006e1830(&second,1,0);file->FUN_006e1830(&third,1,0);}}
@@ -11871,6 +12001,7 @@ void __cdecl FUN_00543860(void* a,void* b,void* c,float** value,void* e){if(FUN_
 }   // namespace f3m_00543860
 
 // @f3 0x0054a970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::UnClone3D
 namespace f3m_0054a970 {
 namespace Match54a9 {
 struct Member54a9 {void FUN_0044f750(unsigned,void*,int);};
@@ -11880,6 +12011,7 @@ void Owner54a9::FUN_0054a970(void* data){if(unk04==0x2a)unk30.FUN_0044f750(0x10,
 }   // namespace f3m_0054a970
 
 // @f3 0x00546190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSQuestPerkEntry::Load
 #include <stdlib.h>
 namespace f3m_00546190 {
 struct TESFile546190 {
@@ -11924,6 +12056,7 @@ bool Form546190::FUN_00546190(TESFile546190* file) {
 }   // namespace f3m_00546190
 
 // @f3 0x0054bd90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESAnimGroup::FillPriorityArray
 extern void* DAT_00f5c78c[8];
 namespace f3m_0054bd90 {
 struct ReaderBd90 {unsigned char FUN_0049caf0(void*,int);};
@@ -11948,6 +12081,7 @@ void Owner54a7::FUN_0054a790(){unsigned i=0;unsigned remaining=12;do{FUN_0054a50
 }   // namespace f3m_0054a790
 
 // @f3 0x00551460 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::LoadGame
 namespace f3m_00551460 {
 struct Component_551460
 {
@@ -11986,6 +12120,7 @@ void Owner_551460::FUN_00551460(unsigned int first, unsigned int second)
 }   // namespace f3m_00551460
 
 // @f3 0x00546ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointPerkEntry::ClearData
 namespace f3m_00546ec0 {
 struct VObj { virtual void Destroy(int flag); };
 extern void __cdecl FUN_005ae1d0(void* p);
@@ -12703,6 +12838,7 @@ void __cdecl FUN_0054bbf0(const char* path,unsigned* first,unsigned* second,bool
 }   // namespace f3m_0054bbf0
 
 // @f3 0x00546fa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPerk::Save
 namespace f3m_00546fa0 {
 struct SaveComponent18 {unsigned unk00,unk04,unk08;void FUN_00456390();};
 struct SaveComponent24 {unsigned unk00,unk04;void FUN_004537a0();};
@@ -12741,6 +12877,7 @@ void SaveOwner::FUN_00546fa0() {
 }   // namespace f3m_00546fa0
 
 // @f3 0x005452e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSNote::LoadGame
 #include <string.h>
 namespace f3m_005452e0 {
 namespace Match452 {
@@ -12751,6 +12888,7 @@ void Owner::FUN_005452e0(File* file){FUN_00454390(file);if(file->Flags()&0x80000
 }   // namespace f3m_005452e0
 
 // @f3 0x00545fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSQuestPerkEntry::InitItem
 namespace Match45F {
 struct File;struct Table {void* unk000;void* unk004;void* unk008;void* unk00c;void* unk010;void* unk014;void* unk018;void* unk01c;void* unk020;void* unk024;void* unk028;void* unk02c;void* unk030;void* unk034;void* unk038;void* unk03c;void* unk040;void* unk044;void* unk048;void* unk04c;void* unk050;void* unk054;void* unk058;void* unk05c;void* unk060;void* unk064;void* unk068;void* unk06c;void* unk070;void* unk074;void* unk078;void* unk07c;void* unk080;void* unk084;void* unk088;void* unk08c;void* unk090;void* unk094;void* unk098;void* unk09c;void* unk0a0;void* unk0a4;void* unk0a8;void* unk0ac;void* unk0b0;void* unk0b4;void* unk0b8;void* unk0bc;void* unk0c0;void* unk0c4;void* unk0c8;void* unk0cc;void* unk0d0;void* unk0d4;void* unk0d8;void* unk0dc;void* unk0e0;void* unk0e4;void* unk0e8;void* unk0ec;void* unk0f0;void* unk0f4;void* unk0f8;void* unk0fc;void* unk100;void* unk104;void* unk108;void* unk10c;void* unk110;void* unk114;void* unk118;void* unk11c;void* unk120;void* unk124;void* unk128;void* unk12c;const char* (__thiscall* Name)(File*);};struct File {Table* table;int unk04;int unk08;unsigned id;void* FUN_00455470(int);int FUN_00449cb0();};
 void __cdecl FUN_00454a40(unsigned*,void*);void* __cdecl FUN_00455190(unsigned);void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);void __cdecl FUN_00887da0(const char*,...);
@@ -12760,6 +12898,7 @@ void Owner::FUN_00545fc0(File* file){if(value){unsigned id=(unsigned)value;FUN_0
 }
 
 // @f3 0x00550330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::GetActorFloatValue
 namespace f3m_00550330 {
 namespace match550330 {
 struct Owner;struct Table {void* unk00;void* unk04;int (__thiscall* get)(Owner*,unsigned);};
@@ -12769,6 +12908,7 @@ float Owner::FUN_00550330(unsigned key){return (float)vtable->get(this,key);}
 }   // namespace f3m_00550330
 
 // @f3 0x0054dd50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::GetFormHealth
 #include <stddef.h>
 namespace f3m_0054dd50 {
 struct ScaledComponent {unsigned unk00;unsigned short value;bool Enabled();unsigned short Calculate();unsigned FUN_0054dd50();};
@@ -12820,6 +12960,7 @@ unsigned ScaledComponent::FUN_0054dd50() {return Calculate();}
 }   // namespace f3m_0054dd50
 
 // @f3 0x00542070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPart::QueueFiles
 #include <string.h>
 namespace f3m_00542070 {
 namespace Match5420 {
@@ -12927,6 +13068,7 @@ void* C0054deb0::FUN_0054deb0()
 }   // namespace f3m_0054deb0
 
 // @f3 0x0054d260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CLASS_DATA::Endian
 namespace f3m_0054d260 {
 // 0x0054d260: endian swap of one dword at 0x14 and of the 4-dword array at 0x00.
 struct Swapped04
@@ -12990,6 +13132,7 @@ void Fields_54d230::FUN_0054d230()
 }   // namespace f3m_0054d230
 
 // @f3 0x00542930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPartData::InitItem
 namespace f3m_00542930 {
 namespace f3m_00542930 { class BodyPartData; }
 
@@ -13038,6 +13181,7 @@ void f3m_00542930::BodyPartData::FUN_00542930()
 }   // namespace f3m_00542930
 
 // @f3 0x00555530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::SetActorValue
 namespace f3m_00555530 {
 // Stand-in for the class that owns 0x555530: a polymorphic object with a
 // vtable (slot 0x48 takes one flag word) and a 14-byte "part" table at 0x114.
@@ -13157,6 +13301,7 @@ void StandIn::FUN_00555530(int a, int b)
 }   // namespace f3m_00555530
 
 // @f3 0x00552570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESHair::~TESHair
 namespace f3m_00552570 {
 // 0x00552570  TESHair::~TESHair   (derived destructor, 4 polymorphic bases)
 
@@ -13229,6 +13374,7 @@ FUN_00552570::~FUN_00552570()
 }   // namespace f3m_00552570
 
 // @f3 0x0054d440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClass::Copy
 namespace f3m_0054d440 {
 class TESClass : public TESForm {
 public:
@@ -13354,6 +13500,7 @@ void __stdcall FUN_00548020(Elem00548020* elements, unsigned int count)
 }   // namespace f3m_00548020
 
 // @f3 0x0054da20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClass::~TESClass
 namespace f3m_0054da20 {
 struct Inner18 {
     void* p;
@@ -13427,6 +13574,7 @@ void f3m_00542a60::Owner::FUN_00542a60()
 }   // namespace f3m_00542a60
 
 // @f3 0x005446d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSHeadPart::Save
 namespace f3m_005446d0 {
 namespace f3m_005446d0 {
 
@@ -13598,6 +13746,7 @@ bool Owner54a8::FUN_0054a8a0(){if(unk04==0x2b){if(!Flag4()&&!Flag0())return fals
 }   // namespace f3m_0054a8a0
 
 // @f3 0x00542a20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPartData::GetBodyPart
 namespace f3m_00542a20 {
 struct Item542a{
 int unk00;
@@ -13814,6 +13963,7 @@ void FUN_00542160(Context* context,Node* node){
 }   // namespace f3m_00542160
 
 // @f3 0x00546480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSAbilityPerkEntry::RemovePerkEntry
 namespace f3m_00546480 {
 namespace Match5464 {
 struct Receiver5464;struct Table5464 {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;int unk0F4;int unk0F8;int unk0FC;int unk100;int unk104;int unk108;int unk10C;int unk110;int unk114;int unk118;int unk11C;int unk120;int unk124;int unk128;int unk12C;int unk130;int unk134;int unk138;int unk13C;int unk140;int unk144;int unk148;int unk14C;int unk150;int unk154;int unk158;int unk15C;int unk160;int unk164;int unk168;int unk16C;int unk170;int unk174;int unk178;int unk17C;int unk180;int unk184;int unk188;int unk18C;int unk190;int unk194;int unk198;int unk19C;int unk1A0;int unk1A4;int unk1A8;int unk1AC;int unk1B0;int unk1B4;int unk1B8;int unk1BC;int unk1C0;int unk1C4;int unk1C8;int unk1CC;int unk1D0;int unk1D4;int unk1D8;int unk1DC;int unk1E0;int unk1E4;int unk1E8;int unk1EC;int unk1F0;int unk1F4;int unk1F8;int unk1FC;int unk200;int unk204;int unk208;int unk20C;int unk210;int unk214;int unk218;int unk21C;int unk220;int unk224;int unk228;int unk22C;int unk230;int unk234;int unk238;int unk23C;int unk240;int unk244;int unk248;int unk24C;int unk250;int unk254;int unk258;int unk25C;int unk260;int unk264;int unk268;int unk26C;int unk270;int unk274;int unk278;int unk27C;int unk280;int unk284;int unk288;int unk28C;int unk290;int unk294;int unk298;int unk29C;int unk2A0;int unk2A4;int unk2A8;int unk2AC;int unk2B0;int unk2B4;int unk2B8;int unk2BC;int unk2C0;int unk2C4;int unk2C8;int unk2CC;int unk2D0;int unk2D4;int unk2D8;int unk2DC;int unk2E0;int unk2E4;int unk2E8;int unk2EC;int unk2F0;int unk2F4;int unk2F8;int unk2FC;int unk300;int unk304;int unk308;int unk30C;int unk310;int unk314;int unk318;int unk31C;int unk320;int unk324;int unk328;int unk32C;int unk330;int unk334;int unk338;int unk33C;int unk340;int unk344;int unk348;int unk34C;int unk350;int unk354;int unk358;int unk35C;int unk360;int unk364;int unk368;int unk36C;int unk370;int unk374;int unk378;int unk37C;int unk380;int unk384;int unk388;int unk38C;int unk390;int unk394;int unk398;int unk39C;int unk3A0;int unk3A4;int unk3A8;int unk3AC;int unk3B0;int unk3B4;int unk3B8;int unk3BC;int unk3C0;int unk3C4;int unk3C8;int unk3CC;int unk3D0;int unk3D4;int unk3D8;int unk3DC;void (__thiscall *unk3E0)(Receiver5464*,void*);};
@@ -13832,6 +13982,7 @@ void* __cdecl FUN_00554c90(Object* object){if(object)return object->FUN_00824a50
 }   // namespace f3m_00554c90
 
 // @f3 0x00542b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPartData::QueueFiles
 namespace f3m_00542b30 {
 namespace Match42B {
 struct Item;struct Table {void (__thiscall* Process)(Item*,void*,void*);};struct Item {Table* table;};
@@ -13841,6 +13992,7 @@ void Owner::FUN_00542b30(void* a,void* b){Item** p=entries;unsigned remaining=15
 }   // namespace f3m_00542b30
 
 // @f3 0x0054e880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::SetActorValue
 namespace match54e880 {
 struct Entry {
 int unk00;
@@ -14000,6 +14152,7 @@ void FUN_0054bcf0_owner::FUN_0054bcf0(const Position& value)
 }   // namespace f3m_0054bcf0
 
 // @f3 0x00543f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataActivateChoice::~BGSEntryPointFunctionDataActivateChoice
 namespace f3m_00543f40 {
 // Destructor of the class whose constructor is at 0x543ec0
 // (pack stand-in: f3m_00543ec0::FUN_00543ec0 : Base08 { int unk04; Sub08Member m_sub; unsigned short unk5c; }).
@@ -14034,6 +14187,7 @@ FUN_00543f40::~FUN_00543f40()
 }   // namespace f3m_00543f40
 
 // @f3 0x00546320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSAbilityPerkEntry::Compare
 namespace f3m_00546320 {
 
 class BGSPerkEntry
@@ -14076,6 +14230,7 @@ bool Owner::FUN_0055da00(ActionNode* matches,ContainerNode* allowed){ActionNode*
 }   // namespace f3m_0055da00
 
 // @f3 0x00546870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointPerkEntry::Save
 namespace f3m_00546870 {
 void __cdecl FUN_004548c0(unsigned, const void*, unsigned);
 void __cdecl FUN_004556a0(unsigned, unsigned char);
@@ -14125,6 +14280,7 @@ void DataSwap::FUN_00547d00() {
 }   // namespace f3m_00547d00
 
 // @f3 0x0054dd90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::GetFatigue
 namespace f3m_0054dd90 {
 struct QuantityObject { int unk00; unsigned int flags; unsigned short quantity; unsigned short FUN_0044f2e0(); bool scaled() { return (flags>>7)&1; } unsigned short FUN_0054dd90(); };
 unsigned short QuantityObject::FUN_0054dd90() { unsigned short n=quantity; if (scaled()) { unsigned int factor=FUN_0044f2e0(); if ((short)factor<1) factor=1; n=(unsigned short)(factor*n); } return n; }
@@ -14225,6 +14381,7 @@ FUN_0054a310* Owner::FUN_0054df50(){if(!state.Has()||!data){state.FUN_0044f750(0
 }   // namespace f3m_0054df50
 
 // @f3 0x0055ee30 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESQuestTarget::TESQuestTarget
 namespace f3m_0055ee30 {
 struct MemA55ee30 {
     int a, b;
@@ -14291,6 +14448,7 @@ void Data5414b0::FUN_005414b0()
 }   // namespace f3m_005414b0
 
 // @f3 0x005431b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPartData::~BGSBodyPartData
 namespace f3m_005431b0 {
 namespace f3_0301 {
 class FUN_00455a70
@@ -14345,6 +14503,7 @@ FUN_005431b0::~FUN_005431b0()
 }   // namespace f3m_005431b0
 
 // @f3 0x00541c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSound::TESSound
 namespace f3m_00541c70 {
 class TESSoundBase
 {
@@ -14437,6 +14596,7 @@ TESSound* TESSound::FUN_00541c70()
 }   // namespace f3m_00541c70
 
 // @f3 0x0054a180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSVoiceType::Copy
 namespace f3m_0054a180 {
 class BGSVoiceType : public TESForm {
 public:
@@ -14702,6 +14862,7 @@ bool Object::FUN_0054d490() {
 }   // namespace f3m_0054d490
 
 // @f3 0x0055c790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::CheckSaveGame
 namespace f3m_0055c790 {
 struct Owner55c790 {
     int unk00;
@@ -14744,6 +14905,7 @@ FUN_005413d0::FUN_005413d0() {
 }   // namespace f3m_005413d0
 
 // @f3 0x005554d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::GetActorValue
 namespace f3m_005554d0 {
 signed char FUN_5a2490(int mode, int a);
 
@@ -14861,6 +15023,7 @@ int C::FUN_005554d0(int a)
 }   // namespace f3m_005554d0
 
 // @f3 0x00552710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::Compare
 namespace f3m_00552710 {
 struct Anim552{int m0;int m4;bool FUN_005ade30(Anim552* other);};
 class TESIdleForm:public TESForm{
@@ -14941,6 +15104,7 @@ void Owner_54b900::FUN_0054b900(unsigned int newCount)
 }   // namespace f3m_0054b900
 
 // @f3 0x0055c7b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::InitializeData
 namespace f3m_0055c7b0 {
 extern "C" void _ReadWriteBarrier();
 struct Owner1499
@@ -15219,12 +15383,14 @@ bool __stdcall FUN_0054ad30(Arg54ad* obj)
 }   // namespace f3m_0054ad30
 
 // @f3 0x0055f580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::GetBodyModTextureFileName
 namespace f3m_0055f580 {
 struct File55F5 { int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;char name; }; struct Ref55F5 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; Ref55F5* parent; File55F5* FUN_004554b0(); }; extern char DAT_00de5c8c[]; extern int __cdecl FUN_00403230(char*,unsigned,const char*,const char*,unsigned); bool __stdcall FUN_0055f580(Ref55F5* reference,unsigned id,char* output){ if(reference->parent){ reference=reference->parent; do{ if(!reference->parent) break; reference=reference->parent; }while(reference); } File55F5* file=reference->FUN_004554b0(); if(!file)return false; FUN_00403230(output,260,DAT_00de5c8c,&file->name,id); return true; }
 
 }   // namespace f3m_0055f580
 
 // @f3 0x00550190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::TESActorBase
 extern void* DAT_00db3440[];
 extern void* DAT_00de35a8[];
 extern void* DAT_00de3984[];
@@ -15283,6 +15449,7 @@ FUN_00550190::FUN_00550190()
 }   // namespace f3m_00550190
 
 // @f3 0x005521e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::~TESFaction
 namespace f3m_005521e0 {
 namespace f3m_005521e0 {
 struct Inner18 {
@@ -15319,6 +15486,7 @@ FUN_005521e0::~FUN_005521e0()
 }   // namespace f3m_005521e0
 
 // @f3 0x0055c840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::InitItem
 extern unsigned char DAT_010722d4;
 namespace f3m_0055c840 {
 extern "C" void _ReadWriteBarrier(void);
@@ -15448,6 +15616,7 @@ void Cls_0055c840::FUN_0055c840()
 }   // namespace f3m_0055c840
 
 // @f3 0x00559a30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::Revert
 namespace f3m_00559a30 {
 namespace f3m_00559a30 {
 namespace QHeap { struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; }
@@ -15641,6 +15810,7 @@ void Q9a30::FUN_00559a30(QSrc9a30* src) {
 }   // namespace f3m_00559a30
 
 // @f3 0x005462e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSAbilityPerkEntry::Duplicate
 #include <new>
 namespace f3m_005462e0 {
 namespace f3m_005462e0 {
@@ -15728,6 +15898,7 @@ compared:
 }   // namespace f3m_00548800
 
 // @f3 0x00545e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSNote::BGSNote
 namespace f3m_00545e80 {
 namespace f3m_00545e80 {
 class FUN_004b2ce0 {
@@ -15787,6 +15958,7 @@ FUN_00545e80::FUN_00545e80() {
 }   // namespace f3m_00545e80
 
 // @f3 0x00552b10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::Copy
 extern char DAT_00f46078;
 extern char DAT_00f49cf4;
 namespace f3m_00552b10 {
@@ -15933,6 +16105,7 @@ Q5f_Obj* Q5f_Owner::FUN_0055f5e0(int key) {
 }   // namespace f3m_0055f5e0
 
 // @f3 0x0054dad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClass::TESClass
 namespace f3m_0054dad0 {
 
 // Stand-ins for the five polymorphic base subobjects of FUN_0054dad0, at
@@ -16462,6 +16635,7 @@ void Owner186::FUN_00547860(unsigned int mode){
 }
 
 // @f3 0x005574c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::SetSize
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace f3_0614 {
@@ -16558,6 +16732,7 @@ void ResizeArray::FUN_005574c0(unsigned int newSize)
 }
 
 // @f3 0x00543270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPartData::GenerateDefaultBodyPartData
 namespace BodyInit686 {
 struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -16701,6 +16876,7 @@ void FUN_00543270() {
 }
 
 // @f3 0x00549520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LookIK_DATA::Copy
 #include <string.h>
 extern f3m_00545320::MemoryHeap DAT_01090a78;
 namespace f3m_00549520 {
@@ -16837,6 +17013,7 @@ void LookIK_DATA::FUN_00549520(const LookIK_DATA& other) {
 }   // namespace f3m_00549520
 
 // @f3 0x00551600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::Save
 extern unsigned char DAT_0106dd0e;
 extern char DAT_00db3438[];
 namespace f3m_00551600 {
@@ -16916,6 +17093,7 @@ void Owner::FUN_00551600() {
 }   // namespace f3m_00551600
 
 // @f3 0x00552070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::Copy
 namespace f3m_00552070 {
 
 struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
@@ -16984,6 +17162,7 @@ void Owner552070::FUN_00552070(void* form) {
 }
 
 // @f3 0x00558520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::Copy
 namespace f3m_00558520 {
 namespace f3m_00558520 {
 
@@ -17087,6 +17266,7 @@ void Creature::FUN_00558520(Creature* other)
 }   // namespace f3m_00558520
 
 // @f3 0x0054b030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::GetSaveSize
 #include <string.h>
 
 namespace f3m_0054b030 {
@@ -17203,6 +17383,7 @@ unsigned short Owner54b030::FUN_0054b030(unsigned int flags)
 }
 
 // @f3 0x00541130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptRunManager::Run
 #include <string.h>
 
 namespace f3m_00541130 {
@@ -17307,6 +17488,7 @@ char ScriptRunner::FUN_00541130(void* a1, int a2, void* a3, int a4, int a5, int 
 }
 
 // @f3 0x005464c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointPerkEntry::CheckConditionFilters
 extern char str_00de1e08[],str_00de1db0[];
 namespace f3m_005464c0 {
 namespace task1123 {
@@ -17442,6 +17624,7 @@ return true;
 }   // namespace f3m_005464c0
 
 // @f3 0x00547240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointPerkEntry::~BGSEntryPointPerkEntry
 namespace f3m_00547240 {
 namespace task1178 {
 struct Base {virtual ~Base() {} };
@@ -18424,6 +18607,7 @@ FUN_0055e4d0::FUN_0055e4d0()
 }   // namespace f3m_0055e4d0
 
 // @f3 0x0055b750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::LoadFaceGen
 #include <vector>
 #include <stddef.h>
 namespace f3m_0055b750 {
@@ -19205,6 +19389,7 @@ Owner541b90::~Owner541b90() {vtable=&DAT_00de078c;secondaryVtable=&DAT_00de0774;
 }   // namespace f3m_00541b90
 
 // @f3 0x00543df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataActivateChoice::InitItem
 extern long DAT_0116d6bc;
 namespace f3m_00543df0 {
 void __cdecl FUN_00887da0(const char*,...);
@@ -19553,6 +19738,7 @@ void Container::FUN_0054a590(Item* item, unsigned int index)
 }   // namespace f3m_0054a590
 
 // @f3 0x00552490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESHair::Compare
 namespace f3m_00552490 {
 extern char DAT_00f49914[],DAT_00f46078[];
 void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
@@ -19587,6 +19773,7 @@ bool Obj552490::FUN_00552490(void* input) {
 }   // namespace f3m_00552490
 
 // @f3 0x00556050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::CreateBipedAnim
 extern __declspec(thread) unsigned int DAT_0117c298;
 extern const char DAT_00de4910[];
 namespace f3m_00556050 {
@@ -20020,6 +20207,7 @@ FUN_00557f60::~FUN_00557f60()
 }   // namespace f3m_00557f60
 
 // @f3 0x005472a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPerk::Copy
 namespace f3m_005472a0 {
 extern char DAT_00f497d8[];extern char DAT_00f46078[];
 extern void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
@@ -20072,6 +20260,7 @@ void Buffer8d60::FUN_00548d60() { table=&DAT_00de2158; if(data) { DAT_00de2160(d
 }   // namespace f3m_00548d60
 
 // @f3 0x005438a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataOneValue::Compare
 namespace f3m_005438a0 {
 extern unsigned DAT_00f5a944;extern unsigned DAT_00f5a8b8;
 void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
@@ -20080,6 +20269,7 @@ bool Owner5438a0::FUN_005438a0(void* other){Owner5438a0* cast=(Owner5438a0*)FUN_
 }   // namespace f3m_005438a0
 
 // @f3 0x00545210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSNote::Activate
 namespace f3m_00545210 {
 extern unsigned DAT_00f47ac4;extern unsigned DAT_00f47aa8;extern float DAT_00f5eeb4;
 void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
@@ -20195,6 +20385,7 @@ HeadPart::HeadPart(){formTable=&DAT_00de1574;nameTable=&DAT_00de1560;modelTable=
 }
 
 // @f3 0x00556210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::FixDisplayedHeadParts
 struct F3NameNode {
   int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
   int unk20, unk24, unk28, unk2c;
@@ -21144,6 +21335,7 @@ Owner54a270::~Owner54a270() { FUN_00c24b70(); }
 }
 
 // @f3 0x0055e560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuestStage::InitItem
 namespace f3m_0055e560 {
 extern char DAT_00f46078, DAT_00f49998, DAT_00de5518[], DAT_00de54d4[];
 extern int DAT_0116d6bc;
@@ -21255,6 +21447,7 @@ QState549::QState549() : unk00(0), unk30(0) {}
 }   // namespace f3m_00549240
 
 // @f3 0x0054a620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CreatureSounds::LoadCreatureSound
 #include <stddef.h>
 namespace f3m_0054a620 {
 struct TESSound:TESForm {};
@@ -21398,6 +21591,7 @@ bool CreatureSoundCollection::FUN_0054a620(TESFile* file, int type, TESCreature*
 }   // namespace f3m_0054a620
 
 // @f3 0x0054adf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::RemoveChange
 namespace match54adf0 {
 struct Owner54adf0;
 struct Manager54adf0 {bool FUN_0043be40(unsigned);};
@@ -21476,6 +21670,7 @@ BGSRagdoll::BGSRagdoll(){formType=0x63;FUN_005488c0();}
 }   // namespace f3m_00549f40
 
 // @f3 0x00543be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataLeveledList::InitItem
 namespace w543be0 {
 extern char DAT_00f4a644[],DAT_00f46078[],DAT_00de1428[],DAT_00de13e0[];
 struct Context {
@@ -21576,6 +21771,7 @@ void Owner::FUN_00543be0(Context* context) {
 }
 
 // @f3 0x005507d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::TESCreature
 extern void* DAT_00de3cfc[];
 extern void* DAT_00de3c8c[];
 extern void* DAT_00de3c78[];
@@ -21768,6 +21964,7 @@ Form::~Form()
 }   // namespace f3m_00550480
 
 // @f3 0x00546920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointPerkEntry::Load
 namespace worker546920 {
 using f3m_005463d0::File5463;
 struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
@@ -21866,6 +22063,7 @@ FUN_00557e10::FUN_00557e10(){context=DAT_01090a78.FUN_0086bcb0();a=0;b=0;c=0;}
 }   // namespace f3m_00557e10
 
 // @f3 0x00550600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::~TESCreature
 namespace f3m_00550600 {
 namespace task1635 {
 struct Bound { virtual void vfn_00()=0;
@@ -21982,6 +22180,7 @@ FUN_00550600::~FUN_00550600(){ClearData();}
 }   // namespace f3m_00550600
 
 // @f3 0x00557bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::InitWorn
 namespace task1653 {
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
 struct FUN_0047fd30 {void* unk00;int unk04;void* object;~FUN_0047fd30();static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}void* GetObject(){return object;}};
@@ -22026,6 +22225,7 @@ void Owner::FUN_00557bc0(void* ref,void* biped){
 }
 
 // @f3 0x00546660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointPerkEntry::Duplicate
 namespace f3m_00546660 {
 namespace Task1658 {
 struct Heap{void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -22199,6 +22399,7 @@ FUN_00549970_Obj::~FUN_00549970_Obj() {
 }   // namespace f3m_00549970
 
 // @f3 0x00542aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPartData::AddBodyPart
 namespace f3m_00542aa0 {
 namespace Task1735 {
 struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -22327,6 +22528,7 @@ return result;
 }   // namespace f3m_00554860
 
 // @f3 0x00554680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleManager::AddRootIdleArray
 namespace f3m_00554680 {
 namespace Task1762 {
 struct Heap{void*FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -22350,6 +22552,7 @@ FUN_00551af0::~FUN_00551af0() { part.FUN_0045bd00(); }
 }   // namespace f3m_00551af0
 
 // @f3 0x005535e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::CreateDuplicateForm
 namespace f3m_005535e0 {
 struct Slot7CloneProcess
 {
@@ -22434,6 +22637,7 @@ Slot7IdleForm* Slot7IdleForm::FUN_005535e0(void* arg, Slot7CloneProcess* process
 }   // namespace f3m_005535e0
 
 // @f3 0x00542f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPartData::ShowChildLimbs
 extern int DAT_0108f4d4;
 namespace f3m_00542f90 {
 struct SceneTypeView { const char* name;SceneTypeView* base; };
@@ -22680,6 +22884,7 @@ bool __cdecl FUN_00541a00(char* path)
 }
 
 // @f3 0x005459d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSNote::Copy
 namespace f3m_005459d0 {
 namespace f3m_005459d0 {
 
@@ -22898,6 +23103,7 @@ void FUN_005519a0()
 }   // namespace f3m_005519a0
 
 // @f3 0x0054ecd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::Load
 #include <stdlib.h>
 #include <string.h>
 extern "C" void* __cdecl _alloca(unsigned int);
@@ -23539,6 +23745,7 @@ Eyes::Eyes(){type=0x0b;eyeFlags=0;}
 }   // namespace f3m_00551230
 
 // @f3 0x00552ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::TESIdleForm
 namespace f3m_00552ed0 {
 namespace f3m_00552ed0 {
 struct Base0 {
@@ -23750,6 +23957,7 @@ void Radius::FUN_00547c50() {
 }
 
 // @f3 0x005552e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::GetVoiceType
 namespace f3m_005552e0 {
 struct Form5552 {
     int FUN_0054a930();
@@ -24635,6 +24843,7 @@ void* NameLookupMap::FUN_00553b60(unsigned int formId)
 }   // namespace f3m_00553b60
 
 // @f3 0x0054a210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSVoiceType::BGSVoiceType
 namespace f3m_0054a210 {
 class FUN_00456190 {
 public:
@@ -24728,6 +24937,7 @@ NPC::NPC(){
 }   // namespace f3m_0055a180
 
 // @f3 0x00553710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::InitParents
 namespace f3m_00553710 {
 struct QStr
 {
@@ -24906,6 +25116,7 @@ bool QIdle::FUN_00553710()
 }
 
 // @f3 0x00543420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPoint::HandleEntryPoint
 #include <stdarg.h>
 namespace f3m_00543420 {
 struct EntryPointInfo { const char* name; unsigned char numArgs; int unk08; unsigned char kind; };
@@ -24973,6 +25184,7 @@ void __cdecl FUN_00543420(int id, Actor* actor, ...)
 }
 
 // @f3 0x00548b10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSRagdoll::ClearData
 namespace f3m_00548b10 {
 struct Allocator { void FUN_0086ba60(void*); };
 extern Allocator DAT_01090a78;
@@ -25038,6 +25250,7 @@ BodyPart::~BodyPart(){model.Clear();other.Clear();}
 }   // namespace f3m_005427e0
 
 // @f3 0x005533f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::~TESIdleForm
 #include <intrin.h>
 namespace f3m_005533f0 {
 class TESForm {public:virtual void Slot00();};
@@ -25830,6 +26043,7 @@ void Owner::FUN_0054f680(TESObjectREFR* ref,int unused,bool a3,bool a4)
 }
 
 // @f3 0x00552fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::InitItem
 namespace f3m_00552fd0 {
 struct Heap { void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -25962,6 +26176,7 @@ void TESIdleForm::FUN_00552fd0()
 }
 
 // @f3 0x005531d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::FixNextIdles
 namespace f3m_005531d0 {
 namespace f3m_005531d0 {
 struct Heap { void FUN_0086ba60(void*); };
@@ -26059,6 +26274,7 @@ void TESIdleForm::FUN_005531d0(IdleList_005531d0* list)
 }   // namespace f3m_005531d0
 
 // @f3 0x005488c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSRagdoll::InitializeData
 namespace f3m_005488c0 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -26148,6 +26364,7 @@ void Obj::FUN_005488c0() {
 }
 
 // @f3 0x005496b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GrabIK_DATA::Copy
 namespace f3m_005496b0 {
 namespace f3m_005496b0 {
 
@@ -26269,6 +26486,7 @@ void GrabIK_DATA::FUN_005496b0(const GrabIK_DATA& other) {
 }   // namespace f3m_005496b0
 
 // @f3 0x0055e690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuestStage::SetDone
 namespace f3m_0055e690 {
 struct MemoryHeap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
 extern MemoryHeap DAT_01090a78;
@@ -26347,6 +26565,7 @@ void Stage::FUN_0055e690(bool force)
 }
 
 // @f3 0x005517c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::Compare
 #include <string.h>
 namespace f3m_005517c0 {
 namespace f3m_005517c0 {
@@ -26435,6 +26654,7 @@ bool TESFaction::FUN_005517c0(TESForm* other)
 }   // namespace f3m_005517c0
 
 // @f3 0x0054eb10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::Save
 namespace f3m_0054eb10 {
 namespace f3m_0054eb10 {
 struct Form0c { int unk00; int unk04; int unk08; int unk0C; };
@@ -26602,6 +26822,7 @@ void Obj::FUN_0054eb10() {
 }   // namespace f3m_0054eb10
 
 // @f3 0x005559d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::Compare
 #include <string.h>
 namespace f3m_005559d0 {
 struct Sub30 {
@@ -26696,6 +26917,7 @@ bool TESNPC::FUN_005559d0(TESForm* form)
 }
 
 // @f3 0x00558db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::SaveGame
 #include <string.h>
 namespace f3m_00558db0 {
 void FUN_00c01e8b();
@@ -26872,6 +27094,7 @@ void Owner::FUN_00558db0(File* file) {
 }   // namespace f3m_00558db0
 
 // @f3 0x0054e3b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::Copy
 extern "C" void* __cdecl __RTDynamicCast(void*,long,void*,void*,int);
 extern char DAT_00f46078;
 extern char DAT_00f46b08;
@@ -27104,6 +27327,7 @@ void Creature::FUN_0054e3b0(void* source) {
 }
 
 // @f3 0x005579a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::CopyHeadData
 void FUN_0058e170(void*, void*, int, int);
 namespace f3m_005579a0 {
 struct Heap { void* FUN_0086b930(unsigned int size); };
@@ -27273,6 +27497,7 @@ void Owner::FUN_005579a0(Owner* other) {
 }
 
 // @f3 0x0055d4a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::SaveGame
 namespace f3m_0055d4a0 {
 namespace f3m_0055d4a0 {
 struct Stream {
@@ -27368,6 +27593,7 @@ void Obj::FUN_0055d4a0(Stream* stream) {
 }   // namespace f3m_0055d4a0
 
 // @f3 0x00559e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::~TESNPC
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 void __cdecl FUN_0089e890(void*);
 namespace f3m_00559e50 {
@@ -27518,6 +27744,7 @@ FUN_00559e50::~FUN_00559e50() {
 }
 
 // @f3 0x005400f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptRunner::GetNextLine
 namespace f3m_005400f0 {
 class TESObjectREFR : public TESForm { };
 namespace f3m_005400f0 {
@@ -27575,6 +27802,7 @@ bool ScriptRunner::FUN_005400f0(Script* script, int* kind, unsigned int* offset,
 }   // namespace f3m_005400f0
 
 // @f3 0x00554150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): IDLE_ANIM_ROOT::AddRootFilenameList
 extern char DAT_00de4810[];
 extern char DAT_00de4800[];
 extern char DAT_00de47f4[];
@@ -27664,6 +27892,7 @@ void Owner::FUN_00554150(Node* list) {
 }
 
 // @f3 0x00549370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FootIK_DATA::Copy
 namespace f3m_00549370 {
 namespace f3m_00549370 {
 
@@ -27973,6 +28202,7 @@ TESIdleForm* TESIdleForm::FUN_00552b80(int a1, int a2, f3m_00552b80::Node* list)
 }   // namespace f3m_00552b80
 
 // @f3 0x00542b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPartData::Load
 namespace f3m_00542b80 {
 extern "C" void* __cdecl _alloca(unsigned);
 namespace body1925 {
@@ -28071,6 +28301,7 @@ done:
 }   // namespace f3m_00542b80
 
 // @f3 0x0055f0f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::InitItem
 namespace task2004 {
 struct Race; struct SpellList {void FUN_0045b4b0(Race*);}; struct Reaction {void FUN_00459ea0(Race*);};
 void FUN_00454a40(unsigned*,void*); void* FUN_00455190(unsigned); void* FUN_00c0050a(void*,long,void*,void*,int); void FUN_00887da0(const char*,...);
@@ -28505,6 +28736,7 @@ void Race::FUN_0055f0f0() {
 }
 
 // @f3 0x00551d60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::Load
 extern "C" void* __cdecl _alloca(unsigned int);
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 namespace f3m_00551d60 {
@@ -28933,6 +29165,7 @@ FUN_00549a00::~FUN_00549a00() {
 }   // namespace f3m_00549a00
 
 // @f3 0x0054be10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESAnimGroup::TESAnimGroup
 namespace AnimGroup2167 {
 extern void* DAT_00db7764[];
 extern void* DAT_00de3014[];
@@ -28978,6 +29211,7 @@ FUN_0054be10::FUN_0054be10(int value)
 }
 
 // @f3 0x00551cc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::TESFaction
 namespace f3m_00551cc0 {
 namespace factioncc0 {extern void* DAT_00db3440[];extern void* DAT_00de4194[];extern void* DAT_00de417c[];extern void* DAT_00de4168[];
 struct Form {void** table;unsigned char type;unsigned char unk05;unsigned short unk06;int unk08;int unk0c;int unk10;int unk14;void FUN_00456190();Form(){FUN_00456190();}~Form();};
@@ -28995,6 +29229,7 @@ FUN_00551cc0::FUN_00551cc0(){Form::table=DAT_00de4194;Name::table=DAT_00de417c;R
 }   // namespace f3m_00551cc0
 
 // @f3 0x0054b3a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::LoadGame
 namespace Task2053 {
 void* __cdecl memset(void*, int, unsigned int);
 void __cdecl FUN_00887da0(const char*, ...);
@@ -29334,6 +29569,7 @@ void ActorBaseLoad::FUN_0054b3a0(unsigned int aiFlags, unsigned int a2)
 }
 
 // @f3 0x00555db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::InitDefaultWorn
 class TESBipedModelForm {public:virtual void vf0();bool FUN_00451f80(int,bool,void*);static TESBipedModelForm* FUN_00451da0(TESBoundObject*);};
 namespace T2065 {
 struct ThreadData {
@@ -29942,6 +30178,7 @@ Inner* Cls::FUN_005471b0(unsigned char a) {
 }   // namespace f3m_005471b0
 
 // @f3 0x0054d4d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClass::SaveGame
 #include <string.h>
 namespace f3m_0054d4d0 {
 namespace FormRead2219 {
@@ -30001,6 +30238,7 @@ void __stdcall FUN_00548070(Entry* current,unsigned count) {
 }   // namespace f3m_00548070
 
 // @f3 0x0055f490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::GetBodyModTextureName
 #include <stdio.h>
 namespace f3m_0055f490 {
 
@@ -30177,6 +30415,7 @@ void Owner55F490::FUN_0055f490(Ref55F5* reference, char* output)
 }   // namespace f3m_0055f490
 
 // @f3 0x005514b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESFaction::SaveGame
 namespace f3m_005514b0 {
 struct Buffer5514b0 {
     void FUN_006e1830(void* data, int size, int flags);
@@ -30341,6 +30580,7 @@ Base* __cdecl FUN_00546e00(int type) {
 }
 
 // @f3 0x0055f840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::InitializeData
 #include <string.h>
 
 void FUN_0058e100(void*);
@@ -30445,6 +30685,7 @@ Owner* Owner::FUN_0055f840() {
 }
 
 // @f3 0x0054ae70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::GetDesirability
 namespace f3m_0054ae70 {
 class TESAmmo:public TESForm {};
 class TESObjectWEAP:public TESForm {};
@@ -30502,6 +30743,7 @@ float Owner::FUN_0054ae70(TESForm* form){
 }   // namespace f3m_0054ae70
 
 // @f3 0x0054b150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::SaveGame
 extern "C" unsigned int __cdecl strlen(const char*);
 namespace n54b150 {
 struct Named {
@@ -30579,6 +30821,7 @@ void n54b150::Form::FUN_0054b150(unsigned int flags)
 }
 
 // @f3 0x00557780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::InitItem
 class TESClass : public TESForm {};
 
 namespace N557780 {
@@ -30673,6 +30916,7 @@ void N557780::NPC::FUN_00557780()
 }
 
 // @f3 0x00544a10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSHeadPart::~BGSHeadPart
 namespace f3m_00544a10 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -30756,6 +31000,7 @@ FUN_00557e80::~FUN_00557e80() { Clear(); }
 }   // namespace f3m_00557e80
 
 // @f3 0x00551190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESEyes::~TESEyes
 namespace f3m_00551190 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -30810,6 +31055,7 @@ FUN_00551190::~FUN_00551190() {
 }
 
 // @f3 0x005556c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESNPC::SetRace
 namespace f3m_005556c0 {
 struct Owner5556;
 typedef void (__thiscall *Flag5556)(Owner5556*,unsigned);
@@ -30822,6 +31068,7 @@ void Owner5556::FUN_005556c0(Value5556* replacement,Final5556* finalizer){Value5
 }   // namespace f3m_005556c0
 
 // @f3 0x0055e240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::TESQuest
 namespace F3QuestInit {
 struct FUN_00455a70;
 struct FormTable {
@@ -31025,6 +31272,7 @@ void Map::FUN_005543b0() {
 }
 
 // @f3 0x0055cc00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::GetSaveSize
 #include <string.h>
 extern unsigned char DAT_01079d20;
 extern const char DAT_00db4360[], DAT_00de5298[];
@@ -31765,6 +32013,7 @@ done:
 }
 
 // @f3 0x0055d690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::LoadGame
 #include <string.h>
 
 namespace f3m_0055d690 {
@@ -32017,6 +32266,7 @@ void Owner::FUN_0055cac0()
 }
 
 // @f3 0x005422c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPart::ShowLimb
 struct RttiNode { int unk00; RttiNode* parent; };
 extern RttiNode g_rttiNode;
 
@@ -32058,6 +32308,7 @@ void FUN_005422c0(int index, XObj* obj)
 }
 
 // @f3 0x00548150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FootIK_DATA::Compare
 #include <string.h>
 namespace f3m_00548150 {
 namespace n548150 {
@@ -32147,6 +32398,7 @@ void __cdecl FUN_00543700(int a, int b, int c, float** destination, NumericRange
 }   // namespace f3m_00543700
 
 // @f3 0x0054a9d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::GetActorValue
 namespace f3m_0054a9d0 {
 namespace w54a9d0 {
 struct Stats { bool FUN_004516d0(int index); };
@@ -32254,6 +32506,7 @@ FUN_00549310::FUN_00549310() : enabled(0)
 }   // namespace f3m_00549310
 
 // @f3 0x00547010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPerk::Compare
 namespace f3m_00547010 {
 // 0x00547010 - BGSPerk::FUN_00547010: true when the perk differs from the other form.
 
@@ -32362,6 +32615,7 @@ unsigned char BGSPerk::FUN_00547010(TESForm* form)
 }   // namespace f3m_00547010
 
 // @f3 0x0055cfa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::LoadGame
 namespace quest55cfa0 {
 struct Form {
     virtual void d();
@@ -32812,6 +33066,7 @@ void Owner::FUN_00547a40(Context* context)
 }
 
 // @f3 0x00547f10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSRagdoll::InitItem
 class TESActorBase : public TESForm {};
 namespace f3m_00547f10 {
 struct File;
@@ -32999,6 +33254,7 @@ bool Script::FUN_0055ead0(File* file)
 }
 
 // @f3 0x0055cd10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::SaveGame
 namespace f3m_0055cd10 {
 struct SaveFormInfo10 {
     unsigned int formID;
@@ -33241,6 +33497,7 @@ void TESQuest10::FUN_0055cd10(unsigned int flags)
 }
 
 // @f3 0x0055bc40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::Load
 #include <string.h>
 #include <malloc.h>
 #include <stdlib.h>
@@ -33995,6 +34252,7 @@ bool NpcRecord::FUN_0055bc40(NpcFile* file)
 }
 
 // @f3 0x00556810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::Activate
 #include <stdio.h>
 
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
@@ -35337,6 +35595,7 @@ bool TESNPC::FUN_00556810(TESObjectREFR* apTargetRef, TESObjectREFR* apActivator
 }  // namespace f3m_00556810
 
 // @f3 0x00555360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::Clone3D
 namespace n555360 {
 struct Node;
 struct Actor;
@@ -35627,6 +35886,7 @@ n555360::Node* Owner555360::FUN_00555360(n555360::Actor* actor)
 }
 
 // @f3 0x00541e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPart::InitItem
 namespace f3m_00541e80 {
 
 namespace f3m_00542930 {
@@ -35722,6 +35982,7 @@ void BGSBodyPart::FUN_00541e80(f3m_00542930::BodyPartData* owner)
 }   // namespace f3m_00541e80
 
 // @f3 0x00550950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::CopyFromTemplateForm
 namespace f3m_00550950 {
 struct Creature550950;
 
@@ -36337,6 +36598,7 @@ void ActorData550950::FUN_00550950(Creature550950* selectedForm)
 }   // namespace f3m_00550950
 
 // @f3 0x00546ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPerk::BuildDescriptionString
 extern int FUN_00f6375c, FUN_00f63744, FUN_00f63750;
 extern const char DAT_00de1ef0[], DAT_00de1ee8[], DAT_00de1ee4[], DAT_00de1ed8[];
 namespace f3m_00546ca0 {
@@ -36437,6 +36699,7 @@ void OwnerX::FUN_00546ca0(char* p, unsigned n)
 }   // namespace f3m_00546ca0
 
 // @f3 0x0055f640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::GetBodyTextureFileName
 #include <string.h>
 
 namespace f3m_0055f640 {
@@ -37360,6 +37623,7 @@ void AnimationEventOwner::FUN_0054bfa0(EventActor* actor,float start,float end,E
 }
 
 // @f3 0x00542e10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPartData::HideChildLimbs
 namespace f3m_00542e10 {
 namespace w542e10 {
 struct SceneTypeView { const char* name;SceneTypeView* base; };
@@ -37615,6 +37879,7 @@ void Owner::FUN_00547920(Arg* arg)
 }   // namespace f3m_00547920
 
 // @f3 0x00546c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPerk::IsPerkAttainable
 namespace f3m_00546c20 {
 struct EntryCondition {
     int unk00, unk04;
@@ -37657,6 +37922,7 @@ bool ConditionOwner::FUN_00546c20(TESObjectREFR* target)
 }   // namespace f3m_00546c20
 
 // @f3 0x0055e110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::SetFormEditorID
 #include <string.h>
 namespace f3m_0055e110 {
 
@@ -37698,6 +37964,7 @@ bool PathOwner::FUN_0055e110(const char* volatile text)
 }   // namespace f3m_0055e110
 
 // @f3 0x0054a0b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSVoiceType::Load
 namespace f3m_0054a0b0 {
 extern "C" void* __cdecl _alloca(unsigned int);
 struct FUN_0054a0b0_Object {
@@ -37972,6 +38239,7 @@ bool FUN_0054a0b0_Object::FUN_0054a0b0(void* value) {
 }   // namespace f3m_0054a0b0
 
 // @f3 0x00544dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSIdleMarker::Load
 #include <string.h>
 #include <intrin.h>
 
@@ -38501,6 +38769,7 @@ void Actor::FUN_00555c70(int part,Pointer& output) {
 }
 
 // @f3 0x00558180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::Save
 namespace f3m_00558180 {
 
 // ---------------------------------------------------------------------------
@@ -38882,6 +39151,7 @@ void MyThis::FUN_00558180()
 }   // namespace f3m_00558180
 
 // @f3 0x0055fb00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::Compare
 #include <string.h>
 namespace f3m_0055fb00 {
 struct RaceComponent {
@@ -39009,6 +39279,7 @@ int __stdcall FUN_005544e0(void* pA, void* pB)
 }   // namespace f3m_005544e0
 
 // @f3 0x0054d930 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESClass::LoadGame
 namespace f3m_0054d930 {
 
 void* __cdecl FUN_00c00610(void* dst, int val, unsigned int size);
@@ -39287,6 +39558,7 @@ void Object::FUN_0054ded0(Item* replacement){if(state.owns()){if(replacement){It
 }   // namespace f3m_0054ded0
 
 // @f3 0x00544300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataActivateChoice::Duplicate
 namespace f3m_00544300 {
 namespace f3m_544300 {
 struct Pool {
@@ -39329,6 +39601,7 @@ Object544300* Object544300::FUN_00544300()
 }   // namespace f3m_00544300
 
 // @f3 0x00543960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataTwoValue::Duplicate
 namespace f3m_00543960 {
 namespace f3m_543960 {
 struct Pool {
@@ -39392,6 +39665,7 @@ FUN_005413f0::FUN_005413f0(const FUN_005413f0& other) : unk00(0), value08(0.0), 
 }   // namespace f3m_005413f0
 
 // @f3 0x00540060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptRunner::SetErrorMessage
 #include <stdio.h>
 #include <stdarg.h>
 namespace f3m_00540060 {
@@ -39403,6 +39677,7 @@ void FUN_00540060(Object* object,State* state,const char* format,...){char buffe
 }   // namespace f3m_00540060
 
 // @f3 0x005416f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESSound::Load
 namespace f3m_005416f0 {
 extern "C" void* __cdecl _alloca(unsigned int);
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
@@ -39836,6 +40111,7 @@ void Idle::FUN_00552d40()
 using namespace NS552d40;
 
 // @f3 0x00550380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBase::ModActorValue
 namespace f3m_00550380 {
 namespace Small473 {
 struct Resolver {virtual void slot00();virtual void slot04();virtual int value(int key);};
@@ -39850,6 +40126,7 @@ void Owner::FUN_00550380(int key,int add){
 }   // namespace f3m_00550380
 
 // @f3 0x0054d550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClass::InitializeData
 namespace f3m_0054d550 {
 // Model v6 of FUN_0054D550 (64 bytes) - claim clm_b9e77ac404204f0eae50 ✓ Status going in: my fifth pass reached EQUAL EXTENTS with only TWO differing lines ✗✓ and both were the same single question - WHERE this compiler pushes EDI ✗ This pass changes nothing
 // except scoping that walking pointer so its live range starts after that clearing block, which is what their prologue shows ✓ 
@@ -39904,6 +40181,7 @@ void Holder54d::FUN_0054d550() {
 }   // namespace f3m_0054d550
 
 // @f3 0x0055fa30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::ClearData
 namespace f3m_0055fa30 {
 namespace c3_0055fa30 {
 
@@ -40004,6 +40282,7 @@ void Owner::FUN_0055fa30()
 }   // namespace f3m_0055fa30
 
 // @f3 0x00552920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::Save
 extern unsigned char DAT_0106dd0e;
 namespace f3m_00552920 {
 namespace c4_00552920 {
@@ -40107,6 +40386,7 @@ void Form::FUN_00552920()
 }   // namespace f3m_00552920
 
 // @f3 0x005480e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSSimpleArray<unsigned short,1024>::_MoveItems
 namespace f3m_005480e0 {
 namespace ns_5480e0 {
 void* __cdecl FUN_00c01530(void* dst, const void* src, unsigned int count);
@@ -40130,6 +40410,7 @@ void __stdcall FUN_005480e0(unsigned short* dst, unsigned short* src, unsigned i
 }   // namespace f3m_005480e0
 
 // @f3 0x0054b6b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESAnimGroup::~TESAnimGroup
 extern void* DAT_00db7764[],*DAT_00de3014[];extern long DAT_0108ed80;
 namespace f3m_0054b6b0 {
 namespace Small535 {
@@ -40144,6 +40425,7 @@ FUN_0054b6b0::~FUN_0054b6b0(){DAT_01090a78.FUN_0086ba60(first);first=0;DAT_01090
 }   // namespace f3m_0054b6b0
 
 // @f3 0x00550110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::CheckEmbeddedWeaponNodes
 namespace f3m_00550110 {
 namespace Small540 {
 struct Record {unsigned unk00;unsigned char kind,unk05,unk06,unk07;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6c;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7c;unsigned unk80;unsigned unk84;unsigned unk88;unsigned unk8c;unsigned unk90;unsigned unk94;unsigned unk98;unsigned unk9c;unsigned unka0;unsigned unka4;unsigned unka8;unsigned unkac;unsigned unkb0;unsigned unkb4;unsigned unkb8;unsigned unkbc;unsigned unkc0;unsigned unkc4;unsigned unkc8;unsigned unkcc;unsigned unkd0;unsigned unkd4;unsigned unkd8;unsigned unkdc;unsigned unke0;unsigned unke4;unsigned unke8;unsigned unkec;unsigned unkf0;unsigned unkf4;unsigned unkf8;unsigned unkfc; unsigned flags;void* FUN_004bcc80();};
@@ -40389,6 +40671,7 @@ void __cdecl FUN_00543790(Owner* owner, int arg3, int arg4, float** values, Valu
 }   // namespace f3m_00543790
 
 // @f3 0x00544980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSHeadPart::Copy
 namespace f3m_00544980 {
 extern "C" void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
 struct Heap { void* FUN_0086b930(unsigned int); };
@@ -40445,6 +40728,7 @@ void Form::FUN_00544980(TESForm* source) {
 }
 
 // @f3 0x0054f590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::GetAttackDamage
 #include <stddef.h>
 
 extern float DAT_00f5c7f8;
@@ -40594,6 +40878,7 @@ unsigned short AttackDamageForm::FUN_0054f590()
 }
 
 // @f3 0x0055d930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::Revert
 namespace c3_0055d930 {
 
 struct Heap
@@ -40718,6 +41003,7 @@ void __fastcall FUN_0055d930(Owner* self, int, Input* input)
 }
 
 // @f3 0x0054e5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::Compare
 #include <string.h>
 namespace f3m_0054e5b0 {
 extern void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
@@ -40988,6 +41274,7 @@ bool Record::FUN_0054e5b0(void* input) {
 }
 
 // @f3 0x0055d410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::Revert
 namespace f3m_0055d410 {
 struct Heap { void FUN_0086ba60(void* memory); };
 extern Heap DAT_01090a78;
@@ -41055,6 +41342,7 @@ void TESQuest::FUN_0055d410(unsigned int flags)
 }
 
 // @f3 0x00557fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::InitializeData
 #include <string.h>
 namespace f3m_00557fd0 {
 void __cdecl FUN_00c01e8b();
@@ -41206,6 +41494,7 @@ int NPC_5550f0::FUN_005550f0(bool useBase)
 }   // namespace f3m_005550f0
 
 // @f3 0x0054d590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESClass::Load
 extern const char DAT_00de3398[];
 namespace f3m_0054d590 {
 extern "C" void* __cdecl _alloca(unsigned int);
@@ -41608,6 +41897,7 @@ void __cdecl FUN_0055dff0(f3m_0055dff0::TList<f3m_0055dff0::X*>* out, f3m_0055df
 }   // namespace f3m_0055dff0
 
 // @f3 0x00547410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPerk::Load
 namespace f3m_00547410 {
 extern "C" void* __cdecl _alloca(unsigned);
 
@@ -41971,6 +42261,7 @@ void __cdecl FUN_005539d0(int value)
 }
 
 // @f3 0x0055dbc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuest::Load
 #include <malloc.h>
 #include <stdlib.h>
 namespace f3m_0055dbc0 {
@@ -43010,6 +43301,7 @@ bool ScriptRunner::FUN_00540f60(Script* script, TESObjectREFR* reference, Script
 }
 
 // @f3 0x00540c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptRunner::Run
 // 0x00540c50: ScriptRunner::Run (New Vegas counterpart 0x005e0d20), with its same-file callees defined first:
 // FUN_00540270 copied from the project's matched unit_d092fc3444a4.cpp (declarations and body), FUN_005400f0 from the
 // matched f3m_005400f0 in this unit (retyped to the merged class's reference parameters).
@@ -43746,6 +44038,7 @@ short S_0054b770::FUN_0054b770()
 }   // namespace f3m_0054b770
 
 // @f3 0x0054bef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESAnimGroup::GetType
 namespace f3m_0054bef0 {
 struct S_0054bef0 {
     char pad[16];
@@ -43884,6 +44177,7 @@ unsigned int __fastcall Obj::FUN_0054d800(char* s2)
 }   // namespace f3m_0054d800
 
 // @f3 0x00543fd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunction::AddLeveledListToTargetFunction
 extern "C" void* __cdecl FUN_00c0050a(void*, long, void*, void*, int);
 // 0x00543fd0: perk entry point function that fills a temporary container from a leveled list and gives each
 // playable item to the target actor, with a fresh scripted extra list per item when the item has a script.
@@ -44190,6 +44484,7 @@ void __cdecl FUN_00543fd0(void* owner, int functionType, int argumentCount, void
 }
 
 // @f3 0x00544400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionDataActivateChoice::Load
 namespace f52_00544400 {
 extern "C" void* __cdecl _alloca(unsigned int);
 void* __cdecl FUN_00c00610(void*, int, unsigned);
@@ -44499,6 +44794,7 @@ bool ScriptChoice::FUN_00544400(ChunkFile* file)
 }
 
 // @f3 0x00555870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTexturingProperty::SetBaseMapFilterMode
 namespace f3m_00555870 {
 struct Heap55870 { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
 extern Heap55870 DAT_01090a78;
@@ -44549,6 +44845,7 @@ int Host55870::FUN_00555870(unsigned char arg)
 }
 
 // @f3 0x0055a790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::CopyFromTemplateForm
 #include <string.h>
 
 namespace f3m_0055a790 {
@@ -44918,6 +45215,7 @@ void TESActorBaseData::FUN_0055a790(TESForm* pSource)
 }
 
 // @f3 0x00558640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::LinearFaceGenHeadLoad
 struct GeometryInfo { unsigned int unk000; unsigned int unk004; unsigned int unk008; unsigned int unk00c; unsigned int unk010; unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int GetBoneCount() const { return unk044; }};
 
 struct HeadObject;
@@ -45492,6 +45790,7 @@ void HeadObject::FUN_00558640(HeadObject* owner, InputRef* input) {
 }
 
 // @f3 0x0054d850 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESClass::SaveGame
 extern "C" unsigned int __cdecl strlen(const char*);
 
 struct Writer { void FUN_006db460(const void* data, unsigned int length); };
@@ -45527,6 +45826,7 @@ void Owner_54d850::FUN_0054d850()
 }
 
 // @f3 0x0055ac50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::FixNPCNormals
 extern bool DAT_01073a50,DAT_01072410;extern const void* DAT_00f5cc3c[];extern char DAT_00dbfb90,DAT_00de4f84;extern unsigned DAT_0108f45c;extern float DAT_00dbe1e0;
 namespace f3m_0055ac50 {
 namespace task2172 {
@@ -45939,6 +46239,7 @@ void UpdateOwner::FUN_0055ac50(UpdateObject* object)
 }   // namespace f3m_0055ac50
 
 // @f3 0x005564a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::AttachHead
 namespace f3m_005564a0 {
 struct Matrix { float m[9]; };
 struct Vec { float x,y,z; };
@@ -46772,6 +47073,7 @@ void NbOwner::FUN_005564a0(ActorLocal* actor,NbCollection* collection,Node* firs
 }
 
 // @f3 0x0054f830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCreature::Activate
 #include <stdio.h>
 extern "C" void* __cdecl __RTDynamicCast(void*,long,void*,void*,int);
 namespace n54f830 {
@@ -48122,6 +48424,7 @@ bool TESCreature::FUN_0054f830(TESObjectREFR* apTargetRef, TESObjectREFR* apActi
 }
 
 // @f3 0x0054c5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESAnimGroup::LoadAnimGroup
 namespace anim54c5c0 {
 
 int __cdecl FUN_00c009eb(const char* a, const char* b);                          // _stricmp
@@ -48676,6 +48979,7 @@ TESAnimGroup* FUN_0054c5c0(Sequence* sequence, const char* modelPath)
 }
 
 // @f3 0x0055b110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::LoadGame
 #include <vector>
 #include <string.h>
 
@@ -49097,6 +49401,7 @@ void TESNPCLoad::FUN_0055b110(LoadFormBuffer* pBuffer)
 }
 
 // @f3 0x005423d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSBodyPart::Load
 #pragma intrinsic(_alloca)
 namespace f3m_005423d0 {
 extern "C" void* __cdecl _alloca(unsigned int uiSize);
@@ -49448,6 +49753,7 @@ bool BPBodyPart::FUN_005423d0(BPFile* file)
 }   // namespace f3m_005423d0
 
 // @f3 0x00545660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSNote::Load
 namespace f3m_00545660 {
 extern "C" void* __cdecl _alloca(unsigned int size);
 struct TESFile {
@@ -49862,6 +50168,7 @@ bool Obj::FUN_00545660(TESFile* file)
 }   // namespace f3m_00545660
 
 // @f3 0x00552790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESIdleForm::Load
 extern "C" void _ReadWriteBarrier(void);
 
 
@@ -50192,6 +50499,7 @@ bool SelfX::FUN_00552790(FileX* f)
 }
 
 // @f3 0x0055ffc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::SetFormEditorID
 #include <string.h>
 namespace f3m_0055ffc0 {
 extern "C" void* __cdecl _alloca(size_t);
@@ -50531,6 +50839,7 @@ bool FUN_0055ffc0_Obj::FUN_0055ffc0(const char* text)
 }   // namespace f3m_0055ffc0
 
 // @f3 0x00554dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::InitValues
 struct ByteValues541 {
     unsigned char FUN_004516d0(int);
     void FUN_004516e0(int, int, int);
@@ -50630,6 +50939,7 @@ void N557780::NPC::FUN_00554dc0(bool extra)
 }
 
 // @f3 0x005454e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSNote::Compare
 // w471  0x005454e0  (372 B)  FUN_005454e0 -- BGSNote-style form comparison.
 // Reconstructed from the target's own code; the RTTI cast is spelled with the unit's
 // own operand symbols (extern char DAT_...) the way the pack's matched sibling 0x00541590 does.
@@ -50774,6 +51084,7 @@ bool BGSNote::FUN_005454e0(TESForm* form)
 }
 
 // @f3 0x0055e990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESQuestStageItem::GetLogEntry
 extern "C" void* __cdecl _alloca(unsigned int);
 namespace f3m_0055e990 {
 
@@ -50866,6 +51177,7 @@ const char* StageItem::FUN_0055e990(Form* quest)
 }
 
 // @f3 0x00545380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSNote::Save
 extern const char FUN_00db3438[];
 namespace f3m_00545380 {
 void __cdecl FUN_004556a0(unsigned int, unsigned char);
@@ -50995,6 +51307,7 @@ void NoteSave545380::FUN_00545380()
 }   // namespace f3m_00545380
 
 // @f3 0x00559110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESNPC::SwapEyes
 #include <string.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
@@ -51307,6 +51620,7 @@ void TESNPC::FUN_00559110(TESEyes* apSwapToEyes)
 }
 
 // @f3 0x00545f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSPerkEntry::~BGSPerkEntry
 namespace f3m_00545f70 {
 namespace fn_00545f70 {
 struct FUN_00545f70 {
@@ -51318,6 +51632,7 @@ FUN_00545f70::~FUN_00545f70() {
 }   // namespace f3m_00545f70
 
 // @f3 0x00545f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSNote::`scalar deleting destructor'
 extern void* g_heap_00545f50;
 namespace f3m_00545f50 {
 namespace fn_00545f50 {

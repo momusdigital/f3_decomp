@@ -77,6 +77,7 @@ class __declspec(align(16)) S00da0780_Object
 };
 
 // @f3 0x00a068c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): getVtablehkpSerializedAgentNnEntry
 extern int DAT_00e81ac0;
 
 struct Quad_00da0780

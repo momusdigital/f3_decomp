@@ -6992,6 +6992,7 @@ class hkObjDC8C : public hkRefObjDC8C
 
 // Calls the hkObjDC8C destructor and, when the low bit of flags is set, frees the object via operator delete, then returns this.
 // @f3 0x0097e300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTransformShape::`scalar deleting destructor'
 extern int DAT_0126908c;
 extern int _DAT_0102e388;
 extern int vtable_hkBaseDC8C;
@@ -7550,6 +7551,7 @@ class OwnerDC9E
 
 // Looks up an existing entry for key, allocates a slot, links the new entry to the old one, and stores the slot index in m_kFormatEntries.
 // @f3 0x00a480b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkSerializeMultiMap<void *,void *>::insert
 struct OwnerStub_00a2a180
 {
     int FUN_00a2a180();
@@ -7747,6 +7749,7 @@ struct DCAAOwner
 };
 // If key is non-null, removes a matching entry; if GetIteratorKey returns non-null, inserts the object under that key.
 // @f3 0x00a480f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkPackfileObjectUpdateTracker::objectPointedBy
 struct DCAAObjectF3
 {
     void* m_pKey;
@@ -7996,6 +7999,7 @@ class ClassADA0
 
 // Searches the class hierarchy for a member by name and returns its computed index, or -1 if not found.
 // @f3 0x006f8e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDataClassDict::getMemberIndexByName
 struct Node_006f8e30 { int unk00, unk04, unk08, unk0c, unk10, unk14; Node_006f8e30* parent; };
 struct Holder_006f8e30 {
     virtual void h000();

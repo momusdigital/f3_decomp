@@ -31,6 +31,7 @@ struct FUN_00c2a370_shell : NiPSysGrowFadeModifier
 };
 // Calls FUN_00c31750, then deletes this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c2a370
+// Proposed name (inferred, high confidence): NiD3DShaderProgram::`scalar deleting destructor'
 FUN_00c2a370_shell* FUN_00c2a370_shell::FUN_00c2a370(unsigned int flags)
 {
     FUN_00c31750();

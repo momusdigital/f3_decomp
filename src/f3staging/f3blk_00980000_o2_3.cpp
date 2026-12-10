@@ -135,6 +135,7 @@ void RefHandleObj::FUN_0098b7d0()
 }   // namespace f3m_0098b7d0
 
 // @f3 0x00998850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgentNnMachine_AllocateEntry
 extern unsigned long DAT_010f3170;
 namespace f3m_00998850 {
 namespace n998850 {
@@ -225,6 +226,7 @@ void caller_of_FUN_009988c0() { FUN_009988c0(g_state_9988c0); }
 }   // namespace f3m_009988c0
 
 // @f3 0x00987cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleConstraintContactMgr::`scalar deleting destructor'
 namespace f3m_00987cb0 {
 // FUN_00987cb0 = Havok 5.5.0 hkpSimpleConstraintContactMgr::`scalar deleting destructor' (hkpDynamics.lib, hkpSimpleConstraintContactMgr.obj;
 // ??_GhkpSimpleConstraintContactMgr@@UAEPAXI@Z). The stock release object is byte-identical to the game.

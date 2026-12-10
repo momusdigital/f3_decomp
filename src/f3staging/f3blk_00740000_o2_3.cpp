@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0074bd90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LowProcess::GetCurrentDestinationRadius
 extern int* DAT_00f6ee80[];
 namespace f3m_0074bd90 {
 namespace task1801 {
@@ -199,6 +200,7 @@ float Actor::FUN_0074bd90(int arg) {
 }   // namespace f3m_0074bd90
 
 // @f3 0x00750eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LowProcess::Update
 namespace f3m_00750eb0 {
 
 namespace task1891 {

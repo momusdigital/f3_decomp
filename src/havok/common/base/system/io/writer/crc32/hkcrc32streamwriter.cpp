@@ -53,6 +53,7 @@ struct FUN_00db7870_cls
 };
 
 // @fnv 0x00db7870
+// Proposed name (inferred, high confidence): hkCrc32StreamWriter::hkCrc32StreamWriter
 FUN_00db7870_cls::FUN_00db7870_cls(unsigned int value)
 {
     m_w06 = 1;

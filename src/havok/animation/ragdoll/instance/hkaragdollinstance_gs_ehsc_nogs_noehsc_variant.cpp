@@ -462,6 +462,7 @@ static __declspec(noinline) void FUN_00ce0ff0(SubObj* object, Pose32* pose)
 }
 
 // @f3 0x00960bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaPoseMatchingUtility::addCandidatePose
 #include <math.h>
 
 struct AxisVec

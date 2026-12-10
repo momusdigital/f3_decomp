@@ -4,6 +4,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00a256c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpJobQueueUtils::finishIntegrateJob
 namespace f3m_00a256c0 {
 // FUN_00a256c0 = Havok 5.5.0 hkpJobQueueUtils::finishDynamicsJob (hkpDynamics.lib, hkpDynamicsJobQueueUtils.obj;
 // source file per the object's records: Source\Physics\Dynamics\World\Simulation\Multithreaded\hkpDynamicsJobQueueUtils.cpp,

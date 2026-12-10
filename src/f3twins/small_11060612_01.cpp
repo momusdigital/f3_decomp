@@ -248,6 +248,7 @@ void C_0089c170::f()
 
 struct S_008c8f30 { char pad[64]; int v; char __thiscall FUN_008d0e40(const S_008c8f30*); char __thiscall FUN_008c8f30(const S_008c8f30*); };
 
+// Proposed name (inferred, high confidence): NiFloatsExtraDataController::IsEqual
 char S_008c8f30::FUN_008c8f30(const S_008c8f30* o)
 {
     if (!FUN_008d0e40(o)) return false;
@@ -514,6 +515,7 @@ __declspec(noinline) void FUN_009ef270()
 char __stdcall FUN_00abbc20(int);
 struct S_00ab4b80 { char __thiscall FUN_00ab4b80(int); };
 
+// Proposed name (inferred, high confidence): BSPSysMultiTargetEmitterCtlr::RegisterStreamables
 char S_00ab4b80::FUN_00ab4b80(int a)
 {
     return FUN_00abbc20(a) != 0;
@@ -523,6 +525,7 @@ char S_00ab4b80::FUN_00ab4b80(int a)
 
 struct S_00abf8f0 { char pad[88]; float v; char __thiscall FUN_00ac6280(const S_00abf8f0*); char __thiscall FUN_00abf8f0(const S_00abf8f0*); };
 
+// Proposed name (inferred, high confidence): NiPSysSphereEmitter::IsEqual
 char S_00abf8f0::FUN_00abf8f0(const S_00abf8f0* o)
 {
     if (!FUN_00ac6280(o)) return 0;
@@ -586,6 +589,7 @@ extern const char DAT_00e15bc4;
 extern S_00430ff0 DAT_0107b5f4;
 void __cdecl FUN_00d97870(void);
 
+// Proposed name (inferred, high confidence): `dynamic initializer for 'fHealthBarFadeOutSpeed''
 void FUN_00cf7e60()
 {
     DAT_0107b5f4.FUN_00430ff0(&DAT_00e15bc4, 1.0f);

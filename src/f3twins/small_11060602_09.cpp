@@ -34,6 +34,7 @@ extern G_00afc410* DAT_01174a00;
 extern V4_00afc410 DAT_01170080;
 
 struct S_00afc410 { char pad[0xf0]; float f0, f4, f8, fc; };
+// Proposed name (inferred, high confidence): ShadowLightShader::SetupGeometryConstants_LODTexParams
 void __stdcall FUN_00afc410(S_00afc410* p)
 {
     if (DAT_01174a00->v) {

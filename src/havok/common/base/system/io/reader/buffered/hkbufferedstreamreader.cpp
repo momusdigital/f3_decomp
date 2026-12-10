@@ -225,6 +225,7 @@ struct FUN_00d2bbd0_cls
     FUN_00d2bbd0_cls* Init(int p);
 };
 // @f3 0x009af360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBufferedStreamReader::Buffer::Buffer
 extern int DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 struct TlsMemory

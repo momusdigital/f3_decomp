@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006d3530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadInitialData::LoadInitialDataStruct
 namespace f3m_006d3530 {
 
 

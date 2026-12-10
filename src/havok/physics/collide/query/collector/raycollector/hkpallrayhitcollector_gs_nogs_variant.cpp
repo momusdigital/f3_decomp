@@ -71,6 +71,7 @@ template <typename T> static __forceinline void swap(T& a, T& b)
 }
 
 // @f3 0x008f7140 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkAlgorithm::quickSortRecursive<hkpWorldRayCastOutput,hkAlgorithm::less<hkpWorldRayCastOutput> >
 static __forceinline void copyItem(Item& d, const Item& s)
 {
     float* df = (float*)&d;

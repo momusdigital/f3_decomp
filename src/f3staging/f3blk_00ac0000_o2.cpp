@@ -160,6 +160,7 @@ void NiPSysAirFieldModifier::FUN_00ad0800(ViewerStrings* strings)
 }   // namespace f3m_00ad0800
 
 // @f3 0x00adec60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TallGrassShaderProperty::GetRenderPasses
 #include <intrin.h>
 extern volatile unsigned int DAT_01179af4;
 extern unsigned char DAT_0116f43c, DAT_0116f217, DAT_0116f20e;
@@ -622,6 +623,7 @@ void NiPSysModifierShell::FUN_00ac60d0(ViewerStrings* strings)
 }   // namespace f3m_00ac60d0
 
 // @f3 0x00adbe10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderManager::RenderDebugTexture
 #include <intrin.h>
 extern "C" const unsigned int _tls_index;
 struct State23 {
@@ -816,6 +818,7 @@ void __cdecl FUN_00adbe10() {
 }
 
 // @f3 0x00ad2d80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFadeNode::OnVisible
 #include <math.h>
 namespace task1413 {
 struct FadePt3
@@ -1598,6 +1601,7 @@ void BaseViewer::FUN_00ad25c0(ViewerStrings* strings)
 }   // namespace f3m_00ad25c0
 
 // @f3 0x00ad24e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPSysModifierBoolCtlr::SynchronizePoseInterpolator
 struct GlobalObjectO2_00a7b610 { };
 extern GlobalObjectO2_00a7b610 g_012007a0;
 
@@ -1753,6 +1757,7 @@ void FUN_00ade640_Obj::FUN_00ade640()
 }   // namespace f3m_00ade640
 
 // @f3 0x00ad2700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPSysModifierFloatCtlr::SynchronizePoseInterpolator
 namespace f3m_00ad2700 {
 struct NiRTTI
 {
@@ -2228,6 +2233,7 @@ void __stdcall FUN_00ac77a0(ViewerStrings* strings)
 }
 
 // @f3 0x00ad0e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiMeshPSysData::NiMeshPSysData
 namespace f3m_00ad0e30 {
 struct FUN_00ac46e0 {
  virtual ~FUN_00ac46e0();
@@ -2295,6 +2301,7 @@ unsigned int __cdecl FUN_00ada500() {
 }   // namespace f3m_00ada500
 
 // @f3 0x00ac91f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPSysPlanarCollider::Collide
 #include <math.h>
 extern const double DAT_00e8da28;
 extern float DAT_00e8da20;

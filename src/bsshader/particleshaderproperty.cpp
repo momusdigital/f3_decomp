@@ -194,6 +194,7 @@ struct FUN_00ba7f70 : FUN_00ba8e50
 };
 // Initialises particle system fields to defaults, clears kArray, allocates pParticles for the shader's particle count and zeroes it.
 // @f3 0x00b2a1f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ParticleShaderProperty::ParticleShaderProperty
 FUN_00ba7f70::FUN_00ba7f70() : kArray(10, 10)
 {
     spRetainedObject = 0;

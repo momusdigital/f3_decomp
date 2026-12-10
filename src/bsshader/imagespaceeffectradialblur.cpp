@@ -17,6 +17,7 @@ struct FUN_00b5a700_shell
 
 // Calls FUN_00b5a110, then deallocates this via g_memoryManager if flag has bit 1 set, and returns this.
 // @fnv 0x00b5a700
+// Proposed name (inferred, high confidence): EnchantmentItem::`scalar deleting destructor'
 void* FUN_00b5a700_shell::FUN_00b5a700(int flag)
 {
     FUN_00b5a110();
@@ -296,6 +297,7 @@ struct FUN_00b5a590 : ImageSpaceEffect
 };
 
 // @fnv 0x00b5a590
+// Proposed name (inferred, medium confidence): ImageSpaceEffectDepthRadialBlur::ImageSpaceEffectDepthRadialBlur
 FUN_00b5a590::FUN_00b5a590()
 {
     m_effectTextures.SetSize(4);

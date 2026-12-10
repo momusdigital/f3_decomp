@@ -9842,6 +9842,7 @@ struct ShaderManagerLayout093 {
 struct ShaderManagerRelease093 { void FUN_00e8ceb0(); };
 
 // @f3 0x00885e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDX9VertexBufferManager::~NiDX9VertexBufferManager
 extern const char DAT_00e2a170, DAT_00e2a114, DAT_00e2a0f4, DAT_00db7764;
 namespace f3m_00885e80 {
 extern volatile long DAT_0108ed80;

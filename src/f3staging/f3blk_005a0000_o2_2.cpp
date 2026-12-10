@@ -272,6 +272,7 @@ void Owner160::FUN_005a22f0(){if(!InterlockedDecrement(&references)&&this){FUN_0
 }   // namespace f3m_005a22f0
 
 // @f3 0x005aff50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTempEffectDebris::BSTempEffectDebris
 #include <windows.h>
 namespace f3m_005aff50 {
 
@@ -319,6 +320,7 @@ FUN_005aff50::FUN_005aff50(unsigned int a, float b, unsigned int c, unsigned int
 }   // namespace f3m_005aff50
 
 // @f3 0x005a6550 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESPackage::GetPackageRadiusActorToRefTarget
 namespace f3m_005a6550 {
 namespace q162 {
 struct P3 { float x,y,z; };
@@ -620,6 +622,7 @@ float Owner::FUN_005a6550(Ref* obj, int unused)
 
 
 // @f3 0x005a11e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTreeNode::MakeHavokLeaves
 #include <windows.h>
 extern unsigned char DAT_01073d7c;
 extern const float DAT_00f65f18;
@@ -961,6 +964,7 @@ void Obj5ae7e0::FUN_005ae7e0(int a0)
 }   // namespace f3m_005ae7e0
 
 // @f3 0x005a2490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorValue::ToArrayIndex
 namespace f3m_005a2490 {
 namespace f3m_005a2490 {
 char __cdecl FUN_005a2490(int type, int value)

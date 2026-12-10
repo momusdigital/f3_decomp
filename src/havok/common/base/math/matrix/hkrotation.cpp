@@ -71,6 +71,7 @@ class FUN_00cb2ff0 : public FUN_00cb2ff0_base
 
 // Calls unk08 on this object, then decrements the global counter DAT_012683c0.
 // @fnv 0x00cb2ff0
+// Proposed name (inferred, high confidence): bhkTriSampledHeightFieldBvTreeShape::~bhkTriSampledHeightFieldBvTreeShape
 FUN_00cb2ff0::~FUN_00cb2ff0()
 {
     this->unk08();

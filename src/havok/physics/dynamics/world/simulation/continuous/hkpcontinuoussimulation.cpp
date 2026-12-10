@@ -87,6 +87,7 @@ struct S_00d0c6d0_ByteArray {
 
 // Scans entries from *idx onward and swaps each entry whose two pair bodies both map to byte 0x10 in table to the front, advancing *idx.
 // @f3 0x0098d420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkLs_toiActivateConstraintsLinkingActivatedEntities
 struct FUN_00d0c6d0_Body {
     int unk0;
     int unk4;
@@ -514,6 +515,7 @@ struct FUN_00d0bd30_p {
 
 // Scans arr for the index whose fabs value times scale exceeds a threshold derived from p and tbl, returning that index or -1.
 // @f3 0x0098ce40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkLs_areVelocitiesOk
 int __cdecl FUN_00d0bd30(float scale, FUN_00d0bd30_p* pParams, float* pafValues, int aiCount, char** ppTable)
 {
     FUN_00d0bd30_q* q = pParams->m_00;
@@ -627,6 +629,7 @@ public:
 // slot (the table keeps its order otherwise).
 // Scans the entry array backwards and removes every entry whose m_key14 equals q->m_08, compacting the array by moving the last entry into each removed slot.
 // @f3 0x0098c7e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpContinuousSimulation::removeCollisionInformationForAgent
 struct ScopeEntryOps4 {
     void FUN_00990390(ScopeEntry* last);
 };
@@ -1786,6 +1789,7 @@ struct FUN_00d0daa0_cls {
 void __cdecl FUN_00cfedd0(ThingX* apX, ThingP* apP, ThingS* apS, int aiValue);
 
 // @f3 0x0098dd40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpContinuousSimulation::processAgentCollideContinuous
 struct FUN_010f3400_obj {
     virtual void v00();
     virtual void v04();
@@ -3037,6 +3041,7 @@ struct ThisFull {
 union StepArg { Param* step; volatile unsigned int tick; };
 // Calls vcall8 on queued elements, stores the step parameters in the context, then loops items calling FUN_00d0d3f0, then FUN_00d0d8b0 and FUN_00d01650.
 // @f3 0x0098f980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpContinuousSimulation::collideInternal
 struct CurrentCtx; struct CurrentElem70;
 struct CurrentThisFull {
     int m_00; int m_04; int m_08;
@@ -3707,6 +3712,7 @@ struct __declspec(align(16)) S00d0c9c0_Ctx {
 
 // Iterates apEntries, builds a context struct, configures apP table offsets, calls FUN_00cfedd0, and invokes v18 on the object when m_pData changed.
 // @f3 0x0098de10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpContinuousSimulation::processAgentNnEntries
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
@@ -4597,6 +4603,7 @@ __forceinline void Se4b0_visit(Se4b0_Body* body, Se4b0_Constraint* c, int level,
 }
 
 // @f3 0x0098e780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkLs_toiActivateEntitiesAndCheckConstraints
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 void FUN_0098c240(void);
@@ -4889,6 +4896,7 @@ struct S_00d0e9c0 {
 
 // Repeatedly picks the earliest queued TOI event, removes it, dispatches via vfn17 or FUN_00d0e210, and returns 0 when none is left or 3 when DAT_01269200 is 1.
 // @f3 0x0098c340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpContinuousSimulation::handleAllToisTill
 struct S_00d0e9c0_Actor {
     char m_unk00[0xc0];
     unsigned int m_uiUniqueId;
@@ -5376,6 +5384,7 @@ static __forceinline void Trace(unsigned char* event, unsigned char* category=0)
     }
 }
 // @f3 0x0098df40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpContinuousSimulation::collideEntitiesBroadPhaseContinuous
 // FUN_00d0d3f0 (0x0098df40): Havok 5.5.0 hkpContinuousSimulation::collideEntitiesBroadPhaseContinuous (hkpInternal):
 // runs the broad phase for a set of entities of one island: gathers their expanded integer AABBs (recomputing an
 // invalid one), updates them in the 3-axis sweep broad phase under its lock, removes duplicate pairs, waits for the
@@ -7246,6 +7255,7 @@ static __forceinline void WriteClock(const char* name) {
     }
 }
 // @f3 0x0098dae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpContinuousSimulation::collideIslandNarrowPhaseContinuous
 namespace Task2273 {
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d2e4[],DAT_00e32798[];
@@ -7774,6 +7784,7 @@ __declspec(noinline) __declspec(nothrow) BoolFlag CollectMatchingEntries(Resourc
 
 
 // @f3 0x0098ec70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkLs_localizedSolveToi
 // Fallout 3 copy of Havok 5.5.0 hkLs_localizedSolveToi (hkpContinuousSimulation.cpp), written on the SDK headers;
 // the same-file callees whose bodies the original file showed the compiler are defined above it (SDK records).
 namespace hk550 {

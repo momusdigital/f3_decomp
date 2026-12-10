@@ -1060,6 +1060,7 @@ template <typename T> static __forceinline T hkMax2(T a, T b)
 
 // Iteratively reduces the active plane set by testing velocity against planes and resolving intersections until a stable result is written to the ray-cast output.
 // @f3 0x009a5680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSimplexSolverExamineActivePlanes
 struct SimplexInfo;
 extern void* g_simplexAnchor_009a5680;
 // Havok 5.5.0 hkSimplexSolverExamineActivePlanes (hkpConstraintSolver.lib, hkpSimplexSolver.obj; game 0x009a5680).

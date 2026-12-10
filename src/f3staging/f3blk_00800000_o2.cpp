@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00817d90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Case00
 namespace f3m_00817d90 {
 struct AxisValues { float value[3]; };
 struct ExtentBox { char pad[0x30]; float extent[3]; };
@@ -274,6 +275,7 @@ float __cdecl FUN_00817e80(const S00eb50f0_Seg* apSegment, const OrientedBox* bo
 }   // namespace f3m_00817e80
 
 // @f3 0x0080a1f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiBoxBV::CreateFromStream
 namespace Task0893 {
 struct Point3 {float x,y,z;};
 extern Point3 DAT_00f725bc,DAT_0108ec68,DAT_00f72598,DAT_00f725a4,DAT_00f725b0;

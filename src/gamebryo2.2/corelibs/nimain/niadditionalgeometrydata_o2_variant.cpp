@@ -387,6 +387,7 @@ class DataBlockStub
 };
 
 // @f3 0x0083d2f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary
 void DataBlockStub::FUN_00a72eb0(NiStreamStub& kStream, int a2, int a3, int a4, unsigned short m_usPassCountLocal)
 {
     LoadBinary(kStream, m_uiSize);

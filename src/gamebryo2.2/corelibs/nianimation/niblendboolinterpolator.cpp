@@ -117,6 +117,7 @@ void __fastcall DestroyInterpolatorArray(void*);
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // Calls DestroyInterpolatorArray on self, then if flags has bit 0 set calls __Dummy_00b6fef0 with self and 0x34, and returns self.
 // @fnv 0x00a56630
+// Proposed name (inferred, high confidence): NiSequence::`scalar deleting destructor'
 void* __fastcall FUN_00a56630(void* self, int, unsigned int flags)
 {
     DestroyInterpolatorArray(self);

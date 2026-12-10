@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00962850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaRagdollInstance::`scalar deleting destructor'
 extern unsigned long DAT_010f3170;
 namespace f3m_00962850 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);

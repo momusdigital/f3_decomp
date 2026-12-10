@@ -67,6 +67,7 @@ struct FUN_00d2ce90_class
 int __fastcall FUN_00d04380(void*);
 
 // @f3 0x00942060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuJobThreadPool::waitForCompletion
 namespace f3m_00942060 {
 struct LoopMember {
     unsigned int state;

@@ -38,6 +38,7 @@ struct FUN_00cc1710_Class {
 
 // Calls FUN_00cc1520, then if bit 0 of a is set frees this with _delete, and returns this.
 // @fnv 0x00cc1710
+// Proposed name (inferred, high confidence): bhkAabbPhantom::`scalar deleting destructor'
 FUN_00cc1710_Class* __thiscall FUN_00cc1710_Class::FUN_00cc1710(int aiFlags)
 {
     FUN_00cc1520();
@@ -52,6 +53,7 @@ struct FUN_00cc1970 : NiExtraData {
     void LoadBinary(NiStream& stream);
 };
 // @fnv 0x00cc1970
+// Proposed name (inferred, high confidence): NiPSysEmitterCtlr::LoadBinary
 void FUN_00cc1970::LoadBinary(NiStream& stream)
 {
     NiExtraData::LoadBinary(stream);
@@ -113,6 +115,7 @@ struct FUN_00cc1f60_Class {
 
 // Calls FUN_00cc1e40, then deletes this (size 0x24) when flag bit 0 is set, and returns this.
 // @fnv 0x00cc1f60
+// Proposed name (inferred, high confidence): NiShaderFactory::`scalar deleting destructor'
 void* __thiscall FUN_00cc1f60_Class::FUN_00cc1f60(bool flag)
 {
     FUN_00cc1e40();
@@ -128,6 +131,7 @@ struct FUN_00cc2b40_class {
 };
 // Calls FUN_00cc2ac0, frees this with operator delete when flag bit 0 is set, and returns this.
 // @fnv 0x00cc2b40
+// Proposed name (inferred, high confidence): NiSkinPartition::`scalar deleting destructor'
 FUN_00cc2b40_class* __thiscall FUN_00cc2b40_class::FUN_00cc2b40(int flag)
 {
     FUN_00cc2ac0();
@@ -150,6 +154,7 @@ struct GSGeometry
 
 // Calls FUN_00cc39b0, deletes this with size 0x10 when flags has bit 0 set, and returns this.
 // @fnv 0x00cc3a30
+// Proposed name (inferred, high confidence): bhkStiffSpringConstraint::`scalar deleting destructor'
 GSGeometry* GSGeometry::FUN_00cc3a30(int flags)
 {
     FUN_00cc39b0();
@@ -170,6 +175,7 @@ struct FUN_00cc5110_Class {
 
 // Calls FUN_00cc5090, then deletes this with size 0x10 if flags has bit 0 set, and returns this.
 // @fnv 0x00cc5110
+// Proposed name (inferred, high confidence): bhkMalleableConstraint::`scalar deleting destructor'
 FUN_00cc5110_Class* FUN_00cc5110_Class::FUN_00cc5110(int flags)
 {
     FUN_00cc5090();
@@ -191,6 +197,7 @@ struct FUN_00cc74e0_Class {
 
 // Calls FUN_00cc7450, then deletes this with size 16 when flags has bit 0 set, and returns this.
 // @fnv 0x00cc74e0
+// Proposed name (inferred, high confidence): bhkBallAndSocketConstraint::`scalar deleting destructor'
 void* __thiscall FUN_00cc74e0_Class::FUN_00cc74e0(int flags)
 {
     FUN_00cc7450();
@@ -210,6 +217,7 @@ struct FUN_00cc8500_class {
 
 // Calls FUN_00cc8480, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00cc8500
+// Proposed name (inferred, high confidence): bhkDashpotAction::`scalar deleting destructor'
 void* FUN_00cc8500_class::FUN_00cc8500(int flags)
 {
     FUN_00cc8480();
@@ -250,6 +258,7 @@ struct FUN_00cc8d80_class {
 
 // Calls FUN_00d53220, deletes this with size 0x10 when bit 0 of arg is set, and returns this.
 // @fnv 0x00cc8d80
+// Proposed name (inferred, high confidence): bhkAngularDashpotAction::`scalar deleting destructor'
 FUN_00cc8d80_class* __thiscall FUN_00cc8d80_class::FUN_00cc8d80(int arg)
 {
     FUN_00d53220();
@@ -266,6 +275,7 @@ struct FUN_00cc8da0_Class {
 };
 // Calls FUN_00cc8ce0, then deletes this object with size 16 when b has bit 0 set, and returns this.
 // @fnv 0x00cc8da0
+// Proposed name (inferred, high confidence): bhkBreakableConstraint::`scalar deleting destructor'
 FUN_00cc8da0_Class* FUN_00cc8da0_Class::FUN_00cc8da0(bool b)
 {
     FUN_00cc8ce0();
@@ -351,6 +361,7 @@ struct FUN_00ccf870_class {
 };
 
 // @fnv 0x00ccf870
+// Proposed name (inferred, high confidence): bhkTriSampledHeightFieldBvTreeShape::`scalar deleting destructor'
 int FUN_00ccf870_class::FUN_00ccf870(int flags)
 {
     FUN_00ccf740();
@@ -383,6 +394,7 @@ struct FUN_00cd7f30_class {
 
 // Calls FUN_00ccdbc0, then frees this with _delete when bit 0 of flags is set, and returns this.
 // @fnv 0x00cd7f30
+// Proposed name (inferred, high confidence): bhkMultiSphereShape::`scalar deleting destructor'
 FUN_00cd7f30_class* __thiscall FUN_00cd7f30_class::FUN_00cd7f30(unsigned char flags)
 {
     FUN_00ccdbc0();
@@ -905,6 +917,7 @@ struct FUN_00cc4180_Class {
     void* __thiscall FUN_00cc4200(int flag);
 };
 // @fnv 0x00cc4200
+// Proposed name (inferred, high confidence): bhkLimitedHingeConstraint::`scalar deleting destructor'
 void* FUN_00cc4180_Class::FUN_00cc4200(int flag)
 {
     FUN_00cc4180();
@@ -919,6 +932,7 @@ struct FUN_00cc47f0_t {
 };
 // Calls FUN_00cc47f0, then deletes this with size 0x10 when bit 0 of a is set, and returns this.
 // @fnv 0x00cc48e0
+// Proposed name (inferred, high confidence): bhkBinaryAction::`scalar deleting destructor'
 FUN_00cc47f0_t* __thiscall FUN_00cc47f0_t::FUN_00cc48e0(int aiFlags)
 {
     FUN_00cc47f0();
@@ -1011,6 +1025,7 @@ struct FUN_00cc5f10_Class {
 };
 
 // @fnv 0x00cc5f10
+// Proposed name (inferred, high confidence): bhkOrientHingedBodyAction::`scalar deleting destructor'
 FUN_00cc5f10_Class* FUN_00cc5f10_Class::FUN_00cc5f10(unsigned int flag)
 {
     FUN_00cc5e60();
@@ -1343,6 +1358,7 @@ struct FUN_00cc7da0_shell {
 };
 // Calls FUN_00d50020, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00cc7da0
+// Proposed name (inferred, high confidence): bhkSpringAction::`scalar deleting destructor'
 FUN_00cc7da0_shell* FUN_00cc7da0_shell::FUN_00cc7da0(int flags)
 {
     FUN_00d50020();
@@ -1416,6 +1432,7 @@ struct FUN_00cc9540_Class : FUN_00cc94b0_Class {
 };
 
 // @fnv 0x00cc9540
+// Proposed name (inferred, high confidence): ExtraMapMarker::`scalar deleting destructor'
 FUN_00cc9540_Class* FUN_00cc9540_Class::FUN_00cc9540(char flag)
 {
     FUN_00cc94b0_Class::FreeSpawnedStorage();
@@ -1721,6 +1738,7 @@ struct FUN_00cd47e0_t {
     FUN_00cd47e0_t();
 };
 // @fnv 0x00cd47e0
+// Proposed name (inferred, high confidence): bhkCharacterStateOnGround::bhkCharacterStateOnGround
 FUN_00cd47e0_t::FUN_00cd47e0_t()
 {
     *(unsigned short*)((char*)this + 6) = 1;
@@ -3362,6 +3380,7 @@ struct S_00cc3300 {
     S_00cc3300* FUN_00cc3300(unsigned int flags);
 };
 // @fnv 0x00cc3300
+// Proposed name (inferred, high confidence): BSAnimNotes::`scalar deleting destructor'
 S_00cc3300* S_00cc3300::FUN_00cc3300(unsigned int flags)
 {
     FUN_00cc3270();
@@ -5945,6 +5964,7 @@ public:
 
 // Calls unk08 on this object and decrements the global counter DAT_012685f4.
 // @fnv 0x00cc58c0
+// Proposed name (inferred, high confidence): bhkStiffSpringConstraint::~bhkStiffSpringConstraint
 FUN_00cc58c0::~FUN_00cc58c0()
 {
     this->unk08();
@@ -6339,6 +6359,7 @@ struct FUN_00cc5ee0_class
 };
 
 // @fnv 0x00cc5ee0
+// Proposed name (inferred, medium confidence): bhkBallAndSocketConstraint::KillCinfo
 void __thiscall FUN_00cc5ee0_class::ClearInterface(char abClear)
 {
     if (abClear != 0)
@@ -10418,6 +10439,7 @@ struct FUN_00ccba50_cls
 };
 
 // @fnv 0x00ccba50
+// Proposed name (inferred, high confidence): bhkExtendedMeshShape::IsEqual
 char FUN_00ccba50_cls::Equals(FUN_00ccba50_cls* apOther)
 {
     char r = FUN_00c84dc0(apOther);
@@ -16114,6 +16136,7 @@ public:
 
 // Initializes the range bounds to -1000000 and 1000000, enables the range flag, and sets factor, scale and exponent defaults.
 // @fnv 0x00cdf560
+// Proposed name (inferred, high confidence): hkpPositionConstraintMotor::hkpPositionConstraintMotor
 FUN_00cdf560::FUN_00cdf560(int iUnused)
 {
     m_fMinimum = -1000000.0f;

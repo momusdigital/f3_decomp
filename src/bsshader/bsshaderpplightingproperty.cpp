@@ -228,6 +228,7 @@ void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 void __fastcall FUN_00b66850(void*);
 // Calls FUN_00b66850 on self, then if bit 0 of flags is set calls __Dummy_00b6fef0 with self and 0x14, and returns self.
 // @fnv 0x00b67580
+// Proposed name (inferred, high confidence): bhkShape::`scalar deleting destructor'
 void* __fastcall FUN_00b67580(void* self, int, unsigned char flags)
 {
     FUN_00b66850(self);
@@ -240,6 +241,7 @@ void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 void __fastcall FUN_00b669f0(void*);
 // Calls FUN_00b669f0 on self, then if bit 0 of flags is set calls __Dummy_00b6fef0(self, 0x74), and returns self.
 // @fnv 0x00b675a0
+// Proposed name (inferred, high confidence): NiControllerSequence::`scalar deleting destructor'
 void* __fastcall FUN_00b675a0(void* self, int, unsigned char flags)
 {
     FUN_00b669f0(self);
@@ -320,6 +322,7 @@ void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 void __fastcall FUN_00b67380(void*);
 // Calls FUN_00b67380 on self, then if bit 0 of flags is set calls __Dummy_00b6fef0(self, 0x104), and returns self.
 // @fnv 0x00b68fb0
+// Proposed name (inferred, medium confidence): BSShaderPPLightingProperty::`scalar deleting destructor'
 void* __fastcall FUN_00b68fb0(void* self, int, unsigned char flags)
 {
     FUN_00b67380(self);
@@ -463,6 +466,7 @@ struct FUN_00b67380 : FUN_00b71410
 
 // Releases the six arrays and their element slots, clears the smart pointers and scalars, and deletes m_p100.
 // @fnv 0x00b67380
+// Proposed name (inferred, high confidence): BSShaderLightingProperty::~BSShaderLightingProperty
 FUN_00b67380::~FUN_00b67380()
 {
     if (m_apArrays[0])
@@ -1285,6 +1289,7 @@ struct NiNode_b68770 : NiAVObject_b68770
 
 // Recursively applies shader flags 15, 16 and 36 and a float value to geometry objects whose shader type is 8-12, optionally setting iValueE4.
 // @f3 0x00aebb10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::SetRefractionRecurse
 void __cdecl FUN_00b68770(NiAVObject_b68770* obj, bool abFlag15, float afFloatValue, bool abFlag16, float afValueE4,
                           bool abFlag36)
 {
@@ -1966,6 +1971,7 @@ struct Target
     void FUN_00b690d0(StrArr* a);
 };
 // @f3 0x00aec6a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::GetViewerStrings
 extern const char* DAT_0116fd98;
 struct CurrentHelpers { void FUN_00af4060(StrArr*); float FUN_00ae9f70(); float FUN_00aea020(); };
 const char* __cdecl FUN_00aabd00(void*);
@@ -2372,6 +2378,7 @@ struct FUN_00b66f50 : FUN_00b71720
 
 // Initialises the object: allocates six texture pointer arrays of size count, two enabled/channels byte arrays, and sets default fields and flags.
 // @f3 0x00aea2f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderPPLightingProperty::BSShaderPPLightingProperty
 extern bool DAT_0116fd94;
 extern float FUN_00dc8368;
 

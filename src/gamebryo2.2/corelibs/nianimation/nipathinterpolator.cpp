@@ -156,6 +156,7 @@ struct FUN_00a3dac0_shell
 
 // Calls FUN_00a48fb0, then deletes this with size 24 when idx has bit 0 set, and returns this.
 // @fnv 0x00a3dac0
+// Proposed name (inferred, high confidence): BGSAddonNodeSoundHandleExtra::`scalar deleting destructor'
 void* __thiscall FUN_00a3dac0_shell::DestroyIfOdd(short idx)
 {
     FUN_00a48fb0();
@@ -1591,6 +1592,7 @@ struct NiPathInterpolatorStub : NiKeyBasedInterpolatorStub
 
 // Compares base equality, path objects and interpolator, path lengths, total length, point count, flags, and timing state.
 // @f3 0x008b88b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPathInterpolator::IsEqual
 bool NiPathInterpolatorStub::FUN_00a3e7b0(NiObjectStub* pkObject)
 {
     if (!NiKeyBasedInterpolatorStub::IsEqual(pkObject))

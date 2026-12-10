@@ -477,6 +477,7 @@ struct FUN_00a96130_cls
 };
 
 // @fnv 0x00a96130
+// Proposed name (inferred, high confidence): NiScreenLODData::IsEqual
 bool FUN_00a96130_cls::Equals(FUN_00a96130_cls* other)
 {
     if (m_08.FUN_00a926b0(&other->m_08))

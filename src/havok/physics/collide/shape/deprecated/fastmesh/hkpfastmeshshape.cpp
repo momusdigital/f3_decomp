@@ -175,6 +175,7 @@ class hkpMeshShapeE48C : public hkpShapeCollectionE48C
 
 // Builds a FUN_00de10b0 triangle in pucBuffer from subpart 0 vertex data, scaling, and welding info for the given uiKey.
 // @f3 0x00a76c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpFastMeshShape::getChildShape
 extern unsigned char DAT_00e35ff4;
 struct ShapeBaseE48C
 {

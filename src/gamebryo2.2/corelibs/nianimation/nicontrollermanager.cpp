@@ -74,6 +74,7 @@ __forceinline void init_map(int* map, int size)
 }
 
 // @f3 0x00455ff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDefaultAVObjectPalette::NiDefaultAVObjectPalette
 extern int DAT_0109ca08;
 extern int DAT_00dbd304;
 
@@ -1469,6 +1470,7 @@ struct FUN_00a2e320_shell : NiControllerManager
 
 // Compares this controller manager with rhs: base equality, map entries by key, then each object pointer pair, returning false on any mismatch.
 // @f3 0x008a8880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiControllerManager::IsEqual
 struct FNV_EqualBase2
 {
     bool FUN_00837860(FNV_EqualBase2* rhs);
@@ -1706,6 +1708,7 @@ struct CCtrlMgr : CTimeCtrlBase
 };
 
 // @f3 0x008a9780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiControllerManager::ProcessClone
 struct CSeqSetNativeView {
     SPtr<CSeq>* m_pBase;
     unsigned m_uiElementCount;

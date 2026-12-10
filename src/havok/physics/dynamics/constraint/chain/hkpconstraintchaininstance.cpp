@@ -25,6 +25,7 @@ struct FUN_00dd0460
     void EntityRemovedCallback(void*);
 };
 // @f3 0x00a50b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintChainInstance::entityRemovedCallback
 void FUN_00dd0460::EntityRemovedCallback(void* a)
 {
     FUN_00c97510* w = *(FUN_00c97510**)((char*)a + 8);
@@ -220,6 +221,7 @@ class FUN_00dd05c0 : public FUN_00cf40b0
 };
 
 // @f3 0x00a50c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintChainInstance::~hkpConstraintChainInstance
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 

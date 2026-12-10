@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0061c8c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::ShowMenus
 namespace f3m_0061c8c0 {
 namespace N61C8C0 {struct Tile{float FUN_00becf40(unsigned);};struct Manager{bool enabled;
  int unknown04;

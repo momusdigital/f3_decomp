@@ -1022,6 +1022,7 @@ struct FUN_00be08f0
 };
 
 // @f3 0x00b636d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShader::CompilePixelShaderHLSL
 struct PixelRendererView
 {
     unsigned int unk000;

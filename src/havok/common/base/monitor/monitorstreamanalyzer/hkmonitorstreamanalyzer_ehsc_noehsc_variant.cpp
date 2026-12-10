@@ -3150,6 +3150,7 @@ static __forceinline void renderTextureColumns(const TextureFrame& info, int fra
 }
 
 // @f3 0x00a8d560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): drawStatistics
 struct LocalMap
 {
     int* m_data;

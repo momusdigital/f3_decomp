@@ -54,6 +54,7 @@ struct FUN_00e49100_t
 };
 
 // @fnv 0x00e49100
+// Proposed name (inferred, high confidence): hkpConvexPieceMeshShape::getNextKey
 int FUN_00e49100_t::GetNextKey(int key)
 {
     void* shape = *(void**)((char*)this + 8);

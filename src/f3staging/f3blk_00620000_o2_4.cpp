@@ -8,6 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0063ade0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ContainerMenu::DoGamepad
 namespace f3m_0063ade0 {
 namespace n63ade0 {
 void __cdecl FUN_0063a400();
@@ -136,6 +137,7 @@ bool Menu75d250::FUN_0063ade0(int aiAction, int aiUnused)
 }   // namespace f3m_0063ade0
 
 // @f3 0x00637340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<TERMINAL_MENU_ITEM *>::GetHighlightTarget
 extern const char DAT_00e03f9c[],DAT_00e04758[];
 namespace f3m_00637340 {
 namespace Task1941 {

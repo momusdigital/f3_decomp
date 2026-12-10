@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0044f140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESActorBaseData::InitializeComponent
 namespace f3m_0044f140 {
 namespace ActorDefaults232 {
 extern float DAT_00f4a194;
@@ -183,6 +184,7 @@ bool Owner447390::FUN_00447390()
 }   // namespace f3m_00447390
 
 // @f3 0x0045f320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Animation::QueueReplacementAnimation
 #include <windows.h>
 namespace f3m_0045f320 {
 

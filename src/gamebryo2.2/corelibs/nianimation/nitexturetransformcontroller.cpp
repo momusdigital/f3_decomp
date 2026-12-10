@@ -521,6 +521,7 @@ struct TextureTransformOwner : InterpolationControllerBase
 
 // Destroys the object and, if the first bit of flags is set, frees its memory with FUN_00aa1460.
 // @fnv 0x00a46890
+// Proposed name (inferred, high confidence): NiTextureTransformController::`scalar deleting destructor'
 void* TextureTransformOwner::FUN_00a46890(unsigned int flags)
 {
     this->TextureTransformOwner::~TextureTransformOwner();

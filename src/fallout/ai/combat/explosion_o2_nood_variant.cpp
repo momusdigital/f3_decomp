@@ -3018,6 +3018,7 @@ __declspec(noinline) bool LiquidVec::FUN_004390c0(const LiquidVec& p)
 }
 
 // @f3 0x0092f990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkLiquidAction::Update
 struct Componenty {float v; operator float()const{return v;} Componenty& operator=(float a){v=a;return *this;}};
 struct Componentz {float v; operator float()const{return v;} Componentz& operator=(float a){v=a;return *this;}};
 struct FineVec {float x;Componenty y;Componentz z; void ScaleInto(LiquidVec& r,const float& s)const{r.x=x*s;r.y=y.v*s;r.z=z.v*s;}FineVec& operator=(const LiquidVec& a){x=a.x;y=a.y;z=a.z;return *this;}};

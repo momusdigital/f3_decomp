@@ -1844,6 +1844,7 @@ struct SweepTarget {
  void FUN_00d12b80(SweepHandle**,const SweepBox*,int,void*,void*);
 };
 // @f3 0x00993a20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkp3AxisSweep::updateAabbsUint32
 template<int Axis> struct SweepField;
 template<> struct SweepField<0> { static __forceinline unsigned short& lo(CacheNode* n) { return n->minX; } static __forceinline unsigned short& hi(CacheNode* n) { return n->maxX; } };
 template<> struct SweepField<1> { static __forceinline unsigned short& lo(CacheNode* n) { return n->minY; } static __forceinline unsigned short& hi(CacheNode* n) { return n->maxY; } };

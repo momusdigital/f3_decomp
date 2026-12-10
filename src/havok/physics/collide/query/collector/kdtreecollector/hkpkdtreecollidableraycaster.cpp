@@ -152,6 +152,7 @@ struct FUN_00d979f0_cls : SpawnedBase
 };
 
 // @fnv 0x00d979f0
+// Proposed name (inferred, high confidence): TESModelList::TESModelList
 FUN_00d979f0_cls* FUN_00d979f0_cls::ResetFields() throw()
 {
     this->SpawnedBase::~SpawnedBase();

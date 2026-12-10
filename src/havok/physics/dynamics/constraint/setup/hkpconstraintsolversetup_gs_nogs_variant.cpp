@@ -308,6 +308,7 @@ void __cdecl FUN_00d29bf0(void* a0, void* a1, hkAccum* acc, D88580Sub** sub, int
 void __cdecl FUN_00d1a330(void* world78, D88580Entity** ent, int count);
 
 // @f3 0x00a0ab70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintSolverSetup::oneStepIntegrate
 struct __declspec(align(16)) Acc538 {
     unsigned int unk00,unk04;float unk08,unk0c;
     float linear[4],angular[4],mass[4],center[4],scratch[4],secondScratch[4],thirdScratch[4];

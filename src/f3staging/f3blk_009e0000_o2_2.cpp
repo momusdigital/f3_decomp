@@ -7,6 +7,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009ed140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexTransformShape::castRayImpl
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e80824[];
 namespace f3m_009ed140 {
@@ -145,6 +146,7 @@ S9ed140_Bool S9ed140_TransformShape::FUN_009ed140(const S9ed140_RayInput& input,
 }   // namespace f3m_009ed140
 
 // @f3 0x009ec920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeometryUtility::calcObb
 extern unsigned long DAT_010f3170;
 namespace f3m_009ec920 {
 
@@ -983,6 +985,7 @@ void __cdecl FUN_009ec920(const void* shape, hkVector4* halfExtentsOut, hkTransf
 }   // namespace f3m_009ec920
 
 // @f3 0x009e2f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPlaneShape::castRayImpl
 #include <math.h>
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e80608[];
@@ -1129,6 +1132,7 @@ Bool8 PlaneShape::FUN_009e2f90(const RayInput& input, RayOutput& results)
 }   // namespace f3m_009e2f90
 
 // @f3 0x009ea550 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): makeSphere
 #include <math.h>
 namespace f3m_009ea550 {
 // Havok 5.5 makeSphere(a, b, c, extraRadius) (hkpGeometryUtility.cpp, static). FPU hkVector4 and hkSphere as in the

@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0065fab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MapMenu::DoGamepad
 namespace f3m_0065fab0 {
 
 extern double DAT_00e06648, DAT_00e068f8;

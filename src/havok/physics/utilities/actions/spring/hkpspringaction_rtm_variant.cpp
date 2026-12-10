@@ -299,6 +299,7 @@ static __m128 broadcast(float v)
     return _mm_load_ps1(&v);
 }
 // @f3 0x009da0c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSpringAction::applyAction
 #include <math.h>
 
 extern const float DAT_00db7df0;

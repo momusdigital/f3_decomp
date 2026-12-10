@@ -57,6 +57,7 @@ int RoundUpToBucketSize(int size);
 S_00d92690_Mgr* FUN_00c85750();
 
 // @f3 0x00a26b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleContactConstraintAtomUtil::expandOne
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct HeapD926F3
@@ -146,6 +147,7 @@ struct FUN_00d92f20
 
 // Initialises the object's vtable and fields, allocates a buffer sized from first[0xd1] and second[0xd1], and zeroes the packet result header fields.
 // @f3 0x00a268d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleContactConstraintData::hkpSimpleContactConstraintData
 extern unsigned char DAT_00e7d7c8;
 FUN_00d92f20::FUN_00d92f20(void* atom, const unsigned char* first, const unsigned char* second)
 {
@@ -274,6 +276,7 @@ struct FUN_00d93140_cls
 };
 
 // @f3 0x00a26970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpDynamicsCpIdMgr::newId
 void __cdecl FUN_00901f10(void* array, int sizeOfElement);
 
 unsigned int FUN_00d93140_cls::ReplaceOrAppendByte(unsigned char value)

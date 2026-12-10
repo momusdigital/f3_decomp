@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00af6d90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::LoadPixelShaders
 extern const char DAT_00db3438[];
 extern const char DAT_00dbcfe4[];
 extern const char DAT_00dc0cc8[];
@@ -511,6 +512,7 @@ void AccumS::FUN_00ae7ca0()
 }
 
 // @f3 0x00ae4e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneNode::SetPortalGraph
 typedef long (__stdcall* CompareExchange)(long volatile*, long, long);
 extern "C" CompareExchange const FUN_00d9b06c;
 
@@ -1528,6 +1530,7 @@ bool __cdecl FUN_00ae2ce0(Node_ae2ce0* node, int a2, int a3, int a4, int a5)
 }   // namespace f3m_00ae2ce0
 
 // @f3 0x00ae33e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneNode::AddShadowLight
 // candidate for FUN_00ae33e0 (0x00ae33e0, 311 bytes) - shadow light lookup/alloc on a scene node
 extern void (__stdcall* PTR_00d9b068)(unsigned long*);
 extern long (__stdcall* PTR_00d9b064)(unsigned long*);
@@ -1880,6 +1883,7 @@ LightEx* SceneNode::FUN_00ae33e0(void* key)
 }
 
 // @f3 0x00afc720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::~ShadowLightShader
 namespace task0228 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -1977,6 +1981,7 @@ FUN_00afc720::~FUN_00afc720()
 }  // namespace task0228
 
 // @f3 0x00afccc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::CreateShader
 extern void* DAT_0116f2f8;
 namespace f3m_00afccc0 {
 namespace f3_0229 {
@@ -2212,6 +2217,7 @@ FUN_00afc480* __cdecl FUN_00afccc0()
 }   // namespace f3m_00afccc0
 
 // @f3 0x00afd070 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): ShadowLightShader::LoadStagesAndPasses
 namespace fnv_00b7a730 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -2354,6 +2360,7 @@ bool FUN_00b78980_shell::FUN_00afd070()
 }  // namespace fnv_00b7a730
 
 // @f3 0x00afc280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): UpdatePlaneFromPoint
 namespace fo3_afc280 {
 struct GatePointer { void* m_pObject; };
 extern GatePointer DAT_011749fc;
@@ -2418,6 +2425,7 @@ void __cdecl FUN_00afc280()
 }
 
 // @f3 0x00afbf60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::SetupGeometryConstants_LandTextureMask
 struct ConstantEntryPtr { void* m_pObject; };
 extern ConstantEntryPtr DAT_011749b8;
 struct Vec4
@@ -3314,6 +3322,7 @@ void __stdcall FUN_00aff4b0(const void* matrix, float radiusScale, Source* sourc
 }
 
 // @f3 0x00af4060 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderLightingProperty::GetViewerStrings
 extern const char* DAT_011702e0;
 extern const char DAT_00e953d4[];
 extern const char DAT_00e953c4[];
@@ -3369,6 +3378,7 @@ void Owner::FUN_00af4060(ViewerStrings* strings)
 }   // namespace f3m_00af4060
 
 // @f3 0x00afb610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): UpdateLightPass
 namespace task1103 {
 struct P3_bbb890
 {
@@ -3970,6 +3980,7 @@ Target::~Target(){
 }   // namespace f3m_00ae8a50
 
 // @f3 0x00ae2130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): RenderShadowLights
 class NiRefObject
 {
   public:
@@ -4133,6 +4144,7 @@ void ShadowSceneNodeAE2::FUN_00ae2130(int arg)
 }
 
 // @f3 0x00af4760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::LoadVertexShaders
 namespace f3m_00af4760 {
 extern const char DAT_00dbce24[];
 extern const char DAT_00dc0cc8[];
@@ -4374,6 +4386,7 @@ void ShaderOwner::FUN_00af4760() {
 }   // namespace f3m_00af4760
 
 // @f3 0x00ae3160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneNode::AddLight
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -4429,6 +4442,7 @@ int Owner00ae7350::FUN_00ae7350() {
 }   // namespace f3m_00ae7350
 
 // @f3 0x00af03c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTextureManager::ClearShadowDepthBuffer
 #include <windows.h>
 namespace f3m_00af03c0 {
 struct ShaderResource {
@@ -4643,6 +4657,7 @@ void ListHolder481::FUN_00ae7440() {
 }   // namespace f3m_00ae7440
 
 // @f3 0x00ae5870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneNode::PreOnVisible
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 namespace fnv_00b5e870 {
@@ -5811,6 +5826,7 @@ unsigned int Self::FUN_00ae5870(ParamObj* arg)
 }  // namespace fnv_00b5e870
 
 // @f3 0x00afeeb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::SetupPassOpt_PreparePixelShaderConstants
 namespace f3m_00afeeb0 {
 // Model of FUN_00afeeb0 (114 bytes; symbol is undecorated here but this project reconstructs such entries as member
 // functions - the prelude itself does that for verified bodies, e.g. void Obj::FUN_00a7def0()).
@@ -5874,6 +5890,7 @@ void OwnerAe::FUN_00afeeb0() {                          // v2: two independent i
 }   // namespace f3m_00afeeb0
 
 // @f3 0x00afcc00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::SetupBoneMatrices
 namespace Render395 {
 struct Texture { int unk00,unk04; bool enabled; };
 struct Node {
@@ -6197,6 +6214,7 @@ Obj* Obj::FUN_00ae94b0(unsigned flags) {
 }   // namespace f3m_00ae94b0
 
 // @f3 0x00ae6580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowSceneNode::ProcessQueuedLights
 namespace ResumeAE6580 {
 struct Bound { float x, y, z, radius; };
 extern Bound DAT_0108edc8;

@@ -60,6 +60,7 @@ void __cdecl FUN_00ce02f0()
 }
 
 // @f3 0x00ce6ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConsoleFont''
 #include <stdlib.h>
 namespace f3m_00ce6ef0 {
 struct Setting
@@ -79,6 +80,7 @@ void __cdecl FUN_00ce6ef0()
 }
 
 // @f3 0x00cf4e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iDebugTextTopBottomOffset''
 #include <stdlib.h>
 namespace f3m_00cf4e90 {
 struct Setting
@@ -122,6 +124,7 @@ void __cdecl FUN_00ce2220()
 }
 
 // @f3 0x00ce6f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConsoleLineSpacing''
 #include <stdlib.h>
 namespace f3m_00ce6f50 {
 struct Setting
@@ -165,6 +168,7 @@ void __cdecl FUN_00cf4fa0()
 }
 
 // @f3 0x00cf8e10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iJoystickLookUpDown''
 #include <stdlib.h>
 namespace f3m_00cf8e10 {
 struct Setting
@@ -184,6 +188,7 @@ void __cdecl FUN_00cf8e10()
 }
 
 // @f3 0x00cf3f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BGSMoviePlayer::sMainMenuMovieIntro''
 #include <stdlib.h>
 namespace f3m_00cf3f00 {
 struct Setting
@@ -242,6 +247,7 @@ void __cdecl FUN_00cee7d0()
 }   // namespace f3m_00cee7d0
 
 // @f3 0x00ce61f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'uTerrainTextureFadeTime''
 #include <stdlib.h>
 namespace f3m_00ce61f0 {
 struct Setting
@@ -261,6 +267,7 @@ void __cdecl FUN_00ce61f0()
 }
 
 // @f3 0x00cf4620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sUnessentialFileCacheList''
 #include <stdlib.h>
 namespace f3m_00cf4620 {
 struct Setting
@@ -280,6 +287,7 @@ void __cdecl FUN_00cf4620()
 }
 
 // @f3 0x00ce69e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iXenonMenuStickDeadZone''
 #include <stdlib.h>
 namespace f3m_00ce69e0 {
 struct Setting
@@ -363,6 +371,7 @@ void __cdecl FUN_00ce1e00()
 }
 
 // @f3 0x00cf4e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sDebugText''
 #include <stdlib.h>
 struct DebugTextStandIn { void FUN_0043b7f0(const char* name, const char* value); };
 extern DebugTextStandIn DAT_0107a38c;
@@ -447,6 +456,7 @@ void __cdecl FUN_00ce2c70()
 }
 
 // @f3 0x00cf8be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTrackProgressPath''
 #include <stdlib.h>
 namespace f3m_00cf8be0 {
 struct Setting
@@ -529,6 +539,7 @@ void __cdecl FUN_00ce0dc0()
 }
 
 // @f3 0x00cf8b60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iActorsDismemberedPerFrame''
 #include <stdlib.h>
 namespace f3m_00cf8b60 {
 struct Setting
@@ -626,6 +637,7 @@ void __cdecl FUN_00ced930()
 }   // namespace f3m_00ced930
 
 // @f3 0x00ce6c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSafeZoneX''
 #include <stdlib.h>
 namespace f3m_00ce6c50 {
 struct Setting
@@ -645,6 +657,7 @@ void __cdecl FUN_00ce6c50()
 }
 
 // @f3 0x00cf4980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sCameraPathDir''
 #include <stdlib.h>
 namespace f3m_00cf4980 {
 struct Setting
@@ -828,6 +841,7 @@ void __cdecl FUN_00ce08e0()
 }
 
 // @f3 0x00ce6f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConsoleTextYPos''
 #include <stdlib.h>
 namespace f3m_00ce6f30 {
 struct Setting
@@ -886,6 +900,7 @@ void __cdecl FUN_00ce09a0()
 }
 
 // @f3 0x00cf4800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sStartingCellX''
 #include <stdlib.h>
 namespace f3m_00cf4800 {
 struct Setting
@@ -920,6 +935,7 @@ void __cdecl FUN_00cf11a0()
 }   // namespace f3m_00cf11a0
 
 // @f3 0x00ce87a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'LoadingMenu::sTitleMusic''
 #include <stdlib.h>
 namespace f3m_00ce87a0 {
 struct Setting
@@ -939,6 +955,7 @@ void __cdecl FUN_00ce87a0()
 }
 
 // @f3 0x00cf3280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sSaveGameSafeMarkerID''
 #include <stdlib.h>
 namespace f3m_00cf3280 {
 struct Setting
@@ -1088,6 +1105,7 @@ void __cdecl FUN_00cf4ce0()
 }
 
 // @f3 0x00cf6070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iDetectionPicks''
 #include <stdlib.h>
 namespace f3m_00cf6070 {
 struct Setting
@@ -1295,6 +1313,7 @@ void __cdecl FUN_00cee260()
 }   // namespace f3m_00cee260
 
 // @f3 0x00ce9bb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sCharGenQuest''
 #include <stdlib.h>
 namespace f3m_00ce9bb0 {
 struct Setting
@@ -1425,6 +1444,7 @@ void __cdecl FUN_00ce0e80()
 }
 
 // @f3 0x00cf4eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iDebugTextLeftRightOffset''
 #include <stdlib.h>
 namespace f3m_00cf4eb0 {
 struct Setting
@@ -1579,6 +1599,7 @@ void __cdecl FUN_00ce2160()
 }
 
 // @f3 0x00cf3f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BGSMoviePlayer::sIntroMovie''
 #include <stdlib.h>
 namespace f3m_00cf3f20 {
 struct Setting
@@ -1598,6 +1619,7 @@ void __cdecl FUN_00cf3f20()
 }
 
 // @f3 0x00cf47e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sStartingWorld''
 #include <stdlib.h>
 namespace f3m_00cf47e0 {
 struct Setting
@@ -1671,6 +1693,7 @@ void __cdecl FUN_00ce0880()
 }
 
 // @f3 0x00ce6c90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSafeZoneXWide''
 #include <stdlib.h>
 namespace f3m_00ce6c90 {
 struct Setting
@@ -1714,6 +1737,7 @@ void __cdecl FUN_00ce2c10()
 }
 
 // @f3 0x00cf4820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sStartingCellY''
 #include <stdlib.h>
 namespace f3m_00cf4820 {
 struct Obj {
@@ -1755,6 +1779,7 @@ void __cdecl FUN_00ce1000()
 }
 
 // @f3 0x00cf92f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iXenonVertLookAccel''
 #include <stdlib.h>
 namespace f3m_00cf92f0 {
 struct Setting
@@ -1774,6 +1799,7 @@ void __cdecl FUN_00cf92f0()
 }
 
 // @f3 0x00cf4df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sArchiveInvalidationFile''
 #include <stdlib.h>
 namespace f3m_00cf4df0 {
 struct Obj { int unk00; void FUN_0043b7f0(const char* a, const char* b); };
@@ -1800,6 +1826,7 @@ void FUN_00cf02b0()
 }   // namespace f3m_00cf02b0
 
 // @f3 0x00ce6ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConsoleVisibleLines''
 #include <stdlib.h>
 namespace f3m_00ce6ed0 {
 struct Obj
@@ -1867,6 +1894,7 @@ void __cdecl FUN_00cfb800()
 }   // namespace f3m_00cfb800
 
 // @f3 0x00cf46c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTestFile4''
 #include <stdlib.h>
 namespace f3m_00cf46c0 {
 struct Obj { int unk00; void FUN_0043b7f0(int a, void (__cdecl *fn)()); };
@@ -1952,6 +1980,7 @@ void __cdecl FUN_00ce01d0()
 }
 
 // @f3 0x00cf4720 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTestFile7''
 #include <stdlib.h>
 struct Obj {
     int unk00;
@@ -2100,6 +2129,7 @@ void __cdecl FUN_00ce0760()
 }
 
 // @f3 0x00cf47a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sStartingCell''
 #include <stdlib.h>
 namespace f3m_00cf47a0 {
 struct Obj { int unk00; void FUN_0043b7f0(const char* a, void (__cdecl* b)()); };
@@ -2115,6 +2145,7 @@ void __cdecl FUN_00cf47a0()
 }
 
 // @f3 0x00ce6cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSafeZoneYWide''
 struct Setting_c6cb0 {
     void FUN_0043b7f0(const char* a0, int a1);
 };
@@ -2220,6 +2251,7 @@ void __cdecl FUN_00cee9a0()
 }   // namespace f3m_00cee9a0
 
 // @f3 0x00cf69c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iAIThread1HWThread''
 #include <stdlib.h>
 
 namespace f3m_00cf69c0 {
@@ -2431,6 +2463,7 @@ void __cdecl FUN_00ce17a0()
 }
 
 // @f3 0x00cebb30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iVATSDistortMaxInterval''
 #include <stdlib.h>
 
 namespace f3m_00cebb30 {
@@ -2572,6 +2605,7 @@ void __cdecl FUN_00ce32a0()
 }
 
 // @f3 0x00ce0020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BSTreeManager::iCanopyShadowScale''
 #include <stdlib.h>
 
 namespace f3m_00ce0020 {
@@ -2592,6 +2626,7 @@ void __cdecl FUN_00ce0020()
 }
 
 // @f3 0x00cf4740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTestFile8''
 #include <stdlib.h>
 
 namespace f3m_00cf4740 {
@@ -2727,6 +2762,7 @@ void __cdecl FUN_00ce1740()
 }
 
 // @f3 0x00cf4660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTestFile1''
 #include <stdlib.h>
 
 namespace f3m_00cf4660 {
@@ -2900,6 +2936,7 @@ void __cdecl FUN_00ce33c0()
 }
 
 // @f3 0x00cf4760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTestFile9''
 #include <stdlib.h>
 
 namespace f3m_00cf4760 {
@@ -2921,6 +2958,7 @@ void __cdecl FUN_00cf4760()
 }
 
 // @f3 0x00cf1c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iRadioUpdateInterval''
 #include <stdlib.h>
 
 namespace f3m_00cf1c20 {
@@ -2941,6 +2979,7 @@ void __cdecl FUN_00cf1c20()
 }
 
 // @f3 0x00cf97c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iLowProcessingMilliseconds''
 #include <stdlib.h>
 
 namespace f3m_00cf97c0 {
@@ -2999,6 +3038,7 @@ void __cdecl FUN_00ce06a0()
 }
 
 // @f3 0x00cf92d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iXenonHorizLookAccel''
 #include <stdlib.h>
 
 namespace f3m_00cf92d0 {
@@ -3019,6 +3059,7 @@ void __cdecl FUN_00cf92d0()
 }
 
 // @f3 0x00cf46a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTestFile3''
 #include <stdlib.h>
 
 namespace f3m_00cf46a0 {
@@ -3040,6 +3081,7 @@ void __cdecl FUN_00cf46a0()
 }
 
 // @f3 0x00cf91b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iHoursToSleep''
 #include <stdlib.h>
 
 namespace f3m_00cf91b0 {
@@ -3212,6 +3254,7 @@ void __cdecl FUN_00ce0700()
 }
 
 // @f3 0x00cf4680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTestFile2''
 #include <stdlib.h>
 
 namespace f3m_00cf4680 {
@@ -3510,6 +3553,7 @@ void __cdecl FUN_00cf4d00()
 }
 
 // @f3 0x00cebd90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sVATSScanlinesTexture''
 #include <stdlib.h>
 
 namespace f3m_00cebd90 {
@@ -3683,6 +3727,7 @@ void __cdecl FUN_00ce0580()
 }
 
 // @f3 0x00cf46e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTestFile5''
 #include <stdlib.h>
 
 namespace f3m_00cf46e0 {
@@ -3801,6 +3846,7 @@ void FUN_00cf42f0()
 }   // namespace f3m_00cf42f0
 
 // @f3 0x00cf4640 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sMasterArchiveList''
 #include <stdlib.h>
 
 namespace f3m_00cf4640 {
@@ -3842,6 +3888,7 @@ void __cdecl FUN_00cffcc0()
 }
 
 // @f3 0x00cf59b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iNumBitsForFullySeen''
 #include <stdlib.h>
 
 namespace f3m_00cf59b0 {
@@ -3915,6 +3962,7 @@ void __cdecl FUN_00ce1b60()
 }
 
 // @f3 0x00cf6090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iDetectionHighNumPicks''
 #include <stdlib.h>
 
 namespace f3m_00cf6090 {
@@ -3973,6 +4021,7 @@ void __cdecl FUN_00ce2640()
 }
 
 // @f3 0x00cf4700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTestFile6''
 #include <stdlib.h>
 
 namespace f3m_00cf4700 {
@@ -4070,6 +4119,7 @@ void __cdecl FUN_00ce1bc0()
 }
 
 // @f3 0x00cf4600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sEssentialFileCacheList''
 #include <stdlib.h>
 
 namespace f3m_00cf4600 {
@@ -4129,6 +4179,7 @@ void __cdecl FUN_00ce2100()
 }
 
 // @f3 0x00ce6c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iSafeZoneY''
 #include <stdlib.h>
 
 namespace f3m_00ce6c70 {
@@ -4163,6 +4214,7 @@ void __cdecl FUN_00cf0a60()
 }
 
 // @f3 0x00cf5920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sScreenShotBaseName''
 #include <stdlib.h>
 
 namespace f3m_00cf5920 {
@@ -4464,6 +4516,7 @@ void __cdecl FUN_00ce05e0()
 }
 
 // @f3 0x00ceb340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sInterfaceScanlinesTexture''
 #include <stdlib.h>
 
 namespace f3m_00ceb340 {
@@ -4689,6 +4742,7 @@ void __cdecl FUN_00ce1680()
 }
 
 // @f3 0x00cf4780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sTestFile10''
 #include <stdlib.h>
 
 namespace f3m_00cf4780 {
@@ -4710,6 +4764,7 @@ void __cdecl FUN_00cf4780()
 }
 
 // @f3 0x00cf8dd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iJoystickMoveFrontBack''
 #include <stdlib.h>
 
 namespace f3m_00cf8dd0 {
@@ -4730,6 +4785,7 @@ void __cdecl FUN_00cf8dd0()
 }
 
 // @f3 0x00ce6eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iConsoleHistorySize''
 #include <stdlib.h>
 
 namespace f3m_00ce6eb0 {
@@ -4876,6 +4932,7 @@ void __cdecl FUN_00ce10c0()
 }
 
 // @f3 0x00ce8800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'LoadingMenu::iMaxScreens_MainMenu''
 #include <stdlib.h>
 
 namespace f3m_00ce8800 {
@@ -5010,6 +5067,7 @@ void __cdecl FUN_00ce22e0()
 }
 
 // @f3 0x00ce87c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'LoadingMenu::sInitialSound''
 #include <stdlib.h>
 
 namespace f3m_00ce87c0 {
@@ -5294,6 +5352,7 @@ void __cdecl FUN_00cf51e0()
 }
 
 // @f3 0x00ceb320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iDefaultDistortMaxInterval''
 #include <stdlib.h>
 
 namespace f3m_00ceb320 {
@@ -5314,6 +5373,7 @@ void __cdecl FUN_00ceb320()
 }
 
 // @f3 0x00cf1c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iRadioStationTimeout''
 #include <stdlib.h>
 
 namespace f3m_00cf1c40 {
@@ -5392,6 +5452,7 @@ void __cdecl FUN_00cffca0()
 }
 
 // @f3 0x00cf8e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iJoystickLookLeftRight''
 #include <stdlib.h>
 
 namespace f3m_00cf8e30 {
@@ -5578,6 +5639,7 @@ void __cdecl FUN_00cf50c0()
 }
 
 // @f3 0x00cf3ee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'BGSMoviePlayer::sIntroSequence''
 #include <stdlib.h>
 
 namespace f3m_00cf3ee0 {
@@ -5637,6 +5699,7 @@ void __cdecl FUN_00ce3360()
 }
 
 // @f3 0x00cf1a10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'FalloutAudio::iMusicTransitionInMS''
 #include <stdlib.h>
 
 namespace f3m_00cf1a10 {
@@ -5695,6 +5758,7 @@ void __cdecl FUN_00ce4630()
 }
 
 // @f3 0x00cf4960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iCameraPathFPS''
 #include <stdlib.h>
 
 namespace f3m_00cf4960 {
@@ -5829,6 +5893,7 @@ void __cdecl FUN_00ce1920()
 }
 
 // @f3 0x00cf2350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::iMaxImpactSoundCount''
 struct Obj_cf2350
 {
     int unk00;
@@ -5845,6 +5910,7 @@ void __cdecl FUN_00cf2350()
 }
 
 // @f3 0x00cf4940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'sCameraPathNif''
 #include <stdlib.h>
 
 namespace f3m_00cf4940 {
@@ -5904,6 +5970,7 @@ void __cdecl FUN_00ce20a0()
 }
 
 // @f3 0x00cf8ba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'iDifficulty''
 #include <stdlib.h>
 
 namespace f3m_00cf8ba0 {
@@ -5952,6 +6019,7 @@ void FUN_00cf0480()
 }   // namespace f3m_00cf0480
 
 // @f3 0x00cf1f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): `dynamic initializer for 'ImpactMixer::iCollisionSoundTimeDelta''
 #include <stdlib.h>
 
 namespace f3m_00cf1f40 {

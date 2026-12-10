@@ -443,6 +443,7 @@ inline void S312_dealloc(S312_Alloc* al, int* p, int n)
 }
 
 // @f3 0x009ba3c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeAgent::staticGetPenetrations
 namespace NativeBv312 {
 
 struct Body;struct Input;struct Collector;struct Shape;struct Container;

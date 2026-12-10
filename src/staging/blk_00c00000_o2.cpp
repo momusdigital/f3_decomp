@@ -16,6 +16,7 @@ struct FUN_00c033f0_class
 };
 // Calls FUN_00c03270, then deallocates this via g_memoryManager when flag has bit 1 set, and returns this.
 // @fnv 0x00c033f0
+// Proposed name (inferred, high confidence): ExtraWaterLightRefs::`scalar deleting destructor'
 void* __thiscall FUN_00c033f0_class::FUN_00c033f0(int flag)
 {
     FUN_00c03270();
@@ -211,6 +212,7 @@ struct FUN_00c05160_class
 };
 
 // @fnv 0x00c05160
+// Proposed name (inferred, high confidence): ExtraEditorID::`scalar deleting destructor'
 void* __thiscall FUN_00c05160_class::FUN_00c05160(int aiFlags)
 {
     FUN_00c04da0();
@@ -291,6 +293,7 @@ struct FUN_00c1a660_holder : FUN_00a74480_holder
     FUN_00c1a660_holder* FUN_00c1a660(unsigned int a);
 };
 // @fnv 0x00c1a660
+// Proposed name (inferred, high confidence): NiScreenElements::NiScreenElements
 FUN_00c1a660_holder* FUN_00c1a660_holder::FUN_00c1a660(unsigned int a)
 {
     FUN_00a74480(a);
@@ -685,6 +688,7 @@ struct FUN_00c04310_class
 };
 
 // @f3 0x00b86920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImageSpaceShader::SetupGeometryTextures
 void __thiscall FUN_00c04310_class::ReleaseStagePasses(int)
 {
     StageReturnPtr stageReturn;
@@ -916,6 +920,7 @@ struct FUN_00c054a0_class
 };
 // Calls FUN_00c05250, then frees this via g_memoryManager.Deallocate when bit 0 of a is set, and returns this.
 // @fnv 0x00c054a0
+// Proposed name (inferred, high confidence): ExtraRoomRefData::`scalar deleting destructor'
 void* FUN_00c054a0_class::FUN_00c054a0(unsigned char a)
 {
     FUN_00c05250();
@@ -931,6 +936,7 @@ struct FUN_00c056a0_class
 };
 // Calls FUN_00c056a0, then frees this via g_memoryManager.Deallocate when flag bit 0 is set, and returns this.
 // @fnv 0x00c05760
+// Proposed name (inferred, high confidence): ExtraInfoGeneralTopic::`scalar deleting destructor'
 FUN_00c056a0_class* FUN_00c056a0_class::FUN_00c05760(char flag)
 {
     FUN_00c056a0();
@@ -1000,6 +1006,7 @@ struct FUN_00c1a480_class
     int __thiscall FUN_00c1a480(int a);
 };
 // @fnv 0x00c1a480
+// Proposed name (inferred, high confidence): NiTriShape::NiTriShape
 int FUN_00c1a480_class::FUN_00c1a480(int aiArg)
 {
     FUN_00a71cc0(aiArg);
@@ -2696,6 +2703,7 @@ struct FUN_00c05880_cls
 };
 
 // @f3 0x00408db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SpellItem::SpellItem
 struct FUN_00405930_base
 {
     void FUN_00405930();
@@ -12101,6 +12109,7 @@ struct C0CD80Shader
 
 // For certain technique values, stores the renderer's primary and secondary objects, and a tertiary one from a manager item, into the global shader's passes.
 // @f3 0x00b8e1b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Lighting30Shader::UpdateDiffuseNormalStages
 extern int DAT_01091980;
 extern int DAT_0116f300;
 extern unsigned int DAT_0116efd4;
@@ -12207,6 +12216,7 @@ struct BloodUpdater : ShaderUpdater
 
 // Dispatches on kind to update shader entry table values from geom, calling helper methods like SetupTextureStages or SetNodeResultValue.
 // @f3 0x00b8e340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Lighting30Shader::UpdatePassTextureStages
 void BloodUpdater::FUN_00c0cf10(unsigned int kind, SplatterGeom* geom)
 {
     ShaderEntryTable* table = (ShaderEntryTable*)DAT_0126f74c;

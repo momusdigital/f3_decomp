@@ -476,6 +476,7 @@ struct FUN_00e49e50 : FilterE49
 };
 // Initializes type to 3, copies the source filter array into filters, and adds a reference to each filter element.
 // @f3 0x00a77840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollisionFilterList::hkpCollisionFilterList
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 namespace na77840 {
@@ -635,6 +636,7 @@ void FilterListAE90::FUN_00e4ae90()
 }
 
 // @f3 0x00a779f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCollisionFilterList::hkpCollisionFilterList
 namespace f3m_00a779f0 {
 struct S00a779f0_Ref
 {

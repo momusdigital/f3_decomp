@@ -382,6 +382,7 @@ int __cdecl CallA(void*, void*);
 void __cdecl CallB(void*);
 // If the owner at +0xc has type other than 11, calls CallA with the +0x10 offsets of the pointers at +0x14 and +0x18, and passes a nonzero result to CallB.
 // @f3 0x00a74560 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstrainedSystemFilter::constraintAddedCallback
 struct OwnerT
 {
     virtual void v00();

@@ -3675,6 +3675,7 @@ void TerminalTextMenu::BuildAnimation()
 }  // namespace fnv_00758ad0
 
 // @f3 0x004a5280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSExplosion::GetImpactData
 namespace f3m_004a5280 {
 int __cdecl FUN_00509780(void* a);
 

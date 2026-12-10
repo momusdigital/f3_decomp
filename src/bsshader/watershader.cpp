@@ -1449,6 +1449,7 @@ class WaterShaderLoader : public WaterShader
 };
 
 // @f3 0x00b04f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): WaterShader::LoadShaders
 static const char kWaterWater2AbVWaterVHlsl[] = "water\\2_ab\\v\\water.v.hlsl";
 static const char kWaterWater000Vso[] = "WATER000.vso";
 static const char kWaterVertexColors[] = "VERTEX_COLORS";

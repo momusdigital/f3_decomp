@@ -127,6 +127,7 @@ struct BatchRendererDummy
 };
 
 // @f3 0x00ae6dc0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSShaderAccumulator::StartGroupingAlphas
 void FUN_00b63500_shell::RenderBound(void* aBound, bool abZPrePass)
 {
     unsigned int uiIndex = *(unsigned int*)&tls_data[0x2a4] % *(unsigned int*)((char*)this + 0x18c);
@@ -259,6 +260,7 @@ struct Self_00b655b0
 
 // Pops every node from the list, frees each node's element and payload, and returns the nodes to a free pool.
 // @f3 0x00ae87d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSShaderAccumulator::ClearAllBoundVolumes
 extern unsigned int DAT_0106e5a4;
 extern long (__stdcall* DAT_00d9b06c)(long volatile*, long, long);
 void __fastcall FUN_00b655b0(Self_00b655b0* self)

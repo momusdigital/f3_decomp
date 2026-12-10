@@ -924,6 +924,7 @@ struct StackTracer
     void FUN_00da2990(unsigned int* addresses, int count, void(__cdecl* output)(const char*, void*), void* context);
 };
 // @f3 0x009af7a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStackTracer::dumpStackTrace
 extern char DAT_00e7e230[];
 
 extern char DAT_00e7e220[];

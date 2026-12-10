@@ -235,6 +235,7 @@ struct FUN_00cc08f0_cls
 
 // Checks type matchers on *a2, allocates and links a new object into m_08, or clears the pointer when the back-reference matches.
 // @f3 0x00943e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpHavokSnapshot::ConvertListener::addObjectCallback
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 

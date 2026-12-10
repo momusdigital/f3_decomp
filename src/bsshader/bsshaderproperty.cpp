@@ -397,6 +397,7 @@ struct FUN_00ba8e50_cls : FUN_00ba8e50_base
 
 // Initializes the object: calls InitBase, sets the vtable pointer, and zeroes or defaults the member fields, returning this.
 // @f3 0x00b2afb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PrecipitationShaderProperty::PrecipitationShaderProperty
 extern int DAT_00e9ef88;
 FUN_00ba8e50_cls* FUN_00ba8e50_cls::FUN_00ba8e50()
 {

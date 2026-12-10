@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a35270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGskBaseAgent::getClosestPoint
 namespace f3m_00a35270 {
 // FLAGS: /MT /O2 /GS- /EHs-c- /Gy
 
@@ -216,6 +217,7 @@ S00a35270_hkBool S00a35270_hkpGskBaseAgent::FUN_00a35270(const S00a35270_hkCdBod
 }   // namespace f3m_00a35270
 
 // @f3 0x00a26440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkSimpleContactConstraintData_fireCallbacks
 extern float DAT_00e35180[];
 extern const float DAT_00db8b4c;
 extern const float DAT_00de6e60;
@@ -1138,6 +1140,7 @@ void __cdecl FUN_00a26f20(Solver* solver,const Contact& contact,void* params,
 }   // namespace f3m_00a26f20
 
 // @f3 0x00a3d7c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxBoxCollisionDetection::findClosestPoint
 namespace f3m_00a3d7c0 {
 // FUN_00a3d7c0 = Havok 5.5.0 hkpBoxBoxCollisionDetection::findClosestPoint (hkpInternal.lib,
 // hkpBoxBoxCollisionDetection.obj; the stock release object is byte-exact against the game).
@@ -1743,6 +1746,7 @@ int hkpBoxBoxCollisionDetection::FUN_00a3d7c0( hkpBoxBoxManifold& manifold, hkpF
 }   // namespace f3m_00a3d7c0
 
 // @f3 0x00a30fb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGsk::linearCast
 namespace f3m_00a30fb0 {
 // FUN_00a30fb0 = Havok 5.5.0 hkpGsk::linearCast (hkpInternal.lib, hkpGsk.obj; the stock release object is byte-exact
 // against the game). The .cpp and hkpGsk.h are not shipped: the class is reconstructed from the pdb, and linearCast,
@@ -3103,6 +3107,7 @@ Class* Owner::FUN_00a29960(Class* source,const char* optionalName,Converter* con
 }
 
 // @f3 0x00a21830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkJobQueue::finishJobAndGetNextJob
 // FUN_00a21830 = Havok 5.5.0 hkJobQueue::finishJobAndGetNextJob (hkBase.lib, hkJobQueue.obj; the stock release object
 // is byte-exact against the game). Finishes the old job (the queue's finish callback may create a follow-up job, which is
 // queued), then takes the next job by the thread type's query rules; with none left it releases or wakes waiting threads
@@ -4874,6 +4879,7 @@ hkpGskStatus hkpGsk::FUN_00a32da0( const hkpConvexShape* shapeA, const hkpConvex
 }   // namespace f3m_00a32da0
 
 // @f3 0x00a3bc00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxBoxCollisionDetection::checkIntersection
 namespace f3m_00a3bc00 {
 // FUN_00a3bc00 = Havok 5.5.0 hkpBoxBoxCollisionDetection::checkIntersection (hkpInternal.lib,
 // hkpBoxBoxCollisionDetection.obj; the stock release object is byte-exact against the game).
@@ -5507,6 +5513,7 @@ hkResult hkpBoxBoxCollisionDetection::FUN_00a3bc00( const hkVector4& tolerance )
 }   // namespace f3m_00a3bc00
 
 // @f3 0x00a38200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkGskManifold_verifyAndGetPoints
 namespace f3m_00a38200 {
 // FUN_00a38200 = Havok 5.5.0 hkGskManifold_verifyAndGetPoints (hkpInternal.lib, hkpGskManifoldUtil.obj; the stock
 // release object is byte-exact against the game). RECONSTRUCTED (hkpGskManifoldUtil.cpp/.h are not shipped) from the
@@ -6377,6 +6384,7 @@ void FUN_00a38200( hkpGskManifold& manifold, const hkpGskManifoldWork& work, int
 }   // namespace f3m_00a38200
 
 // @f3 0x00a3d0e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper
 namespace f3m_00a3d0e0 {
 // FUN_00a3d0e0 = Havok 5.5.0 hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper (hkpInternal.lib,
 // hkpBoxBoxCollisionDetection.obj; the stock release object is byte-exact against the game).
@@ -7277,6 +7285,7 @@ void hkpBoxBoxCollisionDetection::FUN_00a3d0e0( hkpBoxBoxManifold& manifold, hkp
 }   // namespace f3m_00a3d0e0
 
 // @f3 0x00a3d5d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxBoxCollisionDetection::tryToAddPointOnEdge
 namespace f3m_00a3d5d0 {
 // FUN_00a3d5d0 = Havok 5.5.0 hkpBoxBoxCollisionDetection::tryToAddPointOnEdge (hkpInternal.lib,
 // hkpBoxBoxCollisionDetection.obj; the game bytes equal the stock release object, tools\hknear.py).
@@ -8279,6 +8288,7 @@ void hkpBoxBoxCollisionDetection::FUN_00a3d5d0( hkpBoxBoxManifold& manifold, int
 }   // namespace f3m_00a3d5d0
 
 // @f3 0x00a2b910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgent1nMachine_Process
 // FUN_00a2b910 = Havok 5.5.0 hkAgent1nMachine_Process (hkpInternal.lib, hkpAgent1nMachineProcess.obj) as the game
 // links it: the game's Havok build passes the memory class to hkThreadMemory::onRowEmpty / onRowFull (FUN_008f6800,
 // FUN_008f6890), which the SDK library's hkThreadMemory does not; nothing else differs. Written from the SDK's debug
@@ -10184,6 +10194,7 @@ checkReadSector:
 }
 
 // @f3 0x00a36e30 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkGskManifold_convertFeature
 namespace f3m_00a36e30 {
 // Havok 5.5.0, hkpInternal.lib, hkpGskManifoldUtil.obj.
 // Reconstructed from the release and hybrid records of hkpGskManifoldUtil.cpp:
@@ -12979,6 +12990,7 @@ checkReadSector:
 }
 
 // @f3 0x00a3e820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxBoxCollisionDetection::calcManifold
 // FUN_00a3e820 = Havok 5.5.0 hkpBoxBoxCollisionDetection::calcManifold (hkpInternal.lib, hkpBoxBoxCollisionDetection.obj).
 // Built /MT /Ox /Ob1 /Oi /Ot /GF /GS- (Havok release set; the pack lists /Od). Body = chk_2620779f645443579cc3 (another
 // contributor: real bodies for FUN_00a3d7c0 / FUN_00a3cc40, SDK accessors) plus one dead `if ( 0 )` block in

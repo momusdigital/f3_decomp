@@ -914,6 +914,7 @@ struct EffectC22
 
 // Moves each active particle in the emitter by applying force, decay, and turbulence based on the effect's movement type and elapsed time.
 // @f3 0x00ac25f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiPSysGravityModifier::Update
 #include <intrin.h>
 struct DirectVectorC22
 {

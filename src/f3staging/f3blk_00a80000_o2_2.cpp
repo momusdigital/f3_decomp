@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a9de50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSOcclusionPlane::GetVertices
 extern const NiPoint3 NiPoint3_ZERO;
 extern const double DAT_01072f80;
 extern int g_012030b0;
@@ -326,6 +327,7 @@ int __cdecl FUN_00a808b0(void* shape, int key, f3m_00a808b0::Visitor* visitor)
 }   // namespace f3m_00a808b0
 
 // @f3 0x00a9fa20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMultiBoundOBB::GetPlanes
 namespace f3m_00a9fa20 {
 namespace BoxPlanes2246 {
 struct Point {
@@ -376,6 +378,7 @@ void Box::FUN_00a9fa20(Plane* planes) const {
 }   // namespace f3m_00a9fa20
 
 // @f3 0x00a908d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintUtils::getConstraintPivots
 namespace f3m_00a908d0 {
 namespace wa908d0 {
 struct hkError {
@@ -439,6 +442,7 @@ int __cdecl FUN_00a908d0(wa908d0::ConstraintInstance* inst, wa908d0::Vec4* pivot
 }   // namespace f3m_00a908d0
 
 // @f3 0x00a82c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkXmlObjectReader::ReadBase64
 extern const unsigned char DAT_00e88470[128];
 namespace f3m_00a82c50 {
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
@@ -590,6 +594,7 @@ void FUN_00a92f00(C925* context,
 }   // namespace f3m_00a92f00
 
 // @f3 0x00a8f6c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpPrimitiveDrawer::displayOrientedPoint
 namespace f3m_00a8f6c0 {
 namespace f3m_00a8f6c0 {
 
@@ -773,6 +778,7 @@ void FUN_00a92e00(SegA92* seg, const VecA92* to, unsigned int input, unsigned in
 }   // namespace f3m_00a92e00
 
 // @f3 0x00a97990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexPieceShape::getAabbImpl
 namespace f3m_00a97990 {
 namespace Aabb556
 {
@@ -850,6 +856,7 @@ void Shape::FUN_00a97990(const Transform& transform, float tolerance, Box& out)
 }   // namespace f3m_00a97990
 
 // @f3 0x00a8f9c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPrimitiveDrawer::displayArrow
 namespace f3m_00a8f9c0 {
 namespace N00a8f9c0 {
 
@@ -1365,6 +1372,7 @@ void __cdecl FUN_00a99d10(const ConvexShape* shapeA, const ConvexShape* shapeB, 
 }   // namespace f3m_00a99d10
 
 // @f3 0x00a8f470 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpPrimitiveDrawer::drawSemiCircle
 #include <math.h>
 namespace f3m_00a8f470 {
 namespace Sweep504
@@ -1446,6 +1454,7 @@ void Sweep::FUN_00a8f470(const Vec* center, Vec* axis, Vec* direction, float sta
 }   // namespace f3m_00a8f470
 
 // @f3 0x00a90290 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpPrimitiveDrawer::displayCone
 namespace f3m_00a90290 {
 // 0x00a90290: hkpPrimitiveDrawer::displayCone(hkReal coneAngle, const hkVector4& startPos,
 // const hkVector4& coneAxis, const hkVector4& perpVector, int numSegments, int color, hkReal coneSize, int tag)
@@ -2030,6 +2039,7 @@ bool* __cdecl FUN_00a8aae0(bool* output, const Config* config, const Vector* inp
 }   // namespace f3m_00a8aae0
 
 // @f3 0x00a91000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintChainUtil::addConstraintToPoweredChain
 namespace f3m_00a91000 {
 struct Callee {
     void FUN_00a715a0(void* p1, void* p2, void* p3, int a4, int a5, int a6);

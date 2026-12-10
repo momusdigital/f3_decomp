@@ -182,6 +182,7 @@ struct FUN_00a8ff50 {
 };
 
 // @fnv 0x00a8ff50
+// Proposed name (inferred, high confidence): NiScreenGeometryData::ScreenElement::ScreenElement
 FUN_00a8ff50::FUN_00a8ff50()
 {
     m_p = (int)&DAT_0109f814;
@@ -461,6 +462,7 @@ extern volatile long DAT_011f4400;
 extern const void* DAT_010a1478;
 extern const void* vftable_NiRefObject;
 // @fnv 0x00a9be80
+// Proposed name (inferred, high confidence): NiShaderConstantMap::NiShaderConstantMap
 FUN_00a9be80::FUN_00a9be80(int data) {
     m_vft = &vftable_NiRefObject;
     m_ref = 0;
@@ -741,6 +743,7 @@ struct FUN_00a8f810_class {
 };
 
 // @f3 0x0085b870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiMaterial::~NiMaterial
 void FUN_00a8f810_class::FUN_00a8f810()
 {
     *(const void**)this = &DAT_0109f73c;
@@ -840,6 +843,7 @@ struct FUN_00a5a390_shell {
 void __cdecl operator delete(void* p, unsigned int);
 // Calls DestroyFogProperty, then deletes this with size 0x1c if bDel is set, and returns this.
 // @fnv 0x00a950f0
+// Proposed name (inferred, high confidence): bhkRigidBody::`scalar deleting destructor'
 FUN_00a5a390_shell* FUN_00a5a390_shell::FUN_00a950f0(bool bDel)
 {
     DestroyFogProperty();
@@ -924,6 +928,7 @@ struct FUN_00a80580_cls {
 
 // Releases the two SpawnedRef members via reference counting, cleans up m_sub9c, then calls BaseTeardown.
 // @fnv 0x00a80580
+// Proposed name (inferred, high confidence): NiGeometry::~NiGeometry
 void FUN_00a80580_cls::FUN_00a80580()
 {
     *(void* volatile*)&m_vptr = (void*)&DAT_0109e04c;
@@ -1118,6 +1123,7 @@ struct FUN_00a81ba0_cls
 };
 
 // @fnv 0x00a81ba0
+// Proposed name (inferred, high confidence): NiSkinPartition::Partition::Partition
 FUN_00a81ba0_cls::FUN_00a81ba0_cls()
 {
     m_pVTable = (void*)&DAT_0109e470;

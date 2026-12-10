@@ -868,6 +868,7 @@ struct Holder
 
 // Initialises m14/m18 from two globals, then for each of the four channel arrays in m48 takes the first element as a minimum and the last element as a maximum.
 // @f3 0x008bfd40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiUVController::ResetKeyTimeExtrema
 extern float DAT_00db9568;
 extern float DAT_00db7260;
 void __thiscall Holder::FUN_00a45bc0()

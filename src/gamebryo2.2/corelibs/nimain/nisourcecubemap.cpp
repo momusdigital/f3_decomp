@@ -1407,6 +1407,7 @@ struct CubeCleanup
 
 // Releases pixels, calls FUN_00a5fca0, and calls FUN_00aa1460 with this and sizeof(CubeCleanup) when flags & 1.
 // @fnv 0x00a61250
+// Proposed name (inferred, high confidence): NiSourceCubeMap::`scalar deleting destructor'
 void* CubeCleanup::FUN_00a61250(unsigned int flags)
 {
     vtable = &DAT_0109babc;

@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004a6440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSProjectile::Load
 namespace f3m_004a6440 {
 extern "C" void* __cdecl _alloca(unsigned int);
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
@@ -392,6 +393,7 @@ bool Obj::FUN_004a6440(Rd* r)
 }   // namespace f3m_004a6440
 
 // @f3 0x004a3530 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSAddonNode::Load
 #include <intrin.h>
 extern unsigned int DAT_010701ac;
 namespace f3m_004a3530 {
