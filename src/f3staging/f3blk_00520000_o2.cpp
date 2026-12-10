@@ -2466,6 +2466,7 @@ bool FUN_0052c840(void* paramInfo, void* scriptData, void* thisObj, void* contai
 }
 
 // @f3 0x00525920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetIsID
 namespace f3m_00525920 {
 bool __cdecl FUN_00510610(unsigned int a1, RunResult* a2, int a3, unsigned int a4);
 
@@ -3175,6 +3176,7 @@ void __cdecl FUN_0052a470(int a0, int a1, int a2, int a3, int a4, int a5, int a6
 }   // namespace f3m_0052a470
 
 // @f3 0x005248d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetDetected
 namespace f3m_005248d0 {
 struct ParamInfo;
 struct Script;
@@ -5040,6 +5042,7 @@ bool __cdecl FUN_00525740(int a1,int a2,void* object,int a4,int a5,int a6,double
 }   // namespace f3m_00525740
 
 // @f3 0x00524eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetStage
 namespace f3m_00524eb0 {
 bool __cdecl FUN_0050fc80(unsigned int a1, RunResult* result, unsigned int a3, unsigned int a4);
 
@@ -6760,6 +6763,7 @@ bool __cdecl FUN_0052f660(int a,int b,int c,int d,int e,int f,void* out,int h) {
 }   // namespace f3m_0052f660
 
 // @f3 0x00524d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsCurrentFurnitureObj
 namespace f3m_00524d10 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 extern bool __cdecl FUN_00514740(void*,void*,int,double*);
@@ -7232,6 +7236,7 @@ bool __cdecl FUN_00525660(int a,int b,void* object,int d,int e,int f,double* res
 }   // namespace f3m_00525660
 
 // @f3 0x00524df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetQuestRunning
 namespace f3m_00524df0 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl FUN_0050fbe0(int,int,int,int);
 bool FUN_00524df0(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return FUN_0050fbe0(c,value,0,g);}
@@ -7284,6 +7289,7 @@ bool __cdecl FUN_0052ff60(int a,int b,int c,int d,int e,int f,double* result,int
 }   // namespace f3m_0052ff60
 
 // @f3 0x005250f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetFactionRankDifference
 namespace f3m_005250f0 {
 // 0x005250f0: script-command handler with two reference outputs.
 // Calls the shared varargs command evaluator FUN_00517950, then the
@@ -8916,6 +8922,7 @@ bool __cdecl FUN_00529e90(int a1,int a2,void* object,int a4,int a5,int a6,double
 }   // namespace f3m_00529e90
 
 // @f3 0x00525980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsInListFunction
 namespace f3m_00525980 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_00514af0(void*,int,int,double*);
@@ -9467,6 +9474,7 @@ bool FUN_00523ed0(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7
 }   // namespace f3m_00523ed0
 
 // @f3 0x005254e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetInSameCell
 namespace f3m_005254e0 {
 namespace match5254e0 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -11126,6 +11134,7 @@ bool __cdecl FUN_005217c0(void* a,void* b,void* reference,void* d,void* e,void* 
 }   // namespace f3m_005217c0
 
 // @f3 0x00524e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetQuestCompleted
 namespace f3m_00524e50 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl FUN_0050fc30(void*,void*,int,void*);
@@ -11557,6 +11566,7 @@ bool __cdecl FUN_0052da50(void* a,void* b,Object52da50* object){Target52da50* ta
 }   // namespace f3m_0052da50
 
 // @f3 0x00524cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsCurrentFurnitureRef
 namespace f3m_00524cb0 {
 namespace match524cb0 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -11861,6 +11871,7 @@ bool FUN_0052e8d0(int a,int b,int c,int d,int e,int f,double* result,int h){retu
 }   // namespace f3m_0052e8d0
 
 // @f3 0x00521650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_CenterOnWorld_Execute
 namespace f3m_00521650 {
 namespace Action1650 {
 struct Object {void* FUN_00501d20(unsigned,unsigned);void* FUN_00503ea0(unsigned,unsigned);};
@@ -12343,6 +12354,7 @@ bool __cdecl FUN_005265f0(int unusedFirst, int unusedSecond, TESObjectREFR* p)
 }   // namespace f3m_005265f0
 
 // @f3 0x00520570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetTerminalMenuPos_Execute
 namespace f3m_00520570 {
 void FUN_00689a90(float, float, float);
 
@@ -12405,6 +12417,7 @@ bool __cdecl FUN_0052caa0(unsigned int paramInfo, unsigned int scriptData, unsig
 }   // namespace f3m_0052caa0
 
 // @f3 0x005252e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetShouldAttack
 struct RunResult;
 bool __cdecl FUN_0050ff60(unsigned int a1, RunResult* result, int a3, unsigned int a4);
 
@@ -12504,6 +12517,7 @@ bool __cdecl FUN_00529f50(void* a0, int a1, void* a2, void* a3, int a4,
 }   // namespace f3m_00529f50
 
 // @f3 0x00525410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetInWorldspace
 struct RunResult;
 struct FUN_005101b0_Obj;
 
@@ -12820,6 +12834,7 @@ bool __cdecl FUN_005297e0(void*,void*,void* reference,void*,void*,void*,void* re
 }   // namespace f3m_005297e0
 
 // @f3 0x00524f10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetStageDone
 namespace f3m_00524f10 {
 class TESObjectREFR {
 public:
@@ -16521,6 +16536,7 @@ return success;
 }
 
 // @f3 0x00521e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_RestoreActorValue_Execute
 #include <math.h>
 namespace f3m_00521e30 {
 struct Actor521e {void FUN_006f6120(unsigned,float);};
@@ -47875,6 +47891,7 @@ bool __cdecl FUN_0053e880(void* paramInfo, void* scriptData, void* thisObj, void
 }
 
 // @f3 0x00522c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Cmd_SetAtStart_Execute
 #include <math.h>
 namespace f3m_00522c30 {
 

@@ -344,6 +344,7 @@ namespace G1365{extern float DAT_00dcfc60;}struct Reference1365{virtual void v0(
 }   // namespace f3m_00504f60
 
 // @f3 0x00519040 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::RemoveDelayedScriptActionReference
 namespace f3m_00519040 {
 
 namespace Remove173{

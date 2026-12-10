@@ -4258,6 +4258,7 @@ void FUN_0058c300(){if(DAT_01073a08&&DAT_01073a08->unkDAC)DAT_01073a08->unkDAC->
 }   // namespace f3m_0058c300
 
 // @f3 0x0058aa00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenManager::ClearBodyTexturesFromPalette
 namespace f3m_0058aa00 {
 struct InputAA00;
 struct ContextAA00 { void FUN_0055f490(InputAA00*,char*); void FUN_0055f580(InputAA00*,char*,char*); };
@@ -4717,6 +4718,7 @@ bool FUN_0058b6e0_owner::FUN_0058b6e0(FUN_0058b6e0_owner* other) {
 }   // namespace f3m_0058b6e0
 
 // @f3 0x00593ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenModel::GetEGTDataSize
 #include <vector>
 namespace f3m_00593ca0 {
 struct Record593ca0 {
@@ -4878,6 +4880,7 @@ float FUN_005850b0(float value, bool adjust)
 }   // namespace f3m_005850b0
 
 // @f3 0x0058daa0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): FR2MatrixVTC<float>::operator=
 #include <vector>
 #include <string.h>
 namespace f3m_0058daa0 {
@@ -5019,6 +5022,7 @@ extern unsigned char DAT_01073d64; extern float DAT_00f66104; extern int DAT_00f
 }   // namespace f3m_0059fcf0
 
 // @f3 0x0058aef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenManager::ApplyHairMorph
 namespace f3m_0058aef0 {
 namespace match58aef0 {
 struct Object58aef0;
@@ -5791,6 +5795,7 @@ bool Owner59b3::FUN_0059b360(int value){bool result=false;for(unsigned i=0;i<unk
 }   // namespace f3m_0059b360
 
 // @f3 0x0058d890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenModelMap::BSFaceGenModelMap
 extern int DAT_00dfbeb0,DAT_00dfbde4,DAT_00dfbe90;
 namespace f3m_0058d890 {
 extern void* __cdecl FUN_0089e810(unsigned);
@@ -10575,6 +10580,7 @@ void Cls::FUN_00587960(bool a, bool b, bool c, bool d) {
 }   // namespace f3m_00587960
 
 // @f3 0x0058bc80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenModelMap::KillModelTextureData
 extern int DAT_01073ab4;
 extern int DAT_01268fb8;
 extern const char DAT_00dfbe4c[];
@@ -17000,6 +17006,7 @@ float __cdecl FUN_00584210(Slot7Form* form, Slot7Actor* actor, float value, Slot
 }   // namespace f3m_00584210
 
 // @f3 0x0058d0d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenModelMap::SetAt
 #include <stddef.h>
 extern int DAT_00dfbe04;
 extern unsigned int DAT_010739fc;
@@ -17822,6 +17829,7 @@ bool Blend::FUN_00589f00(float step, Blend* other)
 }   // namespace f3m_00589f00
 
 // @f3 0x0058f5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenManager::CycleFaceGenCoordValue
 extern int DAT_01073a10;
 extern bool DAT_01073a01;
 namespace f3m_0058f5c0 {
@@ -19779,6 +19787,7 @@ float __cdecl FUN_00585150(int index, int type, bool flag) {
 }
 
 // @f3 0x0058c020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenModelMap::FreeLRUData
 namespace f3m_0058c020 {
 extern void (__stdcall* FUN_00d9b09c)(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -20228,6 +20237,7 @@ void Owner58bef0::FUN_0058bef0()
 }
 
 // @f3 0x0058d480 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSFaceGenModelMap::LoadEGTData
 namespace f3m_0058d480 {
 
 extern unsigned int DAT_010739fc;
@@ -20811,6 +20821,7 @@ void FaceOwner::FUN_0058d000(RefObject* object)
 }   // namespace f3m_0058d000
 
 // @f3 0x00593b90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenModel::GetEGMDataSize
 namespace f3m_00593b90 {
 namespace N593b90 {
 struct Elem6 { char b[6]; };
@@ -21264,6 +21275,7 @@ float FUN_005830a0(ActorValueOwner* attacker,Ref* target,Weapon* weapon,void* un
 }   // namespace f3m_005830a0
 
 // @f3 0x0058c860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenModelMap::OutputModelMapContents
 namespace f3m_0058c860 {
 struct MMgr {
     void Deallocate(void* p);
@@ -26652,6 +26664,7 @@ extern float DAT_00f65814;
 extern float DAT_00f65820;
 namespace f3m_00587660 {
 
+// Proposed name (inferred, high confidence): BSFaceGenAnimationData::GetTrackEyeXYMinMax
 void __cdecl FUN_00585bc0(float* minValue, float* maxValue)
 {
     float tmp = (float)(DAT_00f65814 * DAT_00dc2df0);
@@ -27321,6 +27334,7 @@ void __cdecl FUN_0059ace0(int selective) {
 }
 
 // @f3 0x0058f420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenManager::SetFaceCoordValue
 namespace f3m_0058f420 {
 namespace f3m_0058f420 {
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -28276,6 +28290,7 @@ FUN_00595df0::~FUN_00595df0()
 }   // namespace f3m_00595df0
 
 // @f3 0x00592370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenManager::SetFaceCoordAttribute
 namespace f3m_00592370 {
 namespace Small537 {
 struct Part {float FUN_00bdc9c0(int,int,void*,void*);void FUN_00bdcab0(int,void*,float*,void*);};
@@ -28770,6 +28785,7 @@ FUN_0058dc70::FUN_0058dc70() {
 }   // namespace f3m_0058dc70
 
 // @f3 0x00588ee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenImage::GetCompressedImage
 #include <math.h>
 #include <vector>
 
@@ -31175,6 +31191,7 @@ void Morph597::FUN_005970c0(Mesh597* mesh,int unused,float weight) {
 }   // namespace f3m_005970c0
 
 // @f3 0x0058e230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenManager::MergeFaceGenCoord
 #include <vector>
 #include <math.h>
 namespace f3m_0058e230 {
@@ -34621,6 +34638,7 @@ void __cdecl FUN_00590860(Node** ppkNode, Node** ppkOtherNode, FaceData* pkData,
 }
 
 // @f3 0x00591330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenManager::PrepareHeadForShaders
 // FUN_00591330: applies the FaceGen textures of a data block to a head node: for each of the eight parts, finds
 // the part's object by name, builds the detail and normal-map paths, loads the textures into the object's lighting
 // property and sets its flags; then colours the hair and accessory children with the packed colour at +0x64,

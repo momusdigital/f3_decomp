@@ -818,6 +818,7 @@ bool PathSmootherPOVSearch::FUN_005d31c0(const NavMeshEdgePoint& edge, Sphere& s
 }   // namespace f3m_005d31c0
 
 // @f3 0x005dbc20 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): AStarSearch<CombatPlanNode *,CombatPlanLink *>::GetOrCreateAStarNode
 extern unsigned int DAT_00e27ed4;
 namespace f3m_005dbc20 {
 

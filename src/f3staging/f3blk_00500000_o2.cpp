@@ -3588,6 +3588,7 @@ bool __cdecl FUN_0051e9a0() {
 }
 
 // @f3 0x00512320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetDefaultOpenConditionFunction
 namespace f3m_00512320 {
 struct CodexMaskObject { bool FUN_004e8040(unsigned); };
 bool __cdecl FUN_00512320(CodexMaskObject* object,int unused1,int unused2,double* result) {
@@ -4266,6 +4267,7 @@ bool FUN_00513170(Actor5131* actor,int a,int b,double* output){*output=0.0;if(ac
 }   // namespace f3m_00513170
 
 // @f3 0x005131c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetAnimActionConditionFunction
 namespace f3m_005131c0 {
 class Actor5131c0 {
 public:
@@ -4672,6 +4674,7 @@ int __cdecl FUN_00519fb0(ScriptSource* apData, ScriptLineBuffer* apBuffer)
 }   // namespace f3m_00519fb0
 
 // @f3 0x0051df70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTreeManager::AreLeavesVisible
 extern bool DAT_01073c88;
 namespace f3m_0051df70 {
 namespace match51df70 {
@@ -4761,6 +4764,7 @@ void Owner50ba::FUN_0050baa0(void* input){Owner50ba* source=FUN_00c0050a(input,0
 }   // namespace f3m_0050baa0
 
 // @f3 0x00517110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsPendingFadeDisabledReference
 namespace f3m_00517110 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);
@@ -4929,6 +4933,7 @@ bool __cdecl FUN_00513000(Ref5130* reference,void* second,void* third,double* re
 }   // namespace f3m_00513000
 
 // @f3 0x00512c00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsEssentialConditionFunction
 namespace f3m_00512c00 {
 struct Actor512c00 { void** table; bool Valid() { return ((bool (__thiscall *)(Actor512c00*))table[64])(this); } bool FUN_006f4a10(); };
 bool __cdecl FUN_00512c00(Actor512c00* actor,int b,int c,double* out) { *out=0.0; if(actor->Valid() && actor->FUN_006f4a10()) *out=1.0; return true; }
@@ -5164,6 +5169,7 @@ bool Script51a100::FUN_0051a100() {
 }   // namespace f3m_0051a100
 
 // @f3 0x00519d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptCompiler::IsValidVariableName
 namespace f3m_00519d00 {
 extern void* __cdecl FUN_004551c0(const char*);
 extern int __cdecl FUN_00c007fc(char*,unsigned,const char*);
@@ -6303,6 +6309,7 @@ void* Owner92::FUN_005174c0(unsigned int key){
 }   // namespace f3m_005174c0
 
 // @f3 0x00518c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::Run
 extern float DAT_01090bac,DAT_01071b88;
 namespace f3m_00518c40 {
 struct Result97{bool FUN_00541130();};
@@ -7711,6 +7718,7 @@ bool __cdecl FUN_00512670(Object2670* object,void* b,void* c,double* result){if(
 }   // namespace f3m_00512670
 
 // @f3 0x00519260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::CopyReferencedObjectList
 namespace f3m_00519260 {
 
 struct Heap_519260 {
@@ -8765,6 +8773,7 @@ void FUN_00508b50()
 }   // namespace f3m_00508b50
 
 // @f3 0x0050ea20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Sky::IsRaining
 extern double DAT_00dc2d08,DAT_00dc2e10,DAT_00dd1fa0,DAT_00dbbcb0;
 namespace f3m_0050ea20 {
 struct Data50ea{int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;int unk38;int unk3C;int unk40;int unk44;int unk48;int unk4C;int unk50;int unk54;int unk58;int unk5C;int unk60;int unk64;int unk68;int unk6C;int unk70;int unk74;int unk78;int unk7C;int unk80;int unk84;int unk88;int unk8C;int unk90;int unk94;int unk98;int unk9C;int unkA0;int unkA4;int unkA8;int unkAC;int unkB0;int unkB4;int unkB8;char unkBC;char unkBD;unsigned char upper;unsigned char lower;char unkC0;char unkC1;char unkC2;unsigned char flags;};
@@ -8773,6 +8782,7 @@ int Owner50ea::FUN_0050ea20(){return (first&&(first->flags&4)&&value>(float)(0.0
 }   // namespace f3m_0050ea20
 
 // @f3 0x00512e60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetLastHitCriticalConditionFunction
 namespace f3m_00512e60 {
 namespace Retry12E {
 struct Process {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;unsigned flags;bool Enabled(){return ((flags>>2)&1)!=0;}};
@@ -9471,6 +9481,7 @@ Item_00507440* Owner_00507440::FUN_00507440(Param_00507440* apFirst, Param_00507
 }   // namespace f3m_00507440
 
 // @f3 0x0051a6b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptCompileData::GetVariable
 class TESObjectREFR : public TESForm {
 public:
     void FUN_004eb9f0();
@@ -10610,6 +10621,7 @@ bool FUN_0051ea80(const ScriptParameter* parameters,const char* data,Ref* object
 }
 
 // @f3 0x0051ce00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptCompileData::~ScriptCompileData
 namespace f3m_0051ce00 {
 namespace f3m_0051ce00 {
 struct Heap_51ce00 { void FUN_0086ba60(void* memory); };
@@ -17213,6 +17225,7 @@ bool FUN_0050f190(Object* object,void* b,void* c,double* result) {
 }   // namespace f3m_0050f190
 
 // @f3 0x00518f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::AddPendingDisabledReference
 namespace f3m_00518f70 {
 struct RtlCriticalSection_518f70
 {
@@ -19969,6 +19982,7 @@ bool __cdecl FUN_0050f4d0(Object* object,int,int,double* out){*out=0.0;if(object
 }   // namespace f3m_0050f4d0
 
 // @f3 0x00517070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::IsPendingDisabledReference
 namespace f3m_00517070 {
 extern "C" __declspec(dllimport) void __stdcall fnv_EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall fnv_LeaveCriticalSection(void*);
@@ -27829,6 +27843,7 @@ BGSListForm8c0::BGSListForm8c0() {
 }   // namespace f3m_0050a8c0
 
 // @f3 0x005196e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ClearAllReferenceObjects
 namespace f3m_005196e0 {
 struct Heap96e0 { void FUN_0086ba60(void*); };
 extern Heap96e0 DAT_01090a78;
@@ -29037,6 +29052,7 @@ CamPath_506ef0* CamPath_506ef0::FUN_00506ef0(bool a1, Map_506ef0* a2) {
 }   // namespace f3m_00506ef0
 
 // @f3 0x0051e840 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ActivateFunction
 namespace n51e840 {
 struct Ref {
     unsigned int unk00, unk04, flags;
@@ -30581,6 +30597,7 @@ void Owner50c190::FUN_0050c190(){FUN_004547d0();Link50c190*old=data.link;data.fo
 }   // namespace f3m_0050c190
 
 // @f3 0x0051a630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptCompileData::ClearAllVariables
 namespace f3m_0051ce00 {
 
 struct Node51a630 {
@@ -30898,6 +30915,7 @@ unsigned short Owner::FUN_00516a20() {
 }
 
 // @f3 0x00518ff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::AddPendingEnabledReference
 namespace f3m_00518ff0 {
 struct RtlCriticalSection_518ff0
 {
@@ -32112,6 +32130,7 @@ void Thing::FUN_00518520(Buffer* buf)
 }   // namespace f3m_00518520
 
 // @f3 0x0051dd00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptCompiler::CompilePartialScript
 extern unsigned char DAT_0106cf3c;
 extern const char* DAT_00f5100c[];
 #include <string.h>
@@ -35071,6 +35090,7 @@ bool BGSMessage300::FUN_0050b300(TESFile300* file)
 }
 
 // @f3 0x0051a5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptCompileData::ClearAllReferenceObjects
 namespace n51a5b0 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -35364,6 +35384,7 @@ void Owner::FUN_00501450(Vec3* p, bool inverse) {
 }   // namespace f3m_00501450
 
 // @f3 0x00519840 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Script::InitFromCompileData
 #include <string.h>
 namespace f3m_00519840 {
 namespace match519840 {
@@ -35695,6 +35716,7 @@ void Node::FUN_00500810(unsigned int tag)
 }
 
 // @f3 0x00519b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptCompiler::GetFunction
 namespace n519b30 {
 struct Command {
     const char* longName;
@@ -36469,6 +36491,7 @@ BGSCameraPath::~BGSCameraPath()
 }
 
 // @f3 0x00516af0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptLocals::SaveGame
 namespace f3m_00516af0 {
 
 struct Form {
@@ -37556,6 +37579,7 @@ void FUN_00519d90_owner::FUN_00519d90() {
 }
 
 // @f3 0x00518b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::CreateLocalList
 namespace f3m_00518b20 {
 struct Pool_b0182 {
     void* FUN_0086b930(unsigned int size);
@@ -37648,6 +37672,7 @@ bool Owner::FUN_00509960(File* file) { if(file->FUN_00448cc0()!=95) return false
 }   // namespace f3m_00509960
 
 // @f3 0x00518670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptLocals::LoadGame
 #include <string.h>
 namespace f3m_00518670 {
 namespace load1384 {
@@ -38754,6 +38779,7 @@ void WS::FUN_005095d0()
 }   // namespace f3m_005095d0
 
 // @f3 0x005171c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::NeedsUpdate
 #include <string.h>
 namespace f3m_005171c0 {
 int __cdecl FUN_00c009eb(const char*,const char*);
@@ -42867,6 +42893,7 @@ FUN_00504d60::~FUN_00504d60()
 }
 
 // @f3 0x00516d00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ScriptLocals::LoadGame
 namespace f3m_n0_ns {
 extern const char DAT_00db5e48[];
 extern const char DAT_00db5ea8[];
@@ -45403,6 +45430,7 @@ void Owner::FUN_0050c540()
 }   // namespace f3m_0050c540
 
 // @f3 0x00519660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::ClearVariableList
 namespace f3m_00519660 {
 namespace Small531 {
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -45943,6 +45971,7 @@ bool FUN_0050ff60(Actor* ref,Actor* form,void* unused,double* out){
 }
 
 // @f3 0x005190a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::RunDelayedScriptActionsOnReferences
 namespace f3m_005190a0 {
 struct RtlCriticalSection_5190a0
 {
@@ -47685,6 +47714,7 @@ FUN_00500680::FUN_00500680()
 }   // namespace f3m_00500680
 
 // @f3 0x00517660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Script::GetValue
 namespace f3m_00517660 {
 extern "C" void _ReadWriteBarrier();
 namespace D517 {
