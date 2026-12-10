@@ -2110,6 +2110,7 @@ extern "C" int __cdecl FUN_00c1de2b(const char* path, int oflag, int shflag, int
 }   // namespace f3m_00c1de2b
 
 // @f3 0x00c1cad2 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): _tzset_nolock
 namespace f3m_00c1cad2 {
 namespace f3m_00c1cad2 {
 struct SYSTEMTIME_ { unsigned short wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds; };

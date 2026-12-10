@@ -873,6 +873,7 @@ NiTriShape* FUN_00a14a20_shell::FUN_00bf55f0(int aiChars, void* axColor, bool ab
 }  // namespace fo3_00bf55f0
 
 // @f3 0x00bf3f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Font::AddIcon
 namespace f3m_00bf3f30 {
 struct GQPoint3 {
     float x;
@@ -6150,6 +6151,7 @@ void FUN_00bf14c0(const char* definition, const char* image, AtlasString* textur
 }
 
 // @f3 0x00bfe5d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile3D::UpdateNIF
 #include <string.h>
 extern int DAT_01091f04;
 namespace f3m_00bfe5d0 {
@@ -6679,6 +6681,7 @@ FUN_00ab54f0* FontAtlasFactory::FUN_00bf57d0() {
 }   // namespace f3m_00bf57d0
 
 // @f3 0x00be8d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Controls::SaveControls
 extern char DAT_0116d880[];
 extern const char* DAT_0106ce10;
 extern const char* FUN_00f6dd94;
@@ -9119,6 +9122,7 @@ delete kTextureFile; kTextureFile=0; texture5->FUN_00555870(1); textures[index3]
 }
 
 // @f3 0x00bf5c80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FontManager::MakeImage
 #include <string.h>
 #include <windows.h>
 namespace task0672 {
@@ -11545,6 +11549,7 @@ FUN_0082ea60* A0FE20Cls::FUN_00bfa310(char* pcText, float fX, float fY, int iMod
 }
 
 // @f3 0x00bf37b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::ReadFile
 namespace f3m_00bf37b0 {
 extern __declspec(thread) int DAT_tls_0x298;
 struct ContextGuard {
@@ -11616,6 +11621,7 @@ Tile* Loader::FUN_00bf37b0(const char* path)
 }
 
 // @f3 0x00bfb3a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DebugText::DebugText
 #include <string.h>
 namespace f3m_00bfb3a0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -11651,6 +11657,7 @@ FUN_00bfb3a0::FUN_00bfb3a0(){
 }   // namespace f3m_00bfb3a0
 
 // @f3 0x00be6ea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::use_facet<std::ctype<char> >
 #include <locale>
 namespace f3m_00be6ea0 {
 const std::ctype<char>& FUN_00be6ea0(const std::locale& loc) {
@@ -11673,6 +11680,7 @@ const std::ctype<char>& FUN_00be6ea0(const std::locale& loc) {
 }   // namespace f3m_00be6ea0
 
 // @f3 0x00be7270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::use_facet<std::codecvt<char,char,int> >
 #include <locale>
 #include <typeinfo>
 namespace f3m_00be7270 {
@@ -20222,6 +20230,7 @@ FUN_0082ea60_l* Tile3DX_m::FUN_00bfe740()
 }
 
 // @f3 0x00bed540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::ReClipChildren
 namespace f3m_00bed540 {
 namespace f3m_00bed540 {
 
@@ -20745,6 +20754,7 @@ void Vec::FUN_00be2900(unsigned int n, Elem val)
 }   // namespace f3m_00be2900
 
 // @f3 0x00bf6980 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Font::AddTextIcon
 extern const char* DAT_011796bc;
 namespace f3m_00bf6980 {
 namespace nbf6980 {
@@ -21272,6 +21282,7 @@ unsigned int __cdecl FUN_00bfd070(const char* path, bool flag)
 }
 
 // @f3 0x00bf86a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FontManager::PrepHypertext
 #include <string.h>
 
 extern "C" int __cdecl toupper(int);
@@ -21756,6 +21767,7 @@ int __cdecl FUN_00be18a0(int first, int second, int third)
 }   // namespace f3m_00be18a0
 
 // @f3 0x00bfe0c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile3D::PostParse
 namespace f3m_00bfe0c0 {
 class FUN_00bfe0c0_Target
 {
@@ -25716,6 +25728,7 @@ float Obj::FUN_00bea810()
 }   // namespace f3m_00bea810
 
 // @f3 0x00be4930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FutBinaryFileC::readHeader
 #include <stdio.h>
 #include <string>
 namespace f3m_00be4930 {
@@ -26992,6 +27005,7 @@ void Value_00a09200::FUN_00beafa0()
 }
 
 // @f3 0x00beda30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::TileTemplate::GetItem
 namespace task2414 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
 struct String {char* data;unsigned short length,capacity;bool FUN_004019c0(const char*,unsigned);String& operator=(const char*s){FUN_004019c0(s,0);return *this;}};
@@ -29204,6 +29218,7 @@ void Menu2609::FUN_00bfcac0()
 }   // namespace f3m_00bfcac0
 
 // @f3 0x00bf6520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FontManager::Init
 namespace Task2608 {
 struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -29218,6 +29233,7 @@ void __cdecl FUN_00bf6520() { if(!DAT_011796f8) DAT_011796f8=new FUN_00bf5a50; }
 }
 
 // @f3 0x00bedec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::BuildStorage::NewSubTemplate
 namespace Worker2597 {
 struct Heap { void* FUN_0086b930(unsigned int); };
 extern Heap DAT_01090a78;
@@ -37029,6 +37045,7 @@ void __cdecl FUN_00be7890() {
 }   // namespace f3m_00be7890
 
 // @f3 0x00be6a20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::ctype<char>::ctype<char>
 #include <locale>
 namespace f3m_00be6a20 {
 
@@ -38439,6 +38456,7 @@ void Object::FUN_00bea5b0(int count) {
 }   // namespace f3m_00bea5b0
 
 // @f3 0x00bedf40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Tile::TileTemplate::ThrowAway
 namespace Poolbedf40 {
 struct Item {int unk00,unk04;void* buffer;unsigned short count,capacity;};
 extern unsigned DAT_01179668;extern Item* DAT_01179628[];
@@ -38522,6 +38540,7 @@ Object* Object::FUN_00be5cf0(char* buffer,unsigned size){if(file&&!FUN_00c083eb(
 }   // namespace f3m_00be5cf0
 
 // @f3 0x00be48a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FutBinaryFileC::writeHeader
 #include <stdio.h>
 #include <string>
 namespace f3m_00be48a0 {
@@ -40214,6 +40233,7 @@ FUN_00be4a80::FUN_00be4a80(const FUN_00be4a80& other):allocator(other.allocator)
 }   // namespace f3m_00be4a80
 
 // @f3 0x00be6110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): std::basic_filebuf<char,std::char_traits<char> >::_Endwrite
 #include <stdio.h>
 #include <string>
 #include <locale>
@@ -40577,6 +40597,7 @@ UITile* FUN_00beb8c0(UITile* pTile, const char* pcPath)
 }   // namespace f3m_00beb8c0
 
 // @f3 0x00bf9520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FontManager::PrepText
 #include <string.h>
 namespace f3m_00bf9520 {
 
@@ -42177,6 +42198,7 @@ bool FutFile::FUN_00be4cb0(std::string name)
 }   // namespace f3m_00be4cb0
 
 // @f3 0x00bf7520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FontManager::CollectTo
 #include <string.h>
 namespace f3m_00bf7520 {
 
@@ -43712,6 +43734,7 @@ bool FUN_00bfbad0(S00bfbad0_NiNode* node, const char* text, int offset, float li
 }
 
 // @f3 0x00be2450 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 namespace f3m_00be2450 {
@@ -43891,6 +43914,7 @@ void EntryVector::FUN_00be0a80(iterator where, size_type count, const Entry& val
 }   // namespace f3m_00be0a80
 
 // @f3 0x00be0810 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00be0810 {
 namespace insert_be0810 {
@@ -44290,6 +44314,7 @@ Vector12::Vector12(const Vector12& _Right)
 }   // namespace f3m_00be0cf0
 
 // @f3 0x00be2e90 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 #include <memory>
@@ -44374,6 +44399,7 @@ void Vec::FUN_00be2e90(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00be2e90
 
 // @f3 0x00be2180 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 #include <memory>

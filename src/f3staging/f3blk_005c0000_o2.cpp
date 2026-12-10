@@ -17605,6 +17605,7 @@ FUN_005d1bd0::FUN_005d1bd0(unsigned int maxSize, unsigned int size, void* alloca
 }
 
 // @f3 0x005cd590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::Search
 namespace f3m_005cd590 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 namespace n5cd590 {

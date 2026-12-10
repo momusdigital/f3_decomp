@@ -2898,6 +2898,7 @@ FUN_0046c560::~FUN_0046c560()
 }   // namespace f3m_0046c560
 
 // @f3 0x0046b690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDecalManager::GetInstance
 struct Mem_46b690 {
     void* Allocate(unsigned int size);
     void Free(void* p);
@@ -6377,6 +6378,7 @@ int FUN_004758a0(const char* s)
 }   // namespace f3m_004758a0
 
 // @f3 0x00474ba0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSClonePools::GetInstance
 // FUN_00474ba0 - singleton getter with lazy creation
 // 00474ae0 constructs the 8-byte object; 0086b930 is MemoryManager::Allocate.
 

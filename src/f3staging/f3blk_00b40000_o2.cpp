@@ -13554,7 +13554,7 @@ void __stdcall FUN_00b4c3b0(Arg* arg) {
 }
 
 // @f3 0x00b4eaf0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): ApplyBoneMatrixShaderConstants
+// Proposed name (inferred, high confidence): GeometryDecalShader::SetupBoneMatrices
 namespace DispatchB4eaf0 {
 struct First {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;void* data;};
 struct Second {int unk00;void* data;int unk08,unk0c,unk10,unk14,unk18,unk1c;unsigned short count;};

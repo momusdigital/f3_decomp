@@ -8199,6 +8199,7 @@ void Queue::FUN_00bd24f0(int a1, int a2, int a3, int a4, Ptr p, Vec3 v)
 }
 
 // @f3 0x00bd6870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::ProcessMessages
 #include <windows.h>
 namespace Queue547
 {
@@ -14182,6 +14183,7 @@ Node* FUN_00bc27c0() {
 }   // namespace f3m_00bc27c0
 
 // @f3 0x00bd3970 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTPointerListBase<>::AddTail
 namespace f3m_00bd3970 {
 namespace Task2475 {
 struct Node { Node* next; Node* previous; void* element; };
@@ -15659,6 +15661,7 @@ void FUN_00bd8140_Obj::FUN_00bd8140(int* param_2, int* param_3)
 }   // namespace f3m_00bd8140
 
 // @f3 0x00bdcab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FanGenCtlsGrpC::setAttributes
 extern const float DAT_00dbe7b8,DAT_00e08970,DAT_00dc2340,DAT_00dbe7bc;
 extern const char DAT_00ea911c[];
 namespace f3m_00bdcab0 {
@@ -20151,6 +20154,7 @@ bool AudioManagerTarget::FUN_00bd28c0(unsigned int id, float seconds) {
 }
 
 // @f3 0x00bd1f10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AudioMessageStack::Push
 #include <windows.h>
 namespace f3m_00bd1f10 {
 namespace f3_2716 {
@@ -29659,6 +29663,7 @@ extern "C" void __cdecl FUN_00bd7a00(void) { DAT_00ea8924 = (char)DAT_00ea8924_h
 }   // namespace f3m_00bd7c10
 
 // @f3 0x00bdc820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FR2MatrixVTC<float>::operator-
 namespace f3m_00bdc820 {
 extern "C" void __cdecl FUN_00bdc3d0(const char* file, int line);
 void __cdecl FUN_00c01e8b();
@@ -31966,6 +31971,7 @@ void Object::FUN_00bcd270(int offset,int mode){int target;if(mode==DAT_00e2c4d0)
 }   // namespace f3m_00bcd270
 
 // @f3 0x00bd0f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSoundMessage::operator=
 namespace f3m_00bd0f80 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -34289,6 +34295,7 @@ void f3m_00bd8580::AudioAttenuation::FUN_00bd8580(unsigned short ausFirst, unsig
 }   // namespace f3m_00bd8580
 
 // @f3 0x00bd20f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::Initialize
 namespace wbd20f0 {
 
 struct Heap { void* FUN_0086b930(unsigned size); void FUN_0086ba60(void* p); };
@@ -34408,6 +34415,7 @@ void Manager::FUN_00bd20f0()
 }
 
 // @f3 0x00bd3f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::GetFromCache
 #include <windows.h>
 #include <stdlib.h>
 namespace f52_00bd3f00 {
@@ -34744,6 +34752,7 @@ std::vector<Spawn*> Spawner::FUN_00bc6640()
 }   // namespace f3m_00bc6640
 
 // @f3 0x00bd3440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::UpdateMovingSounds
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 namespace audioBD3440 {
@@ -35524,6 +35533,7 @@ using namespace f3m_00bc99d0;
 }   // namespace f3m_00bc99d0
 
 // @f3 0x00bd2ad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::SetAttenuationCurve
 #include <windows.h>
 namespace f3m_00bd2ad0 {
 
@@ -35736,6 +35746,7 @@ Hash** __cdecl FUN_00bca680(Archive* archive, unsigned int count, Hash** results
 }
 
 // @f3 0x00bd3d60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudioManager::AddToCache
 #include <windows.h>
 extern "C" __declspec(dllimport) void __stdcall fnv_EnterCriticalSection(CRITICAL_SECTION* lock);
 extern "C" __declspec(dllimport) void __stdcall fnv_LeaveCriticalSection(CRITICAL_SECTION* lock);
@@ -36120,6 +36131,7 @@ bool __cdecl FUN_00bde750(const std::string& fileName, unsigned int* outputValue
 }   // namespace f3m_00bde750
 
 // @f3 0x00bdcf90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FanGenCtlsGrpC::readFromFile
 #include <math.h>
 #include <string.h>
 
@@ -36450,6 +36462,7 @@ void FUN_00bc1a70(const ns_00bc1a70::Point2& dirIn) {
 }
 
 // @f3 0x00bdee60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00bdee60 {
 namespace f3m_00bdee60 {
@@ -38967,6 +38980,7 @@ Row* FUN_00bdcef0(const Row* first, const Row* last, Row* destination,
 }   // namespace f3m_00bdcef0
 
 // @f3 0x00bde380 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 namespace f3m_00bde380 {
 
 
