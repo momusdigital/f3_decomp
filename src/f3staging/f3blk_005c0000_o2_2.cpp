@@ -635,6 +635,7 @@ bool SearchC::FUN_005c6320(QueryC* query,OutputC* output) {
 }   // namespace f3m_005c6320
 
 // @f3 0x005d31c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmootherPOVSearch::DoubleCheckArcAgainstNavMesh
 #include <math.h>
 extern float DAT_00e00ea4;
 extern float DAT_00e00ea0;

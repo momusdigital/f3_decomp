@@ -686,6 +686,7 @@ unsigned int* __thiscall FUN_005d2e20_Obj::FUN_005d2e20(unsigned char flag)
 }   // namespace f3m_005d2e20
 
 // @f3 0x005c32b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshBounds::SetFromBoundsChunk
 #include <stdlib.h>
 #include <string.h>
 namespace f3m_005c32b0 {
@@ -2243,6 +2244,7 @@ bool FUN_005df1f0_shell::FUN_005df1f0(unsigned short key)
 }   // namespace f3m_005df1f0
 
 // @f3 0x005c6180 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::GetPathToNode
 namespace f3m_005c6180 {
 struct Point5c6180 { int x,y,z; };
 struct Edge5c6180 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; void FUN_005c4570(Edge5c6180*); };
@@ -2287,6 +2289,7 @@ void* Allocator1491::FUN_005d2e00(unsigned int count)
 }
 
 // @f3 0x005d9b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshInfoMap::FindNavMeshInfoForCellKey
 namespace f3m_005d9b20 {
 struct Map5d9b {bool FUN_00bea7b0(unsigned,void**);};
 struct Key5d9b {int unk00,unk04,unk08;unsigned unk0C;};
@@ -2330,6 +2333,7 @@ void* Array5D::FUN_005dbd60(int flag)
 }
 
 // @f3 0x005c4340 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): AngleSinCosArc::AngleSinCosArc
 namespace f3m_005c4340 {
 struct CodexFloatCopy {
     float first;
@@ -2807,6 +2811,7 @@ void Owner5c4ed0::FUN_005c4ed0(bool release) {
 }   // namespace f3m_005c4ed0
 
 // @f3 0x005df790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleCutter::IsPointInObstacleArea
 namespace f3m_005df790 {
 struct Count5df7 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; unsigned unk28;};struct Owner5df7 {int unk00,unk04;Count5df7* unk08;bool FUN_005df790(void*);};extern const float DAT_00dbeb38,DAT_00dc216c;extern bool __cdecl FUN_005e4620(void*,int*,float,float);
 bool Owner5df7::FUN_005df790(void* input){for(unsigned i=0;i<unk08->unk28;++i)if(FUN_005e4620(input,&unk04,DAT_00dc216c,DAT_00dbeb38))return true;return false;}
@@ -2891,6 +2896,7 @@ bool __stdcall FUN_005ccbc0(NodeCBC0* node,RecordsCBC0* records,EdgesCBC0* edges
 }   // namespace f3m_005ccbc0
 
 // @f3 0x005d96e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshInfo::GetInteriorCell
 namespace f3m_005d96e0 {
 class TESForm {
 public:
@@ -4897,6 +4903,7 @@ void* NodeOwner::FUN_005d02f0(unsigned count) {
 }   // namespace f3m_005d02f0
 
 // @f3 0x005cf590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshSearchLOS::SetNodeData
 #include <math.h>
 namespace f3m_005cf590 {
 
@@ -6063,6 +6070,7 @@ DeletingArray* DeletingArray::FUN_005d3ac0(unsigned flags) {
 }   // namespace f3m_005d3ac0
 
 // @f3 0x005c3220 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NavMeshBounds::~NavMeshBounds
 namespace f3m_005c3220 {
 // FUN_005c3220: destructor of the record class; destroys its two dynamic arrays
 // (a18: vtable 0xe00ddc, 6-byte elements; a28: vtable 0xdbe764, 12-byte elements).
@@ -6141,6 +6149,7 @@ void SlotOwner::FUN_005d1eb0(unsigned short slot, unsigned short value, bool fla
 }   // namespace f3m_005d1eb0
 
 // @f3 0x005d9710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshInfo::GetCell
 extern int DAT_00f46078;
 extern int DAT_00f47a58;
 extern int DAT_00f47a3c;
@@ -6591,6 +6600,7 @@ void BSScrapArray<Segment5cc7e0,1024>::FUN_005cc7e0() {
 }
 
 // @f3 0x005df430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleCutter::SetObstacleCount
 namespace f3m_005df430 {
 struct Node16
 {
@@ -7096,6 +7106,7 @@ FUN_005c5b60::FUN_005c5b60(){table=DAT_00e00efc;allocator=reinterpret_cast<Heap5
 }   // namespace f3m_005c5b60
 
 // @f3 0x005c3660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshGrid::GetTriangleData
 namespace f3m_005c3660 {
 namespace f3m_005c3660 {
 double __cdecl FUN_00c00d40(double);
@@ -7670,6 +7681,7 @@ FUN_005dbbb0::~FUN_005dbbb0() {}
 }   // namespace f3m_005dbbb0
 
 // @f3 0x005c16b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::AddObstacleUndoData
 namespace f3m_005c16b0 {
 namespace task1224 {
 struct Object {virtual void v0();virtual void Delete();long refs;
@@ -8741,6 +8753,7 @@ void Owner::FUN_005c8890(bool enabled) {
 }
 
 // @f3 0x005df580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleCutter::CheckTriangleAgainstObstacle
 namespace f3m_005df580 {
 namespace f3m_005df580 {
 
@@ -9526,6 +9539,7 @@ Node* Owner::FUN_005cc9d0()
 }   // namespace f3m_005cc9d0
 
 // @f3 0x005c48c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshPOVSearch::CheckSegmentAgainstPOVs
 namespace f3m_005c48c0 {
 struct QueryObject;
 struct QueryLinks {
@@ -10672,6 +10686,7 @@ bool __cdecl FUN_005dd580(const Point* a, const Point* b, const Point* c, const 
 }   // namespace f3m_005dd580
 
 // @f3 0x005d8d70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshInfo::SetFromPortalChunk
 #include <stdlib.h>
 namespace f3m_005d8d70 {
 struct RefMap_5d8d70 { bool FUN_00bea7b0(unsigned int id, void** out); };
@@ -10722,6 +10737,7 @@ void Object_5d8d70::FUN_005d8d70(unsigned int* p,EndianFile* file,int version) {
 }   // namespace f3m_005d8d70
 
 // @f3 0x005d1d10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NavMeshSearchSLPoint::FindStraightLinePath
 namespace f3m_005d1d10 {
 struct MemoryManager1d10 {
     void* FUN_0086bcb0();
@@ -11932,6 +11948,7 @@ Obj_005d8c80::~Obj_005d8c80()
 }   // namespace f3m_005d8c80
 
 // @f3 0x005cbe40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshRender::UpdateRenderOnlyNavMeshes
 namespace f3m_005cbe40 {
 struct Options { float value; bool b4; bool b5; bool b6; bool b7; bool b8; Options() { value=0; b4=false; b5=false; b6=false; b7=false; b8=false; } };
 struct Member9C { void FUN_00aaab30(); };
@@ -13415,6 +13432,7 @@ unsigned OwnerC5c::FUN_005c5cf0(void* a,void* b) { const unsigned i = entries.FU
 }   // namespace f3m_005c5cf0
 
 // @f3 0x005ce9e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshSearchFlee::BuildNodePath
 namespace n5ce9e0 {
 
 struct Pt3
@@ -13612,6 +13630,7 @@ Entry* Search::FUN_005d4b00(const SearchKey* a, const SearchLink* b)
 }   // namespace f3m_005d4b00
 
 // @f3 0x005d1f20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshTriangle::GetCoverLevel
 #include <math.h>
 extern float DAT_00f67f08;
 namespace f3m_005d1f20 {
@@ -13647,6 +13666,7 @@ unsigned int __cdecl FUN_005d1f20(float scale, bool a, bool b)
 }   // namespace f3m_005d1f20
 
 // @f3 0x005dfc00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshObstacleCutter::CheckPotentialEdgeAgainstRunningEdgeList
 namespace f3m_005dfc00 {
 namespace Match5dfc00 {
 struct Vec2 { float x,y; Vec2(float a,float b):x(a),y(b){} };
@@ -14027,6 +14047,7 @@ int FUN_005dccb0(f3m_005dccb0::V3d* p1, f3m_005dccb0::V3d* p2, f3m_005dccb0::V3d
 }   // namespace f3m_005dccb0
 
 // @f3 0x005d73e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmootherPOVSearch::AddIntersectingPOVsAsBadNodes
 namespace f3m_005d73e0 {
 namespace NarrowPortal5d73 {
     struct SearchNode;
@@ -16136,6 +16157,7 @@ bool NavMeshInfoSearch::FUN_005dc1c0(const AStarNode* pNode, NodeArray* pConnect
 }
 
 // @f3 0x005c0690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::FindRandomPointWithinRadius
 #include <math.h>
 
 // Based on the historical draft by another contributor (2026-11-05),
@@ -17431,6 +17453,7 @@ void __stdcall FUN_005df2d0(c5df2d0::Record* target, const c5df2d0::Record* sour
 }   // namespace f3m_005df2d0
 
 // @f3 0x005cc950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::AddStartNode
 namespace f3m_005cc950 {
 namespace Insert5cc950 {
 struct Data {unsigned a,b,c,d,e;};struct Node {int unk00;float value;Data position;};
@@ -17536,6 +17559,7 @@ void Object::FUN_005d20e0(Record& out,Item* item,int value){out.item=item;out.va
 }   // namespace f3m_005d20e0
 
 // @f3 0x005d1bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSScrapArray<NavMeshSearchNode,1024>::BSScrapArray<NavMeshSearchNode,1024>
 namespace f3m_005d1bd0 {
 struct Heap1bd0 { void* FUN_0086bcb0(); };
 extern Heap1bd0 DAT_01090a78;
@@ -17790,6 +17814,7 @@ bool NavMeshGrid::FUN_005c3a70(unsigned char* source, unsigned int, InputFile* f
 }
 
 // @f3 0x005c5e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::GetOrCreateAStarNode
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 extern unsigned DAT_00e27ed4;
@@ -17909,6 +17934,7 @@ int Owner5C5E::FUN_005c5e80(const void* id, float score, Item5C5E** outItem) {
 }   // namespace f3m_005c5e80
 
 // @f3 0x005c1a20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::CreatePOVs
 #include <math.h>
 #include <string.h>
 namespace f3m_005c1a20 {
@@ -18898,6 +18924,7 @@ int Cache::FUN_005cc560(unsigned int key, float value, Entry** out)
 }
 
 // @f3 0x005cf370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshSearchHide::BuildNodePath
 #include <math.h>
 
 namespace S005cf370_ns {
@@ -19937,6 +19964,7 @@ void CopyArray6::FUN_005c30a0(CopyArray6* apTarget)
 }   // namespace f3m_005c30a0
 
 // @f3 0x005c1610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::ClearAllObstacles
 extern int DAT_00e00d7c;
 namespace f3m_005c1610 {
 
@@ -20834,6 +20862,7 @@ void Walker::FUN_005d4250(Mesh* mesh,unsigned short index,const Point* from,cons
 }
 
 // @f3 0x005d8840 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NavMeshInfo::SetFromInfoChunk
 #include <intrin.h>
 struct EndianFile;
 void FUN_00454a40(unsigned* id, EndianFile* file);
@@ -20995,6 +21024,7 @@ void Owner5d9f90::FUN_005d9f90(Entry5d9f90* entry)
 }   // namespace f3m_005d9f90
 
 // @f3 0x005cd600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshSearch::BuildNodePath
 #include <math.h>
 extern void* FUN_00db5c04;
 namespace f3m_005cd600 {
@@ -21580,6 +21610,7 @@ bool Arc5c4370::FUN_005c4370(const Angle5c4370* angle)
 }   // namespace f3m_005c4370
 
 // @f3 0x005c46e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshPOVSearch::CheckArcAgainstPOVs
 namespace f3m_005c46e0 {
 namespace f3m_005c46e0 {
 
@@ -22037,6 +22068,7 @@ float FUN_005dce20(const NiPoint3& point, const NiPoint3& start, const NiPoint3&
 }   // namespace f3m_005dce20
 
 // @f3 0x005d81b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmootherPOVSearch::SmoothPath
 #include <math.h>
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -22378,6 +22410,7 @@ finish:
 }
 
 // @f3 0x005c50a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshPOVSearch::CheckArcAgainstNavMesh2
 #include <math.h>
 extern const float DAT_00e00ea0,DAT_00e00ea4;
 namespace f3m_005c50a0 {
@@ -25458,6 +25491,7 @@ bool NavMeshSearchFlee::FUN_005cee70(SearchNode* origin, NodeArray* output)
 }
 
 // @f3 0x005d0f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshSearchSLPoint::CheckPointOnGoalCircle
 #include <math.h>
 namespace f3m_005d0f30 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -26664,6 +26698,7 @@ bool Search::FUN_005ce550(SearchNode* origin, NodeArray* output)
 }
 
 // @f3 0x005d91a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMeshInfo::CreateFromNavMesh
 namespace f3m_005d91a0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -29596,6 +29631,7 @@ void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
 }   // namespace f3m_005c9bf0
 
 // @f3 0x005c08a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::GetOverlappedTriangleList
 #include <float.h>
 #include <math.h>
 namespace f3m_005c08a0 {

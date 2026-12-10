@@ -5127,6 +5127,7 @@ bool Vector594530::FUN_00594530(unsigned int count) {
 }
 
 // @f3 0x00596870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenModel::ApplyCoordinateToNewMesh
 namespace f3m_00596870 {
 struct Ref5968;typedef void (__thiscall *Destroy5968)(Ref5968*);struct Table5968 {int unk00;Destroy5968 unk04;};extern long (__stdcall *DAT_00d9b064)(long*);struct Ref5968 {Table5968* unk00;long unk04;void IncRefCount();void DecRefCount(){if(!DAT_00d9b064(&unk04))unk00->unk04(this);}};struct Owner5968 {bool FUN_00593970(NiPointer<Ref5968>*);bool FUN_00596070(void*,Ref5968*,bool);bool FUN_00596870(void*,NiPointer<Ref5968>*);};
 bool Owner5968::FUN_00596870(void* input,NiPointer<Ref5968>* output){if(!input)return false;if(!FUN_00593970(output))return false;if(!FUN_00596070(input,*output,true)){*output=(Ref5968*)0;return false;}return true;}
@@ -7366,6 +7367,7 @@ Value49c0& Value49c0::FUN_005949c0(const Value49c0& source) {
 }   // namespace f3m_005949c0
 
 // @f3 0x00595c60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): EGMData::EGMData
 #include <string.h>
 namespace f3m_00595c60 {
 namespace Read5c60 {
@@ -7386,6 +7388,7 @@ int Owner58ab90::FUN_0058ab90(){if(!begin)return 0;return end-begin;}
 }   // namespace f3m_0058ab90
 
 // @f3 0x00599a30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenNiNode::CopyMembers
 namespace f3m_00599a30 {
 extern long (__stdcall *DAT_00d9b064)(long*);extern long (__stdcall *DAT_00d9b068)(long*);
 struct Ref599a30 {void** table;long refs;void IncRefCount(){DAT_00d9b068(&refs);}void DecRefCount(){if(!DAT_00d9b064(&refs))((void(__thiscall*)(Ref599a30*))table[1])(this);}};
@@ -8399,6 +8402,7 @@ void* __cdecl FUN_0058ada0(FUN_0058ada0_Node* node)
 }   // namespace f3m_0058ada0
 
 // @f3 0x00596650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenModel::UnloadEGTData
 namespace f3m_00596650 {
 struct Heap665 { void FUN_0086ba60(void*); };
 struct Child665 { void FUN_00595df0(); };
@@ -10822,6 +10826,7 @@ const char* __cdecl FUN_0058c410(String& result,const char* path) {
 }   // namespace f3m_0058c410
 
 // @f3 0x005950c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): EGTData::Create
 namespace f3m_005950c0 {
 namespace task1170 {
 struct Memory {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Memory DAT_01090a78;
@@ -17498,6 +17503,7 @@ FUN_00595d30::~FUN_00595d30()
 }   // namespace f3m_00595d30
 
 // @f3 0x0059b8e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTreeManager::Create
 namespace f3m_0059b8e0 {
 struct TlsData {
   int unk00;
@@ -18132,6 +18138,7 @@ float __cdecl FUN_00585650(ScaleInput2139 input) {
 }
 
 // @f3 0x00599f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenNiNode::UpdateMorphing
 namespace Task1987 {
 struct Actor;
 struct Process {
@@ -26749,6 +26756,7 @@ void S00587660_Owner::FUN_00587660(float newX, float newY)
 }   // namespace f3m_00587660
 
 // @f3 0x0059e5a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTreeModel::CreateBillboardGeometry
 namespace f3m_0059e5a0 {
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
@@ -27250,6 +27258,7 @@ void S0059e5a0_Owner::FUN_0059e5a0(Holder* holder)
 }
 
 // @f3 0x0059ace0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTreeManager::ClearModelCache
 namespace Cleanup59 {
 struct CriticalSection;
 extern "C" __declspec(dllimport) void __stdcall FUN_00d9b09c(CriticalSection*);
@@ -27434,6 +27443,7 @@ unlock:
 }
 
 // @f3 0x0059bd60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTreeManager::Update
 namespace S0059bd60_ {
 
 struct Point {
@@ -36925,6 +36935,7 @@ Vec593* Vec593::FUN_005945d0(const std::vector<Record593>& right) {
 }   // namespace f3m_005945d0
 
 // @f3 0x00595130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenModel::ApplyCoordinateTexturingToMesh
 #include <vector>
 #include <new>
 #include <string.h>

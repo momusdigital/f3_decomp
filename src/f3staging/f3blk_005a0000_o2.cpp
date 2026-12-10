@@ -4076,6 +4076,7 @@ CodexIndexEntry* __cdecl FUN_005a1c20(int index) {
 }
 
 // @f3 0x005bcd40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<unsigned short,NiPointer<ObstacleData> > >,unsigned short,NiPointer<ObstacleData> >::GetAt
 namespace f3m_005bcd40 {
 struct Ref5bcd40;
 struct RefVt5bcd40 { void* unk00; void (__thiscall* destroy)(Ref5bcd40*); };
@@ -4787,6 +4788,7 @@ void Value5ad3::FUN_005ad390(Stream5ad3* stream){stream->FUN_006e1830(this,1,0);
 }   // namespace f3m_005ad390
 
 // @f3 0x005ab220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PACK_USE_WEAPON_DATA_PKW2::Endian
 #include <stdlib.h>
 namespace f3m_005ab220 {
 inline void CodexEndian16(void* address) { unsigned short* value=(unsigned short*)address; *value=_byteswap_ushort(*value); }
@@ -4883,6 +4885,7 @@ void TESPackage::FUN_005a4270(const PackageSchedule* newSchedule)
 }   // namespace f3m_005a4270
 
 // @f3 0x005a55b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESPackage::GetLocationReference
 namespace f3m_005a55b0 {
 namespace match5a55b0 {
 struct Owner5a55b0;struct Item5a55b0;struct Link5a55b0;
@@ -5562,6 +5565,7 @@ void CondData::FUN_005ae780(TESFile* file)
 }   // namespace f3m_005ae780
 
 // @f3 0x005a7d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESPackage::GetSearchLocationCell
 namespace f3m_005a7d40 {
 
 struct Owner5a7d40 {
@@ -6383,6 +6387,7 @@ void Owner5b3740::FUN_005b3740() {
 }   // namespace f3m_005b3740
 
 // @f3 0x005a4300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESPackage::SetPackageConditions
 namespace f3m_005a4300 {
 namespace f3m_005a4300 {
 
@@ -6502,6 +6507,7 @@ const char* FUN_005a2890(unsigned index) { if(index<=72) { Entry* entry=DAT_0107
 }
 
 // @f3 0x005ad5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PackageSchedule::Copy
 namespace f3m_005ad5c0 {
 struct CodexByteCopy {
     unsigned char first;
@@ -6799,6 +6805,7 @@ float FUN_005a2620(A5a2620::Actor* actor, int av, float delta) {
 }
 
 // @f3 0x005b8b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::GetMatchingEdge
 namespace f3m_005b8b80 {
 struct A5b8b80 {
     int FUN_005b8a30(unsigned short, int, int, int, int);
@@ -8672,6 +8679,7 @@ Owner* Owner::FUN_005bbc00(unsigned flags){table=&DAT_00e00a3c;if(data){DAT_00e0
 }   // namespace f3m_005bbc00
 
 // @f3 0x005ad000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PackageLocation::Save
 #include <stdlib.h>
 #include <string.h>
 namespace f3m_005ad000 {
@@ -9228,6 +9236,7 @@ void Header5bae40::FUN_005bae40()
 }   // namespace f3m_005bae40
 
 // @f3 0x005b3b10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTempEffectParticle::GetControllerLifetime
 namespace f3m_005b3b10 {
 struct Node5b3b10 {
     int unk00;
@@ -10356,6 +10365,7 @@ void Q45c0::FUN_005a45c0() {
 }   // namespace f3m_005a45c0
 
 // @f3 0x005ba3e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::ClearNavMesh
 namespace f3m_005ba3e0 {
 struct ResetArray;
 struct ArrayOperations { void* unk00; void* unk04; void (__thiscall* release)(ResetArray*,void*); };
@@ -11041,6 +11051,7 @@ void Dialogue::FUN_005aa460(LoadBuffer* apLoadGameBuffer)
 }
 
 // @f3 0x005beb00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::FindTriangleForLocation
 #include <float.h>
 #include <math.h>
 extern float FUN_00e00d60;
@@ -11820,6 +11831,7 @@ BSTempEffectSimpleDecal::BSTempEffectSimpleDecal(void* context, float lifetime, 
 }
 
 // @f3 0x005b3ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTempEffectParticle::SaveGame
 namespace f3m_005b3ef0 {
 
 
@@ -12661,6 +12673,7 @@ CodexDeleteArrayB* CodexDeleteArrayB::FUN_005bf580(unsigned flags) {
 }   // namespace f3m_005bf580
 
 // @f3 0x005a2340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorValue::GetActorValueDesc
 namespace f3m_005a2340 {
 struct Sub5a2340 { void** table; };
 struct Object5a2340 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; Sub5a2340 sub; };
@@ -13977,6 +13990,7 @@ struct Element5af2 {virtual ~Element5af2();static void operator delete(void* mem
 Owner5af2::~Owner5af2(){unk08=0;Node5af2* node=unk0C;if(node){delete[] node->unk00;if(node->unk08)node->unk08->FUN_005af1f0(1);Heap5af2::DAT_01090a78.FUN_0086ba60(node);}}
 
 // @f3 0x005a2ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorValueInfo::ActorValueInfo
 namespace f3m_005a2ce0 {
 namespace Task1717 {
 struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -14298,6 +14312,7 @@ bool CompareNode::FUN_005ac3c0(CompareNode* rhs){CompareNode* r=rhs;if(!IsEmpty(
 }   // namespace f3m_005ac3c0
 
 // @f3 0x005b3df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTempEffectParticle::GetSaveSize
 #include <string.h>
 extern bool DAT_01079d20;extern const char DAT_00dffbf0[],DAT_00db4360[];
 namespace f3m_005b3df0 {
@@ -14606,6 +14621,7 @@ FUN_005b3900* __cdecl FUN_005b4ef0(Ref* ref, float f, int a, S36 s, S12 t, float
 }
 
 // @f3 0x005a0210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTreeNode::GetLeafObject
 extern char DAT_010f32a4;
 namespace f3m_005a0210 {
 void* __cdecl FUN_00424d50(void* list, void* item);
@@ -16120,6 +16136,7 @@ bool P070Package::FUN_005a57a0(P070Ref* object, P070Ref* actor, bool ignoreRadiu
 }   // namespace f3m_005a57a0
 
 // @f3 0x005aee70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESParameters::GetScriptFromParam
 namespace MatchAEE7 {
 struct Form {void* table;void* script;};struct Ref {void* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;Form* base;};
 extern int DAT_00f461fc;extern int DAT_00f46078;extern int DAT_00f47aa8;
@@ -16689,6 +16706,7 @@ bool Owner::FUN_005bdae0(unsigned short index,Point* at,float* height,Callback* 
 }   // namespace f3m_005bdae0
 
 // @f3 0x005bd850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::GetCircumCenter2D
 namespace f3m_005bd850 {
 namespace f3m_005bd850 {
 
@@ -19057,6 +19075,7 @@ void Anim5b3be0::FUN_005b3be0(const char* name)
 }
 
 // @f3 0x005a52a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESPackage::GetLocationCell
 namespace f3m_005a52a0 {
 namespace f3m_005a52a0 {
 struct Owner5a52a0;struct Item5a52a0;struct Link5a52a0;
@@ -20458,6 +20477,7 @@ bool LookupContext::FUN_005b9140(LookupToken* token, LookupOutput* output) {
 }   // namespace f3m_005b9140
 
 // @f3 0x005a4b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESPackage::GetSecondLocationWorld
 extern Ref* DAT_0107a104;
 namespace f3m_005a4b00 {
 
@@ -21184,6 +21204,7 @@ void Mesh5b9270::FUN_005b9270(unsigned short idx)
 }   // namespace f3m_005b9270
 
 // @f3 0x005a8190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESPackage::GetEscortTargetForPackage
 namespace task2289 {
 struct V;struct Extra{V* FUN_0040bd70();};
 struct V {
@@ -23256,6 +23277,7 @@ int Mesh::FUN_005be0c0(unsigned short ausTri, int aIgnoreEdge, const NiPoint3* a
 }   // namespace f3m_005be0c0
 
 // @f3 0x005ae510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESConditionItem::IsTrue
 namespace task3014 {
 struct Ref {
 virtual void v000();
@@ -24394,6 +24416,7 @@ FUN_005b3900* __cdecl FUN_005b4d20(Ref* source,float height,int kind,S12 angles,
 }   // namespace f3m_005b4d20
 
 // @f3 0x005ade90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESCondition::IsTrue
 namespace f3m_005ade90 {
 namespace ConditionEvaluation {
 
@@ -25809,6 +25832,7 @@ bool ActionOwner::FUN_005a5bd0(ActionObject* object,bool ignoreRadius,float cust
 }   // namespace f3m_005a5bd0
 
 // @f3 0x005ac0c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PackageEventAction::Load
 #include <malloc.h>
 #include <string.h>
 
@@ -26423,6 +26447,7 @@ void Form::FUN_005baec0()
 }
 
 // @f3 0x005bcca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::GetObstaclePOVsForTriangle
 namespace f3m_005bcca0 {
 namespace c5bcca0 {
 struct Owner;
@@ -27201,6 +27226,7 @@ void ItemArray::FUN_005bb620(unsigned int index, bool shrink)
 }   // namespace f3m_005bb620
 
 // @f3 0x005bd170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::ComputeBounds
 namespace f3m_005bd170 {
 namespace f3m_005bd170 {
 struct Point { float x; float y; float z; };
@@ -28465,6 +28491,7 @@ void S5b4a00_Owner5::FUN_005b4a00(S5b4a00_Node5* node, S5b4a00_Matrix5 rot, S5b4
 }
 
 // @f3 0x005a6170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESPackage::IsTargetAtSecondLocation
 #include <math.h>
 struct S005a6170_Point {
     float x, y, z;
@@ -29092,6 +29119,7 @@ const char* FUN_005a2840(unsigned index)
 }
 
 // @f3 0x005bdf70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::FindInterectingEdge2
 namespace f3m_005bdf70 {
 namespace f3m_005bdf70 {
 
@@ -30579,6 +30607,7 @@ void TESPackage::FUN_005a46f0()
 }
 
 // @f3 0x005ad870 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PackageTarget::Save
 #include <stdlib.h>
 #include <string.h>
 #pragma intrinsic(_ReadWriteBarrier)
@@ -35820,6 +35849,7 @@ bool NavMesh::FUN_005b97f0(int)
 } // namespace nav_validate_5b97f0
 
 // @f3 0x005bd410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NavMesh::FindClosestOpenEdgeForLocation
 #include <float.h>
 namespace f3m_005bd410 {
 

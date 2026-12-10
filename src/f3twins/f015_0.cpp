@@ -163,6 +163,7 @@ struct C_00606e70 { void FUN_00606e70(); };
 void C_00606e70::FUN_00606e70() { *(void**)this = (void*)&DAT_00e0276c; }
 
 struct C_00606e80 { void FUN_00606e80(); };
+// Proposed name (inferred, high confidence): LockFreeMap<PathingRequest *,PathingTaskData *>::LockFreeMapIterator::~LockFreeMapIterator
 void C_00606e80::FUN_00606e80() { *(void**)this = (void*)&DAT_00e027a4; }
 
 struct C_00607650 { void FUN_00607650(); };

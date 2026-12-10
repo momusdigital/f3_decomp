@@ -320,6 +320,7 @@ FUN_005aff50::FUN_005aff50(unsigned int a, float b, unsigned int c, unsigned int
 }   // namespace f3m_005aff50
 
 // @f3 0x005a6550 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESPackage::GetPackageRadiusActorToRefTarget
 namespace f3m_005a6550 {
 namespace q162 {
 struct P3 { float x,y,z; };
@@ -621,6 +622,7 @@ float Owner::FUN_005a6550(Ref* obj, int unused)
 
 
 // @f3 0x005a11e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTreeNode::MakeHavokLeaves
 #include <windows.h>
 extern unsigned char DAT_01073d7c;
 extern const float DAT_00f65f18;

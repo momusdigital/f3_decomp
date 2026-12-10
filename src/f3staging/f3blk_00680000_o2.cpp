@@ -3048,6 +3048,7 @@ fail:
 }
 
 // @f3 0x00689650 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SurgeryMenu::IsCursorInFlesh
 #include <math.h>
 
 extern const char* DAT_00e207a8;
@@ -3270,6 +3271,7 @@ int FUN_006890f0(double pgon[][2], int numverts, double point[2])
 }   // namespace f3m_006890f0
 
 // @f3 0x0068d860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATSMenu::SortDirection
 namespace f3_0068d860 {
 struct Point3 { float x,y,z; };
 struct Reference {
@@ -4272,6 +4274,7 @@ void FloatPair::FUN_0069e1a0(float amount) { using namespace SmallFloat; amount 
 }   // namespace f3m_0069e1a0
 
 // @f3 0x0069e2a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FOVATSEffectManager::UpdateScan
 extern float DAT_01077a28, DAT_01077aa8, DAT_010779d8, DAT_01077a48;
 extern int DAT_01090bb0;
 namespace f3m_0069e2a0 {
@@ -4839,6 +4842,7 @@ void Owner::FUN_00699c10(void* value){if(enabled&&child){Node* node=child->FUN_0
 }   // namespace f3m_00699c10
 
 // @f3 0x00698830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FOPipboyManager::ResetColors
 namespace f3m_00698830 {
 namespace ReadRectA {
 struct Rect {float left,right,top,bottom;Rect():left(0),right(0),top(0),bottom(0){} };
@@ -6164,6 +6168,7 @@ bool N6987F0::Owner::FUN_006987f0(){if(!FUN_00699c50())return false;FUN_00697930
 }   // namespace f3m_006987f0
 
 // @f3 0x0069feb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FOVATSEffectManager::PrepareEffect
 namespace f3m_0069feb0 {
 namespace routefeb {
 bool __cdecl FUN_0061ab40();
@@ -6949,6 +6954,7 @@ bool ready;bool pending;void FUN_006843b0();void FUN_00685b10();void FUN_006862f
 }   // namespace f3m_006862f0
 
 // @f3 0x0068cf70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TutorialMenu::UpdatePrevNext
 namespace f3m_0068cf70 {
 namespace N68CF70 {struct Tile{void FUN_00bee190(unsigned,float,bool);};struct Owner{
  int unknown00;
@@ -7191,6 +7197,7 @@ void N699D80::Owner::FUN_00699d80(){if(tile)tile->FUN_00beab90()->active=true;FU
 }   // namespace f3m_00699d80
 
 // @f3 0x006841c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CBaseEndianBuffer::GetByte
 namespace f3m_006841c0 {
 struct ByteTable {
  int unk00;
@@ -7357,6 +7364,7 @@ int Owner::FUN_006849a0(void* value){for(int i=0;i<6;++i)if(heads[i].Contains(va
 }   // namespace f3m_006849a0
 
 // @f3 0x0069ba10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FORenderedMenuRaceSex::LightButton
 namespace f3m_0069ba10 {
 namespace SelectVisibleObject {
 struct Object {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c; unsigned int flags;};
@@ -8172,6 +8180,7 @@ void Obj::FUN_0069e430()
 }
 
 // @f3 0x0068cef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TutorialMenu::Close
 struct FUN_0068cef0_Tile {
     void FUN_00bee190(int trait, float value, bool notify);
 };
@@ -8589,6 +8598,7 @@ void Effect69::FUN_006995d0(float a,float b,float c){
 }
 
 // @f3 0x00689f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SurgeryMenu::GetLimbPercentFromSequences
 namespace QueryRemainingFraction {
 struct Item {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;float start;float end;int unk34;int unk38;int unk3c;int unk40;int unk44;float current;};
 struct Node {Item** data;Node* next;};
@@ -9024,6 +9034,7 @@ void FUN_006862b0_Obj::FUN_00685b10()
 }
 
 // @f3 0x0068cfd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TutorialMenu::SetTitleAndText
 namespace f3m_0068cfd0 {
 namespace N68CFD0 {
 struct Tile68c {
@@ -9053,6 +9064,7 @@ void Menu68c::FUN_0068cfd0(Form68c* form) {
 }   // namespace f3m_0068cfd0
 
 // @f3 0x0069a750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FORenderedMenu::UnhidePopupMenus
 namespace f3m_0069a750 {
 namespace N69A750 {
 struct Node69a { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; unsigned int flags; };
@@ -9302,6 +9314,7 @@ void FUN_00697410()
 }   // namespace f3m_00697410
 
 // @f3 0x006851c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::StatusDataList::Flush
 namespace f3m_006851c0 {
 struct TargetBase_006851c0 {
     void* m00;
@@ -10992,6 +11005,7 @@ void Owner::FUN_006988b0()
 }
 
 // @f3 0x00686800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StatsMenu::StatusEffect *>::AddItem
 namespace f3m_00686800 {
 
 struct MemoryManager { void* RawAllocate(unsigned int size); };
@@ -11970,6 +11984,7 @@ void MapMenuG::FUN_00689380(int x, int y)
 }   // namespace f3m_00689380
 
 // @f3 0x0068db00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATSMenu::Close
 namespace f3m_0068db00 {
 struct SoundHandleV {
     int id;
@@ -12723,6 +12738,7 @@ void FUN_00680580() {
 }   // namespace f3m_00680580
 
 // @f3 0x0069e7d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FOVATSEffectManager::ClearMultiTargets
 #include <windows.h>
 namespace f3m_0069e7d0 {
 namespace N69E7D0 {
@@ -12783,6 +12799,7 @@ void FUN_006805b0() {
 }   // namespace f3m_006805b0
 
 // @f3 0x006844f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::UpdatePlayerTitle
 namespace f3m_006844f0 {
 struct FUN_006844f0_Target {
     void FUN_00bf11a0(int trait, const char* value, bool update);
@@ -12977,6 +12994,7 @@ void Owner069b::FUN_0069b090(NiAVObj069b* s) {
 }
 
 // @f3 0x00684cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::GetFaceFileNumber
 namespace f3m_00684cd0 {
 namespace Q684 { struct Item {int unk00;int unk04;int unk08;int unk0c;unsigned char enabled;unsigned char unk11;unsigned short unk12;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int kind;}; struct Node {Item* item;Node* next;}; struct A; struct AOps {void* unk00;void* unk04;Node* (__thiscall *head)(A*);}; struct A {AOps* ops; int unk04;int unk08;int unk0c;Node* Head(){return ops->head(this);}}; struct B;struct BOps {void* unk00;void* unk04;void* unk08;double (__thiscall *current)(B*,int);void* unk10;void* unk14;void* unk18;int (__thiscall *maximum)(B*,int);};struct B {BOps* ops;int Maximum(int i){return ops->maximum(this,i);} double Current(int i){return ops->current(this,i);}}; struct Manager {
 int unk00;
@@ -13156,6 +13174,7 @@ Tile* ListBox::FUN_00694bf0(void* data, const char* text, void* after, const cha
 }
 
 // @f3 0x006849e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::SetIconAndDescription
 extern char DAT_00e06884[], DAT_00e03f88[], DAT_00e04748[], DAT_00e0473c[];
 namespace f3m_006849e0 {
 struct TileX {
@@ -13855,6 +13874,7 @@ void f3m_006987f0::N6987F0::Owner::FUN_00697930(float time) {
 }
 
 // @f3 0x006843b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::UpdateRadLevel
 #include <algorithm>
 namespace f3m_006843b0 {
 static __forceinline float Maximum(float a,float b){return b>a?b:a;}
@@ -14733,6 +14753,7 @@ void FUN_00680660_Obj::FUN_00680660(int param1, unsigned char param2)
 }   // namespace f3m_00680660
 
 // @f3 0x00685220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::StatusDataList::Register
 #include <new>
 namespace AccumulateEffectA {
 struct TypeFlags {unsigned int flags;int unk04;int unk08;int unk0c;};
@@ -16558,6 +16579,7 @@ void FUN_0068b720() {
 }
 
 // @f3 0x0069eab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FOVATSEffectManager::PrepareHighlightEffect
 namespace EffectDispatch {
 extern float DAT_01068938;
 }
@@ -16660,6 +16682,7 @@ void ScreenFx69eab0::FUN_0069eab0(unsigned int, EffectDispatch::Source* source, 
 }
 
 // @f3 0x00689260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SurgeryMenu::UpdateFace
 namespace FaceNode2237 {
 extern const char* DAT_00e207a8;
 extern const char DAT_00dc0894[];
@@ -17449,6 +17472,7 @@ void StartMenu::FUN_00682fd0(int reason, Tile* clicked)
 }
 
 // @f3 0x0068eb40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATSMenu::GetScreenPlaneProjectionMatrix
 namespace n68eb40 {
 struct Vec3 {
     float x, y, z;
@@ -20806,6 +20830,7 @@ void VATSEffect::FUN_0069f8d0()
 }
 
 // @f3 0x00684b50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::SetIconAndDescription
 #include <math.h>
 namespace f3m_00684b50 {
 namespace w684b50 {
@@ -22089,6 +22114,7 @@ Tile* FUN_00685ef0_cls::FUN_00685ef0(int value, int prop, int index, int id)
 }
 
 // @f3 0x0068b4d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SurgeryMenu::ShowLimbCondition
 namespace m68b4d0 {
 using QueryRemainingFraction::Control;
 using QueryRemainingFraction::Tile;
@@ -22633,6 +22659,7 @@ void __cdecl FUN_00689910()
 }
 
 // @f3 0x006863b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::UpdatePerks
 namespace Prompt505
 {
 struct Pool { void FUN_0086ba60(void*); };
@@ -23121,6 +23148,7 @@ void Menu6865::FUN_00686500(int mode)
 }
 
 // @f3 0x0069b6e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FORenderedMenuRaceSex::InitLight
 namespace TerminalLight69b6 {
     struct Vector {
         float x, y, z;
@@ -28351,6 +28379,7 @@ void VATSMenu::FUN_00694f20(VATSAction* apAction, bool abAddEntry)
 }
 
 // @f3 0x006908e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATSMenu::SetTargetLimb
 namespace n6908e0 {
 inline float Length3(float a,float b,float c) { return (float)sqrt(a*a+b*b+c*c); }
 struct Vec3 {
@@ -30292,6 +30321,7 @@ void Menu::FUN_00697dd0()
 }   // namespace f3m_00697dd0
 
 // @f3 0x0069d5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FORenderedTerminal::InitLight
 namespace LightSetup69d5b0 {
 extern const char DAT_00e08e48[];
 struct Color { float r, g, b; Color(float x, float y, float z) : r(x), g(y), b(z) {} };
@@ -32649,6 +32679,7 @@ bool __stdcall FUN_0068df20(Data_68df20* data)
 }
 
 // @f3 0x00693890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATSMenu::ClearTargetList
 namespace f3m_00693890 {
 
 struct Heap_693890 { void FUN_0086ba60(void* memory); };
@@ -32775,6 +32806,7 @@ void Obj::FUN_00699850(float time)
 }
 
 // @f3 0x00689c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): SurgeryMenu::Shutdown3DElements
 namespace c4_00689c10 {
 
 struct Ref
@@ -33310,6 +33342,7 @@ void Owner::FUN_0068a420(int a, int b)
 }
 
 // @f3 0x0068d920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATSMenu::GetActorValueFromBodyPart
 namespace f3m_0068d920 {
 struct Part { unsigned unk00;
 unsigned unk04;
@@ -33772,6 +33805,7 @@ Str& Str::FUN_00684eb0(const Str& other)
 }   // namespace f3m_00684eb0
 
 // @f3 0x006854e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StatsMenu::UpdatePlayerName
 namespace f3m_006854e0 {
 
 struct Heap { void FUN_0086ba60(void* p); };
@@ -34962,6 +34996,7 @@ scroll:
 }
 
 // @f3 0x0069ff10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FOVATSEffectManager::DrawTargetToTexture
 namespace f3m_0069ff10 {
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -36215,6 +36250,7 @@ void Ctl69fb30_Ctrl::FUN_0069fb30(bool arg1, int arg2)
 }   // namespace f3m_0069fb30
 
 // @f3 0x00694950 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATSMenu::PickNewTarget
 namespace f3m_00694950 {
 class NiPoint3 {public:float x,y,z;};
 class NiRenderTargetGroup;
@@ -37302,6 +37338,7 @@ void RaceSexPreview::FUN_0069c6f0()
 }
 
 // @f3 0x0068dfe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATSMenu::UpdateAmmo
 #include <stdio.h>
 namespace Ammo68 {
 extern const double DAT_00db38a8, DAT_00db38b0;
@@ -37668,6 +37705,7 @@ bool Menu::FUN_0068dfe0() {
 }
 
 // @f3 0x00693aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATSMenu::BuildTargetList
 namespace f3m_00693aa0 {
 
 

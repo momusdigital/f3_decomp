@@ -1626,6 +1626,7 @@ void Lock6C0A40::FUN_006c0a40() { LeaveCriticalSection(&lock); }
 }   // namespace f3m_006c0a40
 
 // @f3 0x006cd9a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadFile::Open
 namespace f3m_006cd9a0 {
 namespace testd9 {
 struct Global { int unk00; int unk04; int unk08; unsigned char unk0C; }; extern Global* DAT_010799fc;
@@ -2209,6 +2210,7 @@ FUN_006c7d10::FUN_006c7d10(int a,int b,int c,int d,Source* source) { if(source) 
 }   // namespace f3m_006c7d10
 
 // @f3 0x006c8c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuTopic::LoadGame
 namespace f3m_006c8c10 {
 class TESQuest : public TESForm {};
 class TESTopic : public TESForm {};
@@ -2513,6 +2515,7 @@ bool Owner6d4290::FUN_006d4290()
 }   // namespace f3m_006d4290
 
 // @f3 0x006cd9f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadFile::SeekSet
 namespace f3m_006cd9f0 {
 namespace N6CD9F0 {
 struct Manager{int unknown00,unknown04,unknown08;bool deferred;};extern Manager* DAT_010799fc;extern int DAT_00e2c4d0;
@@ -2944,6 +2947,7 @@ bool N6D44C0::Owner::FUN_006d44c0(const char* name){if(!FUN_006d43b0(name)&&(!na
 }   // namespace f3m_006d44c0
 
 // @f3 0x006c6fd0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Conversation::GetDialogueItemIndex
 namespace f3m_006c6fd0 {
 struct Node6fd0 { void* value; Node6fd0* next; bool Empty() { return !next && !value; } unsigned short FUN_006c6fd0(void*); };
 unsigned short Node6fd0::FUN_006c6fd0(void* key) { unsigned index=0; for(Node6fd0* node=this;node;node=node->next,++index) { if(node->Empty()) break; if(key==node->value) return (unsigned short)index; } return 0; }
@@ -3411,6 +3415,7 @@ bool N6CDEB0::Entry::FUN_006cdeb0(){if(!DAT_010799fc->FUN_006d43b0(name)&&!DAT_0
 }   // namespace f3m_006cdeb0
 
 // @f3 0x006cc360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructedForms::AddFormData
 #include <new>
 namespace f3m_006cc360 {
 namespace Append{struct Form;struct Table{
@@ -3673,6 +3678,7 @@ void Record::FUN_006c79e0()
 }
 
 // @f3 0x006ca290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiTMapBase<DFALL<NiTMapItem<unsigned int,ReconstructFormData> >,unsigned int,ReconstructFormData>::SetValue
 namespace f3m_006ca290 {
 struct Target6ca290 {
     int unk00;
@@ -3941,6 +3947,7 @@ bool __stdcall FUN_006d40c0(void* apArg)
 }   // namespace f3m_006d40c0
 
 // @f3 0x006cfe80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::Create
 void __cdecl FUN_006d6d50();
 
 namespace FormMap0364 {
@@ -4189,6 +4196,7 @@ void Timer::FUN_006d6200() { if(first) { if(first>1) { --first; return; } if(!DA
 }   // namespace f3m_006d6200
 
 // @f3 0x006c94e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuTopicManager::Destroy
 namespace N6C94E0 {
 struct Heap6c9 { void* Allocate(unsigned int size); void Free(void* p); };
 extern Heap6c9 DAT_01090a78;
@@ -4298,6 +4306,7 @@ int __cdecl FUN_006cd5f0(int a)
 }   // namespace f3m_006cd5f0
 
 // @f3 0x006cda30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadFile::SeekCurrent
 namespace f3m_006cda30 {
 namespace F3_6cda30 {
 struct Manager { char pad[12]; char flag; }; extern Manager* DAT_010799fc; extern int DAT_00e2c4d4;
@@ -4357,6 +4366,7 @@ unsigned int Node222::FUN_006c7040(){
 }   // namespace f3m_006c7040
 
 // @f3 0x006c90c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuTopicManager::ClearTopicList
 namespace N6C90C0 {
 struct Heap6c9 { void* Allocate(unsigned int size); void Free(void* p); };
 extern Heap6c9 DAT_01090a78;
@@ -5116,6 +5126,7 @@ void* __cdecl FUN_006d2af0(q96b::QStream* stream, int value, unsigned int width,
 }
 
 // @f3 0x006c0c00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CBSAStream::Read
 namespace f3m_006c0c00 {
 namespace f3m_6c0c00 {
 extern "C" __declspec(dllimport) void __stdcall fnv_EnterCriticalSection(void* section);
@@ -5529,6 +5540,7 @@ ok:
 }   // namespace f3m_006ce520
 
 // @f3 0x006ce6f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::RemoveChanges
 namespace f3m_006ce6f0 {
 namespace Remove245{
 struct Result245{unsigned int unk00,count;};
@@ -5960,6 +5972,7 @@ void Owner279::FUN_006c7910(Stream279*stream){stream->FUN_006e1850(first,0);stre
 }   // namespace f3m_006c7910
 
 // @f3 0x006cd140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadChangesMap::SetChangeFlags
 struct BlendItem
 {
     int unk00;
@@ -6014,6 +6027,7 @@ void Map<T>::FUN_006cd140(unsigned int key, unsigned int value)
 template class Map<Chip>;
 
 // @f3 0x006cd9c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSSaveLoadFile::GetFilePosition
 namespace f3m_006cd9c0 {
 struct Flag6cd9c0
 {
@@ -6310,6 +6324,7 @@ void Owner::FUN_006ce000(void* output) {
 }   // namespace f3m_006ce000
 
 // @f3 0x006d1e80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGlobalData::LoadGlobals
 class TESGlobal : public TESForm
 {
 public:
@@ -6689,6 +6704,7 @@ void FUN_006cd600(Writer631* self, unsigned short ausValue, int type)
 }   // namespace f3m_006cd600
 
 // @f3 0x006cd030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadChangesMap::GetChangeBuffer
 namespace f3m_006cd030 {
 namespace task0647 {
 struct FUN_006e1970 { FUN_006e1970(int); int data; };
@@ -7501,6 +7517,7 @@ Table::Table() {
 }   // namespace f3m_006cb860
 
 // @f3 0x006c73c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialogueItem::LoadGame
 namespace f3m_006c73c0 {
 class TESForm
 {
@@ -7918,6 +7935,7 @@ void FUN_006ddfe0_cls::FUN_006ddfe0()
 }   // namespace f3m_006ddfe0
 
 // @f3 0x006c2ed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FalloutRadio::LoadGame
 namespace f3m_006c2ed0 {
 class BGSLoadFormBuffer
 {
@@ -9779,6 +9797,7 @@ void CF3Cls006dcd50::FUN_006dcd50(Arg006dcd50* arg, int b)
 }   // namespace f3m_006dcd50
 
 // @f3 0x006c0ac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CBSAStream::Size
 namespace f3m_006c0ac0 {
 class Target6c0ac0 {
 public:
@@ -10265,6 +10284,7 @@ void Owner67c0::FUN_006d67c0(void* key, void* value)
 }   // namespace f3m_006d67c0
 
 // @f3 0x006ce570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadGame::ShouldAddChanges
 namespace f3m_006ce570 {
 namespace Filter6ce5 {
 struct Tls { int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; unsigned char flags; };__declspec(thread) Tls tls={0};
@@ -10566,6 +10586,7 @@ FUN_006cc3d0::FUN_006cc3d0() { QPtr6cc3d0 a; QPtr6cc3d0 b; unk30 = 0; }
 }   // namespace f3m_006cc3d0
 
 // @f3 0x006c6d10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Conversation::LoadGame
 namespace Load6c6d {
 struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -11045,6 +11066,7 @@ void Handler::FUN_006cee60(Event* e)
 }   // namespace f3m_006cee60
 
 // @f3 0x006cd080 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadChangesMap::AddChangeFlags
 namespace f3m_006cd080 {
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -11348,6 +11370,7 @@ void Worker::FUN_006c9f40(Data* data){
 }   // namespace f3m_006c9f40
 
 // @f3 0x006c8990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuTopicManager::DoSpeechChallengeCheck
 namespace N6C8990 {
 
 struct Heap {
@@ -12061,6 +12084,7 @@ void FUN_006c5e20(int aUnused, Obj* pObject, NiPoint3 a, NiPoint3 b)
 }
 
 // @f3 0x006ccd40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructFormsInAllFilesMap::ReconstructForms
 namespace n6ccd40 {
 extern __declspec(thread) unsigned int g_tls[];
 struct Obj {
@@ -12230,6 +12254,7 @@ void Owner::FUN_006d5a40(const char* name,unsigned kind,unsigned) {
 }
 
 // @f3 0x006c13c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FalloutRadio::SaveGame
 namespace n6c13c0 {
 struct Save {
     void FUN_006e1830(void* p, unsigned int size, int flags);
@@ -12911,6 +12936,7 @@ unsigned int SaveLoadGame::FUN_006cf4b0(SaveLoadFile* apFile, LoadFormBuffer* ap
 }
 
 // @f3 0x006c3a40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FalloutRadio::TunePipboyToStation
 namespace n6c3a40 {
 struct Arg { char pad[0x1c]; void* m1c; };
 struct Result { Arg* m0; int m4; int m8; int mc; int m10; int m14; unsigned int flags; };
@@ -13515,6 +13541,7 @@ FUN_006d6a80::FUN_006d6a80() {}
 }   // namespace f3m_006d6a80
 
 // @f3 0x006c8e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuTopicManager::FillTopicList
 class TESObjectREFR;
 class Actor;
 
@@ -14065,6 +14092,7 @@ NumericIDBufferMap::~NumericIDBufferMap()
 }
 
 // @f3 0x006c75f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DialogueItem::LoadGame
 namespace w6c75f0 {
 
 struct Heap { void* FUN_0086b930(unsigned int size); };
@@ -18452,6 +18480,7 @@ void Dispatcher::FUN_006cb720(unsigned value,unsigned id,unsigned context,FUN_00
 }   // namespace f3m_006cb720
 
 // @f3 0x006cd200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadChangesMap::SetChangeBuffer
 namespace f3_2983 {
 struct Heap{void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};
 extern Heap DAT_01090a78;
@@ -20396,6 +20425,7 @@ void SaveHeader6df8d0::FUN_006df8d0(Stream6df8d0* stream, const char* filename)
 }
 
 // @f3 0x006cc0c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSReconstructFormsInFileMap::AddForm
 namespace Work113 {
 struct Vec {float x,y,z;};
 struct World;
@@ -22438,6 +22468,7 @@ void Self::FUN_006c1800(Reader* r)
 }
 
 // @f3 0x006c91d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuTopicManager::ClearData
 namespace f3m_006c91d0 {
 
 struct Heap {
@@ -23610,6 +23641,7 @@ bool SaveLoad::FUN_006cf930(Ref** appRef, unsigned int flags, bool bDelete)
 }
 
 // @f3 0x006c3bb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FalloutRadio::ActivateRadio
 namespace Radio6c3bb0 {
 
 struct Heap {
@@ -23788,6 +23820,7 @@ void __cdecl FUN_006c3bb0(Ref* ref, bool enable)
 }
 
 // @f3 0x006d24d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSSaveLoadHeader::SaveHeader
 #include <string.h>
 
 namespace f3m_006d24d0 {
@@ -24486,6 +24519,7 @@ void __cdecl FUN_006c3380(TESObjectREFR* ref, TESObjectREFR* source)
 }
 
 // @f3 0x006c8440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuTopic::LoadGame
 #include <string.h>
 
 class TESQuest : public TESForm {};
@@ -26819,6 +26853,7 @@ void S_006d45d0::FUN_006d45d0()
 }   // namespace f3m_006d45d0
 
 // @f3 0x006c7f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuTopicManager::ProcessCurrentTopic
 namespace f3m_006c7f00 {
 namespace f3m_006c7f00 {
 
@@ -26868,6 +26903,7 @@ void OwnerFO3::FUN_006c7f00()
 }   // namespace f3m_006c7f00
 
 // @f3 0x006c87d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MenuTopic::MenuTopic
 #include <string.h>
 namespace d6c87d0 {
 struct String {

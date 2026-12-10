@@ -164,6 +164,7 @@ FUN_006117e0::FUN_006117e0(TreeLodBlock* apBlock, TreeLodWorld* apWorld, int aiC
 }
 
 // @f3 0x0061b960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::IsInPipboyMenu
 struct State344 {
     unsigned char enabled;
     unsigned int unk004;
@@ -644,6 +645,7 @@ void Owner423::FUN_0060bc60() {
 }
 
 // @f3 0x0061b500 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::UpdateInventory
 namespace Dispatch430 {
 struct UI { bool active; };
 extern UI* DAT_01075b24;
@@ -754,6 +756,7 @@ void FUN_006153c0::Process(Source467* source) {
 }
 
 // @f3 0x00619440 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::GetActivatePickLocation
 namespace f3m_00619440 {
 struct Pt3 { float x, y, z; };
 struct Obj3 {
@@ -1066,6 +1069,7 @@ bool InterfaceManager::FUN_0061e6f0(Tile61e6f0* tile)
 }   // namespace f3m_0061e6f0
 
 // @f3 0x00601220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingRequest::CreatePathingRequest
 namespace f3m_00601220 {
 class NiPoint3 { public: float x, y, z; };
 
@@ -1509,6 +1513,7 @@ void PathingRequest::FUN_00601a10(BGSLoadFormBuffer* buffer)
 }
 
 // @f3 0x0061cef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::SetRegionText
 namespace f3m_0061cef0 {
 struct String35 {
     char* data;
@@ -1812,6 +1817,7 @@ void* FUN_00602d40_Obj::FUN_00602d40(unsigned char flags)
 }   // namespace f3m_00602d40
 
 // @f3 0x006055d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathingSolution::ComputeDistanceToParameter
 namespace f3m_006055d0 {
 namespace PathLength {
 
@@ -4494,6 +4500,7 @@ void ArrayStorage::FUN_00605fe0(unsigned int aiNewSize, bool abFreeMemory)
 }   // namespace f3m_00605fe0
 
 // @f3 0x0060c0d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathSmoother::AddRightVert
 namespace f3m_0060bcc0 { namespace NavGraphWork {
 struct BridgeEntry {
     Mesh* mesh;
@@ -4816,6 +4823,7 @@ void Standin611900::FUN_00611900() {
 }   // namespace f3m_00611900
 
 // @f3 0x00606110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<PathingNode,1024>::SetSize
 namespace f3m_00606110 {
 // FNV index 151053: array resize with optional capacity shrink.
 namespace Task0375 {
@@ -5087,6 +5095,7 @@ FUN_00611fe0::~FUN_00611fe0()
 }
 
 // @f3 0x00611f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSMap<unsigned int,BGSDistantTreeBlock::InstanceData *>::~BSMap<unsigned int,BGSDistantTreeBlock::InstanceData *>
 namespace f3_00611f70 {
 struct Heap { void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -5292,6 +5301,7 @@ void Owner::FUN_00615580(void* item)
 }   // namespace f3m_00615580
 
 // @f3 0x00604c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSSimpleArray<PathingNode,1024>::_ConstructItems
 #include <new>
 namespace f3m_00604c50 {
 namespace f3_00604c50 {
@@ -5355,6 +5365,7 @@ FUN_00610040::FUN_00610040(const FUN_005fc3f0& other) {
 }   // namespace f3m_00610040
 
 // @f3 0x006100c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VirtualPathingNode::VirtualPathingNode
 namespace f3m_006100c0 {
 namespace Path0544 {
 struct FUN_005fc3f0 {
@@ -7320,6 +7331,7 @@ void Outer61eb70::FUN_0061eb70()
 }   // namespace f3m_0061eb70
 
 // @f3 0x006118f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDistantTreeBlockLoadTask::QueueMe
 namespace f3m_006118f0 {
 struct Foo_006118f0 {
     virtual void v0();
@@ -8658,6 +8670,7 @@ float Path604EC0::FUN_00604ec0(int index){if(index>=count-1)return 0.0f;Point604
 }   // namespace f3m_00604ec0
 
 // @f3 0x00612e40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSDistantTreeBlock::HideTree
 namespace f3m_00612e40 {
 struct Object612e {
     int unk00; int unk04; int unk08; int unk0c;
@@ -8879,6 +8892,7 @@ void Owner6111::FUN_00611110() {
 }   // namespace f3m_00611110
 
 // @f3 0x0061ead0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::IsInPipboyMenu
 namespace f3m_0061ead0 {
 bool FUN_0061ac60(unsigned,int);
 bool FUN_0061ead0(){if(FUN_0061ac60(0x3eb,0)||FUN_0061ac60(0x3ea,0)||FUN_0061ac60(0x40b,0)||FUN_0061ac60(0x3ff,0))return true;return false;}
@@ -9064,6 +9078,7 @@ void Owner::FUN_00615df0(Object* object,bool save) {
 }   // namespace f3m_00615df0
 
 // @f3 0x00604e00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathingSolution::ComputeDetailedPathLength
 #include <math.h>
 namespace f3m_00604e00 {
 struct Point604E00 {float x,y,z;Point604E00 operator-(Point604E00 other) const {Point604E00 a=*this;Point604E00 result;result.x=a.x-other.x;result.y=a.y-other.y;result.z=a.z-other.z;return result;} };
@@ -9886,6 +9901,7 @@ void __cdecl FUN_0061a000(int value) {
 }   // namespace f3m_0061a000
 
 // @f3 0x0061c970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::CreateHackingMenu
 namespace TerminalTypesA {
 struct Form {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;void* data;};
 struct Heap {void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};
@@ -10477,6 +10493,7 @@ bool Owner::FUN_006138b0(char* buffer,unsigned capacity) { FUN_00403230(buffer,c
 }   // namespace f3m_006138b0
 
 // @f3 0x0061ac60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::IsMenuIDVisible
 namespace f3m_0061ac60 {
 unsigned char FUN_0061ac60(unsigned,unsigned);
 namespace N61AC60 {struct Manager{bool enabled;
@@ -11162,6 +11179,7 @@ void Owner::FUN_00611db0(Receiver* receiver,Data* data){unsigned int count=data-
 }   // namespace f3m_00611db0
 
 // @f3 0x00617750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AnimatingText::ResetBuffer
 #include <string.h>
 namespace f3m_00617750 {
 namespace Reset7750 { struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; struct Owner { const char* source; unsigned short length; unsigned short unk06; int unk08; int unk0c; int unk10; int unk14; int unk18; unsigned position; int unk20; char* buffer; unsigned char unk28; bool dirty; char* NewBuffer() { if(source) { unsigned bytes=(length==0xffff?strlen(source):length)+1; char* result=(char*)DAT_01090a78.FUN_0086b930(bytes); memset(result,0,bytes); return result; } return 0; } void FUN_00617750(); };
@@ -11239,6 +11257,7 @@ void __cdecl FUN_0061a7e0(unsigned int id,float first,float second){DAT_01075b24
 }   // namespace f3m_0061a7e0
 
 // @f3 0x00603e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingSearchRayCast::CleanUpRayCasts
 namespace f3m_00603e50 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace N603E50 {extern unsigned long DAT_010f3170;struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;__forceinline void FreeAligned(void*p){if(p){unsigned char*bytes=static_cast<unsigned char*>(p);DAT_01090a78.FUN_0086ba60(bytes-bytes[-1]);}}
@@ -12314,6 +12333,7 @@ bool FUN_00619160() {
 }
 
 // @f3 0x0061f360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::GetScreenRight
 extern int DAT_00f4cc4c;
 extern int DAT_00f4cc50;
 namespace f3m_0061f360 {
@@ -12446,6 +12466,7 @@ int FUN_006193c0() {
 }
 
 // @f3 0x00604d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingSolution::ComputeVirtualPathLength
 #include <math.h>
 namespace f3m_00604d50 {
 namespace q604d50 {
@@ -13349,6 +13370,7 @@ int __cdecl FUN_006191c0(int index)
 }
 
 // @f3 0x00604b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingSpline::PathingSpline
 namespace f3m_00604b00 {
 struct Candidate {
     int unk00,unk04,unk08,unk0c,unk10;
@@ -13520,6 +13542,7 @@ FUN_0060ad90::~FUN_0060ad90() {
 }   // namespace f3m_0060ad90
 
 // @f3 0x00608a70 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathManagerImpl::ClearInventoryPointersFromCurrentRequests
 namespace f3m_00608a70 {
 extern void (__stdcall *DAT_00d9b09c)(void*);
 struct _RTL_CRITICAL_SECTION; typedef _RTL_CRITICAL_SECTION* LPCRITICAL_SECTION; extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(LPCRITICAL_SECTION); extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION);
@@ -13874,6 +13897,7 @@ void __cdecl FUN_00619db0(){if(DAT_01075b24 && DAT_01075b24->enabled)FUN_0068378
 }   // namespace f3m_00619db0
 
 // @f3 0x00606380 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingSolution::~PathingSolution
 extern long DAT_0108ed80;
 namespace f3m_00606380 {
 namespace N606380 {
@@ -16203,6 +16227,7 @@ float __stdcall FUN_00615ea0(Q2 center, float size, Q2 pt) {
 }   // namespace f3m_00615ea0
 
 // @f3 0x0061c490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::IsTopMenuID
 namespace f3m_0061c490 {
 struct QState { unsigned char enabled; int FUN_0061e200(); };
 extern QState* DAT_01075b24;
@@ -16421,6 +16446,7 @@ bool __cdecl FUN_0061bcc0() { Manager* m=DAT_01075b24; if(m && m->enabled && (m-
 }   // namespace f3m_0061bcc0
 
 // @f3 0x00605ce0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathingSpline::Interpolate
 namespace f3m_00605ce0 {
 namespace copy5ce {
 struct Six { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; };
@@ -16583,6 +16609,7 @@ FUN_0060ac60::FUN_0060ac60(unsigned int first, unsigned int second, void* heap) 
 }
 
 // @f3 0x0061d6a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::MatchTextReplaceConstantToGameSettings
 namespace f3m_0061d6a0 {
 extern void* DAT_01073430[28];
 struct Obj { void FUN_00bea7b0(int key, int* out); };
@@ -16611,6 +16638,7 @@ int __cdecl FUN_0061d6a0(int key) {
 }
 
 // @f3 0x0061bb30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::LoadModelFile
 namespace f3m_0061bb30 {
 namespace batch14_10 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -17001,6 +17029,7 @@ void __cdecl FUN_0061b570(bool arg1, bool arg2) {
 }
 
 // @f3 0x00618f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HotKeysWheel::SetHotkeyItem
 namespace f3m_00618f30 {
 struct Model { const char* (__thiscall **methods)(Model*); };
 struct Extra { void* first; };
@@ -19238,6 +19267,7 @@ void Loader1332::FUN_006136f0() {
 }   // namespace f3m_006136f0
 
 // @f3 0x0060f170 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TeleportDoorSearch::TeleportDoorSearch
 namespace f3m_0060f170 {
 namespace task1456 {
 class FUN_0060eeb0 {public: FUN_0060eeb0();virtual ~FUN_0060eeb0();
@@ -19763,6 +19793,7 @@ FUN_00603140::FUN_00603140():owner(table) {value=500.0f;last=0.0f;}
 }   // namespace f3m_00603140
 
 // @f3 0x006132f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDistantTreeBlock::Read
 namespace f3m_006132f0 {
 namespace recovery15_16 {
 struct ThreadState { unsigned field000;
@@ -20147,6 +20178,7 @@ FUN_00601520::FUN_00601520(Owner* owner) : member94(0) {
 }   // namespace f3m_00601520
 
 // @f3 0x0061e5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::GetRepeatingKey
 extern float DAT_01075bcc;
 extern float DAT_01075c08;
 extern unsigned int DAT_01090bb0;
@@ -21786,6 +21818,7 @@ void C61e380Owner::FUN_0061e380()
 }
 
 // @f3 0x00610f70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDistantObjectBlock::SwitchToHigh
 namespace n610f70 {
 extern __declspec(thread) int t_memContext610f70;
 struct QMemScope {
@@ -21888,6 +21921,7 @@ void QOwner::FUN_00610f70(QWorld* world, int level, short x, short y)
 }
 
 // @f3 0x0060ebd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmoother::SmoothPath
 namespace f3m_0060ebd0 {
 namespace n60ebd0 {
 struct Vec3 { float x, y, z; };
@@ -22398,6 +22432,7 @@ FUN_00607bf0::FUN_00607bf0(const RPtr<RRef>& first, RPtr<RWhole> second)
 }   // namespace f3m_00607bf0
 
 // @f3 0x00609a90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmoother::ComputeCenters
 namespace f3m_00609a90 {
 namespace Midpoint609a {
 struct Vector {
@@ -23165,6 +23200,7 @@ void AlphaInterface::FUN_0061fcc0(AlphaObject* node, float value, float inherite
 }
 
 // @f3 0x0061ca70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::HandleQueuedMenuOpen
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 
 namespace N61ca70 {
@@ -23586,6 +23622,7 @@ FUN_0060b940::~FUN_0060b940() {
 }   // namespace f3m_0060b940
 
 // @f3 0x00611670 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSDistantObjectBlock::Attach
 namespace f3m_00611670 {
 
 struct SceneObj : NiRefObject {
@@ -23711,6 +23748,7 @@ void Block::FUN_00611670() {
 }
 
 // @f3 0x0060c850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmoother::SplitBoundsEdge
 namespace f3m_0060c850 {
 namespace f3w_0060c850 {
 
@@ -24027,6 +24065,7 @@ FUN_00608bf0::~FUN_00608bf0()
 }
 
 // @f3 0x0061ccb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::GetControlPushTextFor
 struct BSStr {
     char* pString;
     unsigned short sLen;
@@ -24170,6 +24209,7 @@ bool __stdcall FUN_006096b0(const N6096b0::Vec3& start, N6096b0::Vec3& output, N
 }
 
 // @f3 0x00618090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FaderManager::UpdateFaders
 extern "C" unsigned long _tls_index;
 extern float DAT_01090bac;
 extern float DAT_00f7544c;
@@ -24505,6 +24545,7 @@ void __stdcall FUN_00618090(unsigned)
 }
 
 // @f3 0x0061ec20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InterfaceManager::TutorialManager::Update
 namespace f3m_0061ec20 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
@@ -25651,6 +25692,7 @@ void Owner::FUN_00610ca0(int a, int b, short c, short d)
 }
 
 // @f3 0x0061cfd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::CloseAllSupportMenus
 namespace w61cfd0 {
 
 struct MenuX {
@@ -25988,6 +26030,7 @@ unsigned char Owner6042::FUN_00604200(Point6042* point,void* argument) {
 }   // namespace f3m_00604200
 
 // @f3 0x0060a7c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmoother::StraightLineTest
 namespace f3m_0060a7c0 {
 // 0x0060a7c0 -- exact match under /MT /O2 /GS /EHsc /Gy.
 struct SegPoint {
@@ -26044,6 +26087,7 @@ bool SegOwner::FUN_0060a7c0(const SegPoint* p1, const SegPoint* p2) {
 }   // namespace f3m_0060a7c0
 
 // @f3 0x00608760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathManagerImpl::Update
 class _RTL_CRITICAL_SECTION
 {
   public:
@@ -27988,6 +28032,7 @@ void Standin_00603c60::FUN_00603c60()
 }   // namespace f3m_00603c60
 
 // @f3 0x0061a350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::LoadGame
 namespace n61a350 {
 struct Tile { void FUN_00bee190(unsigned int id, float value, bool flag); };
 struct Names { void FUN_0061ef10(const char* name); };
@@ -28180,6 +28225,7 @@ PathNode* Search::FUN_0060f3a0()
 }   // namespace f3m_0060f3a0
 
 // @f3 0x0061b070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Interface::SetMapMenuVisible
 namespace Menu468
 {
 struct View
@@ -28355,6 +28401,7 @@ void __cdecl FUN_0061b070(bool enabled, bool alternate)
 }
 
 // @f3 0x0060a910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmoother::PointInShrunkPath
 extern const float DAT_00de7c24; extern int g_sink;
 namespace f3m_0060a910 {
 struct Pt { int unk00; int unk04; int unk08; float pos; };
@@ -28492,6 +28539,7 @@ void Owner::FUN_0061ad30()
 }
 
 // @f3 0x00607cd0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathManagerImpl::BuildPath
 extern const void* const DAT_00e01b54[];
 namespace f3m_00607cd0 {
 
@@ -29856,6 +29904,7 @@ void Request::FUN_00600aa0(Actor* actor) {
 }   // namespace f3m_00600aa0
 
 // @f3 0x00618920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HotKeysWheel::MoveHighlight
 extern unsigned char DAT_01075b28;
 extern unsigned char DAT_01075cac;
 extern unsigned int DAT_01090bb0;
@@ -29913,6 +29962,7 @@ int Menu618::FUN_00618920(int dir) {
 }   // namespace f3m_00618920
 
 // @f3 0x00606880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingSpline::FindPointOnSpline
 namespace f3m_00606880 {
 struct Point6880 { float x,y,z; };
 struct Spline6880 {
@@ -30054,6 +30104,7 @@ bool Walker6042c0::FUN_006042c0(const Vec3* from, const Vec3* to)
 }   // namespace f3m_006042c0
 
 // @f3 0x00614f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSTerrainChunk::~BGSTerrainChunk
 namespace attempt614f90 {
 
 struct Ref {
@@ -31240,6 +31291,7 @@ Vertex* Owner::FUN_0060c3d0(unsigned index, bool first, const Point& p1, const P
 }   // namespace f3m_0060c3d0
 
 // @f3 0x00607e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathManager::BuildPath
 extern bool DAT_01074a84;
 namespace f3m_00607e70 {
 namespace f3m_00607e70 {
@@ -31333,6 +31385,7 @@ bool S00607e70_Owner::FUN_00607e70(NiPointer<S00607e70_Source> source, NiPointer
 }   // namespace f3m_00607e70
 
 // @f3 0x006143c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BGSTerrainChunk::BGSTerrainChunk
 #include <intrin.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -34329,6 +34382,7 @@ bool FUN_0061a930(Wrapper61A* wrapper) {
 }   // namespace f3m_0061a930
 
 // @f3 0x0061ef10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): InterfaceManager::TutorialManager::Load
 namespace f3m_0061ef10 {
 namespace Bits61ef10 {
 struct Entry { unsigned other : 1; unsigned enabled : 1; unsigned rest : 30; };
@@ -34351,6 +34405,7 @@ void Object::FUN_0061ef10(const unsigned char* source)
 }   // namespace f3m_0061ef10
 
 // @f3 0x0060fc40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TeleportPath::ComputeLength
 #include <math.h>
 extern float DAT_00db38b8;
 namespace f3m_0060fc40 {
@@ -34556,6 +34611,7 @@ void Menu::FUN_00618d70(){
 }
 
 // @f3 0x0060e7a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmoother::CheckBoundsEdges
 namespace f3m_0060e7a0 {
 namespace w60e7a0 {
 struct Counter {
@@ -34766,6 +34822,7 @@ bool Checker::FUN_0060e7a0()
 }   // namespace f3m_0060e7a0
 
 // @f3 0x0060f290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AStarSearch<ParentSpaceNode,TeleportLink>::GetOrCreateAStarNode
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 extern unsigned DAT_00e27ed4;
@@ -34964,6 +35021,7 @@ Point Path::FUN_00605920(float parameter,float distance) {
 }
 
 // @f3 0x00612c00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDistantTreeBlock::ReadTypes
 #include <new>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -37213,6 +37271,7 @@ void Node::FUN_00616260(Grid* grid, int unused)
 }
 
 // @f3 0x006082a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathingTaskData::GetRayCastPath
 // 0x006082a0 - find or create a location pair (pathing link).
 // Explicit lock release and array capacity initialization preserve native unwind behavior.
 
@@ -38773,6 +38832,7 @@ float CubicSegment::FUN_00606bc0(float first, float last, unsigned int samples)
 }   // namespace f3m_00606bc0
 
 // @f3 0x00606470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingSolution::LoadGame
 extern long DAT_0108ed80;
 namespace f3m_00606470 {
 // 0x00606470: loads this object from a stream: three plain fields, two element arrays, a temporary array that is
@@ -39465,6 +39525,7 @@ bool Path::FUN_00604f70(float currentParameter, float distance, bool forward,
 }   // namespace f3m_00604f70
 
 // @f3 0x0060e360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathSmoother::BuildInternalArrays
 namespace f3m_0060e360 {
 struct PointR10 {
  float x,y,z;
@@ -40434,6 +40495,7 @@ void Path::FUN_0060d6e0() {
 }   // namespace f3m_0060d6e0
 
 // @f3 0x0060ca00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathSmoother::ComputeShrunkPoint
 #include <math.h>
 
 namespace f3w2_0060ca00 {
@@ -41656,6 +41718,7 @@ void* Target::FUN_006120d0(unsigned int flags) {
 }   // namespace f3m_006120d0
 
 // @f3 0x00607450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PathingTaskData::AllRayCastPathComputed
 namespace f3m_00607450 {
 namespace fn_00607450 {
 __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dest, long exchange, long comparand);
@@ -41868,6 +41931,7 @@ void Obj::FUN_00616cf0() {
 }   // namespace f3m_00616cf0
 
 // @f3 0x00614780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSTerrainChunk::Attach
 namespace f3m_00614780 {
 struct Vec3 { float x, y, z; };
 struct Cell { float FUN_005010e0(); };
@@ -42304,6 +42368,7 @@ void Record::FUN_00614780()
 }
 
 // @f3 0x0060b3e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PathSmoother::BuildStraightenedPath
 extern const double FUN_00dba5c8;
 namespace f3m_0060b3e0 {
 namespace SmootherFinish {

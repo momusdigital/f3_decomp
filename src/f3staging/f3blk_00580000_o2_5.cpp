@@ -17,6 +17,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00597740 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFaceGenMorphDataHead::ApplyMorph
 namespace f3m_00597740 {
 namespace Dispatch7740 {
 struct Entry;

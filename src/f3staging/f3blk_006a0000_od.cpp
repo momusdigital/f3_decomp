@@ -133,6 +133,7 @@ bool __stdcall FUN_006ae540(V3 pos, MainObj *pObj) {
 }   // namespace f3m_006ae540
 
 // @f3 0x006bbc40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TelekinesisEffect::RemoveSpring
 namespace f3m_006bbc40 {
 struct QPt3 { float x, y, z; };
 extern const QPt3 NiPoint3_ZERO;

@@ -17749,6 +17749,7 @@ FUN_00662d40::~FUN_00662d40()
 }   // namespace f3m_00662d40
 
 // @f3 0x0067f130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ListBox<StartMenu::Option *>::~ListBox<StartMenu::Option *>
 namespace Task1626 {
 struct FUN_006c8220 {int head;int tail;int count;~FUN_006c8220();};
 struct FUN_0067f130;
@@ -25200,6 +25201,7 @@ int __cdecl FUN_0066a430(const char* text){
 }
 
 // @f3 0x0067f5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StartMenu::DestroyMenuElements
 namespace f3m_0067f5c0 {
 struct Heap {void FUN_0086ba60(void*);};
 extern Heap DAT_01090a78;
