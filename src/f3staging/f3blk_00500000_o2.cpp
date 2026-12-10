@@ -867,6 +867,7 @@ void __cdecl FUN_00501330(unsigned int key,short* x,short* y){*x=(short)(key>>16
 }   // namespace f3m_00501330
 
 // @f3 0x00501350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::IsFixedRef
 namespace f3m_00501350 {
 struct Form1329{unsigned int unk00;unsigned char type04;};struct Reference1329{unsigned int unk00,unk04,unk08,unk0C,unk10,unk14,unk18;Form1329* base1C;};bool __cdecl FUN_00501350(Reference1329* reference){bool result=false;if(reference && reference->base1C){switch((unsigned int)reference->base1C->type04){case 13:case 21:case 27:case 28:case 32:case 33:case 37:case 38:case 39:case 44:case 45:result=true;break;}}return result;}
 }   // namespace f3m_00501350
@@ -1034,6 +1035,7 @@ namespace G1359{extern unsigned char DAT_00f4aa54;}struct Source1359{unsigned in
 }   // namespace f3m_00503c60
 
 // @f3 0x00501f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::ClearCellMap
 namespace f3m_00501f00 {
 struct Cell1345{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4(int);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned char flags24;unsigned char unk25,unk26,unk27;int FUN_004d3430();int FUN_004d3450();bool FUN_004e6b10();void FUN_004d3790(void*);void FUN_004e52d0(void*,int);};struct Map1345{void* vtable;unsigned int count04;void** buckets08;bool FUN_00bea7b0(unsigned int,Cell1345**);void FUN_00880f70(unsigned int,Cell1345*);void FUN_00899cf0(unsigned int);void FUN_0089a5d0(void*&,unsigned int&,Cell1345*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1345{unsigned int unk00,unk04,flags08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1345* map30;Cell1345* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;Map1345* map68;void FUN_00501f00();};void World1345::FUN_00501f00(){unsigned char state=(unsigned char)(flags08>>14);state&=1;if(!state){void* position=map30->First();while(position){Cell1345* cell=0;unsigned int key;map30->FUN_0089a5d0(position,key,cell);if(cell)cell->v4(1);}}map30->FUN_006bd950();}
 }   // namespace f3m_00501f00
@@ -2245,6 +2247,7 @@ void* CodexList19C::FUN_00519cc0(unsigned index) {
 }   // namespace f3m_00519cc0
 
 // @f3 0x005084e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSCameraShot::IsInitialized
 #include <string.h>
 namespace f3m_005084e0 {
 struct Object5084e0 {
@@ -2733,6 +2736,7 @@ void __cdecl FUN_0051de80(bool enabled)
 }   // namespace f3m_0051de80
 
 // @f3 0x00509c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSImpactDataSet::ApplyImpactSwap
 struct Entry509c50 { char name[30]; };
 struct State509c50 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; Entry509c50 entries[10]; };
 extern State509c50* DAT_01071a28;
@@ -29362,6 +29366,7 @@ void Owner5::FUN_0050bbe0() {
 }   // namespace f3m_0050bbe0
 
 // @f3 0x00504ab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::RemoveFromPersistentRefData
 extern RtlCriticalSection_5170c0 DAT_010718f8;
 extern unsigned int DAT_01090a7c;
 namespace f3m_00504ab0 {
@@ -29993,6 +29998,7 @@ bool __cdecl FUN_0051f980(const void* parameters,const char* data,TESObjectREFR*
 }   // namespace f3m_0051f980
 
 // @f3 0x00500970 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWeatherList::CompareComponent
 #include <string.h>
 namespace f3m_00500970 {
 namespace Match500970 {
@@ -30631,6 +30637,7 @@ void FUN_0051ce00::FUN_0051a630()
 } // namespace f3m_0051ce00
 
 // @f3 0x00501f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::GetOverlappedMultiBoundRefs
 namespace f3m_00501f90 {
 struct Cell1346{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4(int);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned char flags24;unsigned char unk25,unk26,unk27;int FUN_004d3430();int FUN_004d3450();bool FUN_004e6b10();void FUN_004d3790(void*);void FUN_004e52d0(void*,int);};struct Map1346{void* vtable;unsigned int count04;void** buckets08;bool FUN_00bea7b0(unsigned int,Cell1346**);void FUN_00880f70(unsigned int,Cell1346*);void FUN_00899cf0(unsigned int);void FUN_0089a5d0(void*&,unsigned int&,Cell1346*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1346{unsigned int unk00,unk04,flags08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1346* map30;Cell1346* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;Map1346* map68;Cell1346* FUN_00501f90(Cell1346*);};Cell1346* World1346::FUN_00501f90(Cell1346* cell){Cell1346* result=0;if(map68){unsigned short y=(unsigned short)cell->FUN_004d3450();int x=(short)cell->FUN_004d3430()<<16;map68->FUN_00bea7b0(x|y,&result);}return result;}
 
@@ -34803,6 +34810,7 @@ bool TextureSet::FUN_0050caf0(File* file)
 }
 
 // @f3 0x0050a300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImpactSwap::Compare
 #include <string.h>
 namespace f3m_0050a300 {
 namespace f3m_0050a300 {
@@ -35114,6 +35122,7 @@ void n51a5b0::Owner::FUN_0051a5b0()
 }
 
 // @f3 0x0050bc40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSMusicType::BuildFileList
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -35324,6 +35333,7 @@ FUN_00519960::~FUN_00519960() {
 }
 
 // @f3 0x00501450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::AdjustMapMarkerCoord
 namespace f3m_00501450 {
 struct Vec3 {
     float x,y,z;
@@ -35459,6 +35469,7 @@ void Owner519840::FUN_00519840(Input519840* input) {
 }   // namespace f3m_00519840
 
 // @f3 0x00509c90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ImpactSwap::Save
 #include <stdlib.h>
 namespace f3m_00509c90 {
 extern bool DAT_0106dd0e;
@@ -35550,6 +35561,7 @@ Vec508410 Owner508410::FUN_00508410() {
 }
 
 // @f3 0x00500d20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWeatherList::LoadWeatherListChunk
 namespace N500d20 {
 struct Heap {
     void* FUN_0086b930(unsigned int size);
@@ -35632,6 +35644,7 @@ void __cdecl WeatherList500d20::FUN_00500d20(WeatherList500d20* list, N500d20::F
 }
 
 // @f3 0x00500810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWeatherList::Save
 namespace n500810 {
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* memory); };
 extern Heap DAT_01090a78;
@@ -43314,6 +43327,7 @@ bool __cdecl FUN_00514f30(Ref* ref, void* arg1, void* arg2, double* result)
 }   // namespace f3m_00514f30
 
 // @f3 0x00504b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::ClearPersistentRefData
 namespace f3m_00504b80 {
 
 struct RtlCriticalSection_504b80;
@@ -44580,6 +44594,7 @@ FUN_00ad2a40* Owner::FUN_0050c8c0(int unused)
 }   // namespace f3m_0050c8c0
 
 // @f3 0x0050c300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSRadiationStage::AddStage
 namespace c3_0050c300 {
 
 struct Heap
@@ -46305,6 +46320,7 @@ void Owner::FUN_00508310() {
 }
 
 // @f3 0x00504930 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::ClearMultiBoundRefs
 namespace f3m_00504d60 {
 
 using f3m_00504b80::Node504b80;
@@ -47138,6 +47154,7 @@ bool Path::FUN_00507020()
 }
 
 // @f3 0x00502110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::BuildMapMarkerList
 namespace f3m_00502110 {
 
 struct Heap2110 { void* FUN_0086b930(unsigned int); };
@@ -47363,6 +47380,7 @@ int S_00501200::FUN_00501200()
 }   // namespace f3m_00501200
 
 // @f3 0x00501cf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::GetWorldMapTextureName
 extern char DAT_00db3438[];
 namespace f3m_00501cf0 {
 
@@ -48174,6 +48192,7 @@ OffsetData* World::FUN_00502930(File* file)
 }   // namespace f3m_00502930
 
 // @f3 0x00505730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWorldSpace::AddMultiBoundRef
 #include <math.h>
 #include <intrin.h>
 

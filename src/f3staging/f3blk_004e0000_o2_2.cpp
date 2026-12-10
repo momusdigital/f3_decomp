@@ -239,6 +239,7 @@ void __cdecl FUN_004e2320()
 }   // namespace f3m_004e2320
 
 // @f3 0x004f85a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::InitHavokForAcousticSpace
 #include <windows.h>
 #include <math.h>
 extern void* DAT_01071564;

@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00563c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESTopic::SavesBefore
 extern unsigned int DAT_00f4a768;extern int DAT_00f47bf4,DAT_00f46078;
 namespace f3m_00563c10 {
 namespace Message146{

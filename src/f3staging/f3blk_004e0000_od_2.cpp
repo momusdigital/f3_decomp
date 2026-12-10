@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004e1e00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::CreateWorld
 namespace f3m_004e1e00 {
 
 struct BoundE {float x,y,z,w; void set(double v,const float& a){x=v;y=v;z=v;w=a;} };

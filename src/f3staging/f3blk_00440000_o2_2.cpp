@@ -184,6 +184,7 @@ bool Owner447390::FUN_00447390()
 }   // namespace f3m_00447390
 
 // @f3 0x0045f320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Animation::QueueReplacementAnimation
 #include <windows.h>
 namespace f3m_0045f320 {
 

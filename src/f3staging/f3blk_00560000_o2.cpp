@@ -42,6 +42,7 @@ bool FileFilter_be60::FUN_0056be60(const char* path, int value)
 }
 
 // @f3 0x00562c40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESResponse::Copy
 class FUN_004019c40_Standin
 {
 public:
@@ -1397,6 +1398,7 @@ void Owner363::FUN_0056b730(unsigned int first, unsigned int second) {
 }
 
 // @f3 0x0056c010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HavokError::KillArray
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long index);
 struct Heap409 { void FUN_008f6f90(void* memory); };
@@ -1606,6 +1608,7 @@ FUN_0057f2b0::~FUN_0057f2b0()
 }
 
 // @f3 0x0057b460 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Sky::StopPlayingAllWeatherSounds
 namespace f3m_0057b460 {
 struct Target_00bd0140 {
     void __thiscall FUN_00bd0140();
@@ -2041,6 +2044,7 @@ void __thiscall SomeClass::FUN_00565da0(unsigned short a) {
 }   // namespace f3m_00565da0
 
 // @f3 0x00562c30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESResponse::GetResponseText
 namespace f3m_00562c30 {
 class FUN_00562c30_Standin
 {
@@ -2066,6 +2070,7 @@ void* __thiscall FUN_00562c30_Standin::FUN_00562c30()
 }   // namespace f3m_00562c30
 
 // @f3 0x00565110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESTopic::GetFormEditorID
 extern void* FUN_00db3438;
 namespace f3m_00565110 {
 
@@ -2982,6 +2987,7 @@ unsigned Owner::FUN_00563f60(unsigned index,void* value){if(index>=count)FUN_006
 }   // namespace f3m_00563f60
 
 // @f3 0x0056cc80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LoadedAreaBound::Clear
 namespace f3m_0056cc80 {
 
 class NiShader_56cc80
@@ -3996,6 +4002,7 @@ void CodexComponent1A8::FUN_00571a80(float value) {
 }   // namespace f3m_00571a80
 
 // @f3 0x00562ca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESResponse::TESResponse
 namespace f3m_00562ca0 {
 struct String_Standin
 {
@@ -4102,6 +4109,7 @@ void Owner570e40::FUN_00570e40() {
 }   // namespace f3m_00570e40
 
 // @f3 0x0056c580 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HitCaster::SetShapeGroup
 namespace f3m_0056c580 {
 struct CodexPackedPart {
     int unk00;
@@ -4924,6 +4932,7 @@ struct Trap5714 : FUN_00567ef0 { Trap5714(void* a,void* b): FUN_00567ef0(a,b){ t
 Trap5714* __stdcall FUN_00571470(void* a,void* b){ return new Trap5714(a,b); }
 
 // @f3 0x00577f40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiSymmetricRandom
 #include <stdlib.h>
 extern const double DAT_00dc8dc8,DAT_00db38a8;
 namespace f3m_00577f40 {
@@ -5497,6 +5506,7 @@ FUN_00574120::~FUN_00574120()
 }   // namespace f3m_00574120
 
 // @f3 0x00562ac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESResponse::GetAudioQuestTopicCombined
 #include <stdio.h>
 #include <string.h>
 namespace f3m_00562ac0 {
@@ -5707,6 +5717,7 @@ void TESResponse::FUN_00562ac0(TESQuest* quest, TESTopic* topic, char* output, u
 }   // namespace f3m_00562ac0
 
 // @f3 0x0057aeb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Sky::SaveGame
 namespace f3m_0057aeb0 {
 struct SaveFormIDHelper
 {
@@ -5914,6 +5925,7 @@ FUN_005692e0::FUN_005692e0(void* shape){table=DAT_00de6f9c;FUN_00922340(shape);+
 }   // namespace f3m_005692e0
 
 // @f3 0x00578190 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Precipitation::FlushAll
 namespace f3m_00578190 {
 struct Ref5781 {void**table;long refs;};
 struct Manager5781 {void**table;};
@@ -6768,6 +6780,7 @@ void ConditionalOwner::FUN_0056b480() {
 }   // namespace f3m_0056b480
 
 // @f3 0x0056ca80 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,unsigned short> >,bhkRigidBody *,unsigned short>::SetAt
 namespace f3m_0056ca80 {
 namespace f3_0056ca80 {
 struct S_00629c10_Item
@@ -8490,6 +8503,7 @@ void TESSkill_Standin::FUN_00563ac0()
 }   // namespace f3m_00563ac0
 
 // @f3 0x00569250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CameraCaster::CameraCaster
 namespace f3m_00569250 {
 // FUN_00569250: __thiscall ctor, two stack params (float, int), returns this in eax.
 // Shape: two NiPointer members at +0 and +4, both default-constructed to 0, then a
@@ -8548,6 +8562,7 @@ unsigned* Owner::FUN_00563e40(unsigned key){Node* node=&head;while(node){Entry* 
 }   // namespace f3m_00563e40
 
 // @f3 0x00565db0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ResponseListWrapper::ClearResponseList
 namespace f3m_00565db0 {
 namespace batch11_04 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -8567,6 +8582,7 @@ void Owner::FUN_0056ada0(Target* target){if(target){target->FUN_00902b00(this);t
 }   // namespace f3m_0056ada0
 
 // @f3 0x0056ad60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FOIslandActivationListener::AddToWorld
 namespace f3m_0056ad60 {
 namespace batch11_07 {
 struct Target {void FUN_00903b60(void*);void FUN_00903ae0(void*);};
@@ -8597,6 +8613,7 @@ void* Owner::FUN_00570e90(){if(!queue.count)return 0;return queue.Pop();}
 }   // namespace f3m_00570e90
 
 // @f3 0x00575df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Clouds::ZeroGeo
 namespace f3m_00575df0 {
 namespace batch11_11 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -8793,6 +8810,7 @@ typedef NiTArray<Item5697,NiTNewInterface<Item5697> >Array5697;
 void*Array5697::FUN_00569720(unsigned flags){this->NiTArray::~NiTArray();if(flags&1)Heap5697::DAT_01090a78.FUN_0086ba60(this);return this;}
 
 // @f3 0x00568780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CameraCaster::Add
 namespace f3m_00568780 {
 struct Target5687;struct Object5687{void**table;};
 unsigned __cdecl FUN_00921850(unsigned,unsigned,unsigned,unsigned);
@@ -8802,6 +8820,7 @@ void Owner5687::FUN_00568780(Target5687*target){if(first){((void(__thiscall*)(Ob
 }   // namespace f3m_00568780
 
 // @f3 0x0057ea50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiAVObject::SetRotate
 namespace f3m_0057ea50 {
 class FloatComponent {
 public:
@@ -8833,6 +8852,7 @@ void FUN_0057ea50_owner::FUN_0057ea50(float a, float b, float c, float d)
 }   // namespace f3m_0057ea50
 
 // @f3 0x0057a510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Sky::GetSunsetEnd
 extern float flt_01073010;
 extern double dbl_00dd27a0;
 namespace f3m_0057a510 {
@@ -10293,6 +10313,7 @@ bool Owner101::FUN_00567bd0(Entry101* entry){
 }
 
 // @f3 0x00561300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::~TESRace
 namespace f3m_00561300 {
 // FUN_00561300 = TESRace::~TESRace() (Fallout 3 1.7.0.3, VS2005 SP1 /MT /O2 /GS /EHsc /Gy)
 // RTTI of 0xde5d40/0xde5d2c/0xde5d14/0xde5cf4/0xde5ce0 says the class is TESRace with
@@ -10617,6 +10638,7 @@ void FUN_00564400(Item564400* item, Node564400* list, int arg)
 }   // namespace f3m_00564400
 
 // @f3 0x00578250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiAdditionalGeometryData::NiAdditionalGeometryData
 namespace task0694 {
 struct S_00ba63e0_MM
 {
@@ -10721,6 +10743,7 @@ FUN_00573a40::~FUN_00573a40() {FUN_005737a0(0,0,0);DAT_01090a78.FUN_0086ba60(mem
 }   // namespace f3m_00573a40
 
 // @f3 0x0057e480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Sky::LoadGame
 namespace f3m_0057e480 {
 struct TESForm {virtual ~TESForm();};struct TESWeather:TESForm {};
 namespace task1250 {
@@ -11851,6 +11874,7 @@ float FUN_0057ff70_owner::FUN_0057ff70() {
 }   // namespace f3m_0057ff70
 
 // @f3 0x0057e3b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Sky::SetCurrentClimate
 namespace match57e3b0 {
 struct Tls57e3b0 {
  unsigned unk000;
@@ -13907,7 +13931,6 @@ bool QEntry565c::FUN_00565c90(bool* result, int other, void* actor, void* object
 }   // namespace f3m_00565c90
 
 // @f3 0x00564b20 (community match, verified in this file)
-// Proposed name (inferred, high confidence): TESTopic::SavesBefore
 namespace f3m_00564b20 {
 void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
 struct Form564b20 {
@@ -14790,6 +14813,7 @@ void Queue::FUN_0056aa50() {
 }
 
 // @f3 0x0056a4d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FOCollisionListener::StoreObjectDamage
 namespace f3m_0056a4d0 {
 struct Heap { void* FUN_0086b930(unsigned size); void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -17518,6 +17542,7 @@ void Topic::FUN_00564030()
 }
 
 // @f3 0x0057de00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Sky::UpdateWeather
 namespace f3m_0057de00 {
 class TESForm
 {
@@ -19051,6 +19076,7 @@ void __fastcall FUN_005671f0(Receiver* self, void*)
 }
 
 // @f3 0x00565360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESTopic::AddDefaultTopics
 #include <string.h>
 namespace w565360 {
 struct TlsBlock { char unk000[0x298]; int allocTag; };
@@ -19276,6 +19302,7 @@ N577f70::NiObject* N577f70::Owner::FUN_00577f70() {
 }
 
 // @f3 0x0056a0f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DecalCaster::DecalCaster
 namespace f3m_0056a0f0 {
 namespace NativePhantom56a0f0 {
 namespace Phantom {
@@ -21121,6 +21148,7 @@ void __cdecl FUN_00570490(FnvAVBase* a, float* b, bool c)
 }   // namespace f3m_00570490
 
 // @f3 0x00569b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkShapePhantom::SetPosition
 namespace f3m_00569b80 {
 extern double DAT_00dbe7c0;
 
@@ -22310,6 +22338,7 @@ void FUN_00562ca0::FUN_00562f20(Topic* owner)
 }
 
 // @f3 0x00572eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterListener::RemoveReferenceFromZone
 namespace f3m_00572eb0 {
 struct Item {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18;
@@ -25851,6 +25880,7 @@ bool TESTopic::FUN_00565210(TESQuest* quest, TESTopicInfo* info, unsigned int pr
 }
 
 // @f3 0x00571ff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterListener::ShouldProcessRigidBody
 extern float DAT_00f61b00;
 namespace f3m_00571ff0 {
 namespace N571ff0 {
@@ -30448,6 +30478,7 @@ void Owner::FUN_00577490(Object* root,const char* name) {
 }
 
 // @f3 0x0056a790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FOCollisionListener::contactPointAddedCallback
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 #include <math.h>
@@ -30837,6 +30868,7 @@ void ContactListener56a790::FUN_0056a790(ContactEvent* e)
 }   // namespace f3m_0056a790
 
 // @f3 0x00572480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESWaterListener::ProcessRigidBody
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 #include <math.h>
 
@@ -31398,6 +31430,7 @@ vectors_done:
 } // namespace ns_00575a30
 
 // @f3 0x00574340 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ViewCaster::Init
 extern unsigned long DAT_010f3170;
 namespace f3m_00574340 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -32501,6 +32534,7 @@ void __cdecl FUN_005700f0(Node* node, float* base, float scale, Ctx* ctx)
 }   // namespace f3m_005700f0
 
 // @f3 0x00579dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Precipitation::Update
 #include <string.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -34994,6 +35028,7 @@ TESObjectREFR* ViewCaster::FUN_00574540(const NiPoint3* pkOrigin, const NiPoint3
 }   // namespace f3m_00574540
 
 // @f3 0x0057cae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Sky::UpdateSound
 namespace f3m_0057cae0 {
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
@@ -35280,6 +35315,7 @@ void Sky::FUN_0057cae0()
 }
 
 // @f3 0x00560c20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESRace::KillEGTData
 namespace f3m_00560c20 {
 
 namespace native2144 {
@@ -35890,6 +35926,7 @@ Node* Lookup::FUN_00568260(Obj1* p1, void* p2, void* p3, void* p4, bool flag)
 }   // namespace f3m_00568260
 
 // @f3 0x00568eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CameraCaster::KeepOutOfCharacter
 extern "C" void _ReadWriteBarrier(void);
 namespace f3m_00568eb0 {
 
@@ -36724,6 +36761,7 @@ void Caster569f30::FUN_00569f30(float afRadius, unsigned int auiLayer)
 }   // namespace f3m_00569f30
 
 // @f3 0x0056c6e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HitCaster::Init
 extern unsigned long DAT_010f3170;
 namespace f3m_0056c6e0 {
 // FUN_0056c6e0: builds a sphere shape of the given radius, wraps it in a phantom in collision layer 0x27 of the

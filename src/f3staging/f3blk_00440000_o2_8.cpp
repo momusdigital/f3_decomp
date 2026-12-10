@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00453bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESForm::InitializeDataAllComponents
 namespace f3m_00453bd0 {
 struct Owner1285;
 struct Temp1285{int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C,unk30,unk34,unk38,unk3C,unk40,unk44,unk48,unk4C,unk50,unk54,unk58,unk5C,unk60,unk64,unk68,unk6C,unk70,unk74,unk78,unk7C,unk80,unk84,unk88,unk8C,unk90,unk94; Temp1285();~Temp1285();void FUN_0044ed20(Owner1285*);void FUN_0044ec20();};

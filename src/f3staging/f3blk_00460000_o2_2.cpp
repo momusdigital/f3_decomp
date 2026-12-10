@@ -2920,6 +2920,7 @@ void MyThis::FUN_0046df60()
 }   // namespace f3m_0046df60
 
 // @f3 0x00472750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BipedAnim::AttachToSkeleton
 namespace f3m_00472750 {
 
 

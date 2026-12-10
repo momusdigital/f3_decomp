@@ -59,6 +59,7 @@ bool FUN_00455330_cls::FUN_00455330(FUN_00455330_node* p)
 }   // namespace f3m_00455330
 
 // @f3 0x00453cd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESForm::ClearDataAllComponents
 namespace f3m_00453cd0 {
 class FUN_00c24b70 {
 public:

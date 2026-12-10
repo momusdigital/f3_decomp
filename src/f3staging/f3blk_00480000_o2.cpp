@@ -10465,6 +10465,7 @@ FUN_0049e3a0_cls::~FUN_0049e3a0_cls()
 }
 
 // @f3 0x00486e40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::GetRepairItemGroup
 namespace f3m_00486e40 {
 struct Data486 {
     void FUN_006c8220();
@@ -16481,6 +16482,7 @@ bool __stdcall FUN_00494270(const Owner* owner)
 }
 
 // @f3 0x00483eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::GetWornItem
 extern __declspec(thread) int g_tlsMemContext;
 namespace f3m_00483eb0 {
 namespace f3m_00483eb0 {
@@ -18257,6 +18259,7 @@ bool Arr48f070::FUN_0048f070(Node48f070* node, unsigned int* index, bool store)
 }   // namespace f3m_0048f070
 
 // @f3 0x0048ad70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::HasScript
 namespace f3m_0048ad70 {
 void* __cdecl FUN_0089e810(unsigned int size);
 class TESForm { public: virtual ~TESForm(); };
@@ -18514,6 +18517,7 @@ void Owner::FUN_0049eed0()
 }
 
 // @f3 0x00486750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::ClearAllChangeItems
 namespace f3m_00486750 {
 
 struct Heap486750
@@ -32598,6 +32602,7 @@ void Owner49::FUN_004943c0() {
 }
 
 // @f3 0x00480a00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::SetHotKeyItem
 namespace f3m_00480a00 {
 extern __declspec(thread) int g_tlsMemContext;
 struct HeapCtxA0 {
@@ -33153,6 +33158,7 @@ nextBase:
 }
 
 // @f3 0x004852e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::GetObjectbyPackObjType
 namespace f3m_004852e0 {
 
 struct Heap {
@@ -36371,6 +36377,7 @@ void InventoryMove::FUN_00488760(MoveOwner* source, MoveOwner* destination, TESB
 }
 
 // @f3 0x00486ad0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::IterateInventory
 namespace f3m_00486ad0 {
 
 struct Heap {
@@ -41154,6 +41161,7 @@ void InventoryChanges::FUN_00487210(TESForm* apObject, ExtraDataList* apExtra, i
 }
 
 // @f3 0x00484430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): InventoryChanges::GetItembyIndex
 namespace f3m_00484430 {
 
 struct Heap

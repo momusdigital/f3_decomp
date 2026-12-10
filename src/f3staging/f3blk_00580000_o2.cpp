@@ -3160,6 +3160,7 @@ bool Setter589a20::FUN_00589a20(int value)
 }   // namespace f3m_00589a20
 
 // @f3 0x00582150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatFormulas::ChooseDodge
 namespace f3m_00582150 {
 struct S82150 {
     char unk00[0x58];
@@ -5283,6 +5284,7 @@ Record58ab30* Owner58ab30::FUN_0058ab30(unsigned int index) {return &values[inde
 }   // namespace f3m_0058ab30
 
 // @f3 0x00584710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GamePlayFormulas::GetActorRunSpeed
 extern const double DAT_00db38b0;
 extern float DAT_00f61098;
 namespace f3m_00584710 {
@@ -6946,6 +6948,7 @@ void* __cdecl FUN_0058a8b0(Input58a8*input){if(input){Result58a8*result=input->F
 }   // namespace f3m_0058a8b0
 
 // @f3 0x00584330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatFormulas::CalcHandToHandDamage
 extern float DAT_00f5fbb0;extern float DAT_00f60d50;extern float DAT_00f60d5c;extern const double DAT_00db7de8;
 namespace f3m_00584330 {
 struct Owner5843 {void** table;float FUN_005a28e0(int);float Query(int selector){return ((float(__thiscall*)(Owner5843*,int))table[3])(this,selector);}};
@@ -7823,6 +7826,7 @@ int __cdecl FUN_005851e0(int add,int subtract){int value=(int)DAT_00f6225c-subtr
 }   // namespace f3m_005851e0
 
 // @f3 0x005856a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicFormulas::GetMagicEffectCost
 #include <math.h>
 extern float DAT_00f62478;
 extern float DAT_00f62484;
@@ -8140,6 +8144,7 @@ void String594060::FUN_00594060() {
 }   // namespace f3m_00594060
 
 // @f3 0x005858d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MagicFormulas::CalcSunDamage
 #include <math.h>
 extern const float DAT_00db99e8;
 extern const float DAT_00f62724;
@@ -9130,6 +9135,7 @@ int __cdecl FUN_00584a00(int percent, float value, float scale)
 }   // namespace f3m_00584a00
 
 // @f3 0x005819e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AiFormulas::GetFollowRadiusStop
 extern float DAT_00f5ef14;
 extern float DAT_00f5ef08;
 namespace f3m_005819e0 {
@@ -9718,6 +9724,7 @@ char* __cdecl FUN_0058caf0(Str* out, int mode, unsigned char percent, const char
 }
 
 // @f3 0x00582c90 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): CombatFormulas::GetGunSpread
 #include <math.h>
 #include <string.h>
 extern float DAT_00f603cc;
@@ -17364,6 +17371,7 @@ void __cdecl FUN_00594a50(Record* destination,const Record* source){void* locati
 }   // namespace f3m_00594a50
 
 // @f3 0x00580d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AiFormulas::GetDetectedEvent
 #include <math.h>
 #include <algorithm>
 extern float DAT_00f5e1e8,DAT_00f5e1f4,DAT_00f5e2c0,DAT_00f5e2cc,DAT_00f5e224,DAT_00f5e260,DAT_00f5e248,DAT_00f5e26c,DAT_00f5e23c;
@@ -18990,6 +18998,7 @@ bool FUN_0058a280::FUN_0058a730(FrameList* list)
 }
 
 // @f3 0x005821e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatFormulas::SelectDodgeDirection
 extern const float DAT_00f5f31c;
 extern const float DAT_00f5f310;
 extern const double DAT_00db7de8;
@@ -27997,6 +28006,7 @@ FUN_00599780* Object::FUN_0059a2d0(int value){FUN_00599780* p=new FUN_00599780;F
 }   // namespace f3m_0059a2d0
 
 // @f3 0x00581ea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatFormulas::ChooseBlock
 namespace f3m_00581ea0 {
 namespace Compute326 {
 struct Data {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; signed char bias;unsigned char unk7d;short unk7e;int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; float scale,offset,yes,no;};extern double DAT_00dba730;extern float DAT_00dbea4c,DAT_00f601d4;

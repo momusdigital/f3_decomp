@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0044c110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSDestructibleObjectForm::LoadChunk
 #include <malloc.h>
 #include <stdlib.h>
 namespace f3m_0044c110 {
@@ -320,6 +321,7 @@ void FUN_0044c110(BGSDestructibleObjectForm* obj,TESFile* file) {
 }   // namespace f3m_0044c110
 
 // @f3 0x0044d3b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSIdleCollection::Save
 #include <intrin.h>
 namespace f3m_0044d3b0 {
 
@@ -442,6 +444,7 @@ void __cdecl FUN_00458210(TESModel458* model, TESFile458* file)
 }   // namespace f3m_00458210
 
 // @f3 0x00458510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESTextureListArray::Load
 #include <stdlib.h>
 #include <string.h>
 
@@ -546,6 +549,7 @@ void f3m_00458510::FileEntryListCollection::FUN_00458510(TESModelList* owner, TE
 }
 
 // @f3 0x00454d10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESForm::LoadData
 namespace f3m_00454d10 {
 
 namespace f3m_00454d10 {

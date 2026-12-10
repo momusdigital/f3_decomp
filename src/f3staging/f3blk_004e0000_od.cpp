@@ -432,6 +432,7 @@ bool Obj::FUN_004fed60(Input* file) {
 }   // namespace f3m_004fed60
 
 // @f3 0x004ec240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetClosestFreeMarker
 #include <math.h>
 extern float FUN_00dcdb90;
 namespace f3m_004ec240 {

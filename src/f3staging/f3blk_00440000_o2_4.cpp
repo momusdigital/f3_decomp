@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004566c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESHealthForm::GetFormAsHealthForm
 namespace f3m_004566c0 {
 void* FUN_004566c0(void* obj)
 {

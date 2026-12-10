@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00565d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESTopicInfo::GetDifficulty
 extern unsigned DAT_00f5d200,DAT_00f5d20c,DAT_00f5d218,DAT_00f5d224,DAT_00f5d230;
 namespace f3m_00565d50 {
 struct TypedRecord {

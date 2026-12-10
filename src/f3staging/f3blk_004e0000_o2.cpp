@@ -232,6 +232,7 @@ void FUN_004e7d50_t::FUN_004e7d50()
 }
 
 // @f3 0x004e7b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetRadioStationRadius
 class FUN_0040aa10_StandIn {
 public:
     virtual ~FUN_0040aa10_StandIn() {}
@@ -572,6 +573,7 @@ bool TESImageSpaceModifiableCountForm<4>::FUN_004ffd60(BaseFormComponent* other)
 }
 
 // @f3 0x004f3150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::CleanUpTraps
 class SceneClient;
 struct SceneLink { int unk00; };
 struct SceneHeader { int unk00; int unk04; };
@@ -801,6 +803,7 @@ SettingBlock61* Holder61::FUN_004e6140()
 }
 
 // @f3 0x004e92b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiNode::DetachAllChildren
 struct ChildLink
 {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14;
@@ -2935,6 +2938,7 @@ void TESWaterForm::FUN_004ff060(TESForm* srcForm)
 }   // namespace f3m_004ff060
 
 // @f3 0x004e8150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::SetAnimation
 class ProcessAL4e8 {
 public:
     virtual void vs000();
@@ -5128,6 +5132,7 @@ done:
 }
 
 // @f3 0x004ec110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::HasFreeMarker
 struct FurnitureFormType {
     unsigned int unk00;
     unsigned char type;
@@ -6609,6 +6614,7 @@ unsigned int __stdcall FUN_004ec070(char advance)
 }   // namespace f3m_004ec070
 
 // @f3 0x004e85e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetInventoryCount
 struct Node4e {
     int unk00;
     unsigned char type;   // 0x4
@@ -7254,6 +7260,7 @@ void Form::FUN_004e6a90(bool set)
 }   // namespace f3m_004e6a90
 
 // @f3 0x004e86c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::SetAngleOnReference
 namespace f3m_004e86c0 {
 float FUN_00475910(float);
 namespace f3m_004e86c0 {
@@ -7490,6 +7497,7 @@ int Self::FUN_004e8ab0(int a, int b)
 }   // namespace f3m_004e8ab0
 
 // @f3 0x004e7810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::DrawRefLink
 namespace f3m_004e7810 {
 // 0x004e7810: this->vf(0x1d0) -> holder; holder->vf(0x0c) -> node;
 //             node->vf(0x9c)(NiFixedString("LinkLine")) -> obj; node->vf(0x0e8)(obj)
@@ -9035,6 +9043,7 @@ void Owner823::FUN_004e6af0(bool enabled) {
 }   // namespace f3m_004e6af0
 
 // @f3 0x004e8fe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::ShouldPlaySound
 namespace f3m_004e8fe0 {
 struct Form824 { int unk00; unsigned char type04; };
 struct Owner824 {
@@ -9096,6 +9105,7 @@ unsigned int Owner825::FUN_004fec40() {
 }   // namespace f3m_004fec40
 
 // @f3 0x004e7940 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetPackageStartLocationCoord
 namespace f3m_004e7940 {
 struct Result834 { int unk00, value04; };
 struct List834 { Result834* FUN_0040af30(); };
@@ -9646,6 +9656,7 @@ void Ref4e7fa0::FUN_004e7fa0()
 }   // namespace f3m_004e7fa0
 
 // @f3 0x004e6300 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::SethkMaxLinearVelocity
 namespace f3m_004e6300 {
 struct Value893 { void FUN_0090aba0(float* value); };
 struct Child893 {
@@ -10598,6 +10609,7 @@ bool FUN_004eb950(Node* n)
 }   // namespace f3m_004eb950
 
 // @f3 0x004e6e30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetMarkerUsed
 namespace f3m_004e6e30 {
 namespace f3m_004e6e30 {
 
@@ -10676,6 +10688,7 @@ void Owner975::FUN_004ecb50(Owner975* other) {
 }   // namespace f3m_004ecb50
 
 // @f3 0x004e75b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetLinkedDoorTeleportRotation
 namespace f3m_004e75b0 {
 struct Pt3 { float x, y, z; };
 struct Ref;
@@ -11218,6 +11231,7 @@ void Obj::FUN_004eef90(bool b) {
 }   // namespace f3m_004eef90
 
 // @f3 0x004e71a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::FreeUpAllMarkers
 namespace f3m_004e71a0 {
 namespace f3m_004e71a0 {
 struct BaseForm_71a0
@@ -13683,6 +13697,7 @@ unsigned int __cdecl FUN_004e9260(void* input) {
 }   // namespace f3m_004e9260
 
 // @f3 0x004eb7f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::MustRefPersist
 namespace f3m_004eb7f0 {
 struct Sub40_4eb7 {
     int FUN_0040aac0();
@@ -15878,6 +15893,7 @@ void Owner736::FUN_004e5ff0(const Velocity95& velocity)
 }   // namespace f3m_004e5ff0
 
 // @f3 0x004fdf00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): WaterShaderData::Endian
 #include <intrin.h>
 namespace f3m_004fdf00 {
 struct Swap485 {
@@ -16144,6 +16160,7 @@ float Obj4e::FUN_004e73d0(){
 }
 
 // @f3 0x004ef350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::HasAddonNodes
 extern char DAT_0116d6ec[];
 namespace f3m_004ef350 {
 struct Obj4ef350 {
@@ -16907,6 +16924,7 @@ void QObj::FUN_004f2840(int a, QMap* visited)
 }
 
 // @f3 0x004f3b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::IsCrimeToActivate
 namespace q118 {
 
 struct QExtra {
@@ -17716,6 +17734,7 @@ void QObj::FUN_004f3e40(bool flag)
 }
 
 // @f3 0x004e1ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::RunQueuedParticleUpdates
 namespace f3m_004e1ce0 {
 
 using f3m_004e1b30::CellLock;
@@ -17812,6 +17831,7 @@ void FUN_004e1ce0()
 }
 
 // @f3 0x004f5600 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::CheckEnableParentLoop
 #include <string.h>
 namespace f3m_004f5600 {
 void* __cdecl Alloc5600(unsigned int);
@@ -19013,6 +19033,7 @@ Obj4f9970::Obj4f9970() : m40() {
 }   // namespace f3m_004f9970
 
 // @f3 0x004ec9d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetMultiBoundHalfExtent
 namespace f3m_004ec9d0 {
 struct Vec12_b0217 {
     int x;
@@ -19164,6 +19185,7 @@ bool FUN_004ef0a0(Node* p)
 }   // namespace f3m_004ef0a0
 
 // @f3 0x004f27c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetOwnershipGlobal
 namespace f3m_004f27c0 {
 extern int DAT_01070ac0;
 
@@ -19236,6 +19258,7 @@ int Ref4f27::FUN_004f27c0()
 }   // namespace f3m_004f27c0
 
 // @f3 0x004f21d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GatherHavokSaveData
 namespace f3m_004f21d0 {
 
 class NiAVObject;
@@ -20031,6 +20054,7 @@ void WaterShaderSettings::FUN_004fe0f0() {
 }   // namespace f3m_004fe0f0
 
 // @f3 0x004f2550 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::SaveAnimation
 namespace f3m_004f2550 {
 struct Owner1298;struct Context1298{int unk00,unk04,unk08;void* value0C;};struct Holder1298{int unk00,unk04,unk08,unk0C,unk10;Context1298* context14;};
 
@@ -27398,6 +27422,7 @@ void Cell::FUN_004e3dc0(Ref* ref, int unused)
 }  // namespace f3m_004e3dc0
 
 // @f3 0x004ec800 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::QVerticesInsideMultiboundRecurse
 namespace f3m_004ec800 {
 struct NiRTTI
 {
@@ -29976,6 +30001,7 @@ void __cdecl FUN_004fd4e0(Mgr* apMgr, int aiParam, NiPoint3 akPos, NiPoint3 akDi
 }
 
 // @f3 0x004e0890 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::CreateLoadedData
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* Destination, long Exchange, long Comperand);
 
 namespace f3m_004e0890 {
@@ -31793,6 +31819,7 @@ void ImageModifierOwner::FUN_004ff4a0(unsigned formId)
 }   // namespace f3m_004ff4a0
 
 // @f3 0x004e9c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::ResetAttachedAnimation
 #include <string.h>
 
 namespace n4e9c50 {
@@ -32764,6 +32791,7 @@ TESObjectREFR::~TESObjectREFR()
 }  // namespace f3c_004f6570
 
 // @f3 0x004e1bc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::FindTeleportDoorsForLocation
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* Destination, long Exchange, long Comperand);
 namespace f3m_004e1bc0 {
 struct CellLock
@@ -33064,6 +33092,7 @@ void Ref::FUN_004eb9f0()
 }   // namespace f3m_004eb9f0
 
 // @f3 0x004eab90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::SaveHavokDataForCollisionObject
 extern const char DAT_010f3220[];
 namespace f3m_004eab90 {
 namespace f3m_004eab90 {
@@ -33357,6 +33386,7 @@ void Form::FUN_004ff5a0() {
 }   // namespace f3m_004ff5a0
 
 // @f3 0x004ef470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetTargetType
 #include <string.h>
 namespace f3m_004ef470 {
 struct Sub30 { virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C(); virtual void V10(); virtual void V14(); virtual bool V18(); };
@@ -33461,6 +33491,7 @@ int Ref::FUN_004ef470()
 }
 
 // @f3 0x004e2bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::InitHavok
 namespace f3m_004e2bd0 {
 struct InterfaceA;
 struct ThreadState {
@@ -34006,6 +34037,7 @@ FUN_00ca9860_cls::FUN_00ca9860_cls(hkVector4* p)
 }   // namespace f3m_004f0790
 
 // @f3 0x004e93a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::SetLinearVelocity
 namespace f3m_004e93a0 {
 __declspec(align(16)) struct Vec3 { float x; float y; float z; };
 
@@ -34186,6 +34218,7 @@ void FUN_004e6030_cls::FUN_004e6030(Vec3* out)
 }   // namespace f3m_004e6030
 
 // @f3 0x004e60b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::SetPosition
 namespace f3m_004e60b0 {
 struct Input1121 { float x, y, z; };
 struct __declspec(align(16)) Vector1121 {
@@ -34265,6 +34298,7 @@ void Owner1188::FUN_004e60f0(const Input1188* input) { Vector1188 value(*input);
 }   // namespace f3m_004e60f0
 
 // @f3 0x004e9490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkShapePhantom::SetTransform
 namespace f3m_004e9490 {
 struct __declspec(align(16)) Matrix1189 { float m00; float m04; float m08; float m0C; float m10; float m14; float m18; float m1C; float m20; float m24; float m28; float m2C; float m30; float m34; float m38; float m3C; };
 Matrix1189* __cdecl FUN_004e5e40(Matrix1189*,const void*);
@@ -34794,6 +34828,7 @@ void RefA::FUN_004fafd0()
 }   // namespace f3m_004fafd0
 
 // @f3 0x004f8140 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::InitHavokForCollisionObject
 namespace f3m_004f8140
 {
 extern "C" double __cdecl fabs(double value);
@@ -35427,6 +35462,7 @@ void Ref4c30::FUN_004f4c30(unsigned int flags)
 }
 
 // @f3 0x004fdb90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESTerrainLODManager::UpdateGrass
 void __cdecl FUN_004fca60();
 namespace n4fdb90 {
 struct ThreadData { int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int heapCategory; };
@@ -35548,6 +35584,7 @@ void __cdecl FUN_004fdb90(NiPoint3 pos, NiPoint3 dir, float f)
 }
 
 // @f3 0x004eed40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::PreCalcTriStripsShapeAabb
 extern int DAT_0126840c, DAT_01268400, DAT_012683f4;
 namespace f3m_004eed40 {
 namespace f3m_004eed40 {
@@ -35687,6 +35724,7 @@ void Cls::FUN_004eed40(Node* a)
 }   // namespace f3m_004eed40
 
 // @f3 0x004e7f30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::SetLight
 namespace f3m_004e7f30 {
 namespace f3m_004e7f30 {
 struct NiAVObject {
@@ -40934,6 +40972,7 @@ bool __cdecl FUN_004e48e0(TraceCell* cell,const TracePoint& first,float firstLim
 }   // namespace f3m_004e48e0
 
 // @f3 0x004ed420 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::UpdateReference3D
 namespace n4ed420 {
 struct Rec;
 struct TD { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; Rec* rec; void* obj; };
@@ -42469,6 +42508,7 @@ void Cell::FUN_004e50d0(unsigned char flag)
 }
 
 // @f3 0x004efb30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::FixAttachedBSObjectSizeAndTransform
 namespace NativeLinkedGeometry {
 struct Point { float x, y, z; bool FUN_00914730(const Point& other) const; };
 extern const Point DAT_0108ec68;
@@ -42657,6 +42697,7 @@ void Reference::FUN_004efb30()
 }
 
 // @f3 0x004eaeb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::ResetAnimation
 namespace n4eaeb0 {
 
 using n4e9c50::NiRTTI;
@@ -43198,6 +43239,7 @@ void Cell::FUN_004e23c0(Ref* ref, Model* model)
 }
 
 // @f3 0x004ef9b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CheckWithinMultiBoundTask::DoAttachments
 namespace f3m_004ef9b0 {
 
 extern int DAT_00f50140;
@@ -43347,6 +43389,7 @@ void FUN_004ef9b0()
 }
 
 // @f3 0x004ea5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::SaveHavokDataForCollisionObjectOld
 #include <string.h>
 extern const char DAT_010f3220[];
 namespace f3m_004ea5c0 {
@@ -44392,6 +44435,7 @@ void Class4e2f80::FUN_004e2f80(Thing4e2f80* item)
 }   // namespace f3m_004e2f80
 
 // @f3 0x004e6dd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::SetEncounterZone
 namespace f3m_004e6dd0 {
 // Initialises the subobject at +0x40 from the caller's argument, then flushes with the persistent flag.
 
@@ -44511,6 +44555,7 @@ void Owner4E7::FUN_004e7a30(void* first, void* second) {
 }   // namespace f3m_004e7a30
 
 // @f3 0x004ebde0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::SetOwner
 namespace f3m_004ebde0 {
 // Model of FUN_004ebde0 (102 bytes), third revision ✓✓ v2 built and measured 104 vs 102 / 11 lines, and the good news is that the TAIL CALL reproduced exactly: my last statement produced 'mov [esp+..],40h ;
 // mov ecx,eax ; mov eax,[edx+48h] ; jmp eax' just like ORIG ✓✓ Two orderings are left, both around the middle call: 
@@ -44585,6 +44630,7 @@ int Owner4EB::FUN_004ebde0(void* value) {
 }   // namespace f3m_004ebde0
 
 // @f3 0x004e0100 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::SetCollisionGeometryDisplay
 namespace f3m_004e0100 {
 typedef void (__thiscall* Vfn4e0100)(void*, void*, void*);
 void FUN_0047adc0(void* node);
@@ -44914,7 +44960,6 @@ void Quat4e5c20::FUN_004e5c20()
 }   // namespace f3m_004e5c20
 
 // @f3 0x004e6280 (community match, verified in this file)
-// Proposed name (inferred, high confidence): bhkRigidBody::SetLinearVelocity
 namespace f3m_004e6280 {
 class FUN_004e6280_Sub {
 public:
@@ -45249,6 +45294,7 @@ void __cdecl FUN_004eb2e0(SequenceOwner* owner, Stream* stream, float time)
 }   // namespace f3m_004eb2e0
 
 // @f3 0x004e6810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetOriginalOpenByDefaultState
 // Model v1 of FUN_004E6810 (54 bytes) - claim clm_bdebc1355bcd46089af3 ✓ Defined ON THIS PACKS OWN TYPE, following the rule I proved last round ✗✓ this unit declares 'struct Refr' at line 27237 inside namespace f3m_004f9c50 (opened at line
 // 26617) and that struct declares both this member - 'bool FUN_004e6810();' at line 27400 ✓ - and the inline sub-object their machine code addresses: 'ExtraList extra40;' at line 27367, exactly where their build forms
 // 'lea ecx,[esi+40h]' ✗✓ So no view class is needed for either the owner or that sub-object, which also removes the binding problem I hit last round ✓ 
@@ -45522,6 +45568,7 @@ void* View4ee::FUN_004eeb90(){
 }   // namespace f3m_004eeb90
 
 // @f3 0x004e9330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRigidBody::GetLinearVelocity
 namespace f3m_004e9330 {
 struct Class4e9330 {
     int unk00, unk04;
@@ -45647,6 +45694,7 @@ const char* Form_4e6770::FUN_004e6770()
 }
 
 // @f3 0x004e7e60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::GetDeltaForAngle
 namespace f3m_004e7e60 {
 float __cdecl FUN_00475910(float value);
 
@@ -45980,6 +46028,7 @@ void Owner::FUN_004f2280(Writer* writer)
 }   // namespace f3m_004f2280
 
 // @f3 0x004e24e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::PerformQueuedChildAttaches
 namespace DeferredScene4E24E0 {
 
 struct SceneNode {
@@ -46246,6 +46295,7 @@ void __cdecl FUN_004ea4e0(Object* object,Context* context) {
 }
 
 // @f3 0x004f25d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::EndSequence
 #include <string.h>
 namespace ReferenceRefresh4F25D0 {
 struct Node;
@@ -49123,6 +49173,7 @@ void Ref::FUN_004f2340(Stream* stream)
 }
 
 // @f3 0x004f91e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::Enable
 // 0x004f91e0 -- reference teardown/rebuild pass (recursive over attached refs).
 
 namespace f3m_004f91e0 {
@@ -49689,6 +49740,7 @@ set:
 }   // namespace f3m_004ed320
 
 // @f3 0x004e0b30 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESObjectCELL::FreeLoadedData
 namespace f3m_004e0b30 {
 
 struct Heap { void FUN_0086ba60(void* p); };
@@ -51324,6 +51376,7 @@ void Reference::FUN_004f5430()
 }
 
 // @f3 0x004f01b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::UpdateMultiboundShapeTransformsRecursive
 // 0x004f01b0 -- give every multibound node below an object an oriented box when the node is
 // rotated, re-centre and rescale its bound shape, then recurse into the children.
 
@@ -52732,6 +52785,7 @@ void CellBounds::FUN_004e25e0(CellVec* out) {
 }
 
 // @f3 0x004f89a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::Release3DRelatedData
 namespace clm4f89 {
 
 struct Obj {
@@ -54330,6 +54384,7 @@ FUN_004e2fc0::~FUN_004e2fc0() {
 }   // namespace f3m_004e2fc0
 
 // @f3 0x004f5f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::AttachSound
 namespace f3m_004f5f00 {
 
 struct Ref;
@@ -56623,6 +56678,7 @@ void S4fa540_Refr::FUN_004fa540() {
 }   // namespace f3m_004fa540
 
 // @f3 0x004f7b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::InitHavokForPrimitiveTrigger
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" double __cdecl fabs(double);
 
@@ -57196,6 +57252,7 @@ void Object::FUN_004e6580(const Vec3* input) {
 }   // namespace f3m_004e6580
 
 // @f3 0x004ee3e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectREFR::MoveRefToNewSpace
 namespace n4ee3e0 {
 
 struct Ref;

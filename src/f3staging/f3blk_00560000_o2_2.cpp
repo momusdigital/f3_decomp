@@ -9,6 +9,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0057e0a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Sky::Update
 namespace f3m_0057e0a0 {
 
 extern "C" unsigned long __readfsdword(unsigned long);
@@ -1052,6 +1053,7 @@ void Owner::FUN_0056ec10()
 }   // namespace f3m_0056ec10
 
 // @f3 0x0056edf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): LoadedAreaBound::Update
 namespace f3m_0056edf0 {
 
 

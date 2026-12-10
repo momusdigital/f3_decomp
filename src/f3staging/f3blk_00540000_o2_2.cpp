@@ -245,6 +245,7 @@ FUN_00553f10::~FUN_00553f10() {
 }   // namespace f3m_00553f10
 
 // @f3 0x005441b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSEntryPointFunctionData::CreateFunctionDataOfType
 #include <stddef.h>
 extern char DAT_00de14f8[],DAT_00de13a0[],DAT_00de13c0[];
 namespace f3m_005441b0 {

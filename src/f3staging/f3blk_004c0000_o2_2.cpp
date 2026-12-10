@@ -9,6 +9,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004d8410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): TESObjectCELL::AddReferencesToLoadedReferenceCollection
 namespace f3m_004d8410 {
 
 
@@ -1628,6 +1629,7 @@ bool LandForm::FUN_004cf050()
 }   // namespace f3m_004cf050
 
 // @f3 0x004d3a10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): TESObjectCELL::IsPointInCell
 namespace f3m_004d3a10 {
 namespace n4d3a10 {
 struct CellCoords { int x; int y; };
