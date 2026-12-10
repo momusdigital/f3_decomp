@@ -2605,6 +2605,7 @@ FUN_00bae3d0_cls* FUN_00bae3d0_cls::FUN_00bae3d0()
 }   // namespace f3m_00bae3d0
 
 // @f3 0x00bafd80 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::operator=
 #include <new>
 namespace f3m_00bafd80 {
 namespace fo3_bafd80 {
@@ -2642,6 +2643,7 @@ UIntVector& UIntVector::FUN_00bafd80(const UIntVector& r) {
 }   // namespace f3m_00bafd80
 
 // @f3 0x00bb6160 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::operator=
 #include <new>
 namespace f3m_00bb6160 {
 namespace fo3_00bb6160 {
@@ -2691,6 +2693,7 @@ UIntVector& UIntVector::FUN_00bb6160(const UIntVector& source)
 }   // namespace f3m_00bb6160
 
 // @f3 0x00bb95b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::_Unguarded_partition
 namespace f3m_00bb95b0 {
 struct Entry_bb95b0 { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20; float priority; unsigned int unk28,unk2c; };
 extern void __cdecl FUN_00bb9080(Entry_bb95b0*,Entry_bb95b0*,Entry_bb95b0*,int);
@@ -2742,6 +2745,7 @@ void __cdecl FUN_00bb95b0(Entry_bb95b0** result,Entry_bb95b0* first,Entry_bb95b0
 }   // namespace f3m_00bb95b0
 
 // @f3 0x00bafc60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::operator=
 #include <vector>
 #include <algorithm>
 namespace f3m_00bafc60 {
@@ -3079,6 +3083,7 @@ else out->blend=weightB;
 }   // namespace f3m_00ba4bd0
 
 // @f3 0x00bb4860 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CFrondEngine::EndGuide
 #include <vector>
 extern float FUN_00e09708;
 namespace f3m_00bb4860 {
@@ -3901,6 +3906,7 @@ void Matrix::FUN_00ba9890(float angle,Point axis) {
 }   // namespace f3m_00ba9890
 
 // @f3 0x00bb31b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CLeafGeometry::ComputeWindEffect
 #include <string.h>
 namespace Task1729 {
 
@@ -4388,6 +4394,7 @@ Vector& Vector::FUN_00bb5fe0(const Vector& other) {
 }   // namespace f3m_00bb5fe0
 
 // @f3 0x00bb6720 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::_Push_heap
 namespace f3m_00bb6720 {
 namespace task1840 {
 
@@ -4402,6 +4409,7 @@ void FUN_00bb6720(Entry* first,int hole,int top,Entry value,Less pred){
 }   // namespace f3m_00bb6720
 
 // @f3 0x00baf000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIndexedGeometry::Transform
 #include <vector>
 namespace f3m_00baf000 {
 
@@ -4531,6 +4539,7 @@ Tree::Tree(unsigned int source):scaleX(1.0f),scaleY(1.0f),threshold(-1.0f),phase
 }   // namespace f3m_00bbeb20
 
 // @f3 0x00bba8a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::_Sort
 namespace f3m_00bba8a0 {
 namespace SortBBA {
 struct Element {unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;};
@@ -4563,6 +4572,7 @@ void __cdecl FUN_00bba8a0(Element* first,Element* last,int ideal,Compare compare
 }   // namespace f3m_00bba8a0
 
 // @f3 0x00bb0a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIndexedGeometry::AddVertexTexCoord0
 #include <vector>
 namespace f3m_00bb0a70 {
 namespace f3m_00bb0a70 {
@@ -5773,6 +5783,7 @@ Vec16& Vec16::FUN_00bb1460(const Vec16& right)
 }   // namespace f3m_00bb1460
 
 // @f3 0x00bac000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIdvBranch::BuildBlossomVectors
 #include <vector>
 
 namespace split_bac000 {
@@ -6029,6 +6040,7 @@ void LeafLodLoader716::FUN_00bbf6f0(BinaryReader716* reader)
 }   // namespace f3m_00bbf6f0
 
 // @f3 0x00bbf090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CTreeEngine::BuildBranchLods
 #include <vector>
 namespace f3m_00bbf090 {
 inline void* __cdecl operator new[](size_t size) { return operator new(size); }
@@ -6423,6 +6435,7 @@ void WordVector::FUN_00bafa00(iterator _Where, size_type _Count, const unsigned 
 }   // namespace f3m_00bafa00
 
 // @f3 0x00bbed60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CTreeEngine::BuildLeafLods
 #include <new>
 #include <vector>
 namespace f3m_00bbed60 {
@@ -6662,6 +6675,7 @@ Vec56& (Vec56::*keep)(const Vec56&) = &Vec56::FUN_00bb5d10;
 }   // namespace f3m_00bb5d10
 
 // @f3 0x00bb1c50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIndexedGeometry::~CIndexedGeometry
 #include <vector>
 namespace f3m_00bb1c50 {
 
@@ -14828,6 +14842,7 @@ void FUN_00bb6ab0_Obj::FUN_00bb6ab0(const Elem* volatile val)
 }   // namespace f3m_00bb6ab0
 
 // @f3 0x00bb0850 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIndexedGeometry::AddStrip
 #include <vector>
 namespace f3m_00bb0850 {
 
@@ -14884,6 +14899,7 @@ void Mat33x::FUN_00bae170(float angle)
 }   // namespace f3m_00bae170
 
 // @f3 0x00bb2a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIndexedGeometry::SetNumLodLevels
 #include <vector>
 namespace f3m_00bb2a70 {
 
@@ -16232,6 +16248,7 @@ void* Owner::FUN_00ba2a00(unsigned short index)
 }   // namespace f3m_00ba2a00
 
 // @f3 0x00bbbe30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CFrondEngine::AddGuideVertex
 namespace f3m_00bbbe30 {
 namespace f3m_00bbbe30 {
 extern "C" void __cdecl FUN_00401010(void* p);
@@ -16751,6 +16768,7 @@ void Ctx00ba9ed0::FUN_00ba9ed0()
 }   // namespace f3m_00ba9ed0
 
 // @f3 0x00bae210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CRotTransform::RotateY
 #include <math.h>
 extern double FUN_00e31f80;
 namespace f3m_00bae210 {
@@ -16929,6 +16947,7 @@ void S00ba53b0_ns::S00ba53b0_Owner::FUN_00ba53b0(TreeReader1541* reader)
 }   // namespace f3m_00ba53b0
 
 // @f3 0x00baf220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIndexedGeometry::ComputeWindEffect
 #include <vector>
 
 void* __cdecl FUN_00401000(unsigned int size);
@@ -18326,6 +18345,7 @@ void Owner::FUN_00ba7530() {
 }
 
 // @f3 0x00bb2d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CLeafGeometry::Transform
 namespace f3m_00bb2d40 {
 namespace f3m_00bb2d40 {
 
@@ -18976,6 +18996,7 @@ void* W474Tree::FUN_00ba8680(W474Tree* src)
 }
 
 // @f3 0x00bbbf90 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00bbbf90 {
 namespace f3m_00bbbf90 {
@@ -19144,6 +19165,7 @@ void Tree::FUN_00ba50e0(Output* out) {
 }   // namespace f3m_00ba50e0
 
 // @f3 0x00bab8d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <memory>
 namespace f3m_00bab8d0 {
 namespace sol_bab8 {
@@ -19963,6 +19985,7 @@ CSpeedTreeRT::CSpeedTreeRT()
 }
 
 // @f3 0x00bb19c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <memory>
 namespace f3m_00bb19c0 {
 namespace NativeInsert650 {
@@ -20755,6 +20778,7 @@ const float* CSpeedTreeRT::FUN_00ba4f80()
 }
 
 // @f3 0x00bab620 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bab620 {
@@ -20834,6 +20858,7 @@ void Vec::FUN_00bab620(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00bab620
 
 // @f3 0x00bb5950 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bb5950 {
@@ -20913,6 +20938,7 @@ void Vec::FUN_00bb5950(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00bb5950
 
 // @f3 0x00bba4e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bba4e0 {
@@ -22260,6 +22286,7 @@ void Tree::FUN_00ba6a30() {
 }   // namespace f3m_00ba6a30
 
 // @f3 0x00bb9a30 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::vector
 #include <memory>
 namespace f3m_00bb9a30 {
 void __cdecl FUN_00c01e8b();
@@ -22428,6 +22455,7 @@ bool Tree::FUN_00ba8fd0(const char* filename) {
 }
 
 // @f3 0x00bb9260 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <string>
 #include <memory>
 #include <iterator>

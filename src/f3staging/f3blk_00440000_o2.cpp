@@ -18371,7 +18371,7 @@ bool BipedComparison::FUN_00451b90(BaseFormComponent* other)
 }   // namespace f3m_00451b90
 
 // @f3 0x00459340 (community match, verified in this file)
-// Proposed name (inferred, high confidence): TESFile::NextChunk
+// Proposed name (inferred, high confidence): TESModelTextureSwap::UnpackTextureSwapChunkData
 namespace f3m_00459340 {
 namespace f3_00459340 {
 class BGSTextureSet;

@@ -122,7 +122,7 @@ struct C_0056a320 { void FUN_0056a320(); };
 void C_0056a320::FUN_0056a320() { *(void**)this = (void*)&DAT_00de70e8; }
 
 struct C_0056b330 { void FUN_0056b330(); };
-// Proposed name (inferred, high confidence): hkBaseObject::~hkBaseObject
+// Proposed name (inferred, medium confidence): hkBaseObject::~hkBaseObject
 void C_0056b330::FUN_0056b330() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00570c20 { void FUN_00570c20(); };
@@ -262,7 +262,7 @@ struct C_008dba10 { void FUN_008dba10(); };
 void C_008dba10::FUN_008dba10() { *(void**)this = (void*)&DAT_00e32abc; }
 
 struct C_009161d0 { void FUN_009161d0(); };
-// Proposed name (inferred, high confidence): hkBaseObject::~hkBaseObject
+// Proposed name (inferred, high confidence): hkpBoxShape::~hkpBoxShape
 void C_009161d0::FUN_009161d0() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00917200 { void FUN_00917200(); };

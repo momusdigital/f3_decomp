@@ -5890,6 +5890,7 @@ void OwnerAe::FUN_00afeeb0() {                          // v2: two independent i
 }   // namespace f3m_00afeeb0
 
 // @f3 0x00afcc00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ShadowLightShader::SetupBoneMatrices
 namespace Render395 {
 struct Texture { int unk00,unk04; bool enabled; };
 struct Node {

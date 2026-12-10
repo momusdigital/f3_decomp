@@ -55,6 +55,7 @@ void Light::FUN_00baea20(Parser* p) {
 }   // namespace f3m_00baea20
 
 // @f3 0x00bb1730 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bb1730 {

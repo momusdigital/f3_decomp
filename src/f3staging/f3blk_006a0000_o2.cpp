@@ -12631,7 +12631,6 @@ void*(__thiscall*Get)(Source*);};struct Source{Table*table;};struct Owner{void F
 }   // namespace f3m_006b24e0
 
 // @f3 0x006bc7f0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): ValueModifierEffect::Copy
 namespace CopyModifierEffect {
 extern char DAT_00f6b8b4[],DAT_00f6b890[];
 void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
@@ -18406,6 +18405,7 @@ bool C6b8bd0::FUN_006b8bd0(int a0, int a1, int a2, int a3)
 }   // namespace f3m_006b8bd0
 
 // @f3 0x006bc9a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ValueModifierEffect::Copy
 namespace f3m_006bc9a0 {
 namespace f3m_006bc9a0 {
 
@@ -50520,7 +50520,6 @@ void Holder6b9::FUN_006b9030(float value) {            // ORIG: 'fld [esp+arg_0]
 }   // namespace f3m_006b9030
 
 // @f3 0x006bd800 (community match, verified in this file)
-// Proposed name (inferred, high confidence): BSAudio::GetSoundHandleByNumericID
 #include <math.h>
 
 namespace ns_006bd800 {

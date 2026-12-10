@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00bbc5b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CFrondEngine::BuildGuideLods
 #include <vector>
 #include <algorithm>
 namespace speedtree_lod {

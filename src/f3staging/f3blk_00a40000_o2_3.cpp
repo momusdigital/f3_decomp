@@ -4101,6 +4101,7 @@ void* __cdecl FUN_00a5d940(void* output,const void* inputA,const void* inputB,
 }   // namespace f3m_00a5d940
 
 // @f3 0x00a59780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGeomConvexHullBuilder::weldXsortedVertices
 namespace f3m_00a59780 {
 typedef float hkReal;
 

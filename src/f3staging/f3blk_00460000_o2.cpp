@@ -6939,7 +6939,7 @@ const char* Owner_0047d5b0::FUN_0047d5b0()
 }   // namespace f3m_0047d5b0
 
 // @f3 0x00474ae0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): BSClonePools::~BSClonePools
+// Proposed name (inferred, high confidence): BSClonePools::BSClonePools
 namespace f3m_00474ae0 {
 void __cdecl FUN_006c8220();
 struct Pair1187 { void* first; void* second; Pair1187():first(0),second(0){} ~Pair1187(); };
@@ -21521,6 +21521,7 @@ bool S47f4b0_Owner::FUN_0047f4b0(S47f4b0_Param* param)
 }
 
 // @f3 0x0047cf30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ItemChange::GetItemHealth
 extern float DAT_00db38b8;
 extern float DAT_00dc0bc8;
 namespace f3m_0047cf30 {
@@ -23540,7 +23541,7 @@ void Owner::FUN_004610b0() {
 }
 
 // @f3 0x0047d400 (community match, verified in this file)
-// Proposed name (inferred, high confidence): ItemChange::GetItemHealth
+// Proposed name (inferred, high confidence): ItemChange::GetModifiedArmorRating
 namespace f3m_0047d400 {
 namespace Small47d400 {
 struct Form {

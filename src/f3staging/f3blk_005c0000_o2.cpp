@@ -2886,6 +2886,7 @@ void __stdcall FUN_005d0d10(Entry5d0d10* entry,unsigned count) { while(count>0) 
 }   // namespace f3m_005d0d10
 
 // @f3 0x005ccbc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::GetPathToNode
 namespace f3m_005ccbc0 {
 struct RecordCBC0 { int a,b,c,d,e; };
 struct EdgeCBC0 { int a,b,c; };

@@ -1795,6 +1795,7 @@ class A5B660StringTable
 
 // Deletes the static string table instance and clears the pointer to null.
 // @fnv 0x00a5b660
+// Proposed name (inferred, high confidence): BGSDecalManager::DeleteInstance
 void A5B660StringTable::FUN_00a5b660()
 {
     delete ms_pStringTable;

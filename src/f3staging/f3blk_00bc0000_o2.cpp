@@ -182,6 +182,7 @@ FUN_00bc4c70* __cdecl FUN_00bc4f60(Reader* reader) {
 }
 
 // @f3 0x00bce1f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSTaskletManager::QInstance
 class BSTaskletManager {
 public:
     BSTaskletManager(int threadCount);
@@ -2207,6 +2208,7 @@ FUN_00bdaa50::~FUN_00bdaa50()
 }
 
 // @f3 0x00bc7fc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FileFinder::GetFile
 namespace f3_00bc7fc0 {
 // bssystem/filefinder_filefinder_decls.h: declares NiFile, FileFinder, MemoryManager, FUN_00bcd300, ArchiveManager
 
@@ -3471,6 +3473,7 @@ void AudioLoadTask7050::FUN_00bd6fd0()
 }  // namespace task0581
 
 // @f3 0x00bcd7b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): BSStringT<wchar_t>::Set
 namespace f3m_bcd7b0 {
 struct QHeapBcd { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
 extern QHeapBcd DAT_01090a78;
@@ -3518,6 +3521,7 @@ bool QWString::FUN_00bcd7b0(const wchar_t* text, unsigned int length)
 }
 
 // @f3 0x00bc7a40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FileFinder::LookForFile
 #include <string.h>
 extern bool DAT_01069080;
 extern bool DAT_01069081;
@@ -3734,6 +3738,7 @@ float Curve::FUN_00bc2170(float t) {
 }   // namespace f3m_00bc2170
 
 // @f3 0x00bc5570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CBillboardLeaf::SetColor
 extern const double DAT_00ea7c98;
 namespace f3m_00bc5570 {
 struct Vec3f
@@ -6287,6 +6292,7 @@ bool Owner::FUN_00bdc220(const char* fileName)
 }   // namespace f3m_00bdc220
 
 // @f3 0x00bcc220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Archive::GetFileByFileEntry
 namespace f3m_00bcc220 {
 struct Heap1825 { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
 
@@ -6855,6 +6861,7 @@ bool __cdecl FUN_00bcc370()
 }
 
 // @f3 0x00bc5700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CBillboardLeaf::AdjustStaticLighting
 namespace f3m_00bc5700 {
 struct Vec3_bc5700
 {
@@ -9343,6 +9350,7 @@ Vec2 __stdcall FUN_00bc1e80(const Vec2& p0, const Vec2& p1, const Vec2& p2, cons
 }   // namespace f3m_00bc1e80
 
 // @f3 0x00bcc7a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ArchiveManager::GetFile
 #include <string.h>
 
 namespace ArchiveLookup
@@ -9507,6 +9515,7 @@ void* __cdecl FUN_00bcc7a0(const char* apFileName, unsigned int auiBufferSize, u
 }
 
 // @f3 0x00bcacb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ArchiveFile::ArchiveFile
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 namespace f3m_bcacb0 {
@@ -9795,6 +9804,7 @@ void Audio::FUN_00bd7dd0(void* wnd)
 }
 
 // @f3 0x00bc2400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CIdvBezierSpline::EvaluateRawPoint
 #include <vector>
 #include <algorithm>
 namespace f3m_00bc2400 {
@@ -10215,6 +10225,7 @@ int __cdecl FUN_00bca5c0(unsigned int idx, unsigned int a, unsigned int b, unsig
 }   // namespace f3m_00bca5c0
 
 // @f3 0x00bcb240 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ArchiveManager::GetArchiveForFile
 namespace f3m_00bcb240 {
 
 
@@ -11579,6 +11590,7 @@ Vec3 Obj::FUN_00bcf540()
 }
 
 // @f3 0x00bcf5f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudio::PauseAllOfType
 namespace f3m_00bcf5f0 {
 namespace f3m_00bcf5f0 {
 struct Target { void FUN_00bd31f0(); };
@@ -12538,6 +12550,7 @@ void __stdcall FUN_00bcf5d0(int a, int b)
 }   // namespace f3m_00bcf5d0
 
 // @f3 0x00bcf610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudio::UnPauseAllOfType
 namespace f3m_00bcf610 {
 namespace f3m_00bcf610 {
 struct AudioManager {
@@ -13436,6 +13449,7 @@ void __cdecl FUN_00bc8600() {
 }   // namespace f3m_00bc8600
 
 // @f3 0x00bcd770 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFile::Close
 namespace f3m_00bcd770 {
 void __cdecl FUN_0089edd0();
 void __cdecl FUN_00c03d8b(void*);
@@ -14024,6 +14038,7 @@ void* FUN_00bc5cd0(unsigned count, void* elementType) {
 }   // namespace f3m_00bc5cd0
 
 // @f3 0x00bcda40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSFile::CheckIsGood
 namespace task2431 {
 extern "C" __declspec(thread) int tls_memContext;
 
@@ -14871,6 +14886,7 @@ FUN_00be0df0 Owner::FUN_00bc6dc0(FUN_00be0df0 v)
 }   // namespace f3m_00bc6dc0
 
 // @f3 0x00bcfaf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudio::SetMultiThreaded
 extern __declspec(thread) int g_tls[];
 namespace f3m_00bcfaf0 {
 
@@ -16392,6 +16408,7 @@ WStr& WStr::FUN_00bcd8d0(const wchar_t* awcText)
 }   // namespace f3m_00bcd8d0
 
 // @f3 0x00bccca0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSHash::MakeDirAndFile
 #include <stdlib.h>
 #include <string.h>
 namespace f3m_00bccca0 {
@@ -23614,6 +23631,7 @@ void ADD630Manager::FUN_00bd4170(unsigned int soundId, unsigned int uiFlags)
 }  // namespace fnv_00add630
 
 // @f3 0x00bcfbb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BSAudio::GetSoundHandleByNumericID
 namespace f3m_00bcfbb0 {
 namespace f3_2875 {
 struct ThreadData {
@@ -26892,6 +26910,7 @@ ThreadBCF* ThreadBCF::FUN_00bcf210(unsigned int flags) {
 }   // namespace f3m_00bcf210
 
 // @f3 0x00bc8900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): StandardizeDataPath
 namespace f3m_00bc8900 {
 int __cdecl FUN_00bc8900(const char* path, char* destination, unsigned int size) {
  if (strlen(path) > 3 && path[1] == ':') path += 3;
@@ -28312,6 +28331,7 @@ void __cdecl FUN_00bcb6b0(int a1, int a2, unsigned short mask)
 }
 
 // @f3 0x00bc97a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Archive::FindFileInDirectory
 extern bool DAT_011786e4;
 namespace f3m_00bc97a0 {
 namespace f3m_00bc97a0 {
@@ -29892,6 +29912,7 @@ void f3m_00bde650::List::FUN_00bde650(size_type newSize, Elem value)
 }   // namespace f3m_00bde650
 
 // @f3 0x00bc9390 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): Archive::GetFileString
 namespace a34 {
 extern int FUN_00e2c4d0;
 extern int DAT_0106908c;
@@ -30204,6 +30225,7 @@ void __cdecl FUN_00bc3850()
 }   // namespace f3m_00bc3850
 
 // @f3 0x00bc4710 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,CIdvBezierSpline *> > >::operator[]
 #include <map>
 #include <string>
 namespace f3m_00bc4710 {
@@ -30618,6 +30640,7 @@ void f3m_00bd8170::Owner::FUN_00bd8170(float amount)
 }   // namespace f3m_00bd8170
 
 // @f3 0x00bc05e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CProjectedShadow::ComputeTexCoords
 namespace f3m_00bc05e0 {
 struct NiPoint3 {
     float x, y, z;
@@ -33930,6 +33953,7 @@ FUN_00bd1ff0::~FUN_00bd1ff0()
 }   // namespace f3m_00bd1ff0
 
 // @f3 0x00bcb4c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ArchiveManager::AddToFileList
 #include <string.h>
 
 namespace f3m_00bcb240
@@ -36633,6 +36657,7 @@ void RecordVector::FUN_00bdd8f0(iterator where, size_type count, const Record& v
 }   // namespace f3m_00bdd8f0
 
 // @f3 0x00bc0f70 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 void f3m_00bc1270::wbc1270::Vec::FUN_00bc0f70(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
@@ -36704,6 +36729,7 @@ void f3m_00bc1270::wbc1270::Vec::FUN_00bc0f70(iterator _Where, size_type _Count,
 }
 
 // @f3 0x00bc60c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <memory>
 #include <algorithm>
 namespace f3m_00bc60c0 {

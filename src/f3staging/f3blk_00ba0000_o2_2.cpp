@@ -241,6 +241,7 @@ void StripOwner::FUN_00bb21b0(bool parity)
 }   // namespace f3m_00bb21b0
 
 // @f3 0x00bb9dd0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bb9dd0 {

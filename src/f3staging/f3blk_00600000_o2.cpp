@@ -16457,7 +16457,7 @@ void* Owner::FUN_00605ce0(void* output,const Six* a,const Six* b) {Six* f=&first
 }   // namespace f3m_00605ce0
 
 // @f3 0x0060bbf0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): BSSimpleArray<Actor *,1024>::SetReservedSize
+// Proposed name (inferred, high confidence): PathSmoother::AddPathingNode
 namespace f3m_0060bbf0 {
 struct Global { int unk; };
 extern Global DAT_0108ec68;
