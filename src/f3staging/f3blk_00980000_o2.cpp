@@ -8036,6 +8036,7 @@ void DiagonalMatrixOwner::FUN_0099daa0(ThreeByThreeMatrix* out)
 }   // namespace f3m_0099daa0
 
 // @f3 0x0099fea0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpTriangleShape::convertVertexIdsToVerticesImpl
 extern int DAT_01060f20[];
 extern float DAT_01060ef4[];
 namespace f3m_0099fea0 {
@@ -8416,6 +8417,7 @@ void Quant::FUN_00992dc0(const Vec4* in, Vec4* out, IntArray* list)
 }   // namespace f3m_00992dc0
 
 // @f3 0x0099fd60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpTriangleShape::getSupportingVertexImpl
 namespace f3m_0099fd60 {
 struct __declspec(align(16)) Vec4_9fd60
 {

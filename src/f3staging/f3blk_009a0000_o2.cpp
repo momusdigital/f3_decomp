@@ -743,6 +743,7 @@ void QBitField::FUN_009b2130(int numBits, int fill)
 }
 
 // @f3 0x009a5e60 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpSampledHeightFieldShape::getHeightAndNormalAt
 namespace f3m_009a5e60 {
 struct Terrain_5e60 {
  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

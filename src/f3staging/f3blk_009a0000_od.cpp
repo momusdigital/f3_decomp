@@ -1054,6 +1054,7 @@ void BvTreeAgent::FUN_009b8ba0( const CdBody& bodyA, const CdBody& bodyB, const 
 }   // namespace f3m_009b8ba0
 
 // @f3 0x009a2680 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleShape::getAabbImpl
 namespace f3m_009a2680 {
 typedef float hkReal;
 namespace n9a2680 {
