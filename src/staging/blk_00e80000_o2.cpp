@@ -1106,6 +1106,7 @@ void __cdecl _NiFree(void* p);
 
 // Restores two vtable pointers, clears the map twice, releases m_data, and frees this when deleting is set.
 // @fnv 0x00e8f800
+// Proposed name (inferred, high confidence): NiTPointerMap<char const *,NiD3DShaderProgramCreator *>::`scalar deleting destructor'
 void* __thiscall FUN_00e8f800_Class::FUN_00e8f800(bool deleting)
 {
     m_vptr = DAT_010f02d0;

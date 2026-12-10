@@ -544,6 +544,7 @@ unsigned int ForceCall_007f9990(unsigned int v) { return FUN_007f9990(v); }
 }   // namespace f3m_007f9990
 
 // @f3 0x007e3ac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::UpdateHeading
 #include <math.h>
 namespace f3m_007e3ac0 {
 

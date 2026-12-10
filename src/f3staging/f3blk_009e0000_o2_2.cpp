@@ -985,6 +985,7 @@ void __cdecl FUN_009ec920(const void* shape, hkVector4* halfExtentsOut, hkTransf
 }   // namespace f3m_009ec920
 
 // @f3 0x009e2f90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPlaneShape::castRayImpl
 #include <math.h>
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e80608[];

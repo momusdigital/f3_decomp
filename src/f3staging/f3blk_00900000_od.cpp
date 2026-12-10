@@ -118,6 +118,7 @@ void Object::FUN_00900260(Bounds* out)
 }   // namespace f3m_00900260
 
 // @f3 0x0090a3a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkDebugDisplay::displayFrame
 namespace f3m_0090a3a0 {
 namespace gizmo90a3a0 {
 struct __declspec(align(16)) Vec4 {

@@ -890,6 +890,7 @@ void OwnerStandIn_76eda0::FUN_0076eda0(float delta)
 }
 
 // @f3 0x0076f450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::SetSelectedSpell
 struct Target76f450 {
     void Release4068c0(bool flag);
     void Attach406400(bool flag);
@@ -2784,6 +2785,7 @@ void Actor::FUN_00766f20()
 }
 
 // @f3 0x00766510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::DialogueConversationCallBack
 namespace f3m_00766510 {
 struct Object1018 {
     virtual void Slot000();
@@ -6317,6 +6319,7 @@ void Obj761530::FUN_00761530(void* param)
 }   // namespace f3m_00761530
 
 // @f3 0x00774cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetNumRockItAmmo
 namespace f3m_00774cb0 {
 namespace n774cb0 {
 struct Item { int FUN_007270f0(); };
@@ -10708,6 +10711,7 @@ void Owner::FUN_00779290(){Link*node=head;while(node){Item*item=node->item;if(!i
 }   // namespace f3m_00779290
 
 // @f3 0x007785d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::Setup3rdPersonCameraCaster
 extern const char* DAT_01071564;
 namespace f3m_007785d0 {
 namespace n7785d0 {
@@ -12286,6 +12290,7 @@ void O_7654f0::FUN_007654f0() { if (p) delete p; p = 0; }
 }   // namespace f3m_007654f0
 
 // @f3 0x00766550 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): MobileObject::CheckHighDetail
 namespace task766550 {
 struct Manager { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot30(); virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36(); virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot40(); virtual void Slot41(); virtual void Slot42(); virtual void Slot43(); virtual void Slot44(); virtual void Slot45(); virtual void Slot46(); virtual void Slot47(); virtual void Slot48(); virtual void Slot49(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52(); virtual void Slot53(); virtual void Slot54(); virtual void Slot55(); virtual void Slot56(); virtual void Slot57(); virtual void Slot58(); virtual void Slot59(); virtual void Slot60(); virtual void Slot61(); virtual void Slot62(); virtual void Slot63(); virtual void Slot64(); virtual void Slot65(); virtual void Slot66(); virtual void Slot67(); virtual void Slot68(); virtual void Slot69(); virtual void Slot70(); virtual void Slot71(); virtual void Slot72(); virtual void Slot73(); virtual void Slot74(); virtual void Slot75(); virtual void Slot76(); virtual void Slot77(); virtual void Slot78(); virtual void Slot79(); virtual void Slot80(); virtual void Slot81(); virtual void Slot82(); virtual void Slot83(); virtual void Slot84(); virtual void Slot85(); virtual void Slot86(); virtual void Slot87(); virtual void Slot88(); virtual void Slot89(); virtual void Slot90(); virtual void Slot91(); virtual void Slot92(); virtual void Slot93(); virtual void Slot94(); virtual void Slot95(); virtual void Slot96(); virtual void Slot97(); virtual void Slot98(); virtual void Slot99(); virtual void Slot100(); virtual void Slot101(); virtual void Slot102(); virtual void Slot103(); virtual void Slot104(); virtual void Slot105(); virtual void Slot106(); virtual void Slot107(); virtual void Slot108(); virtual void Slot109(); virtual void Slot110(); virtual void Slot111(); virtual void Slot112(); virtual void Slot113(); virtual void Slot114(); virtual void Slot115(); virtual void Slot116(); virtual void Slot117(); virtual void Slot118(); virtual void Slot119(); virtual void Slot120(); virtual void Slot121(); virtual void Slot122(); virtual void Slot123(); virtual void Slot124(); virtual void* GetTarget(); };
 extern Manager* DAT_0107a104;
@@ -12661,6 +12666,7 @@ void Player961::FUN_0076d7a0()
 }   // namespace f3m_0076d7a0
 
 // @f3 0x0076bac0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetInventoryEncumbrance
 namespace f3m_0076bac0 {
 namespace task0988 {
 struct Values{virtual void v0();virtual void v1();virtual int Get(int);};
@@ -12938,6 +12944,7 @@ void FUN_00766b50_T::FUN_00766b50(bool on) {
 }   // namespace f3m_00766b50
 
 // @f3 0x0076b400 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetAutoAimActor
 namespace f3m_0076b400 {
 namespace task1032 {
 struct Target{
@@ -14090,6 +14097,7 @@ void Player::FUN_0076d170() {
 }   // namespace f3m_0076d170
 
 // @f3 0x0076b030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ModifierList::LoadGame
 namespace n76b030 {
 struct Heap { void* FUN_0086b930(unsigned int bytes); };
 extern Heap DAT_01090a78;
@@ -14950,6 +14958,7 @@ unsigned char __thiscall FUN_00772c40_StandIn::FUN_00772c40(FUN_00772c40_Paramet
 }   // namespace f3m_00772c40
 
 // @f3 0x00766ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::IsinDialogue
 namespace f3m_00766ef0 {
 struct R_766ef0 { char pad[0x20]; unsigned char b; };
 struct T_766ef0 {
@@ -15862,6 +15871,7 @@ void C76faf0::FUN_0076faf0(int x, int y)
 }
 
 // @f3 0x0076e160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): BGSProjectile::GetGravity
 namespace f3m_0076e160 {
 class Target76e160 {
 public:
@@ -19483,6 +19493,7 @@ FUN_0077a820::~FUN_0077a820()
 void* Make77a820() { return new FUN_0077a820; }
 
 // @f3 0x0076cc20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::StopVanityMode
 namespace f3m_0076cc20 {
 extern bool DAT_0107ba64, DAT_0107ba5b, DAT_0107ba89, DAT_0107ba67;
 extern float DAT_0107ba68, DAT_0107bdbc, DAT_0107ba70, DAT_0107ba6c, DAT_0107bdb8, DAT_0107bdc0, DAT_0107ba84;
@@ -23585,6 +23596,7 @@ void* Owner::FUN_00774600(unsigned int index){return list.GetNth(index);}
 }   // namespace f3m_00774600
 
 // @f3 0x0076fbe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::UpdatePlayer3d
 namespace f3m_0076fbe0 {
 namespace owner_virtual_wrapper {
 struct Owner;
@@ -24367,7 +24379,6 @@ void __cdecl FUN_00766430(int id)
 }   // namespace f3m_00766430
 
 // @f3 0x007650c0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): MobileObject::ChangeProcessLevel
 namespace f3m_007650c0 {
 struct Process_50c0 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
@@ -29564,6 +29575,7 @@ void Owner::FUN_00766b90(void*input){FUN_004f50a0(input);if(provider)provider->N
 }   // namespace f3m_00766b90
 
 // @f3 0x007729e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): PlayerCharacter::SetRefraction
 #include <intrin.h>
 extern "C" unsigned long _tls_index;
 struct Tls7729e0 {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;unsigned unk1c0;unsigned unk1c4;unsigned unk1c8;unsigned unk1cc;unsigned unk1d0;unsigned unk1d4;unsigned unk1d8;unsigned unk1dc;unsigned unk1e0;unsigned unk1e4;unsigned unk1e8;unsigned unk1ec;unsigned unk1f0;unsigned unk1f4;unsigned unk1f8;unsigned unk1fc;unsigned unk200;unsigned unk204;unsigned unk208;unsigned unk20c;unsigned unk210;unsigned unk214;unsigned unk218;unsigned unk21c;unsigned unk220;unsigned unk224;unsigned unk228;unsigned unk22c;unsigned unk230;unsigned unk234;unsigned unk238;unsigned unk23c;unsigned unk240;unsigned unk244;void* unk248;void* unk24c;};
@@ -34048,6 +34060,7 @@ bool Owner::FUN_00766920(){bool result=Query();if(child)child->Clear(Pointer());
 }   // namespace f3m_00766920
 
 // @f3 0x0077a250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::RemovePerceivedActor
 namespace f3m_0077a250 {
 
 class NodeStandIn_77a250
@@ -36868,6 +36881,7 @@ unsigned char Owner774b50::FUN_00774b50()
 }   // namespace f3m_00774b50
 
 // @f3 0x0076ffd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::RecursiveReadyInventoryNode
 namespace f3m_0076ffd0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 struct Form { unsigned int m00; Form* m04; };
@@ -41242,6 +41256,7 @@ bool Mobile::FUN_00767530(const void* wanted) {
 }   // namespace f3m_00767530
 
 // @f3 0x00765da0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::IsInAir
 namespace f3m_00765da0 {
 struct Ctrlda0;struct CtrlTableda0 {void* unk00;void* unk04;void* unk08;int (__thiscall* state)(Ctrlda0*);};struct Ctrlda0 {CtrlTableda0* table;};
 struct Graphda0 {Ctrlda0* FUN_0092f420(int);};
@@ -41837,6 +41852,7 @@ Handle Owner::FUN_00766b00() {
 }   // namespace f3m_00766b00
 
 // @f3 0x0077a330 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::ReturnRockItAmmo
 namespace f3m_0077a330 {
 struct Arr77a330
 {
@@ -42303,6 +42319,7 @@ NiPoint3 Obj::FUN_00765d10()
 }
 
 // @f3 0x0076d830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::SetDialoguewithPlayer
 extern float DAT_0107be00;
 namespace f3m_0076d830 {
 struct Flag1123 { bool value; };
@@ -43955,6 +43972,7 @@ void List_ae10::FUN_0076ae10(Item_ae10* item)
 }
 
 // @f3 0x0076df50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::ReportRadiationChange
 namespace f3m_0076df50 {
 namespace f3m_0076df50 {
 struct Target_df50 {
@@ -46841,6 +46859,7 @@ void PlayerLike::FUN_0076eab0(int av, float delta, PlayerLike* source)
 }   // namespace f3m_0076eab0
 
 // @f3 0x00765110 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::ChangeProcessLevel
 namespace f3m_00765110 {
 struct ProcessFreeView { void FUN_0086ba60(void*); };
 class BaseProcess {
@@ -57676,6 +57695,7 @@ void Cls::FUN_0076c8f0()
 }   // namespace f3m_0076c8f0
 
 // @f3 0x0076d9e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::PlayImpactBasedHitShader
 #include <math.h>
 extern int DAT_0108d0a0;
 namespace f3m_0076d9e0 {
@@ -57832,6 +57852,7 @@ void Ref::FUN_0076d9e0(Ref* other) {
 }   // namespace f3m_0076d9e0
 
 // @f3 0x00770700 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::InitiateSitSleepPackage
 namespace f3m_00770700 {
 
 struct Heap707 {
@@ -58638,6 +58659,7 @@ void This707::FUN_00770700(void* arg)
 }
 
 // @f3 0x0076a670 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MobileObject::UpdateTopicInfoSayOnce
 namespace f3_76a670 {
 
 struct MemoryManager { void FUN_0086ba60(void* apMem); };
@@ -75494,6 +75516,7 @@ bool AimPlayer::FUN_0077b3a0(float delta, bool force, unsigned short* flags, int
 }
 
 // @f3 0x00774f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::CanFastTravel
 namespace f3t_774f40 {
 
 struct Node;
@@ -79007,6 +79030,7 @@ bhkCharacterController* MobileObject::FUN_00767f10(float afDeltaTime, NiPoint3* 
 } // namespace N767f10
 
 // @f3 0x0076fed0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetCurrentBiped
 namespace f3m_0076fed0 {
 // Picks the active record for the current mode.
 
@@ -82888,6 +82912,7 @@ void FUN_00774840_cls::FUN_00774840(float dt)
 }
 
 // @f3 0x00772620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::CheckPoisonWeapon
 extern const char* DAT_00f62c88;
 extern const char* DAT_00f65250;
 extern const char* DAT_00f6525c;
@@ -85678,6 +85703,7 @@ DropOwner7769f0::Ref* DropOwner7769f0::FUN_007769f0(Form* apObject, ExtraList* a
 }
 
 // @f3 0x00772ce0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ProcessLists::ProcessActors
 namespace f3_772ce0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
@@ -87755,6 +87781,7 @@ void CProc::FUN_00763190(CActor* actor)
 } // namespace c11b
 
 // @f3 0x0076be80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::UpdateChaseCamera
 namespace f3m_0076be80 {
 
 
@@ -100103,6 +100130,7 @@ void Player7757::FUN_007757e0()
 }
 
 // @f3 0x0077c690 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::CheckUserInputAttacks
 namespace f3m_0077c690 {
 
 struct Form77 { int unk00; unsigned char unk04;
@@ -104387,6 +104415,7 @@ void FUN_00774cf0_Owner::FUN_00774cf0(bool flag)
 }   // namespace f3m_00774cf0
 
 // @f3 0x0076ef30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::UpdateUFOCamera
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 namespace f3m_0076ef30 {
 typedef unsigned long DWORD;

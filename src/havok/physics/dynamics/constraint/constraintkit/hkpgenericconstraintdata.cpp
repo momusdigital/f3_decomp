@@ -1568,7 +1568,6 @@ struct S00d51100_Blk
 void __cdecl FUN_00dcfa30(S00d51100_Blk* in, int* cfg, int index);
 
 // @f3 0x009de6a0 (community match, verified in this file)
-// Proposed name (inferred, high confidence): hkpGenericConstraintData::setLinearLimitW
 struct Vector457 {
     float x, y, z, w;
     __forceinline void operator=(const Vector457& other) {

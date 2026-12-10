@@ -2646,6 +2646,7 @@ void C00a546b0Obj::FUN_00a546b0(const C00a546b0Src* s)
 }   // namespace f3m_00a546b0
 
 // @f3 0x00a4e1f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhysicsSystemWithContacts::addContact
 namespace f3m_00a4e1f0 {
 namespace f3m_00a4e1f0 {
 struct A4e1Ref { void* vtable; unsigned short memSizeAndFlags; unsigned short referenceCount; };
@@ -4659,6 +4660,7 @@ void caller_of_FUN_00a4b160()
 }   // namespace f3m_00a4b160
 
 // @f3 0x00a4aeb0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkXmlObjectWriter::base64write
 extern const char DAT_00de1ee4[];
 namespace f3m_00a4aeb0 {
 namespace f3m_00a4aeb0 {
@@ -6587,6 +6589,7 @@ FUN_00a47ee0* Reader::FUN_00a47470()
 }
 
 // @f3 0x00a50bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintChainInstance::hkpConstraintChainInstance
 extern void* FUN_00e84bf8;
 extern void* FUN_00e84ba4;
 extern unsigned int DAT_010f3170;

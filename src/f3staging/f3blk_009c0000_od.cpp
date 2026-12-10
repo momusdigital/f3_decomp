@@ -30,6 +30,7 @@ void __stdcall FUN_009de740(unsigned int** a0, int u1, int u2, V4* apStream, int
 }   // namespace f3m_009de740
 
 // @f3 0x009d29b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereAgent::staticGetPenetrations
 namespace f3m_009d29b0 {
 struct __declspec(align(16)) Vec_x { float x,y,z,w;
     __forceinline void setAdd(const Vec_x& a,float bx,float by,float bz,float bw) {
@@ -743,6 +744,7 @@ void Obj::FUN_009db1a0(float angle)
 }   // namespace f3m_009db1a0
 
 // @f3 0x009d26b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMultiSphereAgent::staticLinearCast
 namespace f3m_009d29b0 {
 inline void Add867(Vec_x& out,const Vec_x& a,const float& bx,const float& by,const float& bz,const float& bw) {
 out.x=bx+a.x;

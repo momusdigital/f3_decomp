@@ -475,6 +475,7 @@ bool Owner::FUN_00791300(void* target, void* value)
 }   // namespace f3m_00791300
 
 // @f3 0x00785750 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::GetDropPoint
 namespace f3m_00785750 {
 
 

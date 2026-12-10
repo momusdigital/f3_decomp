@@ -10,6 +10,7 @@ struct FUN_00d37690_Class
 };
 
 // @fnv 0x00d37690
+// Proposed name (inferred, high confidence): hkpMultiRayConvexAgent::getPenetrations
 void __thiscall FUN_00d37690_Class::ForwardToFunction(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
     FUN_00d374f0(aiArg1, aiArg2, aiArg3, aiArg4);

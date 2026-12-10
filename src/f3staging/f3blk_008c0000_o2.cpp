@@ -125,6 +125,7 @@ finished:;
 }
 
 // @f3 0x008d27c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkVector4::isNormalized3
 #include <math.h>
 class FUN_008d27c0_Obj {
 public:
@@ -263,6 +264,7 @@ int __stdcall FUN_008dfa70(void* key)
 }
 
 // @f3 0x008dd0c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpEntity::isFixedOrKeyframed
 namespace f3m_008dd0c0 {
 struct Class_008dd0c0 {
     int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
@@ -658,6 +660,7 @@ void bhkWorld::FUN_008d6710(ViewerStrings* strings)
 }   // namespace f3m_008d6710
 
 // @f3 0x008d3c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::SetDeltaTime
 struct TimeObj { float* FUN_00401eb0(); };
 extern TimeObj g_timeObj;
 extern float g_dtRaw, g_clamped, g_smooth, g_smoothRate, g_scale;
@@ -2043,6 +2046,7 @@ void NiStreamLinkIDSet::FUN_008d0af0(unsigned int uiTaskCount)
 }
 
 // @f3 0x008c80d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTransformData::SetPosAnim
 extern unsigned char DAT_01091fa6[];
 namespace f3m_008c80d0 {
 struct O8c80d0 { char pad[0xa]; unsigned short w0a; char pad1[8]; int f14; char pad2[5]; unsigned char b1d; char pad3[6]; int f24; void FUN_008c80d0(int a, int b, int c); };
@@ -2050,6 +2054,7 @@ void O8c80d0::FUN_008c80d0(int a, int b, int c) { if (a && b) { w0a = b; f24 = a
 }   // namespace f3m_008c80d0
 
 // @f3 0x008c8110 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiTransformData::SetScaleAnim
 extern unsigned char DAT_01091fa0[];
 namespace f3m_008c8110 {
 struct O8c8110 { char pad[0xc]; unsigned short w0c; char pad1[10]; int f18; char pad2[2]; unsigned char b1e; char pad3[9]; int f28; void FUN_008c8110(int a, int b, int c); };
@@ -2432,6 +2437,7 @@ void FUN_00a2e460_cls::FUN_008c7590()
 }   // namespace f3m_008c7590
 
 // @f3 0x008d7b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::KillHavok
 extern void* DAT_00f79490;
 namespace f3m_008d7b20 {
 namespace task0854 {
@@ -4279,6 +4285,7 @@ void FUN_008d3910(const hkVariant& source,const hkVariant& destination) {
 }   // namespace f3m_008d3910
 
 // @f3 0x008d2a00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkVector4::setRotatedDir
 namespace f3m_008d2a00 {
 namespace n8d2a00 {
 struct V4 { float x, y, z, w; };
@@ -4301,6 +4308,7 @@ void Vec8d2a00::FUN_008d2a00(const n8d2a00::M3& m, const n8d2a00::V4& v)
 }   // namespace f3m_008d2a00
 
 // @f3 0x008d79d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::SetFriction
 namespace f3m_008d79d0 {
 namespace task1199 {
 struct Object;struct Collision;
@@ -6923,6 +6931,7 @@ void Out8d2970::FUN_008d28e0(const Transform8d2970& t, const Vec8d2970& v)
 }   // namespace f3m_008d28e0
 
 // @f3 0x008d2850 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkVector4::isNormalized4
 #include <math.h>
 extern const double DAT_00db38a8;
 namespace f3m_008d2850 {
@@ -6959,6 +6968,7 @@ hkBool8d2 hkQuat8d2::FUN_008d2850(float epsilon) const
 }   // namespace f3m_008d2850
 
 // @f3 0x008d5820 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::AddObject
 extern bool DAT_00f79454;
 namespace f3m_008d5820 {
 namespace node_update_fast_b {
@@ -7369,6 +7379,7 @@ void World69e0::FUN_008d69e0(bool enable) {
 }   // namespace f3m_008d69e0
 
 // @f3 0x008d6290 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorld::AddBatchedActions
 #include <string.h>
 namespace f3m_008d6290 {
 
@@ -7522,6 +7533,7 @@ void __cdecl FUN_008d36d0(const D871A0Array& a, const D871A0Array& b)
 }   // namespace f3m_008d36d0
 
 // @f3 0x008db610 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkQuaternion::setMulInverse
 namespace f3m_008db610 {
 namespace quaternion_inverse_product {
 struct Scalar {float value;__forceinline Scalar(float v):value(v){}__forceinline float GetReal()const{return value;}};
@@ -10547,6 +10559,7 @@ void Object::FUN_008d3ee0(bool enabled) {
 }   // namespace f3m_008d3ee0
 
 // @f3 0x008da790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::Synchronize
 extern __declspec(thread) int DAT_tls_0x2c0;
 namespace f3m_008da790 {
 namespace Context8da790 {
@@ -11406,6 +11419,7 @@ void O8d9d50::FUN_008d9d50(int arg)
 }
 
 // @f3 0x008dd390 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::AddToArrays
 namespace Collect392 {
 struct Type { const char* name; const Type* base; };
 extern const Type DAT_010f31fc;
@@ -11540,6 +11554,7 @@ int Root::FUN_008dc690() {
 }   // namespace f3m_008dc690
 
 // @f3 0x008da4c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkNiCollisionObject::SynchronizeRec
 namespace f3m_008da4c0 {
 namespace Update400 {
 struct State { float time; bool a,b,c,d,e; State():time(0),a(false),b(false),c(false),d(false),e(false){} };
@@ -15559,6 +15574,7 @@ void __cdecl FUN_008d5bb0(Obj* obj, Arg* arg)
 }
 
 // @f3 0x008dbec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::DoGrabIK
 extern float DAT_010f2e50;
 extern const double DAT_00dbe7c0;
 namespace f3m_008dbec0 {
@@ -16926,6 +16942,7 @@ finish:
 }   // namespace f3m_008df210
 
 // @f3 0x008dd450 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::DoFootIK
 namespace f3m_008dd450 {
 extern double DAT_00dc1238;
 struct Setting {
@@ -17633,6 +17650,7 @@ void Controller::FUN_008dd450(Transform& world) {
 }   // namespace f3m_008dd450
 
 // @f3 0x008d95f0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): bhkWorld::Update
 namespace f3m_008d95f0 {
 // FUN_008d95f0: flush of the queued entities into the Havok world, then the physics step of the owner.
 // Optimised code: measured under /MT /O2 /GS /EHsc /Gy, not under the listed /Od set.

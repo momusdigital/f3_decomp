@@ -2355,6 +2355,7 @@ void Owner::FUN_008e5c40(bool enabled) {
 }   // namespace f3m_008e5c40
 
 // @f3 0x008f9be0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorldObject::EnableCollision
 namespace f3m_008f9be0 {
 struct QColl { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18; unsigned int m_filter; };
 struct QWO { int unk00, unk04, unk08, unk0c; QColl m_coll; };
@@ -2440,6 +2441,7 @@ void FUN_008f9be0_Class::FUN_008f9be0(char flag)
 }   // namespace f3m_008f9be0
 
 // @f3 0x008e7760 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::~bhkRagdollController
 __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long) throw();
 
 struct Q78Heap {
@@ -3086,6 +3088,7 @@ void O_8ea1d0::FUN_008ea1d0() { b = a + b; }
 }   // namespace f3m_008ea1d0
 
 // @f3 0x008ec9f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkListShapeCinfo::~hkListShapeCinfo
 extern unsigned long DAT_010f3170;
 namespace f3m_008ec9f0 {
 __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long) throw();
@@ -4552,6 +4555,7 @@ void O_8f8920::FUN_008f8920(Arg_8f8920* x) {
 }   // namespace f3m_008f8920
 
 // @f3 0x008fbbb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkConstraintCinfo::SetData
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_008fbbb0 {
@@ -5648,6 +5652,7 @@ FUN_008f7cb0::~FUN_008f7cb0(){if(p)p->Release();}
 }   // namespace f3m_008f7cb0
 
 // @f3 0x008e47d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaSkeletonMapperUtils::Params::~Params
 namespace f3m_008e47d0 {
 namespace f3m_008e47d0 {
 using namespace f3m_008f9eb0::f3m_008f9eb0;
@@ -5794,6 +5799,7 @@ void Owner::FUN_008fc4a0(void* source)
 }   // namespace f3m_008fc4a0
 
 // @f3 0x008ea810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::SetSupportMaterial
 namespace f3m_008ea810 {
 namespace w8ea810 {
 struct Info { int unk00, unk04, unk08, unk0C; unsigned int info10; };
@@ -6252,6 +6258,7 @@ void Owner::FUN_008e9280(const Vector3& input, float time)
 }
 
 // @f3 0x008f2010 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkUtilFunctions::DampBodiesVelocity
 namespace f3m_008f2010 {
 
 struct __declspec(align(16)) QVec4 {
@@ -7027,6 +7034,7 @@ void __thiscall ThisClass::FUN_008e9fc0(int index, float f) {
 }   // namespace f3m_008e9fc0
 
 // @f3 0x008ef910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::MoveAsProjectile
 extern float DAT_0104da48;
 extern const float DAT_0104da4c;
 namespace f3m_008ef910 {
@@ -8000,6 +8008,7 @@ char PickOwner::FUN_008ea4f0(int index, Vec4* position)
 }   // namespace f3m_008ea4f0
 
 // @f3 0x008ea020 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::SetRadius
 namespace f3m_008ea020 {
 
 struct Type {
@@ -9427,6 +9436,7 @@ n8fea60::V4 __thiscall C8fea60::FUN_008fea60()
 }
 
 // @f3 0x008ea6d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::InitFrontBack
 namespace f3m_008ea6d0 {
 
 namespace Transform647 {
@@ -9790,6 +9800,7 @@ void C8f7c70::FUN_008f7c70(bool param)
 }   // namespace f3m_008f7c70
 
 // @f3 0x008ed480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::ChangeSize
 namespace task2126 {
 
 struct __declspec(align(16)) V4 { float x, y, z, w; };
@@ -10512,6 +10523,7 @@ Obj54_8e46c0::~Obj54_8e46c0() {
 }   // namespace f3m_008e46c0
 
 // @f3 0x008f1880 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkUtilFunctions::ClosestBody::ClosestBody
 extern int DAT_010f3350, DAT_010f2ee0, DAT_010f33b4;
 namespace f3m_008f1880 {
 struct Obj;
@@ -11604,6 +11616,7 @@ int FUN_008e9ed0(int* key, struct LookupFree* lookup) {   // cdecl with TWO para
 }   // namespace f3m_008e9ed0
 
 // @f3 0x008f21f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkUtilFunctions::GatherRigidBodies
 namespace f3m_008f21f0 {
 namespace Walk276 {
 struct Object;struct Children {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c;Object** data;unsigned short capacity,count;};
@@ -11696,6 +11709,7 @@ void Owner_8e8c80::FUN_008e8c80(int arg)
 }   // namespace f3m_008e8c80
 
 // @f3 0x008e9780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::Getbhk
 namespace f3m_008e9780 {
 
 
@@ -12219,6 +12233,7 @@ restart:
 }   // namespace f3m_008f2280
 
 // @f3 0x008ecfc0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): bhkCharacterController::ClearHurtfulHits
 namespace f3m_008ecfc0 {
 namespace Small539 {
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -12404,6 +12419,7 @@ Object* Owner::FUN_008e98a0(){
 }   // namespace f3m_008e98a0
 
 // @f3 0x008ed3e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::SetSize
 extern double DAT_00db7de8;
 namespace f3m_008ed3e0 {
 namespace f3m_008ed3e0 {
@@ -12560,6 +12576,7 @@ void* __cdecl operator new[](unsigned int size)
 }
 
 // @f3 0x008f1b30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkUtilFunctions::FindbhkShapeCollection
 namespace f3m_008f1b30 {
 namespace f3ns_008f1b30 {
 struct Sub { int unk00; };
@@ -14846,6 +14863,7 @@ __declspec(noinline) bool C_008fb8f0::FUN_008fb8f0()
 }   // namespace f3m_008fb8f0
 
 // @f3 0x008e9f00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCharacterController::FindDisplayGeometry
 namespace f3m_008e9f00 {
 
 extern const char DAT_00e329b8[];
@@ -15238,6 +15256,7 @@ Item* Owner::FUN_008e9f00() {
 }
 
 // @f3 0x008e4d50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::InitLookIK
 #include <intrin.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_008e4d50 {
@@ -15893,6 +15912,7 @@ void Owner::FUN_008e7130() {
 }
 
 // @f3 0x008fb0b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): WeaponObject::UpdateChildRB3D
 namespace f3m_008fb0b0 {
 struct State { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c; unsigned flags; };
 struct Link { int unk00, unk04; State* state; };

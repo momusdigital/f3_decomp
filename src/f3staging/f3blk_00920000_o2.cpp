@@ -222,6 +222,7 @@ FUN_00837e10* bhkForceController::FUN_0092be50(NiCloningProcess& process)
 }
 
 // @f3 0x00926b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::removeAttachedConstraints
 namespace f3m_00926b70 {
 
 namespace f3m_00926b70 {
@@ -871,6 +872,7 @@ void Owner::FUN_0092a0b0(int a, ScaleSource* b)
 }   // namespace f3m_0092a0b0
 
 // @f3 0x00926830 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::removeAttachedActionsFromFixedIsland
 namespace f3m_00926830 {
 // FUN_00926830 draft. Stand-ins: Table/Owner/Node/Item named by offsets used.
 struct PtrArray { void** data; int count; unsigned int capacityAndFlags; };
@@ -984,6 +986,7 @@ void FUN_00933d90(void* unused, void* obj)
 }   // namespace f3m_00933d90
 
 // @f3 0x009284c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::removeAttachedActionsFromDynamicIsland
 namespace f3m_009284c0 {
 template <class T> struct Arr { T** data; int size; unsigned int cap; };
 struct Entity; struct Kid;
@@ -2210,6 +2213,7 @@ void __cdecl FUN_0093c920(void*source,void*destination){FUN_0093d600 first(desti
 }   // namespace f3m_0093c920
 
 // @f3 0x00926f50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::markIslandInactiveMt
 namespace f3m_00926f50 {
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 namespace n926f50 {
@@ -2862,6 +2866,7 @@ bhkHingeConstraint* C930f40::FUN_00930f40(int arg)
 }
 
 // @f3 0x0092e960 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDummySingletoncreate
 namespace f3m_0092e960 {
 extern unsigned long DAT_010f3170;
 struct Alloc { void* FUN_008f6d30(unsigned int bytes, unsigned int tag) throw(); };
@@ -3329,6 +3334,7 @@ void Owner1048::FUN_00922cf0() {
 }   // namespace f3m_00922cf0
 
 // @f3 0x00926df0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::internalDeactivateIsland
 namespace f3m_00926df0 {
 struct Sub { virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
   virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
@@ -9128,6 +9134,7 @@ void caller_of_FUN_00934b70()
 }   // namespace f3m_00934b70
 
 // @f3 0x009282b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorldOperationUtil::removeEntityBP
 namespace f3m_009282b0 {
 namespace n9282b0 {
 using n9283d0::LocalArray;
@@ -10598,6 +10605,7 @@ void __cdecl FUN_00932b50(void* oldObject, void* newObject)
 }   // namespace f3m_00932b50
 
 // @f3 0x00923f00 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkString::replace
 namespace n923f00 {
 extern unsigned long DAT_010f3170;
 struct Alloc {
@@ -11508,6 +11516,7 @@ void FUN_00935160(void* source,void* destination) {
 }
 
 // @f3 0x0092e920 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBaseSystem::quitThread
 namespace Small475 {
 struct Context {virtual void slot00();virtual void slot04();virtual void slot08();virtual void cleanup();};
 typedef void* (__stdcall *Getter)(unsigned long);
@@ -11835,6 +11844,7 @@ void FUN_0093c7d0(Array* entries,Table* table){
 }   // namespace f3m_0093c7d0
 
 // @f3 0x00924b40 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkRotation::set
 namespace f3m_00924b40 {
 namespace S00924b40_ns {
 
@@ -12284,6 +12294,7 @@ void caller_of_FUN_0093e980() { FUN_0093e980(g_self_93e980, g_args_93e980); }
 }   // namespace f3m_0093e980
 
 // @f3 0x0092e990 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkBaseSystem::initSingletons
 namespace f3m_0092e990 {
 
 struct Node;
@@ -13486,6 +13497,7 @@ void __cdecl FUN_00928690(f3m_00928690::Context* ctx, f3m_00928690::Entity* self
 }   // namespace f3m_00928690
 
 // @f3 0x00930820 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpHingeConstraintData::setInBodySpace
 #include <math.h>
 namespace f3m_00930820 {
 namespace h930 {
@@ -13559,6 +13571,7 @@ void S930_HingeData::FUN_00930820(const h930::hkVector4& pivotA, const h930::hkV
 }   // namespace f3m_00930820
 
 // @f3 0x0092afc0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpLimitedHingeConstraintData::setInBodySpace
 #include <math.h>
 namespace f3m_0092afc0 {
 namespace f3m_0092afc0 {

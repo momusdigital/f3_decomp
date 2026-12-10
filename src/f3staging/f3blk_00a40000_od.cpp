@@ -221,6 +221,7 @@ void __cdecl FUN_00a50370(const cru_a50370::Vec4& twistAinWorld, const cru_a5037
 }   // namespace f3m_00a50370
 
 // @f3 0x00a54420 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMoppLongRayVirtualMachine::queryLongRay
 extern double DAT_00dfc230;
 namespace f3m_00a54420 {
 // hkpMoppLongRayVirtualMachine::queryLongRay (Havok 5.5): store the query context, then start the ray query on the

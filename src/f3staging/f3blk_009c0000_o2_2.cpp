@@ -6,6 +6,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009de9f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGenericConstraintData::setConeLimitW
 #include <math.h>
 namespace f3m_009de9f0 {
 struct Scalar863 { float value; Scalar863(float f):value(f) {} operator float() const {return value;} };
@@ -512,6 +513,7 @@ void hkpCapsuleTriangleAgent::FUN_009c3190(const hkpCdBody& bodyA, const hkpCdBo
 }   // namespace f3m_009c3190
 
 // @f3 0x009c3590 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleTriangleAgent::staticGetClosestPoints
 namespace f3m_009c3590 {
 // 0x009c3590: the closest points between a capsule (body A) and a triangle (body B), reported to a collector
 // (hkpCapsuleTriangleAgent::staticGetClosestPoints in Havok terms). A distance cache is set up for the triangle,

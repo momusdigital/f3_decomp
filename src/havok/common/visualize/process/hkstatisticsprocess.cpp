@@ -99,6 +99,7 @@ FUN_00ddc0b0::~FUN_00ddc0b0() throw()
 extern int DAT_01269cd8;
 
 // @fnv 0x00ddc820
+// Proposed name (inferred, medium confidence): hkpShapeDisplayViewer::getProcessTag
 int FUN_00ddc820()
 {
     return DAT_01269cd8;

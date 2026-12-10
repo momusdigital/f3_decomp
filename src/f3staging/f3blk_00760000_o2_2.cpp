@@ -1671,6 +1671,7 @@ void Scene::FUN_00769230() {
 }   // namespace f3m_00769230
 
 // @f3 0x007794b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): PlayerCharacter::UpdateAutoAimActor
 namespace f3m_007794b0 {
 
 

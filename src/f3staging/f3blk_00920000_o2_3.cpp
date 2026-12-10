@@ -4,6 +4,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00924630 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQuaternion::setFlippedRotation
 #include <math.h>
 namespace f3m_00924630 {
 

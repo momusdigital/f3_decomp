@@ -874,6 +874,7 @@ FUN_009ee850::~FUN_009ee850()
 }   // namespace f3m_009ee850
 
 // @f3 0x009f16d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimulationIslandViewer::create
 extern unsigned int DAT_010f3170;
 namespace f3m_009f16d0 {
 
@@ -1227,6 +1228,7 @@ void FUN_009e1ae0_Class::FUN_009e1ae0(void* arg)
 }   // namespace f3m_009e1ae0
 
 // @f3 0x009f3150 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantomDisplayViewer::addWorld
 namespace f3m_009f3150 {
 namespace Task0855 {
 struct World {
@@ -1499,6 +1501,7 @@ FUN_009e1e90_Obj* FUN_009e1e90_Obj::FUN_009e1e90(FUN_009e1e90_Ref* ref, int valu
 }   // namespace f3m_009e1e90
 
 // @f3 0x009e3520 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpExtendedMeshShape::getCollisionFilterInfo
 namespace f3m_009e3520 {
 struct Outer_9e3520 { int* FUN_009e34d0(int k); };
 struct Inner_9e3520 { int FUN_009e3520(int k); };
@@ -1607,6 +1610,7 @@ void O_9e4640::FUN_009e4640() { int v = a58; Svc_9e4640* s = TlsGetValue(DAT_010
 }
 
 // @f3 0x009f3b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMousePickingViewer::create
 extern unsigned int DAT_010f3170;
 namespace f3m_009f3b20 {
 namespace task9f3b20 {
@@ -2811,6 +2815,7 @@ O_9eceb0* O_9eceb0::FUN_009eceb0(const V4_9eceb0* p, float f) { v.Set(*p); float
 }   // namespace f3m_009eceb0
 
 // @f3 0x009f05b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpVehicleViewer::create
 extern unsigned int DAT_010f3170;
 namespace f3m_009f05b0 {
 
@@ -2838,6 +2843,7 @@ void* FUN_009f05b0(void* arg)
 }   // namespace f3m_009f05b0
 
 // @f3 0x009f32b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpUserShapePhantomTypeIdentifiercreate
 extern unsigned int DAT_010f3170;
 extern const void* DAT_00e80d90[];
 namespace f3m_009f32b0 {
@@ -3201,6 +3207,7 @@ void Owner::FUN_009ecef0(Serializer* serializer){serializer->Begin("CvxTransform
 }   // namespace f3m_009ecef0
 
 // @f3 0x009ecf50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexTransformShape::hkpConvexTransformShape
 extern char DAT_00e807e4[];
 extern char DAT_00e36414[];
 namespace f3m_009ecf50 {
@@ -3282,6 +3289,7 @@ FUN_009e2250_Obj* FUN_009e2250_Obj::FUN_009e2250(unsigned char flag)
 }   // namespace f3m_009e2250
 
 // @f3 0x009f1130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSweptTransformDisplayViewer::create
 extern unsigned int DAT_010f3170;
 namespace f3m_009f1130 {
 namespace swept_viewer_factory {
@@ -3293,6 +3301,7 @@ void* __cdecl FUN_009f1130(void* context){Heap* heap=(Heap*)DAT_00d9b080(DAT_010
 }   // namespace f3m_009f1130
 
 // @f3 0x009f2810 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShapeDisplayViewer::create
 extern unsigned int DAT_010f3170;
 namespace f3m_009f2810 {
 namespace viewer_factory_1928 {
@@ -3304,6 +3313,7 @@ void* __cdecl FUN_009f2810(void* context){Heap* heap=(Heap*)DAT_00d9b080(DAT_010
 }   // namespace f3m_009f2810
 
 // @f3 0x009f35e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpPhantomDisplayViewer::create
 extern unsigned int DAT_010f3170;
 namespace f3m_009f35e0 {
 namespace viewer_factory_1929 {
@@ -3900,6 +3910,7 @@ void C009e2430::FUN_009e2430()
 }   // namespace f3m_009e2430
 
 // @f3 0x009f57e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexRadiusViewer::addWorld
 #include <new>
 
 namespace Merge530
@@ -4009,6 +4020,7 @@ void Owner::FUN_009f57e0(Input* input)
 }
 
 // @f3 0x009edf50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexListShape::setShapesAndRadius
 namespace f3m_009edf50 {
 struct Item_9edf50 {
     int unk00;
@@ -4158,6 +4170,7 @@ void __cdecl FUN_009eb790(n9eb790::Strided* in, int a, int b, int c)
 }
 
 // @f3 0x009e1c10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMoppBvTreeShapeBase::queryAabb
 namespace f3m_009e1c10 {
 namespace f3m_009e1c10 {
 struct __declspec(align(16)) Vec4
@@ -4547,6 +4560,7 @@ spring->FUN_0092dea0(maxForce);world->FUN_00907120(spring);
 }   // namespace f3m_009f3bd0
 
 // @f3 0x009e3630 (community match, verified in this file)
+// Proposed name (inferred, high confidence): calcAabbExtents
 struct SimdVec4
 {
     FNV_ALIGN(16) float x;
@@ -5917,6 +5931,7 @@ D009f7ae0* D009f7ae0::FUN_009f7ae0(unsigned int flags)
 }
 
 // @f3 0x009f4210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBodyInertiaViewer::create
 namespace f3m_009f4210 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -5963,6 +5978,7 @@ F009f5010Base8* FUN_009f5010(void* arg)
 }
 
 // @f3 0x009f5160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpInactiveContactPointViewer::create
 namespace f3m_009f5160 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -5986,6 +6002,7 @@ F009f5160Base8* FUN_009f5160(void* arg)
 }
 
 // @f3 0x009f5220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpActiveContactPointViewer::create
 namespace f3m_009f5220 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -6009,6 +6026,7 @@ F009f5220Base8* FUN_009f5220(void* arg)
 }
 
 // @f3 0x009f5780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexRadiusViewer::create
 namespace f3m_009f5780 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -6032,6 +6050,7 @@ F009f5780Base8* FUN_009f5780(void* arg)
 }
 
 // @f3 0x009f6250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConstraintViewer::create
 namespace f3m_009f6250 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -6078,6 +6097,7 @@ F009f6a20Base8* FUN_009f6a20(void* arg)
 }
 
 // @f3 0x009f6c90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMidphaseViewer::create
 namespace f3m_009f6c90 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -6101,6 +6121,7 @@ F009f6c90Base8* FUN_009f6c90(void* arg)
 }
 
 // @f3 0x009f76b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBroadphaseViewer::create
 namespace f3m_009f76b0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -8873,6 +8894,7 @@ void Caller009fa300()
 }
 
 // @f3 0x009eef30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkServerProcessHandler::hkServerProcessHandler
 namespace z9eef30 {
 
 struct b17_Heap {
@@ -9197,6 +9219,7 @@ Obj* Obj::FUN_009e43d0(Item** items, int count, const Source* source)
 }   // namespace f3m_009e43d0
 
 // @f3 0x009e0630 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpHingeLimitsData::setInBodySpace
 #include <math.h>
 namespace f3m_009e0630 {
 namespace basis9e0630 {
@@ -9793,6 +9816,7 @@ void S9e4ef0_Owner::FUN_009e4ef0(S9e4ef0_List* src)
 }   // namespace f3m_009e4ef0
 
 // @f3 0x009e7b60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexVerticesShape::getSupportingVertexImpl
 namespace f3m_009e7b60 {
 namespace S9e7b60 {
 
@@ -9965,6 +9989,7 @@ void hkpConvexVerticesShape::FUN_009e7b60(const hkVector4& direction, hkVector4&
 }   // namespace f3m_009e7b60
 
 // @f3 0x009ecff0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpConvexTransformShape::getMaximumProjection
 namespace f3m_009ecff0 {
 // hkpConvexTransformShape::getMaximumProjection(const hkVector4& direction) const: rotate the direction into the
 // child's space, take the child's maximum projection, scale the local direction by it, transform that support
@@ -12928,6 +12953,7 @@ int S009e0120_Class::FUN_009e0120(bool flag, const hkReferencedObject* object)
 }   // namespace f3m_009e0120
 
 // @f3 0x009e5ae0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCylinderShape::getCollisionSpheresImpl
 namespace f3m_009e5ae0 {
 // 0x009e5ae0: fills in the spheres a cylinder collides with against height fields
 // (hkpCylinderShape::getCollisionSpheres in Havok terms): eight around the rim of each end, and one on the axis at
@@ -16680,6 +16706,7 @@ using f3m_009f9580::FUN_009f9580;
 }   // namespace f3m_009f9580
 
 // @f3 0x009e5f80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCylinderShape::getAabbImpl
 #include <math.h>
 namespace f3m_009e5f80 {
 

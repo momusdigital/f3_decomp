@@ -3282,6 +3282,7 @@ void Obj::FUN_007dd9d0(int v)
 }   // namespace f3m_007dd9d0
 
 // @f3 0x007c4280 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HitData::InitializeHitData
 namespace n7c4280 {
 struct Ref {
     virtual void v00();
@@ -3453,6 +3454,7 @@ void __cdecl FUN_007c4280(Menu* m, Info* info)
 }
 
 // @f3 0x007c91f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::UpdateLight
 extern double DAT_00db38a8;
 extern double DAT_00db38b0;
 namespace f3m_007c91f0 {
@@ -4674,6 +4676,7 @@ void O_7ddb20::FUN_007ddb20(unsigned int mask) { flags &= ~mask; }
 }   // namespace f3m_007ddb20
 
 // @f3 0x007c7360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::ImpactData::LoadGame
 namespace f3m_007c7360 {
 namespace task0805 {
 struct Vector3 { float x,y,z; };
@@ -6778,6 +6781,7 @@ void Owner340::FUN_007d3910(int mode){if(state!=mode){if(mode==0&&state==4&&FUN_
 }   // namespace f3m_007d3910
 
 // @f3 0x007d2e90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackMelee::GetMovingTargetVelocity
 #include <math.h>
 #pragma intrinsic(sqrt)
 namespace f3m_007d2e90 {
@@ -11789,6 +11793,7 @@ void Cls_007d84f0::FUN_007d84f0(int a)
 }   // namespace f3m_007d84f0
 
 // @f3 0x007c4350 (community match, verified in this file)
+// Proposed name (inferred, high confidence): HitData::PredictVATSCommandHealthDamage
 namespace f3m_007c4350 {
 extern int DAT_0108ec68,DAT_0108ec6c,DAT_0108ec70;
 struct ObjectB7c4350 { int unk00; char flag; };
@@ -11825,6 +11830,7 @@ float __cdecl FUN_007c4350(ObjectB7c4350* o){if(!o)return 0.0f; StateB7c4350 s; 
 }   // namespace f3m_007c4350
 
 // @f3 0x007cf120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATS::GetTargetUpdateMult
 extern float DAT_00f5fda8,DAT_00f75450,DAT_00f7544c;
 namespace f3m_007cf120 {
 namespace w7cf120 {
@@ -11844,6 +11850,7 @@ float Owner::FUN_007cf120() {
 }   // namespace f3m_007cf120
 
 // @f3 0x007c7480 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::IsTransient
 namespace f3m_007c7480 {
 struct Data7c74 { char FUN_0043be40(void*); }; extern Data7c74* DAT_0106cdcc;
 struct Owner7c74 { int unk00; int unk04; int unk08; void* value; char FUN_007c7480(); };
@@ -12542,6 +12549,7 @@ int Owner::FUN_007c45b0(){if(state!=4 && DAT_0106cdcc->FUN_0043be40(key))return 
 }   // namespace f3m_007c45b0
 
 // @f3 0x007d2b80 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): CombatProcedureAttackMelee::WithinAttackRange
 namespace time_comparison {
 extern const double DAT_00db38b0;
 struct Owner {void FUN_007ab510();bool FUN_007d2b80(float first,float second,unsigned int unused);};
@@ -13732,6 +13740,7 @@ void Owner7da7c0::FUN_007da7c0(MsgTarget_7da7c0* obj, void* a, void* b)
 }   // namespace f3m_007da7c0
 
 // @f3 0x007c1460 (community match, verified in this file)
+// Proposed name (inferred, high confidence): FlameProjectile::FindFlameConeAngle
 struct RTTICls {
     const char* m_pcName;
     const RTTICls* m_pkBaseRTTI;
@@ -14614,6 +14623,7 @@ int Owner::FUN_007c1db0(){Owner* context=this;if(!context->Query()){context=(Own
 }   // namespace f3m_007c1db0
 
 // @f3 0x007d31c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackMelee::StartAttack
 namespace f3m_007d31c0 {
 struct Manager {bool FUN_0070e560(int);};
 struct Owner {unsigned int unk00,unk04,unk08,unk0C,unk10;void* current;void* previous;int selected;Manager* FUN_007ab510();void FUN_007d31c0(int,int);};
@@ -14838,6 +14848,7 @@ void QRef_7cb::FUN_007cb510(int arg)
 }   // namespace f3m_007cb510
 
 // @f3 0x007c7f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Projectile::StartCountdownSound
 namespace f3m_007c7f40 {
 
 namespace f3m_007c7f40 {
@@ -15068,6 +15079,7 @@ bool C7dde60::FUN_007dde60()
 }   // namespace f3m_007dde60
 
 // @f3 0x007ddea0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorMover::GetDistanceRemaining
 namespace f3m_007ddea0 {
 struct Actor7d {
     bool FUN_007ddc70();
@@ -15728,6 +15740,7 @@ void FUN_007de880_shell::FUN_007de880(BGSSaveFormBuffer* buffer)
 }   // namespace f3m_007de880
 
 // @f3 0x007df780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorMover::FinishMoving
 namespace f3m_007df780 {
 namespace f3m_007df780 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
@@ -18354,6 +18367,7 @@ void CoverProcedure::FUN_007d7bf0()
 }
 
 // @f3 0x007d2d40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackMelee::IsTargetMovingAway
 namespace n7d2d40 {
 struct NiPoint3 {
     float x, y, z;
@@ -23614,6 +23628,7 @@ void Task::FUN_007d5470()
 }   // namespace f3m_007d5470
 
 // @f3 0x007d2c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackMelee::CheckMovementRestrictionsDistance
 extern char DAT_0107a0f2;
 extern float DAT_00f60a44;
 namespace f3m_007d2c70 {
@@ -23984,6 +23999,7 @@ void Procedure::FUN_007d61b0()
 }
 
 // @f3 0x007d2b10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackMelee::GetCurrentAttackReach
 namespace f3m_007d2b10 {
 struct Inner { char pad[0xf0]; int f0; };
 float __cdecl FUN_007b7810(int a, int b);
@@ -24242,6 +24258,7 @@ void Ref::FUN_007c8890()
 }
 
 // @f3 0x007cf9b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATS::GetTargetPercentagePos
 namespace w7cf9b0 {
 struct Vec3 {
     float x, y, z;
@@ -26096,6 +26113,7 @@ void Proj::FUN_007c5260()
 }
 
 // @f3 0x007d6710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackRanged::AimAtTarget
 namespace q7d6710 {
 struct NiPoint3
 {
@@ -26143,6 +26161,7 @@ bool Task::FUN_007d6710()
 }
 
 // @f3 0x007d0710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): VATS::QuitVATSPlayback
 struct FUN_00cbc810_cls
 {
     void RemoveKey(unsigned int* key);
@@ -27114,6 +27133,7 @@ void Owner::FUN_007c22a0(ContactEvent* contact)
 }
 
 // @f3 0x007ddee0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): ActorMover::SetCurrentFrameMoveModeAndDelta
 extern float DAT_01090bac;
 namespace q7ddee0 {
 struct NiPoint3
@@ -28419,6 +28439,7 @@ void Owner7dc2c0::FUN_007dc2c0()
 }   // namespace f3m_007dc2c0
 
 // @f3 0x007c45e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkConstraintCinfo::SetEntities
 namespace f3m_007c45e0 {
 struct Base7c45e0 { char unk00[8]; int m_field8; };
 struct Class7c45e0 {
@@ -30221,6 +30242,7 @@ void __cdecl FUN_007c41c0(Data7c41c0* data, Item* item, Actor* a3, Actor* actor,
 }   // namespace f3m_007c41c0
 
 // @f3 0x007c2710 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GrenadeProjectile::ReportHavokDeactivation
 namespace f3m_007c2710 {
 namespace f3m_007c2710 {
 struct Node7c2710;
@@ -32748,6 +32770,7 @@ S7d30f0::S7d30f0()
 }   // namespace f3m_007d30f0
 
 // @f3 0x007c4a10 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MissileProjectile::DetermineImpactResult
 namespace f3m_007c4a10 {
 namespace q7c4a10 {
 struct Base
@@ -33254,6 +33277,7 @@ int n7d4220::Procedure::FUN_007d4220(bool abMidAttack, float afDistance, float a
 }
 
 // @f3 0x007d4c00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackMelee::CheckForwardPowerAttack
 namespace n7d4c00 {
 struct Weapon;
 struct AnimData
@@ -35278,6 +35302,7 @@ NiPoint3 Task::FUN_007d1e40()
 }
 
 // @f3 0x007d5780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackMelee::HandleIdle
 extern float DAT_0108cba0;
 extern float FUN_00dbe1e0;
 extern double FUN_00db38b0;
@@ -36360,6 +36385,7 @@ FUN_007c4610::~FUN_007c4610()
 }
 
 // @f3 0x007d8b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureEngageTarget::CreateOptimalLocationPath
 namespace a408_7d8b20 {
 
 struct Vec
@@ -41624,6 +41650,7 @@ void CombatProc::FUN_007d1ae0()
 }   // namespace f3m_007d1ae0
 
 // @f3 0x007d5e20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackMelee::HandleAdvance
 namespace f3m_007d5e20 {
 
 struct h_NiPoint3 {
@@ -43753,6 +43780,7 @@ unsigned AttackSelector::FUN_007d3460(float input,float limit,int arg3,int arg4,
 }   // namespace f3m_007d3460
 
 // @f3 0x007d5b00 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackMelee::HandleClose
 namespace f3m_007d6300 {
 namespace q7d6300 {
 
@@ -47051,6 +47079,7 @@ void Queue::FUN_007cff00()
 }
 
 // @f3 0x007c2030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): GrenadeProjectile::ProcessBounce
 namespace c7c2030 {
 struct NiPoint3
 {
@@ -50450,6 +50479,7 @@ int S7d3ca0_Avoid::FUN_007d3ca0(S7d3ca0_Actor* pActor, unsigned int uiStep)
 }   // namespace f3m_007d3ca0
 
 // @f3 0x007c4aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MissileProjectile::ProcessBounce
 #include <math.h>
 namespace MediumBatch377 {
 
@@ -52206,6 +52236,7 @@ void Self::FUN_007c6a50(Ref* ref)
 }
 
 // @f3 0x007d4ec0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedureAttackMelee::MeleeDecision
 namespace f3w2_7d4ec0 {
 
 struct TESObjectWEAP

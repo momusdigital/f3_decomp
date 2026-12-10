@@ -4231,6 +4231,7 @@ void FUN_00a081a0(Obj81a0* p)
 }   // namespace f3m_00a081a0
 
 // @f3 0x00a05610 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpTransformCollapseUtil::collapseAllTransformShapes
 namespace f3m_00a05610 {
 // candidate for FUN_00a05610
 extern "C" int __cdecl FUN_00a05580(void* arr, void* a, void* b);
@@ -4889,6 +4890,7 @@ f3m_00a093d0::EmbeddedState* f3m_00a093d0::EmbeddedState::FUN_00a091b0(const Emb
 }   // namespace f3m_00a091b0
 
 // @f3 0x00a07430 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpSimpleMeshShape::~hkpSimpleMeshShape
 extern char DAT_00e35eec[];
 extern char DAT_00dcc494[];
 namespace f3m_00a07430 {
@@ -5024,6 +5026,7 @@ void f3m_00a09c50_Obj::FUN_00a09c50(void* stream, f3m_00a09c50::Desc* desc)
 }   // namespace f3m_00a09c50
 
 // @f3 0x00a05900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkMathUtil::decompose4x4ColTransform
 #include <math.h>
 
 typedef float hkReal;
@@ -6478,6 +6481,7 @@ void __cdecl hkpCharacterMovementUtil::FUN_00a062a0( const hkpMovementUtilInput&
 }   // namespace f3m_00a062a0
 
 // @f3 0x00a033a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkaKeyFrameHierarchyUtility::applyKeyFrame
 #include <math.h>
 extern int DAT_010f3170;
 extern "C" int DAT_00fdf044;

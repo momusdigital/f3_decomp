@@ -6,6 +6,7 @@
 
 
 // @f3 0x00a55490 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppCachedShapeMediator::addConvexShape
 extern unsigned long DAT_010f3170;
 namespace f3m_00a55490 {
 // Havok MOPP cached shape mediator: add the k-DOP of a sphere-rep shape. The collision spheres are fetched into a

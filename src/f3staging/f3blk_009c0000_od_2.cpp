@@ -5,6 +5,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009c47e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCapsuleCapsuleAgent::staticGetPenetrations
 #include <intrin.h>
 extern unsigned int DAT_0116913c;
 extern const char DAT_00e7f134[], DAT_00e32798[];

@@ -64,6 +64,7 @@ CallbackRecord* CallbackRegistry::FUN_009b01b0(void* context, const char* name) 
 }
 
 // @f3 0x009b6e20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeStreamAgent::registerAgent
 namespace f3m_009b6e20 {
 namespace f3m_009b6e20 {
 
@@ -1094,6 +1095,7 @@ void* __cdecl FUN_009bf0c0(int a, int b, int c, int d) { f3m_009bf0c0::T* t = (f
 }   // namespace f3m_009bf0c0
 
 // @f3 0x009b6eb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeStreamAgent::registerMultiRayAgent
 namespace f3m_009b6eb0 {
 namespace task0798 {
 void FUN_009b6dd0(); void FUN_009b59a0(); void FUN_009b70d0(); void FUN_009b7110();
@@ -1561,6 +1563,7 @@ void FUN_009b2f10_c::FUN_009b2f10(int id, const char* name)
 }
 
 // @f3 0x009b00a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkDefaultClassNameRegistrycreate
 #include <new>
 extern unsigned int DAT_010f3170;
 extern const char str_00e79fb4[];
@@ -2215,6 +2218,7 @@ void* FUN_009be250(int a1, int a2, Holder* a3, int a4)
 }   // namespace f3m_009be250
 
 // @f3 0x009ad510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkUnionFind::reindex
 #include <windows.h>
 
 namespace f3m_009ad510 {
@@ -3740,6 +3744,7 @@ FUN_009afd00* Creator::FUN_009afde0(Input* a, Input* b)
 }   // namespace f3m_009afde0
 
 // @f3 0x009a9a10 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkSmallArray<hkConstraintInternal>::insertAt
 namespace f3m_009a9a10 {
 namespace f3m_009a9a10 {
 
@@ -4246,6 +4251,7 @@ __declspec(nothrow) int Owner9b1e40::FUN_009b1e40(Source9b1e40* source,int from,
 }   // namespace f3m_009b1e40
 
 // @f3 0x009b0360 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkVtableClassRegistrycreate
 namespace Make9b0360 {
 struct Member {int unk00,unk04,unk08;void FUN_00922cb0();};
 struct Object {void* table;unsigned short size,refs;Member member;};

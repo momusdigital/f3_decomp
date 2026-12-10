@@ -1099,6 +1099,7 @@ void S009bc5d0_Agent::FUN_009bc5d0(void* first,void* second,void* context,Output
 }   // namespace f3m_009bc5d0
 
 // @f3 0x009ba7e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBvTreeAgent::calcAabbLinearCast
 namespace f3m_009ba7e0 {
 namespace S009ba7e0 {
 
@@ -1580,6 +1581,7 @@ void hkpSymmetricAgentStandIn9b7::FUN_009b7ce0(const void* bodyA, const void* bo
 }   // namespace f3m_009b7ce0
 
 // @f3 0x009a83f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpTriSampledHeightFieldBvTreeShape::queryAabb
 namespace f3m_009a83f0 {
 struct Vec9 { float x,y,z,w; __forceinline unsigned bits(int i) const { return *(const unsigned*)((const char*)this+i*4); }
  __forceinline void setAdd(const Vec9& a,const Vec9& b) { x=a.x+b.x;y=a.y+b.y;z=a.z+b.z;w=a.w+b.w; }
@@ -5246,6 +5248,7 @@ void hkpMultiRayConvexAgent::FUN_009bf5c0(const hkpCdBody& bodyA, const hkpCdBod
 }   // namespace f3m_009bf5c0
 
 // @f3 0x009a7a80 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkAabbUtil::calcAabb
 #include <math.h>
 namespace f3m_009a7a80 {
 

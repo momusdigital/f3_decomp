@@ -845,6 +845,7 @@ extern "C" void* __cdecl FUN_007a65f0(int type)
 }
 
 // @f3 0x007a6790 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroupData::GetMembersTargetsIntersecting
 struct Provider306 {
     unsigned char FUN_0079f2d0();
 };
@@ -1136,6 +1137,7 @@ void FUN_007a31c0::Add(Argument465* argument) {
 }
 
 // @f3 0x007b6ef0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatThreatMap::AddThreat
 struct SettingF3
 {
     void* vtbl;
@@ -2165,6 +2167,7 @@ void Explosion::FUN_007bcd10(BGSLoadFormBuffer* buffer)
 }
 
 // @f3 0x007b3320 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::LoadGame
 class BGSExplosion : public TESForm {};
 class TESBoundObject : public TESForm {};
 TESForm* __cdecl FUN_00455190(unsigned int);
@@ -2522,6 +2525,7 @@ void Own::FUN_007a0e40(Strm* s)
 }   // namespace f3m_007a0e40
 
 // @f3 0x007a4620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroup::CreateFlankingAvoidNodeArray
 #include <math.h>
 extern float DAT_00dbf408;
 extern float DAT_00dbf428;
@@ -2567,6 +2571,7 @@ void* __stdcall FUN_007a4620(int p1, int p2, int p3, FUN_006019c0* container)
 }   // namespace f3m_007a4620
 
 // @f3 0x007ae5e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::QueuePathCheck
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* count);
 
 struct PathPoint {
@@ -2831,6 +2836,7 @@ bool PathingTask::FUN_007ae5e0(int newMode)
 }
 
 // @f3 0x007ad900 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): CombatState::SaveGame
 namespace SaveD900 {
 struct Stream { void FUN_006e1830(const void*, unsigned int, int); void FUN_006e17e0(const void*, int); void FUN_006e17a0(int, int); void FUN_006e18e0(unsigned int); };
 struct Scalar { int value; void FUN_007b7650(Stream*); };
@@ -4200,6 +4206,7 @@ int O_7ab520::FUN_007ab520() { return p->v; }
 }   // namespace f3m_007ab520
 
 // @f3 0x007ace80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::ReachedDestination
 namespace n7ace80 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -5050,6 +5057,7 @@ bool Array::FUN_007a9da0(const unsigned int& v) {
 }   // namespace f3m_007a9da0
 
 // @f3 0x007ab9e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatLocation::SetRef
 namespace f3m_007ab9e0 {
 namespace f3m_007ab9e0 {
 struct Data { int a, b, c, d; };
@@ -7115,6 +7123,7 @@ Controller* Manager::FUN_007a80d0(void* arg1,void* arg2) {
 }
 
 // @f3 0x007a82b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatManager::GetWantToHelpTarget
 namespace f3m_007a82b0 {
 namespace n7a82b0 {
 struct Entry { void* item; char p04[0x64]; };
@@ -7396,6 +7405,7 @@ bool C7a82b0::FUN_007a82b0(int a, n7a82b0::Actor* actor)
 }   // namespace f3m_007a82b0
 
 // @f3 0x007bb0f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatWorldStateArray::ApplyWorldState
 extern char DAT_00f705bc[];
 namespace f3m_007bb0f0 {
 struct O_7bb0f0 { int bits[1]; void FUN_007bb0f0(int idx, int bit); };
@@ -7444,6 +7454,7 @@ template<> FUN_007aa390<CombatPlanLink*,1024>::FUN_007aa390() { allocator=DAT_01
 }   // namespace f3m_007aa390
 
 // @f3 0x007b9130 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::GetProjectileMaximumRange
 namespace n7b9130 {
 extern float DAT_0108cba8;
 struct Obj {
@@ -11906,6 +11917,7 @@ void Q7acdOwner::FUN_007acdf0(void* p) { if(entry && entry->value==p) sub->FUN_0
 }   // namespace f3m_007acdf0
 
 // @f3 0x007a66d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroupStrategy::GetCombatGroupStrategyByName
 namespace f3m_007a66d0 {
 extern "C" void __cdecl FUN_00c007fc(char*, unsigned int, const char*);
 extern "C" int __cdecl FUN_00c048fb(int);
@@ -12298,6 +12310,7 @@ void FUN_007abbe0_Obj::FUN_007abbe0()
 }   // namespace f3m_007abbe0
 
 // @f3 0x007b7b40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::GetAttackerFiringZOffset
 extern double DAT_00dbe5e0,DAT_00db7de8;
 namespace f3m_007b7b40 {
 namespace task1368 {
@@ -12494,6 +12507,7 @@ FUN_007bda20::~FUN_007bda20()
 }   // namespace f3m_007bda20
 
 // @f3 0x007b7a70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::FindAngleOfProjectile
 namespace f3m_007b7a70 {
 float __cdecl FUN_007b7a70(float x, float y, float v, float g, bool high)
 {
@@ -13294,6 +13308,7 @@ void OwnerA7a85::FUN_007a8500(Arg* arg)
 }
 
 // @f3 0x007a2000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroup::IncrementAttackerCount
 namespace f3m_007a2000 {
 namespace target_record_lookup {
 struct Form {unsigned int unk00,unk04,unk08,id;};
@@ -13683,6 +13698,7 @@ void Obj7b1ff0::FUN_007b1ff0(float arg0, float arg1)
 }   // namespace f3m_007b1ff0
 
 // @f3 0x007a3270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroup::UpdateAttackerCounts
 namespace f3m_007a3270 {
 // FUN_007a3270 -- PathOwner::FUN_007a3270, __thiscall
 
@@ -14275,6 +14291,7 @@ Owner::Owner(void*a,void*b,void*c):FUN_0048ea50(DAT_0107a0d4->Second(),DAT_0107a
 }   // namespace f3m_007ab140
 
 // @f3 0x007b8e70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::ComputeFaceTargetDistance
 namespace f3m_007b8e70 {
 namespace Metric380{extern float DAT_00db38b8;extern double DAT_00db7de8;struct Actor{void*FUN_006f6c90();};float __cdecl FUN_007b7760(Actor*,void*);float __cdecl FUN_007b7810(Actor*,void*);float __cdecl FUN_007b8e70(Actor*actor,void*item,float amount){float base=FUN_007b7760(actor,item);if(amount==-1.0)amount=FUN_007b7810(actor,actor->FUN_006f6c90());amount=(float)(amount*DAT_00db7de8);amount+=base;if(!(amount>0.0f))amount=0.0f;return amount;}}
 
@@ -14938,6 +14955,7 @@ void Block3C::FUN_007b1060(Reader* r) {
 }
 
 // @f3 0x007ac9b0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::CheckShouldFlee
 namespace f3m_007ac9b0 {
 
 extern "C" float __cdecl FUN_00450a30(unsigned char value);
@@ -15999,6 +16017,7 @@ void FUN_007b8c10() {
 }
 
 // @f3 0x007a9c90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatPlanner::CleanUp
 namespace global_queue_drain {
 struct Queue {bool FUN_0086ce10();void FUN_0086cde0();};
 struct Context {
@@ -17643,6 +17662,7 @@ Created5b0* __cdecl FUN_007bc5b0(Form5b0* a_pBase, Ref5b0* a_pRef, Parent5b0* a_
 }
 
 // @f3 0x007a6470 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroup::Update
 namespace Timer511
 {
 extern float DAT_0108cba0;
@@ -17727,6 +17747,7 @@ void Owner::FUN_007a6470()
 }
 
 // @f3 0x007ae580 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): CombatState::AddUnreachableLocation
 extern float DAT_0108cba0;
 namespace f3m_007ae580 {
 namespace CombatCopy2126 {
@@ -18483,6 +18504,7 @@ FUN_007a19a0* Owner::FUN_007a7d70() {
 }
 
 // @f3 0x007a8900 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatManager::LoadGame
 namespace n7a8900 {
 struct Heap { void* FUN_0086b930(unsigned int size); };
 extern Heap DAT_01090a78;
@@ -19403,6 +19425,7 @@ bool CombatGroup::FUN_007a5620(CombatGroup* other)
 }   // namespace f3m_007a5620
 
 // @f3 0x007b3180 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::UpdateThreatRatio
 namespace T2155 {
 extern const double DAT_00e070d8=120.0;extern const float DAT_00db886c=3.0f;
 struct Vec3 {float x,y,z;void* cellOrWorld;};
@@ -19755,6 +19778,7 @@ if(mode==2 && count<4){if(item->FUN_0079f0d0(actor->FUN_004eea80(),*DAT_00f5f7ec
 }
 
 // @f3 0x007bb120 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatWorldStateArray::GetDebugText
 #include <string.h>
 
 namespace f3m_007bb120 {
@@ -23817,6 +23841,7 @@ void Group::FUN_007a5e40()
 }
 
 // @f3 0x007b3c70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::UpdatePeriodicData
 namespace Z7b3c70 {
 namespace TaskAPI {extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);}
 namespace ResultAPI {extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);}
@@ -24288,6 +24313,7 @@ int Ref::FUN_007a11c0(int unused)
 }
 
 // @f3 0x007ac200 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::CheckLedgeCoverAngle
 namespace f3m_007ac200 {
 namespace n7ac200 {
 struct P3 { float x, y, z; };
@@ -24731,6 +24757,7 @@ void OwnerList::FUN_007a1c20(Arg7a1c20* a)
 }
 
 // @f3 0x007a83a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatManager::CheckExplosionAttack
 extern float flt_00f61008;
 extern float flt_00f5f3a0;
 extern float flt_00f5f3ac;
@@ -26367,6 +26394,7 @@ void Scalar76a0::FUN_007b76a0(Reader76a0* reader)
 }   // namespace f3m_007b76a0
 
 // @f3 0x007b6e20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatThreatMap::UpdateThreats
 extern float DAT_0108cba0;
 namespace f3m_007b6e20 {
 namespace f3m_007b6e20 {
@@ -27188,6 +27216,7 @@ void Map::FUN_007b66f0(Buffer* output)
 }   // namespace f3m_007b66f0
 
 // @f3 0x007b9aa0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::CalculateLOS
 namespace f3m_007b9aa0 {
 namespace TB7B {
 struct Vec3 {float x,y,z;}; struct Vec4 {float x,y,z,w;}; struct Filter {unsigned bits;}; struct Actor; struct FUN_007b76e0; struct Query;
@@ -27570,6 +27599,7 @@ Group* Manager::FUN_007a7e30(Actor* actor)
 }
 
 // @f3 0x007b5f40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatTargetMap::AddTargetAttacker
 namespace f3m_007b5f40 {
 namespace Append415{extern __declspec(thread) int DAT_0117c298;struct Tag{int previous;Tag(){previous=DAT_0117c298;DAT_0117c298=43;}~Tag(){DAT_0117c298=previous;}};struct Heap{void*FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;extern int DAT_00e12a7c;struct Array;extern void*(__thiscall*DAT_00e12a80)(Array*,unsigned int);struct Array{void*vtable;void**data;unsigned int count,capacity,unk10;Array(unsigned int size){vtable=&DAT_00e12a7c;data=0;count=0;capacity=0;data=(void**)DAT_00e12a80(this,size);capacity=size;unk10=0;}static void*operator new(unsigned int size){return DAT_01090a78.FUN_0086b930(size);}static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}unsigned int FUN_005e5350();};struct Owner {
     struct Entry {
@@ -28186,6 +28216,7 @@ bool Owner::FUN_007ad520(Obj* obj, Ref* skip)
 }
 
 // @f3 0x007a7a50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatManager::SaveGame
 namespace f3m_007a7a50 {
 namespace w7a7a50 {
 using f3m_007a7320::Map0816;
@@ -28307,6 +28338,7 @@ Pt __cdecl FUN_007b80e0(Pt a, Pt b)
 }   // namespace f3m_007b80e0
 
 // @f3 0x007a51f0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroup::GetBestTarget
 extern float DAT_00db7260, DAT_00e01a6c, DAT_00f6fe24, DAT_00f6fe20, DAT_00f6fe1c;
 extern float DAT_0108cba0, DAT_00f6fe18, DAT_00f6fe14, DAT_00f6fe10;
 extern float DAT_00f6fe0c, DAT_0108c900, DAT_00dc2e08, DAT_00f6fe08, DAT_00f6fe04, DAT_00f6fe00, DAT_00f6fdfc;
@@ -33351,6 +33383,7 @@ void Cls::FUN_007b1790()
 }
 
 // @f3 0x007be5c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): Explosion::TestExplosionUnderWater
 extern "C" void _ReadWriteBarrier();
 extern "C" void* (__stdcall* DAT_00fdf044)(unsigned long);
 struct NiPoint3 { float x, y, z; };
@@ -34898,6 +34931,7 @@ FUN_007bd5f0::~FUN_007bd5f0()
 }
 
 // @f3 0x007a33a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroup::LoadGame
 class TESObjectREFR : public TESForm {};
 extern "C" void* __cdecl FUN_0089eb90(unsigned int size);
 extern "C" void __cdecl FUN_0089ec30(void* memory);
@@ -35397,6 +35431,7 @@ void Own::FUN_007a0420()
 }
 
 // @f3 0x007a7070 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroupData::CombatGroupData
 namespace f3m_007a7070 {
 namespace batch14_05 {
 struct Details {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;float a,b;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;bool excluded;};struct Info {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;Details* details;};struct Object {virtual void m0();virtual void m1();virtual void m2();virtual void m3();virtual void m4();virtual void m5();virtual void m6();virtual void m7();virtual void m8();virtual void m9();virtual void m10();virtual void m11();virtual void m12();virtual void m13();virtual void m14();virtual void m15();virtual void m16();virtual void m17();virtual void m18();virtual void m19();virtual void m20();virtual void m21();virtual void m22();virtual void m23();virtual void m24();virtual void m25();virtual void m26();virtual void m27();virtual void m28();virtual void m29();virtual void m30();virtual void m31();virtual void m32();virtual void m33();virtual void m34();virtual void m35();virtual void m36();virtual void m37();virtual void m38();virtual void m39();virtual void m40();virtual void m41();virtual void m42();virtual void m43();virtual void m44();virtual void m45();virtual void m46();virtual void m47();virtual void m48();virtual void m49();virtual void m50();virtual void m51();virtual void m52();virtual void m53();virtual void m54();virtual void m55();virtual void m56();virtual void m57();virtual void m58();virtual void m59();virtual void m60();virtual void m61();virtual void m62();virtual void m63();virtual void m64();virtual void m65();virtual void m66();virtual void m67();virtual void m68();virtual void m69();virtual void m70();virtual void m71();virtual void m72();virtual void m73();virtual void m74();virtual void m75();virtual void m76();virtual void m77();virtual void m78();virtual void m79();virtual void m80();virtual void m81();virtual void m82();virtual void m83();virtual void m84();virtual void m85();virtual void m86();virtual void m87();virtual void m88();virtual void m89();virtual void m90();virtual void m91();virtual void m92();virtual void m93();virtual void m94();virtual void m95();virtual void m96();virtual void m97();virtual void m98();virtual void m99();virtual void m100();virtual void m101();virtual void m102();virtual void m103();virtual void m104();virtual void m105();virtual void m106();virtual void m107();virtual void m108();virtual void m109();virtual void m110();virtual void m111();virtual void m112();virtual void m113();virtual void m114();virtual void m115();virtual void m116();virtual void m117();virtual void m118();virtual void m119();virtual void m120();virtual void m121();virtual void m122();virtual void m123();virtual void m124();virtual void m125();virtual void m126();virtual void m127();virtual void m128();virtual void m129();virtual void m130();virtual void m131();virtual void m132();virtual void m133();virtual void m134();virtual void m135();virtual void m136();virtual void m137();virtual void m138();virtual void m139();virtual void m140();virtual void m141();virtual void m142();virtual void m143();virtual void m144();virtual void m145();virtual void m146();virtual void m147();virtual void m148();virtual void m149();virtual void m150();virtual void m151();virtual void m152();virtual void m153();virtual void m154();virtual void m155();virtual void m156();virtual void m157();virtual void m158();virtual void m159();virtual void m160();virtual void m161();virtual void m162();virtual void m163();virtual void m164();virtual void m165();virtual void m166();virtual void m167();virtual void m168();virtual void m169();virtual void m170();virtual void m171();virtual void m172();virtual void m173();virtual void m174();virtual void m175();virtual void m176();virtual void m177();virtual void m178();virtual void m179();virtual void m180();virtual void m181();virtual void m182();virtual void m183();virtual void m184();virtual void m185();virtual void m186();virtual void m187();virtual void m188();virtual void m189();virtual void m190();virtual void m191();virtual void m192();virtual void m193();virtual void m194();virtual void m195();virtual void m196();virtual void m197();virtual void m198();virtual void m199();virtual void m200();virtual void m201();virtual void m202();virtual void m203();virtual void m204();virtual void m205();virtual void m206();virtual void m207();virtual void m208();virtual void m209();virtual void m210();virtual void m211();virtual void m212();virtual void m213();virtual void m214();virtual void m215();virtual void m216();virtual void m217();virtual void m218();virtual void m219();virtual void m220();virtual void m221();virtual void m222();virtual void m223();virtual void m224();virtual void m225();virtual void m226();virtual void m227();virtual void m228();virtual void m229();virtual void m230();virtual void m231();virtual void m232();virtual void m233();virtual void m234();virtual void m235();virtual void m236();virtual void m237();virtual void m238();virtual void m239();virtual void m240();virtual void m241();virtual void m242();virtual void m243();virtual void m244();virtual void m245();virtual void m246();virtual void m247();virtual void m248();virtual void m249();virtual void m250();virtual void m251();virtual void m252();virtual void m253();virtual void m254();virtual void m255();virtual void m256();virtual void m257();virtual void m258();virtual void m259();virtual void m260();virtual void m261();virtual void m262();virtual Info* GetInfo();};struct Record {Object* object;unsigned u04,u08,u0c,u10;};struct Input {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;Record* records;unsigned count;};struct Entry {Object* object;unsigned index;};
@@ -36081,6 +36116,7 @@ FUN_007bb910::FUN_007bb910(const NiMatrix3* input)
 }   // namespace f3m_007bb910
 
 // @f3 0x007b41e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::UpdateLow
 namespace NS7b41e0 {
 extern float DAT_0108cba0;
 extern float DAT_00f5fb08;
@@ -37583,6 +37619,7 @@ void Owner::FUN_007b6620(Projectile* projectile,float length,float elapsed,float
 }
 
 // @f3 0x007a0540 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroup::InvestigatedSearchLocation
 namespace n7a0540 {
 extern float DAT_0108cba0;
 extern double FUN_00dbe1e8;
@@ -38920,6 +38957,7 @@ Point3 __cdecl FUN_007b7bf0(Actor* actor) {
 }
 
 // @f3 0x007a9000 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatManager::InitLoadGame
 #include <string.h>
 namespace f3m_007a9000 {
 struct Heap {
@@ -42206,6 +42244,7 @@ void Map7b5d70::FUN_007b5d70(void* key, Item7b5d70* item)
 }   // namespace f3m_007b5d70
 
 // @f3 0x007a4730 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroup::CreateFleeAvoidNodeArray
 extern float DAT_00f5f808;
 extern float DAT_00f5f7fc;
 extern float DAT_00f5f814;
@@ -42287,6 +42326,7 @@ PathingAvoidNodeArray* Avoider::FUN_007a4730(Ref* ref, PathingAvoidNodeArray* li
 }
 
 // @f3 0x007a5910 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroup::CreateMovementAvoidNodeArray
 extern volatile long DAT_0108ed80;
 extern float DAT_00f5f508, DAT_00f5f514, DAT_00f5f520;
 namespace f3m_007a5910 {
@@ -42993,6 +43033,7 @@ bool __cdecl FUN_007ba040(S07ba040_Actor* target, S07ba040_Actor* actor)
 }
 
 // @f3 0x007b6160 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatThreat::GetThreatLinearVelocity
 namespace rw7b6160 {
 typedef f3m_007b6300::ProjectileProjection::Point Vec7b6160;
 struct Special7b6160 { void FUN_0059fb50(Vec7b6160* out); };
@@ -43615,6 +43656,7 @@ bool Owner::FUN_007b42e0(int a2,Output* out,Cache* cache,int a4,int mode){
 }
 
 // @f3 0x007a5b70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatGroup::StartSearch
 extern float DAT_0108cba0, DAT_00dbe1e0, DAT_00f5f85c, DAT_00db7260;
 extern float DAT_00f5f9e8, DAT_00f5f9f4;
 extern const double DAT_00dbb288;
@@ -43852,6 +43894,7 @@ void* S7b7300::ItemMap::FUN_007b7300(void* p1, S7b7300::Target* target, float ti
 }   // namespace f3m_007b7300
 
 // @f3 0x007ae860 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): CombatState::InitLoadGame
 namespace f3m_007ae860 {
 namespace f3m_007ae860 {
 struct Extra20B { unsigned char unk00, unk01; ::TESObjectREFR* unk04; };
@@ -44024,6 +44067,7 @@ void Target::FUN_007ae860(void*)
 }   // namespace f3m_007ae860
 
 // @f3 0x007abe80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::FindGrenadeThrowLocation
 namespace f3m_007abe80 {
 
 struct Vec_7abe80 {
@@ -48001,6 +48045,7 @@ float S7b6aa0_State::FUN_007b6aa0(const Point* target, ActorInput* actor, float 
 }   // namespace f3m_007b6aa0
 
 // @f3 0x007ba310 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatUtilities::ComputeFaceTargetLocation
 extern double DAT_00dc2df0;
 namespace f3m_007ba310 {
 struct Process7ba310 {
@@ -48399,6 +48444,7 @@ bool CombatState::FUN_007b28c0(PointTarget* out, unsigned int mask1, unsigned in
 }
 
 // @f3 0x007b4de0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatState::FindBestFleeLocation
 namespace f3m_007b4de0 {
 struct Vec {
     float x, y, z;

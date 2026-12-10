@@ -2961,6 +2961,7 @@ int* O0090afc0::FUN_0090afc0() { return &field; }
 }   // namespace f3m_0090afc0
 
 // @f3 0x0090cbe0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpRigidBody::getMotionState
 namespace f3m_0090cbe0 {
 struct O0090cbe0 { char pad[0xe0]; int field; int* FUN_0090cbe0(); };
 int* O0090cbe0::FUN_0090cbe0() { return &field; }
@@ -3094,6 +3095,7 @@ void __thiscall FUN_009037b0_Obj::FUN_009037b0(int parameter) {
 }   // namespace f3m_009037b0
 
 // @f3 0x00916370 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpBoxShape::getCentreImpl
 namespace f3m_00916370 {
 struct V916370 { float x, y, z, w; };
 void __stdcall FUN_00916370(V916370* v) { v->x = v->y = v->z = v->w = 0.0f; }
@@ -3217,6 +3219,7 @@ void O00916240::FUN_00916240(V00916240* out) { out->x = x; out->y = y; out->z = 
 }   // namespace f3m_00916240
 
 // @f3 0x00912cb0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMeshShapeCinfo::~hkpMeshShapeCinfo
 extern unsigned long DAT_010f3170;
 namespace f3m_00912cb0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -3884,6 +3887,7 @@ void Owner::FUN_00903ae0(unsigned int value) { values.Append(value); }
 }   // namespace f3m_00903ae0
 
 // @f3 0x00903b20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::addPhantomListener
 namespace f3m_00903b20 {
 namespace member_append_1627 {
 template<class T> struct Array;
@@ -4027,6 +4031,7 @@ void Owner::FUN_0091ecc0(unsigned int value) { values.Append(value); }
 }   // namespace f3m_0091ecc0
 
 // @f3 0x00903d20 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::addWorldDeletionListener
 namespace f3m_00903d20 {
 namespace append_00903d20 {
 void FUN_00901f10(void*,unsigned int);
@@ -4783,6 +4788,7 @@ void Owner::FUN_00903ba0(unsigned int value) { values.Append(value); }
 }   // namespace f3m_00903ba0
 
 // @f3 0x00903a60 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::addActionListener
 namespace f3m_00903a60 {
 namespace f3m_00903a60 { struct Arr { int* data; unsigned int size; unsigned int cap; }; void __cdecl FUN_00901f10(Arr* a, int n); }
 struct O00903a60 { char pad[0xf0]; f3m_00903a60::Arr arr; void FUN_00903a60(int v); };
@@ -5351,6 +5357,7 @@ void Object::FUN_00901d60(NameArray* names) {
 }   // namespace f3m_00901d60
 
 // @f3 0x00902d30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::removeWorldDeletionListener
 namespace f3m_00902d30 {
 namespace remove_00902d30 {
 template<class T> struct Array {
@@ -6239,6 +6246,7 @@ void Owner::FUN_00902a10(unsigned int value) { values.data[values.Find(value)]=0
 }   // namespace f3m_00902a10
 
 // @f3 0x00902ab0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::removePhantomListener
 namespace f3m_00902ab0 {
 namespace remove_00902ab0 {
 template<class T> struct Array {
@@ -10460,6 +10468,7 @@ int C903Owner::FUN_00903760() {
 }   // namespace f3m_00903760
 
 // @f3 0x00908780 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::setCollisionFilter
 namespace f3m_00908780 {
 namespace Context908 {extern unsigned long DAT_010f3170;extern void* (__stdcall* DAT_00d9b080)(unsigned long);struct Memory{void* FUN_008f6d30(unsigned,unsigned);};struct Object;struct ObjectMethods{void (__thiscall* destroy)(Object*,unsigned);};extern ObjectMethods DAT_00e34b64;extern int DAT_00e34b58,DAT_00e34b44,DAT_00e34b38,DAT_00e34b2c;struct ReferencedFilterBase{ObjectMethods* table;unsigned short size;short refs;};
 struct hkpCollidableCollidableFilter{void* table;};struct hkpShapeCollectionFilter{void* table;};struct hkpRayShapeCollectionFilter{void* table;};struct hkpRayCollidableFilter{void* table;};
@@ -13217,6 +13226,7 @@ void hkpCharacterProxy::FUN_0091e390(const hkpRootCdPoint& hit, hkpSurfaceConstr
 }   // namespace f3m_0091e390
 
 // @f3 0x0090e7c0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpShape::getMaximumProjection
 namespace f3m_0090e7c0 {
 struct __declspec(align(16)) V7c0
 {
@@ -13447,6 +13457,7 @@ void Owner::FUN_0090a1f0(const QsTransform* q, const float* s, const V4* dir, vo
 }   // namespace f3m_0090a1f0
 
 // @f3 0x0091e260 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::moveToLinearCastHitPosition
 #include <math.h>
 namespace f3m_0091e260 {
 namespace batch14_20 {
@@ -13489,6 +13500,7 @@ float Owner::FUN_0091e260(Input* input, Context* context, Color* color, Color* o
 }   // namespace f3m_0091e260
 
 // @f3 0x00904410 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::linearCast
 extern float FUN_00de6e70;
 namespace f3m_00904410 {
 
@@ -13985,6 +13997,7 @@ void __thiscall FUN_00909aa0_Object::FUN_00909aa0(int arg1,
 }   // namespace f3m_00909aa0
 
 // @f3 0x00902510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::castRay
 namespace f3m_00902510 {
 struct C902510 {
     int pad00[0x15];
@@ -15861,6 +15874,7 @@ Fn90eb60Item* Fn90eb60Owner::FUN_0090eb60(bool* created) {
 }   // namespace f3m_0090eb60
 
 // @f3 0x0090d620 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpRigidBody::setRotation
 namespace f3m_0090d620 {
 // Forwards the caller's argument to the writer interface embedded at +0xd0, then refreshes it.
 
@@ -16035,6 +16049,7 @@ void FN::FUN_00917050(int p1, P2* p2, Cb* apCb)
 }   // namespace f3m_00917050
 
 // @f3 0x0090c1b0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpEntity::ExtendedListeners::~ExtendedListeners
 extern unsigned long DAT_010f3170;
 namespace f3m_0090c1b0 {
 namespace Small518 {
@@ -16140,6 +16155,7 @@ void Owner522::FUN_0091bfd0(List522* list) {
 }   // namespace f3m_0091bfd0
 
 // @f3 0x00908dc0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkWorldM::CheckForMove
 #include <math.h>
 namespace f3m_00908dc0 {
 namespace f3m_00908dc0 {
@@ -17396,6 +17412,7 @@ void xObj_0090d6b0::FUN_0090d6b0(const ::f3m_0091c460::n91c460::Vec4& position, 
 }   // namespace f3m_0090d6b0
 
 // @f3 0x00919f90 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpCharacterContext::update
 #include <math.h>
 namespace f3m_00919f90 {
 
@@ -17871,6 +17888,7 @@ void __cdecl FUN_00916c50(const hkTransform& localToWorld, const hkVector4& half
 }   // namespace f3m_00916c50
 
 // @f3 0x009095d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkDebugDisplay::displayArrow
 #include <math.h>
 namespace f3m_009095d0 {
 
@@ -19764,6 +19782,7 @@ void World::FUN_00906740(Entity*const*entities,int count,int activation)throw(){
 }   // namespace f3m_00906740
 
 // @f3 0x0091dbd0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): convertFractionToDistance
 namespace f3m_0091dbd0 {
 namespace p91dbd0 {
 struct Vec3 {
@@ -20614,6 +20633,7 @@ void UpdateManager::FUN_009186d0()
 }   // namespace f3m_009186d0
 
 // @f3 0x0091e6a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::applySurfaceInteractions
 namespace f3m_0091e6a0 {
 // Havok 5.5 (x87 build of the math library) hkpCharacterProxy::applySurfaceInteractions.
 // Stand-in types; unknown fields are named by offset.
@@ -23785,6 +23805,7 @@ void __cdecl FUN_009006b0(const void* in, Vec4* outV, float* outF) {
 }   // namespace f3m_009006b0
 
 // @f3 0x00903250 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpWorld::castRay
 namespace f3m_00903250 {
 namespace c_00903250 {
 struct __declspec(align(16)) Vec4 { float v[4]; };
@@ -23811,6 +23832,7 @@ void Obj::FUN_00903250(int a, int b) {
 }   // namespace f3m_00903250
 
 // @f3 0x0090da80 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): bhkShapePhantom::GetTransform
 namespace f3m_0090da80 {
 namespace c_0090da80 {
 struct __declspec(align(16)) Transform { float m[16]; Transform& FUN_008fda60(const Transform& other); };

@@ -151,6 +151,7 @@ D_008bac30::D_008bac30() throw()
     FUN_008b08c0(this);
     vp = (void*)&DAT_00e2df84;
 }
+// Proposed name (inferred, high confidence): NiBlendTransformInterpolator::CreateObject
 __declspec(noinline) void* FUN_008bac30()
 {
     return new D_008bac30;

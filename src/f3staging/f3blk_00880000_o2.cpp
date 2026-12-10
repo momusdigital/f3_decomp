@@ -900,6 +900,7 @@ extern O* DAT_01091a18;
 void __cdecl FUN_0088ee40() { delete f3m_0088ee40::DAT_01091a18; }
 
 // @f3 0x0089a050 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiVBSet::NiVBSet
 extern int DAT_00f777c0;
 extern int DAT_00f777c4;
 namespace f3m_0089a050 {
@@ -1014,6 +1015,7 @@ void Object::FUN_0088cf60(NameArray* names) {
 }   // namespace f3m_0088cf60
 
 // @f3 0x008969d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiD3DShaderProgram::SetShaderProgramName
 #include <string.h>
 namespace f3m_008969d0 {
 namespace task0752 {

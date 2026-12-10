@@ -1175,6 +1175,7 @@ extern int DAT_010edb9c;
 extern MemoryManager g_memoryManager;
 struct Unknown00e6ebe0 { void* vfptr; unsigned int unk4; void* ptr8; void* FUN_00e6ebe0(unsigned int); };
 // @fnv 0x00e6ebe0
+// Proposed name (inferred, high confidence): NiTPointerMap<unsigned int,NiDX9VertexBufferManager::NiDX9VBInfo *>::`scalar deleting destructor'
 void* Unknown00e6ebe0::FUN_00e6ebe0(unsigned int auiFlags)
 {
     vfptr = (void*)&DAT_010edb9c;

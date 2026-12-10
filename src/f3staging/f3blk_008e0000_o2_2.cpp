@@ -12,6 +12,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008e6210 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::UpdateRagdollRigidBodies
 extern unsigned long DAT_010f3170;
 extern float DAT_00f79460;
 extern float DAT_00e35180[];
@@ -962,6 +963,7 @@ void BlendLocal::FUN_008f3ae0()
 }   // namespace f3m_008f3ae0
 
 // @f3 0x008e3570 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkRagdollController::ExtractBipedSetupData
 namespace f3m_008e3570 {
 
 

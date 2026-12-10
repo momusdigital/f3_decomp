@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x007ab5e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): CombatProcedure::CreateProcedure
 namespace f3m_007ab5e0 {
 namespace task1956 {
 struct Heap {void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};

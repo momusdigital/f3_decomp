@@ -7,7 +7,6 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a6a750 (community match, verified in this file)
-// Proposed name (inferred, high confidence): hkVector4::setRotatedDir
 extern float DAT_00dbea4c;
 struct Vector417 { float x, y, z, w; };
 struct Matrix417 { Vector417 columns[3]; };

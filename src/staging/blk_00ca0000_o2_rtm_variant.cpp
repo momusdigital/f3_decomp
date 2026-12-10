@@ -14318,6 +14318,7 @@ bool S00931b40_Owner::FUN_00931b40(S00931b40_Target* pkTarget)
 }   // namespace f3m_00931b40
 
 // @f3 0x00931b80 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkCollisionBox::Update
 #include <string.h>
 // --- stand-ins for FUN_00931b80 (0x00931b80, 277 bytes) ---
 

@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a35270 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGskBaseAgent::getClosestPoint
 namespace f3m_00a35270 {
 // FLAGS: /MT /O2 /GS- /EHs-c- /Gy
 
@@ -6383,6 +6384,7 @@ void FUN_00a38200( hkpGskManifold& manifold, const hkpGskManifoldWork& work, int
 }   // namespace f3m_00a38200
 
 // @f3 0x00a3d0e0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper
 namespace f3m_00a3d0e0 {
 // FUN_00a3d0e0 = Havok 5.5.0 hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper (hkpInternal.lib,
 // hkpBoxBoxCollisionDetection.obj; the stock release object is byte-exact against the game).

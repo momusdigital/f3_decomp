@@ -853,6 +853,7 @@ unsigned int __cdecl FUN_0087f0c0(StreamCopyInfo* stream)
 }   // namespace f3m_0087f0c0
 
 // @f3 0x0087b170 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9SourceTextureData::CreateSurf
 extern unsigned int DAT_01091728;
 namespace f3m_0087b170 {
 // Stand-in reconstruction of FUN_0087b170 (NiDX9SourceTextureData-style CreateSurf).
@@ -1414,6 +1415,7 @@ O86cb70* O86cb70::FUN_0086cb70() { FUN_0086cb00(0x10000); return this; }
 }   // namespace f3m_0086cb70
 
 // @f3 0x0086d3d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): MemoryHeap::Deallocate
 namespace f3m_0086d3d0 {
 void __stdcall FUN_0086e540(void* p);
 void __stdcall FUN_0086d3d0(void* p, int unused) { if (p) FUN_0086e540(p); }
@@ -8168,6 +8170,7 @@ void FUN_0086cc50_c::FUN_0086cc50()
 }   // namespace f3m_0086cc50
 
 // @f3 0x0086e220 (community match, verified in this file)
+// Proposed name (inferred, high confidence): AbstractHeap::BaseAllocate
 namespace f3m_0086e220 {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*, unsigned int, unsigned long, unsigned long);
 extern void (__stdcall* DAT_00d9b09c)(void*);

@@ -20281,6 +20281,7 @@ void Obj::FUN_007ed950(Stream* stream) {
 }   // namespace f3m_007ed950
 
 // @f3 0x007e25c0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): DetailedActorPathHandler::ComputeMoveMode
 #include <math.h>
 
 namespace PathSetup {
@@ -26660,6 +26661,7 @@ bool S7ef2a0_Package::FUN_007ef2a0(S7ef2a0_Actor* actor)
 }
 
 // @f3 0x007e6340 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): DetailedActorPathHandler::UpdateStaticAvoidance
 #include <math.h>
 extern const double DAT_00dc2d10;
 extern const double DAT_00dc2f10;
@@ -32299,6 +32301,7 @@ int Act::FUN_007e5680(float a1, float a2)
 }
 
 // @f3 0x007e2090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::IsDoorInPath
 namespace f3m_007e2090 {
 namespace f3m_007e2090 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -33090,6 +33093,7 @@ void Handler::FUN_007e2bb0(float dt) {
 }   // namespace f3m_007e2bb0
 
 // @f3 0x007e7090 (community match, verified in this file)
+// Proposed name (inferred, high confidence): DetailedActorPathHandler::UpdateAvoidNodesForPath
 // Shared exact draft; canonical scalar global declarations with explicit typed views.
 #include <xmmintrin.h>
 

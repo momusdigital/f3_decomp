@@ -2634,6 +2634,7 @@ int S_00d87a60::GetValue() {
 
 extern void* DAT_012691fc;
 // @fnv 0x00d880a0
+// Proposed name (inferred, medium confidence): hkpSweptTransformDisplayViewer::getProcessTag
 void* __cdecl FUN_00d880a0()
 {
     return DAT_012691fc;

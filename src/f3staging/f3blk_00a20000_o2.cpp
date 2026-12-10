@@ -146,6 +146,7 @@ void caller9() { FUN_00a3b6f0(mask9, input9); }
 }   // namespace f3m_00a3b6f0
 
 // @f3 0x00a23370 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkCpuSplitSimulationIslandJob
 #include <intrin.h>
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e855ac[];
@@ -223,6 +224,7 @@ int S_00dbe710::FUN_00a2a180()
 }   // namespace f3m_00a2a180
 
 // @f3 0x00a2a1d0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkSerializeMultiMap<void *,void *>::removeByIndex
 namespace f3m_00a2a1d0 {
 namespace f3m_00a2a1d0 {
 struct EntryA2 {
@@ -268,6 +270,7 @@ int TableA2::FUN_00a2a1d0(int key, int index)
 }   // namespace f3m_00a2a1d0
 
 // @f3 0x00a26c90 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpAgentMachineUtil::calcNnStatistics
 namespace f3m_00a26c90 {
 
 struct SectorTrack
@@ -794,6 +797,7 @@ Socket* Socket::FUN_00a28f90()
 }
 
 // @f3 0x00a216a0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkJobQueue::addJob
 namespace f3m_00a216a0 {
 struct Context_a216a0 {
     __declspec(align(16)) int unk00;
@@ -2630,6 +2634,7 @@ void A2972Obj::FUN_00a29720()
 }   // namespace f3m_00a29720
 
 // @f3 0x00a25e50 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkTraceStreamcreate
 extern unsigned long DAT_010f3170;
 namespace f3m_00a25e50 {
 namespace f3m_00a25e50 {
@@ -5236,6 +5241,7 @@ void __cdecl FUN_00a2a560(Array_a2a560* array)
 }   // namespace f3m_00a2a560
 
 // @f3 0x00a26030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkAgent3Bridge::create
 namespace f3m_00a26030 {
 namespace Dispatcha26030 {
 struct Object;struct Context;
@@ -5377,6 +5383,7 @@ void Target25C::FUN_00a25c00(int spinCount)
 }
 
 // @f3 0x00a3b030 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpGskCache::init
 extern const float DAT_00e7c758;
 namespace f3m_00a3b030 {
 namespace f3m_00a3b030 {
@@ -6074,6 +6081,7 @@ void D057A0Host::FUN_00a21710(D057A0ElementList* pList, int iFront, int iIndex)
 }   // namespace f3m_00a21710
 
 // @f3 0x00a3e510 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpBoxBoxCollisionDetection::calculateClosestPoint
 namespace f3m_00a3e510 {
 struct hkSimdReal
 {

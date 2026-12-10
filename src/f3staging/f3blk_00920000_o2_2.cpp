@@ -260,6 +260,7 @@ void __cdecl FUN_0093c340(const View* destination, const View* source)
 }   // namespace f3m_0093c340
 
 // @f3 0x009243a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkQuaternion::setSlerp
 #include <math.h>
 extern const double DAT_00dd1fa0;
 namespace f3m_009243a0 {
@@ -933,6 +934,7 @@ void __cdecl FUN_00939fc0(void* oldObject, void* newObject, f3m_00939fc0::RgTrac
 }   // namespace f3m_00939fc0
 
 // @f3 0x00925480 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkTransform::setMulEq
 namespace f3m_00925480 {
 namespace f3m_00925480 {
 struct __declspec(align(16)) Vec4 {
@@ -1667,6 +1669,7 @@ float S00921660_Cls::FUN_00921660(S00921660_Body* a, S00921660_Body* b)
 }   // namespace f3m_00921660
 
 // @f3 0x009215d0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpCharacterProxy::checkSupport
 extern const float DAT_00de6e60;
 extern unsigned long DAT_010f3170;
 namespace f3m_009215d0 {
@@ -2641,6 +2644,7 @@ void hkTransform::FUN_00925300(const hkTransform& bTa, const hkTransform& bTc)
 }   // namespace f3m_00925300
 
 // @f3 0x0092bbe0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): bhkForceController::TestForce2
 namespace f3m_0092bbe0 {
 namespace f3m_0092bbe0 {
 typedef float hkReal;
@@ -5452,6 +5456,7 @@ QMouseSpring* QMouseSpring::FUN_0092e3c0(QVec* apPos, QVec* apMouse, float afDam
 }   // namespace f3m_0092e3c0
 
 // @f3 0x00930640 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpHingeConstraintData::setInWorldSpace
 namespace f3m_00930640 {
 
 

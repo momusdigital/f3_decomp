@@ -8048,6 +8048,7 @@ struct FUN_00e7b590
 
 // Queries device caps, builds items for formats from ppList, then sets m_flag140 from the b4 flag of the item whose key equals a4.
 // @f3 0x00881790 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): NiDX9DeviceDesc::NiDX9DeviceDesc
 extern long (__stdcall *DAT_00d9b06c)(long volatile*, long, long);
 struct ListNode;
 extern ListNode* DAT_0106e588;
@@ -10527,6 +10528,7 @@ struct FUN_00e7b7d0
 
 // Reads handle's description, collects unique display modes for each listed format into m_entries, and creates m_stage1 and m_stage2 for stages 1 and 2.
 // @f3 0x008819e0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): NiDX9AdapterDesc::NiDX9AdapterDesc
 struct NodePoolView { void* AddHead(); };
 
 extern long (__stdcall *DAT_00d9b06c)(volatile long*, long, long);

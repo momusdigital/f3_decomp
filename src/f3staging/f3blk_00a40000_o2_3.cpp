@@ -677,6 +677,7 @@ Holder::~Holder() throw()
 }   // namespace f3m_00a4c9c0
 
 // @f3 0x00a52bd0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkpMoppObbVirtualMachine::queryObb
 #include <math.h>
 namespace f3m_00a52bd0 {
 
@@ -1256,6 +1257,7 @@ void Sa41080_caller()
 }   // namespace f3m_00a41080
 
 // @f3 0x00a542a0 (community match, verified in this file)
+// Proposed name (inferred, medium confidence): hkpMoppLongRayVirtualMachine::queryLongRay
 extern const double DAT_00dfc230;
 namespace f3m_00a542a0 {
 struct VecA542 {
@@ -1516,6 +1518,7 @@ void __cdecl FUN_00a58ce0(f3m_00a58ce0::Vec4Array* pts, f3m_00a58ce0::Vec4* exte
 }   // namespace f3m_00a58ce0
 
 // @f3 0x00a51e40 (community match, verified in this file)
+// Proposed name (inferred, high confidence): buildConstraintMatrixLuDecompositionForStiffSpringChain
 namespace f3m_00a51e40 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 struct __declspec(align(16)) V51
@@ -2276,6 +2279,7 @@ void __cdecl FUN_00a58180(const Vector& a, const Vector& b, Vector& out)
 }   // namespace f3m_00a58180
 
 // @f3 0x00a4ebf0 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hk1dLinearBilateralConstraintBuildJacobian
 namespace f3m_00a4ebf0 {
 namespace qa4ebf0 {
 
@@ -4642,6 +4646,7 @@ void S00a54d90_Projector::FUN_00a54d90(const S00a54d90_Vector4& direction, int u
 }   // namespace f3m_00a54d90
 
 // @f3 0x00a45660 (community match, verified in this file)
+// Proposed name (inferred, high confidence): meshShape_addToAabb
 namespace f3m_00a45660 {
 
 namespace f3m_00a45660 {
@@ -4707,6 +4712,7 @@ void caller_of_a45660()
 }   // namespace f3m_00a45660
 
 // @f3 0x00a4f230 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs
 namespace f3m_00a4f230 {
 namespace f3m_00a4f230 {
 
@@ -5013,6 +5019,7 @@ Result __cdecl FUN_00a59030(float tolerance,Hull& a,Hull& b,Hull& edges) {
 }   // namespace f3m_00a59030
 
 // @f3 0x00a4fe70 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hkStabilizedBallSocketConstraintBuildJacobian_noSchema
 namespace f3m_00a4fe70 {
 
 
@@ -5487,6 +5494,7 @@ void __cdecl FUN_00a4e670(const S00a4e670_In* in, const S00a4e670_Info* info, S0
 }   // namespace f3m_00a4e670
 
 // @f3 0x00a4fb30 (community match, verified in this file)
+// Proposed name (inferred, high confidence): hk1dLinearLimitBuildJacobian
 namespace f3m_00a4fb30 {
 namespace f3m_00a4fb30 {
 
