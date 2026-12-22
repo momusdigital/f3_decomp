@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00996cf0 (community match, verified in this file)
+// @f3 0x00996cf0
 extern unsigned long DAT_010f3170;
 namespace f3m_00996cf0 {
 // Reconstructed layout support for the isolated current pack.

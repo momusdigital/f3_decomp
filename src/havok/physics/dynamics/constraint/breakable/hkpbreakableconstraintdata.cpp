@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/breakable/hkpbreakableconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/breakable/hkpbreakableconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/breakable/hkpbreakableconstraintdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/breakable/hkpbreakableconstraintdata.cpp)
 
 #include "havok/hkpBreakableConstraintData.h"
 
@@ -242,7 +241,7 @@ struct S00d4e0f0_Object : hkpBreakableConstraintData
 };
 
 // If the runtime flag is clear, saves body velocities and calls FUN_00d72190 or FUN_00d6f460; else calls FUN_00d4de30 and optionally removes the constraint.
-// @f3 0x009db0b0 (community match, verified in this file)
+// @f3 0x009db0b0
 struct hkpVtW130 : hkReferencedObject
 {
     virtual void vf04();

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00e60000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e60000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -3546,7 +3545,7 @@ struct FUN_00e7bcd0_cls
     void DestroyItems();
 };
 
-// @f3 0x00881e90 (community match, verified in this file)
+// @f3 0x00881e90
 // pdb: NiDX9SystemDesc::~NiDX9SystemDesc | NiDX9SystemDesc.obj | tesv_win, call_seq, medium
 void FUN_00e7bcd0_cls::DestroyItems()
 {
@@ -4377,7 +4376,7 @@ extern GlobalHolder DAT_011f6238;
 void __cdecl FUN_00aa10f0(int p);
 
 // Clears the global stage pool: releases its inner objects, frees the inner and pool memory, and nulls the global pointer.
-// @f3 0x0088fee0 (community match, verified in this file)
+// @f3 0x0088fee0
 namespace ds_0088fee0 {
 struct StageA
 {
@@ -5591,7 +5590,7 @@ typedef int(__stdcall* FNVSlot80Fn)(void*, int);
 typedef bool(__cdecl* FNVCallbackFn)(void*);
 
 // Calls slot 3 on m_p288, optionally slot 128, and on device-lost codes runs the restore callbacks or FUN_00e736b0.
-// @f3 0x00879b90 (community match, verified in this file)
+// @f3 0x00879b90
 void __cdecl FUN_00c24b70(const char* msg);
 
 struct FUN_00e74c00_stub {
@@ -7308,7 +7307,7 @@ struct FUN_00e7b590
 };
 
 // Queries device caps, builds items for formats from ppList, then sets m_flag140 from the b4 flag of the item whose key equals a4.
-// @f3 0x00881790 (community match, verified in this file)
+// @f3 0x00881790
 extern long (__stdcall *DAT_00d9b06c)(long volatile*, long, long);
 struct ListNode;
 extern ListNode* DAT_0106e588;
@@ -8312,7 +8311,7 @@ int ClosestList::FUN_00e7af60(int target)
 }
 
 // Maps index 0, 1, 2 and 3 to 0, 2, 4 and 8; any other index returns 0.
-// @f3 0x008827c0 (community match, verified in this file)
+// @f3 0x008827c0
 // pdb: NiDX92DBufferData::GetMSSATypeFromMSAAPref | NiDX92DBufferData.obj | tesv_win, hash, low
 int FUN_00e7ccf0(unsigned int index)
 {
@@ -8786,7 +8785,7 @@ struct NiDX9SourceTextureDataQ
                           NiFileQ* pkFile);
 };
 
-// @f3 0x0087bb80 (community match, verified in this file)
+// @f3 0x0087bb80
 struct File1871
 {
     virtual void Release(int bDelete);
@@ -9511,7 +9510,7 @@ struct FUN_00e7b7d0
 };
 
 // Reads handle's description, collects unique display modes for each listed format into m_entries, and creates m_stage1 and m_stage2 for stages 1 and 2.
-// @f3 0x008819e0 (community match, verified in this file)
+// @f3 0x008819e0
 struct NodePoolView { void* AddHead(); };
 
 extern long (__stdcall *DAT_00d9b06c)(volatile long*, long, long);
@@ -10209,7 +10208,7 @@ struct ModeItemInit
 };
 
 // Initializes the mode map and probes the D3D device for supported render formats, depth formats, and multisample quality for windowed and fullscreen modes.
-// @f3 0x00881460 (community match, verified in this file)
+// @f3 0x00881460
 extern int DAT_00e29b14;
 extern int DAT_010edb5c;
 // pdb: NiDX9DeviceDesc::DisplayFormatInfo::DisplayFormatInfo | NiDX9SystemDesc.obj | tesv_win, udata, high

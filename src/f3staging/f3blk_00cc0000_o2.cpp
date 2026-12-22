@@ -3,13 +3,12 @@
 #include <new>
 #include <new>
 #include <new>
-// src/f3staging/f3blk_00cc0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00cc0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00cdc090 (community match, verified in this file)
+// @f3 0x00cdc090
 class MemoryManager
 {
   public:
@@ -68,7 +67,7 @@ void FUN_00cdc090()
     DAT_0107342c = new FUN_00403100(DAT_00dfa930, DAT_00dfa93c);
 }
 
-// @f3 0x00cdbe50 (community match, verified in this file)
+// @f3 0x00cdbe50
 class GameSettingCollection;
 
 class Setting
@@ -132,7 +131,7 @@ void __cdecl FUN_00cdbe50()
     DAT_010733bc = new GameSetting("sMouseButton8", "Button 8");
 }
 
-// @f3 0x00cd9c70 (community match, verified in this file)
+// @f3 0x00cd9c70
 extern const char DAT_00db4aa0[];
 extern const char DAT_00db50b0[];
 extern const char DAT_00db8e9c[];
@@ -888,7 +887,7 @@ void __cdecl FUN_00cd9c70()
 }
 }   // namespace f3m_00cd9c70
 
-// @f3 0x00cdd120 (community match, verified in this file)
+// @f3 0x00cdd120
 extern char DAT_00dfb134[];
 extern char DAT_00dfb118[];
 extern char DAT_00dfb104[];
@@ -946,7 +945,7 @@ void FUN_00cdd120()
 }
 }   // namespace f3m_00cdd120
 
-// @f3 0x00cd9b30 (community match, verified in this file)
+// @f3 0x00cd9b30
 extern GameSetting* DAT_01073954;
 extern GameSetting* DAT_01073958;
 extern GameSetting* DAT_0107395c;
@@ -963,7 +962,7 @@ void __cdecl FUN_00cd9b30()
 }
 }   // namespace f3m_00cd9b30
 
-// @f3 0x00cdd420 (community match, verified in this file)
+// @f3 0x00cdd420
 namespace f3m_00cdd420 {
 
 
@@ -1024,7 +1023,7 @@ void FUN_00cdd420()
 }
 }   // namespace f3m_00cdd420
 
-// @f3 0x00cd94a0 (community match, verified in this file)
+// @f3 0x00cd94a0
 namespace f3m_00cd94a0 {
 
 
@@ -1103,7 +1102,7 @@ void FUN_00cd94a0()
 }
 }   // namespace f3m_00cd94a0
 
-// @f3 0x00cdc2a0 (community match, verified in this file)
+// @f3 0x00cdc2a0
 namespace f3m_00cdc2a0 {
 
 
@@ -1188,7 +1187,7 @@ void FUN_00cdc2a0()
 }
 }   // namespace f3m_00cdc2a0
 
-// @f3 0x00cdc9e0 (community match, verified in this file)
+// @f3 0x00cdc9e0
 namespace f3m_00cdc9e0 {
 
 
@@ -1273,7 +1272,7 @@ void FUN_00cdc9e0()
 }
 }   // namespace f3m_00cdc9e0
 
-// @f3 0x00cdf4a0 (community match, verified in this file)
+// @f3 0x00cdf4a0
 class SettingStandIn
 {
 public:
@@ -1290,7 +1289,7 @@ void FUN_00cdf4a0()
     atexit(FUN_00d94920);
 }
 
-// @f3 0x00cc8e40 (community match, verified in this file)
+// @f3 0x00cc8e40
 #include <stdlib.h>
 namespace f3m_00cc8e40 {
 struct Setting;
@@ -1314,7 +1313,7 @@ void __cdecl FUN_00cc8e40()
 }
 }
 
-// @f3 0x00cd7880 (community match, verified in this file)
+// @f3 0x00cd7880
 #include <stdlib.h>
 namespace f3m_00cd7880 {
 struct Setting;
@@ -1338,7 +1337,7 @@ void __cdecl FUN_00cd7880()
 }
 }
 
-// @f3 0x00cd7520 (community match, verified in this file)
+// @f3 0x00cd7520
 #include <stdlib.h>
 namespace f3m_00cd7520 {
 struct Setting;
@@ -1362,7 +1361,7 @@ void __cdecl FUN_00cd7520()
 }
 }
 
-// @f3 0x00ccb840 (community match, verified in this file)
+// @f3 0x00ccb840
 #include <stdlib.h>
 namespace f3m_00ccb840 {
 struct Setting;
@@ -1386,7 +1385,7 @@ void __cdecl FUN_00ccb840()
 }
 }
 
-// @f3 0x00cc4b80 (community match, verified in this file)
+// @f3 0x00cc4b80
 #include <stdlib.h>
 namespace f3m_00cc4b80 {
 struct Setting;
@@ -1410,7 +1409,7 @@ void __cdecl FUN_00cc4b80()
 }
 }
 
-// @f3 0x00cca9a0 (community match, verified in this file)
+// @f3 0x00cca9a0
 #include <stdlib.h>
 namespace f3m_00cca9a0 {
 struct Setting;
@@ -1434,7 +1433,7 @@ void __cdecl FUN_00cca9a0()
 }
 }
 
-// @f3 0x00cc6560 (community match, verified in this file)
+// @f3 0x00cc6560
 #include <stdlib.h>
 namespace f3m_00cc6560 {
 struct Setting;
@@ -1458,7 +1457,7 @@ void __cdecl FUN_00cc6560()
 }
 }
 
-// @f3 0x00cddd80 (community match, verified in this file)
+// @f3 0x00cddd80
 #include <stdlib.h>
 namespace f3m_00cddd80 {
 struct Setting;
@@ -1482,7 +1481,7 @@ void __cdecl FUN_00cddd80()
 }
 }
 
-// @f3 0x00cc3320 (community match, verified in this file)
+// @f3 0x00cc3320
 #include <stdlib.h>
 namespace f3m_00cc3320 {
 struct Setting;
@@ -1506,7 +1505,7 @@ void __cdecl FUN_00cc3320()
 }
 }
 
-// @f3 0x00cd7d00 (community match, verified in this file)
+// @f3 0x00cd7d00
 #include <stdlib.h>
 namespace f3m_00cd7d00 {
 struct Setting;
@@ -1530,7 +1529,7 @@ void __cdecl FUN_00cd7d00()
 }
 }
 
-// @f3 0x00cc0ec0 (community match, verified in this file)
+// @f3 0x00cc0ec0
 #include <stdlib.h>
 namespace f3m_00cc0ec0 {
 struct Setting;
@@ -1554,7 +1553,7 @@ void __cdecl FUN_00cc0ec0()
 }
 }
 
-// @f3 0x00cc58a0 (community match, verified in this file)
+// @f3 0x00cc58a0
 #include <stdlib.h>
 namespace f3m_00cc58a0 {
 struct Setting;
@@ -1578,7 +1577,7 @@ void __cdecl FUN_00cc58a0()
 }
 }
 
-// @f3 0x00cd90e0 (community match, verified in this file)
+// @f3 0x00cd90e0
 #include <stdlib.h>
 namespace f3m_00cd90e0 {
 struct Setting;
@@ -1602,7 +1601,7 @@ void __cdecl FUN_00cd90e0()
 }
 }
 
-// @f3 0x00cc2060 (community match, verified in this file)
+// @f3 0x00cc2060
 #include <stdlib.h>
 namespace f3m_00cc2060 {
 struct Setting;
@@ -1626,7 +1625,7 @@ void __cdecl FUN_00cc2060()
 }
 }
 
-// @f3 0x00ccc320 (community match, verified in this file)
+// @f3 0x00ccc320
 #include <stdlib.h>
 namespace f3m_00ccc320 {
 struct Setting;
@@ -1650,7 +1649,7 @@ void __cdecl FUN_00ccc320()
 }
 }
 
-// @f3 0x00cccf20 (community match, verified in this file)
+// @f3 0x00cccf20
 #include <stdlib.h>
 namespace f3m_00cccf20 {
 struct Setting;
@@ -1674,7 +1673,7 @@ void __cdecl FUN_00cccf20()
 }
 }
 
-// @f3 0x00cc9440 (community match, verified in this file)
+// @f3 0x00cc9440
 #include <stdlib.h>
 namespace f3m_00cc9440 {
 struct Setting;
@@ -1698,7 +1697,7 @@ void __cdecl FUN_00cc9440()
 }
 }
 
-// @f3 0x00cd0be0 (community match, verified in this file)
+// @f3 0x00cd0be0
 #include <stdlib.h>
 namespace f3m_00cd0be0 {
 struct Setting;
@@ -1722,7 +1721,7 @@ void __cdecl FUN_00cd0be0()
 }
 }
 
-// @f3 0x00cdea30 (community match, verified in this file)
+// @f3 0x00cdea30
 #include <stdlib.h>
 namespace f3m_00cdea30 {
 struct Setting;
@@ -1746,7 +1745,7 @@ void __cdecl FUN_00cdea30()
 }
 }
 
-// @f3 0x00cd8600 (community match, verified in this file)
+// @f3 0x00cd8600
 #include <stdlib.h>
 namespace f3m_00cd8600 {
 struct Setting;
@@ -1770,7 +1769,7 @@ void __cdecl FUN_00cd8600()
 }
 }
 
-// @f3 0x00cd5560 (community match, verified in this file)
+// @f3 0x00cd5560
 #include <stdlib.h>
 namespace f3m_00cd5560 {
 struct Setting;
@@ -1794,7 +1793,7 @@ void __cdecl FUN_00cd5560()
 }
 }
 
-// @f3 0x00cc8240 (community match, verified in this file)
+// @f3 0x00cc8240
 #include <stdlib.h>
 namespace f3m_00cc8240 {
 struct Setting;
@@ -1818,7 +1817,7 @@ void __cdecl FUN_00cc8240()
 }
 }
 
-// @f3 0x00cd4f00 (community match, verified in this file)
+// @f3 0x00cd4f00
 #include <stdlib.h>
 namespace f3m_00cd4f00 {
 struct Setting;
@@ -1842,7 +1841,7 @@ void __cdecl FUN_00cd4f00()
 }
 }
 
-// @f3 0x00ccc8c0 (community match, verified in this file)
+// @f3 0x00ccc8c0
 #include <stdlib.h>
 namespace f3m_00ccc8c0 {
 struct Setting;
@@ -1866,7 +1865,7 @@ void __cdecl FUN_00ccc8c0()
 }
 }
 
-// @f3 0x00cc7460 (community match, verified in this file)
+// @f3 0x00cc7460
 #include <stdlib.h>
 namespace f3m_00cc7460 {
 struct Setting;
@@ -1890,7 +1889,7 @@ void __cdecl FUN_00cc7460()
 }
 }
 
-// @f3 0x00cc5de0 (community match, verified in this file)
+// @f3 0x00cc5de0
 #include <stdlib.h>
 namespace f3m_00cc5de0 {
 struct Setting;
@@ -1914,7 +1913,7 @@ void __cdecl FUN_00cc5de0()
 }
 }
 
-// @f3 0x00cd6d40 (community match, verified in this file)
+// @f3 0x00cd6d40
 #include <stdlib.h>
 namespace f3m_00cd6d40 {
 struct Setting;
@@ -1938,7 +1937,7 @@ void __cdecl FUN_00cd6d40()
 }
 }
 
-// @f3 0x00cc46a0 (community match, verified in this file)
+// @f3 0x00cc46a0
 #include <stdlib.h>
 namespace f3m_00cc46a0 {
 struct Setting;
@@ -1962,7 +1961,7 @@ void __cdecl FUN_00cc46a0()
     atexit(f3m_00cc46a0::FUN_00d90d70);
 }
 
-// @f3 0x00cc79a0 (community match, verified in this file)
+// @f3 0x00cc79a0
 #include <stdlib.h>
 namespace f3m_00cc79a0 {
 struct Setting;
@@ -1986,7 +1985,7 @@ void __cdecl FUN_00cc79a0()
     atexit(f3m_00cc79a0::FUN_00d915f0);
 }
 
-// @f3 0x00cd3340 (community match, verified in this file)
+// @f3 0x00cd3340
 #include <stdlib.h>
 namespace f3m_00cd3340 {
 struct Setting;
@@ -2010,7 +2009,7 @@ void __cdecl FUN_00cd3340()
 }
 }
 
-// @f3 0x00cd7940 (community match, verified in this file)
+// @f3 0x00cd7940
 #include <stdlib.h>
 namespace f3m_00cd7940 {
 struct Setting;
@@ -2034,7 +2033,7 @@ void __cdecl FUN_00cd7940()
 }
 }
 
-// @f3 0x00cc9680 (community match, verified in this file)
+// @f3 0x00cc9680
 #include <stdlib.h>
 namespace f3m_00cc9680 {
 struct Setting;
@@ -2058,7 +2057,7 @@ void __cdecl FUN_00cc9680()
 }
 }
 
-// @f3 0x00cd9440 (community match, verified in this file)
+// @f3 0x00cd9440
 #include <stdlib.h>
 struct RegistrySetting;
 struct Manager { virtual void v00(); virtual void Register(RegistrySetting* setting); };
@@ -2080,7 +2079,7 @@ void __cdecl FUN_00cd9440()
     atexit(FUN_00d94490);
 }
 
-// @f3 0x00cd3ac0 (community match, verified in this file)
+// @f3 0x00cd3ac0
 #include <stdlib.h>
 namespace f3m_00cd3ac0 {
 struct Setting;
@@ -2104,7 +2103,7 @@ void __cdecl FUN_00cd3ac0()
     atexit(f3m_00cd3ac0::FUN_00d93610);
 }
 
-// @f3 0x00ccaca0 (community match, verified in this file)
+// @f3 0x00ccaca0
 #include <stdlib.h>
 namespace f3m_00ccaca0 {
 struct Setting;
@@ -2128,7 +2127,7 @@ void __cdecl FUN_00ccaca0()
 }
 }
 
-// @f3 0x00cc33e0 (community match, verified in this file)
+// @f3 0x00cc33e0
 #include <stdlib.h>
 namespace f3m_00cc33e0 {
 struct Setting;
@@ -2152,7 +2151,7 @@ void __cdecl FUN_00cc33e0()
 }
 }
 
-// @f3 0x00cdefd0 (community match, verified in this file)
+// @f3 0x00cdefd0
 #include <stdlib.h>
 namespace f3m_00cdefd0 {
 struct Setting;
@@ -2176,7 +2175,7 @@ void __cdecl FUN_00cdefd0()
 }
 }
 
-// @f3 0x00cccaa0 (community match, verified in this file)
+// @f3 0x00cccaa0
 #include <stdlib.h>
 namespace f3m_00cccaa0 {
 struct Setting;
@@ -2200,7 +2199,7 @@ void __cdecl FUN_00cccaa0()
     atexit(f3m_00cccaa0::FUN_00d92360);
 }
 
-// @f3 0x00cca4c0 (community match, verified in this file)
+// @f3 0x00cca4c0
 #include <stdlib.h>
 namespace f3m_00cca4c0 {
 struct Setting;
@@ -2224,7 +2223,7 @@ void __cdecl FUN_00cca4c0()
 }
 }
 
-// @f3 0x00cc37a0 (community match, verified in this file)
+// @f3 0x00cc37a0
 #include <stdlib.h>
 namespace f3m_00cc37a0 {
 struct Setting;
@@ -2248,7 +2247,7 @@ void __cdecl FUN_00cc37a0()
 }
 }
 
-// @f3 0x00cc5cc0 (community match, verified in this file)
+// @f3 0x00cc5cc0
 #include <stdlib.h>
 namespace f3m_00cc5cc0 {
 struct Setting;
@@ -2272,7 +2271,7 @@ void __cdecl FUN_00cc5cc0()
 }
 }
 
-// @f3 0x00cc1760 (community match, verified in this file)
+// @f3 0x00cc1760
 #include <stdlib.h>
 namespace f3m_00cc1760 {
 struct Setting;
@@ -2296,7 +2295,7 @@ void __cdecl FUN_00cc1760()
 }
 }
 
-// @f3 0x00cdeaf0 (community match, verified in this file)
+// @f3 0x00cdeaf0
 #include <stdlib.h>
 namespace f3m_00cdeaf0 {
 struct Setting;
@@ -2320,7 +2319,7 @@ void __cdecl FUN_00cdeaf0()
 }
 }
 
-// @f3 0x00cdfd70 (community match, verified in this file)
+// @f3 0x00cdfd70
 #include <stdlib.h>
 namespace f3m_00cdfd70 {
 struct Setting;
@@ -2344,7 +2343,7 @@ void __cdecl FUN_00cdfd70()
 }
 }
 
-// @f3 0x00cc9800 (community match, verified in this file)
+// @f3 0x00cc9800
 #include <stdlib.h>
 namespace f3m_00cc9800 {
 struct Setting;
@@ -2368,7 +2367,7 @@ void __cdecl FUN_00cc9800()
 }
 }
 
-// @f3 0x00cc9740 (community match, verified in this file)
+// @f3 0x00cc9740
 #include <stdlib.h>
 namespace f3m_00cc9740 {
 struct Setting;
@@ -2392,7 +2391,7 @@ void __cdecl FUN_00cc9740()
 }
 }
 
-// @f3 0x00cc8060 (community match, verified in this file)
+// @f3 0x00cc8060
 #include <stdlib.h>
 namespace f3m_00cc8060 {
 struct Setting;
@@ -2416,7 +2415,7 @@ void __cdecl FUN_00cc8060()
 }
 }
 
-// @f3 0x00cc5960 (community match, verified in this file)
+// @f3 0x00cc5960
 #include <stdlib.h>
 namespace f3m_00cc5960 {
 struct Setting;
@@ -2440,7 +2439,7 @@ void __cdecl FUN_00cc5960()
     atexit(f3m_00cc5960::FUN_00d91090);
 }
 
-// @f3 0x00ccbfc0 (community match, verified in this file)
+// @f3 0x00ccbfc0
 #include <stdlib.h>
 namespace f3m_00ccbfc0 {
 struct Setting;
@@ -2464,7 +2463,7 @@ void __cdecl FUN_00ccbfc0()
 }
 }
 
-// @f3 0x00cd77c0 (community match, verified in this file)
+// @f3 0x00cd77c0
 #include <stdlib.h>
 namespace f3m_00cd77c0 {
 struct Setting;
@@ -2488,7 +2487,7 @@ void __cdecl FUN_00cd77c0()
 }
 }
 
-// @f3 0x00ccbea0 (community match, verified in this file)
+// @f3 0x00ccbea0
 #include <stdlib.h>
 namespace f3m_00ccbea0 {
 struct Setting;
@@ -2512,7 +2511,7 @@ void __cdecl FUN_00ccbea0()
 }
 }
 
-// @f3 0x00cc6f80 (community match, verified in this file)
+// @f3 0x00cc6f80
 #include <stdlib.h>
 namespace f3m_00cc6f80 {
 struct Setting;
@@ -2536,7 +2535,7 @@ void __cdecl FUN_00cc6f80()
 }
 }
 
-// @f3 0x00ccfa40 (community match, verified in this file)
+// @f3 0x00ccfa40
 #include <stdlib.h>
 namespace f3m_00ccfa40 {
 struct Setting;
@@ -2560,7 +2559,7 @@ void __cdecl FUN_00ccfa40()
 }
 }
 
-// @f3 0x00cc4040 (community match, verified in this file)
+// @f3 0x00cc4040
 #include <stdlib.h>
 namespace f3m_00cc4040 {
 struct Setting;
@@ -2584,7 +2583,7 @@ void __cdecl FUN_00cc4040()
 }
 }
 
-// @f3 0x00cc5f60 (community match, verified in this file)
+// @f3 0x00cc5f60
 #include <stdlib.h>
 namespace f3m_00cc5f60 {
 struct Setting;
@@ -2608,7 +2607,7 @@ void __cdecl FUN_00cc5f60()
 }
 }
 
-// @f3 0x00cc0920 (community match, verified in this file)
+// @f3 0x00cc0920
 #include <stdlib.h>
 namespace f3m_00cc0920 {
 struct Setting;
@@ -2632,7 +2631,7 @@ void __cdecl FUN_00cc0920()
 }
 }
 
-// @f3 0x00ccc980 (community match, verified in this file)
+// @f3 0x00ccc980
 #include <stdlib.h>
 namespace f3m_00ccc980 {
 struct Setting;
@@ -2656,7 +2655,7 @@ void __cdecl FUN_00ccc980()
 }
 }
 
-// @f3 0x00cc8f60 (community match, verified in this file)
+// @f3 0x00cc8f60
 #include <stdlib.h>
 namespace f3m_00cc8f60 {
 struct Setting;
@@ -2680,7 +2679,7 @@ void __cdecl FUN_00cc8f60()
 }
 }
 
-// @f3 0x00ccd160 (community match, verified in this file)
+// @f3 0x00ccd160
 #include <stdlib.h>
 namespace f3m_00ccd160 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
@@ -2702,7 +2701,7 @@ void __cdecl FUN_00ccd160()
     atexit(f3m_00ccd160::FUN_00d92480);
 }
 
-// @f3 0x00cc1a00 (community match, verified in this file)
+// @f3 0x00cc1a00
 #include <stdlib.h>
 namespace f3m_00cc1a00 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
@@ -2724,7 +2723,7 @@ void __cdecl FUN_00cc1a00()
     atexit(f3m_00cc1a00::FUN_00d904a0);
 }
 
-// @f3 0x00cc1400 (community match, verified in this file)
+// @f3 0x00cc1400
 #include <stdlib.h>
 namespace f3m_00cc1400 {
 struct Setting;
@@ -2748,7 +2747,7 @@ void __cdecl FUN_00cc1400()
 }
 }
 
-// @f3 0x00cd8d20 (community match, verified in this file)
+// @f3 0x00cd8d20
 #include <stdlib.h>
 namespace f3m_00cd8d20 {
 struct Setting;
@@ -2772,7 +2771,7 @@ void __cdecl FUN_00cd8d20()
 }
 }
 
-// @f3 0x00cd2c20 (community match, verified in this file)
+// @f3 0x00cd2c20
 #include <stdlib.h>
 namespace f3m_00cd2c20 {
 struct Setting;
@@ -2796,7 +2795,7 @@ void __cdecl FUN_00cd2c20()
 }
 }
 
-// @f3 0x00cd7ca0 (community match, verified in this file)
+// @f3 0x00cd7ca0
 #include <stdlib.h>
 namespace f3m_00cd7ca0 {
 struct Setting;
@@ -2820,7 +2819,7 @@ void __cdecl FUN_00cd7ca0()
 }
 }
 
-// @f3 0x00cc2b40 (community match, verified in this file)
+// @f3 0x00cc2b40
 #include <stdlib.h>
 namespace f3m_00cc2b40 {
 struct Setting;
@@ -2844,7 +2843,7 @@ void __cdecl FUN_00cc2b40()
 }
 }
 
-// @f3 0x00cc34a0 (community match, verified in this file)
+// @f3 0x00cc34a0
 #include <stdlib.h>
 namespace f3m_00cc34a0 {
 struct Setting;
@@ -2868,7 +2867,7 @@ void __cdecl FUN_00cc34a0()
 }
 }
 
-// @f3 0x00cd2b60 (community match, verified in this file)
+// @f3 0x00cd2b60
 #include <stdlib.h>
 namespace f3m_00cd2b60 {
 struct Setting;
@@ -2892,7 +2891,7 @@ void __cdecl FUN_00cd2b60()
 }
 }
 
-// @f3 0x00cd60e0 (community match, verified in this file)
+// @f3 0x00cd60e0
 #include <stdlib.h>
 namespace f3m_00cd60e0 {
 struct Setting;
@@ -2916,7 +2915,7 @@ void __cdecl FUN_00cd60e0()
 }
 }
 
-// @f3 0x00cd3040 (community match, verified in this file)
+// @f3 0x00cd3040
 #include <stdlib.h>
 namespace f3m_00cd3040 {
 struct Setting;
@@ -2940,7 +2939,7 @@ void __cdecl FUN_00cd3040()
 }
 }
 
-// @f3 0x00cc8d20 (community match, verified in this file)
+// @f3 0x00cc8d20
 #include <stdlib.h>
 namespace f3m_00cc8d20 {
 struct Setting;
@@ -2964,7 +2963,7 @@ void __cdecl FUN_00cc8d20()
 }
 }
 
-// @f3 0x00cd7760 (community match, verified in this file)
+// @f3 0x00cd7760
 #include <stdlib.h>
 namespace f3m_00cd7760 {
 struct Setting;
@@ -2988,7 +2987,7 @@ void __cdecl FUN_00cd7760()
 }
 }
 
-// @f3 0x00cd1360 (community match, verified in this file)
+// @f3 0x00cd1360
 #include <stdlib.h>
 namespace f3m_00cd1360 {
 struct Setting;
@@ -3012,7 +3011,7 @@ void __cdecl FUN_00cd1360()
 }
 }
 
-// @f3 0x00cd6c20 (community match, verified in this file)
+// @f3 0x00cd6c20
 #include <stdlib.h>
 namespace f3m_00cd6c20 {
 struct Setting;
@@ -3036,7 +3035,7 @@ void __cdecl FUN_00cd6c20()
 }
 }
 
-// @f3 0x00cd0b80 (community match, verified in this file)
+// @f3 0x00cd0b80
 #include <stdlib.h>
 namespace f3m_00cd0b80 {
 struct Setting;
@@ -3060,7 +3059,7 @@ void __cdecl FUN_00cd0b80()
 }
 }
 
-// @f3 0x00cc6aa0 (community match, verified in this file)
+// @f3 0x00cc6aa0
 #include <stdlib.h>
 namespace f3m_00cc6aa0 {
 struct Setting;
@@ -3084,7 +3083,7 @@ void __cdecl FUN_00cc6aa0()
 }
 }
 
-// @f3 0x00ccde20 (community match, verified in this file)
+// @f3 0x00ccde20
 #include <stdlib.h>
 namespace f3m_00ccde20 {
 struct Setting;
@@ -3108,7 +3107,7 @@ void __cdecl FUN_00ccde20()
 }
 }
 
-// @f3 0x00cd8780 (community match, verified in this file)
+// @f3 0x00cd8780
 #include <stdlib.h>
 namespace f3m_00cd8780 {
 struct Setting;
@@ -3132,7 +3131,7 @@ void __cdecl FUN_00cd8780()
 }
 }
 
-// @f3 0x00cd0dc0 (community match, verified in this file)
+// @f3 0x00cd0dc0
 #include <stdlib.h>
 namespace f3m_00cd0dc0 {
 struct Setting;
@@ -3156,7 +3155,7 @@ void __cdecl FUN_00cd0dc0()
 }
 }
 
-// @f3 0x00cd9380 (community match, verified in this file)
+// @f3 0x00cd9380
 #include <stdlib.h>
 namespace f3m_00cd9380 {
 struct Setting;
@@ -3180,7 +3179,7 @@ void __cdecl FUN_00cd9380()
 }
 }
 
-// @f3 0x00cc5e40 (community match, verified in this file)
+// @f3 0x00cc5e40
 #include <stdlib.h>
 namespace f3m_00cc5e40 {
 struct Setting;
@@ -3204,7 +3203,7 @@ void __cdecl FUN_00cc5e40()
 }
 }
 
-// @f3 0x00cd05e0 (community match, verified in this file)
+// @f3 0x00cd05e0
 #include <stdlib.h>
 namespace f3m_00cd05e0 {
 struct Setting;
@@ -3228,7 +3227,7 @@ void __cdecl FUN_00cd05e0()
 }
 }
 
-// @f3 0x00cd5380 (community match, verified in this file)
+// @f3 0x00cd5380
 #include <stdlib.h>
 namespace f3m_00cd5380 {
 struct Setting;
@@ -3252,7 +3251,7 @@ void __cdecl FUN_00cd5380()
 }
 }
 
-// @f3 0x00cc09e0 (community match, verified in this file)
+// @f3 0x00cc09e0
 #include <stdlib.h>
 namespace f3m_00cc09e0 {
 struct Setting;
@@ -3276,7 +3275,7 @@ void __cdecl FUN_00cc09e0()
 }
 }
 
-// @f3 0x00cc3ce0 (community match, verified in this file)
+// @f3 0x00cc3ce0
 #include <stdlib.h>
 namespace f3m_00cc3ce0 {
 struct Setting;
@@ -3300,7 +3299,7 @@ void __cdecl FUN_00cc3ce0()
 }
 }
 
-// @f3 0x00cd93e0 (community match, verified in this file)
+// @f3 0x00cd93e0
 #include <stdlib.h>
 namespace f3m_00cd93e0 {
 struct Setting;
@@ -3324,7 +3323,7 @@ void __cdecl FUN_00cd93e0()
 }
 }
 
-// @f3 0x00cc60e0 (community match, verified in this file)
+// @f3 0x00cc60e0
 #include <stdlib.h>
 namespace f3m_00cc60e0 {
 struct Setting;
@@ -3348,7 +3347,7 @@ void __cdecl FUN_00cc60e0()
 }
 }
 
-// @f3 0x00cc2c00 (community match, verified in this file)
+// @f3 0x00cc2c00
 #include <stdlib.h>
 namespace f3m_00cc2c00 {
 struct Setting;
@@ -3372,7 +3371,7 @@ void __cdecl FUN_00cc2c00()
 }
 }
 
-// @f3 0x00cd4600 (community match, verified in this file)
+// @f3 0x00cd4600
 #include <stdlib.h>
 namespace f3m_00cd4600 {
 struct Setting;
@@ -3396,7 +3395,7 @@ void __cdecl FUN_00cd4600()
 }
 }
 
-// @f3 0x00ccc140 (community match, verified in this file)
+// @f3 0x00ccc140
 #include <stdlib.h>
 namespace f3m_00ccc140 {
 struct Setting;
@@ -3420,7 +3419,7 @@ void __cdecl FUN_00ccc140()
 }
 }
 
-// @f3 0x00cc9140 (community match, verified in this file)
+// @f3 0x00cc9140
 #include <stdlib.h>
 namespace f3m_00cc9140 {
 struct Setting;
@@ -3444,7 +3443,7 @@ void __cdecl FUN_00cc9140()
 }
 }
 
-// @f3 0x00cccbc0 (community match, verified in this file)
+// @f3 0x00cccbc0
 #include <stdlib.h>
 namespace f3m_00cccbc0 {
 struct Setting;
@@ -3468,7 +3467,7 @@ void __cdecl FUN_00cccbc0()
 }
 }
 
-// @f3 0x00cc4280 (community match, verified in this file)
+// @f3 0x00cc4280
 #include <stdlib.h>
 namespace f3m_00cc4280 {
 struct Setting;
@@ -3492,7 +3491,7 @@ void __cdecl FUN_00cc4280()
 }
 }
 
-// @f3 0x00cd8c00 (community match, verified in this file)
+// @f3 0x00cd8c00
 #include <stdlib.h>
 namespace f3m_00cd8c00 {
 struct Setting;
@@ -3516,7 +3515,7 @@ void __cdecl FUN_00cd8c00()
 }
 }
 
-// @f3 0x00cc3aa0 (community match, verified in this file)
+// @f3 0x00cc3aa0
 #include <stdlib.h>
 namespace f3m_00cc3aa0 {
 struct Setting;
@@ -3540,7 +3539,7 @@ void __cdecl FUN_00cc3aa0()
 }
 }
 
-// @f3 0x00cc4520 (community match, verified in this file)
+// @f3 0x00cc4520
 #include <stdlib.h>
 namespace f3m_00cc4520 {
 struct Setting;
@@ -3564,7 +3563,7 @@ void __cdecl FUN_00cc4520()
 }
 }
 
-// @f3 0x00cd5860 (community match, verified in this file)
+// @f3 0x00cd5860
 #include <stdlib.h>
 namespace f3m_00cd5860 {
 struct Setting;
@@ -3588,7 +3587,7 @@ void __cdecl FUN_00cd5860()
 }
 }
 
-// @f3 0x00cd70a0 (community match, verified in this file)
+// @f3 0x00cd70a0
 #include <stdlib.h>
 namespace f3m_00cd70a0 {
 struct Setting;
@@ -3612,7 +3611,7 @@ void __cdecl FUN_00cd70a0()
 }
 }
 
-// @f3 0x00cd5020 (community match, verified in this file)
+// @f3 0x00cd5020
 #include <stdlib.h>
 namespace f3m_00cd5020 {
 struct Setting;
@@ -3636,7 +3635,7 @@ void __cdecl FUN_00cd5020()
 }
 }
 
-// @f3 0x00cc4fa0 (community match, verified in this file)
+// @f3 0x00cc4fa0
 #include <stdlib.h>
 namespace f3m_00cc4fa0 {
 struct Setting;
@@ -3660,7 +3659,7 @@ void __cdecl FUN_00cc4fa0()
 }
 }
 
-// @f3 0x00cc91a0 (community match, verified in this file)
+// @f3 0x00cc91a0
 #include <stdlib.h>
 namespace f3m_00cc91a0 {
 struct Setting;
@@ -3684,7 +3683,7 @@ void __cdecl FUN_00cc91a0()
 }
 }
 
-// @f3 0x00cd44e0 (community match, verified in this file)
+// @f3 0x00cd44e0
 #include <stdlib.h>
 namespace f3m_00cd44e0 {
 struct Setting;
@@ -3708,7 +3707,7 @@ void __cdecl FUN_00cd44e0()
 }
 }
 
-// @f3 0x00cd1d80 (community match, verified in this file)
+// @f3 0x00cd1d80
 #include <stdlib.h>
 namespace f3m_00cd1d80 {
 struct Setting;
@@ -3732,7 +3731,7 @@ void __cdecl FUN_00cd1d80()
 }
 }
 
-// @f3 0x00cd1180 (community match, verified in this file)
+// @f3 0x00cd1180
 #include <stdlib.h>
 namespace f3m_00cd1180 {
 struct Setting;
@@ -3756,7 +3755,7 @@ void __cdecl FUN_00cd1180()
 }
 }
 
-// @f3 0x00cc94a0 (community match, verified in this file)
+// @f3 0x00cc94a0
 #include <stdlib.h>
 namespace f3m_00cc94a0 {
 struct Setting;
@@ -3780,7 +3779,7 @@ void __cdecl FUN_00cc94a0()
 }
 }
 
-// @f3 0x00ccf260 (community match, verified in this file)
+// @f3 0x00ccf260
 #include <stdlib.h>
 namespace f3m_00ccf260 {
 struct Setting;
@@ -3804,7 +3803,7 @@ void __cdecl FUN_00ccf260()
 }
 }
 
-// @f3 0x00cd0220 (community match, verified in this file)
+// @f3 0x00cd0220
 #include <stdlib.h>
 namespace f3m_00cd0220 {
 struct Setting;
@@ -3828,7 +3827,7 @@ void __cdecl FUN_00cd0220()
 }
 }
 
-// @f3 0x00cc4a60 (community match, verified in this file)
+// @f3 0x00cc4a60
 #include <stdlib.h>
 namespace f3m_00cc4a60 {
 struct Setting;
@@ -3852,7 +3851,7 @@ void __cdecl FUN_00cc4a60()
 }
 }
 
-// @f3 0x00cc2780 (community match, verified in this file)
+// @f3 0x00cc2780
 #include <stdlib.h>
 namespace f3m_00cc2780 {
 struct Setting;
@@ -3876,7 +3875,7 @@ void __cdecl FUN_00cc2780()
 }
 }
 
-// @f3 0x00cd7400 (community match, verified in this file)
+// @f3 0x00cd7400
 #include <stdlib.h>
 namespace f3m_00cd7400 {
 struct Setting;
@@ -3900,7 +3899,7 @@ void __cdecl FUN_00cd7400()
 }
 }
 
-// @f3 0x00ccdac0 (community match, verified in this file)
+// @f3 0x00ccdac0
 #include <stdlib.h>
 namespace f3m_00ccdac0 {
 struct Setting;
@@ -3924,7 +3923,7 @@ void __cdecl FUN_00ccdac0()
 }
 }
 
-// @f3 0x00cc06e0 (community match, verified in this file)
+// @f3 0x00cc06e0
 #include <stdlib.h>
 namespace f3m_00cc06e0 {
 struct Setting;
@@ -3948,7 +3947,7 @@ void __cdecl FUN_00cc06e0()
 }
 }
 
-// @f3 0x00cc8180 (community match, verified in this file)
+// @f3 0x00cc8180
 #include <stdlib.h>
 namespace f3m_00cc8180 {
 struct Setting;
@@ -3972,7 +3971,7 @@ void __cdecl FUN_00cc8180()
 }
 }
 
-// @f3 0x00cd29e0 (community match, verified in this file)
+// @f3 0x00cd29e0
 #include <stdlib.h>
 namespace f3m_00cd29e0 {
 struct Setting;
@@ -3996,7 +3995,7 @@ void __cdecl FUN_00cd29e0()
 }
 }
 
-// @f3 0x00cd3fa0 (community match, verified in this file)
+// @f3 0x00cd3fa0
 #include <stdlib.h>
 namespace f3m_00cd3fa0 {
 struct Setting;
@@ -4020,7 +4019,7 @@ void __cdecl FUN_00cd3fa0()
 }
 }
 
-// @f3 0x00cc7520 (community match, verified in this file)
+// @f3 0x00cc7520
 #include <stdlib.h>
 namespace f3m_00cc7520 {
 struct Setting;
@@ -4044,7 +4043,7 @@ void __cdecl FUN_00cc7520()
 }
 }
 
-// @f3 0x00cd08e0 (community match, verified in this file)
+// @f3 0x00cd08e0
 #include <stdlib.h>
 namespace f3m_00cd08e0 {
 struct Setting;
@@ -4068,7 +4067,7 @@ void __cdecl FUN_00cd08e0()
 }
 }
 
-// @f3 0x00cccce0 (community match, verified in this file)
+// @f3 0x00cccce0
 #include <stdlib.h>
 namespace f3m_00cccce0 {
 struct Setting;
@@ -4092,7 +4091,7 @@ void __cdecl FUN_00cccce0()
 }
 }
 
-// @f3 0x00cde730 (community match, verified in this file)
+// @f3 0x00cde730
 #include <stdlib.h>
 namespace f3m_00cde730 {
 struct Setting;
@@ -4116,7 +4115,7 @@ void __cdecl FUN_00cde730()
 }
 }
 
-// @f3 0x00cc3680 (community match, verified in this file)
+// @f3 0x00cc3680
 #include <stdlib.h>
 namespace f3m_00cc3680 {
 struct Setting;
@@ -4140,7 +4139,7 @@ void __cdecl FUN_00cc3680()
 }
 }
 
-// @f3 0x00ccb8a0 (community match, verified in this file)
+// @f3 0x00ccb8a0
 #include <stdlib.h>
 namespace f3m_00ccb8a0 {
 struct Setting;
@@ -4164,7 +4163,7 @@ void __cdecl FUN_00ccb8a0()
 }
 }
 
-// @f3 0x00cd4c60 (community match, verified in this file)
+// @f3 0x00cd4c60
 #include <stdlib.h>
 namespace f3m_00cd4c60 {
 struct Setting;
@@ -4188,7 +4187,7 @@ void __cdecl FUN_00cd4c60()
 }
 }
 
-// @f3 0x00cd6e60 (community match, verified in this file)
+// @f3 0x00cd6e60
 #include <stdlib.h>
 namespace f3m_00cd6e60 {
 struct Setting;
@@ -4212,7 +4211,7 @@ void __cdecl FUN_00cd6e60()
 }
 }
 
-// @f3 0x00cc48e0 (community match, verified in this file)
+// @f3 0x00cc48e0
 #include <stdlib.h>
 namespace f3m_00cc48e0 {
 struct Setting;
@@ -4236,7 +4235,7 @@ void __cdecl FUN_00cc48e0()
 }
 }
 
-// @f3 0x00cd6aa0 (community match, verified in this file)
+// @f3 0x00cd6aa0
 #include <stdlib.h>
 namespace f3m_00cd6aa0 {
 struct Setting;
@@ -4260,7 +4259,7 @@ void __cdecl FUN_00cd6aa0()
 }
 }
 
-// @f3 0x00cc1d00 (community match, verified in this file)
+// @f3 0x00cc1d00
 #include <stdlib.h>
 namespace f3m_00cc1d00 {
 struct Setting;
@@ -4284,7 +4283,7 @@ void __cdecl FUN_00cc1d00()
 }
 }
 
-// @f3 0x00cc68c0 (community match, verified in this file)
+// @f3 0x00cc68c0
 #include <stdlib.h>
 namespace f3m_00cc68c0 {
 struct Setting;
@@ -4308,7 +4307,7 @@ void __cdecl FUN_00cc68c0()
 }
 }
 
-// @f3 0x00cc4dc0 (community match, verified in this file)
+// @f3 0x00cc4dc0
 #include <stdlib.h>
 namespace f3m_00cc4dc0 {
 struct Setting;
@@ -4332,7 +4331,7 @@ void __cdecl FUN_00cc4dc0()
 }
 }
 
-// @f3 0x00cd3520 (community match, verified in this file)
+// @f3 0x00cd3520
 #include <stdlib.h>
 namespace f3m_00cd3520 {
 struct Setting;
@@ -4356,7 +4355,7 @@ void __cdecl FUN_00cd3520()
 }
 }
 
-// @f3 0x00cc3440 (community match, verified in this file)
+// @f3 0x00cc3440
 #include <stdlib.h>
 namespace f3m_00cc3440 {
 struct Setting;
@@ -4380,7 +4379,7 @@ void __cdecl FUN_00cc3440()
 }
 }
 
-// @f3 0x00ccb5a0 (community match, verified in this file)
+// @f3 0x00ccb5a0
 #include <stdlib.h>
 namespace f3m_00ccb5a0 {
 struct Setting;
@@ -4404,7 +4403,7 @@ void __cdecl FUN_00ccb5a0()
 }
 }
 
-// @f3 0x00cd4780 (community match, verified in this file)
+// @f3 0x00cd4780
 #include <stdlib.h>
 namespace f3m_00cd4780 {
 struct Setting;
@@ -4428,7 +4427,7 @@ void __cdecl FUN_00cd4780()
 }
 }
 
-// @f3 0x00cd7e80 (community match, verified in this file)
+// @f3 0x00cd7e80
 #include <stdlib.h>
 namespace f3m_00cd7e80 {
 struct Setting;
@@ -4452,7 +4451,7 @@ void __cdecl FUN_00cd7e80()
 }
 }
 
-// @f3 0x00cc0500 (community match, verified in this file)
+// @f3 0x00cc0500
 #include <stdlib.h>
 namespace f3m_00cc0500 {
 struct Setting;
@@ -4476,7 +4475,7 @@ void __cdecl FUN_00cc0500()
 }
 }
 
-// @f3 0x00ccd4c0 (community match, verified in this file)
+// @f3 0x00ccd4c0
 #include <stdlib.h>
 namespace f3m_00ccd4c0 {
 struct Setting;
@@ -4500,7 +4499,7 @@ void __cdecl FUN_00ccd4c0()
 }
 }
 
-// @f3 0x00cc44c0 (community match, verified in this file)
+// @f3 0x00cc44c0
 #include <stdlib.h>
 namespace f3m_00cc44c0 {
 struct Setting;
@@ -4524,7 +4523,7 @@ void __cdecl FUN_00cc44c0()
 }
 }
 
-// @f3 0x00cd4180 (community match, verified in this file)
+// @f3 0x00cd4180
 #include <stdlib.h>
 namespace f3m_00cd4180 {
 struct Setting;
@@ -4548,7 +4547,7 @@ void __cdecl FUN_00cd4180()
 }
 }
 
-// @f3 0x00cd5260 (community match, verified in this file)
+// @f3 0x00cd5260
 #include <stdlib.h>
 namespace f3m_00cd5260 {
 struct Setting;
@@ -4572,7 +4571,7 @@ void __cdecl FUN_00cd5260()
 }
 }
 
-// @f3 0x00cd5500 (community match, verified in this file)
+// @f3 0x00cd5500
 #include <stdlib.h>
 namespace f3m_00cd5500 {
 struct Setting;
@@ -4596,7 +4595,7 @@ void __cdecl FUN_00cd5500()
 }
 }
 
-// @f3 0x00cc7ee0 (community match, verified in this file)
+// @f3 0x00cc7ee0
 #include <stdlib.h>
 namespace f3m_00cc7ee0 {
 struct Setting;
@@ -4620,7 +4619,7 @@ void __cdecl FUN_00cc7ee0()
 }
 }
 
-// @f3 0x00cc7ca0 (community match, verified in this file)
+// @f3 0x00cc7ca0
 #include <stdlib.h>
 namespace f3m_00cc7ca0 {
 struct Setting;
@@ -4644,7 +4643,7 @@ void __cdecl FUN_00cc7ca0()
 }
 }
 
-// @f3 0x00cc7b80 (community match, verified in this file)
+// @f3 0x00cc7b80
 #include <stdlib.h>
 namespace f3m_00cc7b80 {
 struct Setting;
@@ -4668,7 +4667,7 @@ void __cdecl FUN_00cc7b80()
 }
 }
 
-// @f3 0x00cd2140 (community match, verified in this file)
+// @f3 0x00cd2140
 #include <stdlib.h>
 namespace f3m_00cd2140 {
 struct Setting;
@@ -4692,7 +4691,7 @@ void __cdecl FUN_00cd2140()
 }
 }
 
-// @f3 0x00cc71c0 (community match, verified in this file)
+// @f3 0x00cc71c0
 #include <stdlib.h>
 namespace f3m_00cc71c0 {
 struct Setting;
@@ -4716,7 +4715,7 @@ void __cdecl FUN_00cc71c0()
 }
 }
 
-// @f3 0x00cc0e60 (community match, verified in this file)
+// @f3 0x00cc0e60
 #include <stdlib.h>
 namespace f3m_00cc0e60 {
 struct Setting;
@@ -4740,7 +4739,7 @@ void __cdecl FUN_00cc0e60()
 }
 }
 
-// @f3 0x00cde910 (community match, verified in this file)
+// @f3 0x00cde910
 #include <stdlib.h>
 namespace f3m_00cde910 {
 struct Setting;
@@ -4764,7 +4763,7 @@ void __cdecl FUN_00cde910()
 }
 }
 
-// @f3 0x00cd6860 (community match, verified in this file)
+// @f3 0x00cd6860
 #include <stdlib.h>
 namespace f3m_00cd6860 {
 struct Setting;
@@ -4788,7 +4787,7 @@ void __cdecl FUN_00cd6860()
 }
 }
 
-// @f3 0x00ccbe40 (community match, verified in this file)
+// @f3 0x00ccbe40
 #include <stdlib.h>
 namespace f3m_00ccbe40 {
 struct Setting;
@@ -4812,7 +4811,7 @@ void __cdecl FUN_00ccbe40()
 }
 }
 
-// @f3 0x00cd66e0 (community match, verified in this file)
+// @f3 0x00cd66e0
 #include <stdlib.h>
 namespace f3m_00cd66e0 {
 struct Setting;
@@ -4836,7 +4835,7 @@ void __cdecl FUN_00cd66e0()
 }
 }
 
-// @f3 0x00cdebb0 (community match, verified in this file)
+// @f3 0x00cdebb0
 #include <stdlib.h>
 namespace f3m_00cdebb0 {
 struct Setting;
@@ -4860,7 +4859,7 @@ void __cdecl FUN_00cdebb0()
 }
 }
 
-// @f3 0x00ccb4e0 (community match, verified in this file)
+// @f3 0x00ccb4e0
 #include <stdlib.h>
 namespace f3m_00ccb4e0 {
 struct Setting;
@@ -4884,7 +4883,7 @@ void __cdecl FUN_00ccb4e0()
 }
 }
 
-// @f3 0x00cc9920 (community match, verified in this file)
+// @f3 0x00cc9920
 #include <stdlib.h>
 namespace f3m_00cc9920 {
 struct Setting;
@@ -4908,7 +4907,7 @@ void __cdecl FUN_00cc9920()
 }
 }
 
-// @f3 0x00cc2120 (community match, verified in this file)
+// @f3 0x00cc2120
 #include <stdlib.h>
 namespace f3m_00cc2120 {
 struct Setting;
@@ -4932,7 +4931,7 @@ void __cdecl FUN_00cc2120()
 }
 }
 
-// @f3 0x00ccaac0 (community match, verified in this file)
+// @f3 0x00ccaac0
 #include <stdlib.h>
 namespace f3m_00ccaac0 {
 struct Setting;
@@ -4956,7 +4955,7 @@ void __cdecl FUN_00ccaac0()
 }
 }
 
-// @f3 0x00cc9560 (community match, verified in this file)
+// @f3 0x00cc9560
 #include <stdlib.h>
 namespace f3m_00cc9560 {
 struct Setting;
@@ -4980,7 +4979,7 @@ void __cdecl FUN_00cc9560()
 }
 }
 
-// @f3 0x00ccf080 (community match, verified in this file)
+// @f3 0x00ccf080
 #include <stdlib.h>
 namespace f3m_00ccf080 {
 struct Setting;
@@ -5004,7 +5003,7 @@ void __cdecl FUN_00ccf080()
 }
 }
 
-// @f3 0x00cccb60 (community match, verified in this file)
+// @f3 0x00cccb60
 #include <stdlib.h>
 namespace f3m_00cccb60 {
 struct Setting;
@@ -5028,7 +5027,7 @@ void __cdecl FUN_00cccb60()
 }
 }
 
-// @f3 0x00cc3ec0 (community match, verified in this file)
+// @f3 0x00cc3ec0
 #include <stdlib.h>
 namespace f3m_00cc3ec0 {
 struct Setting;
@@ -5052,7 +5051,7 @@ void __cdecl FUN_00cc3ec0()
 }
 }
 
-// @f3 0x00cc6ec0 (community match, verified in this file)
+// @f3 0x00cc6ec0
 #include <stdlib.h>
 namespace f3m_00cc6ec0 {
 struct Setting;
@@ -5076,7 +5075,7 @@ void __cdecl FUN_00cc6ec0()
 }
 }
 
-// @f3 0x00cc66e0 (community match, verified in this file)
+// @f3 0x00cc66e0
 #include <stdlib.h>
 namespace f3m_00cc66e0 {
 struct Setting;
@@ -5100,7 +5099,7 @@ void __cdecl FUN_00cc66e0()
 }
 }
 
-// @f3 0x00cc3c80 (community match, verified in this file)
+// @f3 0x00cc3c80
 #include <stdlib.h>
 namespace f3m_00cc3c80 {
 struct Setting;
@@ -5124,7 +5123,7 @@ void __cdecl FUN_00cc3c80()
 }
 }
 
-// @f3 0x00ccbf00 (community match, verified in this file)
+// @f3 0x00ccbf00
 #include <stdlib.h>
 namespace f3m_00ccbf00 {
 struct Setting;
@@ -5148,7 +5147,7 @@ void __cdecl FUN_00ccbf00()
 }
 }
 
-// @f3 0x00cc1700 (community match, verified in this file)
+// @f3 0x00cc1700
 #include <stdlib.h>
 namespace f3m_00cc1700 {
 struct Setting;
@@ -5172,7 +5171,7 @@ void __cdecl FUN_00cc1700()
 }
 }
 
-// @f3 0x00cd88a0 (community match, verified in this file)
+// @f3 0x00cd88a0
 #include <stdlib.h>
 namespace f3m_00cd88a0 {
 struct Setting;
@@ -5196,7 +5195,7 @@ void __cdecl FUN_00cd88a0()
 }
 }
 
-// @f3 0x00cd7b20 (community match, verified in this file)
+// @f3 0x00cd7b20
 #include <stdlib.h>
 namespace f3m_00cd7b20 {
 struct Setting;
@@ -5220,7 +5219,7 @@ void __cdecl FUN_00cd7b20()
 }
 }
 
-// @f3 0x00cc7160 (community match, verified in this file)
+// @f3 0x00cc7160
 #include <stdlib.h>
 namespace f3m_00cc7160 {
 struct Setting;
@@ -5244,7 +5243,7 @@ void __cdecl FUN_00cc7160()
 }
 }
 
-// @f3 0x00ccb180 (community match, verified in this file)
+// @f3 0x00ccb180
 #include <stdlib.h>
 namespace f3m_00ccb180 {
 struct Setting;
@@ -5268,7 +5267,7 @@ void __cdecl FUN_00ccb180()
 }
 }
 
-// @f3 0x00cd78e0 (community match, verified in this file)
+// @f3 0x00cd78e0
 #include <stdlib.h>
 namespace f3m_00cd78e0 {
 struct Setting;
@@ -5292,7 +5291,7 @@ void __cdecl FUN_00cd78e0()
 }
 }
 
-// @f3 0x00ccea20 (community match, verified in this file)
+// @f3 0x00ccea20
 #include <stdlib.h>
 namespace f3m_00ccea20 {
 struct Setting;
@@ -5316,7 +5315,7 @@ void __cdecl FUN_00ccea20()
 }
 }
 
-// @f3 0x00cc8c60 (community match, verified in this file)
+// @f3 0x00cc8c60
 #include <stdlib.h>
 namespace f3m_00cc8c60 {
 struct Setting;
@@ -5340,7 +5339,7 @@ void __cdecl FUN_00cc8c60()
 }
 }
 
-// @f3 0x00cd5dc0 (community match, verified in this file)
+// @f3 0x00cd5dc0
 #include <stdlib.h>
 namespace f3m_00cd5dc0 {
 struct Setting
@@ -5360,7 +5359,7 @@ void __cdecl FUN_00cd5dc0()
     atexit(f3m_00cd5dc0::FUN_00d90be0);
 }
 
-// @f3 0x00cd65c0 (community match, verified in this file)
+// @f3 0x00cd65c0
 #include <stdlib.h>
 namespace f3m_00cd65c0 {
 struct Setting;
@@ -5384,7 +5383,7 @@ void __cdecl FUN_00cd65c0()
 }
 }
 
-// @f3 0x00cc6380 (community match, verified in this file)
+// @f3 0x00cc6380
 #include <stdlib.h>
 namespace f3m_00cc6380 {
 struct Setting;
@@ -5408,7 +5407,7 @@ void __cdecl FUN_00cc6380()
 }
 }
 
-// @f3 0x00cd2a40 (community match, verified in this file)
+// @f3 0x00cd2a40
 #include <stdlib.h>
 namespace f3m_00cd2a40 {
 struct Setting;
@@ -5432,7 +5431,7 @@ void __cdecl FUN_00cd2a40()
 }
 }
 
-// @f3 0x00ccb600 (community match, verified in this file)
+// @f3 0x00ccb600
 #include <stdlib.h>
 namespace f3m_00ccb600 {
 struct Setting;
@@ -5456,7 +5455,7 @@ void __cdecl FUN_00ccb600()
 }
 }
 
-// @f3 0x00ccb240 (community match, verified in this file)
+// @f3 0x00ccb240
 #include <stdlib.h>
 namespace f3m_00ccb240 {
 struct Setting;
@@ -5480,7 +5479,7 @@ void __cdecl FUN_00ccb240()
 }
 }
 
-// @f3 0x00ccb6c0 (community match, verified in this file)
+// @f3 0x00ccb6c0
 #include <stdlib.h>
 namespace f3m_00ccb6c0 {
 struct Setting;
@@ -5504,7 +5503,7 @@ void __cdecl FUN_00ccb6c0()
 }
 }
 
-// @f3 0x00cce120 (community match, verified in this file)
+// @f3 0x00cce120
 #include <stdlib.h>
 namespace f3m_00cce120 {
 struct Setting;
@@ -5528,7 +5527,7 @@ void __cdecl FUN_00cce120()
 }
 }
 
-// @f3 0x00cc8a20 (community match, verified in this file)
+// @f3 0x00cc8a20
 #include <stdlib.h>
 namespace f3m_00cc8a20 {
 struct Setting;
@@ -5552,7 +5551,7 @@ void __cdecl FUN_00cc8a20()
 }
 }
 
-// @f3 0x00ccddc0 (community match, verified in this file)
+// @f3 0x00ccddc0
 #include <stdlib.h>
 namespace f3m_00ccddc0 {
 struct Setting;
@@ -5576,7 +5575,7 @@ void __cdecl FUN_00ccddc0()
 }
 }
 
-// @f3 0x00cdeb50 (community match, verified in this file)
+// @f3 0x00cdeb50
 #include <stdlib.h>
 namespace f3m_00cdeb50 {
 struct Setting;
@@ -5600,7 +5599,7 @@ void __cdecl FUN_00cdeb50()
 }
 }
 
-// @f3 0x00cce540 (community match, verified in this file)
+// @f3 0x00cce540
 #include <stdlib.h>
 namespace f3m_00cce540 {
 struct Setting;
@@ -5624,7 +5623,7 @@ void __cdecl FUN_00cce540()
 }
 }
 
-// @f3 0x00cc42e0 (community match, verified in this file)
+// @f3 0x00cc42e0
 #include <stdlib.h>
 namespace f3m_00cc42e0 {
 struct Setting;
@@ -5648,7 +5647,7 @@ void __cdecl FUN_00cc42e0()
 }
 }
 
-// @f3 0x00cc11c0 (community match, verified in this file)
+// @f3 0x00cc11c0
 #include <stdlib.h>
 namespace f3m_00cc11c0 {
 struct Setting;
@@ -5672,7 +5671,7 @@ void __cdecl FUN_00cc11c0()
 }
 }
 
-// @f3 0x00cd53e0 (community match, verified in this file)
+// @f3 0x00cd53e0
 #include <stdlib.h>
 namespace f3m_00cd53e0 {
 struct Setting;
@@ -5696,7 +5695,7 @@ void __cdecl FUN_00cd53e0()
 }
 }
 
-// @f3 0x00cd85a0 (community match, verified in this file)
+// @f3 0x00cd85a0
 #include <stdlib.h>
 namespace f3m_00cd85a0 {
 struct Setting;
@@ -5720,7 +5719,7 @@ void __cdecl FUN_00cd85a0()
 }
 }
 
-// @f3 0x00cd35e0 (community match, verified in this file)
+// @f3 0x00cd35e0
 #include <stdlib.h>
 namespace f3m_00cd35e0 {
 struct Setting;
@@ -5744,7 +5743,7 @@ void __cdecl FUN_00cd35e0()
 }
 }
 
-// @f3 0x00cc27e0 (community match, verified in this file)
+// @f3 0x00cc27e0
 #include <stdlib.h>
 namespace f3m_00cc27e0 {
 struct Setting;
@@ -5768,7 +5767,7 @@ void __cdecl FUN_00cc27e0()
 }
 }
 
-// @f3 0x00cc3200 (community match, verified in this file)
+// @f3 0x00cc3200
 #include <stdlib.h>
 namespace f3m_00cc3200 {
 struct Setting;
@@ -5792,7 +5791,7 @@ void __cdecl FUN_00cc3200()
 }
 }
 
-// @f3 0x00ccd280 (community match, verified in this file)
+// @f3 0x00ccd280
 #include <stdlib.h>
 namespace f3m_00ccd280 {
 struct Setting;
@@ -5816,7 +5815,7 @@ void __cdecl FUN_00ccd280()
 }
 }
 
-// @f3 0x00ccb660 (community match, verified in this file)
+// @f3 0x00ccb660
 #include <stdlib.h>
 namespace f3m_00ccb660 {
 struct Setting;
@@ -5840,7 +5839,7 @@ void __cdecl FUN_00ccb660()
 }
 }
 
-// @f3 0x00cde670 (community match, verified in this file)
+// @f3 0x00cde670
 #include <stdlib.h>
 namespace f3m_00cde670 {
 struct Setting;
@@ -5864,7 +5863,7 @@ void __cdecl FUN_00cde670()
 }
 }
 
-// @f3 0x00cd5320 (community match, verified in this file)
+// @f3 0x00cd5320
 #include <stdlib.h>
 namespace f3m_00cd5320 {
 struct Setting;
@@ -5888,7 +5887,7 @@ void __cdecl FUN_00cd5320()
 }
 }
 
-// @f3 0x00ccefc0 (community match, verified in this file)
+// @f3 0x00ccefc0
 #include <stdlib.h>
 namespace f3m_00ccefc0 {
 struct Setting;
@@ -5912,7 +5911,7 @@ void __cdecl FUN_00ccefc0()
 }
 }
 
-// @f3 0x00cdd9c0 (community match, verified in this file)
+// @f3 0x00cdd9c0
 #include <stdlib.h>
 namespace f3m_00cdd9c0 {
 struct Setting;
@@ -5936,7 +5935,7 @@ void __cdecl FUN_00cdd9c0()
 }
 }
 
-// @f3 0x00cd4a20 (community match, verified in this file)
+// @f3 0x00cd4a20
 #include <stdlib.h>
 namespace f3m_00cd4a20 {
 struct Setting;
@@ -5960,7 +5959,7 @@ void __cdecl FUN_00cd4a20()
 }
 }
 
-// @f3 0x00cd1c00 (community match, verified in this file)
+// @f3 0x00cd1c00
 #include <stdlib.h>
 namespace f3m_00cd1c00 {
 struct Setting;
@@ -5984,7 +5983,7 @@ void __cdecl FUN_00cd1c00()
 }
 }
 
-// @f3 0x00cd55c0 (community match, verified in this file)
+// @f3 0x00cd55c0
 #include <stdlib.h>
 namespace f3m_00cd55c0 {
 struct Setting;
@@ -6008,7 +6007,7 @@ void __cdecl FUN_00cd55c0()
 }
 }
 
-// @f3 0x00ccd3a0 (community match, verified in this file)
+// @f3 0x00ccd3a0
 #include <stdlib.h>
 namespace f3m_00ccd3a0 {
 struct Setting;
@@ -6032,7 +6031,7 @@ void __cdecl FUN_00ccd3a0()
 }
 }
 
-// @f3 0x00cc0a40 (community match, verified in this file)
+// @f3 0x00cc0a40
 #include <stdlib.h>
 namespace f3m_00cc0a40 {
 struct Setting;
@@ -6056,7 +6055,7 @@ void __cdecl FUN_00cc0a40()
 }
 }
 
-// @f3 0x00ccb480 (community match, verified in this file)
+// @f3 0x00ccb480
 #include <stdlib.h>
 namespace f3m_00ccb480 {
 struct Setting;
@@ -6080,7 +6079,7 @@ void __cdecl FUN_00ccb480()
 }
 }
 
-// @f3 0x00cc6c80 (community match, verified in this file)
+// @f3 0x00cc6c80
 #include <stdlib.h>
 namespace f3m_00cc6c80 {
 struct Setting;
@@ -6104,7 +6103,7 @@ void __cdecl FUN_00cc6c80()
 }
 }
 
-// @f3 0x00cc0f80 (community match, verified in this file)
+// @f3 0x00cc0f80
 #include <stdlib.h>
 namespace f3m_00cc0f80 {
 struct Setting;
@@ -6128,7 +6127,7 @@ void __cdecl FUN_00cc0f80()
 }
 }
 
-// @f3 0x00cd3820 (community match, verified in this file)
+// @f3 0x00cd3820
 #include <stdlib.h>
 namespace f3m_00cd3820 {
 struct Setting;
@@ -6152,7 +6151,7 @@ void __cdecl FUN_00cd3820()
 }
 }
 
-// @f3 0x00cc5c60 (community match, verified in this file)
+// @f3 0x00cc5c60
 #include <stdlib.h>
 namespace f3m_00cc5c60 {
 struct Setting;
@@ -6176,7 +6175,7 @@ void __cdecl FUN_00cc5c60()
 }
 }
 
-// @f3 0x00cd51a0 (community match, verified in this file)
+// @f3 0x00cd51a0
 #include <stdlib.h>
 namespace f3m_00cd51a0 {
 struct Setting;
@@ -6200,7 +6199,7 @@ void __cdecl FUN_00cd51a0()
 }
 }
 
-// @f3 0x00cd64a0 (community match, verified in this file)
+// @f3 0x00cd64a0
 #include <stdlib.h>
 namespace f3m_00cd64a0 {
 struct Setting;
@@ -6224,7 +6223,7 @@ void __cdecl FUN_00cd64a0()
 }
 }
 
-// @f3 0x00cd2ce0 (community match, verified in this file)
+// @f3 0x00cd2ce0
 #include <stdlib.h>
 namespace f3m_00cd2ce0 {
 struct Setting;
@@ -6248,7 +6247,7 @@ void __cdecl FUN_00cd2ce0()
 }
 }
 
-// @f3 0x00cd3d00 (community match, verified in this file)
+// @f3 0x00cd3d00
 #include <stdlib.h>
 namespace f3m_00cd3d00 {
 struct Setting;
@@ -6272,7 +6271,7 @@ void __cdecl FUN_00cd3d00()
 }
 }
 
-// @f3 0x00cc1520 (community match, verified in this file)
+// @f3 0x00cc1520
 #include <stdlib.h>
 namespace f3m_00cc1520 {
 struct Setting;
@@ -6296,7 +6295,7 @@ void __cdecl FUN_00cc1520()
 }
 }
 
-// @f3 0x00ccef60 (community match, verified in this file)
+// @f3 0x00ccef60
 #include <stdlib.h>
 namespace f3m_00ccef60 {
 struct Setting;
@@ -6320,7 +6319,7 @@ void __cdecl FUN_00ccef60()
 }
 }
 
-// @f3 0x00ccf380 (community match, verified in this file)
+// @f3 0x00ccf380
 #include <stdlib.h>
 namespace f3m_00ccf380 {
 struct Setting;
@@ -6344,7 +6343,7 @@ void __cdecl FUN_00ccf380()
 }
 }
 
-// @f3 0x00cc5060 (community match, verified in this file)
+// @f3 0x00cc5060
 #include <stdlib.h>
 namespace f3m_00cc5060 {
 struct Setting;
@@ -6368,7 +6367,7 @@ void __cdecl FUN_00cc5060()
 }
 }
 
-// @f3 0x00ccf980 (community match, verified in this file)
+// @f3 0x00ccf980
 #include <stdlib.h>
 namespace f3m_00ccf980 {
 struct Setting;
@@ -6392,7 +6391,7 @@ void __cdecl FUN_00ccf980()
 }
 }
 
-// @f3 0x00cce2a0 (community match, verified in this file)
+// @f3 0x00cce2a0
 #include <stdlib.h>
 namespace f3m_00cce2a0 {
 struct Setting;
@@ -6416,7 +6415,7 @@ void __cdecl FUN_00cce2a0()
 }
 }
 
-// @f3 0x00cc9bc0 (community match, verified in this file)
+// @f3 0x00cc9bc0
 #include <stdlib.h>
 namespace f3m_00cc9bc0 {
 struct Setting;
@@ -6440,7 +6439,7 @@ void __cdecl FUN_00cc9bc0()
 }
 }
 
-// @f3 0x00cc6320 (community match, verified in this file)
+// @f3 0x00cc6320
 #include <stdlib.h>
 namespace f3m_00cc6320 {
 struct Setting;
@@ -6464,7 +6463,7 @@ void __cdecl FUN_00cc6320()
 }
 }
 
-// @f3 0x00cd28c0 (community match, verified in this file)
+// @f3 0x00cd28c0
 #include <stdlib.h>
 namespace f3m_00cd28c0 {
 struct Setting;
@@ -6488,7 +6487,7 @@ void __cdecl FUN_00cd28c0()
 }
 }
 
-// @f3 0x00cc7700 (community match, verified in this file)
+// @f3 0x00cc7700
 #include <stdlib.h>
 namespace f3m_00cc7700 {
 struct Setting;
@@ -6512,7 +6511,7 @@ void __cdecl FUN_00cc7700()
 }
 }
 
-// @f3 0x00ccd760 (community match, verified in this file)
+// @f3 0x00ccd760
 #include <stdlib.h>
 namespace f3m_00ccd760 {
 struct Setting;
@@ -6536,7 +6535,7 @@ void __cdecl FUN_00ccd760()
 }
 }
 
-// @f3 0x00ccf860 (community match, verified in this file)
+// @f3 0x00ccf860
 #include <stdlib.h>
 namespace f3m_00ccf860 {
 struct Setting;
@@ -6560,7 +6559,7 @@ void __cdecl FUN_00ccf860()
 }
 }
 
-// @f3 0x00cc6da0 (community match, verified in this file)
+// @f3 0x00cc6da0
 #include <stdlib.h>
 namespace f3m_00cc6da0 {
 struct Setting;
@@ -6584,7 +6583,7 @@ void __cdecl FUN_00cc6da0()
 }
 }
 
-// @f3 0x00cc2de0 (community match, verified in this file)
+// @f3 0x00cc2de0
 #include <stdlib.h>
 namespace f3m_00cc2de0 {
 struct Setting;
@@ -6608,7 +6607,7 @@ void __cdecl FUN_00cc2de0()
 }
 }
 
-// @f3 0x00cd84e0 (community match, verified in this file)
+// @f3 0x00cd84e0
 #include <stdlib.h>
 namespace f3m_00cd84e0 {
 struct Setting;
@@ -6632,7 +6631,7 @@ void __cdecl FUN_00cd84e0()
 }
 }
 
-// @f3 0x00cd2080 (community match, verified in this file)
+// @f3 0x00cd2080
 #include <stdlib.h>
 namespace f3m_00cd2080 {
 struct Setting;
@@ -6656,7 +6655,7 @@ void __cdecl FUN_00cd2080()
 }
 }
 
-// @f3 0x00cc3620 (community match, verified in this file)
+// @f3 0x00cc3620
 #include <stdlib.h>
 namespace f3m_00cc3620 {
 struct Setting;
@@ -6680,7 +6679,7 @@ void __cdecl FUN_00cc3620()
 }
 }
 
-// @f3 0x00ccfe60 (community match, verified in this file)
+// @f3 0x00ccfe60
 #include <stdlib.h>
 namespace f3m_00ccfe60 {
 struct Setting;
@@ -6704,7 +6703,7 @@ void __cdecl FUN_00ccfe60()
 }
 }
 
-// @f3 0x00cd1a20 (community match, verified in this file)
+// @f3 0x00cd1a20
 #include <stdlib.h>
 namespace f3m_00cd1a20 {
 struct Setting;
@@ -6728,7 +6727,7 @@ void __cdecl FUN_00cd1a20()
 }
 }
 
-// @f3 0x00cca460 (community match, verified in this file)
+// @f3 0x00cca460
 #include <stdlib.h>
 namespace f3m_00cca460 {
 struct Setting;
@@ -6752,7 +6751,7 @@ void __cdecl FUN_00cca460()
 }
 }
 
-// @f3 0x00cc7400 (community match, verified in this file)
+// @f3 0x00cc7400
 #include <stdlib.h>
 namespace f3m_00cc7400 {
 struct Setting;
@@ -6776,7 +6775,7 @@ void __cdecl FUN_00cc7400()
 }
 }
 
-// @f3 0x00cd2380 (community match, verified in this file)
+// @f3 0x00cd2380
 #include <stdlib.h>
 namespace f3m_00cd2380 {
 struct Setting;
@@ -6800,7 +6799,7 @@ void __cdecl FUN_00cd2380()
 }
 }
 
-// @f3 0x00cc21e0 (community match, verified in this file)
+// @f3 0x00cc21e0
 #include <stdlib.h>
 namespace f3m_00cc21e0 {
 struct Setting;
@@ -6824,7 +6823,7 @@ void __cdecl FUN_00cc21e0()
 }
 }
 
-// @f3 0x00ccb960 (community match, verified in this file)
+// @f3 0x00ccb960
 #include <stdlib.h>
 namespace f3m_00ccb960 {
 struct Setting;
@@ -6848,7 +6847,7 @@ void __cdecl FUN_00ccb960()
 }
 }
 
-// @f3 0x00cd25c0 (community match, verified in this file)
+// @f3 0x00cd25c0
 #include <stdlib.h>
 namespace f3m_00cd25c0 {
 struct Setting;
@@ -6872,7 +6871,7 @@ void __cdecl FUN_00cd25c0()
 }
 }
 
-// @f3 0x00cc2720 (community match, verified in this file)
+// @f3 0x00cc2720
 #include <stdlib.h>
 namespace f3m_00cc2720 {
 struct Setting;
@@ -6896,7 +6895,7 @@ void __cdecl FUN_00cc2720()
 }
 }
 
-// @f3 0x00cd15a0 (community match, verified in this file)
+// @f3 0x00cd15a0
 #include <stdlib.h>
 namespace f3m_00cd15a0 {
 struct Setting;
@@ -6920,7 +6919,7 @@ void __cdecl FUN_00cd15a0()
 }
 }
 
-// @f3 0x00cd63e0 (community match, verified in this file)
+// @f3 0x00cd63e0
 #include <stdlib.h>
 namespace f3m_00cd63e0 {
 struct Setting;
@@ -6944,7 +6943,7 @@ void __cdecl FUN_00cd63e0()
 }
 }
 
-// @f3 0x00cddf00 (community match, verified in this file)
+// @f3 0x00cddf00
 #include <stdlib.h>
 namespace f3m_00cddf00 {
 struct Setting;
@@ -6968,7 +6967,7 @@ void __cdecl FUN_00cddf00()
 }
 }
 
-// @f3 0x00cd39a0 (community match, verified in this file)
+// @f3 0x00cd39a0
 #include <stdlib.h>
 namespace f3m_00cd39a0 {
 struct Setting;
@@ -6992,7 +6991,7 @@ void __cdecl FUN_00cd39a0()
 }
 }
 
-// @f3 0x00cd6140 (community match, verified in this file)
+// @f3 0x00cd6140
 #include <stdlib.h>
 namespace f3m_00cd6140 {
 struct Setting;
@@ -7016,7 +7015,7 @@ void __cdecl FUN_00cd6140()
 }
 }
 
-// @f3 0x00ccd9a0 (community match, verified in this file)
+// @f3 0x00ccd9a0
 #include <stdlib.h>
 namespace f3m_00ccd9a0 {
 struct Setting;
@@ -7040,7 +7039,7 @@ void __cdecl FUN_00ccd9a0()
 }
 }
 
-// @f3 0x00cc1ac0 (community match, verified in this file)
+// @f3 0x00cc1ac0
 #include <stdlib.h>
 namespace f3m_00cc1ac0 {
 struct Setting;
@@ -7064,7 +7063,7 @@ void __cdecl FUN_00cc1ac0()
 }
 }
 
-// @f3 0x00cd68c0 (community match, verified in this file)
+// @f3 0x00cd68c0
 #include <stdlib.h>
 namespace f3m_00cd68c0 {
 struct Setting;
@@ -7088,7 +7087,7 @@ void __cdecl FUN_00cd68c0()
 }
 }
 
-// @f3 0x00ccf560 (community match, verified in this file)
+// @f3 0x00ccf560
 #include <stdlib.h>
 namespace f3m_00ccf560 {
 struct Setting;
@@ -7112,7 +7111,7 @@ void __cdecl FUN_00ccf560()
 }
 }
 
-// @f3 0x00ccdb20 (community match, verified in this file)
+// @f3 0x00ccdb20
 #include <stdlib.h>
 namespace f3m_00ccdb20 {
 struct Setting;
@@ -7136,7 +7135,7 @@ void __cdecl FUN_00ccdb20()
 }
 }
 
-// @f3 0x00cca700 (community match, verified in this file)
+// @f3 0x00cca700
 #include <stdlib.h>
 namespace f3m_00cca700 {
 struct Setting;
@@ -7160,7 +7159,7 @@ void __cdecl FUN_00cca700()
 }
 }
 
-// @f3 0x00cd58c0 (community match, verified in this file)
+// @f3 0x00cd58c0
 #include <stdlib.h>
 namespace f3m_00cd58c0 {
 struct Setting;
@@ -7184,7 +7183,7 @@ void __cdecl FUN_00cd58c0()
 }
 }
 
-// @f3 0x00ccbd20 (community match, verified in this file)
+// @f3 0x00ccbd20
 #include <stdlib.h>
 namespace f3m_00ccbd20 {
 struct Setting;
@@ -7208,7 +7207,7 @@ void __cdecl FUN_00ccbd20()
 }
 }
 
-// @f3 0x00cc2360 (community match, verified in this file)
+// @f3 0x00cc2360
 #include <stdlib.h>
 namespace f3m_00cc2360 {
 struct Setting;
@@ -7232,7 +7231,7 @@ void __cdecl FUN_00cc2360()
 }
 }
 
-// @f3 0x00cd7100 (community match, verified in this file)
+// @f3 0x00cd7100
 #include <stdlib.h>
 namespace f3m_00cd7100 {
 struct Setting;
@@ -7256,7 +7255,7 @@ void __cdecl FUN_00cd7100()
 }
 }
 
-// @f3 0x00ccc3e0 (community match, verified in this file)
+// @f3 0x00ccc3e0
 #include <stdlib.h>
 namespace f3m_00ccc3e0 {
 struct Setting;
@@ -7280,7 +7279,7 @@ void __cdecl FUN_00ccc3e0()
 }
 }
 
-// @f3 0x00cc63e0 (community match, verified in this file)
+// @f3 0x00cc63e0
 #include <stdlib.h>
 namespace f3m_00cc63e0 {
 struct Setting;
@@ -7304,7 +7303,7 @@ void __cdecl FUN_00cc63e0()
 }
 }
 
-// @f3 0x00cc5360 (community match, verified in this file)
+// @f3 0x00cc5360
 #include <stdlib.h>
 namespace f3m_00cc5360 {
 struct Setting;
@@ -7328,7 +7327,7 @@ void __cdecl FUN_00cc5360()
 }
 }
 
-// @f3 0x00cd5e00 (community match, verified in this file)
+// @f3 0x00cd5e00
 #include <stdlib.h>
 namespace f3m_00cd5e00 {
 struct Setting
@@ -7348,7 +7347,7 @@ void __cdecl FUN_00cd5e00()
     atexit(f3m_00cd5e00::FUN_00d90c00);
 }
 
-// @f3 0x00cd42a0 (community match, verified in this file)
+// @f3 0x00cd42a0
 #include <stdlib.h>
 namespace f3m_00cd42a0 {
 struct Setting;
@@ -7372,7 +7371,7 @@ void __cdecl FUN_00cd42a0()
 }
 }
 
-// @f3 0x00ccb0c0 (community match, verified in this file)
+// @f3 0x00ccb0c0
 #include <stdlib.h>
 namespace f3m_00ccb0c0 {
 struct Setting;
@@ -7396,7 +7395,7 @@ void __cdecl FUN_00ccb0c0()
 }
 }
 
-// @f3 0x00cccf80 (community match, verified in this file)
+// @f3 0x00cccf80
 #include <stdlib.h>
 namespace f3m_00cccf80 {
 struct Setting;
@@ -7420,7 +7419,7 @@ void __cdecl FUN_00cccf80()
 }
 }
 
-// @f3 0x00cd5c00 (community match, verified in this file)
+// @f3 0x00cd5c00
 class C_010732cc
 {
 public:
@@ -7441,7 +7440,7 @@ void FUN_00cd5c00()
     FUN_00c00d1f(FUN_00d90b00);
 }
 
-// @f3 0x00cccc80 (community match, verified in this file)
+// @f3 0x00cccc80
 #include <stdlib.h>
 namespace f3m_00cccc80 {
 struct Setting;
@@ -7465,7 +7464,7 @@ void __cdecl FUN_00cccc80()
 }
 }
 
-// @f3 0x00cd2aa0 (community match, verified in this file)
+// @f3 0x00cd2aa0
 #include <stdlib.h>
 namespace f3m_00cd2aa0 {
 struct Setting;
@@ -7489,7 +7488,7 @@ void __cdecl FUN_00cd2aa0()
 }
 }
 
-// @f3 0x00cd8240 (community match, verified in this file)
+// @f3 0x00cd8240
 #include <stdlib.h>
 namespace f3m_00cd8240 {
 struct Setting;
@@ -7513,7 +7512,7 @@ void __cdecl FUN_00cd8240()
 }
 }
 
-// @f3 0x00cd61a0 (community match, verified in this file)
+// @f3 0x00cd61a0
 #include <stdlib.h>
 namespace f3m_00cd61a0 {
 struct Setting;
@@ -7537,7 +7536,7 @@ void __cdecl FUN_00cd61a0()
 }
 }
 
-// @f3 0x00cd03a0 (community match, verified in this file)
+// @f3 0x00cd03a0
 #include <stdlib.h>
 namespace f3m_00cd03a0 {
 struct Setting;
@@ -7561,7 +7560,7 @@ void __cdecl FUN_00cd03a0()
 }
 }
 
-// @f3 0x00cc9f80 (community match, verified in this file)
+// @f3 0x00cc9f80
 #include <stdlib.h>
 namespace f3m_00cc9f80 {
 struct Setting;
@@ -7585,7 +7584,7 @@ void __cdecl FUN_00cc9f80()
 }
 }
 
-// @f3 0x00cd5c20 (community match, verified in this file)
+// @f3 0x00cd5c20
 class C0043b7f0
 {
 public:
@@ -7604,7 +7603,7 @@ void FUN_00cd5c20()
     FUN_00c00d1f(FUN_00d90b10);
 }
 
-// @f3 0x00cd6020 (community match, verified in this file)
+// @f3 0x00cd6020
 #include <stdlib.h>
 namespace f3m_00cd6020 {
 struct Setting;
@@ -7628,7 +7627,7 @@ void __cdecl FUN_00cd6020()
 }
 }
 
-// @f3 0x00cc5240 (community match, verified in this file)
+// @f3 0x00cc5240
 #include <stdlib.h>
 namespace f3m_00cc5240 {
 struct Setting;
@@ -7652,7 +7651,7 @@ void __cdecl FUN_00cc5240()
 }
 }
 
-// @f3 0x00cd5f00 (community match, verified in this file)
+// @f3 0x00cd5f00
 #include <stdlib.h>
 namespace f3m_00cd5f00 {
 struct Setting;
@@ -7676,7 +7675,7 @@ void __cdecl FUN_00cd5f00()
 }
 }
 
-// @f3 0x00cc80c0 (community match, verified in this file)
+// @f3 0x00cc80c0
 #include <stdlib.h>
 namespace f3m_00cc80c0 {
 struct Setting;
@@ -7700,7 +7699,7 @@ void __cdecl FUN_00cc80c0()
 }
 }
 
-// @f3 0x00cc8540 (community match, verified in this file)
+// @f3 0x00cc8540
 #include <stdlib.h>
 namespace f3m_00cc8540 {
 struct Setting;
@@ -7724,7 +7723,7 @@ void __cdecl FUN_00cc8540()
 }
 }
 
-// @f3 0x00cd6440 (community match, verified in this file)
+// @f3 0x00cd6440
 #include <stdlib.h>
 namespace f3m_00cd6440 {
 struct Setting;
@@ -7748,7 +7747,7 @@ void __cdecl FUN_00cd6440()
 }
 }
 
-// @f3 0x00cd7700 (community match, verified in this file)
+// @f3 0x00cd7700
 #include <stdlib.h>
 namespace f3m_00cd7700 {
 struct Setting;
@@ -7772,7 +7771,7 @@ void __cdecl FUN_00cd7700()
 }
 }
 
-// @f3 0x00cd4c00 (community match, verified in this file)
+// @f3 0x00cd4c00
 #include <stdlib.h>
 namespace f3m_00cd4c00 {
 struct Setting;
@@ -7796,7 +7795,7 @@ void __cdecl FUN_00cd4c00()
 }
 }
 
-// @f3 0x00ccc2c0 (community match, verified in this file)
+// @f3 0x00ccc2c0
 #include <stdlib.h>
 namespace f3m_00ccc2c0 {
 struct Setting;
@@ -7820,7 +7819,7 @@ void __cdecl FUN_00ccc2c0()
 }
 }
 
-// @f3 0x00cd6680 (community match, verified in this file)
+// @f3 0x00cd6680
 #include <stdlib.h>
 namespace f3m_00cd6680 {
 struct Setting;
@@ -7844,7 +7843,7 @@ void __cdecl FUN_00cd6680()
 }
 }
 
-// @f3 0x00cc2e40 (community match, verified in this file)
+// @f3 0x00cc2e40
 #include <stdlib.h>
 namespace f3m_00cc2e40 {
 struct Setting;
@@ -7868,7 +7867,7 @@ void __cdecl FUN_00cc2e40()
 }
 }
 
-// @f3 0x00cca0a0 (community match, verified in this file)
+// @f3 0x00cca0a0
 #include <stdlib.h>
 namespace f3m_00cca0a0 {
 struct Setting;
@@ -7892,7 +7891,7 @@ void __cdecl FUN_00cca0a0()
 }
 }
 
-// @f3 0x00cc1f40 (community match, verified in this file)
+// @f3 0x00cc1f40
 #include <stdlib.h>
 namespace f3m_00cc1f40 {
 struct Setting;
@@ -7916,7 +7915,7 @@ void __cdecl FUN_00cc1f40()
 }
 }
 
-// @f3 0x00ccf0e0 (community match, verified in this file)
+// @f3 0x00ccf0e0
 #include <stdlib.h>
 namespace f3m_00ccf0e0 {
 struct Setting;
@@ -7940,7 +7939,7 @@ void __cdecl FUN_00ccf0e0()
 }
 }
 
-// @f3 0x00cd0e20 (community match, verified in this file)
+// @f3 0x00cd0e20
 #include <stdlib.h>
 namespace f3m_00cd0e20 {
 struct Setting;
@@ -7964,7 +7963,7 @@ void __cdecl FUN_00cd0e20()
 }
 }
 
-// @f3 0x00cc8720 (community match, verified in this file)
+// @f3 0x00cc8720
 #include <stdlib.h>
 namespace f3m_00cc8720 {
 struct Setting;
@@ -7988,7 +7987,7 @@ void __cdecl FUN_00cc8720()
 }
 }
 
-// @f3 0x00cdfad0 (community match, verified in this file)
+// @f3 0x00cdfad0
 #include <stdlib.h>
 namespace f3m_00cdfad0 {
 struct Setting;
@@ -8012,7 +8011,7 @@ void __cdecl FUN_00cdfad0()
 }
 }
 
-// @f3 0x00cc0b00 (community match, verified in this file)
+// @f3 0x00cc0b00
 #include <stdlib.h>
 namespace f3m_00cc0b00 {
 struct Setting;
@@ -8036,7 +8035,7 @@ void __cdecl FUN_00cc0b00()
 }
 }
 
-// @f3 0x00cce8a0 (community match, verified in this file)
+// @f3 0x00cce8a0
 #include <stdlib.h>
 namespace f3m_00cce8a0 {
 struct Setting;
@@ -8060,7 +8059,7 @@ void __cdecl FUN_00cce8a0()
 }
 }
 
-// @f3 0x00cc02c0 (community match, verified in this file)
+// @f3 0x00cc02c0
 #include <stdlib.h>
 namespace f3m_00cc02c0 {
 struct Setting;
@@ -8084,7 +8083,7 @@ void __cdecl FUN_00cc02c0()
 }
 }
 
-// @f3 0x00ccdd60 (community match, verified in this file)
+// @f3 0x00ccdd60
 #include <stdlib.h>
 namespace f3m_00ccdd60 {
 struct Setting;
@@ -8108,7 +8107,7 @@ void __cdecl FUN_00ccdd60()
 }
 }
 
-// @f3 0x00cce480 (community match, verified in this file)
+// @f3 0x00cce480
 #include <stdlib.h>
 namespace f3m_00cce480 {
 struct Setting;
@@ -8132,7 +8131,7 @@ void __cdecl FUN_00cce480()
 }
 }
 
-// @f3 0x00cd5d00 (community match, verified in this file)
+// @f3 0x00cd5d00
 #include <stdlib.h>
 namespace f3m_00cd5d00 {
 struct Setting
@@ -8152,7 +8151,7 @@ void __cdecl FUN_00cd5d00()
     atexit(f3m_00cd5d00::FUN_00d90b80);
 }
 
-// @f3 0x00cca820 (community match, verified in this file)
+// @f3 0x00cca820
 #include <stdlib.h>
 namespace f3m_00cca820 {
 struct Setting;
@@ -8176,7 +8175,7 @@ void __cdecl FUN_00cca820()
 }
 }
 
-// @f3 0x00ccc920 (community match, verified in this file)
+// @f3 0x00ccc920
 #include <stdlib.h>
 namespace f3m_00ccc920 {
 struct Setting;
@@ -8200,7 +8199,7 @@ void __cdecl FUN_00ccc920()
 }
 }
 
-// @f3 0x00cc8d80 (community match, verified in this file)
+// @f3 0x00cc8d80
 #include <stdlib.h>
 namespace f3m_00cc8d80 {
 struct Setting;
@@ -8224,7 +8223,7 @@ void __cdecl FUN_00cc8d80()
 }
 }
 
-// @f3 0x00cc2f60 (community match, verified in this file)
+// @f3 0x00cc2f60
 #include <stdlib.h>
 namespace f3m_00cc2f60 {
 struct Setting;
@@ -8248,7 +8247,7 @@ void __cdecl FUN_00cc2f60()
 }
 }
 
-// @f3 0x00cd1b40 (community match, verified in this file)
+// @f3 0x00cd1b40
 #include <stdlib.h>
 namespace f3m_00cd1b40 {
 struct Setting;
@@ -8272,7 +8271,7 @@ void __cdecl FUN_00cd1b40()
 }
 }
 
-// @f3 0x00cd7340 (community match, verified in this file)
+// @f3 0x00cd7340
 #include <stdlib.h>
 namespace f3m_00cd7340 {
 struct Setting;
@@ -8296,7 +8295,7 @@ void __cdecl FUN_00cd7340()
 }
 }
 
-// @f3 0x00cc12e0 (community match, verified in this file)
+// @f3 0x00cc12e0
 #include <stdlib.h>
 namespace f3m_00cc12e0 {
 struct Setting;
@@ -8320,7 +8319,7 @@ void __cdecl FUN_00cc12e0()
 }
 }
 
-// @f3 0x00cc1340 (community match, verified in this file)
+// @f3 0x00cc1340
 #include <stdlib.h>
 namespace f3m_00cc1340 {
 struct Setting;
@@ -8344,7 +8343,7 @@ void __cdecl FUN_00cc1340()
 }
 }
 
-// @f3 0x00cc1be0 (community match, verified in this file)
+// @f3 0x00cc1be0
 #include <stdlib.h>
 namespace f3m_00cc1be0 {
 struct Setting;
@@ -8368,7 +8367,7 @@ void __cdecl FUN_00cc1be0()
 }
 }
 
-// @f3 0x00cd75e0 (community match, verified in this file)
+// @f3 0x00cd75e0
 #include <stdlib.h>
 namespace f3m_00cd75e0 {
 struct Setting;
@@ -8392,7 +8391,7 @@ void __cdecl FUN_00cd75e0()
 }
 }
 
-// @f3 0x00cdfc50 (community match, verified in this file)
+// @f3 0x00cdfc50
 #include <stdlib.h>
 namespace f3m_00cdfc50 {
 struct Setting;
@@ -8416,7 +8415,7 @@ void __cdecl FUN_00cdfc50()
 }
 }
 
-// @f3 0x00ccb1e0 (community match, verified in this file)
+// @f3 0x00ccb1e0
 #include <stdlib.h>
 namespace f3m_00ccb1e0 {
 struct Setting;
@@ -8440,7 +8439,7 @@ void __cdecl FUN_00ccb1e0()
 }
 }
 
-// @f3 0x00ccfbc0 (community match, verified in this file)
+// @f3 0x00ccfbc0
 #include <stdlib.h>
 namespace f3m_00ccfbc0 {
 struct Setting;
@@ -8464,7 +8463,7 @@ void __cdecl FUN_00ccfbc0()
 }
 }
 
-// @f3 0x00cd3880 (community match, verified in this file)
+// @f3 0x00cd3880
 #include <stdlib.h>
 namespace f3m_00cd3880 {
 struct Setting;
@@ -8488,7 +8487,7 @@ void __cdecl FUN_00cd3880()
 }
 }
 
-// @f3 0x00cc20c0 (community match, verified in this file)
+// @f3 0x00cc20c0
 #include <stdlib.h>
 namespace f3m_00cc20c0 {
 struct Setting;
@@ -8512,7 +8511,7 @@ void __cdecl FUN_00cc20c0()
 }
 }
 
-// @f3 0x00ccb900 (community match, verified in this file)
+// @f3 0x00ccb900
 #include <stdlib.h>
 namespace f3m_00ccb900 {
 struct Setting;
@@ -8536,7 +8535,7 @@ void __cdecl FUN_00ccb900()
 }
 }
 
-// @f3 0x00cc3fe0 (community match, verified in this file)
+// @f3 0x00cc3fe0
 #include <stdlib.h>
 namespace f3m_00cc3fe0 {
 struct Setting;
@@ -8560,7 +8559,7 @@ void __cdecl FUN_00cc3fe0()
 }
 }
 
-// @f3 0x00cd0d60 (community match, verified in this file)
+// @f3 0x00cd0d60
 #include <stdlib.h>
 namespace f3m_00cd0d60 {
 struct Setting;
@@ -8584,7 +8583,7 @@ void __cdecl FUN_00cd0d60()
 }
 }
 
-// @f3 0x00cdecd0 (community match, verified in this file)
+// @f3 0x00cdecd0
 #include <stdlib.h>
 namespace f3m_00cdecd0 {
 struct Setting;
@@ -8608,7 +8607,7 @@ void __cdecl FUN_00cdecd0()
 }
 }
 
-// @f3 0x00cd43c0 (community match, verified in this file)
+// @f3 0x00cd43c0
 #include <stdlib.h>
 namespace f3m_00cd43c0 {
 struct Setting;
@@ -8632,7 +8631,7 @@ void __cdecl FUN_00cd43c0()
 }
 }
 
-// @f3 0x00cc78e0 (community match, verified in this file)
+// @f3 0x00cc78e0
 #include <stdlib.h>
 namespace f3m_00cc78e0 {
 struct Setting;
@@ -8656,7 +8655,7 @@ void __cdecl FUN_00cc78e0()
 }
 }
 
-// @f3 0x00ccca40 (community match, verified in this file)
+// @f3 0x00ccca40
 #include <stdlib.h>
 namespace f3m_00ccca40 {
 struct Setting;
@@ -8680,7 +8679,7 @@ void __cdecl FUN_00ccca40()
 }
 }
 
-// @f3 0x00ccbb40 (community match, verified in this file)
+// @f3 0x00ccbb40
 #include <stdlib.h>
 namespace f3m_00ccbb40 {
 struct Setting;
@@ -8704,7 +8703,7 @@ void __cdecl FUN_00ccbb40()
 }
 }
 
-// @f3 0x00ccc440 (community match, verified in this file)
+// @f3 0x00ccc440
 #include <stdlib.h>
 namespace f3m_00ccc440 {
 struct Setting;
@@ -8728,7 +8727,7 @@ void __cdecl FUN_00ccc440()
 }
 }
 
-// @f3 0x00cd86c0 (community match, verified in this file)
+// @f3 0x00cd86c0
 #include <stdlib.h>
 namespace f3m_00cd86c0 {
 struct Setting;
@@ -8752,7 +8751,7 @@ void __cdecl FUN_00cd86c0()
 }
 }
 
-// @f3 0x00cd71c0 (community match, verified in this file)
+// @f3 0x00cd71c0
 #include <stdlib.h>
 namespace f3m_00cd71c0 {
 struct Setting;
@@ -8776,7 +8775,7 @@ void __cdecl FUN_00cd71c0()
 }
 }
 
-// @f3 0x00cd2920 (community match, verified in this file)
+// @f3 0x00cd2920
 #include <stdlib.h>
 namespace f3m_00cd2920 {
 struct Setting;
@@ -8800,7 +8799,7 @@ void __cdecl FUN_00cd2920()
 }
 }
 
-// @f3 0x00cc70a0 (community match, verified in this file)
+// @f3 0x00cc70a0
 #include <stdlib.h>
 namespace f3m_00cc70a0 {
 struct Setting;
@@ -8824,7 +8823,7 @@ void __cdecl FUN_00cc70a0()
 }
 }
 
-// @f3 0x00cc4100 (community match, verified in this file)
+// @f3 0x00cc4100
 #include <stdlib.h>
 namespace f3m_00cc4100 {
 struct Setting;
@@ -8848,7 +8847,7 @@ void __cdecl FUN_00cc4100()
 }
 }
 
-// @f3 0x00cc6980 (community match, verified in this file)
+// @f3 0x00cc6980
 #include <stdlib.h>
 namespace f3m_00cc6980 {
 struct Setting;
@@ -8872,7 +8871,7 @@ void __cdecl FUN_00cc6980()
 }
 }
 
-// @f3 0x00cc0140 (community match, verified in this file)
+// @f3 0x00cc0140
 #include <stdlib.h>
 namespace f3m_00cc0140 {
 struct Setting;
@@ -8896,7 +8895,7 @@ void __cdecl FUN_00cc0140()
 }
 }
 
-// @f3 0x00ccbc00 (community match, verified in this file)
+// @f3 0x00ccbc00
 #include <stdlib.h>
 namespace f3m_00ccbc00 {
 struct Setting;
@@ -8920,7 +8919,7 @@ void __cdecl FUN_00ccbc00()
 }
 }
 
-// @f3 0x00cc5300 (community match, verified in this file)
+// @f3 0x00cc5300
 #include <stdlib.h>
 namespace f3m_00cc5300 {
 struct Setting;
@@ -8944,7 +8943,7 @@ void __cdecl FUN_00cc5300()
 }
 }
 
-// @f3 0x00cc77c0 (community match, verified in this file)
+// @f3 0x00cc77c0
 #include <stdlib.h>
 namespace f3m_00cc77c0 {
 struct Setting;
@@ -8968,7 +8967,7 @@ void __cdecl FUN_00cc77c0()
 }
 }
 
-// @f3 0x00cc7b20 (community match, verified in this file)
+// @f3 0x00cc7b20
 #include <stdlib.h>
 namespace f3m_00cc7b20 {
 struct Setting;
@@ -8992,7 +8991,7 @@ void __cdecl FUN_00cc7b20()
 }
 }
 
-// @f3 0x00ccdc40 (community match, verified in this file)
+// @f3 0x00ccdc40
 #include <stdlib.h>
 namespace f3m_00ccdc40 {
 struct Setting;
@@ -9016,7 +9015,7 @@ void __cdecl FUN_00ccdc40()
 }
 }
 
-// @f3 0x00ccce00 (community match, verified in this file)
+// @f3 0x00ccce00
 #include <stdlib.h>
 namespace f3m_00ccce00 {
 struct Setting;
@@ -9040,7 +9039,7 @@ void __cdecl FUN_00ccce00()
 }
 }
 
-// @f3 0x00ccf6e0 (community match, verified in this file)
+// @f3 0x00ccf6e0
 #include <stdlib.h>
 namespace f3m_00ccf6e0 {
 struct Setting;
@@ -9064,7 +9063,7 @@ void __cdecl FUN_00ccf6e0()
 }
 }
 
-// @f3 0x00cdf560 (community match, verified in this file)
+// @f3 0x00cdf560
 #include <stdlib.h>
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* attributes, long initialCount, long maximumCount, const char* name);
 namespace f3m_00cdf560 {
@@ -9091,7 +9090,7 @@ void __cdecl FUN_00cdf560()
 }
 }
 
-// @f3 0x00cc7760 (community match, verified in this file)
+// @f3 0x00cc7760
 #include <stdlib.h>
 namespace f3m_00cc7760 {
 struct Setting;
@@ -9115,7 +9114,7 @@ void __cdecl FUN_00cc7760()
 }
 }
 
-// @f3 0x00cc6b60 (community match, verified in this file)
+// @f3 0x00cc6b60
 #include <stdlib.h>
 namespace f3m_00cc6b60 {
 struct Setting;
@@ -9139,7 +9138,7 @@ void __cdecl FUN_00cc6b60()
 }
 }
 
-// @f3 0x00cc3140 (community match, verified in this file)
+// @f3 0x00cc3140
 #include <stdlib.h>
 namespace f3m_00cc3140 {
 struct Setting;
@@ -9163,7 +9162,7 @@ void __cdecl FUN_00cc3140()
 }
 }
 
-// @f3 0x00cd8e40 (community match, verified in this file)
+// @f3 0x00cd8e40
 #include <stdlib.h>
 namespace f3m_00cd8e40 {
 struct Setting;
@@ -9187,7 +9186,7 @@ void __cdecl FUN_00cd8e40()
 }
 }
 
-// @f3 0x00cdf480 (community match, verified in this file)
+// @f3 0x00cdf480
 #include <stdlib.h>
 namespace f3m_00cdf480 {
 struct Setting
@@ -9207,7 +9206,7 @@ void __cdecl FUN_00cdf480()
     atexit(f3m_00cdf480::FUN_00d94910);
 }
 
-// @f3 0x00cc4be0 (community match, verified in this file)
+// @f3 0x00cc4be0
 #include <stdlib.h>
 namespace f3m_00cc4be0 {
 struct Setting;
@@ -9231,7 +9230,7 @@ void __cdecl FUN_00cc4be0()
 }
 }
 
-// @f3 0x00cc6920 (community match, verified in this file)
+// @f3 0x00cc6920
 #include <stdlib.h>
 namespace f3m_00cc6920 {
 struct Setting;
@@ -9255,7 +9254,7 @@ void __cdecl FUN_00cc6920()
 }
 }
 
-// @f3 0x00cc5720 (community match, verified in this file)
+// @f3 0x00cc5720
 #include <stdlib.h>
 namespace f3m_00cc5720 {
 struct Setting;
@@ -9279,7 +9278,7 @@ void __cdecl FUN_00cc5720()
 }
 }
 
-// @f3 0x00cd4840 (community match, verified in this file)
+// @f3 0x00cd4840
 #include <stdlib.h>
 namespace f3m_00cd4840 {
 struct Setting;
@@ -9303,7 +9302,7 @@ void __cdecl FUN_00cd4840()
 }
 }
 
-// @f3 0x00cc28a0 (community match, verified in this file)
+// @f3 0x00cc28a0
 #include <stdlib.h>
 namespace f3m_00cc28a0 {
 struct Setting;
@@ -9327,7 +9326,7 @@ void __cdecl FUN_00cc28a0()
 }
 }
 
-// @f3 0x00cd4720 (community match, verified in this file)
+// @f3 0x00cd4720
 #include <stdlib.h>
 namespace f3m_00cd4720 {
 struct Setting;
@@ -9351,7 +9350,7 @@ void __cdecl FUN_00cd4720()
 }
 }
 
-// @f3 0x00cc7dc0 (community match, verified in this file)
+// @f3 0x00cc7dc0
 #include <stdlib.h>
 namespace f3m_00cc7dc0 {
 struct Setting;
@@ -9375,7 +9374,7 @@ void __cdecl FUN_00cc7dc0()
 }
 }
 
-// @f3 0x00cceea0 (community match, verified in this file)
+// @f3 0x00cceea0
 #include <stdlib.h>
 namespace f3m_00cceea0 {
 struct Setting;
@@ -9399,7 +9398,7 @@ void __cdecl FUN_00cceea0()
 }
 }
 
-// @f3 0x00cc1e20 (community match, verified in this file)
+// @f3 0x00cc1e20
 #include <stdlib.h>
 namespace f3m_00cc1e20 {
 struct Setting;
@@ -9423,7 +9422,7 @@ void __cdecl FUN_00cc1e20()
 }
 }
 
-// @f3 0x00cd8540 (community match, verified in this file)
+// @f3 0x00cd8540
 #include <stdlib.h>
 namespace f3m_00cd8540 {
 struct Setting;
@@ -9447,7 +9446,7 @@ void __cdecl FUN_00cd8540()
 }
 }
 
-// @f3 0x00cdfdd0 (community match, verified in this file)
+// @f3 0x00cdfdd0
 #include <stdlib.h>
 namespace f3m_00cdfdd0 {
 struct Setting;
@@ -9471,7 +9470,7 @@ void __cdecl FUN_00cdfdd0()
 }
 }
 
-// @f3 0x00cd7ac0 (community match, verified in this file)
+// @f3 0x00cd7ac0
 #include <stdlib.h>
 namespace f3m_00cd7ac0 {
 struct Setting;
@@ -9495,7 +9494,7 @@ void __cdecl FUN_00cd7ac0()
 }
 }
 
-// @f3 0x00cc62c0 (community match, verified in this file)
+// @f3 0x00cc62c0
 #include <stdlib.h>
 namespace f3m_00cc62c0 {
 struct Setting;
@@ -9519,7 +9518,7 @@ void __cdecl FUN_00cc62c0()
 }
 }
 
-// @f3 0x00cc4880 (community match, verified in this file)
+// @f3 0x00cc4880
 #include <stdlib.h>
 namespace f3m_00cc4880 {
 struct Setting;
@@ -9543,7 +9542,7 @@ void __cdecl FUN_00cc4880()
 }
 }
 
-// @f3 0x00cd37c0 (community match, verified in this file)
+// @f3 0x00cd37c0
 #include <stdlib.h>
 namespace f3m_00cd37c0 {
 struct Setting;
@@ -9567,7 +9566,7 @@ void __cdecl FUN_00cd37c0()
 }
 }
 
-// @f3 0x00cd24a0 (community match, verified in this file)
+// @f3 0x00cd24a0
 #include <stdlib.h>
 namespace f3m_00cd24a0 {
 struct Setting;
@@ -9591,7 +9590,7 @@ void __cdecl FUN_00cd24a0()
 }
 }
 
-// @f3 0x00cc9860 (community match, verified in this file)
+// @f3 0x00cc9860
 #include <stdlib.h>
 namespace f3m_00cc9860 {
 struct Setting;
@@ -9615,7 +9614,7 @@ void __cdecl FUN_00cc9860()
 }
 }
 
-// @f3 0x00cd4de0 (community match, verified in this file)
+// @f3 0x00cd4de0
 #include <stdlib.h>
 namespace f3m_00cd4de0 {
 struct Setting;
@@ -9639,7 +9638,7 @@ void __cdecl FUN_00cd4de0()
 }
 }
 
-// @f3 0x00cc16a0 (community match, verified in this file)
+// @f3 0x00cc16a0
 #include <stdlib.h>
 namespace f3m_00cc16a0 {
 struct Setting;
@@ -9663,7 +9662,7 @@ void __cdecl FUN_00cc16a0()
 }
 }
 
-// @f3 0x00cd3b80 (community match, verified in this file)
+// @f3 0x00cd3b80
 #include <stdlib.h>
 namespace f3m_00cd3b80 {
 struct Setting;
@@ -9687,7 +9686,7 @@ void __cdecl FUN_00cd3b80()
 }
 }
 
-// @f3 0x00cd5e40 (community match, verified in this file)
+// @f3 0x00cd5e40
 #include <stdlib.h>
 namespace f3m_00cd5e40 {
 struct Setting;
@@ -9711,7 +9710,7 @@ void __cdecl FUN_00cd5e40()
 }
 }
 
-// @f3 0x00cc5c00 (community match, verified in this file)
+// @f3 0x00cc5c00
 #include <stdlib.h>
 namespace f3m_00cc5c00 {
 struct Setting;
@@ -9735,7 +9734,7 @@ void __cdecl FUN_00cc5c00()
 }
 }
 
-// @f3 0x00ccea80 (community match, verified in this file)
+// @f3 0x00ccea80
 #include <stdlib.h>
 namespace f3m_00ccea80 {
 struct Setting;
@@ -9759,7 +9758,7 @@ void __cdecl FUN_00ccea80()
 }
 }
 
-// @f3 0x00ccdb80 (community match, verified in this file)
+// @f3 0x00ccdb80
 #include <stdlib.h>
 namespace f3m_00ccdb80 {
 struct Setting;
@@ -9783,7 +9782,7 @@ void __cdecl FUN_00ccdb80()
 }
 }
 
-// @f3 0x00cd62c0 (community match, verified in this file)
+// @f3 0x00cd62c0
 #include <stdlib.h>
 namespace f3m_00cd62c0 {
 struct Setting;
@@ -9807,7 +9806,7 @@ void __cdecl FUN_00cd62c0()
 }
 }
 
-// @f3 0x00cc39e0 (community match, verified in this file)
+// @f3 0x00cc39e0
 #include <stdlib.h>
 namespace f3m_00cc39e0 {
 struct Setting;
@@ -9831,7 +9830,7 @@ void __cdecl FUN_00cc39e0()
 }
 }
 
-// @f3 0x00cc3260 (community match, verified in this file)
+// @f3 0x00cc3260
 #include <stdlib.h>
 namespace f3m_00cc3260 {
 struct Setting;
@@ -9855,7 +9854,7 @@ void __cdecl FUN_00cc3260()
 }
 }
 
-// @f3 0x00cc81e0 (community match, verified in this file)
+// @f3 0x00cc81e0
 #include <stdlib.h>
 namespace f3m_00cc81e0 {
 struct Setting;
@@ -9879,7 +9878,7 @@ void __cdecl FUN_00cc81e0()
 }
 }
 
-// @f3 0x00cc7d00 (community match, verified in this file)
+// @f3 0x00cc7d00
 #include <stdlib.h>
 namespace f3m_00cc7d00 {
 struct Setting;
@@ -9903,7 +9902,7 @@ void __cdecl FUN_00cc7d00()
 }
 }
 
-// @f3 0x00cd7c40 (community match, verified in this file)
+// @f3 0x00cd7c40
 #include <stdlib.h>
 namespace f3m_00cd7c40 {
 struct Setting;
@@ -9927,7 +9926,7 @@ void __cdecl FUN_00cd7c40()
 }
 }
 
-// @f3 0x00cc65c0 (community match, verified in this file)
+// @f3 0x00cc65c0
 #include <stdlib.h>
 namespace f3m_00cc65c0 {
 struct Setting;
@@ -9951,7 +9950,7 @@ void __cdecl FUN_00cc65c0()
 }
 }
 
-// @f3 0x00cde2b0 (community match, verified in this file)
+// @f3 0x00cde2b0
 #include <stdlib.h>
 namespace f3m_00cde2b0 {
 struct Setting;
@@ -9975,7 +9974,7 @@ void __cdecl FUN_00cde2b0()
 }
 }
 
-// @f3 0x00cd3160 (community match, verified in this file)
+// @f3 0x00cd3160
 #include <stdlib.h>
 namespace f3m_00cd3160 {
 struct Setting;
@@ -9999,7 +9998,7 @@ void __cdecl FUN_00cd3160()
 }
 }
 
-// @f3 0x00cd2bc0 (community match, verified in this file)
+// @f3 0x00cd2bc0
 #include <stdlib.h>
 namespace f3m_00cd2bc0 {
 struct Setting;
@@ -10023,7 +10022,7 @@ void __cdecl FUN_00cd2bc0()
 }
 }
 
-// @f3 0x00ccf4a0 (community match, verified in this file)
+// @f3 0x00ccf4a0
 #include <stdlib.h>
 namespace f3m_00ccf4a0 {
 struct Setting;
@@ -10047,7 +10046,7 @@ void __cdecl FUN_00ccf4a0()
 }
 }
 
-// @f3 0x00cc30e0 (community match, verified in this file)
+// @f3 0x00cc30e0
 #include <stdlib.h>
 namespace f3m_00cc30e0 {
 struct Setting;
@@ -10071,7 +10070,7 @@ void __cdecl FUN_00cc30e0()
 }
 }
 
-// @f3 0x00cddea0 (community match, verified in this file)
+// @f3 0x00cddea0
 #include <stdlib.h>
 namespace f3m_00cddea0 {
 struct Setting;
@@ -10095,7 +10094,7 @@ void __cdecl FUN_00cddea0()
 }
 }
 
-// @f3 0x00cc5d80 (community match, verified in this file)
+// @f3 0x00cc5d80
 #include <stdlib.h>
 namespace f3m_00cc5d80 {
 struct Setting;
@@ -10119,7 +10118,7 @@ void __cdecl FUN_00cc5d80()
 }
 }
 
-// @f3 0x00cd2320 (community match, verified in this file)
+// @f3 0x00cd2320
 #include <stdlib.h>
 namespace f3m_00cd2320 {
 struct Setting;
@@ -10143,7 +10142,7 @@ void __cdecl FUN_00cd2320()
 }
 }
 
-// @f3 0x00cc2600 (community match, verified in this file)
+// @f3 0x00cc2600
 #include <stdlib.h>
 namespace f3m_00cc2600 {
 struct Setting;
@@ -10167,7 +10166,7 @@ void __cdecl FUN_00cc2600()
 }
 }
 
-// @f3 0x00cd06a0 (community match, verified in this file)
+// @f3 0x00cd06a0
 #include <stdlib.h>
 namespace f3m_00cd06a0 {
 struct Setting;
@@ -10191,7 +10190,7 @@ void __cdecl FUN_00cd06a0()
 }
 }
 
-// @f3 0x00cd01c0 (community match, verified in this file)
+// @f3 0x00cd01c0
 #include <stdlib.h>
 namespace f3m_00cd01c0 {
 struct Setting;
@@ -10215,7 +10214,7 @@ void __cdecl FUN_00cd01c0()
 }
 }
 
-// @f3 0x00ccbcc0 (community match, verified in this file)
+// @f3 0x00ccbcc0
 #include <stdlib.h>
 namespace f3m_00ccbcc0 {
 struct Setting;
@@ -10239,7 +10238,7 @@ void __cdecl FUN_00ccbcc0()
 }
 }
 
-// @f3 0x00ccb3c0 (community match, verified in this file)
+// @f3 0x00ccb3c0
 #include <stdlib.h>
 namespace f3m_00ccb3c0 {
 struct Setting;
@@ -10263,7 +10262,7 @@ void __cdecl FUN_00ccb3c0()
 }
 }
 
-// @f3 0x00cddb40 (community match, verified in this file)
+// @f3 0x00cddb40
 #include <stdlib.h>
 namespace f3m_00cddb40 {
 struct Setting;
@@ -10287,7 +10286,7 @@ void __cdecl FUN_00cddb40()
 }
 }
 
-// @f3 0x00ccfec0 (community match, verified in this file)
+// @f3 0x00ccfec0
 #include <stdlib.h>
 namespace f3m_00ccfec0 {
 struct Setting;
@@ -10311,7 +10310,7 @@ void __cdecl FUN_00ccfec0()
 }
 }
 
-// @f3 0x00cd4ea0 (community match, verified in this file)
+// @f3 0x00cd4ea0
 #include <stdlib.h>
 namespace f3m_00cd4ea0 {
 struct Setting;
@@ -10335,7 +10334,7 @@ void __cdecl FUN_00cd4ea0()
 }
 }
 
-// @f3 0x00cc5000 (community match, verified in this file)
+// @f3 0x00cc5000
 #include <stdlib.h>
 namespace f3m_00cc5000 {
 struct Setting;
@@ -10359,7 +10358,7 @@ void __cdecl FUN_00cc5000()
 }
 }
 
-// @f3 0x00cd91a0 (community match, verified in this file)
+// @f3 0x00cd91a0
 #include <stdlib.h>
 namespace f3m_00cd91a0 {
 struct Setting;
@@ -10383,7 +10382,7 @@ void __cdecl FUN_00cd91a0()
 }
 }
 
-// @f3 0x00cc1220 (community match, verified in this file)
+// @f3 0x00cc1220
 #include <stdlib.h>
 namespace f3m_00cc1220 {
 struct Setting;
@@ -10407,7 +10406,7 @@ void __cdecl FUN_00cc1220()
 }
 }
 
-// @f3 0x00cc1280 (community match, verified in this file)
+// @f3 0x00cc1280
 #include <stdlib.h>
 namespace f3m_00cc1280 {
 struct Setting;
@@ -10431,7 +10430,7 @@ void __cdecl FUN_00cc1280()
 }
 }
 
-// @f3 0x00cd5d20 (community match, verified in this file)
+// @f3 0x00cd5d20
 #include <stdlib.h>
 namespace f3m_00cd5d20 {
 struct Setting
@@ -10451,7 +10450,7 @@ void __cdecl FUN_00cd5d20()
     atexit(f3m_00cd5d20::FUN_00d90b90);
 }
 
-// @f3 0x00cd5200 (community match, verified in this file)
+// @f3 0x00cd5200
 #include <stdlib.h>
 namespace f3m_00cd5200 {
 struct Setting;
@@ -10475,7 +10474,7 @@ void __cdecl FUN_00cd5200()
 }
 }
 
-// @f3 0x00cce300 (community match, verified in this file)
+// @f3 0x00cce300
 #include <stdlib.h>
 namespace f3m_00cce300 {
 struct Setting;
@@ -10499,7 +10498,7 @@ void __cdecl FUN_00cce300()
 }
 }
 
-// @f3 0x00cc6500 (community match, verified in this file)
+// @f3 0x00cc6500
 #include <stdlib.h>
 namespace f3m_00cc6500 {
 struct Setting;
@@ -10523,7 +10522,7 @@ void __cdecl FUN_00cc6500()
     atexit(FUN_00d91280);
 }
 
-// @f3 0x00ccaa00 (community match, verified in this file)
+// @f3 0x00ccaa00
 #include <stdlib.h>
 namespace f3m_00ccaa00 {
 struct Setting;
@@ -10547,7 +10546,7 @@ void __cdecl FUN_00ccaa00()
 }
 }
 
-// @f3 0x00cc2d20 (community match, verified in this file)
+// @f3 0x00cc2d20
 #include <stdlib.h>
 namespace f3m_00cc2d20 {
 struct Setting;
@@ -10571,7 +10570,7 @@ void __cdecl FUN_00cc2d20()
 }
 }
 
-// @f3 0x00cc1b80 (community match, verified in this file)
+// @f3 0x00cc1b80
 #include <stdlib.h>
 namespace f3m_00cc1b80 {
 struct Setting;
@@ -10595,7 +10594,7 @@ void __cdecl FUN_00cc1b80()
 }
 }
 
-// @f3 0x00cd8960 (community match, verified in this file)
+// @f3 0x00cd8960
 #include <stdlib.h>
 namespace f3m_00cd8960 {
 struct Setting;
@@ -10619,7 +10618,7 @@ void __cdecl FUN_00cd8960()
 }
 }
 
-// @f3 0x00cc0f20 (community match, verified in this file)
+// @f3 0x00cc0f20
 #include <stdlib.h>
 extern RegistrySetting DAT_00f6260c;
 namespace f3m_00cc0f20 {
@@ -10632,7 +10631,7 @@ void __cdecl FUN_00cc0f20()
 }
 }   // namespace f3m_00cc0f20
 
-// @f3 0x00cc35c0 (community match, verified in this file)
+// @f3 0x00cc35c0
 #include <stdlib.h>
 extern RegistrySetting DAT_00f62ae0;
 namespace f3m_00cc35c0 {
@@ -10645,7 +10644,7 @@ void __cdecl FUN_00cc35c0()
 }
 }   // namespace f3m_00cc35c0
 
-// @f3 0x00cce1e0 (community match, verified in this file)
+// @f3 0x00cce1e0
 #include <stdlib.h>
 namespace f3m_00cce1e0 {
 struct Setting;
@@ -10669,7 +10668,7 @@ void __cdecl FUN_00cce1e0()
 }
 }
 
-// @f3 0x00cd1960 (community match, verified in this file)
+// @f3 0x00cd1960
 #include <stdlib.h>
 namespace f3m_00cd1960 {
 struct Setting;
@@ -10693,7 +10692,7 @@ void __cdecl FUN_00cd1960()
 }
 }
 
-// @f3 0x00cc3980 (community match, verified in this file)
+// @f3 0x00cc3980
 #include <stdlib.h>
 namespace f3m_00cc3980 {
 struct Setting;
@@ -10717,7 +10716,7 @@ void __cdecl FUN_00cc3980()
 }
 }
 
-// @f3 0x00cc6200 (community match, verified in this file)
+// @f3 0x00cc6200
 #include <stdlib.h>
 namespace f3m_00cc6200 {
 struct Setting;
@@ -10741,7 +10740,7 @@ void __cdecl FUN_00cc6200()
 }
 }
 
-// @f3 0x00ccd8e0 (community match, verified in this file)
+// @f3 0x00ccd8e0
 #include <stdlib.h>
 namespace f3m_00ccd8e0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
@@ -10763,7 +10762,7 @@ void __cdecl FUN_00ccd8e0()
     atexit(f3m_00ccd8e0::FUN_00d925c0);
 }
 
-// @f3 0x00cc23c0 (community match, verified in this file)
+// @f3 0x00cc23c0
 #include <stdlib.h>
 namespace f3m_cc23c0 {
 struct Setting;
@@ -10787,7 +10786,7 @@ void __cdecl FUN_00cc23c0()
 }
 }
 
-// @f3 0x00cd87e0 (community match, verified in this file)
+// @f3 0x00cd87e0
 #include <stdlib.h>
 namespace f3m_00cd87e0 {
 struct Setting;
@@ -10811,7 +10810,7 @@ void __cdecl FUN_00cd87e0()
 }
 }
 
-// @f3 0x00cc3d40 (community match, verified in this file)
+// @f3 0x00cc3d40
 #include <stdlib.h>
 namespace f3m_00cc3d40 {
 struct Setting;
@@ -10835,7 +10834,7 @@ void __cdecl FUN_00cc3d40()
 }
 }
 
-// @f3 0x00cc5a20 (community match, verified in this file)
+// @f3 0x00cc5a20
 #include <stdlib.h>
 namespace f3m_00cc5a20 {
 struct Setting;
@@ -10859,7 +10858,7 @@ void __cdecl FUN_00cc5a20()
 }
 }
 
-// @f3 0x00ccab80 (community match, verified in this file)
+// @f3 0x00ccab80
 #include <stdlib.h>
 extern RegistrySetting DAT_00f639b0;
 namespace f3m_00ccab80 {
@@ -10872,7 +10871,7 @@ void __cdecl FUN_00ccab80()
 }
 }   // namespace f3m_00ccab80
 
-// @f3 0x00cc90e0 (community match, verified in this file)
+// @f3 0x00cc90e0
 #include <stdlib.h>
 namespace f3m_00cc90e0 {
 struct Setting;
@@ -10896,7 +10895,7 @@ void __cdecl FUN_00cc90e0()
 }
 }
 
-// @f3 0x00cd20e0 (community match, verified in this file)
+// @f3 0x00cd20e0
 namespace f3m_00cd20e0 {
 
 struct RegistrySetting;
@@ -10919,7 +10918,7 @@ void __cdecl FUN_00cd20e0()
 }
 }   // namespace f3m_00cd20e0
 
-// @f3 0x00cdfb90 (community match, verified in this file)
+// @f3 0x00cdfb90
 #include <stdlib.h>
 extern RegistrySetting DAT_00f65f14;
 namespace f3m_00cdfb90 {
@@ -10932,7 +10931,7 @@ void __cdecl FUN_00cdfb90()
 }
 }   // namespace f3m_00cdfb90
 
-// @f3 0x00cdd900 (community match, verified in this file)
+// @f3 0x00cdd900
 #include <stdlib.h>
 
 namespace f3m_00cdd900 {
@@ -10957,7 +10956,7 @@ void __cdecl FUN_00cdd900()
 }
 }
 
-// @f3 0x00cdd8a0 (community match, verified in this file)
+// @f3 0x00cdd8a0
 #include <stdlib.h>
 namespace f3m_00cdd8a0 {
 struct Setting;
@@ -10981,7 +10980,7 @@ void __cdecl FUN_00cdd8a0()
 }
 }
 
-// @f3 0x00cddcc0 (community match, verified in this file)
+// @f3 0x00cddcc0
 #include <stdlib.h>
 namespace f3m_00cddcc0 {
 struct Setting;
@@ -11005,7 +11004,7 @@ void __cdecl FUN_00cddcc0()
 }
 }
 
-// @f3 0x00ccd5e0 (community match, verified in this file)
+// @f3 0x00ccd5e0
 #include <stdlib.h>
 namespace f3m_00ccd5e0 {
 struct Setting;
@@ -11029,7 +11028,7 @@ void __cdecl FUN_00ccd5e0()
 }
 }
 
-// @f3 0x00cc0860 (community match, verified in this file)
+// @f3 0x00cc0860
 #include <stdlib.h>
 namespace f3m_mine {
 struct Setting;
@@ -11053,7 +11052,7 @@ void __cdecl FUN_00cc0860()
 }
 }
 
-// @f3 0x00cce780 (community match, verified in this file)
+// @f3 0x00cce780
 #include <stdlib.h>
 namespace f3m_00cce780 {
 struct Setting;
@@ -11077,7 +11076,7 @@ void __cdecl FUN_00cce780()
 }
 }
 
-// @f3 0x00cd6fe0 (community match, verified in this file)
+// @f3 0x00cd6fe0
 #include <stdlib.h>
 namespace f3m_00cd6fe0 {
 struct Setting;
@@ -11101,7 +11100,7 @@ void __cdecl FUN_00cd6fe0()
 }
 }
 
-// @f3 0x00cc4820 (community match, verified in this file)
+// @f3 0x00cc4820
 #include <stdlib.h>
 namespace f3m_00cc4820 {
 struct Setting;
@@ -11125,7 +11124,7 @@ void __cdecl FUN_00cc4820()
 }
 }
 
-// @f3 0x00cc64a0 (community match, verified in this file)
+// @f3 0x00cc64a0
 #include <stdlib.h>
 namespace f3m_00cc64a0 {
 struct Setting;
@@ -11149,7 +11148,7 @@ void __cdecl FUN_00cc64a0()
 }
 }
 
-// @f3 0x00ccd7c0 (community match, verified in this file)
+// @f3 0x00ccd7c0
 #include <stdlib.h>
 namespace f3m_00ccd7c0 {
 struct Setting;
@@ -11173,7 +11172,7 @@ void __cdecl FUN_00ccd7c0()
     atexit(f3m_00ccd7c0::FUN_00d92590);
 }
 
-// @f3 0x00ccfb60 (community match, verified in this file)
+// @f3 0x00ccfb60
 #include <stdlib.h>
 namespace f3m_00ccfb60 {
 struct Setting;
@@ -11197,7 +11196,7 @@ void __cdecl FUN_00ccfb60()
 }
 }
 
-// @f3 0x00cc4640 (community match, verified in this file)
+// @f3 0x00cc4640
 #include <stdlib.h>
 namespace f3m_00cc4640 {
 struct Setting;
@@ -11221,7 +11220,7 @@ void __cdecl FUN_00cc4640()
 }
 }
 
-// @f3 0x00cc8de0 (community match, verified in this file)
+// @f3 0x00cc8de0
 #include <stdlib.h>
 namespace my_cc8de0 {
 struct GSetting;
@@ -11245,7 +11244,7 @@ void __cdecl FUN_00cc8de0()
 }
 }
 
-// @f3 0x00cd2e00 (community match, verified in this file)
+// @f3 0x00cd2e00
 #include <stdlib.h>
 namespace f3m_00cd2e00 {
 struct Setting;
@@ -11269,7 +11268,7 @@ void __cdecl FUN_00cd2e00()
 }
 }
 
-// @f3 0x00cd3b20 (community match, verified in this file)
+// @f3 0x00cd3b20
 #include <stdlib.h>
 namespace f3m_00cd3b20 {
 struct Setting;
@@ -11293,7 +11292,7 @@ void __cdecl FUN_00cd3b20()
 }
 }
 
-// @f3 0x00ccb300 (community match, verified in this file)
+// @f3 0x00ccb300
 #include <stdlib.h>
 namespace f3m_00ccb300 {
 struct Setting;
@@ -11317,7 +11316,7 @@ void __cdecl FUN_00ccb300()
 }
 }
 
-// @f3 0x00cd5b00 (community match, verified in this file)
+// @f3 0x00cd5b00
 #include <stdlib.h>
 namespace f3m_00cd5b00 {
 struct Setting;
@@ -11341,7 +11340,7 @@ void __cdecl FUN_00cd5b00()
 }
 }
 
-// @f3 0x00cc4d00 (community match, verified in this file)
+// @f3 0x00cc4d00
 #include <stdlib.h>
 namespace f3m_00cc4d00 {
 struct Setting;
@@ -11365,7 +11364,7 @@ void __cdecl FUN_00cc4d00()
 }
 }
 
-// @f3 0x00cd4420 (community match, verified in this file)
+// @f3 0x00cd4420
 #include <stdlib.h>
 namespace n4420 {
 struct Setting;
@@ -11390,7 +11389,7 @@ void __cdecl FUN_00cd4420()
 }
 }
 
-// @f3 0x00cd1ea0 (community match, verified in this file)
+// @f3 0x00cd1ea0
 #include <stdlib.h>
 namespace f3m_00cd1ea0 {
 struct Setting;
@@ -11414,7 +11413,7 @@ void __cdecl FUN_00cd1ea0()
 }
 }
 
-// @f3 0x00cd4480 (community match, verified in this file)
+// @f3 0x00cd4480
 #include <stdlib.h>
 namespace f3m_00cd4480 {
 struct Setting2;
@@ -11438,7 +11437,7 @@ void __cdecl FUN_00cd4480()
 }
 }
 
-// @f3 0x00cc1a60 (community match, verified in this file)
+// @f3 0x00cc1a60
 #include <stdlib.h>
 namespace f3m_00cc1a60 {
 struct Setting;
@@ -11462,7 +11461,7 @@ void __cdecl FUN_00cc1a60()
 }
 }
 
-// @f3 0x00cd4240 (community match, verified in this file)
+// @f3 0x00cd4240
 #include <stdlib.h>
 #include <new>
 namespace f3m_00cd4240 {
@@ -11487,7 +11486,7 @@ void __cdecl FUN_00cd4240()
 }
 }
 
-// @f3 0x00ccc860 (community match, verified in this file)
+// @f3 0x00ccc860
 #include <stdlib.h>
 namespace f3m_00ccc860 {
 struct Setting;
@@ -11511,7 +11510,7 @@ void __cdecl FUN_00ccc860()
 }
 }
 
-// @f3 0x00cd8f60 (community match, verified in this file)
+// @f3 0x00cd8f60
 #include <stdlib.h>
 extern RegistrySetting DAT_00f655dc;
 namespace f3m_00cd8f60 {
@@ -11524,7 +11523,7 @@ void __cdecl FUN_00cd8f60()
 }
 }   // namespace f3m_00cd8f60
 
-// @f3 0x00cc5ea0 (community match, verified in this file)
+// @f3 0x00cc5ea0
 #include <stdlib.h>
 namespace f3m_00cc5ea0 {
 struct Setting;
@@ -11548,7 +11547,7 @@ void __cdecl FUN_00cc5ea0()
 }
 }
 
-// @f3 0x00cd2980 (community match, verified in this file)
+// @f3 0x00cd2980
 #include <stdlib.h>
 extern RegistrySetting DAT_00f64970;
 namespace f3m_00cd2980 {
@@ -11561,7 +11560,7 @@ void __cdecl FUN_00cd2980()
 }
 }   // namespace f3m_00cd2980
 
-// @f3 0x00cd9020 (community match, verified in this file)
+// @f3 0x00cd9020
 #include <stdlib.h>
 namespace f3m_00cd9020 {
 struct Setting;
@@ -11585,7 +11584,7 @@ void __cdecl FUN_00cd9020()
 }
 }
 
-// @f3 0x00ccfd40 (community match, verified in this file)
+// @f3 0x00ccfd40
 #include <stdlib.h>
 namespace f3m_00ccfd40 {
 struct Setting;
@@ -11609,7 +11608,7 @@ void __cdecl FUN_00ccfd40()
 }
 }
 
-// @f3 0x00cc4c40 (community match, verified in this file)
+// @f3 0x00cc4c40
 namespace f3m_b1156 {
 #include <stdlib.h>
 struct Setting;
@@ -11633,7 +11632,7 @@ void __cdecl FUN_00cc4c40()
 }
 }
 
-// @f3 0x00ccf740 (community match, verified in this file)
+// @f3 0x00ccf740
 #include <stdlib.h>
 namespace f3m_00ccf740 {
 struct Setting;
@@ -11657,7 +11656,7 @@ void __cdecl FUN_00ccf740()
 }
 }
 
-// @f3 0x00cccfe0 (community match, verified in this file)
+// @f3 0x00cccfe0
 #include <stdlib.h>
 namespace f3m_00cccfe0 {
 struct Setting;
@@ -11681,7 +11680,7 @@ void __cdecl FUN_00cccfe0()
 }
 }
 
-// @f3 0x00cca6a0 (community match, verified in this file)
+// @f3 0x00cca6a0
 #include <stdlib.h>
 namespace f3m_00cca6a0 {
 struct Setting;
@@ -11705,7 +11704,7 @@ void __cdecl FUN_00cca6a0()
 }
 }
 
-// @f3 0x00cce960 (community match, verified in this file)
+// @f3 0x00cce960
 #include <stdlib.h>
 namespace f3m_00cce960 {
 struct Setting;
@@ -11729,7 +11728,7 @@ void __cdecl FUN_00cce960()
 }
 }
 
-// @f3 0x00cc13a0 (community match, verified in this file)
+// @f3 0x00cc13a0
 #include <stdlib.h>
 namespace f3m_00cc13a0 {
 struct Setting;
@@ -11753,7 +11752,7 @@ void __cdecl FUN_00cc13a0()
 }
 }
 
-// @f3 0x00cd23e0 (community match, verified in this file)
+// @f3 0x00cd23e0
 #include <stdlib.h>
 namespace f3m_00cd23e0 {
 struct Setting;
@@ -11777,7 +11776,7 @@ void __cdecl FUN_00cd23e0()
 }
 }
 
-// @f3 0x00cd8360 (community match, verified in this file)
+// @f3 0x00cd8360
 #include <stdlib.h>
 namespace f3m_00cd8360 {
 struct Setting;
@@ -11801,7 +11800,7 @@ void __cdecl FUN_00cd8360()
 }
 }
 
-// @f3 0x00cd1480 (community match, verified in this file)
+// @f3 0x00cd1480
 #include <stdlib.h>
 namespace f3m_00cd1480 {
 struct Setting;
@@ -11825,7 +11824,7 @@ void __cdecl FUN_00cd1480()
 }
 }
 
-// @f3 0x00cc3080 (community match, verified in this file)
+// @f3 0x00cc3080
 #include <stdlib.h>
 namespace f3m_x {
 struct Setting;
@@ -11849,7 +11848,7 @@ void __cdecl FUN_00cc3080()
 }
 }
 
-// @f3 0x00cc93e0 (community match, verified in this file)
+// @f3 0x00cc93e0
 #include <stdlib.h>
 namespace f3m_00cc93e0 {
 struct Setting;
@@ -11873,7 +11872,7 @@ void __cdecl FUN_00cc93e0()
 }
 }
 
-// @f3 0x00cc1ee0 (community match, verified in this file)
+// @f3 0x00cc1ee0
 #include <stdlib.h>
 extern RegistrySetting DAT_00f62804;
 namespace f3m_00cc1ee0 {
@@ -11886,7 +11885,7 @@ void __cdecl FUN_00cc1ee0()
 }
 }   // namespace f3m_00cc1ee0
 
-// @f3 0x00cd6740 (community match, verified in this file)
+// @f3 0x00cd6740
 #include <stdlib.h>
 
 namespace f3m_00cd6740 {
@@ -11925,7 +11924,7 @@ void __cdecl FUN_00cd6740()
     atexit(FUN_00d93d10);
 }
 
-// @f3 0x00cc7040 (community match, verified in this file)
+// @f3 0x00cc7040
 #include <stdlib.h>
 
 namespace f3m_00cc7040 {
@@ -11964,7 +11963,7 @@ void __cdecl FUN_00cc7040()
     atexit(FUN_00d91460);
 }
 
-// @f3 0x00cd1e40 (community match, verified in this file)
+// @f3 0x00cd1e40
 #include <stdlib.h>
 
 namespace f3m_00cd1e40 {
@@ -12003,7 +12002,7 @@ void __cdecl FUN_00cd1e40()
     atexit(FUN_00d93150);
 }
 
-// @f3 0x00cd5c80 (community match, verified in this file)
+// @f3 0x00cd5c80
 namespace f3m_00cd5c80 {
 class Standin_010732a8
 {
@@ -12023,7 +12022,7 @@ void FUN_00cd5c80()
 }
 }   // namespace f3m_00cd5c80
 
-// @f3 0x00cc0980 (community match, verified in this file)
+// @f3 0x00cc0980
 #include <stdlib.h>
 
 namespace f3m_00cc0980 {
@@ -12062,7 +12061,7 @@ void __cdecl FUN_00cc0980()
     atexit(FUN_00d901e0);
 }
 
-// @f3 0x00cde8b0 (community match, verified in this file)
+// @f3 0x00cde8b0
 #include <stdlib.h>
 
 namespace f3m_00cde8b0 {
@@ -12101,7 +12100,7 @@ void __cdecl FUN_00cde8b0()
     atexit(FUN_00d94700);
 }
 
-// @f3 0x00cd0d00 (community match, verified in this file)
+// @f3 0x00cd0d00
 #include <stdlib.h>
 
 namespace f3m_00cd0d00 {
@@ -12140,7 +12139,7 @@ void __cdecl FUN_00cd0d00()
     atexit(FUN_00d92e70);
 }
 
-// @f3 0x00cd19c0 (community match, verified in this file)
+// @f3 0x00cd19c0
 #include <stdlib.h>
 
 namespace f3m_00cd19c0 {
@@ -12179,7 +12178,7 @@ void __cdecl FUN_00cd19c0()
     atexit(FUN_00d93090);
 }
 
-// @f3 0x00cc3560 (community match, verified in this file)
+// @f3 0x00cc3560
 #include <stdlib.h>
 
 namespace f3m_00cc3560 {
@@ -12218,7 +12217,7 @@ void __cdecl FUN_00cc3560()
     atexit(FUN_00d90930);
 }
 
-// @f3 0x00ccc680 (community match, verified in this file)
+// @f3 0x00ccc680
 #include <stdlib.h>
 
 namespace f3m_00ccc680 {
@@ -12257,7 +12256,7 @@ void __cdecl FUN_00ccc680()
     atexit(FUN_00d922b0);
 }
 
-// @f3 0x00cc9b00 (community match, verified in this file)
+// @f3 0x00cc9b00
 #include <stdlib.h>
 
 namespace f3m_00cc9b00 {
@@ -12296,7 +12295,7 @@ void __cdecl FUN_00cc9b00()
     atexit(FUN_00d91b80);
 }
 
-// @f3 0x00ccfce0 (community match, verified in this file)
+// @f3 0x00ccfce0
 #include <stdlib.h>
 
 namespace f3m_00ccfce0 {
@@ -12335,7 +12334,7 @@ void __cdecl FUN_00ccfce0()
     atexit(FUN_00d92bc0);
 }
 
-// @f3 0x00cd92c0 (community match, verified in this file)
+// @f3 0x00cd92c0
 #include <stdlib.h>
 
 namespace f3m_00cd92c0 {
@@ -12374,7 +12373,7 @@ void __cdecl FUN_00cd92c0()
     atexit(FUN_00d94450);
 }
 
-// @f3 0x00cd07c0 (community match, verified in this file)
+// @f3 0x00cd07c0
 #include <stdlib.h>
 
 namespace f3m_00cd07c0 {
@@ -12413,7 +12412,7 @@ void __cdecl FUN_00cd07c0()
     atexit(FUN_00d92d90);
 }
 
-// @f3 0x00cc1b20 (community match, verified in this file)
+// @f3 0x00cc1b20
 #include <stdlib.h>
 
 namespace f3m_00cc1b20 {
@@ -12452,7 +12451,7 @@ void __cdecl FUN_00cc1b20()
     atexit(FUN_00d904d0);
 }
 
-// @f3 0x00cce240 (community match, verified in this file)
+// @f3 0x00cce240
 #include <stdlib.h>
 
 namespace f3m_00cce240 {
@@ -12491,7 +12490,7 @@ void __cdecl FUN_00cce240()
     atexit(FUN_00d92750);
 }
 
-// @f3 0x00ccd100 (community match, verified in this file)
+// @f3 0x00ccd100
 #include <stdlib.h>
 
 namespace f3m_00ccd100 {
@@ -12530,7 +12529,7 @@ void __cdecl FUN_00ccd100()
     atexit(FUN_00d92470);
 }
 
-// @f3 0x00cd5080 (community match, verified in this file)
+// @f3 0x00cd5080
 #include <stdlib.h>
 
 namespace f3m_00cd5080 {
@@ -12569,7 +12568,7 @@ void __cdecl FUN_00cd5080()
     atexit(FUN_00d939b0);
 }
 
-// @f3 0x00ccac40 (community match, verified in this file)
+// @f3 0x00ccac40
 #include <stdlib.h>
 
 namespace f3m_00ccac40 {
@@ -12608,7 +12607,7 @@ void __cdecl FUN_00ccac40()
     atexit(FUN_00d91e50);
 }
 
-// @f3 0x00cc86c0 (community match, verified in this file)
+// @f3 0x00cc86c0
 #include <stdlib.h>
 
 namespace f3m_00cc86c0 {
@@ -12647,7 +12646,7 @@ void __cdecl FUN_00cc86c0()
     atexit(FUN_00d91820);
 }
 
-// @f3 0x00cc5480 (community match, verified in this file)
+// @f3 0x00cc5480
 #include <stdlib.h>
 
 namespace f3m_00cc5480 {
@@ -12686,7 +12685,7 @@ void __cdecl FUN_00cc5480()
     atexit(FUN_00d90fc0);
 }
 
-// @f3 0x00cc61a0 (community match, verified in this file)
+// @f3 0x00cc61a0
 #include <stdlib.h>
 
 namespace f3m_00cc61a0 {
@@ -12725,7 +12724,7 @@ void __cdecl FUN_00cc61a0()
     atexit(FUN_00d911f0);
 }
 
-// @f3 0x00ccfaa0 (community match, verified in this file)
+// @f3 0x00ccfaa0
 #include <stdlib.h>
 
 namespace f3m_00ccfaa0 {
@@ -12764,7 +12763,7 @@ void __cdecl FUN_00ccfaa0()
     atexit(FUN_00d92b60);
 }
 
-// @f3 0x00cc8420 (community match, verified in this file)
+// @f3 0x00cc8420
 #include <stdlib.h>
 
 namespace f3m_00cc8420 {
@@ -12803,7 +12802,7 @@ void __cdecl FUN_00cc8420()
     atexit(FUN_00d917b0);
 }
 
-// @f3 0x00cd6b60 (community match, verified in this file)
+// @f3 0x00cd6b60
 #include <stdlib.h>
 
 namespace f3m_00cd6b60 {
@@ -12842,7 +12841,7 @@ void __cdecl FUN_00cd6b60()
     atexit(FUN_00d93dc0);
 }
 
-// @f3 0x00ccb360 (community match, verified in this file)
+// @f3 0x00ccb360
 #include <stdlib.h>
 
 namespace f3m_00ccb360 {
@@ -12881,7 +12880,7 @@ void __cdecl FUN_00ccb360()
     atexit(FUN_00d91f80);
 }
 
-// @f3 0x00cc7640 (community match, verified in this file)
+// @f3 0x00cc7640
 #include <stdlib.h>
 
 namespace f3m_00cc7640 {
@@ -12920,7 +12919,7 @@ void __cdecl FUN_00cc7640()
     atexit(FUN_00d91560);
 }
 
-// @f3 0x00cc29c0 (community match, verified in this file)
+// @f3 0x00cc29c0
 #include <stdlib.h>
 
 namespace f3m_00cc29c0 {
@@ -12959,7 +12958,7 @@ void __cdecl FUN_00cc29c0()
     atexit(FUN_00d90740);
 }
 
-// @f3 0x00cc4940 (community match, verified in this file)
+// @f3 0x00cc4940
 #include <stdlib.h>
 
 namespace f3m_00cc4940 {
@@ -12998,7 +12997,7 @@ void __cdecl FUN_00cc4940()
     atexit(FUN_00d90de0);
 }
 
-// @f3 0x00cd3e80 (community match, verified in this file)
+// @f3 0x00cd3e80
 #include <stdlib.h>
 
 namespace f3m_00cd3e80 {
@@ -13037,7 +13036,7 @@ void __cdecl FUN_00cd3e80()
     atexit(FUN_00d936b0);
 }
 
-// @f3 0x00ccae80 (community match, verified in this file)
+// @f3 0x00ccae80
 #include <stdlib.h>
 
 namespace f3m_00ccae80 {
@@ -13076,7 +13075,7 @@ void __cdecl FUN_00ccae80()
     atexit(FUN_00d91eb0);
 }
 
-// @f3 0x00cd81e0 (community match, verified in this file)
+// @f3 0x00cd81e0
 #include <stdlib.h>
 
 namespace f3m_00cd81e0 {
@@ -13115,7 +13114,7 @@ void __cdecl FUN_00cd81e0()
     atexit(FUN_00d94180);
 }
 
-// @f3 0x00cc19a0 (community match, verified in this file)
+// @f3 0x00cc19a0
 #include <stdlib.h>
 
 namespace f3m_00cc19a0 {
@@ -13154,7 +13153,7 @@ void __cdecl FUN_00cc19a0()
     atexit(FUN_00d90490);
 }
 
-// @f3 0x00cd6800 (community match, verified in this file)
+// @f3 0x00cd6800
 #include <stdlib.h>
 
 namespace f3m_00cd6800 {
@@ -13193,7 +13192,7 @@ void __cdecl FUN_00cd6800()
     atexit(FUN_00d93d30);
 }
 
-// @f3 0x00cd1f60 (community match, verified in this file)
+// @f3 0x00cd1f60
 #include <stdlib.h>
 
 namespace f3m_00cd1f60 {
@@ -13232,7 +13231,7 @@ void __cdecl FUN_00cd1f60()
     atexit(FUN_00d93180);
 }
 
-// @f3 0x00cc0bc0 (community match, verified in this file)
+// @f3 0x00cc0bc0
 #include <stdlib.h>
 
 namespace f3m_00cc0bc0 {
@@ -13271,7 +13270,7 @@ void __cdecl FUN_00cc0bc0()
     atexit(FUN_00d90240);
 }
 
-// @f3 0x00ccd400 (community match, verified in this file)
+// @f3 0x00ccd400
 #include <stdlib.h>
 
 namespace f3m_00ccd400 {
@@ -13310,7 +13309,7 @@ void __cdecl FUN_00ccd400()
     atexit(FUN_00d924f0);
 }
 
-// @f3 0x00ccfb00 (community match, verified in this file)
+// @f3 0x00ccfb00
 #include <stdlib.h>
 
 namespace f3m_00ccfb00 {
@@ -13349,7 +13348,7 @@ void __cdecl FUN_00ccfb00()
     atexit(FUN_00d92b70);
 }
 
-// @f3 0x00cd4f60 (community match, verified in this file)
+// @f3 0x00cd4f60
 #include <stdlib.h>
 
 namespace f3m_00cd4f60 {
@@ -13388,7 +13387,7 @@ void __cdecl FUN_00cd4f60()
     atexit(FUN_00d93980);
 }
 
-// @f3 0x00cc8360 (community match, verified in this file)
+// @f3 0x00cc8360
 #include <stdlib.h>
 
 namespace f3m_00cc8360 {
@@ -13427,7 +13426,7 @@ void __cdecl FUN_00cc8360()
     atexit(FUN_00d91790);
 }
 
-// @f3 0x00cc7220 (community match, verified in this file)
+// @f3 0x00cc7220
 #include <stdlib.h>
 
 namespace f3m_00cc7220 {
@@ -13466,7 +13465,7 @@ void __cdecl FUN_00cc7220()
     atexit(FUN_00d914b0);
 }
 
-// @f3 0x00ccf9e0 (community match, verified in this file)
+// @f3 0x00ccf9e0
 #include <stdlib.h>
 
 namespace f3m_00ccf9e0 {
@@ -13505,7 +13504,7 @@ void __cdecl FUN_00ccf9e0()
     atexit(FUN_00d92b40);
 }
 
-// @f3 0x00cc4ac0 (community match, verified in this file)
+// @f3 0x00cc4ac0
 #include <stdlib.h>
 
 namespace f3m_00cc4ac0 {
@@ -13544,7 +13543,7 @@ void __cdecl FUN_00cc4ac0()
     atexit(FUN_00d90e20);
 }
 
-// @f3 0x00cc7c40 (community match, verified in this file)
+// @f3 0x00cc7c40
 #include <stdlib.h>
 
 namespace f3m_00cc7c40 {
@@ -13583,7 +13582,7 @@ void __cdecl FUN_00cc7c40()
     atexit(FUN_00d91660);
 }
 
-// @f3 0x00cc3020 (community match, verified in this file)
+// @f3 0x00cc3020
 #include <stdlib.h>
 
 namespace f3m_00cc3020 {
@@ -13622,7 +13621,7 @@ void __cdecl FUN_00cc3020()
     atexit(FUN_00d90850);
 }
 
-// @f3 0x00cd2e60 (community match, verified in this file)
+// @f3 0x00cd2e60
 #include <stdlib.h>
 
 namespace f3m_00cd2e60 {
@@ -13661,7 +13660,7 @@ void __cdecl FUN_00cd2e60()
     atexit(FUN_00d93400);
 }
 
-// @f3 0x00ccede0 (community match, verified in this file)
+// @f3 0x00ccede0
 #include <stdlib.h>
 
 namespace f3m_00ccede0 {
@@ -13699,7 +13698,7 @@ void __cdecl FUN_00ccede0()
     atexit(f3m_00ccede0::FUN_00d92940);
 }
 
-// @f3 0x00cdea90 (community match, verified in this file)
+// @f3 0x00cdea90
 #include <stdlib.h>
 
 namespace f3m_00cdea90 {
@@ -13737,7 +13736,7 @@ void __cdecl FUN_00cdea90()
     atexit(f3m_00cdea90::FUN_00d94750);
 }
 
-// @f3 0x00cd1060 (community match, verified in this file)
+// @f3 0x00cd1060
 #include <stdlib.h>
 
 namespace f3m_00cd1060 {
@@ -13775,7 +13774,7 @@ void __cdecl FUN_00cd1060()
     atexit(f3m_00cd1060::FUN_00d92f00);
 }
 
-// @f3 0x00ccec00 (community match, verified in this file)
+// @f3 0x00ccec00
 #include <stdlib.h>
 
 namespace f3m_00ccec00 {
@@ -13813,7 +13812,7 @@ void __cdecl FUN_00ccec00()
     atexit(f3m_00ccec00::FUN_00d928f0);
 }
 
-// @f3 0x00cc2cc0 (community match, verified in this file)
+// @f3 0x00cc2cc0
 #include <stdlib.h>
 
 namespace f3m_00cc2cc0 {
@@ -13851,7 +13850,7 @@ void __cdecl FUN_00cc2cc0()
     atexit(f3m_00cc2cc0::FUN_00d907c0);
 }
 
-// @f3 0x00cc0090 (community match, verified in this file)
+// @f3 0x00cc0090
 #include <stdlib.h>
 
 namespace f3m_00cc0090 {
@@ -13889,7 +13888,7 @@ void __cdecl FUN_00cc0090()
     atexit(f3m_00cc0090::FUN_00d90070);
 }
 
-// @f3 0x00cc8ba0 (community match, verified in this file)
+// @f3 0x00cc8ba0
 #include <stdlib.h>
 
 namespace f3m_00cc8ba0 {
@@ -13927,7 +13926,7 @@ void __cdecl FUN_00cc8ba0()
     atexit(f3m_00cc8ba0::FUN_00d918f0);
 }
 
-// @f3 0x00cc8300 (community match, verified in this file)
+// @f3 0x00cc8300
 #include <stdlib.h>
 
 namespace f3m_00cc8300 {
@@ -13965,7 +13964,7 @@ void __cdecl FUN_00cc8300()
     atexit(f3m_00cc8300::FUN_00d91780);
 }
 
-// @f3 0x00cd2200 (community match, verified in this file)
+// @f3 0x00cd2200
 #include <stdlib.h>
 
 namespace f3m_00cd2200 {
@@ -14003,7 +14002,7 @@ void __cdecl FUN_00cd2200()
     atexit(f3m_00cd2200::FUN_00d931f0);
 }
 
-// @f3 0x00cccc20 (community match, verified in this file)
+// @f3 0x00cccc20
 #include <stdlib.h>
 
 namespace f3m_00cccc20 {
@@ -14041,7 +14040,7 @@ void __cdecl FUN_00cccc20()
     atexit(f3m_00cccc20::FUN_00d923a0);
 }
 
-// @f3 0x00cc99e0 (community match, verified in this file)
+// @f3 0x00cc99e0
 #include <stdlib.h>
 
 namespace f3m_00cc99e0 {
@@ -14079,7 +14078,7 @@ void __cdecl FUN_00cc99e0()
     atexit(f3m_00cc99e0::FUN_00d91b50);
 }
 
-// @f3 0x00cc17c0 (community match, verified in this file)
+// @f3 0x00cc17c0
 #include <stdlib.h>
 
 namespace f3m_00cc17c0 {
@@ -14117,7 +14116,7 @@ void __cdecl FUN_00cc17c0()
     atexit(f3m_00cc17c0::FUN_00d90440);
 }
 
-// @f3 0x00ccd0a0 (community match, verified in this file)
+// @f3 0x00ccd0a0
 #include <stdlib.h>
 
 namespace f3m_00ccd0a0
@@ -14153,7 +14152,7 @@ void __cdecl FUN_00ccd0a0()
     atexit(f3m_00ccd0a0::FUN_00d92460);
 }
 
-// @f3 0x00cd0fa0 (community match, verified in this file)
+// @f3 0x00cd0fa0
 #include <stdlib.h>
 
 namespace f3m_00cd0fa0 {
@@ -14191,7 +14190,7 @@ void __cdecl FUN_00cd0fa0()
     atexit(f3m_00cd0fa0::FUN_00d92ee0);
 }
 
-// @f3 0x00cd1fc0 (community match, verified in this file)
+// @f3 0x00cd1fc0
 #include <stdlib.h>
 
 namespace f3m_00cd1fc0 {
@@ -14229,7 +14228,7 @@ void __cdecl FUN_00cd1fc0()
     atexit(f3m_00cd1fc0::FUN_00d93190);
 }
 
-// @f3 0x00cd1720 (community match, verified in this file)
+// @f3 0x00cd1720
 #include <stdlib.h>
 
 namespace f3m_00cd1720 {
@@ -14267,7 +14266,7 @@ void __cdecl FUN_00cd1720()
     atexit(f3m_00cd1720::FUN_00d93020);
 }
 
-// @f3 0x00ccd880 (community match, verified in this file)
+// @f3 0x00ccd880
 #include <stdlib.h>
 
 namespace f3m_00ccd880 {
@@ -14305,7 +14304,7 @@ void __cdecl FUN_00ccd880()
     atexit(f3m_00ccd880::FUN_00d925b0);
 }
 
-// @f3 0x00cce360 (community match, verified in this file)
+// @f3 0x00cce360
 #include <stdlib.h>
 
 namespace f3m_00cce360 {
@@ -14343,7 +14342,7 @@ void __cdecl FUN_00cce360()
     atexit(f3m_00cce360::FUN_00d92780);
 }
 
-// @f3 0x00cc45e0 (community match, verified in this file)
+// @f3 0x00cc45e0
 #include <stdlib.h>
 
 namespace f3m_00cc45e0 {
@@ -14381,7 +14380,7 @@ void __cdecl FUN_00cc45e0()
     atexit(f3m_00cc45e0::FUN_00d90d50);
 }
 
-// @f3 0x00cd52c0 (community match, verified in this file)
+// @f3 0x00cd52c0
 #include <stdlib.h>
 
 namespace f3m_00cd52c0 {
@@ -14419,7 +14418,7 @@ void __cdecl FUN_00cd52c0()
     atexit(f3m_00cd52c0::FUN_00d93a10);
 }
 
-// @f3 0x00cd4660 (community match, verified in this file)
+// @f3 0x00cd4660
 #include <stdlib.h>
 
 namespace f3m_00cd4660 {
@@ -14457,7 +14456,7 @@ void __cdecl FUN_00cd4660()
     atexit(f3m_00cd4660::FUN_00d93800);
 }
 
-// @f3 0x00cd50e0 (community match, verified in this file)
+// @f3 0x00cd50e0
 #include <stdlib.h>
 
 namespace f3m_00cd50e0 {
@@ -14495,7 +14494,7 @@ void __cdecl FUN_00cd50e0()
     atexit(f3m_00cd50e0::FUN_00d939c0);
 }
 
-// @f3 0x00cc9380 (community match, verified in this file)
+// @f3 0x00cc9380
 #include <stdlib.h>
 
 namespace f3m_00cc9380 {
@@ -14533,7 +14532,7 @@ void __cdecl FUN_00cc9380()
     atexit(f3m_00cc9380::FUN_00d91a40);
 }
 
-// @f3 0x00cc92c0 (community match, verified in this file)
+// @f3 0x00cc92c0
 #include <stdlib.h>
 
 namespace f3m_00cc92c0 {
@@ -14571,7 +14570,7 @@ void __cdecl FUN_00cc92c0()
     atexit(f3m_00cc92c0::FUN_00d91a20);
 }
 
-// @f3 0x00cd7f40 (community match, verified in this file)
+// @f3 0x00cd7f40
 #include <stdlib.h>
 
 namespace f3m_00cd7f40 {
@@ -14609,7 +14608,7 @@ void __cdecl FUN_00cd7f40()
     atexit(f3m_00cd7f40::FUN_00d94110);
 }
 
-// @f3 0x00cd6920 (community match, verified in this file)
+// @f3 0x00cd6920
 #include <stdlib.h>
 
 namespace f3m_00cd6920 {
@@ -14647,7 +14646,7 @@ void __cdecl FUN_00cd6920()
     atexit(f3m_00cd6920::FUN_00d93d60);
 }
 
-// @f3 0x00ccdca0 (community match, verified in this file)
+// @f3 0x00ccdca0
 #include <stdlib.h>
 
 namespace f3m_00ccdca0 {
@@ -14685,7 +14684,7 @@ void __cdecl FUN_00ccdca0()
     atexit(f3m_00ccdca0::FUN_00d92660);
 }
 
-// @f3 0x00cc98c0 (community match, verified in this file)
+// @f3 0x00cc98c0
 #include <stdlib.h>
 
 namespace f3m_00cc98c0 {
@@ -14723,7 +14722,7 @@ void __cdecl FUN_00cc98c0()
     atexit(f3m_00cc98c0::FUN_00d91b20);
 }
 
-// @f3 0x00cd8840 (community match, verified in this file)
+// @f3 0x00cd8840
 #include <stdlib.h>
 
 namespace f3m_00cd8840 {
@@ -14761,7 +14760,7 @@ void __cdecl FUN_00cd8840()
     atexit(f3m_00cd8840::FUN_00d94290);
 }
 
-// @f3 0x00cdda80 (community match, verified in this file)
+// @f3 0x00cdda80
 #include <stdlib.h>
 
 namespace f3m_00cdda80 {
@@ -14799,7 +14798,7 @@ void __cdecl FUN_00cdda80()
     atexit(f3m_00cdda80::FUN_00d944f0);
 }
 
-// @f3 0x00cde430 (community match, verified in this file)
+// @f3 0x00cde430
 #include <stdlib.h>
 
 namespace f3m_00cde430 {
@@ -14837,7 +14836,7 @@ void __cdecl FUN_00cde430()
     atexit(f3m_00cde430::FUN_00d94640);
 }
 
-// @f3 0x00cc7280 (community match, verified in this file)
+// @f3 0x00cc7280
 #include <stdlib.h>
 
 namespace f3m_00cc7280 {
@@ -14875,7 +14874,7 @@ void __cdecl FUN_00cc7280()
     atexit(f3m_00cc7280::FUN_00d914c0);
 }
 
-// @f3 0x00cd40c0 (community match, verified in this file)
+// @f3 0x00cd40c0
 #include <stdlib.h>
 
 namespace f3m_00cd40c0 {
@@ -14913,7 +14912,7 @@ void __cdecl FUN_00cd40c0()
     atexit(f3m_00cd40c0::FUN_00d93710);
 }
 
-// @f3 0x00cd5c40 (community match, verified in this file)
+// @f3 0x00cd5c40
 extern C0043b7f0 DAT_010732c0;
 extern char DAT_00df7e20[];
 namespace f3m_00cd5c40 {
@@ -14935,7 +14934,7 @@ void FUN_00cd5c40()
 }
 }   // namespace f3m_00cd5c40
 
-// @f3 0x00cc6f20 (community match, verified in this file)
+// @f3 0x00cc6f20
 #include <stdlib.h>
 
 namespace f3m_00cc6f20 {
@@ -14973,7 +14972,7 @@ void __cdecl FUN_00cc6f20()
     atexit(f3m_00cc6f20::FUN_00d91430);
 }
 
-// @f3 0x00cc7580 (community match, verified in this file)
+// @f3 0x00cc7580
 #include <stdlib.h>
 
 namespace f3m_00cc7580 {
@@ -15011,7 +15010,7 @@ void __cdecl FUN_00cc7580()
     atexit(f3m_00cc7580::FUN_00d91540);
 }
 
-// @f3 0x00cd3e20 (community match, verified in this file)
+// @f3 0x00cd3e20
 #include <stdlib.h>
 
 namespace f3m_00cd3e20 {
@@ -15049,7 +15048,7 @@ void __cdecl FUN_00cd3e20()
     atexit(f3m_00cd3e20::FUN_00d936a0);
 }
 
-// @f3 0x00cd6620 (community match, verified in this file)
+// @f3 0x00cd6620
 #include <stdlib.h>
 
 namespace f3m_00cd6620 {
@@ -15087,7 +15086,7 @@ void __cdecl FUN_00cd6620()
     atexit(f3m_00cd6620::FUN_00d93ce0);
 }
 
-// @f3 0x00cd32e0 (community match, verified in this file)
+// @f3 0x00cd32e0
 #include <stdlib.h>
 
 namespace f3m_00cd32e0 {
@@ -15125,7 +15124,7 @@ void __cdecl FUN_00cd32e0()
     atexit(f3m_00cd32e0::FUN_00d934c0);
 }
 
-// @f3 0x00cd11e0 (community match, verified in this file)
+// @f3 0x00cd11e0
 #include <stdlib.h>
 
 namespace f3m_00cd11e0 {
@@ -15163,7 +15162,7 @@ void __cdecl FUN_00cd11e0()
     atexit(f3m_00cd11e0::FUN_00d92f40);
 }
 
-// @f3 0x00cc83c0 (community match, verified in this file)
+// @f3 0x00cc83c0
 #include <stdlib.h>
 
 namespace f3m_00cc83c0 {
@@ -15201,7 +15200,7 @@ void __cdecl FUN_00cc83c0()
     atexit(f3m_00cc83c0::FUN_00d917a0);
 }
 
-// @f3 0x00cc9a40 (community match, verified in this file)
+// @f3 0x00cc9a40
 #include <stdlib.h>
 
 namespace f3m_00cc9a40 {
@@ -15239,7 +15238,7 @@ void __cdecl FUN_00cc9a40()
     atexit(f3m_00cc9a40::FUN_00d91b60);
 }
 
-// @f3 0x00cce7e0 (community match, verified in this file)
+// @f3 0x00cce7e0
 #include <stdlib.h>
 
 namespace f3m_00cce7e0 {
@@ -15277,7 +15276,7 @@ void __cdecl FUN_00cce7e0()
     atexit(f3m_00cce7e0::FUN_00d92840);
 }
 
-// @f3 0x00cde250 (community match, verified in this file)
+// @f3 0x00cde250
 #include <stdlib.h>
 
 namespace f3m_00cde250 {
@@ -15315,7 +15314,7 @@ void __cdecl FUN_00cde250()
     atexit(f3m_00cde250::FUN_00d945f0);
 }
 
-// @f3 0x00cd0a60 (community match, verified in this file)
+// @f3 0x00cd0a60
 #include <stdlib.h>
 
 namespace f3m_00cd0a60 {
@@ -15353,7 +15352,7 @@ void __cdecl FUN_00cd0a60()
     atexit(f3m_00cd0a60::FUN_00d92e00);
 }
 
-// @f3 0x00cc8780 (community match, verified in this file)
+// @f3 0x00cc8780
 #include <stdlib.h>
 
 namespace f3m_00cc8780 {
@@ -15391,7 +15390,7 @@ void __cdecl FUN_00cc8780()
     atexit(f3m_00cc8780::FUN_00d91840);
 }
 
-// @f3 0x00ccb120 (community match, verified in this file)
+// @f3 0x00ccb120
 #include <stdlib.h>
 
 namespace f3m_00ccb120 {
@@ -15429,7 +15428,7 @@ void __cdecl FUN_00ccb120()
     atexit(f3m_00ccb120::FUN_00d91f20);
 }
 
-// @f3 0x00cc5f00 (community match, verified in this file)
+// @f3 0x00cc5f00
 #include <stdlib.h>
 
 namespace f3m_00cc5f00 {
@@ -15467,7 +15466,7 @@ void __cdecl FUN_00cc5f00()
     atexit(f3m_00cc5f00::FUN_00d91180);
 }
 
-// @f3 0x00cde610 (community match, verified in this file)
+// @f3 0x00cde610
 #include <stdlib.h>
 
 namespace f3m_00cde610 {
@@ -15505,7 +15504,7 @@ void __cdecl FUN_00cde610()
     atexit(f3m_00cde610::FUN_00d94690);
 }
 
-// @f3 0x00cca580 (community match, verified in this file)
+// @f3 0x00cca580
 #include <stdlib.h>
 
 namespace f3m_00cca580 {
@@ -15543,7 +15542,7 @@ void __cdecl FUN_00cca580()
     atexit(f3m_00cca580::FUN_00d91d40);
 }
 
-// @f3 0x00cce180 (community match, verified in this file)
+// @f3 0x00cce180
 #include <stdlib.h>
 
 namespace f3m_00cce180 {
@@ -15581,7 +15580,7 @@ void __cdecl FUN_00cce180()
     atexit(f3m_00cce180::FUN_00d92730);
 }
 
-// @f3 0x00cd1d20 (community match, verified in this file)
+// @f3 0x00cd1d20
 #include <stdlib.h>
 
 namespace f3m_00cd1d20 {
@@ -15619,7 +15618,7 @@ void __cdecl FUN_00cd1d20()
     atexit(f3m_00cd1d20::FUN_00d93120);
 }
 
-// @f3 0x00cc3f20 (community match, verified in this file)
+// @f3 0x00cc3f20
 #include <stdlib.h>
 
 namespace f3m_00cc3f20 {
@@ -15657,7 +15656,7 @@ void __cdecl FUN_00cc3f20()
     atexit(f3m_00cc3f20::FUN_00d90c30);
 }
 
-// @f3 0x00cd7280 (community match, verified in this file)
+// @f3 0x00cd7280
 #include <stdlib.h>
 
 namespace f3m_00cd7280 {
@@ -15695,7 +15694,7 @@ void __cdecl FUN_00cd7280()
     atexit(f3m_00cd7280::FUN_00d93ef0);
 }
 
-// @f3 0x00cd7dc0 (community match, verified in this file)
+// @f3 0x00cd7dc0
 #include <stdlib.h>
 
 namespace f3m_00cd7dc0 {
@@ -15733,7 +15732,7 @@ void __cdecl FUN_00cd7dc0()
     atexit(f3m_00cd7dc0::FUN_00d940d0);
 }
 
-// @f3 0x00cc2ba0 (community match, verified in this file)
+// @f3 0x00cc2ba0
 #include <stdlib.h>
 
 namespace f3m_00cc2ba0 {
@@ -15771,7 +15770,7 @@ void __cdecl FUN_00cc2ba0()
     atexit(f3m_00cc2ba0::FUN_00d90790);
 }
 
-// @f3 0x00cd8ea0 (community match, verified in this file)
+// @f3 0x00cd8ea0
 #include <stdlib.h>
 
 namespace f3m_00cd8ea0 {
@@ -15809,7 +15808,7 @@ void __cdecl FUN_00cd8ea0()
     atexit(f3m_00cd8ea0::FUN_00d943a0);
 }
 
-// @f3 0x00cd0700 (community match, verified in this file)
+// @f3 0x00cd0700
 #include <stdlib.h>
 
 namespace f3m_00cd0700 {
@@ -15847,7 +15846,7 @@ void __cdecl FUN_00cd0700()
     atexit(f3m_00cd0700::FUN_00d92d70);
 }
 
-// @f3 0x00ccffe0 (community match, verified in this file)
+// @f3 0x00ccffe0
 #include <stdlib.h>
 
 namespace f3m_00ccffe0 {
@@ -15885,7 +15884,7 @@ void __cdecl FUN_00ccffe0()
     atexit(f3m_00ccffe0::FUN_00d92c40);
 }
 
-// @f3 0x00cc4a00 (community match, verified in this file)
+// @f3 0x00cc4a00
 #include <stdlib.h>
 
 namespace f3m_00cc4a00 {
@@ -15923,7 +15922,7 @@ void __cdecl FUN_00cc4a00()
     atexit(f3m_00cc4a00::FUN_00d90e00);
 }
 
-// @f3 0x00cd79a0 (community match, verified in this file)
+// @f3 0x00cd79a0
 #include <stdlib.h>
 
 namespace f3m_00cd79a0 {
@@ -15961,7 +15960,7 @@ void __cdecl FUN_00cd79a0()
     atexit(f3m_00cd79a0::FUN_00d94020);
 }
 
-// @f3 0x00cc8b40 (community match, verified in this file)
+// @f3 0x00cc8b40
 #include <stdlib.h>
 
 namespace f3m_00cc8b40 {
@@ -15999,7 +15998,7 @@ void __cdecl FUN_00cc8b40()
     atexit(f3m_00cc8b40::FUN_00d918e0);
 }
 
-// @f3 0x00cd1a80 (community match, verified in this file)
+// @f3 0x00cd1a80
 #include <stdlib.h>
 
 namespace f3m_00cd1a80 {
@@ -16037,7 +16036,7 @@ void __cdecl FUN_00cd1a80()
     atexit(f3m_00cd1a80::FUN_00d930b0);
 }
 
-// @f3 0x00cd3be0 (community match, verified in this file)
+// @f3 0x00cd3be0
 #include <stdlib.h>
 
 namespace f3m_00cd3be0 {
@@ -16075,7 +16074,7 @@ void __cdecl FUN_00cd3be0()
     atexit(f3m_00cd3be0::FUN_00d93640);
 }
 
-// @f3 0x00cd8180 (community match, verified in this file)
+// @f3 0x00cd8180
 #include <stdlib.h>
 
 namespace f3m_00cd8180 {
@@ -16113,7 +16112,7 @@ void __cdecl FUN_00cd8180()
     atexit(f3m_00cd8180::FUN_00d94170);
 }
 
-// @f3 0x00cc9200 (community match, verified in this file)
+// @f3 0x00cc9200
 #include <stdlib.h>
 
 namespace f3m_00cc9200 {
@@ -16151,7 +16150,7 @@ void __cdecl FUN_00cc9200()
     atexit(f3m_00cc9200::FUN_00d91a00);
 }
 
-// @f3 0x00cc4220 (community match, verified in this file)
+// @f3 0x00cc4220
 #include <stdlib.h>
 
 namespace f3m_00cc4220 {
@@ -16189,7 +16188,7 @@ void __cdecl FUN_00cc4220()
     atexit(f3m_00cc4220::FUN_00d90cb0);
 }
 
-// @f3 0x00cc4700 (community match, verified in this file)
+// @f3 0x00cc4700
 #include <stdlib.h>
 
 namespace f3m_00cc4700 {
@@ -16227,7 +16226,7 @@ void __cdecl FUN_00cc4700()
     atexit(f3m_00cc4700::FUN_00d90d80);
 }
 
-// @f3 0x00cc72e0 (community match, verified in this file)
+// @f3 0x00cc72e0
 #include <stdlib.h>
 
 namespace f3m_00cc72e0 {
@@ -16265,7 +16264,7 @@ void __cdecl FUN_00cc72e0()
     atexit(f3m_00cc72e0::FUN_00d914d0);
 }
 
-// @f3 0x00ccbc60 (community match, verified in this file)
+// @f3 0x00ccbc60
 #include <stdlib.h>
 
 namespace f3m_00ccbc60 {
@@ -16303,7 +16302,7 @@ void __cdecl FUN_00ccbc60()
     atexit(f3m_00ccbc60::FUN_00d92100);
 }
 
-// @f3 0x00cc2840 (community match, verified in this file)
+// @f3 0x00cc2840
 #include <stdlib.h>
 
 namespace f3m_00cc2840 {
@@ -16341,7 +16340,7 @@ void __cdecl FUN_00cc2840()
     atexit(f3m_00cc2840::FUN_00d90700);
 }
 
-// @f3 0x00cd7820 (community match, verified in this file)
+// @f3 0x00cd7820
 #include <stdlib.h>
 
 namespace f3m_00cd7820 {
@@ -16379,7 +16378,7 @@ void __cdecl FUN_00cd7820()
     atexit(f3m_00cd7820::FUN_00d93fe0);
 }
 
-// @f3 0x00cd4960 (community match, verified in this file)
+// @f3 0x00cd4960
 #include <stdlib.h>
 
 namespace f3m_00cd4960 {
@@ -16417,7 +16416,7 @@ void __cdecl FUN_00cd4960()
     atexit(f3m_00cd4960::FUN_00d93880);
 }
 
-// @f3 0x00cd5e20 (community match, verified in this file)
+// @f3 0x00cd5e20
 #include <stdlib.h>
 
 namespace f3m_00cd5e20 {
@@ -16438,7 +16437,7 @@ void __cdecl FUN_00cd5e20()
     atexit(f3m_00cd5e20::FUN_00d90c10);
 }
 
-// @f3 0x00cca760 (community match, verified in this file)
+// @f3 0x00cca760
 #include <stdlib.h>
 
 namespace f3m_00cca760 {
@@ -16476,7 +16475,7 @@ void __cdecl FUN_00cca760()
     atexit(f3m_00cca760::FUN_00d91d90);
 }
 
-// @f3 0x00cd7d60 (community match, verified in this file)
+// @f3 0x00cd7d60
 #include <stdlib.h>
 
 namespace f3m_00cd7d60 {
@@ -16514,7 +16513,7 @@ void __cdecl FUN_00cd7d60()
     atexit(f3m_00cd7d60::FUN_00d940c0);
 }
 
-// @f3 0x00cc8840 (community match, verified in this file)
+// @f3 0x00cc8840
 #include <stdlib.h>
 
 namespace f3m_00cc8840 {
@@ -16552,7 +16551,7 @@ void __cdecl FUN_00cc8840()
     atexit(f3m_00cc8840::FUN_00d91860);
 }
 
-// @f3 0x00cc7340 (community match, verified in this file)
+// @f3 0x00cc7340
 #include <stdlib.h>
 
 namespace f3m_00cc7340 {
@@ -16590,7 +16589,7 @@ void __cdecl FUN_00cc7340()
     atexit(f3m_00cc7340::FUN_00d914e0);
 }
 
-// @f3 0x00cd46c0 (community match, verified in this file)
+// @f3 0x00cd46c0
 #include <stdlib.h>
 
 namespace f3m_00cd46c0 {
@@ -16628,7 +16627,7 @@ void __cdecl FUN_00cd46c0()
     atexit(f3m_00cd46c0::FUN_00d93810);
 }
 
-// @f3 0x00cc89c0 (community match, verified in this file)
+// @f3 0x00cc89c0
 #include <stdlib.h>
 
 namespace f3m_00cc89c0 {
@@ -16666,7 +16665,7 @@ void __cdecl FUN_00cc89c0()
     atexit(f3m_00cc89c0::FUN_00d918a0);
 }
 
-// @f3 0x00cd6980 (community match, verified in this file)
+// @f3 0x00cd6980
 #include <stdlib.h>
 
 namespace f3m_00cd6980 {
@@ -16704,7 +16703,7 @@ void __cdecl FUN_00cd6980()
     atexit(f3m_00cd6980::FUN_00d93d70);
 }
 
-// @f3 0x00cd7b80 (community match, verified in this file)
+// @f3 0x00cd7b80
 #include <stdlib.h>
 
 namespace f3m_00cd7b80 {
@@ -16742,7 +16741,7 @@ void __cdecl FUN_00cd7b80()
     atexit(f3m_00cd7b80::FUN_00d94070);
 }
 
-// @f3 0x00ccd940 (community match, verified in this file)
+// @f3 0x00ccd940
 #include <stdlib.h>
 
 namespace f3m_00ccd940 {
@@ -16780,7 +16779,7 @@ void __cdecl FUN_00ccd940()
     atexit(f3m_00ccd940::FUN_00d925d0);
 }
 
-// @f3 0x00cc0030 (community match, verified in this file)
+// @f3 0x00cc0030
 #include <stdlib.h>
 
 namespace f3m_00cc0030 {
@@ -16818,7 +16817,7 @@ void __cdecl FUN_00cc0030()
     atexit(f3m_00cc0030::FUN_00d90060);
 }
 
-// @f3 0x00cc7a60 (community match, verified in this file)
+// @f3 0x00cc7a60
 #include <stdlib.h>
 
 namespace f3m_00cc7a60 {
@@ -16856,7 +16855,7 @@ void __cdecl FUN_00cc7a60()
     atexit(f3m_00cc7a60::FUN_00d91610);
 }
 
-// @f3 0x00cd47e0 (community match, verified in this file)
+// @f3 0x00cd47e0
 #include <stdlib.h>
 
 namespace f3m_00cd47e0 {
@@ -16894,7 +16893,7 @@ void __cdecl FUN_00cd47e0()
     atexit(f3m_00cd47e0::FUN_00d93840);
 }
 
-// @f3 0x00cc04a0 (community match, verified in this file)
+// @f3 0x00cc04a0
 #include <stdlib.h>
 
 namespace f3m_00cc04a0 {
@@ -16932,7 +16931,7 @@ void __cdecl FUN_00cc04a0()
     atexit(f3m_00cc04a0::FUN_00d90110);
 }
 
-// @f3 0x00ccb540 (community match, verified in this file)
+// @f3 0x00ccb540
 #include <stdlib.h>
 
 namespace f3m_00ccb540 {
@@ -16970,7 +16969,7 @@ void __cdecl FUN_00ccb540()
     atexit(f3m_00ccb540::FUN_00d91fd0);
 }
 
-// @f3 0x00cc2960 (community match, verified in this file)
+// @f3 0x00cc2960
 #include <stdlib.h>
 
 namespace f3m_00cc2960 {
@@ -17008,7 +17007,7 @@ void __cdecl FUN_00cc2960()
     atexit(f3m_00cc2960::FUN_00d90730);
 }
 
-// @f3 0x00cd5a40 (community match, verified in this file)
+// @f3 0x00cd5a40
 #include <stdlib.h>
 
 namespace f3m_00cd5a40 {
@@ -17046,7 +17045,7 @@ void __cdecl FUN_00cd5a40()
     atexit(f3m_00cd5a40::FUN_00d93b50);
 }
 
-// @f3 0x00cde490 (community match, verified in this file)
+// @f3 0x00cde490
 #include <stdlib.h>
 
 namespace f3m_00cde490 {
@@ -17084,7 +17083,7 @@ void __cdecl FUN_00cde490()
     atexit(f3m_00cde490::FUN_00d94650);
 }
 
-// @f3 0x00cddc60 (community match, verified in this file)
+// @f3 0x00cddc60
 #include <stdlib.h>
 
 namespace f3m_00cddc60 {
@@ -17122,7 +17121,7 @@ void __cdecl FUN_00cddc60()
     atexit(f3m_00cddc60::FUN_00d94540);
 }
 
-// @f3 0x00cc9980 (community match, verified in this file)
+// @f3 0x00cc9980
 #include <stdlib.h>
 
 namespace f3m_00cc9980 {
@@ -17160,7 +17159,7 @@ void __cdecl FUN_00cc9980()
     atexit(f3m_00cc9980::FUN_00d91b40);
 }
 
-// @f3 0x00cd8d80 (community match, verified in this file)
+// @f3 0x00cd8d80
 extern RegistrySetting DAT_00f655a0;
 namespace f3m_00cd8d80 {
 void __cdecl FUN_00d94370();
@@ -17172,7 +17171,7 @@ void __cdecl FUN_00cd8d80()
 }
 }   // namespace f3m_00cd8d80
 
-// @f3 0x00cc5d20 (community match, verified in this file)
+// @f3 0x00cc5d20
 #include <stdlib.h>
 
 namespace f3m_00cc5d20 {
@@ -17210,7 +17209,7 @@ void __cdecl FUN_00cc5d20()
     atexit(f3m_00cc5d20::FUN_00d91130);
 }
 
-// @f3 0x00cc3f80 (community match, verified in this file)
+// @f3 0x00cc3f80
 #include <stdlib.h>
 
 namespace f3m_00cc3f80 {
@@ -17248,7 +17247,7 @@ void __cdecl FUN_00cc3f80()
     atexit(f3m_00cc3f80::FUN_00d90c40);
 }
 
-// @f3 0x00cc18e0 (community match, verified in this file)
+// @f3 0x00cc18e0
 #include <stdlib.h>
 
 namespace f3m_00cc18e0 {
@@ -17286,7 +17285,7 @@ void __cdecl FUN_00cc18e0()
     atexit(f3m_00cc18e0::FUN_00d90470);
 }
 
-// @f3 0x00cc5120 (community match, verified in this file)
+// @f3 0x00cc5120
 #include <stdlib.h>
 
 namespace f3m_00cc5120 {
@@ -17324,7 +17323,7 @@ void __cdecl FUN_00cc5120()
     atexit(f3m_00cc5120::FUN_00d90f30);
 }
 
-// @f3 0x00cd2800 (community match, verified in this file)
+// @f3 0x00cd2800
 #include <stdlib.h>
 
 namespace f3m_00cd2800 {
@@ -17362,7 +17361,7 @@ void __cdecl FUN_00cd2800()
     atexit(f3m_00cd2800::FUN_00d932f0);
 }
 
-// @f3 0x00cd7be0 (community match, verified in this file)
+// @f3 0x00cd7be0
 #include <stdlib.h>
 
 namespace f3m_00cd7be0 {
@@ -17400,7 +17399,7 @@ void __cdecl FUN_00cd7be0()
     atexit(f3m_00cd7be0::FUN_00d94080);
 }
 
-// @f3 0x00cd4ae0 (community match, verified in this file)
+// @f3 0x00cd4ae0
 #include <stdlib.h>
 
 namespace f3m_00cd4ae0 {
@@ -17438,7 +17437,7 @@ void __cdecl FUN_00cd4ae0()
     atexit(f3m_00cd4ae0::FUN_00d938c0);
 }
 
-// @f3 0x00cd7220 (community match, verified in this file)
+// @f3 0x00cd7220
 #include <stdlib.h>
 
 namespace f3m_00cd7220 {
@@ -17476,7 +17475,7 @@ void __cdecl FUN_00cd7220()
     atexit(f3m_00cd7220::FUN_00d93ee0);
 }
 
-// @f3 0x00ccf500 (community match, verified in this file)
+// @f3 0x00ccf500
 #include <stdlib.h>
 
 namespace f3m_00ccf500 {
@@ -17514,7 +17513,7 @@ void __cdecl FUN_00ccf500()
     atexit(f3m_00ccf500::FUN_00d92a70);
 }
 
-// @f3 0x00cc6620 (community match, verified in this file)
+// @f3 0x00cc6620
 #include <stdlib.h>
 
 namespace f3m_00cc6620 {
@@ -17552,7 +17551,7 @@ void __cdecl FUN_00cc6620()
     atexit(f3m_00cc6620::FUN_00d912b0);
 }
 
-// @f3 0x00cd8660 (community match, verified in this file)
+// @f3 0x00cd8660
 #include <stdlib.h>
 
 namespace f3m_00cd8660 {
@@ -17590,7 +17589,7 @@ void __cdecl FUN_00cd8660()
     atexit(f3m_00cd8660::FUN_00d94240);
 }
 
-// @f3 0x00cc95c0 (community match, verified in this file)
+// @f3 0x00cc95c0
 #include <stdlib.h>
 
 namespace f3m_00cc95c0 {
@@ -17628,7 +17627,7 @@ void __cdecl FUN_00cc95c0()
     atexit(f3m_00cc95c0::FUN_00d91aa0);
 }
 
-// @f3 0x00cd27a0 (community match, verified in this file)
+// @f3 0x00cd27a0
 #include <stdlib.h>
 
 namespace f3m_00cd27a0 {
@@ -17666,7 +17665,7 @@ void __cdecl FUN_00cd27a0()
     atexit(f3m_00cd27a0::FUN_00d932e0);
 }
 
-// @f3 0x00cd12a0 (community match, verified in this file)
+// @f3 0x00cd12a0
 #include <stdlib.h>
 
 namespace f3m_00cd12a0 {
@@ -17704,7 +17703,7 @@ void __cdecl FUN_00cd12a0()
     atexit(f3m_00cd12a0::FUN_00d92f60);
 }
 
-// @f3 0x00cc9c20 (community match, verified in this file)
+// @f3 0x00cc9c20
 #include <stdlib.h>
 
 namespace f3m_00cc9c20 {
@@ -17742,7 +17741,7 @@ void __cdecl FUN_00cc9c20()
     atexit(f3m_00cc9c20::FUN_00d91bb0);
 }
 
-// @f3 0x00cd8fc0 (community match, verified in this file)
+// @f3 0x00cd8fc0
 #include <stdlib.h>
 
 namespace f3m_00cd8fc0 {
@@ -17780,7 +17779,7 @@ void __cdecl FUN_00cd8fc0()
     atexit(f3m_00cd8fc0::FUN_00d943d0);
 }
 
-// @f3 0x00cccec0 (community match, verified in this file)
+// @f3 0x00cccec0
 #include <stdlib.h>
 
 namespace f3m_00cccec0 {
@@ -17818,7 +17817,7 @@ void __cdecl FUN_00cccec0()
     atexit(f3m_00cccec0::FUN_00d92410);
 }
 
-// @f3 0x00cd69e0 (community match, verified in this file)
+// @f3 0x00cd69e0
 #include <stdlib.h>
 
 namespace f3m_00cd69e0 {
@@ -17856,7 +17855,7 @@ void __cdecl FUN_00cd69e0()
     atexit(f3m_00cd69e0::FUN_00d93d80);
 }
 
-// @f3 0x00cc5ba0 (community match, verified in this file)
+// @f3 0x00cc5ba0
 #include <stdlib.h>
 
 namespace f3m_00cc5ba0 {
@@ -17894,7 +17893,7 @@ void __cdecl FUN_00cc5ba0()
     atexit(f3m_00cc5ba0::FUN_00d910f0);
 }
 
-// @f3 0x00cdfb30 (community match, verified in this file)
+// @f3 0x00cdfb30
 #include <stdlib.h>
 
 namespace f3m_00cdfb30 {
@@ -17932,7 +17931,7 @@ void __cdecl FUN_00cdfb30()
     atexit(f3m_00cdfb30::FUN_00d94a50);
 }
 
-// @f3 0x00ccd2e0 (community match, verified in this file)
+// @f3 0x00ccd2e0
 #include <stdlib.h>
 
 namespace f3m_00ccd2e0 {
@@ -17970,7 +17969,7 @@ void __cdecl FUN_00ccd2e0()
     atexit(f3m_00ccd2e0::FUN_00d924c0);
 }
 
-// @f3 0x00cd1780 (community match, verified in this file)
+// @f3 0x00cd1780
 #include <stdlib.h>
 
 namespace f3m_00cd1780 {
@@ -18008,7 +18007,7 @@ void __cdecl FUN_00cd1780()
     atexit(f3m_00cd1780::FUN_00d93030);
 }
 
-// @f3 0x00cc6800 (community match, verified in this file)
+// @f3 0x00cc6800
 #include <stdlib.h>
 
 namespace f3m_00cc6800 {
@@ -18046,7 +18045,7 @@ void __cdecl FUN_00cc6800()
     atexit(f3m_00cc6800::FUN_00d91300);
 }
 
-// @f3 0x00ccb780 (community match, verified in this file)
+// @f3 0x00ccb780
 #include <stdlib.h>
 
 namespace f3m_00ccb780 {
@@ -18084,7 +18083,7 @@ void __cdecl FUN_00ccb780()
     atexit(f3m_00ccb780::FUN_00d92030);
 }
 
-// @f3 0x00cd09a0 (community match, verified in this file)
+// @f3 0x00cd09a0
 #include <stdlib.h>
 
 namespace f3m_00cd09a0 {
@@ -18122,7 +18121,7 @@ void __cdecl FUN_00cd09a0()
     atexit(f3m_00cd09a0::FUN_00d92de0);
 }
 
-// @f3 0x00cd45a0 (community match, verified in this file)
+// @f3 0x00cd45a0
 #include <stdlib.h>
 
 namespace f3m_00cd45a0 {
@@ -18160,7 +18159,7 @@ void __cdecl FUN_00cd45a0()
     atexit(f3m_00cd45a0::FUN_00d937e0);
 }
 
-// @f3 0x00cc07a0 (community match, verified in this file)
+// @f3 0x00cc07a0
 #include <stdlib.h>
 
 namespace f3m_00cc07a0 {
@@ -18198,7 +18197,7 @@ void __cdecl FUN_00cc07a0()
     atexit(f3m_00cc07a0::FUN_00d90190);
 }
 
-// @f3 0x00ccd520 (community match, verified in this file)
+// @f3 0x00ccd520
 #include <stdlib.h>
 
 namespace f3m_00ccd520 {
@@ -18236,7 +18235,7 @@ void __cdecl FUN_00ccd520()
     atexit(f3m_00ccd520::FUN_00d92520);
 }
 
-// @f3 0x00ccdfa0 (community match, verified in this file)
+// @f3 0x00ccdfa0
 #include <stdlib.h>
 
 namespace f3m_00ccdfa0 {
@@ -18274,7 +18273,7 @@ void __cdecl FUN_00ccdfa0()
     atexit(f3m_00ccdfa0::FUN_00d926e0);
 }
 
-// @f3 0x00ccda00 (community match, verified in this file)
+// @f3 0x00ccda00
 #include <stdlib.h>
 
 namespace f3m_00ccda00 {
@@ -18312,7 +18311,7 @@ void __cdecl FUN_00ccda00()
     atexit(f3m_00ccda00::FUN_00d925f0);
 }
 
-// @f3 0x00cd3d60 (community match, verified in this file)
+// @f3 0x00cd3d60
 #include <stdlib.h>
 
 namespace f3m_00cd3d60 {
@@ -18350,7 +18349,7 @@ void __cdecl FUN_00cd3d60()
     atexit(f3m_00cd3d60::FUN_00d93680);
 }
 
-// @f3 0x00cdde40 (community match, verified in this file)
+// @f3 0x00cdde40
 #include <stdlib.h>
 
 namespace f3m_00cdde40 {
@@ -18388,7 +18387,7 @@ void __cdecl FUN_00cdde40()
     atexit(f3m_00cdde40::FUN_00d94590);
 }
 
-// @f3 0x00ccafa0 (community match, verified in this file)
+// @f3 0x00ccafa0
 #include <stdlib.h>
 
 namespace f3m_00ccafa0 {
@@ -18426,7 +18425,7 @@ void __cdecl FUN_00ccafa0()
     atexit(f3m_00ccafa0::FUN_00d91ee0);
 }
 
-// @f3 0x00cc32c0 (community match, verified in this file)
+// @f3 0x00cc32c0
 #include <stdlib.h>
 
 namespace f3m_00cc32c0 {
@@ -18464,7 +18463,7 @@ void __cdecl FUN_00cc32c0()
     atexit(f3m_00cc32c0::FUN_00d908c0);
 }
 
-// @f3 0x00cc8960 (community match, verified in this file)
+// @f3 0x00cc8960
 #include <stdlib.h>
 
 namespace f3m_00cc8960 {
@@ -18502,7 +18501,7 @@ void __cdecl FUN_00cc8960()
     atexit(f3m_00cc8960::FUN_00d91890);
 }
 
-// @f3 0x00cd8ae0 (community match, verified in this file)
+// @f3 0x00cd8ae0
 #include <stdlib.h>
 
 namespace f3m_00cd8ae0 {
@@ -18540,7 +18539,7 @@ void __cdecl FUN_00cd8ae0()
     atexit(f3m_00cd8ae0::FUN_00d94300);
 }
 
-// @f3 0x00ccc800 (community match, verified in this file)
+// @f3 0x00ccc800
 #include <stdlib.h>
 
 namespace f3m_00ccc800 {
@@ -18578,7 +18577,7 @@ void __cdecl FUN_00ccc800()
     atexit(f3m_00ccc800::FUN_00d922f0);
 }
 
-// @f3 0x00cc03e0 (community match, verified in this file)
+// @f3 0x00cc03e0
 #include <stdlib.h>
 
 namespace f3m_00cc03e0 {
@@ -18616,7 +18615,7 @@ void __cdecl FUN_00cc03e0()
     atexit(f3m_00cc03e0::FUN_00d900f0);
 }
 
-// @f3 0x00ccc620 (community match, verified in this file)
+// @f3 0x00ccc620
 #include <stdlib.h>
 
 namespace f3m_00ccc620 {
@@ -18654,7 +18653,7 @@ void __cdecl FUN_00ccc620()
     atexit(f3m_00ccc620::FUN_00d922a0);
 }
 
-// @f3 0x00cc6d40 (community match, verified in this file)
+// @f3 0x00cc6d40
 #include <stdlib.h>
 
 namespace f3m_00cc6d40 {
@@ -18692,7 +18691,7 @@ void __cdecl FUN_00cc6d40()
     atexit(f3m_00cc6d40::FUN_00d913e0);
 }
 
-// @f3 0x00cc8cc0 (community match, verified in this file)
+// @f3 0x00cc8cc0
 #include <stdlib.h>
 
 namespace f3m_00cc8cc0 {
@@ -18730,7 +18729,7 @@ void __cdecl FUN_00cc8cc0()
     atexit(f3m_00cc8cc0::FUN_00d91920);
 }
 
-// @f3 0x00cce060 (community match, verified in this file)
+// @f3 0x00cce060
 #include <stdlib.h>
 
 namespace f3m_00cce060 {
@@ -18768,7 +18767,7 @@ void __cdecl FUN_00cce060()
     atexit(f3m_00cce060::FUN_00d92700);
 }
 
-// @f3 0x00ccf620 (community match, verified in this file)
+// @f3 0x00ccf620
 #include <stdlib.h>
 
 namespace f3m_00ccf620 {
@@ -18806,7 +18805,7 @@ void __cdecl FUN_00ccf620()
     atexit(f3m_00ccf620::FUN_00d92aa0);
 }
 
-// @f3 0x00cde9d0 (community match, verified in this file)
+// @f3 0x00cde9d0
 #include <stdlib.h>
 
 namespace f3m_00cde9d0 {
@@ -18844,7 +18843,7 @@ void __cdecl FUN_00cde9d0()
     atexit(f3m_00cde9d0::FUN_00d94730);
 }
 
-// @f3 0x00cd57a0 (community match, verified in this file)
+// @f3 0x00cd57a0
 #include <stdlib.h>
 
 namespace f3m_00cd57a0 {
@@ -18882,7 +18881,7 @@ void __cdecl FUN_00cd57a0()
     atexit(f3m_00cd57a0::FUN_00d93ae0);
 }
 
-// @f3 0x00cc3c20 (community match, verified in this file)
+// @f3 0x00cc3c20
 #include <stdlib.h>
 
 namespace f3m_00cc3c20 {
@@ -18920,7 +18919,7 @@ void __cdecl FUN_00cc3c20()
     atexit(f3m_00cc3c20::FUN_00d90a50);
 }
 
-// @f3 0x00cc9b60 (community match, verified in this file)
+// @f3 0x00cc9b60
 #include <stdlib.h>
 
 namespace f3m_00cc9b60 {
@@ -18958,7 +18957,7 @@ void __cdecl FUN_00cc9b60()
     atexit(f3m_00cc9b60::FUN_00d91b90);
 }
 
-// @f3 0x00cd2560 (community match, verified in this file)
+// @f3 0x00cd2560
 #include <stdlib.h>
 
 namespace f3m_00cd2560 {
@@ -18996,7 +18995,7 @@ void __cdecl FUN_00cd2560()
     atexit(f3m_00cd2560::FUN_00d93280);
 }
 
-// @f3 0x00cd2fe0 (community match, verified in this file)
+// @f3 0x00cd2fe0
 #include <stdlib.h>
 
 namespace f3m_00cd2fe0 {
@@ -19034,7 +19033,7 @@ void __cdecl FUN_00cd2fe0()
     atexit(f3m_00cd2fe0::FUN_00d93440);
 }
 
-// @f3 0x00cd26e0 (community match, verified in this file)
+// @f3 0x00cd26e0
 #include <stdlib.h>
 
 namespace f3m_00cd26e0 {
@@ -19072,7 +19071,7 @@ void __cdecl FUN_00cd26e0()
     atexit(f3m_00cd26e0::FUN_00d932c0);
 }
 
-// @f3 0x00cd0340 (community match, verified in this file)
+// @f3 0x00cd0340
 #include <stdlib.h>
 
 namespace f3m_00cd0340 {
@@ -19110,7 +19109,7 @@ void __cdecl FUN_00cd0340()
     atexit(f3m_00cd0340::FUN_00d92cd0);
 }
 
-// @f3 0x00cd0760 (community match, verified in this file)
+// @f3 0x00cd0760
 #include <stdlib.h>
 
 namespace f3m_00cd0760 {
@@ -19148,7 +19147,7 @@ void __cdecl FUN_00cd0760()
     atexit(f3m_00cd0760::FUN_00d92d80);
 }
 
-// @f3 0x00cd14e0 (community match, verified in this file)
+// @f3 0x00cd14e0
 #include <stdlib.h>
 
 namespace f3m_00cd14e0 {
@@ -19186,7 +19185,7 @@ void __cdecl FUN_00cd14e0()
     atexit(f3m_00cd14e0::FUN_00d92fc0);
 }
 
-// @f3 0x00cc8900 (community match, verified in this file)
+// @f3 0x00cc8900
 #include <stdlib.h>
 
 namespace f3m_00cc8900 {
@@ -19224,7 +19223,7 @@ void __cdecl FUN_00cc8900()
     atexit(f3m_00cc8900::FUN_00d91880);
 }
 
-// @f3 0x00ccb000 (community match, verified in this file)
+// @f3 0x00ccb000
 #include <stdlib.h>
 
 namespace f3m_00ccb000 {
@@ -19262,7 +19261,7 @@ void __cdecl FUN_00ccb000()
     atexit(f3m_00ccb000::FUN_00d91ef0);
 }
 
-// @f3 0x00cdd960 (community match, verified in this file)
+// @f3 0x00cdd960
 #include <stdlib.h>
 
 namespace f3m_00cdd960 {
@@ -19300,7 +19299,7 @@ void __cdecl FUN_00cdd960()
     atexit(f3m_00cdd960::FUN_00d944c0);
 }
 
-// @f3 0x00cd5da0 (community match, verified in this file)
+// @f3 0x00cd5da0
 #include <stdlib.h>
 
 namespace f3m_00cd5da0 {
@@ -19321,7 +19320,7 @@ void __cdecl FUN_00cd5da0()
     atexit(f3m_00cd5da0::FUN_00d90bd0);
 }
 
-// @f3 0x00cd5d40 (community match, verified in this file)
+// @f3 0x00cd5d40
 #include <stdlib.h>
 
 namespace f3m_00cd5d40 {
@@ -19342,7 +19341,7 @@ void __cdecl FUN_00cd5d40()
     atexit(f3m_00cd5d40::FUN_00d90ba0);
 }
 
-// @f3 0x00cd4540 (community match, verified in this file)
+// @f3 0x00cd4540
 #include <stdlib.h>
 
 namespace f3m_00cd4540 {
@@ -19380,7 +19379,7 @@ void __cdecl FUN_00cd4540()
     atexit(f3m_00cd4540::FUN_00d937d0);
 }
 
-// @f3 0x00cc1100 (community match, verified in this file)
+// @f3 0x00cc1100
 #include <stdlib.h>
 
 namespace f3m_00cc1100 {
@@ -19418,7 +19417,7 @@ void __cdecl FUN_00cc1100()
     atexit(f3m_00cc1100::FUN_00d90320);
 }
 
-// @f3 0x00cd4060 (community match, verified in this file)
+// @f3 0x00cd4060
 #include <stdlib.h>
 
 namespace f3m_00cd4060 {
@@ -19456,7 +19455,7 @@ void __cdecl FUN_00cd4060()
     atexit(f3m_00cd4060::FUN_00d93700);
 }
 
-// @f3 0x00cd8900 (community match, verified in this file)
+// @f3 0x00cd8900
 #include <stdlib.h>
 
 namespace f3m_00cd8900 {
@@ -19494,7 +19493,7 @@ void __cdecl FUN_00cd8900()
     atexit(f3m_00cd8900::FUN_00d942b0);
 }
 
-// @f3 0x00cde850 (community match, verified in this file)
+// @f3 0x00cde850
 #include <stdlib.h>
 
 namespace f3m_00cde850 {
@@ -19532,7 +19531,7 @@ void __cdecl FUN_00cde850()
     atexit(f3m_00cde850::FUN_00d946f0);
 }
 
-// @f3 0x00cddde0 (community match, verified in this file)
+// @f3 0x00cddde0
 #include <stdlib.h>
 
 namespace f3m_00cddde0 {
@@ -19570,7 +19569,7 @@ void __cdecl FUN_00cddde0()
     atexit(f3m_00cddde0::FUN_00d94580);
 }
 
-// @f3 0x00cc3740 (community match, verified in this file)
+// @f3 0x00cc3740
 #include <stdlib.h>
 
 namespace f3m_00cc3740 {
@@ -19608,7 +19607,7 @@ void __cdecl FUN_00cc3740()
     atexit(f3m_00cc3740::FUN_00d90980);
 }
 
-// @f3 0x00cceba0 (community match, verified in this file)
+// @f3 0x00cceba0
 #include <stdlib.h>
 
 namespace f3m_00cceba0 {
@@ -19646,7 +19645,7 @@ void __cdecl FUN_00cceba0()
     atexit(f3m_00cceba0::FUN_00d928e0);
 }
 
-// @f3 0x00cd9260 (community match, verified in this file)
+// @f3 0x00cd9260
 #include <stdlib.h>
 
 namespace f3m_00cd9260 {
@@ -19684,7 +19683,7 @@ void __cdecl FUN_00cd9260()
     atexit(f3m_00cd9260::FUN_00d94440);
 }
 
-// @f3 0x00cc5600 (community match, verified in this file)
+// @f3 0x00cc5600
 #include <stdlib.h>
 
 namespace f3m_00cc5600 {
@@ -19722,7 +19721,7 @@ void __cdecl FUN_00cc5600()
     atexit(f3m_00cc5600::FUN_00d91000);
 }
 
-// @f3 0x00cc1160 (community match, verified in this file)
+// @f3 0x00cc1160
 #include <stdlib.h>
 
 namespace f3m_00cc1160 {
@@ -19760,7 +19759,7 @@ void __cdecl FUN_00cc1160()
     atexit(f3m_00cc1160::FUN_00d90330);
 }
 
-// @f3 0x00cd0280 (community match, verified in this file)
+// @f3 0x00cd0280
 #include <stdlib.h>
 
 namespace f3m_00cd0280 {
@@ -19798,7 +19797,7 @@ void __cdecl FUN_00cd0280()
     atexit(f3m_00cd0280::FUN_00d92cb0);
 }
 
-// @f3 0x00cc0260 (community match, verified in this file)
+// @f3 0x00cc0260
 #include <stdlib.h>
 
 namespace f3m_00cc0260 {
@@ -19836,7 +19835,7 @@ void __cdecl FUN_00cc0260()
     atexit(f3m_00cc0260::FUN_00d900b0);
 }
 
-// @f3 0x00cc4f40 (community match, verified in this file)
+// @f3 0x00cc4f40
 #include <stdlib.h>
 
 namespace f3m_00cc4f40 {
@@ -19874,7 +19873,7 @@ void __cdecl FUN_00cc4f40()
     atexit(f3m_00cc4f40::FUN_00d90ee0);
 }
 
-// @f3 0x00cd5cc0 (community match, verified in this file)
+// @f3 0x00cd5cc0
 #include <stdlib.h>
 
 namespace f3m_00cd5cc0 {
@@ -19895,7 +19894,7 @@ void __cdecl FUN_00cd5cc0()
     atexit(f3m_00cd5cc0::FUN_00d90b60);
 }
 
-// @f3 0x00cc1640 (community match, verified in this file)
+// @f3 0x00cc1640
 #include <stdlib.h>
 
 namespace f3m_00cc1640 {
@@ -19933,7 +19932,7 @@ void __cdecl FUN_00cc1640()
     atexit(f3m_00cc1640::FUN_00d90400);
 }
 
-// @f3 0x00cc6bc0 (community match, verified in this file)
+// @f3 0x00cc6bc0
 #include <stdlib.h>
 
 namespace f3m_00cc6bc0 {
@@ -19971,7 +19970,7 @@ void __cdecl FUN_00cc6bc0()
     atexit(f3m_00cc6bc0::FUN_00d913a0);
 }
 
-// @f3 0x00cc7820 (community match, verified in this file)
+// @f3 0x00cc7820
 #include <stdlib.h>
 
 namespace f3m_00cc7820 {
@@ -20009,7 +20008,7 @@ void __cdecl FUN_00cc7820()
     atexit(f3m_00cc7820::FUN_00d915b0);
 }
 
-// @f3 0x00ccdf40 (community match, verified in this file)
+// @f3 0x00ccdf40
 #include <stdlib.h>
 
 namespace f3m_00ccdf40 {
@@ -20047,7 +20046,7 @@ void __cdecl FUN_00ccdf40()
     atexit(f3m_00ccdf40::FUN_00d926d0);
 }
 
-// @f3 0x00cc4e80 (community match, verified in this file)
+// @f3 0x00cc4e80
 #include <stdlib.h>
 
 namespace f3m_00cc4e80 {
@@ -20085,7 +20084,7 @@ void __cdecl FUN_00cc4e80()
     atexit(f3m_00cc4e80::FUN_00d90ec0);
 }
 
-// @f3 0x00cdfcb0 (community match, verified in this file)
+// @f3 0x00cdfcb0
 #include <stdlib.h>
 
 namespace f3m_00cdfcb0 {
@@ -20123,7 +20122,7 @@ void __cdecl FUN_00cdfcb0()
     atexit(f3m_00cdfcb0::FUN_00d94a90);
 }
 
-// @f3 0x00ccf2c0 (community match, verified in this file)
+// @f3 0x00ccf2c0
 #include <stdlib.h>
 
 namespace f3m_00ccf2c0 {
@@ -20161,7 +20160,7 @@ void __cdecl FUN_00ccf2c0()
     atexit(f3m_00ccf2c0::FUN_00d92a10);
 }
 
-// @f3 0x00cc74c0 (community match, verified in this file)
+// @f3 0x00cc74c0
 #include <stdlib.h>
 
 namespace f3m_00cc74c0 {
@@ -20199,7 +20198,7 @@ void __cdecl FUN_00cc74c0()
     atexit(f3m_00cc74c0::FUN_00d91520);
 }
 
-// @f3 0x00cc1820 (community match, verified in this file)
+// @f3 0x00cc1820
 #include <stdlib.h>
 
 namespace f3m_00cc1820 {
@@ -20237,7 +20236,7 @@ void __cdecl FUN_00cc1820()
     atexit(f3m_00cc1820::FUN_00d90450);
 }
 
-// @f3 0x00cd80c0 (community match, verified in this file)
+// @f3 0x00cd80c0
 #include <stdlib.h>
 
 namespace f3m_00cd80c0 {
@@ -20275,7 +20274,7 @@ void __cdecl FUN_00cd80c0()
     atexit(f3m_00cd80c0::FUN_00d94150);
 }
 
-// @f3 0x00ccc380 (community match, verified in this file)
+// @f3 0x00ccc380
 #include <stdlib.h>
 
 namespace f3m_00ccc380 {
@@ -20313,7 +20312,7 @@ void __cdecl FUN_00ccc380()
     atexit(f3m_00ccc380::FUN_00d92230);
 }
 
-// @f3 0x00cc0440 (community match, verified in this file)
+// @f3 0x00cc0440
 #include <stdlib.h>
 
 namespace f3m_00cc0440 {
@@ -20351,7 +20350,7 @@ void __cdecl FUN_00cc0440()
     atexit(f3m_00cc0440::FUN_00d90100);
 }
 
-// @f3 0x00cd9320 (community match, verified in this file)
+// @f3 0x00cd9320
 #include <stdlib.h>
 
 namespace f3m_00cd9320 {
@@ -20389,7 +20388,7 @@ void __cdecl FUN_00cd9320()
     atexit(f3m_00cd9320::FUN_00d94460);
 }
 
-// @f3 0x00cd3ee0 (community match, verified in this file)
+// @f3 0x00cd3ee0
 #include <stdlib.h>
 
 namespace f3m_00cd3ee0 {
@@ -20427,7 +20426,7 @@ void __cdecl FUN_00cd3ee0()
     atexit(f3m_00cd3ee0::FUN_00d936c0);
 }
 
-// @f3 0x00cc9320 (community match, verified in this file)
+// @f3 0x00cc9320
 #include <stdlib.h>
 
 namespace f3m_00cc9320 {
@@ -20465,7 +20464,7 @@ void __cdecl FUN_00cc9320()
     atexit(f3m_00cc9320::FUN_00d91a30);
 }
 
-// @f3 0x00cc47c0 (community match, verified in this file)
+// @f3 0x00cc47c0
 #include <stdlib.h>
 
 namespace f3m_00cc47c0 {
@@ -20503,7 +20502,7 @@ void __cdecl FUN_00cc47c0()
     atexit(f3m_00cc47c0::FUN_00d90da0);
 }
 
-// @f3 0x00cd2b00 (community match, verified in this file)
+// @f3 0x00cd2b00
 #include <stdlib.h>
 
 namespace f3m_00cd2b00 {
@@ -20541,7 +20540,7 @@ void __cdecl FUN_00cd2b00()
     atexit(f3m_00cd2b00::FUN_00d93370);
 }
 
-// @f3 0x00cd2260 (community match, verified in this file)
+// @f3 0x00cd2260
 #include <stdlib.h>
 
 namespace f3m_00cd2260 {
@@ -20579,7 +20578,7 @@ void __cdecl FUN_00cd2260()
     atexit(f3m_00cd2260::FUN_00d93200);
 }
 
-// @f3 0x00cc0ce0 (community match, verified in this file)
+// @f3 0x00cc0ce0
 #include <stdlib.h>
 
 namespace f3m_00cc0ce0 {
@@ -20617,7 +20616,7 @@ void __cdecl FUN_00cc0ce0()
     atexit(f3m_00cc0ce0::FUN_00d90270);
 }
 
-// @f3 0x00cd1900 (community match, verified in this file)
+// @f3 0x00cd1900
 #include <stdlib.h>
 
 namespace f3m_00cd1900 {
@@ -20655,7 +20654,7 @@ void __cdecl FUN_00cd1900()
     atexit(f3m_00cd1900::FUN_00d93070);
 }
 
-// @f3 0x00cd5680 (community match, verified in this file)
+// @f3 0x00cd5680
 #include <stdlib.h>
 
 namespace f3m_00cd5680 {
@@ -20693,7 +20692,7 @@ void __cdecl FUN_00cd5680()
     atexit(f3m_00cd5680::FUN_00d93ab0);
 }
 
-// @f3 0x00cd0820 (community match, verified in this file)
+// @f3 0x00cd0820
 #include <stdlib.h>
 
 namespace f3m_00cd0820 {
@@ -20731,7 +20730,7 @@ void __cdecl FUN_00cd0820()
     atexit(f3m_00cd0820::FUN_00d92da0);
 }
 
-// @f3 0x00ccadc0 (community match, verified in this file)
+// @f3 0x00ccadc0
 #include <stdlib.h>
 
 namespace f3m_00ccadc0 {
@@ -20769,7 +20768,7 @@ void __cdecl FUN_00ccadc0()
     atexit(f3m_00ccadc0::FUN_00d91e90);
 }
 
-// @f3 0x00cc5780 (community match, verified in this file)
+// @f3 0x00cc5780
 #include <stdlib.h>
 
 namespace f3m_00cc5780 {
@@ -20807,7 +20806,7 @@ void __cdecl FUN_00cc5780()
     atexit(f3m_00cc5780::FUN_00d91040);
 }
 
-// @f3 0x00cd0580 (community match, verified in this file)
+// @f3 0x00cd0580
 #include <stdlib.h>
 
 namespace f3m_00cd0580 {
@@ -20845,7 +20844,7 @@ void __cdecl FUN_00cd0580()
     atexit(f3m_00cd0580::FUN_00d92d30);
 }
 
-// @f3 0x00cc8ae0 (community match, verified in this file)
+// @f3 0x00cc8ae0
 #include <stdlib.h>
 
 namespace f3m_00cc8ae0 {
@@ -20883,7 +20882,7 @@ void __cdecl FUN_00cc8ae0()
     atexit(f3m_00cc8ae0::FUN_00d918d0);
 }
 
-// @f3 0x00ccd040 (community match, verified in this file)
+// @f3 0x00ccd040
 #include <stdlib.h>
 
 namespace f3m_00ccd040 {
@@ -20921,7 +20920,7 @@ void __cdecl FUN_00ccd040()
     atexit(f3m_00ccd040::FUN_00d92450);
 }
 
-// @f3 0x00cc9ec0 (community match, verified in this file)
+// @f3 0x00cc9ec0
 #include <stdlib.h>
 
 namespace f3m_00cc9ec0 {
@@ -20959,7 +20958,7 @@ void __cdecl FUN_00cc9ec0()
     atexit(f3m_00cc9ec0::FUN_00d91c20);
 }
 
-// @f3 0x00cd13c0 (community match, verified in this file)
+// @f3 0x00cd13c0
 #include <stdlib.h>
 
 namespace f3m_00cd13c0 {
@@ -20997,7 +20996,7 @@ void __cdecl FUN_00cd13c0()
     atexit(f3m_00cd13c0::FUN_00d92f90);
 }
 
-// @f3 0x00cc4160 (community match, verified in this file)
+// @f3 0x00cc4160
 #include <stdlib.h>
 
 namespace f3m_00cc4160 {
@@ -21035,7 +21034,7 @@ void __cdecl FUN_00cc4160()
     atexit(f3m_00cc4160::FUN_00d90c90);
 }
 
-// @f3 0x00cd6e00 (community match, verified in this file)
+// @f3 0x00cd6e00
 #include <stdlib.h>
 
 namespace f3m_00cd6e00 {
@@ -21073,7 +21072,7 @@ void __cdecl FUN_00cd6e00()
     atexit(f3m_00cd6e00::FUN_00d93e30);
 }
 
-// @f3 0x00cca340 (community match, verified in this file)
+// @f3 0x00cca340
 #include <stdlib.h>
 
 namespace f3m_00cca340 {
@@ -21111,7 +21110,7 @@ void __cdecl FUN_00cca340()
     atexit(f3m_00cca340::FUN_00d91ce0);
 }
 
-// @f3 0x00cd17e0 (community match, verified in this file)
+// @f3 0x00cd17e0
 #include <stdlib.h>
 
 namespace f3m_00cd17e0 {
@@ -21149,7 +21148,7 @@ void __cdecl FUN_00cd17e0()
     atexit(f3m_00cd17e0::FUN_00d93040);
 }
 
-// @f3 0x00cc01a0 (community match, verified in this file)
+// @f3 0x00cc01a0
 #include <stdlib.h>
 
 namespace f3m_00cc01a0 {
@@ -21187,7 +21186,7 @@ void __cdecl FUN_00cc01a0()
     atexit(f3m_00cc01a0::FUN_00d90090);
 }
 
-// @f3 0x00ccf8c0 (community match, verified in this file)
+// @f3 0x00ccf8c0
 #include <stdlib.h>
 
 namespace f3m_00ccf8c0 {
@@ -21225,7 +21224,7 @@ void __cdecl FUN_00ccf8c0()
     atexit(f3m_00ccf8c0::FUN_00d92b10);
 }
 
-// @f3 0x00ccef00 (community match, verified in this file)
+// @f3 0x00ccef00
 #include <stdlib.h>
 
 namespace f3m_00ccef00 {
@@ -21263,7 +21262,7 @@ void __cdecl FUN_00ccef00()
     atexit(f3m_00ccef00::FUN_00d92970);
 }
 
-// @f3 0x00cc7e20 (community match, verified in this file)
+// @f3 0x00cc7e20
 #include <stdlib.h>
 
 namespace f3m_00cc7e20 {
@@ -21301,7 +21300,7 @@ void __cdecl FUN_00cc7e20()
     atexit(f3m_00cc7e20::FUN_00d916b0);
 }
 
-// @f3 0x00cd6f20 (community match, verified in this file)
+// @f3 0x00cd6f20
 #include <stdlib.h>
 
 namespace f3m_00cd6f20 {
@@ -21339,7 +21338,7 @@ void __cdecl FUN_00cd6f20()
     atexit(f3m_00cd6f20::FUN_00d93e60);
 }
 
-// @f3 0x00ccb720 (community match, verified in this file)
+// @f3 0x00ccb720
 #include <stdlib.h>
 
 namespace f3m_00ccb720 {
@@ -21377,7 +21376,7 @@ void __cdecl FUN_00ccb720()
     atexit(f3m_00ccb720::FUN_00d92020);
 }
 
-// @f3 0x00cd8000 (community match, verified in this file)
+// @f3 0x00cd8000
 #include <stdlib.h>
 
 namespace f3m_00cd8000 {
@@ -21415,7 +21414,7 @@ void __cdecl FUN_00cd8000()
     atexit(f3m_00cd8000::FUN_00d94130);
 }
 
-// @f3 0x00ccf020 (community match, verified in this file)
+// @f3 0x00ccf020
 #include <stdlib.h>
 
 namespace f3m_00ccf020 {
@@ -21453,7 +21452,7 @@ void __cdecl FUN_00ccf020()
     atexit(f3m_00ccf020::FUN_00d929a0);
 }
 
-// @f3 0x00cce9c0 (community match, verified in this file)
+// @f3 0x00cce9c0
 #include <stdlib.h>
 
 namespace f3m_00cce9c0 {
@@ -21491,7 +21490,7 @@ void __cdecl FUN_00cce9c0()
     atexit(f3m_00cce9c0::FUN_00d92890);
 }
 
-// @f3 0x00ccf3e0 (community match, verified in this file)
+// @f3 0x00ccf3e0
 #include <stdlib.h>
 
 namespace f3m_00ccf3e0 {
@@ -21529,7 +21528,7 @@ void __cdecl FUN_00ccf3e0()
     atexit(f3m_00ccf3e0::FUN_00d92a40);
 }
 
-// @f3 0x00cc52a0 (community match, verified in this file)
+// @f3 0x00cc52a0
 #include <stdlib.h>
 
 namespace f3m_00cc52a0 {
@@ -21567,7 +21566,7 @@ void __cdecl FUN_00cc52a0()
     atexit(f3m_00cc52a0::FUN_00d90f70);
 }
 
-// @f3 0x00cd0ca0 (community match, verified in this file)
+// @f3 0x00cd0ca0
 #include <stdlib.h>
 
 namespace f3m_00cd0ca0 {
@@ -21605,7 +21604,7 @@ void __cdecl FUN_00cd0ca0()
     atexit(f3m_00cd0ca0::FUN_00d92e60);
 }
 
-// @f3 0x00cd5b60 (community match, verified in this file)
+// @f3 0x00cd5b60
 #include <stdlib.h>
 
 namespace f3m_00cd5b60 {
@@ -21643,7 +21642,7 @@ void __cdecl FUN_00cd5b60()
     atexit(f3m_00cd5b60::FUN_00d93b80);
 }
 
-// @f3 0x00cc6260 (community match, verified in this file)
+// @f3 0x00cc6260
 #include <stdlib.h>
 
 namespace f3m_00cc6260 {
@@ -21681,7 +21680,7 @@ void __cdecl FUN_00cc6260()
     atexit(f3m_00cc6260::FUN_00d91210);
 }
 
-// @f3 0x00cc0c80 (community match, verified in this file)
+// @f3 0x00cc0c80
 #include <stdlib.h>
 
 namespace f3m_00cc0c80 {
@@ -21719,7 +21718,7 @@ void __cdecl FUN_00cc0c80()
     atexit(f3m_00cc0c80::FUN_00d90260);
 }
 
-// @f3 0x00cc6740 (community match, verified in this file)
+// @f3 0x00cc6740
 #include <stdlib.h>
 
 namespace f3m_00cc6740 {
@@ -21757,7 +21756,7 @@ void __cdecl FUN_00cc6740()
     atexit(f3m_00cc6740::FUN_00d912e0);
 }
 
-// @f3 0x00cc4b20 (community match, verified in this file)
+// @f3 0x00cc4b20
 #include <stdlib.h>
 
 namespace f3m_00cc4b20 {
@@ -21795,7 +21794,7 @@ void __cdecl FUN_00cc4b20()
     atexit(f3m_00cc4b20::FUN_00d90e30);
 }
 
-// @f3 0x00cca2e0 (community match, verified in this file)
+// @f3 0x00cca2e0
 #include <stdlib.h>
 
 namespace f3m_00cca2e0 {
@@ -21833,7 +21832,7 @@ void __cdecl FUN_00cca2e0()
     atexit(f3m_00cca2e0::FUN_00d91cd0);
 }
 
-// @f3 0x00cc3b60 (community match, verified in this file)
+// @f3 0x00cc3b60
 #include <stdlib.h>
 
 namespace f3m_00cc3b60 {
@@ -21871,7 +21870,7 @@ void __cdecl FUN_00cc3b60()
     atexit(f3m_00cc3b60::FUN_00d90a30);
 }
 
-// @f3 0x00cc6440 (community match, verified in this file)
+// @f3 0x00cc6440
 #include <stdlib.h>
 
 namespace f3m_00cc6440 {
@@ -21909,7 +21908,7 @@ void __cdecl FUN_00cc6440()
     atexit(f3m_00cc6440::FUN_00d91260);
 }
 
-// @f3 0x00cdfe30 (community match, verified in this file)
+// @f3 0x00cdfe30
 #include <stdlib.h>
 
 namespace f3m_00cdfe30 {
@@ -21947,7 +21946,7 @@ void __cdecl FUN_00cdfe30()
     atexit(f3m_00cdfe30::FUN_00d94ad0);
 }
 
-// @f3 0x00cc4d60 (community match, verified in this file)
+// @f3 0x00cc4d60
 #include <stdlib.h>
 
 namespace f3m_00cc4d60 {
@@ -21985,7 +21984,7 @@ void __cdecl FUN_00cc4d60()
     atexit(f3m_00cc4d60::FUN_00d90e90);
 }
 
-// @f3 0x00cc57e0 (community match, verified in this file)
+// @f3 0x00cc57e0
 #include <stdlib.h>
 
 namespace f3m_00cc57e0 {
@@ -22023,7 +22022,7 @@ void __cdecl FUN_00cc57e0()
     atexit(f3m_00cc57e0::FUN_00d91050);
 }
 
-// @f3 0x00cca940 (community match, verified in this file)
+// @f3 0x00cca940
 #include <stdlib.h>
 
 namespace f3m_00cca940 {
@@ -22061,7 +22060,7 @@ void __cdecl FUN_00cca940()
     atexit(f3m_00cca940::FUN_00d91de0);
 }
 
-// @f3 0x00cd5440 (community match, verified in this file)
+// @f3 0x00cd5440
 #include <stdlib.h>
 
 namespace f3m_00cd5440 {
@@ -22099,7 +22098,7 @@ void __cdecl FUN_00cd5440()
     atexit(f3m_00cd5440::FUN_00d93a50);
 }
 
-// @f3 0x00cd2d40 (community match, verified in this file)
+// @f3 0x00cd2d40
 #include <stdlib.h>
 
 namespace f3m_00cd2d40 {
@@ -22137,7 +22136,7 @@ void __cdecl FUN_00cd2d40()
     atexit(f3m_00cd2d40::FUN_00d933d0);
 }
 
-// @f3 0x00cc0560 (community match, verified in this file)
+// @f3 0x00cc0560
 #include <stdlib.h>
 
 namespace f3m_00cc0560 {
@@ -22175,7 +22174,7 @@ void __cdecl FUN_00cc0560()
     atexit(f3m_00cc0560::FUN_00d90130);
 }
 
-// @f3 0x00cc5ae0 (community match, verified in this file)
+// @f3 0x00cc5ae0
 #include <stdlib.h>
 
 namespace f3m_00cc5ae0 {
@@ -22213,7 +22212,7 @@ void __cdecl FUN_00cc5ae0()
     atexit(f3m_00cc5ae0::FUN_00d910d0);
 }
 
-// @f3 0x00cc24e0 (community match, verified in this file)
+// @f3 0x00cc24e0
 #include <stdlib.h>
 
 namespace f3m_00cc24e0 {
@@ -22251,7 +22250,7 @@ void __cdecl FUN_00cc24e0()
     atexit(f3m_00cc24e0::FUN_00d90670);
 }
 
-// @f3 0x00cce5a0 (community match, verified in this file)
+// @f3 0x00cce5a0
 #include <stdlib.h>
 
 namespace f3m_00cce5a0 {
@@ -22289,7 +22288,7 @@ void __cdecl FUN_00cce5a0()
     atexit(f3m_00cce5a0::FUN_00d927e0);
 }
 
-// @f3 0x00ccf680 (community match, verified in this file)
+// @f3 0x00ccf680
 #include <stdlib.h>
 
 namespace f3m_00ccf680 {
@@ -22327,7 +22326,7 @@ void __cdecl FUN_00ccf680()
     atexit(f3m_00ccf680::FUN_00d92ab0);
 }
 
-// @f3 0x00cd72e0 (community match, verified in this file)
+// @f3 0x00cd72e0
 #include <stdlib.h>
 
 namespace f3m_00cd72e0 {
@@ -22365,7 +22364,7 @@ void __cdecl FUN_00cd72e0()
     atexit(f3m_00cd72e0::FUN_00d93f00);
 }
 
-// @f3 0x00cde310 (community match, verified in this file)
+// @f3 0x00cde310
 #include <stdlib.h>
 
 namespace f3m_00cde310 {
@@ -22403,7 +22402,7 @@ void __cdecl FUN_00cde310()
     atexit(f3m_00cde310::FUN_00d94610);
 }
 
-// @f3 0x00cd7580 (community match, verified in this file)
+// @f3 0x00cd7580
 #include <stdlib.h>
 
 namespace f3m_00cd7580 {
@@ -22441,7 +22440,7 @@ void __cdecl FUN_00cd7580()
     atexit(f3m_00cd7580::FUN_00d93f70);
 }
 
-// @f3 0x00cce660 (community match, verified in this file)
+// @f3 0x00cce660
 #include <stdlib.h>
 
 namespace f3m_00cce660 {
@@ -22479,7 +22478,7 @@ void __cdecl FUN_00cce660()
     atexit(f3m_00cce660::FUN_00d92800);
 }
 
-// @f3 0x00cd8b40 (community match, verified in this file)
+// @f3 0x00cd8b40
 #include <stdlib.h>
 
 namespace f3m_00cd8b40 {
@@ -22517,7 +22516,7 @@ void __cdecl FUN_00cd8b40()
     atexit(f3m_00cd8b40::FUN_00d94310);
 }
 
-// @f3 0x00cc9fe0 (community match, verified in this file)
+// @f3 0x00cc9fe0
 #include <stdlib.h>
 
 namespace f3m_00cc9fe0 {
@@ -22555,7 +22554,7 @@ void __cdecl FUN_00cc9fe0()
     atexit(f3m_00cc9fe0::FUN_00d91c50);
 }
 
-// @f3 0x00cc49a0 (community match, verified in this file)
+// @f3 0x00cc49a0
 #include <stdlib.h>
 
 namespace f3m_00cc49a0 {
@@ -22593,7 +22592,7 @@ void __cdecl FUN_00cc49a0()
     atexit(f3m_00cc49a0::FUN_00d90df0);
 }
 
-// @f3 0x00cc6b00 (community match, verified in this file)
+// @f3 0x00cc6b00
 #include <stdlib.h>
 
 namespace f3m_00cc6b00 {
@@ -22631,7 +22630,7 @@ void __cdecl FUN_00cc6b00()
     atexit(f3m_00cc6b00::FUN_00d91380);
 }
 
-// @f3 0x00cd6380 (community match, verified in this file)
+// @f3 0x00cd6380
 #include <stdlib.h>
 
 namespace f3m_00cd6380 {
@@ -22669,7 +22668,7 @@ void __cdecl FUN_00cd6380()
     atexit(f3m_00cd6380::FUN_00d93c70);
 }
 
-// @f3 0x00cd3580 (community match, verified in this file)
+// @f3 0x00cd3580
 #include <stdlib.h>
 
 namespace f3m_00cd3580 {
@@ -22707,7 +22706,7 @@ void __cdecl FUN_00cd3580()
     atexit(f3m_00cd3580::FUN_00d93530);
 }
 
-// @f3 0x00ccbae0 (community match, verified in this file)
+// @f3 0x00ccbae0
 #include <stdlib.h>
 
 namespace f3m_00ccbae0 {
@@ -22745,7 +22744,7 @@ void __cdecl FUN_00ccbae0()
     atexit(f3m_00ccbae0::FUN_00d920c0);
 }
 
-// @f3 0x00ccc0e0 (community match, verified in this file)
+// @f3 0x00ccc0e0
 #include <stdlib.h>
 
 namespace f3m_00ccc0e0 {
@@ -22783,7 +22782,7 @@ void __cdecl FUN_00ccc0e0()
     atexit(f3m_00ccc0e0::FUN_00d921c0);
 }
 
-// @f3 0x00cd1600 (community match, verified in this file)
+// @f3 0x00cd1600
 #include <stdlib.h>
 
 namespace f3m_00cd1600 {
@@ -22821,7 +22820,7 @@ void __cdecl FUN_00cd1600()
     atexit(f3m_00cd1600::FUN_00d92ff0);
 }
 
-// @f3 0x00cc4400 (community match, verified in this file)
+// @f3 0x00cc4400
 #include <stdlib.h>
 
 namespace f3m_00cc4400 {
@@ -22859,7 +22858,7 @@ void __cdecl FUN_00cc4400()
     atexit(f3m_00cc4400::FUN_00d90d00);
 }
 
-// @f3 0x00ccec60 (community match, verified in this file)
+// @f3 0x00ccec60
 #include <stdlib.h>
 
 namespace f3m_00ccec60 {
@@ -22897,7 +22896,7 @@ void __cdecl FUN_00ccec60()
     atexit(f3m_00ccec60::FUN_00d92900);
 }
 
-// @f3 0x00cd4e40 (community match, verified in this file)
+// @f3 0x00cd4e40
 #include <stdlib.h>
 
 namespace f3m_00cd4e40 {
@@ -22935,7 +22934,7 @@ void __cdecl FUN_00cd4e40()
     atexit(f3m_00cd4e40::FUN_00d93950);
 }
 
-// @f3 0x00cc08c0 (community match, verified in this file)
+// @f3 0x00cc08c0
 #include <stdlib.h>
 
 namespace f3m_00cc08c0 {
@@ -22973,7 +22972,7 @@ void __cdecl FUN_00cc08c0()
     atexit(f3m_00cc08c0::FUN_00d901c0);
 }
 
-// @f3 0x00ccba80 (community match, verified in this file)
+// @f3 0x00ccba80
 #include <stdlib.h>
 namespace f3m_00ccba80 {
 struct Setting;
@@ -22998,7 +22997,7 @@ void __cdecl FUN_00ccba80()
     atexit(FUN_00d920b0);
 }
 
-// @f3 0x00cc15e0 (community match, verified in this file)
+// @f3 0x00cc15e0
 #include <stdlib.h>
 namespace f3m_00cc15e0 {
 struct Setting;
@@ -23023,7 +23022,7 @@ void __cdecl FUN_00cc15e0()
     atexit(FUN_00d903f0);
 }
 
-// @f3 0x00cde550 (community match, verified in this file)
+// @f3 0x00cde550
 #include <stdlib.h>
 namespace f3m_00cde550 {
 struct Setting;
@@ -23048,7 +23047,7 @@ void __cdecl FUN_00cde550()
     atexit(FUN_00d94670);
 }
 
-// @f3 0x00cc6680 (community match, verified in this file)
+// @f3 0x00cc6680
 #include <stdlib.h>
 
 namespace f3m_00cc6680 {
@@ -23086,7 +23085,7 @@ void __cdecl FUN_00cc6680()
     atexit(f3m_00cc6680::FUN_00d912c0);
 }
 
-// @f3 0x00ccc7a0 (community match, verified in this file)
+// @f3 0x00ccc7a0
 #include <stdlib.h>
 
 namespace f3m_00ccc7a0 {
@@ -23124,7 +23123,7 @@ void __cdecl FUN_00ccc7a0()
     atexit(f3m_00ccc7a0::FUN_00d922e0);
 }
 
-// @f3 0x00cd6080 (community match, verified in this file)
+// @f3 0x00cd6080
 #include <stdlib.h>
 
 namespace f3m_00cd6080 {
@@ -23162,7 +23161,7 @@ void __cdecl FUN_00cd6080()
     atexit(f3m_00cd6080::FUN_00d93bf0);
 }
 
-// @f3 0x00cd8420 (community match, verified in this file)
+// @f3 0x00cd8420
 #include <stdlib.h>
 
 namespace f3m_00cd8420 {
@@ -23200,7 +23199,7 @@ void __cdecl FUN_00cd8420()
     atexit(f3m_00cd8420::FUN_00d941e0);
 }
 
-// @f3 0x00cd9080 (community match, verified in this file)
+// @f3 0x00cd9080
 #include <stdlib.h>
 
 namespace f3m_00cd9080 {
@@ -23238,7 +23237,7 @@ void __cdecl FUN_00cd9080()
     atexit(f3m_00cd9080::FUN_00d943f0);
 }
 
-// @f3 0x00cc9f20 (community match, verified in this file)
+// @f3 0x00cc9f20
 #include <stdlib.h>
 
 namespace f3m_00cc9f20 {
@@ -23276,7 +23275,7 @@ void __cdecl FUN_00cc9f20()
     atexit(f3m_00cc9f20::FUN_00d91c30);
 }
 
-// @f3 0x00cc88a0 (community match, verified in this file)
+// @f3 0x00cc88a0
 #include <stdlib.h>
 
 namespace f3m_00cc88a0 {
@@ -23314,7 +23313,7 @@ void __cdecl FUN_00cc88a0()
     atexit(f3m_00cc88a0::FUN_00d91870);
 }
 
-// @f3 0x00cd04c0 (community match, verified in this file)
+// @f3 0x00cd04c0
 #include <stdlib.h>
 
 namespace f3m_00cd04c0 {
@@ -23352,7 +23351,7 @@ void __cdecl FUN_00cd04c0()
     atexit(f3m_00cd04c0::FUN_00d92d10);
 }
 
-// @f3 0x00cd5620 (community match, verified in this file)
+// @f3 0x00cd5620
 #include <stdlib.h>
 
 namespace f3m_00cd5620 {
@@ -23390,7 +23389,7 @@ void __cdecl FUN_00cd5620()
     atexit(f3m_00cd5620::FUN_00d93aa0);
 }
 
-// @f3 0x00cddd20 (community match, verified in this file)
+// @f3 0x00cddd20
 #include <stdlib.h>
 
 namespace f3m_00cddd20 {
@@ -23428,7 +23427,7 @@ void __cdecl FUN_00cddd20()
     atexit(f3m_00cddd20::FUN_00d94560);
 }
 
-// @f3 0x00cceb40 (community match, verified in this file)
+// @f3 0x00cceb40
 #include <stdlib.h>
 namespace f3m_00cceb40 {
 struct Setting;
@@ -23453,7 +23452,7 @@ void __cdecl FUN_00cceb40()
     atexit(FUN_00d928d0);
 }
 
-// @f3 0x00cc9c80 (community match, verified in this file)
+// @f3 0x00cc9c80
 #include <stdlib.h>
 namespace f3m_00cc9c80 {
 struct Setting;
@@ -23478,7 +23477,7 @@ void __cdecl FUN_00cc9c80()
     atexit(FUN_00d91bc0);
 }
 
-// @f3 0x00cceae0 (community match, verified in this file)
+// @f3 0x00cceae0
 #include <stdlib.h>
 namespace f3m_00cceae0 {
 struct Setting;
@@ -23503,7 +23502,7 @@ void __cdecl FUN_00cceae0()
     atexit(FUN_00d928c0);
 }
 
-// @f3 0x00cde370 (community match, verified in this file)
+// @f3 0x00cde370
 #include <stdlib.h>
 namespace f3m_00cde370 {
 struct Setting;
@@ -23528,7 +23527,7 @@ void __cdecl FUN_00cde370()
     atexit(FUN_00d94620);
 }
 
-// @f3 0x00cd18a0 (community match, verified in this file)
+// @f3 0x00cd18a0
 #include <stdlib.h>
 
 namespace f3m_00cd18a0 {
@@ -23566,7 +23565,7 @@ void __cdecl FUN_00cd18a0()
     atexit(f3m_00cd18a0::FUN_00d93060);
 }
 
-// @f3 0x00ccaa60 (community match, verified in this file)
+// @f3 0x00ccaa60
 #include <stdlib.h>
 
 namespace f3m_00ccaa60 {
@@ -23604,7 +23603,7 @@ void __cdecl FUN_00ccaa60()
     atexit(f3m_00ccaa60::FUN_00d91e10);
 }
 
-// @f3 0x00cce420 (community match, verified in this file)
+// @f3 0x00cce420
 #include <stdlib.h>
 
 namespace f3m_00cce420 {
@@ -23642,7 +23641,7 @@ void __cdecl FUN_00cce420()
     atexit(f3m_00cce420::FUN_00d927a0);
 }
 
-// @f3 0x00cc6020 (community match, verified in this file)
+// @f3 0x00cc6020
 #include <stdlib.h>
 
 namespace f3m_00cc6020 {
@@ -23680,7 +23679,7 @@ void __cdecl FUN_00cc6020()
     atexit(f3m_00cc6020::FUN_00d911b0);
 }
 
-// @f3 0x00cc56c0 (community match, verified in this file)
+// @f3 0x00cc56c0
 #include <stdlib.h>
 
 namespace f3m_00cc56c0 {
@@ -23718,7 +23717,7 @@ void __cdecl FUN_00cc56c0()
     atexit(f3m_00cc56c0::FUN_00d91020);
 }
 
-// @f3 0x00cc7fa0 (community match, verified in this file)
+// @f3 0x00cc7fa0
 #include <stdlib.h>
 namespace f3m_00cc7fa0 {
 struct Setting;
@@ -23743,7 +23742,7 @@ void __cdecl FUN_00cc7fa0()
     atexit(FUN_00d916f0);
 }
 
-// @f3 0x00cd0460 (community match, verified in this file)
+// @f3 0x00cd0460
 #include <stdlib.h>
 
 namespace f3m_00cd0460 {
@@ -23781,7 +23780,7 @@ void __cdecl FUN_00cd0460()
     atexit(f3m_00cd0460::FUN_00d92d00);
 }
 
-// @f3 0x00cce4e0 (community match, verified in this file)
+// @f3 0x00cce4e0
 #include <stdlib.h>
 namespace f3m_00cce4e0 {
 struct Setting;
@@ -23806,7 +23805,7 @@ void __cdecl FUN_00cce4e0()
     atexit(FUN_00d927c0);
 }
 
-// @f3 0x00cc0380 (community match, verified in this file)
+// @f3 0x00cc0380
 #include <stdlib.h>
 
 namespace f3m_00cc0380 {
@@ -23844,7 +23843,7 @@ void __cdecl FUN_00cc0380()
     atexit(f3m_00cc0380::FUN_00d900e0);
 }
 
-// @f3 0x00cd21a0 (community match, verified in this file)
+// @f3 0x00cd21a0
 #include <stdlib.h>
 
 namespace f3m_00cd21a0 {
@@ -23882,7 +23881,7 @@ void __cdecl FUN_00cd21a0()
     atexit(f3m_00cd21a0::FUN_00d931e0);
 }
 
-// @f3 0x00cc2240 (community match, verified in this file)
+// @f3 0x00cc2240
 #include <stdlib.h>
 
 namespace f3m_00cc2240 {
@@ -23920,7 +23919,7 @@ void __cdecl FUN_00cc2240()
     atexit(f3m_00cc2240::FUN_00d90600);
 }
 
-// @f3 0x00ccc740 (community match, verified in this file)
+// @f3 0x00ccc740
 #include <stdlib.h>
 
 namespace f3m_00ccc740 {
@@ -23958,7 +23957,7 @@ void __cdecl FUN_00ccc740()
     atexit(f3m_00ccc740::FUN_00d922d0);
 }
 
-// @f3 0x00cd49c0 (community match, verified in this file)
+// @f3 0x00cd49c0
 #include <stdlib.h>
 
 namespace f3m_00cd49c0 {
@@ -23996,7 +23995,7 @@ void __cdecl FUN_00cd49c0()
     atexit(f3m_00cd49c0::FUN_00d93890);
 }
 
-// @f3 0x00cc3a40 (community match, verified in this file)
+// @f3 0x00cc3a40
 #include <stdlib.h>
 
 namespace f3m_00cc3a40 {
@@ -24034,7 +24033,7 @@ void __cdecl FUN_00cc3a40()
     atexit(f3m_00cc3a40::FUN_00d90a00);
 }
 
-// @f3 0x00cd5d60 (community match, verified in this file)
+// @f3 0x00cd5d60
 #include <stdlib.h>
 
 namespace f3m_00cd5d60 {
@@ -24055,7 +24054,7 @@ void __cdecl FUN_00cd5d60()
     atexit(f3m_00cd5d60::FUN_00d90bb0);
 }
 
-// @f3 0x00cc8ea0 (community match, verified in this file)
+// @f3 0x00cc8ea0
 #include <stdlib.h>
 namespace f3m_00cc8ea0 {
 struct Setting;
@@ -24080,7 +24079,7 @@ void __cdecl FUN_00cc8ea0()
     atexit(FUN_00d91970);
 }
 
-// @f3 0x00cdedf0 (community match, verified in this file)
+// @f3 0x00cdedf0
 #include <stdlib.h>
 
 namespace f3m_00cdedf0 {
@@ -24118,7 +24117,7 @@ void __cdecl FUN_00cdedf0()
     atexit(f3m_00cdedf0::FUN_00d947e0);
 }
 
-// @f3 0x00cc9ce0 (community match, verified in this file)
+// @f3 0x00cc9ce0
 #include <stdlib.h>
 
 namespace f3m_00cc9ce0 {
@@ -24156,7 +24155,7 @@ void __cdecl FUN_00cc9ce0()
     atexit(f3m_00cc9ce0::FUN_00d91bd0);
 }
 
-// @f3 0x00ccd700 (community match, verified in this file)
+// @f3 0x00ccd700
 #include <stdlib.h>
 
 namespace f3m_00ccd700 {
@@ -24194,7 +24193,7 @@ void __cdecl FUN_00ccd700()
     atexit(f3m_00ccd700::FUN_00d92570);
 }
 
-// @f3 0x00cc8480 (community match, verified in this file)
+// @f3 0x00cc8480
 #include <stdlib.h>
 
 namespace f3m_00cc8480 {
@@ -24232,7 +24231,7 @@ void __cdecl FUN_00cc8480()
     atexit(f3m_00cc8480::FUN_00d917c0);
 }
 
-// @f3 0x00cc2ae0 (community match, verified in this file)
+// @f3 0x00cc2ae0
 #include <stdlib.h>
 
 namespace f3m_00cc2ae0 {
@@ -24270,7 +24269,7 @@ void __cdecl FUN_00cc2ae0()
     atexit(f3m_00cc2ae0::FUN_00d90770);
 }
 
-// @f3 0x00cc82a0 (community match, verified in this file)
+// @f3 0x00cc82a0
 #include <stdlib.h>
 
 namespace f3m_00cc82a0 {
@@ -24308,7 +24307,7 @@ void __cdecl FUN_00cc82a0()
     atexit(f3m_00cc82a0::FUN_00d91770);
 }
 
-// @f3 0x00cddfc0 (community match, verified in this file)
+// @f3 0x00cddfc0
 #include <stdlib.h>
 
 namespace f3m_00cddfc0 {
@@ -24346,7 +24345,7 @@ void __cdecl FUN_00cddfc0()
     atexit(f3m_00cddfc0::FUN_00d945d0);
 }
 
-// @f3 0x00cddf60 (community match, verified in this file)
+// @f3 0x00cddf60
 #include <stdlib.h>
 
 namespace f3m_00cddf60 {
@@ -24384,7 +24383,7 @@ void __cdecl FUN_00cddf60()
     atexit(f3m_00cddf60::FUN_00d945c0);
 }
 
-// @f3 0x00cc2d80 (community match, verified in this file)
+// @f3 0x00cc2d80
 #include <stdlib.h>
 
 namespace f3m_00cc2d80 {
@@ -24422,7 +24421,7 @@ void __cdecl FUN_00cc2d80()
     atexit(f3m_00cc2d80::FUN_00d907e0);
 }
 
-// @f3 0x00ccbde0 (community match, verified in this file)
+// @f3 0x00ccbde0
 #include <stdlib.h>
 
 namespace f3m_00ccbde0 {
@@ -24460,7 +24459,7 @@ void __cdecl FUN_00ccbde0()
     atexit(f3m_00ccbde0::FUN_00d92140);
 }
 
-// @f3 0x00cd74c0 (community match, verified in this file)
+// @f3 0x00cd74c0
 #include <stdlib.h>
 namespace f3m_00cd74c0 {
 struct Setting;
@@ -24485,7 +24484,7 @@ void __cdecl FUN_00cd74c0()
     atexit(FUN_00d93f50);
 }
 
-// @f3 0x00cd2da0 (community match, verified in this file)
+// @f3 0x00cd2da0
 #include <stdlib.h>
 
 namespace f3m_00cd2da0 {
@@ -24523,7 +24522,7 @@ void __cdecl FUN_00cd2da0()
     atexit(f3m_00cd2da0::FUN_00d933e0);
 }
 
-// @f3 0x00cc7e80 (community match, verified in this file)
+// @f3 0x00cc7e80
 #include <stdlib.h>
 
 namespace f3m_00cc7e80 {
@@ -24561,7 +24560,7 @@ void __cdecl FUN_00cc7e80()
     atexit(f3m_00cc7e80::FUN_00d916c0);
 }
 
-// @f3 0x00cc9500 (community match, verified in this file)
+// @f3 0x00cc9500
 #include <stdlib.h>
 namespace f3m_00cc9500 {
 struct Setting;
@@ -24586,7 +24585,7 @@ void __cdecl FUN_00cc9500()
     atexit(FUN_00d91a80);
 }
 
-// @f3 0x00cc0800 (community match, verified in this file)
+// @f3 0x00cc0800
 #include <stdlib.h>
 
 namespace f3m_00cc0800 {
@@ -24624,7 +24623,7 @@ void __cdecl FUN_00cc0800()
     atexit(f3m_00cc0800::FUN_00d901a0);
 }
 
-// @f3 0x00cd56e0 (community match, verified in this file)
+// @f3 0x00cd56e0
 #include <stdlib.h>
 
 namespace f3m_00cd56e0 {
@@ -24662,7 +24661,7 @@ void __cdecl FUN_00cd56e0()
     atexit(f3m_00cd56e0::FUN_00d93ac0);
 }
 
-// @f3 0x00cde7f0 (community match, verified in this file)
+// @f3 0x00cde7f0
 #include <stdlib.h>
 namespace f3m_00cde7f0 {
 struct Setting;
@@ -24687,7 +24686,7 @@ void __cdecl FUN_00cde7f0()
     atexit(FUN_00d946e0);
 }
 
-// @f3 0x00cc0aa0 (community match, verified in this file)
+// @f3 0x00cc0aa0
 #include <stdlib.h>
 
 namespace f3m_00cc0aa0 {
@@ -24725,7 +24724,7 @@ void __cdecl FUN_00cc0aa0()
     atexit(f3m_00cc0aa0::FUN_00d90210);
 }
 
-// @f3 0x00ccc5c0 (community match, verified in this file)
+// @f3 0x00ccc5c0
 #include <stdlib.h>
 namespace f3m_00ccc5c0 {
 struct Setting;
@@ -24750,7 +24749,7 @@ void __cdecl FUN_00ccc5c0()
     atexit(FUN_00d92290);
 }
 
-// @f3 0x00cc40a0 (community match, verified in this file)
+// @f3 0x00cc40a0
 #include <stdlib.h>
 namespace f3m_00cc40a0 {
 struct Setting;
@@ -24775,7 +24774,7 @@ void __cdecl FUN_00cc40a0()
     atexit(FUN_00d90c70);
 }
 
-// @f3 0x00cd3640 (community match, verified in this file)
+// @f3 0x00cd3640
 #include <stdlib.h>
 
 namespace f3m_00cd3640 {
@@ -24813,7 +24812,7 @@ void __cdecl FUN_00cd3640()
     atexit(f3m_00cd3640::FUN_00d93550);
 }
 
-// @f3 0x00ccc9e0 (community match, verified in this file)
+// @f3 0x00ccc9e0
 #include <stdlib.h>
 
 namespace f3m_00ccc9e0 {
@@ -24851,7 +24850,7 @@ void __cdecl FUN_00ccc9e0()
     atexit(f3m_00ccc9e0::FUN_00d92340);
 }
 
-// @f3 0x00cc59c0 (community match, verified in this file)
+// @f3 0x00cc59c0
 #include <stdlib.h>
 
 namespace f3m_00cc59c0 {
@@ -24889,7 +24888,7 @@ void __cdecl FUN_00cc59c0()
     atexit(f3m_00cc59c0::FUN_00d910a0);
 }
 
-// @f3 0x00ccff20 (community match, verified in this file)
+// @f3 0x00ccff20
 #include <stdlib.h>
 namespace f3m_00ccff20 {
 struct Setting;
@@ -24914,7 +24913,7 @@ void __cdecl FUN_00ccff20()
     atexit(FUN_00d92c20);
 }
 
-// @f3 0x00cd3400 (community match, verified in this file)
+// @f3 0x00cd3400
 #include <stdlib.h>
 namespace f3m_00cd3400 {
 struct Setting;
@@ -24939,7 +24938,7 @@ void __cdecl FUN_00cd3400()
     atexit(FUN_00d934f0);
 }
 
-// @f3 0x00ccc1a0 (community match, verified in this file)
+// @f3 0x00ccc1a0
 #include <stdlib.h>
 
 namespace f3m_00ccc1a0 {
@@ -24977,7 +24976,7 @@ void __cdecl FUN_00ccc1a0()
     atexit(f3m_00ccc1a0::FUN_00d921e0);
 }
 
-// @f3 0x00cd3ca0 (community match, verified in this file)
+// @f3 0x00cd3ca0
 #include <stdlib.h>
 
 namespace f3m_00cd3ca0 {
@@ -25015,7 +25014,7 @@ void __cdecl FUN_00cd3ca0()
     atexit(f3m_00cd3ca0::FUN_00d93660);
 }
 
-// @f3 0x00ccfe00 (community match, verified in this file)
+// @f3 0x00ccfe00
 #include <stdlib.h>
 namespace f3m_00ccfe00 {
 struct Setting;
@@ -25040,7 +25039,7 @@ void __cdecl FUN_00ccfe00()
     atexit(FUN_00d92bf0);
 }
 
-// @f3 0x00cd8ba0 (community match, verified in this file)
+// @f3 0x00cd8ba0
 #include <stdlib.h>
 namespace f3m_00cd8ba0 {
 struct Setting;
@@ -25065,7 +25064,7 @@ void __cdecl FUN_00cd8ba0()
     atexit(FUN_00d94320);
 }
 
-// @f3 0x00cd8300 (community match, verified in this file)
+// @f3 0x00cd8300
 #include <stdlib.h>
 
 namespace f3m_00cd8300 {
@@ -25103,7 +25102,7 @@ void __cdecl FUN_00cd8300()
     atexit(f3m_00cd8300::FUN_00d941b0);
 }
 
-// @f3 0x00cc9e00 (community match, verified in this file)
+// @f3 0x00cc9e00
 #include <stdlib.h>
 
 namespace f3m_00cc9e00 {
@@ -25141,7 +25140,7 @@ void __cdecl FUN_00cc9e00()
     atexit(f3m_00cc9e00::FUN_00d91c00);
 }
 
-// @f3 0x00cd1660 (community match, verified in this file)
+// @f3 0x00cd1660
 #include <stdlib.h>
 
 namespace f3m_00cd1660 {
@@ -25179,7 +25178,7 @@ void __cdecl FUN_00cd1660()
     atexit(f3m_00cd1660::FUN_00d93000);
 }
 
-// @f3 0x00cd3dc0 (community match, verified in this file)
+// @f3 0x00cd3dc0
 #include <stdlib.h>
 
 namespace f3m_00cd3dc0 {
@@ -25217,7 +25216,7 @@ void __cdecl FUN_00cd3dc0()
     atexit(f3m_00cd3dc0::FUN_00d93690);
 }
 
-// @f3 0x00ccda60 (community match, verified in this file)
+// @f3 0x00ccda60
 #include <stdlib.h>
 namespace f3m_00ccda60 {
 struct Setting;
@@ -25242,7 +25241,7 @@ void __cdecl FUN_00ccda60()
     atexit(FUN_00d92600);
 }
 
-// @f3 0x00ccf800 (community match, verified in this file)
+// @f3 0x00ccf800
 #include <stdlib.h>
 namespace f3m_00ccf800 {
 struct Setting;
@@ -25267,7 +25266,7 @@ void __cdecl FUN_00ccf800()
     atexit(FUN_00d92af0);
 }
 
-// @f3 0x00cd5f60 (community match, verified in this file)
+// @f3 0x00cd5f60
 #include <stdlib.h>
 
 namespace f3m_00cd5f60 {
@@ -25305,7 +25304,7 @@ void __cdecl FUN_00cd5f60()
     atexit(f3m_00cd5f60::FUN_00d93bc0);
 }
 
-// @f3 0x00cc9020 (community match, verified in this file)
+// @f3 0x00cc9020
 #include <stdlib.h>
 
 namespace f3m_00cc9020 {
@@ -25343,7 +25342,7 @@ void __cdecl FUN_00cc9020()
     atexit(f3m_00cc9020::FUN_00d919b0);
 }
 
-// @f3 0x00ccc080 (community match, verified in this file)
+// @f3 0x00ccc080
 #include <stdlib.h>
 
 namespace f3m_00ccc080 {
@@ -25381,7 +25380,7 @@ void __cdecl FUN_00ccc080()
     atexit(f3m_00ccc080::FUN_00d921b0);
 }
 
-// @f3 0x00cc2180 (community match, verified in this file)
+// @f3 0x00cc2180
 #include <stdlib.h>
 namespace f3m_00cc2180 {
 struct Setting;
@@ -25406,7 +25405,7 @@ void __cdecl FUN_00cc2180()
     atexit(FUN_00d905e0);
 }
 
-// @f3 0x00cd8120 (community match, verified in this file)
+// @f3 0x00cd8120
 #include <stdlib.h>
 
 namespace f3m_00cd8120 {
@@ -25444,7 +25443,7 @@ void __cdecl FUN_00cd8120()
     atexit(f3m_00cd8120::FUN_00d94160);
 }
 
-// @f3 0x00cd1420 (community match, verified in this file)
+// @f3 0x00cd1420
 #include <stdlib.h>
 
 namespace f3m_00cd1420 {
@@ -25482,7 +25481,7 @@ void __cdecl FUN_00cd1420()
     atexit(f3m_00cd1420::FUN_00d92fa0);
 }
 
-// @f3 0x00cdef10 (community match, verified in this file)
+// @f3 0x00cdef10
 #include <stdlib.h>
 
 namespace f3m_00cdef10 {
@@ -25520,7 +25519,7 @@ void __cdecl FUN_00cdef10()
     atexit(f3m_00cdef10::FUN_00d94810);
 }
 
-// @f3 0x00cca040 (community match, verified in this file)
+// @f3 0x00cca040
 #include <stdlib.h>
 
 namespace f3m_00cca040 {
@@ -25558,7 +25557,7 @@ void __cdecl FUN_00cca040()
     atexit(f3m_00cca040::FUN_00d91c60);
 }
 
-// @f3 0x00cd3940 (community match, verified in this file)
+// @f3 0x00cd3940
 #include <stdlib.h>
 
 namespace f3m_00cd3940 {
@@ -25596,7 +25595,7 @@ void __cdecl FUN_00cd3940()
     atexit(f3m_00cd3940::FUN_00d935d0);
 }
 
-// @f3 0x00cd2c80 (community match, verified in this file)
+// @f3 0x00cd2c80
 #include <stdlib.h>
 
 namespace f3m_00cd2c80 {
@@ -25634,7 +25633,7 @@ void __cdecl FUN_00cd2c80()
     atexit(f3m_00cd2c80::FUN_00d933b0);
 }
 
-// @f3 0x00cd30a0 (community match, verified in this file)
+// @f3 0x00cd30a0
 #include <stdlib.h>
 namespace f3m_00cd30a0 {
 struct Setting;
@@ -25659,7 +25658,7 @@ void __cdecl FUN_00cd30a0()
     atexit(FUN_00d93460);
 }
 
-// @f3 0x00ccf7a0 (community match, verified in this file)
+// @f3 0x00ccf7a0
 #include <stdlib.h>
 namespace f3m_00ccf7a0 {
 struct Setting;
@@ -25684,7 +25683,7 @@ void __cdecl FUN_00ccf7a0()
     atexit(FUN_00d92ae0);
 }
 
-// @f3 0x00cd0e80 (community match, verified in this file)
+// @f3 0x00cd0e80
 #include <stdlib.h>
 
 namespace f3m_00cd0e80 {
@@ -25722,7 +25721,7 @@ void __cdecl FUN_00cd0e80()
     atexit(f3m_00cd0e80::FUN_00d92eb0);
 }
 
-// @f3 0x00cc55a0 (community match, verified in this file)
+// @f3 0x00cc55a0
 #include <stdlib.h>
 
 namespace f3m_00cc55a0 {
@@ -25760,7 +25759,7 @@ void __cdecl FUN_00cc55a0()
     atexit(f3m_00cc55a0::FUN_00d90ff0);
 }
 
-// @f3 0x00cc7be0 (community match, verified in this file)
+// @f3 0x00cc7be0
 #include <stdlib.h>
 namespace f3m_00cc7be0 {
 struct Setting;
@@ -25785,7 +25784,7 @@ void __cdecl FUN_00cc7be0()
     atexit(FUN_00d91650);
 }
 
-// @f3 0x00cd34c0 (community match, verified in this file)
+// @f3 0x00cd34c0
 #include <stdlib.h>
 
 namespace f3m_00cd34c0 {
@@ -25823,7 +25822,7 @@ void __cdecl FUN_00cd34c0()
     atexit(f3m_00cd34c0::FUN_00d93510);
 }
 
-// @f3 0x00ccff80 (community match, verified in this file)
+// @f3 0x00ccff80
 #include <stdlib.h>
 
 namespace f3m_00ccff80 {
@@ -25861,7 +25860,7 @@ void __cdecl FUN_00ccff80()
     atexit(f3m_00ccff80::FUN_00d92c30);
 }
 
-// @f3 0x00cce600 (community match, verified in this file)
+// @f3 0x00cce600
 #include <stdlib.h>
 namespace f3m_00cce600 {
 struct Setting;
@@ -25886,7 +25885,7 @@ void __cdecl FUN_00cce600()
     atexit(FUN_00d927f0);
 }
 
-// @f3 0x00cd1120 (community match, verified in this file)
+// @f3 0x00cd1120
 #include <stdlib.h>
 
 namespace f3m_00cd1120 {
@@ -25924,7 +25923,7 @@ void __cdecl FUN_00cd1120()
     atexit(f3m_00cd1120::FUN_00d92f20);
 }
 
-// @f3 0x00cd31c0 (community match, verified in this file)
+// @f3 0x00cd31c0
 #include <stdlib.h>
 
 namespace f3m_00cd31c0 {
@@ -25962,7 +25961,7 @@ void __cdecl FUN_00cd31c0()
     atexit(f3m_00cd31c0::FUN_00d93490);
 }
 
-// @f3 0x00cc2f00 (community match, verified in this file)
+// @f3 0x00cc2f00
 #include <stdlib.h>
 
 namespace f3m_00cc2f00 {
@@ -26000,7 +25999,7 @@ void __cdecl FUN_00cc2f00()
     atexit(f3m_00cc2f00::FUN_00d90820);
 }
 
-// @f3 0x00cc7a00 (community match, verified in this file)
+// @f3 0x00cc7a00
 #include <stdlib.h>
 
 namespace f3m_00cc7a00 {
@@ -26038,7 +26037,7 @@ void __cdecl FUN_00cc7a00()
     atexit(f3m_00cc7a00::FUN_00d91600);
 }
 
-// @f3 0x00cd8a80 (community match, verified in this file)
+// @f3 0x00cd8a80
 #include <stdlib.h>
 namespace f3m_00cd8a80 {
 struct Setting;
@@ -26063,7 +26062,7 @@ void __cdecl FUN_00cd8a80()
     atexit(FUN_00d942f0);
 }
 
-// @f3 0x00cc6860 (community match, verified in this file)
+// @f3 0x00cc6860
 #include <stdlib.h>
 namespace f3m_00cc6860 {
 struct Setting;
@@ -26088,7 +26087,7 @@ void __cdecl FUN_00cc6860()
     atexit(FUN_00d91310);
 }
 
-// @f3 0x00cd3a60 (community match, verified in this file)
+// @f3 0x00cd3a60
 #include <stdlib.h>
 
 namespace f3m_00cd3a60 {
@@ -26126,7 +26125,7 @@ void __cdecl FUN_00cd3a60()
     atexit(f3m_00cd3a60::FUN_00d93600);
 }
 
-// @f3 0x00cde4f0 (community match, verified in this file)
+// @f3 0x00cde4f0
 #include <stdlib.h>
 namespace f3m_00cde4f0 {
 struct Setting;
@@ -26151,7 +26150,7 @@ void __cdecl FUN_00cde4f0()
     atexit(FUN_00d94660);
 }
 
-// @f3 0x00ccbba0 (community match, verified in this file)
+// @f3 0x00ccbba0
 #include <stdlib.h>
 
 namespace f3m_00ccbba0 {
@@ -26189,7 +26188,7 @@ void __cdecl FUN_00ccbba0()
     atexit(f3m_00ccbba0::FUN_00d920e0);
 }
 
-// @f3 0x00ccf140 (community match, verified in this file)
+// @f3 0x00ccf140
 #include <stdlib.h>
 
 namespace f3m_00ccf140 {
@@ -26227,7 +26226,7 @@ void __cdecl FUN_00ccf140()
     atexit(f3m_00ccf140::FUN_00d929d0);
 }
 
-// @f3 0x00cc41c0 (community match, verified in this file)
+// @f3 0x00cc41c0
 #include <stdlib.h>
 
 namespace f3m_00cc41c0 {
@@ -26265,7 +26264,7 @@ void __cdecl FUN_00cc41c0()
     atexit(f3m_00cc41c0::FUN_00d90ca0);
 }
 
-// @f3 0x00cca280 (community match, verified in this file)
+// @f3 0x00cca280
 #include <stdlib.h>
 namespace f3m_00cca280 {
 struct Setting;
@@ -26290,7 +26289,7 @@ void __cdecl FUN_00cca280()
     atexit(FUN_00d91cc0);
 }
 
-// @f3 0x00cd2440 (community match, verified in this file)
+// @f3 0x00cd2440
 #include <stdlib.h>
 namespace f3m_00cd2440 {
 struct Setting;
@@ -26315,7 +26314,7 @@ void __cdecl FUN_00cd2440()
     atexit(FUN_00d93250);
 }
 
-// @f3 0x00ccdd00 (community match, verified in this file)
+// @f3 0x00ccdd00
 #include <stdlib.h>
 
 namespace f3m_00ccdd00 {
@@ -26353,7 +26352,7 @@ void __cdecl FUN_00ccdd00()
     atexit(f3m_00ccdd00::FUN_00d92670);
 }
 
-// @f3 0x00ccecc0 (community match, verified in this file)
+// @f3 0x00ccecc0
 #include <stdlib.h>
 
 namespace f3m_00ccecc0 {
@@ -26391,7 +26390,7 @@ void __cdecl FUN_00ccecc0()
     atexit(f3m_00ccecc0::FUN_00d92910);
 }
 
-// @f3 0x00cd0ac0 (community match, verified in this file)
+// @f3 0x00cd0ac0
 #include <stdlib.h>
 
 namespace f3m_00cd0ac0 {
@@ -26429,7 +26428,7 @@ void __cdecl FUN_00cd0ac0()
     atexit(f3m_00cd0ac0::FUN_00d92e10);
 }
 
-// @f3 0x00cd4d80 (community match, verified in this file)
+// @f3 0x00cd4d80
 #include <stdlib.h>
 
 namespace f3m_00cd4d80 {
@@ -26467,7 +26466,7 @@ void __cdecl FUN_00cd4d80()
     atexit(f3m_00cd4d80::FUN_00d93930);
 }
 
-// @f3 0x00cd6500 (community match, verified in this file)
+// @f3 0x00cd6500
 #include <stdlib.h>
 
 namespace f3m_00cd6500 {
@@ -26505,7 +26504,7 @@ void __cdecl FUN_00cd6500()
     atexit(f3m_00cd6500::FUN_00d93cb0);
 }
 
-// @f3 0x00cc6c20 (community match, verified in this file)
+// @f3 0x00cc6c20
 #include <stdlib.h>
 
 namespace f3m_00cc6c20 {
@@ -26543,7 +26542,7 @@ void __cdecl FUN_00cc6c20()
     atexit(f3m_00cc6c20::FUN_00d913b0);
 }
 
-// @f3 0x00ccd580 (community match, verified in this file)
+// @f3 0x00ccd580
 #include <stdlib.h>
 
 namespace f3m_00ccd580 {
@@ -26581,7 +26580,7 @@ void __cdecl FUN_00ccd580()
     atexit(f3m_00ccd580::FUN_00d92530);
 }
 
-// @f3 0x00cde6d0 (community match, verified in this file)
+// @f3 0x00cde6d0
 #include <stdlib.h>
 
 namespace f3m_00cde6d0 {
@@ -26619,7 +26618,7 @@ void __cdecl FUN_00cde6d0()
     atexit(f3m_00cde6d0::FUN_00d946b0);
 }
 
-// @f3 0x00cc8660 (community match, verified in this file)
+// @f3 0x00cc8660
 #include <stdlib.h>
 
 namespace f3m_00cc8660 {
@@ -26657,7 +26656,7 @@ void __cdecl FUN_00cc8660()
     atexit(f3m_00cc8660::FUN_00d91810);
 }
 
-// @f3 0x00ccdbe0 (community match, verified in this file)
+// @f3 0x00ccdbe0
 #include <stdlib.h>
 
 namespace f3m_00ccdbe0 {
@@ -26695,7 +26694,7 @@ void __cdecl FUN_00ccdbe0()
     atexit(f3m_00ccdbe0::FUN_00d92640);
 }
 
-// @f3 0x00cc5a80 (community match, verified in this file)
+// @f3 0x00cc5a80
 #include <stdlib.h>
 
 namespace f3m_00cc5a80 {
@@ -26733,7 +26732,7 @@ void __cdecl FUN_00cc5a80()
     atexit(f3m_00cc5a80::FUN_00d910c0);
 }
 
-// @f3 0x00cc0b60 (community match, verified in this file)
+// @f3 0x00cc0b60
 #include <stdlib.h>
 
 namespace f3m_00cc0b60 {
@@ -26771,7 +26770,7 @@ void __cdecl FUN_00cc0b60()
     atexit(f3m_00cc0b60::FUN_00d90230);
 }
 
-// @f3 0x00cd2680 (community match, verified in this file)
+// @f3 0x00cd2680
 #include <stdlib.h>
 
 namespace f3m_00cd2680 {
@@ -26809,7 +26808,7 @@ void __cdecl FUN_00cd2680()
     atexit(f3m_00cd2680::FUN_00d932b0);
 }
 
-// @f3 0x00cc8a80 (community match, verified in this file)
+// @f3 0x00cc8a80
 #include <stdlib.h>
 
 namespace f3m_00cc8a80 {
@@ -26847,7 +26846,7 @@ void __cdecl FUN_00cc8a80()
     atexit(f3m_00cc8a80::FUN_00d918c0);
 }
 
-// @f3 0x00cc2a80 (community match, verified in this file)
+// @f3 0x00cc2a80
 #include <stdlib.h>
 
 namespace f3m_00cc2a80 {
@@ -26885,7 +26884,7 @@ void __cdecl FUN_00cc2a80()
     atexit(f3m_00cc2a80::FUN_00d90760);
 }
 
-// @f3 0x00cd1840 (community match, verified in this file)
+// @f3 0x00cd1840
 #include <stdlib.h>
 
 namespace f3m_00cd1840 {
@@ -26923,7 +26922,7 @@ void __cdecl FUN_00cd1840()
     atexit(f3m_00cd1840::FUN_00d93050);
 }
 
-// @f3 0x00cc5900 (community match, verified in this file)
+// @f3 0x00cc5900
 #include <stdlib.h>
 
 namespace f3m_00cc5900 {
@@ -26961,7 +26960,7 @@ void __cdecl FUN_00cc5900()
     atexit(f3m_00cc5900::FUN_00d91080);
 }
 
-// @f3 0x00cd83c0 (community match, verified in this file)
+// @f3 0x00cd83c0
 #include <stdlib.h>
 
 namespace f3m_00cd83c0 {
@@ -26999,7 +26998,7 @@ void __cdecl FUN_00cd83c0()
     atexit(f3m_00cd83c0::FUN_00d941d0);
 }
 
-// @f3 0x00cca100 (community match, verified in this file)
+// @f3 0x00cca100
 #include <stdlib.h>
 
 namespace f3m_00cca100 {
@@ -27037,7 +27036,7 @@ void __cdecl FUN_00cca100()
     atexit(f3m_00cca100::FUN_00d91c80);
 }
 
-// @f3 0x00cc7940 (community match, verified in this file)
+// @f3 0x00cc7940
 #include <stdlib.h>
 
 namespace f3m_00cc7940 {
@@ -27075,7 +27074,7 @@ void __cdecl FUN_00cc7940()
     atexit(f3m_00cc7940::FUN_00d915e0);
 }
 
-// @f3 0x00ccb7e0 (community match, verified in this file)
+// @f3 0x00ccb7e0
 #include <stdlib.h>
 namespace f3m_00ccb7e0 {
 struct Setting;
@@ -27100,7 +27099,7 @@ void __cdecl FUN_00ccb7e0()
     atexit(FUN_00d92040);
 }
 
-// @f3 0x00cc0620 (community match, verified in this file)
+// @f3 0x00cc0620
 #include <stdlib.h>
 namespace f3m_00cc0620 {
 struct Setting;
@@ -27125,7 +27124,7 @@ void __cdecl FUN_00cc0620()
     atexit(FUN_00d90150);
 }
 
-// @f3 0x00cd3a00 (community match, verified in this file)
+// @f3 0x00cd3a00
 #include <stdlib.h>
 
 namespace f3m_00cd3a00 {
@@ -27163,7 +27162,7 @@ void __cdecl FUN_00cd3a00()
     atexit(f3m_00cd3a00::FUN_00d935f0);
 }
 
-// @f3 0x00cd3f40 (community match, verified in this file)
+// @f3 0x00cd3f40
 #include <stdlib.h>
 
 namespace f3m_00cd3f40 {
@@ -27201,7 +27200,7 @@ void __cdecl FUN_00cd3f40()
     atexit(f3m_00cd3f40::FUN_00d936d0);
 }
 
-// @f3 0x00cd59e0 (community match, verified in this file)
+// @f3 0x00cd59e0
 #include <stdlib.h>
 
 namespace f3m_00cd59e0 {
@@ -27239,7 +27238,7 @@ void __cdecl FUN_00cd59e0()
     atexit(f3m_00cd59e0::FUN_00d93b40);
 }
 
-// @f3 0x00cc9080 (community match, verified in this file)
+// @f3 0x00cc9080
 #include <stdlib.h>
 
 namespace f3m_00cc9080 {
@@ -27277,7 +27276,7 @@ void __cdecl FUN_00cc9080()
     atexit(f3m_00cc9080::FUN_00d919c0);
 }
 
-// @f3 0x00cd3100 (community match, verified in this file)
+// @f3 0x00cd3100
 #include <stdlib.h>
 
 namespace f3m_00cd3100 {
@@ -27315,7 +27314,7 @@ void __cdecl FUN_00cd3100()
     atexit(f3m_00cd3100::FUN_00d93470);
 }
 
-// @f3 0x00cce000 (community match, verified in this file)
+// @f3 0x00cce000
 #include <stdlib.h>
 
 namespace f3m_00cce000 {
@@ -27353,7 +27352,7 @@ void __cdecl FUN_00cce000()
     atexit(f3m_00cce000::FUN_00d926f0);
 }
 
-// @f3 0x00cd2860 (community match, verified in this file)
+// @f3 0x00cd2860
 #include <stdlib.h>
 
 namespace f3m_00cd2860 {
@@ -27391,7 +27390,7 @@ void __cdecl FUN_00cd2860()
     atexit(f3m_00cd2860::FUN_00d93300);
 }
 
-// @f3 0x00cc5420 (community match, verified in this file)
+// @f3 0x00cc5420
 #include <stdlib.h>
 
 namespace f3m_00cc5420 {
@@ -27429,7 +27428,7 @@ void __cdecl FUN_00cc5420()
     atexit(f3m_00cc5420::FUN_00d90fb0);
 }
 
-// @f3 0x00cd8c60 (community match, verified in this file)
+// @f3 0x00cd8c60
 #include <stdlib.h>
 
 namespace f3m_00cd8c60 {
@@ -27467,7 +27466,7 @@ void __cdecl FUN_00cd8c60()
     atexit(f3m_00cd8c60::FUN_00d94340);
 }
 
-// @f3 0x00cd7a60 (community match, verified in this file)
+// @f3 0x00cd7a60
 #include <stdlib.h>
 
 namespace f3m_00cd7a60 {
@@ -27505,7 +27504,7 @@ void __cdecl FUN_00cd7a60()
     atexit(f3m_00cd7a60::FUN_00d94040);
 }
 
-// @f3 0x00cc3920 (community match, verified in this file)
+// @f3 0x00cc3920
 #include <stdlib.h>
 
 namespace f3m_00cc3920 {
@@ -27543,7 +27542,7 @@ void __cdecl FUN_00cc3920()
     atexit(f3m_00cc3920::FUN_00d909d0);
 }
 
-// @f3 0x00cca7c0 (community match, verified in this file)
+// @f3 0x00cca7c0
 #include <stdlib.h>
 
 namespace f3m_00cca7c0 {
@@ -27581,7 +27580,7 @@ void __cdecl FUN_00cca7c0()
     atexit(f3m_00cca7c0::FUN_00d91da0);
 }
 
-// @f3 0x00cd7fa0 (community match, verified in this file)
+// @f3 0x00cd7fa0
 #include <stdlib.h>
 
 namespace f3m_00cd7fa0 {
@@ -27619,7 +27618,7 @@ void __cdecl FUN_00cd7fa0()
     atexit(f3m_00cd7fa0::FUN_00d94120);
 }
 
-// @f3 0x00cd4d20 (community match, verified in this file)
+// @f3 0x00cd4d20
 #include <stdlib.h>
 
 namespace f3m_00cd4d20 {
@@ -27657,7 +27656,7 @@ void __cdecl FUN_00cd4d20()
     atexit(f3m_00cd4d20::FUN_00d93920);
 }
 
-// @f3 0x00cc4460 (community match, verified in this file)
+// @f3 0x00cc4460
 #include <stdlib.h>
 
 namespace f3m_00cc4460 {
@@ -27695,7 +27694,7 @@ void __cdecl FUN_00cc4460()
     atexit(f3m_00cc4460::FUN_00d90d10);
 }
 
-// @f3 0x00cd0a00 (community match, verified in this file)
+// @f3 0x00cd0a00
 #include <stdlib.h>
 
 namespace f3m_00cd0a00 {
@@ -27733,7 +27732,7 @@ void __cdecl FUN_00cd0a00()
     atexit(f3m_00cd0a00::FUN_00d92df0);
 }
 
-// @f3 0x00cd22c0 (community match, verified in this file)
+// @f3 0x00cd22c0
 #include <stdlib.h>
 
 namespace f3m_00cd22c0 {
@@ -27771,7 +27770,7 @@ void __cdecl FUN_00cd22c0()
     atexit(f3m_00cd22c0::FUN_00d93210);
 }
 
-// @f3 0x00cca3a0 (community match, verified in this file)
+// @f3 0x00cca3a0
 #include <stdlib.h>
 
 namespace f3m_00cca3a0 {
@@ -27809,7 +27808,7 @@ void __cdecl FUN_00cca3a0()
     atexit(f3m_00cca3a0::FUN_00d91cf0);
 }
 
-// @f3 0x00cdef70 (community match, verified in this file)
+// @f3 0x00cdef70
 #include <stdlib.h>
 
 namespace f3m_00cdef70 {
@@ -27847,7 +27846,7 @@ void __cdecl FUN_00cdef70()
     atexit(f3m_00cdef70::FUN_00d94820);
 }
 
-// @f3 0x00ccb2a0 (community match, verified in this file)
+// @f3 0x00ccb2a0
 #include <stdlib.h>
 
 namespace f3m_00ccb2a0 {
@@ -27885,7 +27884,7 @@ void __cdecl FUN_00ccb2a0()
     atexit(f3m_00ccb2a0::FUN_00d91f60);
 }
 
-// @f3 0x00cd8de0 (community match, verified in this file)
+// @f3 0x00cd8de0
 #include <stdlib.h>
 
 namespace f3m_00cd8de0 {
@@ -27923,7 +27922,7 @@ void __cdecl FUN_00cd8de0()
     atexit(f3m_00cd8de0::FUN_00d94380);
 }
 
-// @f3 0x00cd4a80 (community match, verified in this file)
+// @f3 0x00cd4a80
 #include <stdlib.h>
 
 namespace f3m_00cd4a80 {
@@ -27961,7 +27960,7 @@ void __cdecl FUN_00cd4a80()
     atexit(f3m_00cd4a80::FUN_00d938b0);
 }
 
-// @f3 0x00cd38e0 (community match, verified in this file)
+// @f3 0x00cd38e0
 #include <stdlib.h>
 
 namespace f3m_00cd38e0 {
@@ -27999,7 +27998,7 @@ void __cdecl FUN_00cd38e0()
     atexit(f3m_00cd38e0::FUN_00d935c0);
 }
 
-// @f3 0x00cd4300 (community match, verified in this file)
+// @f3 0x00cd4300
 #include <stdlib.h>
 
 namespace f3m_00cd4300 {
@@ -28037,7 +28036,7 @@ void __cdecl FUN_00cd4300()
     atexit(f3m_00cd4300::FUN_00d93770);
 }
 
-// @f3 0x00cc3e60 (community match, verified in this file)
+// @f3 0x00cc3e60
 #include <stdlib.h>
 
 namespace f3m_00cc3e60 {
@@ -28075,7 +28074,7 @@ void __cdecl FUN_00cc3e60()
     atexit(f3m_00cc3e60::FUN_00d90ab0);
 }
 
-// @f3 0x00ccf920 (community match, verified in this file)
+// @f3 0x00ccf920
 #include <stdlib.h>
 
 namespace f3m_00ccf920 {
@@ -28113,7 +28112,7 @@ void __cdecl FUN_00ccf920()
     atexit(f3m_00ccf920::FUN_00d92b20);
 }
 
-// @f3 0x00cd36a0 (community match, verified in this file)
+// @f3 0x00cd36a0
 #include <stdlib.h>
 
 namespace f3m_00cd36a0 {
@@ -28151,7 +28150,7 @@ void __cdecl FUN_00cd36a0()
     atexit(f3m_00cd36a0::FUN_00d93560);
 }
 
-// @f3 0x00cd2f80 (community match, verified in this file)
+// @f3 0x00cd2f80
 #include <stdlib.h>
 
 namespace f3m_00cd2f80 {
@@ -28189,7 +28188,7 @@ void __cdecl FUN_00cd2f80()
     atexit(f3m_00cd2f80::FUN_00d93430);
 }
 
-// @f3 0x00ccf200 (community match, verified in this file)
+// @f3 0x00ccf200
 #include <stdlib.h>
 
 namespace f3m_00ccf200 {
@@ -28227,7 +28226,7 @@ void __cdecl FUN_00ccf200()
     atexit(f3m_00ccf200::FUN_00d929f0);
 }
 
-// @f3 0x00cc1940 (community match, verified in this file)
+// @f3 0x00cc1940
 #include <stdlib.h>
 
 namespace f3m_00cc1940 {
@@ -28265,7 +28264,7 @@ void __cdecl FUN_00cc1940()
     atexit(f3m_00cc1940::FUN_00d90480);
 }
 
-// @f3 0x00cd1300 (community match, verified in this file)
+// @f3 0x00cd1300
 #include <stdlib.h>
 
 namespace f3m_00cd1300 {
@@ -28303,7 +28302,7 @@ void __cdecl FUN_00cd1300()
     atexit(f3m_00cd1300::FUN_00d92f70);
 }
 
-// @f3 0x00cd1c60 (community match, verified in this file)
+// @f3 0x00cd1c60
 #include <stdlib.h>
 
 namespace f3m_00cd1c60 {
@@ -28341,7 +28340,7 @@ void __cdecl FUN_00cd1c60()
     atexit(f3m_00cd1c60::FUN_00d93100);
 }
 
-// @f3 0x00cc9e60 (community match, verified in this file)
+// @f3 0x00cc9e60
 #include <stdlib.h>
 
 namespace f3m_00cc9e60 {
@@ -28379,7 +28378,7 @@ void __cdecl FUN_00cc9e60()
     atexit(f3m_00cc9e60::FUN_00d91c10);
 }
 
-// @f3 0x00cc8f00 (community match, verified in this file)
+// @f3 0x00cc8f00
 #include <stdlib.h>
 
 namespace f3m_00cc8f00 {
@@ -28417,7 +28416,7 @@ void __cdecl FUN_00cc8f00()
     atexit(f3m_00cc8f00::FUN_00d91980);
 }
 
-// @f3 0x00cc2420 (community match, verified in this file)
+// @f3 0x00cc2420
 #include <stdlib.h>
 
 namespace f3m_00cc2420 {
@@ -28455,7 +28454,7 @@ void __cdecl FUN_00cc2420()
     atexit(f3m_00cc2420::FUN_00d90650);
 }
 
-// @f3 0x00cc3380 (community match, verified in this file)
+// @f3 0x00cc3380
 #include <stdlib.h>
 
 namespace f3m_00cc3380 {
@@ -28493,7 +28492,7 @@ void __cdecl FUN_00cc3380()
     atexit(f3m_00cc3380::FUN_00d908e0);
 }
 
-// @f3 0x00ccabe0 (community match, verified in this file)
+// @f3 0x00ccabe0
 #include <stdlib.h>
 
 namespace f3m_00ccabe0 {
@@ -28531,7 +28530,7 @@ void __cdecl FUN_00ccabe0()
     atexit(f3m_00ccabe0::FUN_00d91e40);
 }
 
-// @f3 0x00cc6140 (community match, verified in this file)
+// @f3 0x00cc6140
 #include <stdlib.h>
 
 namespace f3m_00cc6140 {
@@ -28569,7 +28568,7 @@ void __cdecl FUN_00cc6140()
     atexit(f3m_00cc6140::FUN_00d911e0);
 }
 
-// @f3 0x00cde020 (community match, verified in this file)
+// @f3 0x00cde020
 #include <stdlib.h>
 
 namespace f3m_00cde020 {
@@ -28607,7 +28606,7 @@ void __cdecl FUN_00cde020()
     atexit(f3m_00cde020::FUN_00d945e0);
 }
 
-// @f3 0x00cc26c0 (community match, verified in this file)
+// @f3 0x00cc26c0
 #include <stdlib.h>
 
 namespace f3m_00cc26c0 {
@@ -28645,7 +28644,7 @@ void __cdecl FUN_00cc26c0()
     atexit(f3m_00cc26c0::FUN_00d906c0);
 }
 
-// @f3 0x00cc3500 (community match, verified in this file)
+// @f3 0x00cc3500
 #include <stdlib.h>
 
 namespace f3m_00cc3500 {
@@ -28683,7 +28682,7 @@ void __cdecl FUN_00cc3500()
     atexit(f3m_00cc3500::FUN_00d90920);
 }
 
-// @f3 0x00cd5740 (community match, verified in this file)
+// @f3 0x00cd5740
 #include <stdlib.h>
 
 namespace f3m_00cd5740 {
@@ -28721,7 +28720,7 @@ void __cdecl FUN_00cd5740()
     atexit(f3m_00cd5740::FUN_00d93ad0);
 }
 
-// @f3 0x00cd1cc0 (community match, verified in this file)
+// @f3 0x00cd1cc0
 #include <stdlib.h>
 
 namespace f3m_00cd1cc0 {
@@ -28759,7 +28758,7 @@ void __cdecl FUN_00cd1cc0()
     atexit(f3m_00cd1cc0::FUN_00d93110);
 }
 
-// @f3 0x00ccc560 (community match, verified in this file)
+// @f3 0x00ccc560
 #include <stdlib.h>
 
 namespace f3m_00ccc560 {
@@ -28797,7 +28796,7 @@ void __cdecl FUN_00ccc560()
     atexit(f3m_00ccc560::FUN_00d92280);
 }
 
-// @f3 0x00cd3460 (community match, verified in this file)
+// @f3 0x00cd3460
 #include <stdlib.h>
 
 namespace f3m_00cd3460 {
@@ -28835,7 +28834,7 @@ void __cdecl FUN_00cd3460()
     atexit(f3m_00cd3460::FUN_00d93500);
 }
 
-// @f3 0x00cc6e60 (community match, verified in this file)
+// @f3 0x00cc6e60
 #include <stdlib.h>
 
 namespace f3m_00cc6e60 {
@@ -28873,7 +28872,7 @@ void __cdecl FUN_00cc6e60()
     atexit(f3m_00cc6e60::FUN_00d91410);
 }
 
-// @f3 0x00cc2540 (community match, verified in this file)
+// @f3 0x00cc2540
 #include <stdlib.h>
 
 namespace f3m_00cc2540 {
@@ -28911,7 +28910,7 @@ void __cdecl FUN_00cc2540()
     atexit(f3m_00cc2540::FUN_00d90680);
 }
 
-// @f3 0x00cd6c80 (community match, verified in this file)
+// @f3 0x00cd6c80
 #include <stdlib.h>
 
 namespace f3m_00cd6c80 {
@@ -28949,7 +28948,7 @@ void __cdecl FUN_00cd6c80()
     atexit(f3m_00cd6c80::FUN_00d93df0);
 }
 
-// @f3 0x00cc87e0 (community match, verified in this file)
+// @f3 0x00cc87e0
 #include <stdlib.h>
 
 namespace f3m_00cc87e0 {
@@ -28987,7 +28986,7 @@ void __cdecl FUN_00cc87e0()
     atexit(f3m_00cc87e0::FUN_00d91850);
 }
 
-// @f3 0x00cc5180 (community match, verified in this file)
+// @f3 0x00cc5180
 #include <stdlib.h>
 
 namespace f3m_00cc5180 {
@@ -29025,7 +29024,7 @@ void __cdecl FUN_00cc5180()
     atexit(f3m_00cc5180::FUN_00d90f40);
 }
 
-// @f3 0x00ccae20 (community match, verified in this file)
+// @f3 0x00ccae20
 #include <stdlib.h>
 
 namespace f3m_00ccae20 {
@@ -29063,7 +29062,7 @@ void __cdecl FUN_00ccae20()
     atexit(f3m_00ccae20::FUN_00d91ea0);
 }
 
-// @f3 0x00cca640 (community match, verified in this file)
+// @f3 0x00cca640
 #include <stdlib.h>
 
 namespace f3m_00cca640 {
@@ -29101,7 +29100,7 @@ void __cdecl FUN_00cca640()
     atexit(f3m_00cca640::FUN_00d91d60);
 }
 
-// @f3 0x00cd3760 (community match, verified in this file)
+// @f3 0x00cd3760
 #include <stdlib.h>
 
 namespace f3m_00cd3760 {
@@ -29139,7 +29138,7 @@ void __cdecl FUN_00cd3760()
     atexit(f3m_00cd3760::FUN_00d93580);
 }
 
-// @f3 0x00cc6e00 (community match, verified in this file)
+// @f3 0x00cc6e00
 #include <stdlib.h>
 
 namespace f3m_00cc6e00 {
@@ -29177,7 +29176,7 @@ void __cdecl FUN_00cc6e00()
     atexit(f3m_00cc6e00::FUN_00d91400);
 }
 
-// @f3 0x00cd0640 (community match, verified in this file)
+// @f3 0x00cd0640
 #include <stdlib.h>
 
 namespace f3m_00cd0640 {
@@ -29215,7 +29214,7 @@ void __cdecl FUN_00cd0640()
     atexit(f3m_00cd0640::FUN_00d92d50);
 }
 
-// @f3 0x00cc05c0 (community match, verified in this file)
+// @f3 0x00cc05c0
 #include <stdlib.h>
 
 namespace f3m_00cc05c0 {
@@ -29253,7 +29252,7 @@ void __cdecl FUN_00cc05c0()
     atexit(f3m_00cc05c0::FUN_00d90140);
 }
 
-// @f3 0x00ccb9c0 (community match, verified in this file)
+// @f3 0x00ccb9c0
 #include <stdlib.h>
 
 namespace f3m_00ccb9c0 {
@@ -29291,7 +29290,7 @@ void __cdecl FUN_00ccb9c0()
     atexit(f3m_00ccb9c0::FUN_00d92090);
 }
 
-// @f3 0x00ccf320 (community match, verified in this file)
+// @f3 0x00ccf320
 #include <stdlib.h>
 
 namespace f3m_00ccf320 {
@@ -29329,7 +29328,7 @@ void __cdecl FUN_00ccf320()
     atexit(f3m_00ccf320::FUN_00d92a20);
 }
 
-// @f3 0x00cc8c00 (community match, verified in this file)
+// @f3 0x00cc8c00
 #include <stdlib.h>
 
 namespace f3m_00cc8c00 {
@@ -29367,7 +29366,7 @@ void __cdecl FUN_00cc8c00()
     atexit(f3m_00cc8c00::FUN_00d91900);
 }
 
-// @f3 0x00cca8e0 (community match, verified in this file)
+// @f3 0x00cca8e0
 #include <stdlib.h>
 
 namespace f3m_00cca8e0 {
@@ -29405,7 +29404,7 @@ void __cdecl FUN_00cca8e0()
     atexit(f3m_00cca8e0::FUN_00d91dd0);
 }
 
-// @f3 0x00cd1de0 (community match, verified in this file)
+// @f3 0x00cd1de0
 #include <stdlib.h>
 
 namespace f3m_00cd1de0 {
@@ -29443,7 +29442,7 @@ void __cdecl FUN_00cd1de0()
     atexit(f3m_00cd1de0::FUN_00d93140);
 }
 
-// @f3 0x00cc3e00 (community match, verified in this file)
+// @f3 0x00cc3e00
 #include <stdlib.h>
 
 namespace f3m_00cc3e00 {
@@ -29481,7 +29480,7 @@ void __cdecl FUN_00cc3e00()
     atexit(f3m_00cc3e00::FUN_00d90aa0);
 }
 
-// @f3 0x00cc3da0 (community match, verified in this file)
+// @f3 0x00cc3da0
 #include <stdlib.h>
 
 namespace f3m_00cc3da0 {
@@ -29519,7 +29518,7 @@ void __cdecl FUN_00cc3da0()
     atexit(f3m_00cc3da0::FUN_00d90a90);
 }
 
-// @f3 0x00cc2660 (community match, verified in this file)
+// @f3 0x00cc2660
 #include <stdlib.h>
 
 namespace f3m_00cc2660 {
@@ -29557,7 +29556,7 @@ void __cdecl FUN_00cc2660()
     atexit(f3m_00cc2660::FUN_00d906b0);
 }
 
-// @f3 0x00ccce60 (community match, verified in this file)
+// @f3 0x00ccce60
 #include <stdlib.h>
 
 namespace f3m_00ccce60 {
@@ -29595,7 +29594,7 @@ void __cdecl FUN_00ccce60()
     atexit(f3m_00ccce60::FUN_00d92400);
 }
 
-// @f3 0x00cc31a0 (community match, verified in this file)
+// @f3 0x00cc31a0
 #include <stdlib.h>
 
 namespace f3m_00cc31a0 {
@@ -29633,7 +29632,7 @@ void __cdecl FUN_00cc31a0()
     atexit(f3m_00cc31a0::FUN_00d90890);
 }
 
-// @f3 0x00ccc020 (community match, verified in this file)
+// @f3 0x00ccc020
 #include <stdlib.h>
 
 namespace f3m_00ccc020 {
@@ -29671,7 +29670,7 @@ void __cdecl FUN_00ccc020()
     atexit(f3m_00ccc020::FUN_00d921a0);
 }
 
-// @f3 0x00cc85a0 (community match, verified in this file)
+// @f3 0x00cc85a0
 #include <stdlib.h>
 
 namespace f3m_00cc85a0 {
@@ -29709,7 +29708,7 @@ void __cdecl FUN_00cc85a0()
     atexit(f3m_00cc85a0::FUN_00d917f0);
 }
 
-// @f3 0x00ccd6a0 (community match, verified in this file)
+// @f3 0x00ccd6a0
 #include <stdlib.h>
 
 namespace f3m_00ccd6a0 {
@@ -29747,7 +29746,7 @@ void __cdecl FUN_00ccd6a0()
     atexit(f3m_00ccd6a0::FUN_00d92560);
 }
 
-// @f3 0x00cc2900 (community match, verified in this file)
+// @f3 0x00cc2900
 #include <stdlib.h>
 
 namespace f3m_00cc2900 {
@@ -29785,7 +29784,7 @@ void __cdecl FUN_00cc2900()
     atexit(f3m_00cc2900::FUN_00d90720);
 }
 
-// @f3 0x00cc67a0 (community match, verified in this file)
+// @f3 0x00cc67a0
 #include <stdlib.h>
 
 namespace f3m_00cc67a0 {
@@ -29823,7 +29822,7 @@ void __cdecl FUN_00cc67a0()
     atexit(f3m_00cc67a0::FUN_00d912f0);
 }
 
-// @f3 0x00cce720 (community match, verified in this file)
+// @f3 0x00cce720
 #include <stdlib.h>
 
 namespace f3m_00cce720 {
@@ -29861,7 +29860,7 @@ void __cdecl FUN_00cce720()
     atexit(f3m_00cce720::FUN_00d92820);
 }
 
-// @f3 0x00cc0da0 (community match, verified in this file)
+// @f3 0x00cc0da0
 #include <stdlib.h>
 
 namespace f3m_00cc0da0 {
@@ -29899,7 +29898,7 @@ void __cdecl FUN_00cc0da0()
     atexit(f3m_00cc0da0::FUN_00d90290);
 }
 
-// @f3 0x00cdda20 (community match, verified in this file)
+// @f3 0x00cdda20
 #include <stdlib.h>
 
 namespace f3m_00cdda20 {
@@ -29937,7 +29936,7 @@ void __cdecl FUN_00cdda20()
     atexit(f3m_00cdda20::FUN_00d944e0);
 }
 
-// @f3 0x00cc1460 (community match, verified in this file)
+// @f3 0x00cc1460
 #include <stdlib.h>
 
 namespace f3m_00cc1460 {
@@ -29975,7 +29974,7 @@ void __cdecl FUN_00cc1460()
     atexit(f3m_00cc1460::FUN_00d903b0);
 }
 
-// @f3 0x00cd4000 (community match, verified in this file)
+// @f3 0x00cd4000
 #include <stdlib.h>
 
 namespace f3m_00cd4000 {
@@ -30013,7 +30012,7 @@ void __cdecl FUN_00cd4000()
     atexit(f3m_00cd4000::FUN_00d936f0);
 }
 
-// @f3 0x00cddba0 (community match, verified in this file)
+// @f3 0x00cddba0
 #include <stdlib.h>
 
 namespace f3m_00cddba0 {
@@ -30051,7 +30050,7 @@ void __cdecl FUN_00cddba0()
     atexit(f3m_00cddba0::FUN_00d94520);
 }
 
-// @f3 0x00ccfc80 (community match, verified in this file)
+// @f3 0x00ccfc80
 #include <stdlib.h>
 
 namespace f3m_00ccfc80 {
@@ -30089,7 +30088,7 @@ void __cdecl FUN_00ccfc80()
     atexit(f3m_00ccfc80::FUN_00d92bb0);
 }
 
-// @f3 0x00cc7ac0 (community match, verified in this file)
+// @f3 0x00cc7ac0
 #include <stdlib.h>
 
 namespace f3m_00cc7ac0 {
@@ -30127,7 +30126,7 @@ void __cdecl FUN_00cc7ac0()
     atexit(f3m_00cc7ac0::FUN_00d91620);
 }
 
-// @f3 0x00ccad60 (community match, verified in this file)
+// @f3 0x00ccad60
 #include <stdlib.h>
 
 namespace f3m_00ccad60 {
@@ -30165,7 +30164,7 @@ void __cdecl FUN_00ccad60()
     atexit(f3m_00ccad60::FUN_00d91e80);
 }
 
-// @f3 0x00cc9260 (community match, verified in this file)
+// @f3 0x00cc9260
 #include <stdlib.h>
 
 namespace f3m_00cc9260 {
@@ -30203,7 +30202,7 @@ void __cdecl FUN_00cc9260()
     atexit(f3m_00cc9260::FUN_00d91a10);
 }
 
-// @f3 0x00cc1dc0 (community match, verified in this file)
+// @f3 0x00cc1dc0
 #include <stdlib.h>
 
 namespace f3m_00cc1dc0 {
@@ -30241,7 +30240,7 @@ void __cdecl FUN_00cc1dc0()
     atexit(f3m_00cc1dc0::FUN_00d90540);
 }
 
-// @f3 0x00ccad00 (community match, verified in this file)
+// @f3 0x00ccad00
 #include <stdlib.h>
 
 namespace f3m_00ccad00 {
@@ -30279,7 +30278,7 @@ void __cdecl FUN_00ccad00()
     atexit(f3m_00ccad00::FUN_00d91e70);
 }
 
-// @f3 0x00cd2f20 (community match, verified in this file)
+// @f3 0x00cd2f20
 #include <stdlib.h>
 
 namespace f3m_00cd2f20 {
@@ -30317,7 +30316,7 @@ void __cdecl FUN_00cd2f20()
     atexit(f3m_00cd2f20::FUN_00d93420);
 }
 
-// @f3 0x00cc3860 (community match, verified in this file)
+// @f3 0x00cc3860
 #include <stdlib.h>
 
 namespace f3m_00cc3860 {
@@ -30355,7 +30354,7 @@ void __cdecl FUN_00cc3860()
     atexit(f3m_00cc3860::FUN_00d909b0);
 }
 
-// @f3 0x00cd6f80 (community match, verified in this file)
+// @f3 0x00cd6f80
 #include <stdlib.h>
 
 namespace f3m_00cd6f80 {
@@ -30393,7 +30392,7 @@ void __cdecl FUN_00cd6f80()
     atexit(f3m_00cd6f80::FUN_00d93e70);
 }
 
-// @f3 0x00cd0940 (community match, verified in this file)
+// @f3 0x00cd0940
 #include <stdlib.h>
 
 namespace f3m_00cd0940 {
@@ -30431,7 +30430,7 @@ void __cdecl FUN_00cd0940()
     atexit(f3m_00cd0940::FUN_00d92dd0);
 }
 
-// @f3 0x00cc10a0 (community match, verified in this file)
+// @f3 0x00cc10a0
 #include <stdlib.h>
 
 namespace f3m_00cc10a0 {
@@ -30469,7 +30468,7 @@ void __cdecl FUN_00cc10a0()
     atexit(f3m_00cc10a0::FUN_00d90310);
 }
 
-// @f3 0x00cd10c0 (community match, verified in this file)
+// @f3 0x00cd10c0
 #include <stdlib.h>
 
 namespace f3m_00cd10c0 {
@@ -30507,7 +30506,7 @@ void __cdecl FUN_00cd10c0()
     atexit(f3m_00cd10c0::FUN_00d92f10);
 }
 
-// @f3 0x00cc73a0 (community match, verified in this file)
+// @f3 0x00cc73a0
 #include <stdlib.h>
 
 namespace f3m_00cc73a0 {
@@ -30545,7 +30544,7 @@ void __cdecl FUN_00cc73a0()
     atexit(f3m_00cc73a0::FUN_00d914f0);
 }
 
-// @f3 0x00cd4fc0 (community match, verified in this file)
+// @f3 0x00cd4fc0
 #include <stdlib.h>
 
 namespace f3m_00cd4fc0 {
@@ -30583,7 +30582,7 @@ void __cdecl FUN_00cd4fc0()
     atexit(f3m_00cd4fc0::FUN_00d93990);
 }
 
-// @f3 0x00cd0c40 (community match, verified in this file)
+// @f3 0x00cd0c40
 #include <stdlib.h>
 
 namespace f3m_00cd0c40 {
@@ -30621,7 +30620,7 @@ void __cdecl FUN_00cd0c40()
     atexit(f3m_00cd0c40::FUN_00d92e50);
 }
 
-// @f3 0x00cd6ce0 (community match, verified in this file)
+// @f3 0x00cd6ce0
 #include <stdlib.h>
 
 namespace f3m_00cd6ce0 {
@@ -30659,7 +30658,7 @@ void __cdecl FUN_00cd6ce0()
     atexit(f3m_00cd6ce0::FUN_00d93e00);
 }
 
-// @f3 0x00cc8000 (community match, verified in this file)
+// @f3 0x00cc8000
 #include <stdlib.h>
 
 namespace f3m_00cc8000 {
@@ -30697,7 +30696,7 @@ void __cdecl FUN_00cc8000()
     atexit(f3m_00cc8000::FUN_00d91700);
 }
 
-// @f3 0x00cd6200 (community match, verified in this file)
+// @f3 0x00cd6200
 #include <stdlib.h>
 
 namespace f3m_00cd6200 {
@@ -30735,7 +30734,7 @@ void __cdecl FUN_00cd6200()
     atexit(f3m_00cd6200::FUN_00d93c30);
 }
 
-// @f3 0x00cd3c40 (community match, verified in this file)
+// @f3 0x00cd3c40
 #include <stdlib.h>
 
 namespace f3m_00cd3c40 {
@@ -30773,7 +30772,7 @@ void __cdecl FUN_00cd3c40()
     atexit(f3m_00cd3c40::FUN_00d93650);
 }
 
-// @f3 0x00cc2a20 (community match, verified in this file)
+// @f3 0x00cc2a20
 #include <stdlib.h>
 
 namespace f3m_00cc2a20 {
@@ -30811,7 +30810,7 @@ void __cdecl FUN_00cc2a20()
     atexit(f3m_00cc2a20::FUN_00d90750);
 }
 
-// @f3 0x00cd5ce0 (community match, verified in this file)
+// @f3 0x00cd5ce0
 #include <stdlib.h>
 
 namespace f3m_00cd5ce0 {
@@ -30832,7 +30831,7 @@ void __cdecl FUN_00cd5ce0()
     atexit(f3m_00cd5ce0::FUN_00d90b70);
 }
 
-// @f3 0x00ccb060 (community match, verified in this file)
+// @f3 0x00ccb060
 #include <stdlib.h>
 
 namespace f3m_00ccb060 {
@@ -30870,7 +30869,7 @@ void __cdecl FUN_00ccb060()
     atexit(f3m_00ccb060::FUN_00d91f00);
 }
 
-// @f3 0x00cd4900 (community match, verified in this file)
+// @f3 0x00cd4900
 #include <stdlib.h>
 
 namespace f3m_00cd4900 {
@@ -30908,7 +30907,7 @@ void __cdecl FUN_00cd4900()
     atexit(f3m_00cd4900::FUN_00d93870);
 }
 
-// @f3 0x00cd2620 (community match, verified in this file)
+// @f3 0x00cd2620
 #include <stdlib.h>
 
 namespace f3m_00cd2620 {
@@ -30946,7 +30945,7 @@ void __cdecl FUN_00cd2620()
     atexit(f3m_00cd2620::FUN_00d932a0);
 }
 
-// @f3 0x00cd2740 (community match, verified in this file)
+// @f3 0x00cd2740
 #include <stdlib.h>
 
 namespace f3m_00cd2740 {
@@ -30984,7 +30983,7 @@ void __cdecl FUN_00cd2740()
     atexit(f3m_00cd2740::FUN_00d932d0);
 }
 
-// @f3 0x00ccc260 (community match, verified in this file)
+// @f3 0x00ccc260
 #include <stdlib.h>
 
 namespace f3m_00ccc260 {
@@ -31022,7 +31021,7 @@ void __cdecl FUN_00ccc260()
     atexit(f3m_00ccc260::FUN_00d92200);
 }
 
-// @f3 0x00cd5de0 (community match, verified in this file)
+// @f3 0x00cd5de0
 #include <stdlib.h>
 
 namespace f3m_00cd5de0 {
@@ -31043,7 +31042,7 @@ void __cdecl FUN_00cd5de0()
     atexit(f3m_00cd5de0::FUN_00d90bf0);
 }
 
-// @f3 0x00cd2ec0 (community match, verified in this file)
+// @f3 0x00cd2ec0
 #include <stdlib.h>
 
 namespace f3m_00cd2ec0 {
@@ -31081,7 +31080,7 @@ void __cdecl FUN_00cd2ec0()
     atexit(f3m_00cd2ec0::FUN_00d93410);
 }
 
-// @f3 0x00cd41e0 (community match, verified in this file)
+// @f3 0x00cd41e0
 #include <stdlib.h>
 
 namespace f3m_00cd41e0 {
@@ -31119,7 +31118,7 @@ void __cdecl FUN_00cd41e0()
     atexit(f3m_00cd41e0::FUN_00d93740);
 }
 
-// @f3 0x00cd3280 (community match, verified in this file)
+// @f3 0x00cd3280
 #include <stdlib.h>
 
 namespace f3m_00cd3280 {
@@ -31157,7 +31156,7 @@ void __cdecl FUN_00cd3280()
     atexit(f3m_00cd3280::FUN_00d934b0);
 }
 
-// @f3 0x00cc2300 (community match, verified in this file)
+// @f3 0x00cc2300
 #include <stdlib.h>
 
 namespace f3m_00cc2300 {
@@ -31195,7 +31194,7 @@ void __cdecl FUN_00cc2300()
     atexit(f3m_00cc2300::FUN_00d90620);
 }
 
-// @f3 0x00cd0ee0 (community match, verified in this file)
+// @f3 0x00cd0ee0
 #include <stdlib.h>
 
 namespace f3m_00cd0ee0 {
@@ -31233,7 +31232,7 @@ void __cdecl FUN_00cd0ee0()
     atexit(f3m_00cd0ee0::FUN_00d92ec0);
 }
 
-// @f3 0x00cc69e0 (community match, verified in this file)
+// @f3 0x00cc69e0
 #include <stdlib.h>
 
 namespace f3m_00cc69e0 {
@@ -31271,7 +31270,7 @@ void __cdecl FUN_00cc69e0()
     atexit(f3m_00cc69e0::FUN_00d91350);
 }
 
-// @f3 0x00cd8f00 (community match, verified in this file)
+// @f3 0x00cd8f00
 #include <stdlib.h>
 
 namespace f3m_00cd8f00 {
@@ -31309,7 +31308,7 @@ void __cdecl FUN_00cd8f00()
     atexit(f3m_00cd8f00::FUN_00d943b0);
 }
 
-// @f3 0x00cd6bc0 (community match, verified in this file)
+// @f3 0x00cd6bc0
 #include <stdlib.h>
 
 namespace f3m_00cd6bc0 {
@@ -31347,7 +31346,7 @@ void __cdecl FUN_00cd6bc0()
     atexit(f3m_00cd6bc0::FUN_00d93dd0);
 }
 
-// @f3 0x00cc0320 (community match, verified in this file)
+// @f3 0x00cc0320
 #include <stdlib.h>
 
 namespace f3m_00cc0320 {
@@ -31385,7 +31384,7 @@ void __cdecl FUN_00cc0320()
     atexit(f3m_00cc0320::FUN_00d900d0);
 }
 
-// @f3 0x00cd5d80 (community match, verified in this file)
+// @f3 0x00cd5d80
 #include <stdlib.h>
 
 namespace f3m_00cd5d80 {
@@ -31406,7 +31405,7 @@ void __cdecl FUN_00cd5d80()
     atexit(f3m_00cd5d80::FUN_00d90bc0);
 }
 
-// @f3 0x00cc4340 (community match, verified in this file)
+// @f3 0x00cc4340
 #include <stdlib.h>
 
 namespace f3m_00cc4340 {
@@ -31444,7 +31443,7 @@ void __cdecl FUN_00cc4340()
     atexit(f3m_00cc4340::FUN_00d90ce0);
 }
 
-// @f3 0x00cc4ca0 (community match, verified in this file)
+// @f3 0x00cc4ca0
 #include <stdlib.h>
 
 namespace f3m_00cc4ca0 {
@@ -31482,7 +31481,7 @@ void __cdecl FUN_00cc4ca0()
     atexit(f3m_00cc4ca0::FUN_00d90e70);
 }
 
-// @f3 0x00cc14c0 (community match, verified in this file)
+// @f3 0x00cc14c0
 #include <stdlib.h>
 
 namespace f3m_00cc14c0 {
@@ -31520,7 +31519,7 @@ void __cdecl FUN_00cc14c0()
     atexit(f3m_00cc14c0::FUN_00d903c0);
 }
 
-// @f3 0x00cd8060 (community match, verified in this file)
+// @f3 0x00cd8060
 #include <stdlib.h>
 
 namespace f3m_00cd8060 {
@@ -31558,7 +31557,7 @@ void __cdecl FUN_00cd8060()
     atexit(f3m_00cd8060::FUN_00d94140);
 }
 
-// @f3 0x00cc51e0 (community match, verified in this file)
+// @f3 0x00cc51e0
 #include <stdlib.h>
 
 namespace f3m_00cc51e0 {
@@ -31596,7 +31595,7 @@ void __cdecl FUN_00cc51e0()
     atexit(f3m_00cc51e0::FUN_00d90f50);
 }
 
-// @f3 0x00ccfc20 (community match, verified in this file)
+// @f3 0x00ccfc20
 #include <stdlib.h>
 
 namespace f3m_00ccfc20 {
@@ -31634,7 +31633,7 @@ void __cdecl FUN_00ccfc20()
     atexit(f3m_00ccfc20::FUN_00d92ba0);
 }
 
-// @f3 0x00cc3bc0 (community match, verified in this file)
+// @f3 0x00cc3bc0
 #include <stdlib.h>
 
 namespace f3m_00cc3bc0 {
@@ -31672,7 +31671,7 @@ void __cdecl FUN_00cc3bc0()
     atexit(f3m_00cc3bc0::FUN_00d90a40);
 }
 
-// @f3 0x00cc2c60 (community match, verified in this file)
+// @f3 0x00cc2c60
 #include <stdlib.h>
 
 namespace f3m_00cc2c60 {
@@ -31710,7 +31709,7 @@ void __cdecl FUN_00cc2c60()
     atexit(f3m_00cc2c60::FUN_00d907b0);
 }
 
-// @f3 0x00cd8cc0 (community match, verified in this file)
+// @f3 0x00cd8cc0
 #include <stdlib.h>
 
 namespace f3m_00cd8cc0 {
@@ -31748,7 +31747,7 @@ void __cdecl FUN_00cd8cc0()
     atexit(f3m_00cd8cc0::FUN_00d94350);
 }
 
-// @f3 0x00cd1ae0 (community match, verified in this file)
+// @f3 0x00cd1ae0
 #include <stdlib.h>
 
 namespace f3m_00cd1ae0 {
@@ -31786,7 +31785,7 @@ void __cdecl FUN_00cd1ae0()
     atexit(f3m_00cd1ae0::FUN_00d930c0);
 }
 
-// @f3 0x00cd02e0 (community match, verified in this file)
+// @f3 0x00cd02e0
 #include <stdlib.h>
 
 namespace f3m_00cd02e0 {
@@ -31824,7 +31823,7 @@ void __cdecl FUN_00cd02e0()
     atexit(f3m_00cd02e0::FUN_00d92cc0);
 }
 
-// @f3 0x00cca220 (community match, verified in this file)
+// @f3 0x00cca220
 #include <stdlib.h>
 
 namespace f3m_00cca220 {
@@ -31862,7 +31861,7 @@ void __cdecl FUN_00cca220()
     atexit(f3m_00cca220::FUN_00d91cb0);
 }
 
-// @f3 0x00cced80 (community match, verified in this file)
+// @f3 0x00cced80
 #include <stdlib.h>
 
 namespace f3m_00cced80 {
@@ -31900,7 +31899,7 @@ void __cdecl FUN_00cced80()
     atexit(f3m_00cced80::FUN_00d92930);
 }
 
-// @f3 0x00cc1ca0 (community match, verified in this file)
+// @f3 0x00cc1ca0
 #include <stdlib.h>
 
 namespace f3m_00cc1ca0 {
@@ -31938,7 +31937,7 @@ void __cdecl FUN_00cc1ca0()
     atexit(f3m_00cc1ca0::FUN_00d90510);
 }
 
-// @f3 0x00cdec70 (community match, verified in this file)
+// @f3 0x00cdec70
 #include <stdlib.h>
 
 namespace f3m_00cdec70 {
@@ -31976,7 +31975,7 @@ void __cdecl FUN_00cdec70()
     atexit(f3m_00cdec70::FUN_00d947a0);
 }
 
-// @f3 0x00cd4120 (community match, verified in this file)
+// @f3 0x00cd4120
 #include <stdlib.h>
 
 namespace f3m_00cd4120 {
@@ -32014,7 +32013,7 @@ void __cdecl FUN_00cd4120()
     atexit(f3m_00cd4120::FUN_00d93720);
 }
 
-// @f3 0x00cc1040 (community match, verified in this file)
+// @f3 0x00cc1040
 #include <stdlib.h>
 
 namespace f3m_00cc1040 {
@@ -32052,7 +32051,7 @@ void __cdecl FUN_00cc1040()
     atexit(f3m_00cc1040::FUN_00d90300);
 }
 
-// @f3 0x00ccf5c0 (community match, verified in this file)
+// @f3 0x00ccf5c0
 #include <stdlib.h>
 
 namespace f3m_00ccf5c0 {
@@ -32090,7 +32089,7 @@ void __cdecl FUN_00ccf5c0()
     atexit(f3m_00ccf5c0::FUN_00d92a90);
 }
 
-// @f3 0x00cc4ee0 (community match, verified in this file)
+// @f3 0x00cc4ee0
 #include <stdlib.h>
 
 namespace f3m_00cc4ee0 {
@@ -32128,7 +32127,7 @@ void __cdecl FUN_00cc4ee0()
     atexit(f3m_00cc4ee0::FUN_00d90ed0);
 }
 
-// @f3 0x00ccd1c0 (community match, verified in this file)
+// @f3 0x00ccd1c0
 #include <stdlib.h>
 
 namespace f3m_00ccd1c0 {
@@ -32166,7 +32165,7 @@ void __cdecl FUN_00ccd1c0()
     atexit(f3m_00ccd1c0::FUN_00d92490);
 }
 
-// @f3 0x00cc1fa0 (community match, verified in this file)
+// @f3 0x00cc1fa0
 #include <stdlib.h>
 
 namespace f3m_00cc1fa0 {
@@ -32204,7 +32203,7 @@ void __cdecl FUN_00cc1fa0()
     atexit(f3m_00cc1fa0::FUN_00d90590);
 }
 
-// @f3 0x00cccd40 (community match, verified in this file)
+// @f3 0x00cccd40
 #include <stdlib.h>
 
 namespace f3m_00cccd40 {
@@ -32242,7 +32241,7 @@ void __cdecl FUN_00cccd40()
     atexit(f3m_00cccd40::FUN_00d923d0);
 }
 
-// @f3 0x00cd6da0 (community match, verified in this file)
+// @f3 0x00cd6da0
 #include <stdlib.h>
 
 namespace f3m_00cd6da0 {
@@ -32280,7 +32279,7 @@ void __cdecl FUN_00cd6da0()
     atexit(f3m_00cd6da0::FUN_00d93e20);
 }
 
-// @f3 0x00cc1d60 (community match, verified in this file)
+// @f3 0x00cc1d60
 #include <stdlib.h>
 
 namespace f3m_00cc1d60 {
@@ -32318,7 +32317,7 @@ void __cdecl FUN_00cc1d60()
     atexit(f3m_00cc1d60::FUN_00d90530);
 }
 
-// @f3 0x00ccfda0 (community match, verified in this file)
+// @f3 0x00ccfda0
 #include <stdlib.h>
 
 namespace f3m_00ccfda0 {
@@ -32356,7 +32355,7 @@ void __cdecl FUN_00ccfda0()
     atexit(f3m_00ccfda0::FUN_00d92be0);
 }
 
-// @f3 0x00cc6ce0 (community match, verified in this file)
+// @f3 0x00cc6ce0
 #include <stdlib.h>
 
 namespace f3m_00cc6ce0 {
@@ -32394,7 +32393,7 @@ void __cdecl FUN_00cc6ce0()
     atexit(f3m_00cc6ce0::FUN_00d913d0);
 }
 
-// @f3 0x00cdec10 (community match, verified in this file)
+// @f3 0x00cdec10
 #include <stdlib.h>
 
 namespace f3m_00cdec10 {
@@ -32432,7 +32431,7 @@ void __cdecl FUN_00cdec10()
     atexit(f3m_00cdec10::FUN_00d94790);
 }
 
-// @f3 0x00cc3800 (community match, verified in this file)
+// @f3 0x00cc3800
 #include <stdlib.h>
 
 namespace f3m_00cc3800 {
@@ -32470,7 +32469,7 @@ void __cdecl FUN_00cc3800()
     atexit(f3m_00cc3800::FUN_00d909a0);
 }
 
-// @f3 0x00cdeeb0 (community match, verified in this file)
+// @f3 0x00cdeeb0
 #include <stdlib.h>
 
 namespace f3m_00cdeeb0 {
@@ -32508,7 +32507,7 @@ void __cdecl FUN_00cdeeb0()
     atexit(f3m_00cdeeb0::FUN_00d94800);
 }
 
-// @f3 0x00cd82a0 (community match, verified in this file)
+// @f3 0x00cd82a0
 #include <stdlib.h>
 
 namespace f3m_00cd82a0 {
@@ -32546,7 +32545,7 @@ void __cdecl FUN_00cd82a0()
     atexit(f3m_00cd82a0::FUN_00d941a0);
 }
 
-// @f3 0x00cd4b40 (community match, verified in this file)
+// @f3 0x00cd4b40
 #include <stdlib.h>
 
 namespace f3m_00cd4b40 {
@@ -32584,7 +32583,7 @@ void __cdecl FUN_00cd4b40()
     atexit(f3m_00cd4b40::FUN_00d938d0);
 }
 
-// @f3 0x00cc8fc0 (community match, verified in this file)
+// @f3 0x00cc8fc0
 #include <stdlib.h>
 
 namespace f3m_00cc8fc0 {
@@ -32622,7 +32621,7 @@ void __cdecl FUN_00cc8fc0()
     atexit(f3m_00cc8fc0::FUN_00d919a0);
 }
 
-// @f3 0x00cc38c0 (community match, verified in this file)
+// @f3 0x00cc38c0
 #include <stdlib.h>
 
 namespace f3m_00cc38c0 {
@@ -32660,7 +32659,7 @@ void __cdecl FUN_00cc38c0()
     atexit(f3m_00cc38c0::FUN_00d909c0);
 }
 
-// @f3 0x00cde3d0 (community match, verified in this file)
+// @f3 0x00cde3d0
 #include <stdlib.h>
 
 namespace f3m_00cde3d0 {
@@ -32698,7 +32697,7 @@ void __cdecl FUN_00cde3d0()
     atexit(f3m_00cde3d0::FUN_00d94630);
 }
 
-// @f3 0x00cc0fe0 (community match, verified in this file)
+// @f3 0x00cc0fe0
 #include <stdlib.h>
 
 namespace f3m_00cc0fe0 {
@@ -32736,7 +32735,7 @@ void __cdecl FUN_00cc0fe0()
     atexit(f3m_00cc0fe0::FUN_00d902f0);
 }
 
-// @f3 0x00ccc500 (community match, verified in this file)
+// @f3 0x00ccc500
 #include <stdlib.h>
 
 namespace f3m_00ccc500 {
@@ -32774,7 +32773,7 @@ void __cdecl FUN_00ccc500()
     atexit(f3m_00ccc500::FUN_00d92270);
 }
 
-// @f3 0x00cd8720 (community match, verified in this file)
+// @f3 0x00cd8720
 #include <stdlib.h>
 
 namespace f3m_00cd8720 {
@@ -32812,7 +32811,7 @@ void __cdecl FUN_00cd8720()
     atexit(f3m_00cd8720::FUN_00d94260);
 }
 
-// @f3 0x00cd73a0 (community match, verified in this file)
+// @f3 0x00cd73a0
 #include <stdlib.h>
 
 namespace f3m_00cd73a0 {
@@ -32850,7 +32849,7 @@ void __cdecl FUN_00cd73a0()
     atexit(f3m_00cd73a0::FUN_00d93f20);
 }
 
-// @f3 0x00cd7460 (community match, verified in this file)
+// @f3 0x00cd7460
 #include <stdlib.h>
 
 namespace f3m_00cd7460 {
@@ -32888,7 +32887,7 @@ void __cdecl FUN_00cd7460()
     atexit(f3m_00cd7460::FUN_00d93f40);
 }
 
-// @f3 0x00cd6a40 (community match, verified in this file)
+// @f3 0x00cd6a40
 #include <stdlib.h>
 
 namespace f3m_00cd6a40 {
@@ -32926,7 +32925,7 @@ void __cdecl FUN_00cd6a40()
     atexit(f3m_00cd6a40::FUN_00d93d90);
 }
 
-// @f3 0x00ccaee0 (community match, verified in this file)
+// @f3 0x00ccaee0
 #include <stdlib.h>
 
 namespace f3m_00ccaee0 {
@@ -32964,7 +32963,7 @@ void __cdecl FUN_00ccaee0()
     atexit(f3m_00ccaee0::FUN_00d91ec0);
 }
 
-// @f3 0x00cdfbf0 (community match, verified in this file)
+// @f3 0x00cdfbf0
 #include <stdlib.h>
 
 namespace f3m_00cdfbf0 {
@@ -33002,7 +33001,7 @@ void __cdecl FUN_00cdfbf0()
     atexit(f3m_00cdfbf0::FUN_00d94a70);
 }
 
-// @f3 0x00cd00a0 (community match, verified in this file)
+// @f3 0x00cd00a0
 #include <stdlib.h>
 
 namespace f3m_00cd00a0 {
@@ -33040,7 +33039,7 @@ void __cdecl FUN_00cd00a0()
     atexit(f3m_00cd00a0::FUN_00d92c60);
 }
 
-// @f3 0x00cc3b00 (community match, verified in this file)
+// @f3 0x00cc3b00
 #include <stdlib.h>
 
 namespace f3m_00cc3b00 {
@@ -33078,7 +33077,7 @@ void __cdecl FUN_00cc3b00()
     atexit(f3m_00cc3b00::FUN_00d90a20);
 }
 
-// @f3 0x00cd7a00 (community match, verified in this file)
+// @f3 0x00cd7a00
 #include <stdlib.h>
 
 namespace f3m_00cd7a00 {
@@ -33116,7 +33115,7 @@ void __cdecl FUN_00cd7a00()
     atexit(f3m_00cd7a00::FUN_00d94030);
 }
 
-// @f3 0x00cd5800 (community match, verified in this file)
+// @f3 0x00cd5800
 #include <stdlib.h>
 
 namespace f3m_00cd5800 {
@@ -33154,7 +33153,7 @@ void __cdecl FUN_00cd5800()
     atexit(f3m_00cd5800::FUN_00d93af0);
 }
 
-// @f3 0x00cc5fc0 (community match, verified in this file)
+// @f3 0x00cc5fc0
 #include <stdlib.h>
 
 namespace f3m_00cc5fc0 {
@@ -33192,7 +33191,7 @@ void __cdecl FUN_00cc5fc0()
     atexit(f3m_00cc5fc0::FUN_00d911a0);
 }
 
-// @f3 0x00cd9140 (community match, verified in this file)
+// @f3 0x00cd9140
 #include <stdlib.h>
 
 namespace f3m_00cd9140 {
@@ -33230,7 +33229,7 @@ void __cdecl FUN_00cd9140()
     atexit(f3m_00cd9140::FUN_00d94410);
 }
 
-// @f3 0x00cde790 (community match, verified in this file)
+// @f3 0x00cde790
 #include <stdlib.h>
 
 namespace f3m_00cde790 {
@@ -33268,7 +33267,7 @@ void __cdecl FUN_00cde790()
     atexit(f3m_00cde790::FUN_00d946d0);
 }
 
-// @f3 0x00cd1f00 (community match, verified in this file)
+// @f3 0x00cd1f00
 #include <stdlib.h>
 
 namespace f3m_00cd1f00 {
@@ -33306,7 +33305,7 @@ void __cdecl FUN_00cd1f00()
     atexit(f3m_00cd1f00::FUN_00d93170);
 }
 
-// @f3 0x00cd5ea0 (community match, verified in this file)
+// @f3 0x00cd5ea0
 #include <stdlib.h>
 
 namespace f3m_00cd5ea0 {
@@ -33344,7 +33343,7 @@ void __cdecl FUN_00cd5ea0()
     atexit(f3m_00cd5ea0::FUN_00d93ba0);
 }
 
-// @f3 0x00cd8a20 (community match, verified in this file)
+// @f3 0x00cd8a20
 #include <stdlib.h>
 
 namespace f3m_00cd8a20 {
@@ -33382,7 +33381,7 @@ void __cdecl FUN_00cd8a20()
     atexit(f3m_00cd8a20::FUN_00d942e0);
 }
 
-// @f3 0x00cd0100 (community match, verified in this file)
+// @f3 0x00cd0100
 #include <stdlib.h>
 
 namespace f3m_00cd0100 {
@@ -33420,7 +33419,7 @@ void __cdecl FUN_00cd0100()
     atexit(f3m_00cd0100::FUN_00d92c70);
 }
 
-// @f3 0x00cc0c20 (community match, verified in this file)
+// @f3 0x00cc0c20
 #include <stdlib.h>
 
 namespace f3m_00cc0c20 {
@@ -33458,7 +33457,7 @@ void __cdecl FUN_00cc0c20()
     atexit(f3m_00cc0c20::FUN_00d90250);
 }
 
-// @f3 0x00cd6ec0 (community match, verified in this file)
+// @f3 0x00cd6ec0
 #include <stdlib.h>
 
 namespace f3m_00cd6ec0 {
@@ -33496,7 +33495,7 @@ void __cdecl FUN_00cd6ec0()
     atexit(f3m_00cd6ec0::FUN_00d93e50);
 }
 
-// @f3 0x00cc0d40 (community match, verified in this file)
+// @f3 0x00cc0d40
 #include <stdlib.h>
 
 namespace f3m_00cc0d40 {
@@ -33534,7 +33533,7 @@ void __cdecl FUN_00cc0d40()
     atexit(f3m_00cc0d40::FUN_00d90280);
 }
 
-// @f3 0x00cc6080 (community match, verified in this file)
+// @f3 0x00cc6080
 #include <stdlib.h>
 
 namespace f3m_00cc6080 {
@@ -33572,7 +33571,7 @@ void __cdecl FUN_00cc6080()
     atexit(f3m_00cc6080::FUN_00d911c0);
 }
 
-// @f3 0x00cc5840 (community match, verified in this file)
+// @f3 0x00cc5840
 #include <stdlib.h>
 
 namespace f3m_00cc5840 {
@@ -33610,7 +33609,7 @@ void __cdecl FUN_00cc5840()
     atexit(f3m_00cc5840::FUN_00d91060);
 }
 
-// @f3 0x00cddae0 (community match, verified in this file)
+// @f3 0x00cddae0
 #include <stdlib.h>
 
 namespace f3m_00cddae0 {
@@ -33648,7 +33647,7 @@ void __cdecl FUN_00cddae0()
     atexit(f3m_00cddae0::FUN_00d94500);
 }
 
-// @f3 0x00cc50c0 (community match, verified in this file)
+// @f3 0x00cc50c0
 #include <stdlib.h>
 
 namespace f3m_00cc50c0 {
@@ -33686,7 +33685,7 @@ void __cdecl FUN_00cc50c0()
     atexit(f3m_00cc50c0::FUN_00d90f20);
 }
 
-// @f3 0x00cc75e0 (community match, verified in this file)
+// @f3 0x00cc75e0
 #include <stdlib.h>
 
 namespace f3m_00cc75e0 {
@@ -33724,7 +33723,7 @@ void __cdecl FUN_00cc75e0()
     atexit(f3m_00cc75e0::FUN_00d91550);
 }
 
-// @f3 0x00cd67a0 (community match, verified in this file)
+// @f3 0x00cd67a0
 #include <stdlib.h>
 
 namespace f3m_00cd67a0 {
@@ -33762,7 +33761,7 @@ void __cdecl FUN_00cd67a0()
     atexit(f3m_00cd67a0::FUN_00d93d20);
 }
 
-// @f3 0x00ccb420 (community match, verified in this file)
+// @f3 0x00ccb420
 #include <stdlib.h>
 
 namespace f3m_00ccb420 {
@@ -33800,7 +33799,7 @@ void __cdecl FUN_00ccb420()
     atexit(f3m_00ccb420::FUN_00d91fa0);
 }
 
-// @f3 0x00ccc6e0 (community match, verified in this file)
+// @f3 0x00ccc6e0
 #include <stdlib.h>
 
 namespace f3m_00ccc6e0 {
@@ -33838,7 +33837,7 @@ void __cdecl FUN_00ccc6e0()
     atexit(f3m_00ccc6e0::FUN_00d922c0);
 }
 
-// @f3 0x00cd6260 (community match, verified in this file)
+// @f3 0x00cd6260
 #include <stdlib.h>
 
 namespace f3m_00cd6260 {
@@ -33876,7 +33875,7 @@ void __cdecl FUN_00cd6260()
     atexit(f3m_00cd6260::FUN_00d93c40);
 }
 
-// @f3 0x00cded90 (community match, verified in this file)
+// @f3 0x00cded90
 #include <stdlib.h>
 
 namespace f3m_00cded90 {
@@ -33914,7 +33913,7 @@ void __cdecl FUN_00cded90()
     atexit(f3m_00cded90::FUN_00d947d0);
 }
 
-// @f3 0x00cc2480 (community match, verified in this file)
+// @f3 0x00cc2480
 #include <stdlib.h>
 
 namespace f3m_00cc2480 {
@@ -33952,7 +33951,7 @@ void __cdecl FUN_00cc2480()
     atexit(f3m_00cc2480::FUN_00d90660);
 }
 
-// @f3 0x00cce6c0 (community match, verified in this file)
+// @f3 0x00cce6c0
 #include <stdlib.h>
 
 namespace f3m_00cce6c0 {
@@ -33990,7 +33989,7 @@ void __cdecl FUN_00cce6c0()
     atexit(f3m_00cce6c0::FUN_00d92810);
 }
 
-// @f3 0x00cd89c0 (community match, verified in this file)
+// @f3 0x00cd89c0
 #include <stdlib.h>
 
 namespace f3m_00cd89c0 {
@@ -34028,7 +34027,7 @@ void __cdecl FUN_00cd89c0()
     atexit(f3m_00cd89c0::FUN_00d942d0);
 }
 
-// @f3 0x00ccde80 (community match, verified in this file)
+// @f3 0x00ccde80
 #include <stdlib.h>
 
 namespace f3m_00ccde80 {
@@ -34066,7 +34065,7 @@ void __cdecl FUN_00ccde80()
     atexit(f3m_00ccde80::FUN_00d926b0);
 }
 
-// @f3 0x00cd1540 (community match, verified in this file)
+// @f3 0x00cd1540
 #include <stdlib.h>
 
 namespace f3m_00cd1540 {
@@ -34104,7 +34103,7 @@ void __cdecl FUN_00cd1540()
     atexit(f3m_00cd1540::FUN_00d92fd0);
 }
 
-// @f3 0x00cde5b0 (community match, verified in this file)
+// @f3 0x00cde5b0
 #include <stdlib.h>
 
 namespace f3m_00cde5b0 {
@@ -34142,7 +34141,7 @@ void __cdecl FUN_00cde5b0()
     atexit(f3m_00cde5b0::FUN_00d94680);
 }
 
-// @f3 0x00ccbf60 (community match, verified in this file)
+// @f3 0x00ccbf60
 #include <stdlib.h>
 
 namespace f3m_00ccbf60 {
@@ -34180,7 +34179,7 @@ void __cdecl FUN_00ccbf60()
     atexit(f3m_00ccbf60::FUN_00d92180);
 }
 
-// @f3 0x00cc4e20 (community match, verified in this file)
+// @f3 0x00cc4e20
 #include <stdlib.h>
 
 namespace f3m_00cc4e20 {
@@ -34218,7 +34217,7 @@ void __cdecl FUN_00cc4e20()
     atexit(f3m_00cc4e20::FUN_00d90eb0);
 }
 
-// @f3 0x00cd0880 (community match, verified in this file)
+// @f3 0x00cd0880
 #include <stdlib.h>
 
 namespace f3m_00cd0880 {
@@ -34256,7 +34255,7 @@ void __cdecl FUN_00cd0880()
     atexit(f3m_00cd0880::FUN_00d92db0);
 }
 
-// @f3 0x00cd3700 (community match, verified in this file)
+// @f3 0x00cd3700
 #include <stdlib.h>
 
 namespace f3m_00cd3700 {
@@ -34294,7 +34293,7 @@ void __cdecl FUN_00cd3700()
     atexit(f3m_00cd3700::FUN_00d93570);
 }
 
-// @f3 0x00cc2ea0 (community match, verified in this file)
+// @f3 0x00cc2ea0
 #include <stdlib.h>
 
 namespace f3m_00cc2ea0 {
@@ -34332,7 +34331,7 @@ void __cdecl FUN_00cc2ea0()
     atexit(f3m_00cc2ea0::FUN_00d90810);
 }
 
-// @f3 0x00cc6a40 (community match, verified in this file)
+// @f3 0x00cc6a40
 #include <stdlib.h>
 
 namespace f3m_00cc6a40 {
@@ -34370,7 +34369,7 @@ void __cdecl FUN_00cc6a40()
     atexit(f3m_00cc6a40::FUN_00d91360);
 }
 
-// @f3 0x00cce3c0 (community match, verified in this file)
+// @f3 0x00cce3c0
 #include <stdlib.h>
 
 namespace f3m_00cce3c0 {
@@ -34408,7 +34407,7 @@ void __cdecl FUN_00cce3c0()
     atexit(f3m_00cce3c0::FUN_00d92790);
 }
 
-// @f3 0x00cd2500 (community match, verified in this file)
+// @f3 0x00cd2500
 #include <stdlib.h>
 
 namespace f3m_00cd2500 {
@@ -34446,7 +34445,7 @@ void __cdecl FUN_00cd2500()
     atexit(f3m_00cd2500::FUN_00d93270);
 }
 
-// @f3 0x00cc7d60 (community match, verified in this file)
+// @f3 0x00cc7d60
 #include <stdlib.h>
 
 namespace f3m_00cc7d60 {
@@ -34484,7 +34483,7 @@ void __cdecl FUN_00cc7d60()
     atexit(f3m_00cc7d60::FUN_00d91690);
 }
 
-// @f3 0x00cd7040 (community match, verified in this file)
+// @f3 0x00cd7040
 #include <stdlib.h>
 
 namespace f3m_00cd7040 {
@@ -34522,7 +34521,7 @@ void __cdecl FUN_00cd7040()
     atexit(f3m_00cd7040::FUN_00d93e90);
 }
 
-// @f3 0x00ccba20 (community match, verified in this file)
+// @f3 0x00ccba20
 #include <stdlib.h>
 
 namespace f3m_00ccba20 {
@@ -34560,7 +34559,7 @@ void __cdecl FUN_00ccba20()
     atexit(f3m_00ccba20::FUN_00d920a0);
 }
 
-// @f3 0x00cc5540 (community match, verified in this file)
+// @f3 0x00cc5540
 #include <stdlib.h>
 
 namespace f3m_00cc5540 {
@@ -34598,7 +34597,7 @@ void __cdecl FUN_00cc5540()
     atexit(f3m_00cc5540::FUN_00d90fe0);
 }
 
-// @f3 0x00ccd820 (community match, verified in this file)
+// @f3 0x00ccd820
 #include <stdlib.h>
 
 namespace f3m_00ccd820 {
@@ -34636,7 +34635,7 @@ void __cdecl FUN_00ccd820()
     atexit(f3m_00ccd820::FUN_00d925a0);
 }
 
-// @f3 0x00ccd220 (community match, verified in this file)
+// @f3 0x00ccd220
 #include <stdlib.h>
 
 namespace f3m_00ccd220 {
@@ -34674,7 +34673,7 @@ void __cdecl FUN_00ccd220()
     atexit(f3m_00ccd220::FUN_00d924a0);
 }
 
-// @f3 0x00cced20 (community match, verified in this file)
+// @f3 0x00cced20
 #include <stdlib.h>
 
 namespace f3m_00cced20 {
@@ -34712,7 +34711,7 @@ void __cdecl FUN_00cced20()
     atexit(f3m_00cced20::FUN_00d92920);
 }
 
-// @f3 0x00cce0c0 (community match, verified in this file)
+// @f3 0x00cce0c0
 #include <stdlib.h>
 
 namespace f3m_00cce0c0 {
@@ -34750,7 +34749,7 @@ void __cdecl FUN_00cce0c0()
     atexit(f3m_00cce0c0::FUN_00d92710);
 }
 
-// @f3 0x00cd0b20 (community match, verified in this file)
+// @f3 0x00cd0b20
 #include <stdlib.h>
 
 namespace f3m_00cd0b20 {
@@ -34788,7 +34787,7 @@ void __cdecl FUN_00cd0b20()
     atexit(f3m_00cd0b20::FUN_00d92e20);
 }
 
-// @f3 0x00cca160 (community match, verified in this file)
+// @f3 0x00cca160
 #include <stdlib.h>
 
 namespace f3m_00cca160 {
@@ -34826,7 +34825,7 @@ void __cdecl FUN_00cca160()
     atexit(f3m_00cca160::FUN_00d91c90);
 }
 
-// @f3 0x00cd33a0 (community match, verified in this file)
+// @f3 0x00cd33a0
 #include <stdlib.h>
 
 namespace f3m_00cd33a0 {
@@ -34864,7 +34863,7 @@ void __cdecl FUN_00cd33a0()
     atexit(f3m_00cd33a0::FUN_00d934e0);
 }
 
-// @f3 0x00cd0160 (community match, verified in this file)
+// @f3 0x00cd0160
 #include <stdlib.h>
 
 namespace f3m_00cd0160 {
@@ -34902,7 +34901,7 @@ void __cdecl FUN_00cd0160()
     atexit(f3m_00cd0160::FUN_00d92c80);
 }
 
-// @f3 0x00cd76a0 (community match, verified in this file)
+// @f3 0x00cd76a0
 #include <stdlib.h>
 
 namespace f3m_00cd76a0 {
@@ -34940,7 +34939,7 @@ void __cdecl FUN_00cd76a0()
     atexit(f3m_00cd76a0::FUN_00d93fa0);
 }
 
-// @f3 0x00cd5aa0 (community match, verified in this file)
+// @f3 0x00cd5aa0
 #include <stdlib.h>
 
 namespace f3m_00cd5aa0 {
@@ -34978,7 +34977,7 @@ void __cdecl FUN_00cd5aa0()
     atexit(f3m_00cd5aa0::FUN_00d93b60);
 }
 
-// @f3 0x00cccb00 (community match, verified in this file)
+// @f3 0x00cccb00
 #include <stdlib.h>
 
 namespace f3m_00cccb00 {
@@ -35016,7 +35015,7 @@ void __cdecl FUN_00cccb00()
     atexit(f3m_00cccb00::FUN_00d92370);
 }
 
-// @f3 0x00cd7e20 (community match, verified in this file)
+// @f3 0x00cd7e20
 #include <stdlib.h>
 
 namespace f3m_00cd7e20 {
@@ -35054,7 +35053,7 @@ void __cdecl FUN_00cd7e20()
     atexit(f3m_00cd7e20::FUN_00d940e0);
 }
 
-// @f3 0x00cd5140 (community match, verified in this file)
+// @f3 0x00cd5140
 #include <stdlib.h>
 
 namespace f3m_00cd5140 {
@@ -35092,7 +35091,7 @@ void __cdecl FUN_00cd5140()
     atexit(f3m_00cd5140::FUN_00d939d0);
 }
 
-// @f3 0x00cd6560 (community match, verified in this file)
+// @f3 0x00cd6560
 #include <stdlib.h>
 
 namespace f3m_00cd6560 {
@@ -35130,7 +35129,7 @@ void __cdecl FUN_00cd6560()
     atexit(f3m_00cd6560::FUN_00d93cc0);
 }
 
-// @f3 0x00cd5ca0 (community match, verified in this file)
+// @f3 0x00cd5ca0
 struct Obj_cd5ca0
 {
     int unk00;
@@ -35147,7 +35146,7 @@ void __cdecl FUN_00cd5ca0()
     atexit(FUN_00d90b50);
 }
 
-// @f3 0x00cccda0 (community match, verified in this file)
+// @f3 0x00cccda0
 #include <stdlib.h>
 
 namespace f3m_00cccda0 {
@@ -35185,7 +35184,7 @@ void __cdecl FUN_00cccda0()
     atexit(f3m_00cccda0::FUN_00d923e0);
 }
 
-// @f3 0x00ccdee0 (community match, verified in this file)
+// @f3 0x00ccdee0
 #include <stdlib.h>
 
 namespace f3m_00ccdee0 {
@@ -35223,7 +35222,7 @@ void __cdecl FUN_00ccdee0()
     atexit(f3m_00ccdee0::FUN_00d926c0);
 }
 
-// @f3 0x00cde970 (community match, verified in this file)
+// @f3 0x00cde970
 #include <stdlib.h>
 
 namespace f3m_00cde970 {
@@ -35261,7 +35260,7 @@ void __cdecl FUN_00cde970()
     atexit(f3m_00cde970::FUN_00d94720);
 }
 
-// @f3 0x00cc76a0 (community match, verified in this file)
+// @f3 0x00cc76a0
 #include <stdlib.h>
 
 namespace f3m_00cc76a0 {
@@ -35299,7 +35298,7 @@ void __cdecl FUN_00cc76a0()
     atexit(f3m_00cc76a0::FUN_00d91570);
 }
 
-// @f3 0x00cd4cc0 (community match, verified in this file)
+// @f3 0x00cd4cc0
 #include <stdlib.h>
 
 namespace f3m_00cd4cc0 {
@@ -35337,7 +35336,7 @@ void __cdecl FUN_00cd4cc0()
     atexit(f3m_00cd4cc0::FUN_00d93910);
 }
 
-// @f3 0x00cc4760 (community match, verified in this file)
+// @f3 0x00cc4760
 #include <stdlib.h>
 
 namespace f3m_00cc4760 {
@@ -35375,7 +35374,7 @@ void __cdecl FUN_00cc4760()
     atexit(f3m_00cc4760::FUN_00d90d90);
 }
 
-// @f3 0x00cd48a0 (community match, verified in this file)
+// @f3 0x00cd48a0
 #include <stdlib.h>
 
 namespace f3m_00cd48a0 {
@@ -35413,7 +35412,7 @@ void __cdecl FUN_00cd48a0()
     atexit(f3m_00cd48a0::FUN_00d93860);
 }
 
-// @f3 0x00cd2020 (community match, verified in this file)
+// @f3 0x00cd2020
 #include <stdlib.h>
 
 namespace f3m_00cd2020 {
@@ -35451,7 +35450,7 @@ void __cdecl FUN_00cd2020()
     atexit(f3m_00cd2020::FUN_00d931a0);
 }
 
-// @f3 0x00cd0400 (community match, verified in this file)
+// @f3 0x00cd0400
 namespace f3m_00cd0400 {
 struct Subject_cd0400;
 struct Manager_cd0400 { virtual void v00(); virtual void Register(Subject_cd0400* setting); };
@@ -35474,7 +35473,7 @@ void __cdecl FUN_00cd0400()
 }
 }   // namespace f3m_00cd0400
 
-// @f3 0x00cddc00 (community match, verified in this file)
+// @f3 0x00cddc00
 #include <stdlib.h>
 
 namespace f3m_00cddc00 {
@@ -35512,7 +35511,7 @@ void __cdecl FUN_00cddc00()
     atexit(f3m_00cddc00::FUN_00d94530);
 }
 
-// @f3 0x00cc4580 (community match, verified in this file)
+// @f3 0x00cc4580
 #include <stdlib.h>
 
 namespace f3m_00cc4580 {
@@ -35550,7 +35549,7 @@ void __cdecl FUN_00cc4580()
     atexit(f3m_00cc4580::FUN_00d90d40);
 }
 
-// @f3 0x00cc2000 (community match, verified in this file)
+// @f3 0x00cc2000
 #include <stdlib.h>
 
 namespace f3m_00cc2000 {
@@ -35588,7 +35587,7 @@ void __cdecl FUN_00cc2000()
     atexit(f3m_00cc2000::FUN_00d905a0);
 }
 
-// @f3 0x00cc0e00 (community match, verified in this file)
+// @f3 0x00cc0e00
 #include <stdlib.h>
 namespace f3m_00cc0e00 {
 struct Setting;
@@ -35612,7 +35611,7 @@ void __cdecl FUN_00cc0e00()
 }
 }
 
-// @f3 0x00ccaf40 (community match, verified in this file)
+// @f3 0x00ccaf40
 #include <stdlib.h>
 namespace f3m_00ccaf40 {
 struct Setting;
@@ -35636,7 +35635,7 @@ void __cdecl FUN_00ccaf40()
 }
 }
 
-// @f3 0x00cd5980 (community match, verified in this file)
+// @f3 0x00cd5980
 #include <stdlib.h>
 namespace f3m_00cd5980 {
 struct Setting;
@@ -35660,7 +35659,7 @@ void __cdecl FUN_00cd5980()
 }
 }
 
-// @f3 0x00ccee40 (community match, verified in this file)
+// @f3 0x00ccee40
 #include <stdlib.h>
 namespace f3m_00ccee40 {
 struct Setting;
@@ -35684,7 +35683,7 @@ void __cdecl FUN_00ccee40()
 }
 }
 
-// @f3 0x00cd4ba0 (community match, verified in this file)
+// @f3 0x00cd4ba0
 #include <stdlib.h>
 namespace f3m_00cd4ba0 {
 struct Setting;
@@ -35708,7 +35707,7 @@ void __cdecl FUN_00cd4ba0()
 }
 }
 
-// @f3 0x00cce900 (community match, verified in this file)
+// @f3 0x00cce900
 #include <stdlib.h>
 namespace f3m_00cce900 {
 struct Setting;
@@ -35732,7 +35731,7 @@ void __cdecl FUN_00cce900()
 }
 }
 
-// @f3 0x00cd1000 (community match, verified in this file)
+// @f3 0x00cd1000
 #include <stdlib.h>
 
 namespace f3m_00cd1000 {
@@ -35755,7 +35754,7 @@ void __cdecl FUN_00cd1000()
     atexit(f3m_00cd1000::FUN_00d92ef0);
 }
 
-// @f3 0x00cc9aa0 (community match, verified in this file)
+// @f3 0x00cc9aa0
 #include <stdlib.h>
 namespace f3m_00cc9aa0 {
 struct Setting;
@@ -35779,7 +35778,7 @@ void __cdecl FUN_00cc9aa0()
 }
 }
 
-// @f3 0x00cc8120 (community match, verified in this file)
+// @f3 0x00cc8120
 #include <stdlib.h>
 namespace f3m_00cc8120 {
 struct Setting;
@@ -35803,7 +35802,7 @@ void __cdecl FUN_00cc8120()
 }
 }
 
-// @f3 0x00cca520 (community match, verified in this file)
+// @f3 0x00cca520
 #include <stdlib.h>
 namespace f3m_00cca520 {
 struct Setting;
@@ -35827,7 +35826,7 @@ void __cdecl FUN_00cca520()
 }
 }
 
-// @f3 0x00cc7100 (community match, verified in this file)
+// @f3 0x00cc7100
 #include <stdlib.h>
 namespace f3m_00cc7100 {
 struct Setting;
@@ -35851,7 +35850,7 @@ void __cdecl FUN_00cc7100()
 }
 }
 
-// @f3 0x00ccd340 (community match, verified in this file)
+// @f3 0x00ccd340
 #include <stdlib.h>
 namespace f3m_00ccd340 {
 struct Setting;
@@ -35875,7 +35874,7 @@ void __cdecl FUN_00ccd340()
 }
 }
 
-// @f3 0x00cc0200 (community match, verified in this file)
+// @f3 0x00cc0200
 #include <stdlib.h>
 namespace f3m_00cc0200 {
 struct Setting;
@@ -35899,7 +35898,7 @@ void __cdecl FUN_00cc0200()
 }
 }
 
-// @f3 0x00cdf030 (community match, verified in this file)
+// @f3 0x00cdf030
 #include <stdlib.h>
 namespace f3m_00cdf030 {
 struct Setting;
@@ -35923,7 +35922,7 @@ void __cdecl FUN_00cdf030()
 }
 }
 
-// @f3 0x00cc0680 (community match, verified in this file)
+// @f3 0x00cc0680
 #include <stdlib.h>
 
 namespace f3m_00cc0680 {
@@ -35948,7 +35947,7 @@ void __cdecl FUN_00cc0680()
 }
 }
 
-// @f3 0x00cd1ba0 (community match, verified in this file)
+// @f3 0x00cd1ba0
 #include <stdlib.h>
 
 namespace f3m_00cd1ba0 {
@@ -35973,7 +35972,7 @@ void __cdecl FUN_00cd1ba0()
 }
 }
 
-// @f3 0x00cded30 (community match, verified in this file)
+// @f3 0x00cded30
 #include <stdlib.h>
 namespace f3m_00cded30 {
 struct Setting;
@@ -35997,7 +35996,7 @@ void __cdecl FUN_00cded30()
 }
 }
 
-// @f3 0x00ccc200 (community match, verified in this file)
+// @f3 0x00ccc200
 #include <stdlib.h>
 namespace f3m_00ccc200 {
 struct Setting;
@@ -36021,7 +36020,7 @@ void __cdecl FUN_00ccc200()
 }
 }
 
-// @f3 0x00cc8600 (community match, verified in this file)
+// @f3 0x00cc8600
 #include <stdlib.h>
 namespace f3m_00cc8600 {
 struct Setting;
@@ -36045,7 +36044,7 @@ void __cdecl FUN_00cc8600()
 }
 }
 
-// @f3 0x00cc84e0 (community match, verified in this file)
+// @f3 0x00cc84e0
 #include <stdlib.h>
 namespace f3m_00cc84e0 {
 struct Setting;
@@ -36069,7 +36068,7 @@ void __cdecl FUN_00cc84e0()
 }
 }
 
-// @f3 0x00cc6fe0 (community match, verified in this file)
+// @f3 0x00cc6fe0
 #include <stdlib.h>
 
 namespace f3m_00cc6fe0 {
@@ -36094,7 +36093,7 @@ void __cdecl FUN_00cc6fe0()
 }
 }
 
-// @f3 0x00cc53c0 (community match, verified in this file)
+// @f3 0x00cc53c0
 #include <stdlib.h>
 namespace f3m_00cc53c0 {
 struct Setting;
@@ -36118,7 +36117,7 @@ void __cdecl FUN_00cc53c0()
 }
 }
 
-// @f3 0x00cc54e0 (community match, verified in this file)
+// @f3 0x00cc54e0
 #include <stdlib.h>
 namespace f3m_00cc54e0 {
 struct Setting;
@@ -36141,7 +36140,7 @@ void __cdecl FUN_00cc54e0()
     atexit(f3m_00cc54e0::FUN_00d90fd0);
 }
 
-// @f3 0x00ccd640 (community match, verified in this file)
+// @f3 0x00ccd640
 #include <stdlib.h>
 extern RegistrySetting DAT_00f63f08;
 namespace f3m_00ccd640 {
@@ -36154,7 +36153,7 @@ void __cdecl FUN_00ccd640()
 }
 }   // namespace f3m_00ccd640
 
-// @f3 0x00cd3220 (community match, verified in this file)
+// @f3 0x00cd3220
 #include <stdlib.h>
 namespace f3m_00cd3220 {
 struct Setting;
@@ -36178,7 +36177,7 @@ void __cdecl FUN_00cd3220()
 }
 }
 
-// @f3 0x00cd5fc0 (community match, verified in this file)
+// @f3 0x00cd5fc0
 #include <stdlib.h>
 namespace f3m_00cd5fc0 {
 struct Setting;
@@ -36202,7 +36201,7 @@ void __cdecl FUN_00cd5fc0()
 }
 }
 
-// @f3 0x00cd7640 (community match, verified in this file)
+// @f3 0x00cd7640
 #include <stdlib.h>
 extern RegistrySetting DAT_00f652b8;
 namespace f3m_00cd7640 {
@@ -36215,7 +36214,7 @@ void __cdecl FUN_00cd7640()
 }
 }   // namespace f3m_00cd7640
 
-// @f3 0x00cc22a0 (community match, verified in this file)
+// @f3 0x00cc22a0
 #include <stdlib.h>
 namespace f3m_00cc22a0 {
 struct Setting;
@@ -36239,7 +36238,7 @@ void __cdecl FUN_00cc22a0()
 }
 }
 
-// @f3 0x00ccc4a0 (community match, verified in this file)
+// @f3 0x00ccc4a0
 #include <stdlib.h>
 namespace f3m_00ccc4a0 {
 struct Setting;
@@ -36263,7 +36262,7 @@ void __cdecl FUN_00ccc4a0()
 }
 }
 
-// @f3 0x00cd4360 (community match, verified in this file)
+// @f3 0x00cd4360
 #include <stdlib.h>
 namespace f3m_00cd4360 {
 struct Setting;
@@ -36287,7 +36286,7 @@ void __cdecl FUN_00cd4360()
 }
 }
 
-// @f3 0x00cc36e0 (community match, verified in this file)
+// @f3 0x00cc36e0
 #include <stdlib.h>
 namespace f3m_00cc36e0 {
 struct Setting;
@@ -36311,7 +36310,7 @@ void __cdecl FUN_00cc36e0()
 }
 }
 
-// @f3 0x00cc9da0 (community match, verified in this file)
+// @f3 0x00cc9da0
 #include <stdlib.h>
 namespace f3m_00cc9da0 {
 struct Setting;
@@ -36335,7 +36334,7 @@ void __cdecl FUN_00cc9da0()
 }
 }
 
-// @f3 0x00cc1580 (community match, verified in this file)
+// @f3 0x00cc1580
 #include <stdlib.h>
 namespace f3m_00cc1580 {
 struct Setting;
@@ -36359,7 +36358,7 @@ void __cdecl FUN_00cc1580()
 }
 }
 
-// @f3 0x00ccf1a0 (community match, verified in this file)
+// @f3 0x00ccf1a0
 #include <stdlib.h>
 namespace f3m_00ccf1a0 {
 struct Setting;
@@ -36383,7 +36382,7 @@ void __cdecl FUN_00ccf1a0()
 }
 }
 
-// @f3 0x00ccbd80 (community match, verified in this file)
+// @f3 0x00ccbd80
 #include <stdlib.h>
 namespace f3m_00ccbd80 {
 struct Setting;
@@ -36407,7 +36406,7 @@ void __cdecl FUN_00ccbd80()
 }
 }
 
-// @f3 0x00cd16c0 (community match, verified in this file)
+// @f3 0x00cd16c0
 #include <stdlib.h>
 namespace f3m_00cd16c0 {
 struct Setting;
@@ -36431,7 +36430,7 @@ void __cdecl FUN_00cd16c0()
 }
 }
 
-// @f3 0x00cca400 (community match, verified in this file)
+// @f3 0x00cca400
 #include <stdlib.h>
 namespace f3m_00cca400 {
 struct Setting;
@@ -36456,7 +36455,7 @@ void __cdecl FUN_00cca400()
     atexit(FUN_00d91d00);
 }
 
-// @f3 0x00cc2fc0 (community match, verified in this file)
+// @f3 0x00cc2fc0
 namespace f3m_00cc2fc0 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -36479,7 +36478,7 @@ void __cdecl FUN_00cc2fc0()
 }
 }
 
-// @f3 0x00cdf090 (community match, verified in this file)
+// @f3 0x00cdf090
 namespace f3m_00cdf090 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -36503,7 +36502,7 @@ void __cdecl FUN_00cdf090()
 }
 }
 
-// @f3 0x00cc1880 (community match, verified in this file)
+// @f3 0x00cc1880
 #include <stdlib.h>
 namespace f3m_00cc1880 {
 struct Setting;
@@ -36527,7 +36526,7 @@ void __cdecl FUN_00cc1880()
 }
 }
 
-// @f3 0x00cd1240 (community match, verified in this file)
+// @f3 0x00cd1240
 #include <stdlib.h>
 
 namespace f3m_00cd1240 {
@@ -36565,7 +36564,7 @@ void __cdecl FUN_00cd1240()
     atexit(f3m_00cd1240::FUN_00d92f50);
 }
 
-// @f3 0x00cd7ee0 (community match, verified in this file)
+// @f3 0x00cd7ee0
 #include <stdlib.h>
 
 namespace f3m_00cd7ee0 {
@@ -36603,7 +36602,7 @@ void __cdecl FUN_00cd7ee0()
     atexit(f3m_00cd7ee0::FUN_00d94100);
 }
 
-// @f3 0x00cd0f40 (community match, verified in this file)
+// @f3 0x00cd0f40
 #include <stdlib.h>
 
 namespace f3m_00cd0f40 {
@@ -36641,7 +36640,7 @@ void __cdecl FUN_00cd0f40()
     atexit(f3m_00cd0f40::FUN_00d92ed0);
 }
 
-// @f3 0x00cd9200 (community match, verified in this file)
+// @f3 0x00cd9200
 #include <stdlib.h>
 
 namespace f3m_00cd9200 {
@@ -36679,7 +36678,7 @@ void __cdecl FUN_00cd9200()
     atexit(f3m_00cd9200::FUN_00d94430);
 }
 
-// @f3 0x00cc97a0 (community match, verified in this file)
+// @f3 0x00cc97a0
 #include <stdlib.h>
 
 namespace f3m_00cc97a0 {
@@ -36717,7 +36716,7 @@ void __cdecl FUN_00cc97a0()
     atexit(f3m_00cc97a0::FUN_00d91af0);
 }
 
-// @f3 0x00cd0520 (community match, verified in this file)
+// @f3 0x00cd0520
 #include <stdlib.h>
 
 namespace f3m_00cd0520 {
@@ -36755,7 +36754,7 @@ void __cdecl FUN_00cd0520()
     atexit(f3m_00cd0520::FUN_00d92d20);
 }
 
-// @f3 0x00cca1c0 (community match, verified in this file)
+// @f3 0x00cca1c0
 #include <stdlib.h>
 
 namespace f3m_00cca1c0 {
@@ -36793,7 +36792,7 @@ void __cdecl FUN_00cca1c0()
     atexit(f3m_00cca1c0::FUN_00d91ca0);
 }
 
-// @f3 0x00cc43a0 (community match, verified in this file)
+// @f3 0x00cc43a0
 #include <stdlib.h>
 
 namespace f3m_00cc43a0 {
@@ -36831,7 +36830,7 @@ void __cdecl FUN_00cc43a0()
     atexit(f3m_00cc43a0::FUN_00d90cf0);
 }
 
-// @f3 0x00cd8480 (community match, verified in this file)
+// @f3 0x00cd8480
 #include <stdlib.h>
 
 namespace f3m_00cd8480 {
@@ -36869,7 +36868,7 @@ void __cdecl FUN_00cd8480()
     atexit(f3m_00cd8480::FUN_00d941f0);
 }
 
-// @f3 0x00ccf440 (community match, verified in this file)
+// @f3 0x00ccf440
 namespace f3m_00ccf440 {
 struct Setting;
 struct Manager { virtual void v00(); virtual void Register(Setting* setting); };
@@ -36892,7 +36891,7 @@ void __cdecl FUN_00ccf440()
 }
 }
 
-// @f3 0x00cd54a0 (community match, verified in this file)
+// @f3 0x00cd54a0
 namespace f3m_00cd54a0 {
 struct RegistrySetting;
 struct Manager { virtual void v00(); virtual void Register(RegistrySetting* setting); };
@@ -36916,7 +36915,7 @@ void __cdecl FUN_00cd54a0()
     f3m_00cd54a0::FUN_00c00d1f(f3m_00cd54a0::FUN_00d93a60);
 }
 
-// @f3 0x00cca880 (community match, verified in this file)
+// @f3 0x00cca880
 #include <stdlib.h>
 namespace f3m_00cca880 {
 struct Setting;
@@ -36940,7 +36939,7 @@ void __cdecl FUN_00cca880()
 }
 }
 
-// @f3 0x00cce840 (community match, verified in this file)
+// @f3 0x00cce840
 #include <stdlib.h>
 
 namespace f3m_00cce840 {
@@ -36978,7 +36977,7 @@ void __cdecl FUN_00cce840()
     atexit(f3m_00cce840::FUN_00d92850);
 }
 
-// @f3 0x00cd6320 (community match, verified in this file)
+// @f3 0x00cd6320
 #include <stdlib.h>
 
 namespace f3m_00cd6320 {
@@ -37016,7 +37015,7 @@ void __cdecl FUN_00cd6320()
     atexit(f3m_00cd6320::FUN_00d93c60);
 }
 
-// @f3 0x00cc0740 (community match, verified in this file)
+// @f3 0x00cc0740
 namespace f3m_00cc0740 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37040,7 +37039,7 @@ void __cdecl FUN_00cc0740()
     atexit(f3m_00cc0740::FUN_00d90180);
 }
 
-// @f3 0x00cc1e80 (community match, verified in this file)
+// @f3 0x00cc1e80
 namespace f3m_00cc1e80 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37064,7 +37063,7 @@ void __cdecl FUN_00cc1e80()
     atexit(f3m_00cc1e80::FUN_00d90560);
 }
 
-// @f3 0x00cc1c40 (community match, verified in this file)
+// @f3 0x00cc1c40
 #include <stdlib.h>
 
 namespace f3m_00cc1c40 {
@@ -37102,7 +37101,7 @@ void __cdecl FUN_00cc1c40()
     atexit(f3m_00cc1c40::FUN_00d90500);
 }
 
-// @f3 0x00cc25a0 (community match, verified in this file)
+// @f3 0x00cc25a0
 namespace f3m_00cc25a0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37126,7 +37125,7 @@ void __cdecl FUN_00cc25a0()
     atexit(f3m_00cc25a0::FUN_00d90690);
 }
 
-// @f3 0x00cc5660 (community match, verified in this file)
+// @f3 0x00cc5660
 namespace f3m_00cc5660 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37150,7 +37149,7 @@ void __cdecl FUN_00cc5660()
     atexit(f3m_00cc5660::FUN_00d91010);
 }
 
-// @f3 0x00cc7880 (community match, verified in this file)
+// @f3 0x00cc7880
 namespace f3m_00cc7880 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37174,7 +37173,7 @@ void __cdecl FUN_00cc7880()
     atexit(f3m_00cc7880::FUN_00d915c0);
 }
 
-// @f3 0x00cc7f40 (community match, verified in this file)
+// @f3 0x00cc7f40
 namespace f3m_00cc7f40 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37198,7 +37197,7 @@ void __cdecl FUN_00cc7f40()
     atexit(f3m_00cc7f40::FUN_00d916e0);
 }
 
-// @f3 0x00cc9620 (community match, verified in this file)
+// @f3 0x00cc9620
 namespace f3m_00cc9620 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37222,7 +37221,7 @@ void __cdecl FUN_00cc9620()
     atexit(f3m_00cc9620::FUN_00d91ab0);
 }
 
-// @f3 0x00cc96e0 (community match, verified in this file)
+// @f3 0x00cc96e0
 namespace f3m_00cc96e0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37246,7 +37245,7 @@ void __cdecl FUN_00cc96e0()
     atexit(f3m_00cc96e0::FUN_00d91ad0);
 }
 
-// @f3 0x00cc9d40 (community match, verified in this file)
+// @f3 0x00cc9d40
 namespace f3m_00cc9d40 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37270,7 +37269,7 @@ void __cdecl FUN_00cc9d40()
     atexit(f3m_00cc9d40::FUN_00d91be0);
 }
 
-// @f3 0x00cca5e0 (community match, verified in this file)
+// @f3 0x00cca5e0
 namespace f3m_00cca5e0 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37294,7 +37293,7 @@ void __cdecl FUN_00cca5e0()
     atexit(f3m_00cca5e0::FUN_00d91d50);
 }
 
-// @f3 0x00ccd460 (community match, verified in this file)
+// @f3 0x00ccd460
 namespace f3m_00ccd460 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37318,7 +37317,7 @@ void __cdecl FUN_00ccd460()
     atexit(f3m_00ccd460::FUN_00d92500);
 }
 
-// @f3 0x00cd0040 (community match, verified in this file)
+// @f3 0x00cd0040
 namespace f3m_00cd0040 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37342,7 +37341,7 @@ void __cdecl FUN_00cd0040()
     atexit(f3m_00cd0040::FUN_00d92c50);
 }
 
-// @f3 0x00cd5920 (community match, verified in this file)
+// @f3 0x00cd5920
 namespace f3m_00cd5920 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37366,7 +37365,7 @@ void __cdecl FUN_00cd5920()
     atexit(f3m_00cd5920::FUN_00d93b20);
 }
 
-// @f3 0x00cd6b00 (community match, verified in this file)
+// @f3 0x00cd6b00
 namespace f3m_00cd6b00 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37390,7 +37389,7 @@ void __cdecl FUN_00cd6b00()
     atexit(f3m_00cd6b00::FUN_00d93db0);
 }
 
-// @f3 0x00cd7160 (community match, verified in this file)
+// @f3 0x00cd7160
 namespace f3m_00cd7160 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37414,7 +37413,7 @@ void __cdecl FUN_00cd7160()
     atexit(f3m_00cd7160::FUN_00d93ec0);
 }
 
-// @f3 0x00cdee50 (community match, verified in this file)
+// @f3 0x00cdee50
 namespace f3m_00cdee50 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37438,7 +37437,7 @@ void __cdecl FUN_00cdee50()
     atexit(f3m_00cdee50::FUN_00d947f0);
 }
 
-// @f3 0x00cdfd10 (community match, verified in this file)
+// @f3 0x00cdfd10
 namespace f3m_00cdfd10 {
 struct SettingCollection { virtual void v00(); virtual void Add(void* setting); };
 struct SettingBase { ~SettingBase(); };
@@ -37462,7 +37461,7 @@ void __cdecl FUN_00cdfd10()
     atexit(f3m_00cdfd10::FUN_00d94aa0);
 }
 
-// @f3 0x00cc5b40 (community match, verified in this file)
+// @f3 0x00cc5b40
 #include <stdlib.h>
 namespace f3m_00cc5b40 {
 struct Setting;
@@ -37486,7 +37485,7 @@ void __cdecl FUN_00cc5b40()
 }
 }
 
-// @f3 0x00cd5be0 (community match, verified in this file)
+// @f3 0x00cd5be0
 #include <stdlib.h>
 extern SettingStandIn DAT_010732fc;
 extern const char DAT_00df7dd4[];
@@ -37502,7 +37501,7 @@ void __cdecl FUN_00cd5be0()
 }
 }   // namespace f3m_00cd5be0
 
-// @f3 0x00cde220 (community match, verified in this file)
+// @f3 0x00cde220
 struct Obj010739bc
 {
     void FUN_008a8440();
@@ -37516,7 +37515,7 @@ void FUN_00cde220()
     DAT_010739bc.FUN_008a8440();
 }
 
-// @f3 0x00cdf350 (community match, verified in this file)
+// @f3 0x00cdf350
 struct Obj01073b28
 {
     void FUN_008a8440();
@@ -37530,7 +37529,7 @@ void FUN_00cdf350()
     DAT_01073b28.FUN_008a8440();
 }
 
-// @f3 0x00cdf8f0 (community match, verified in this file)
+// @f3 0x00cdf8f0
 struct Obj01073bfc
 {
     void FUN_008a8440();
@@ -37544,7 +37543,7 @@ void FUN_00cdf8f0()
     DAT_01073bfc.FUN_008a8440();
 }
 
-// @f3 0x00cdfac0 (community match, verified in this file)
+// @f3 0x00cdfac0
 struct Obj01073ce0
 {
     void FUN_008a8440();

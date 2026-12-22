@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0095af90 (community match, verified in this file)
+// @f3 0x0095af90
 // 0x0095af90: switches a constraint back on (hkpResponseModifier::enableConstraint in Havok terms): the modifier
 // that made the solver ignore the constraint is removed and the constraint's stored solver results are cleared.
 

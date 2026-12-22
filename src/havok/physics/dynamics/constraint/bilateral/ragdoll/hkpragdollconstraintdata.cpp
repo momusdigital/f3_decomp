@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp)
 
 #include "havok/hkpRagdollConstraintData.h"
 
@@ -25,7 +24,7 @@ struct FUN_00cdf1f0
     ~FUN_00cdf1f0();
 };
 
-// @f3 0x0095a640 (community match, verified in this file)
+// @f3 0x0095a640
 extern int DAT_00e7c094;
 extern int DAT_00dcc494;
 struct Ref403 {

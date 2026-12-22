@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/math/matrix/hkmatrix6.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hkmatrix6.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/math/matrix/hkmatrix6.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hkmatrix6.cpp)
 
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -84,7 +83,7 @@ struct WrappedPointer
     {}
 };
 
-// @f3 0x00a98480 (community match, verified in this file)
+// @f3 0x00a98480
 inline void AddScalar(float& out, float const volatile& value) { out = value + out; }
 void __cdecl FUN_0096cd80(void* out, const void* a,
                           const void* b);

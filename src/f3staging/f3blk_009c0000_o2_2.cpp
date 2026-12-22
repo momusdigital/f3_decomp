@@ -1,11 +1,10 @@
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_009c0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_009c0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x009de9f0 (community match, verified in this file)
+// @f3 0x009de9f0
 #include <math.h>
 namespace f3m_009de9f0 {
 struct Scalar863 { float value; Scalar863(float f):value(f) {} operator float() const {return value;} };
@@ -157,7 +156,7 @@ void __stdcall FUN_009de9f0(const int** pIdx, const Vec4_e9f0** pSrc, int unused
 
 }   // namespace f3m_009de9f0
 
-// @f3 0x009c3190 (community match, verified in this file)
+// @f3 0x009c3190
 namespace f3m_009c3190 {
 // 0x009c3190: the closest points between a capsule (body A) and a triangle (body B), reported to a collector
 // (hkpCapsuleTriangleAgent::getClosestPoints in Havok terms). Capsule end points and triangle are moved to world
@@ -513,7 +512,7 @@ void hkpCapsuleTriangleAgent::hkpCapsuleTriangleAgent_getClosestPoints(const hkp
 }
 }   // namespace f3m_009c3190
 
-// @f3 0x009c3590 (community match, verified in this file)
+// @f3 0x009c3590
 namespace f3m_009c3590 {
 // 0x009c3590: the closest points between a capsule (body A) and a triangle (body B), reported to a collector
 // (hkpCapsuleTriangleAgent::staticGetClosestPoints in Havok terms). A distance cache is set up for the triangle,
@@ -865,7 +864,7 @@ void __cdecl FUN_009c3590(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const 
 }
 }   // namespace f3m_009c3590
 
-// @f3 0x009c4120 (community match, verified in this file)
+// @f3 0x009c4120
 namespace f3m_009c4120 {
 // 0x009c4120: contacts between a capsule (body A) and a triangle (body B), hkpCapsuleTriangleAgent::processCollision
 // in Havok terms. Capsule end points and triangle are moved to world space, the capsule against triangle routine
@@ -1238,7 +1237,7 @@ void hkpCapsuleTriangleAgent::hkpCapsuleTriangleAgent_processCollision(const hkp
 }
 }   // namespace f3m_009c4120
 
-// @f3 0x009c5400 (community match, verified in this file)
+// @f3 0x009c5400
 namespace f3m_009c5400 {
 // 0x009c5400: the closest points between two capsules, reported to a collector
 // (hkpCapsuleCapsuleAgent::staticGetClosestPoints in Havok terms). Both capsules' end points are moved to world
@@ -1530,7 +1529,7 @@ void __cdecl hkpCapsuleCapsuleAgent_staticGetClosestPoints(const hkpCdBody& body
 }
 }   // namespace f3m_009c5400
 
-// @f3 0x009c7b80 (community match, verified in this file)
+// @f3 0x009c7b80
 namespace f3m_009c7b80 {
 // 0x009c7b80: contact between a sphere (body A) and a triangle (body B), hkpSphereTriangleAgent::processCollision in
 // Havok terms. The triangle is moved to world space, the closest point on it to the sphere centre is found, and one
@@ -1911,7 +1910,7 @@ void hkpSphereTriangleAgent::hkpSphereTriangleAgent_processCollision(const hkpCd
 }
 }   // namespace f3m_009c7b80
 
-// @f3 0x009c8710 (community match, verified in this file)
+// @f3 0x009c8710
 #include <math.h>
 namespace f3m_009c8710 {
 

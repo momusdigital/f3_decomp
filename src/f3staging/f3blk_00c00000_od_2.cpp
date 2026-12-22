@@ -1,9 +1,8 @@
-// src/f3staging/f3blk_00c00000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00c00000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x00c0e1a2 (community match, verified in this file)
+// @f3 0x00c0e1a2
 extern "C" unsigned int DAT_0106b8a8;
 namespace f3m_00c0e1a2 {
 namespace f3m_00c0e1a2 {
@@ -43,7 +42,7 @@ extern "C" double __cdecl FUN_00c0e1a2(double x)
 }
 }   // namespace f3m_00c0e1a2
 
-// @f3 0x00c1302b (community match, verified in this file)
+// @f3 0x00c1302b
 extern "C" unsigned int DAT_0106bc28;
 namespace f3m_00c1302b {
 namespace f3m_00c1302b {
@@ -83,7 +82,7 @@ extern "C" double __cdecl FUN_00c1302b(double x)
 }
 }   // namespace f3m_00c1302b
 
-// @f3 0x00c0def2 (community match, verified in this file)
+// @f3 0x00c0def2
 #include <math.h>
 extern int DAT_0117a214;
 extern void* DAT_0117a764;
@@ -424,7 +423,7 @@ void __cdecl FUN_00c0def2(void* arg1, void* arg2, void* retval, ErrorTag input_t
 
 }   // namespace f3m_00c0def2
 
-// @f3 0x00c0b987 (community match, verified in this file)
+// @f3 0x00c0b987
 namespace f3m_00c0b987 {
 // pdb: _ms_p5_test_fdiv | _testfdiv_.obj | tesv_win, uconst, low
 int __cdecl FUN_00c0b987()

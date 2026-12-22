@@ -1,5 +1,4 @@
-// src/havok/physics/collide/broadphase/hkpbroadphase.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/hkpbroadphase.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/broadphase/hkpbroadphase.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/hkpbroadphase.cpp)
 
 extern char DAT_010d3f7c[];
 
@@ -113,7 +112,7 @@ struct FUN_00d970c0_cls
 };
 
 // Deletes the critical section m_pCs, frees it via the holder's allocator, clears m_pCs, and sets the vtable pointer to DAT_0102e388.
-// @f3 0x0066afb0 (community match, verified in this file)
+// @f3 0x0066afb0
 struct Obj66AFB0_fit
 {
     float FUN_00becf40(int aiKey);

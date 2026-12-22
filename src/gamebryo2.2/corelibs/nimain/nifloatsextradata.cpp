@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nifloatsextradata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nifloatsextradata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nifloatsextradata.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nifloatsextradata.cpp)
 
 extern "C" void* g_011f5b60;
 
@@ -437,7 +436,7 @@ struct NiFloatsExtraDataStub : NiExtraDataStub
 };
 
 // Appends the base viewer strings, the m_uiSize entry and one entry per element of m_pfValue to pkStrings.
-// @f3 0x00864850 (community match, verified in this file)
+// @f3 0x00864850
 // pdb: NiFloatsExtraData::GetViewerStrings | NiFloatsExtraData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
 void NiFloatsExtraDataStub::FUN_00a89280(NiViewerStringsArray* pkStrings)

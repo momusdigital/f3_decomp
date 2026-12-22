@@ -1,10 +1,7 @@
-// src/fallout/ai/actor_o2_nood_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout/ai/actor_o2_nood_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/fallout/ai/actor_o2_nood_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/fallout/ai/actor_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/fallout/ai/actor.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/fallout/ai/actor_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "Actor.h"
 union __declspec(intrin_type) __declspec(align(16)) __m128 { float m128_f32[4]; };
 struct __declspec(align(16)) BlendQuat {
@@ -2961,7 +2958,7 @@ struct ReviewedContext {
     void LookupValue(unsigned int, unsigned int*);
     void InsertOrUpdate(ReviewedNode*, unsigned int);
 };
-// @f3 0x008e5520 (community match, verified in this file)
+// @f3 0x008e5520
 namespace Task2996Heap { struct Heap {void* FUN_0086b930(unsigned int);}; extern Heap DAT_01090a78; }
 extern ReviewedNode* __cdecl FUN_008f1d20(ReviewedNode*);
 struct F8e_ReviewedAttachX {void FUN_0056ca80(ReviewedNode*, unsigned int);};
@@ -3373,7 +3370,7 @@ struct FNVAnimationController {
     FNVFrames* frames;
     void FUN_00c7cb50(int side);
 };
-// @f3 0x008e5710 (community match, verified in this file)
+// @f3 0x008e5710
 struct BoundHeap {
     void* FUN_0086b930(unsigned int);
 };

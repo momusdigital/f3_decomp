@@ -305,7 +305,7 @@ struct ParticlesEquality : NiParticlesData
     bool NiParticlesData_IsEqual(NiObject* object);
 };
 
-// @f3 0x0085a9b0 (community match, verified in this file)
+// @f3 0x0085a9b0
 namespace f3m_0085a9b0 { inline bool Differs(const NiQuaternion& a, const NiQuaternion& b) { return a.w != b.w || a.x != b.x || a.y != b.y || a.z != b.z; } }
 // pdb: NiParticlesData::IsEqual | NiParticlesData.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 bool ParticlesEquality::NiParticlesData_IsEqual(NiObject* apOther)
@@ -1003,7 +1003,7 @@ class ParticlesLoadView : public NiGeometryData
 };
 
 // Reads particle-related values and flags from the stream, allocates arrays, and fills several arrays with defaults depending on version.
-// @f3 0x0085ac70 (community match, verified in this file)
+// @f3 0x0085ac70
 void __cdecl FUN_00c00610(void* p, int val, unsigned int n);
 
 struct AllocStandIn

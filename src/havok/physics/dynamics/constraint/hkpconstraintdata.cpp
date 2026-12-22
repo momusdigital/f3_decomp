@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/hkpconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/hkpconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/hkpconstraintdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/hkpconstraintdata.cpp)
 
 #include "havok/hkpConstraintData.h"
 
@@ -97,7 +96,7 @@ inline void addAngularFriction(GenericConstraintAtomScheme* out, int schema, int
     out->numSolverElemTemps += temps;
 }
 // Fills a GenericConstraintAtomScheme with solver schema sizes, result counts, and temps by walking the hkpConstraintAtom array.
-// @f3 0x009a1770 (community match, verified in this file)
+// @f3 0x009a1770
 // pdb: hkpConstraintData::getConstraintInfoUtil | hkpConstraintData.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: atoms, sizeOfAllAtoms, infoOut
 void __cdecl FUN_00d21a60(const hkpConstraintAtom* atoms, int sizeOfAllAtoms, GenericConstraintAtomScheme* info)

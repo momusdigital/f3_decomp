@@ -117,7 +117,7 @@ struct Holder
 {
     void FUN_00ba4530(int);
 };
-// @f3 0x00b23040 (community match, verified in this file)
+// @f3 0x00b23040
 // pdb: ImageSpaceEffectFullScreenBlur::BorrowTextures | ImageSpaceEffectBlur.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pParam
 void Holder::FUN_00ba4530(int)

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/vehicle/wheelcollide/linearcast/hkpvehiclelinearcastwheelcollide.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/wheelcollide/linearcast/hkpvehiclelinearcastwheelcollide.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/vehicle/wheelcollide/linearcast/hkpvehiclelinearcastwheelcollide.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/wheelcollide/linearcast/hkpvehiclelinearcastwheelcollide.cpp)
 
 #include "havok/hkpVehicleLinearCastWheelCollide.h"
 
@@ -10,7 +9,7 @@ struct FUN_00e368a0_Class
 };
 
 // Iterates the entries in the array at this+0x10, calling FUN_00c92c70 on each entry's object at offset 8.
-// @f3 0x0079f010 (community match, verified in this file)
+// @f3 0x0079f010
 struct FUN_00e368a0_Target
 {
     virtual void v00();

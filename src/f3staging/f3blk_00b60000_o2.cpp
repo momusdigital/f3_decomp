@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00b60000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00b60000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00b72650 (community match, verified in this file)
+// @f3 0x00b72650
 struct StateGroup {
     void FUN_008905a0(unsigned state, unsigned value, bool enabled);
 };
@@ -2073,7 +2072,7 @@ void __cdecl FUN_00b72650() {
     DAT_01171b0c = 0x100;
 }
 
-// @f3 0x00b62f60 (community match, verified in this file)
+// @f3 0x00b62f60
 #include <stdio.h>
 #include <string.h>
 struct _FILETIME { unsigned low, high; };
@@ -2756,7 +2755,7 @@ failure:
     return result;
 }
 
-// @f3 0x00b69ec0 (community match, verified in this file)
+// @f3 0x00b69ec0
 namespace f3_00b69ec0 {
 struct RefObject
 {
@@ -3067,7 +3066,7 @@ void FUN_00b69ec0()
 
 }
 
-// @f3 0x00b7de40 (community match, verified in this file)
+// @f3 0x00b7de40
 namespace f3_0206 {
 struct NiRefObject0206
 {
@@ -3326,7 +3325,7 @@ void FUN_00b7de40()
 }
 }  // namespace fnv_00bfbf60
 
-// @f3 0x00b60490 (community match, verified in this file)
+// @f3 0x00b60490
 namespace fo3_b60490 {
 struct NiGeometry; struct ShadowSceneLight;
 struct BSShaderProperty { struct ShaderPassList { void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); }; };
@@ -3823,7 +3822,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
 
 }
 
-// @f3 0x00b611d0 (community match, verified in this file)
+// @f3 0x00b611d0
 namespace task0221 {
 struct NiGeometry;
 struct Vec98
@@ -4179,7 +4178,7 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
 }
 }  // namespace task0221
 
-// @f3 0x00b60c70 (community match, verified in this file)
+// @f3 0x00b60c70
 namespace task0215 {
 struct Vec91
 {
@@ -4672,7 +4671,7 @@ Pass91* Shader91::FUN_00b60c70(Geometry91* geometry, Light91* light, unsigned sh
 }
 }  // namespace task0215
 
-// @f3 0x00b600d0 (community match, verified in this file)
+// @f3 0x00b600d0
 namespace f3m_00b600d0 {
 namespace fo3_b600d0 {
 struct NiGeometry; struct ShadowSceneLight;
@@ -4774,7 +4773,7 @@ int ShaderPassSelector::FUN_00b600d0(NiGeometry* geom, ShadowSceneLight* light0,
 }
 }   // namespace f3m_00b600d0
 
-// @f3 0x00b60270 (community match, verified in this file)
+// @f3 0x00b60270
 namespace f3m_00b60270 {
 namespace fo3_b60270 {
 struct NiGeometry;
@@ -4874,7 +4873,7 @@ int Shader_bddfb0::FUN_00b60270(NiGeometry* geom, ShadowSceneLight* pLight0, Sha
 }
 }   // namespace f3m_00b60270
 
-// @f3 0x00b7e740 (community match, verified in this file)
+// @f3 0x00b7e740
 namespace f3m_00b7e740 {
 
 
@@ -6525,7 +6524,7 @@ void __cdecl FUN_00b7e740() {
 }
 }   // namespace f3m_00b7e740
 
-// @f3 0x00b6a8f0 (community match, verified in this file)
+// @f3 0x00b6a8f0
 namespace f3m_00b6a8f0 {
 struct Property {
     virtual void unused();
@@ -6725,7 +6724,7 @@ void __cdecl FUN_00b6a8f0() {
 }
 }   // namespace f3m_00b6a8f0
 
-// @f3 0x00b7b590 (community match, verified in this file)
+// @f3 0x00b7b590
 namespace f3m_00b7b590 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -7502,7 +7501,7 @@ void FUN_00b7b590() {
 }
 }   // namespace f3m_00b7b590
 
-// @f3 0x00b65960 (community match, verified in this file)
+// @f3 0x00b65960
 namespace f3m_00b65960 {
 template<class T> class PoolPtr;
 struct SetupPass;
@@ -8598,7 +8597,7 @@ void FUN_00b65960()
 }
 }   // namespace f3m_00b65960
 
-// @f3 0x00b6dcc0 (community match, verified in this file)
+// @f3 0x00b6dcc0
 namespace f3m_00b6dcc0 {
 struct ShaderConstantMap {
     virtual void Unused();
@@ -10126,7 +10125,7 @@ void __cdecl FUN_00b6dcc0() {
 }
 }   // namespace f3m_00b6dcc0
 
-// @f3 0x00b78590 (community match, verified in this file)
+// @f3 0x00b78590
 namespace f3m_00b78590 {
 struct Resource {
     virtual void unused();
@@ -10899,7 +10898,7 @@ void FUN_00b78590() {
 }
 }   // namespace f3m_00b78590
 
-// @f3 0x00b64220 (community match, verified in this file)
+// @f3 0x00b64220
 namespace f3m_00b64220 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -11352,7 +11351,7 @@ void __cdecl FUN_00b64220() {
 }
 }   // namespace f3m_00b64220
 
-// @f3 0x00b7ae40 (community match, verified in this file)
+// @f3 0x00b7ae40
 namespace f3m_00b7ae40 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -11621,7 +11620,7 @@ void GraphicsSetup::FUN_00b7ae40()
 }
 }   // namespace f3m_00b7ae40
 
-// @f3 0x00b69860 (community match, verified in this file)
+// @f3 0x00b69860
 namespace f3m_00b69860 {
 struct GraphicsResource
 {
@@ -11877,7 +11876,7 @@ void __cdecl FUN_00b69860()
 }
 }   // namespace f3m_00b69860
 
-// @f3 0x00b61a20 (community match, verified in this file)
+// @f3 0x00b61a20
 namespace nativeB61A20 {
 struct RuntimeType {const char* name;const RuntimeType* parent;};
 struct NiColor;
@@ -13036,7 +13035,7 @@ afterLighting:
 }
 }
 
-// @f3 0x00b60040 (community match, verified in this file)
+// @f3 0x00b60040
 namespace f3m_00b60040 {
 namespace f3m_b60040 {
 struct PassSink {

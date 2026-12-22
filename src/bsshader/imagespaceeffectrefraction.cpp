@@ -18,7 +18,7 @@ void RefractionImageSpaceEffect::Setup(ImageSpaceManager* manager, ImageSpaceEff
     SetEffectAt(0, manager->pEffectList.m_pBase[41], shaderParam, 0);
 }
 
-// @f3 0x00b5b5a0 (community match, verified in this file)
+// @f3 0x00b5b5a0
 // pdb: ImageSpaceEffectRefraction::GetNormalsTexture | ImageSpaceEffectRefraction.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: abCreate
 BSRenderedTexture* RefractionImageSpaceEffect::GetRefractionTexture(bool create)

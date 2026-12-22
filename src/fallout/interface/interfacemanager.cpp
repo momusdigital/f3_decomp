@@ -160,17 +160,15 @@ struct S4
     S4* FUN_007123a0(unsigned int);
 };
 // Calls FUN_004ebbc0 with 0xf and a, then calls SetByteAtOffset60 on the returned object.
-// @f3 0x00637810 (community match, verified in this file)
+// @f3 0x00637810
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,unsigned int>::AddHead | HackingMenu.obj | fnv360_0822_debug, call_gap_sim, low
 // pdb params: element
-S4* S4::FUN_007123a0(unsigned int value)              // ORIG entry at 0x00637810, twenty-eight bytes ✓⚠',
-{                                                           //     their unit declares TWO overloads of this ⚗✓',
-    FUN_004019c0(value, 0);                            //     name - mine is the unsigned int one at line ✗⚠',
-                                                           //     112, so the definition must match that one ✓⚠',
-    FUN_00617750();                                    // ORIG: mov esi,ecx happens BEFORE the first call ⚠✓',
-                                                           //     - this is parked in ESI because both calls ✓✗✓',
-    return this;                                       //     clobber it - then ecx is restored for the ⚠✓',
-}                                                            //     second thiscall and ESI becomes the result ✓⚠'
+S4* S4::FUN_007123a0(unsigned int value)
+{
+    FUN_004019c0(value, 0);
+    FUN_00617750();
+    return this;
+}
 
 
 struct BSRenderedTexture;

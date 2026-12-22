@@ -1,10 +1,9 @@
 #include <windows.h>
-// src/f3staging/f3blk_00a40000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a40000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x00a411b0 (community match, verified in this file)
+// @f3 0x00a411b0
 namespace f3m_00a411b0 {
 // hk4dGskCalcPointVelocity (Havok 5.5.0, hkpContinuousGsk.cpp): a file-local function, so /O2 gives it
 // a register calling convention chosen from this file. Layouts follow the Havok 5.5 headers (FPU build).
@@ -134,7 +133,7 @@ float hk4dGskCallerStandIn(const hkMotionState* msA, const hkMotionState* msB, c
 } // namespace f3h_00a411b0
 }   // namespace f3m_00a411b0
 
-// @f3 0x00a5b150 (community match, verified in this file)
+// @f3 0x00a5b150
 #include <math.h>
 extern unsigned long DAT_010f3170;
 extern float DAT_00f7ad9c;

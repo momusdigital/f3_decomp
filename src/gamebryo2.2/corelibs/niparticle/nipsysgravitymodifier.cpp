@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsysgravitymodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysgravitymodifier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nipsysgravitymodifier.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysgravitymodifier.cpp)
 
 struct NiMemObject
 {
@@ -884,7 +883,7 @@ struct EffectC22
 };
 
 // Moves each active particle in the emitter by applying force, decay, and turbulence based on the effect's movement type and elapsed time.
-// @f3 0x00ac25f0 (community match, verified in this file)
+// @f3 0x00ac25f0
 #include <intrin.h>
 struct DirectVectorC22
 {

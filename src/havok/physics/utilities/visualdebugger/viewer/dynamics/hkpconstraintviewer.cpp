@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpconstraintviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpconstraintviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpconstraintviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpconstraintviewer.cpp)
 
 struct hkDisplayGeometry
 {
@@ -716,7 +715,7 @@ struct ConstraintViewer : public ViewerBase, public ConstraintListener
 };
 
 // Iterates active and inactive simulation islands, calling FUN_00d69260 for each entity's constraint masters, with timing entries.
-// @f3 0x009f60d0 (community match, verified in this file)
+// @f3 0x009f60d0
 extern unsigned long DAT_0116913c;
 
 struct F3EntityView

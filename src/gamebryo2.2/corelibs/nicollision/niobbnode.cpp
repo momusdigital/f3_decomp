@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nicollision/niobbnode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niobbnode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nicollision/niobbnode.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niobbnode.cpp)
 
 struct NiOBBNode
 {
@@ -769,7 +768,7 @@ struct RayTree
 };
 
 // Checks bounds, then tests this node or recursively tests its children, returning a positive result or 0.
-// @f3 0x0081caa0 (community match, verified in this file)
+// @f3 0x0081caa0
 static __forceinline Depth dec_depth(Depth& d)
 {
     int v = d.value - 1;
@@ -863,7 +862,7 @@ struct RayNodeW7_Derived : RayNodeW7
                       int* dstIndices);
 };
 
-// @f3 0x0081bb70 (community match, verified in this file)
+// @f3 0x0081bb70
 // pdb: NiOBBNode::DivideTriangles | NiOBBNode.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pCentroid, i0, i1, pISplit, j0, j1, pOSplit
 void RayNodeW7_Derived::FUN_00eb8dc0(const V3* vertices, int first, int last, const int* srcIndices, int* outLeft,

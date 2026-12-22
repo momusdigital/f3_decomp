@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x007e3780 (community match, verified in this file)
+// @f3 0x007e3780
 #include <math.h>
 namespace native2108 {
 struct P3Update { float x, y, z; P3Update() {} P3Update Difference(const P3Update& rhs) const { P3Update d; d.x=x-rhs.x; d.y=y-rhs.y; d.z=z-rhs.z; return d; } };

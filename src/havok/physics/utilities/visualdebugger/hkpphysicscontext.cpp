@@ -1,10 +1,9 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/hkpphysicscontext.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/hkpphysicscontext.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/hkpphysicscontext.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/hkpphysicscontext.cpp)
 
 void __cdecl FUN_00d6ad40();
 
-// @f3 0x009542b0 (community match, verified in this file)
+// @f3 0x009542b0
 void __cdecl FUN_00d6ad40();
 void __cdecl FUN_009f7490();
 void __cdecl FUN_009f6a60();
@@ -379,7 +378,7 @@ class CD1FB0World : public CD1FB0Primary, public CD1FB0Secondary
     virtual void hkpPhysicsContext_constraintAddedCallback(CD1FB0Stats* stats);
 };
 
-// @f3 0x00954370 (community match, verified in this file)
+// @f3 0x00954370
 struct ConstraintCollectorSlot4
 {
     virtual void vfunc00();
@@ -672,7 +671,7 @@ struct CD2210World
 };
 
 // Finds the listener in the array and removes it if present.
-// @f3 0x00954670 (community match, verified in this file)
+// @f3 0x00954670
 struct ListenerWorldView
 {
     int unk00;
@@ -811,7 +810,7 @@ class CD2260World : public CD2260Primary, public CD2260Interface
 };
 
 // If object is in the array, removes this as its owner, notifies listeners via objectRemovedCallback, calls removeInternal and removes it from the array.
-// @f3 0x00954710 (community match, verified in this file)
+// @f3 0x00954710
 class WorldView954 : public CD2260Primary, public CD2260Interface
 {
   public:
@@ -936,7 +935,7 @@ struct CD22Object
 extern AllocatorState* __cdecl FUN_00c85750();
 extern void __cdecl ResizeAudioStream(void* allocator, void* array, int elementSize);
 
-// @f3 0x00954410 (community match, verified in this file)
+// @f3 0x00954410
 struct RefTable
 {
     virtual ~RefTable();
@@ -1089,7 +1088,7 @@ struct FUN_00cd2530_cls
 };
 
 // If value is not already in m_items, appends it, notifies each sink via vfunc04 and calls RegisterWithRegistry.
-// @f3 0x00954790 (community match, verified in this file)
+// @f3 0x00954790
 struct RCls
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
@@ -1327,7 +1326,7 @@ struct FUN_00cd25d0 : hkReferencedObject,
 };
 
 // Constructs the object; the base classes and member arrays are initialized by their own constructors.
-// @f3 0x00954890 (community match, verified in this file)
+// @f3 0x00954890
 // pdb: hkpPhysicsContext::hkpPhysicsContext | hkpPhysicsContext.obj | fnv360_0822_debug, objrun_open, low
 FUN_00cd25d0::FUN_00cd25d0() : m_84(m_84)
 {}

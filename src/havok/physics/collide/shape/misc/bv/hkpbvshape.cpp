@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/misc/bv/hkpbvshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/misc/bv/hkpbvshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/misc/bv/hkpbvshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/misc/bv/hkpbvshape.cpp)
 
 #include "havok/hkpBvShape.h"
 
@@ -203,7 +202,7 @@ struct FUN_00c9da80_cls
     void FUN_00c9da80(const void* pkInput, const hkpCdBody_c9da80& kParent, void* pkCollector) const;
 };
 // Builds a temporary hkpCdBody wrapping m_pChildShape with kParent as parent and forwards the ray cast to the child shape's castRayWithCollector.
-// @f3 0x00916070 (community match, verified in this file)
+// @f3 0x00916070
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
@@ -297,7 +296,7 @@ struct BvShapeReleaseView : hkpBvShape
 };
 
 // Releases the held shape reference and the contained shape (if non-null), rewriting the object's two vtable pointers to fixed addresses around the calls.
-// @f3 0x00979e90 (community match, verified in this file)
+// @f3 0x00979e90
 struct FUN_009316f0_cls
 {
     void FUN_009316f0();

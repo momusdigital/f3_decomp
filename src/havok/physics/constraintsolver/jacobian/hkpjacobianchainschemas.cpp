@@ -1,5 +1,4 @@
-// src/havok/physics/constraintsolver/jacobian/hkpjacobianchainschemas.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/jacobian/hkpjacobianchainschemas.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/constraintsolver/jacobian/hkpjacobianchainschemas.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/jacobian/hkpjacobianchainschemas.cpp)
 
 // @fnv 0x00dd13e0
 // pdb: hkJacobianPoweredChainSchema_getAngularJacobians | hkpJacobianChainSchemas.obj | fnv360_0822_retail, objrun_prop, medium

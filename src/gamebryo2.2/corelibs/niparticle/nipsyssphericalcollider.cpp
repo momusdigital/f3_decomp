@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsyssphericalcollider.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsyssphericalcollider.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nipsyssphericalcollider.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsyssphericalcollider.cpp)
 
 extern "C" const void* g_012026a0;
 
@@ -562,7 +561,7 @@ struct ColliderInfo
     void AppendProperties(StrArr*);
     void FUN_00c282d0(StrArr* strings);
 };
-// @f3 0x00ac8790 (community match, verified in this file)
+// @f3 0x00ac8790
 // pdb: NiPSysSphericalCollider::GetViewerStrings | NiPSysSphericalCollider.obj | fnv360_0822_retail, ustr_rel, medium
 // pdb params: pkStrings
 void ColliderInfo::FUN_00c282d0(StrArr* strings)
@@ -704,7 +703,7 @@ struct SphereCollision
     SphereCollision* TestSphereCollision(float, float&, CollisionParticles*, unsigned short);
 };
 // Tests if a particle at the given index hits this sphere, updating earliest and hitPoint if so, then delegates to FUN_00c32450.
-// @f3 0x00ac7fb0 (community match, verified in this file)
+// @f3 0x00ac7fb0
 extern float FUN_00e8d74c;
 struct SphereCollisionCorrect : SphereCollision { SphereCollision* FUN_00ad1cb0(float, float&, CollisionParticles*, unsigned short); };
 // pdb: NiPSysSphericalCollider::Resolve | NiPSysSphericalCollider.obj | fnv360_0721_beta, objrun, medium

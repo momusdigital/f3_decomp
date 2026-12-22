@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/visualize/hkserverprocesshandler.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkserverprocesshandler.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/hkserverprocesshandler.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkserverprocesshandler.cpp)
 
 extern int DAT_010d1508;
 void __cdecl Deallocate(void*);
@@ -269,7 +268,7 @@ struct hkObjD60D
 };
 
 // Iterates the registry entry array and calls the visitor's v04 with each entry's name pointer and index, then returns 0.
-// @f3 0x009eeee0 (community match, verified in this file)
+// @f3 0x009eeee0
 extern int DAT_0116c490;
 
 struct hkEntry20D
@@ -658,7 +657,7 @@ class OwnerD60E : public OwnerBaseD60E, public ListenerD60E
 };
 
 // Creates an EntryD60E for aiSoundId via DAT_01269cd0, configures it with owner state, adds it to m_kEntries, and processes it through m_kEntryList.
-// @f3 0x009eee40 (community match, verified in this file)
+// @f3 0x009eee40
 struct StubCalleeD60E
 {
     int FUN_009eed60(int aiSoundId);
@@ -749,7 +748,7 @@ struct Part_d60e
 };
 
 // Looks up an item by key in the owner, removes it from m_items, notifies m_kListeners, and deletes the item.
-// @f3 0x009eeda0 (community match, verified in this file)
+// @f3 0x009eeda0
 struct Item_d60eF3
 {
     virtual void deleteThis(int);

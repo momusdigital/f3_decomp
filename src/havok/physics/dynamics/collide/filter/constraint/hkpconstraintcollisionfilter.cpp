@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/collide/filter/constraint/hkpconstraintcollisionfilter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/filter/constraint/hkpconstraintcollisionfilter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/collide/filter/constraint/hkpconstraintcollisionfilter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/filter/constraint/hkpconstraintcollisionfilter.cpp)
 
 struct Owner
 {
@@ -23,7 +22,7 @@ struct Owner
     void FUN_00d87c20(int value, bool mode);
 };
 // Calls v2(value) on the VtableObject at this+0x40 when mode is true, otherwise calls v1(value).
-// @f3 0x005512f0 (community match, verified in this file)
+// @f3 0x005512f0
 // pdb: TESFaction::SetFlag | TESFaction.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiFlag, abVal
 void Owner::FUN_00d87c20(int value, bool mode)

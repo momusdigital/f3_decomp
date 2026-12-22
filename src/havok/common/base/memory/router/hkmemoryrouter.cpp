@@ -1,9 +1,8 @@
 #include "f3_common.h"
-// src/havok/common/base/memory/router/hkmemoryrouter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/router/hkmemoryrouter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/memory/router/hkmemoryrouter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/router/hkmemoryrouter.cpp)
 
 // If p is non-null, clears the field at p-0x10 and calls heap->Free on the block at p minus the offset stored at p-8, with size from p-0xc plus 0x10.
-// @f3 0x008f7010 (community match, verified in this file)
+// @f3 0x008f7010
 namespace f3m_008f7010 {
 struct HeapBlockHeader
 {
@@ -38,7 +37,7 @@ void F3MemHeap::FUN_008f7010(char* data)
 
 
 // If data is non-null, clears the block header's first field and dispatches the header with its size plus 0x10 to owner->unk08.
-// @f3 0x008f6f90 (community match, verified in this file)
+// @f3 0x008f6f90
 namespace f3m_008f6f90 {
 struct HeapBlockHeader
 {

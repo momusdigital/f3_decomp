@@ -3,7 +3,7 @@
 #include "nitexturingproperty_decls.h"
 
 // Loads the texturing property from a stream: apply mode, map array, optional shader maps, then calls UpdateMultiTexture.
-// @f3 0x00834fc0 (community match, verified in this file)
+// @f3 0x00834fc0
 // Same body as the historical exact draft. The only difference is that the
 // bump-map helper is a function-local class, so this source adds no name to
 // the enclosing namespace of the project's unit file.
@@ -816,7 +816,7 @@ struct FUN_00a6abb0 : PropertyBase
     FUN_00a6abb0(void* pkPrefs, NiFixedString& kName, void* pkOther);
 };
 
-// @f3 0x008342e0 (community match, verified in this file)
+// @f3 0x008342e0
 NiTexture* FUN_0082f6d0(void*,const char*,void*);
 struct CtorMapArray : TexMapArrayBase {
     void FUN_005b3880(unsigned i, NiTexturingProperty::Map* const& value)
@@ -1507,7 +1507,7 @@ bool A9E60Desc::IsEquivalent(const A9E60Desc& kOther) const
 
 extern int DAT_0109c514;
 // Sets the vtable, deletes the texture array elements and the second array, frees the base array and runs the NiProperty destructor.
-// @f3 0x00833be0 (community match, verified in this file)
+// @f3 0x00833be0
 // pdb: NiTexturingProperty::~NiTexturingProperty | NiTexturingProperty.obj | fnv360_0822_retail, caller_sim, low
 void __fastcall NiTexturingPropertyDestructor(NiTexturingProperty* pThis)
 {
@@ -1767,7 +1767,7 @@ struct ShaderMapEx : NiTexturingProperty::ShaderMap
 };
 
 // Appends the property name, apply mode, and per-map details (texture, clamp/filter mode, coord index) for each texture and shader map to strings.
-// @f3 0x00835e10 (community match, verified in this file)
+// @f3 0x00835e10
 extern const char str_00e21ee4[];
 extern const char str_00e21ecc[];
 extern const char str_00e21eb4[];

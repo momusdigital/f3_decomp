@@ -1,9 +1,8 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/machine/hkpagentmachineutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/hkpagentmachineutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/machine/hkpagentmachineutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/hkpagentmachineutil.cpp)
 
 // If the field at offset 0x50 is set, calls IncrementCounter, FUN_00d01d20 and FUN_00c91190 on self, then forwards a and c to the object at offset 8.
-// @f3 0x006f8ab0 (community match, verified in this file)
+// @f3 0x006f8ab0
 namespace f3m_006f8ab0 {
 
 // Polymorphic object stored at this->+0x60. The target calls the virtual
@@ -357,7 +356,7 @@ struct S_00d97360_Track
 };
 
 // Adds the track's sector array to the collector and, for each sector entry of certain types, adds its object as "ContactMgr".
-// @f3 0x00a26e70 (community match, verified in this file)
+// @f3 0x00a26e70
 namespace N_a26e70 {
 struct StatsCollector
 {
@@ -1972,7 +1971,7 @@ struct Ent
 };
 unsigned int __cdecl FUN_00d06f80(void* p, unsigned int n);
 // Logs sector pointer array and iterates sectors dispatching entry operations to registered functions via the logger.
-// @f3 0x00a26d90 (community match, verified in this file)
+// @f3 0x00a26d90
 struct LoggerVt
 {
     virtual void v0();

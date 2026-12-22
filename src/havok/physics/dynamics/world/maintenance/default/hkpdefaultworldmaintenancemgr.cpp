@@ -1,7 +1,6 @@
 #include "f3_common.h"
 #include "havok/hkMonitorStream.h"
-// src/havok/physics/dynamics/world/maintenance/default/hkpdefaultworldmaintenancemgr.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/maintenance/default/hkpdefaultworldmaintenancemgr.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/maintenance/default/hkpdefaultworldmaintenancemgr.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/maintenance/default/hkpdefaultworldmaintenancemgr.cpp)
 
 struct S_00d0b250_RefObj
 {
@@ -406,7 +405,7 @@ struct TimeRebaser
     void hkpDefaultWorldMaintenanceMgr_resetWorldTime(hkpWorld* world, hkStepInfo& stepInfo);
 };
 
-// @f3 0x0098ba90 (community match, verified in this file)
+// @f3 0x0098ba90
 struct F3World
 {
     int unk00;

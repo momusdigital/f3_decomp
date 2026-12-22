@@ -1,7 +1,5 @@
 #include "f3_common.h"
-// src/fallout_shared/tesobjectrefr_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/fallout_shared/tesobjectrefr.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout_shared/tesobjectrefr_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "tesobjectrefr_decls.h"
 
@@ -250,7 +248,7 @@ struct Obj_00c9f830
     void FUN_00c9f830(Arg_00c9f830* value);
 };
 
-// @f3 0x0090e280 (community match, verified in this file)
+// @f3 0x0090e280
 struct FUN_008f9940_Stand {
     void FUN_008f9940(Arg_00c9f830* value);
 };
@@ -319,7 +317,7 @@ class S00cb3250_Object
     unsigned int m_kOwner;
 };
 
-// @f3 0x00925880 (community match, verified in this file)
+// @f3 0x00925880
 // pdb: bhkRigidBodyT::SetRotation | bhkRigidBodyT.obj | fnv360_0822_retail, objrun + skyrim(objrun_open), high
 void S00cb3250_Object::bhkRigidBodyT_SetRotation(int iArg)
 {

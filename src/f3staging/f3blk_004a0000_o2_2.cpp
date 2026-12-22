@@ -1,12 +1,11 @@
 #include <string.h>
 #include <new>
-// src/f3staging/f3blk_004a0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_004a0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x004a5d30 (community match, verified in this file)
+// @f3 0x004a5d30
 #include <string.h>
 namespace f3m_004a5d30 {
 
@@ -55,7 +54,7 @@ bool BGSPlaceableWater::FUN_004a5d30(TESForm* other)
 }
 }   // namespace f3m_004a5d30
 
-// @f3 0x004bfd80 (community match, verified in this file)
+// @f3 0x004bfd80
 namespace f3m_004bfd80 {
 
 
@@ -177,7 +176,7 @@ void BGSEncounterZone_CreateNoZone() {
 
 }   // namespace f3m_004bfd80
 
-// @f3 0x004a8c80 (community match, verified in this file)
+// @f3 0x004a8c80
 extern float DAT_01076230;
 extern float DAT_01076270;
 extern float DAT_01076284;
@@ -204,7 +203,7 @@ float __fastcall BGSTerminal_GetMinSkillRequiredToHack(void* a, void* b, int c)
 }
 }   // namespace f3m_004a8c80
 
-// @f3 0x004ae610 (community match, verified in this file)
+// @f3 0x004ae610
 #include <stdlib.h>
 #include <string.h>
 namespace f3m_004ae610 {
@@ -525,7 +524,7 @@ bool Form::FUN_004ae610(File* file) {
 }
 }   // namespace f3m_004ae610
 
-// @f3 0x004bb210 (community match, verified in this file)
+// @f3 0x004bb210
 #include <malloc.h>
 #include <string.h>
 #include <stdlib.h>
@@ -568,7 +567,7 @@ bool Tree::FUN_004bb210(File*file){
 
 }   // namespace f3m_004bb210
 
-// @f3 0x004bd470 (community match, verified in this file)
+// @f3 0x004bd470
 #include <string.h>
 #include <malloc.h>
 #include <stdlib.h>

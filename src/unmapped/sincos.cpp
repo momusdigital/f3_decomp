@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern double DAT_0101ff40;
 extern double DAT_0104ed58;
@@ -154,7 +153,7 @@ struct BhkCharListener
 };
 
 // Copies the input vector, computes cosine and sine-based values, and assigns constants and zeroes to fields.
-// @f3 0x008daef0 (community match, verified in this file)
+// @f3 0x008daef0
 // pdb: hkpCharacterContext::hkpCharacterContext | hkpCharacterContext.obj | fnv360_0721_beta, call_seq, low
 // pdb params: Manager, initialState
 BhkCharListener* BhkCharListener::Init(const void* pPos, float fAngleDifference, float fRadius)

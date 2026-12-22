@@ -1,11 +1,10 @@
 #include <math.h>
-// src/f3staging/f3blk_00a40000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a40000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a56820 (community match, verified in this file)
+// @f3 0x00a56820
 namespace f3m_00a56820 {
 struct Vector4
 {
@@ -62,7 +61,7 @@ void TranslatedShape::FUN_00a56820(const RayInput& input,const CollisionBody& bo
 }
 }   // namespace f3m_00a56820
 
-// @f3 0x00a56d10 (community match, verified in this file)
+// @f3 0x00a56d10
 extern "C" unsigned long DAT_0126835c;
 namespace f3m_00a56d10 {
 
@@ -185,7 +184,7 @@ void* ConvexTranslateDD60::hkpConvexTranslateShape_castRayImpl(void* pHit, const
 }
 }   // namespace f3m_00a56d10
 
-// @f3 0x00a50cd0 (community match, verified in this file)
+// @f3 0x00a50cd0
 namespace f3m_00a50cd0 {
 struct S_00cd55a0;
 void FUN_00cd55a0(S_00cd55a0* p);
@@ -506,7 +505,7 @@ void native_entry_a50cd0()
 }
 }   // namespace f3m_00a50cd0
 
-// @f3 0x00a4dfa0 (community match, verified in this file)
+// @f3 0x00a4dfa0
 #include <intrin.h>
 extern void* DAT_00e81ac0;
 namespace f3m_00a4dfa0 {
@@ -615,7 +614,7 @@ FUN_00a4dfa0::FUN_00a4dfa0()
 }
 }   // namespace f3m_00a4dfa0
 
-// @f3 0x00a4c9c0 (community match, verified in this file)
+// @f3 0x00a4c9c0
 #include <intrin.h>
 extern unsigned long DAT_010f3170;
 extern char DAT_00e86a0c;
@@ -678,7 +677,7 @@ Holder::~Holder() throw()
 }
 }   // namespace f3m_00a4c9c0
 
-// @f3 0x00a52bd0 (community match, verified in this file)
+// @f3 0x00a52bd0
 #include <math.h>
 namespace f3m_00a52bd0 {
 
@@ -996,7 +995,7 @@ void MoppObbVirtualMachine::FUN_00a52bd0(const MoppCode* code, const MoppTransfo
 }
 }   // namespace f3m_00a52bd0
 
-// @f3 0x00a5f950 (community match, verified in this file)
+// @f3 0x00a5f950
 namespace f3m_00a5f950 {
 namespace f3m_00a5f950 {
 struct __declspec(align(16)) Vec4 { float x, y, z, w; Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
@@ -1073,7 +1072,7 @@ void __cdecl FUN_00a5f950(const f3m_00a5f950::Options* opts, const f3m_00a5f950:
 }
 }   // namespace f3m_00a5f950
 
-// @f3 0x00a55b40 (community match, verified in this file)
+// @f3 0x00a55b40
 #include <math.h>
 namespace f3m_00a55b40 {
 namespace f3m_00a55b40 {
@@ -1103,7 +1102,7 @@ void __cdecl FUN_00a55b40(const f3m_00a55b40::Vec4* a, const f3m_00a55b40::Vec4*
 }
 }   // namespace f3m_00a55b40
 
-// @f3 0x00a59a70 (community match, verified in this file)
+// @f3 0x00a59a70
 #include <math.h>
 extern const float DAT_00e7c758;
 extern const double DAT_00db5748;
@@ -1153,7 +1152,7 @@ void __cdecl FUN_00a59a70(const Vector42* direction,const Vector42* a,const Vect
 }
 }   // namespace f3m_00a59a70
 
-// @f3 0x00a41080 (community match, verified in this file)
+// @f3 0x00a41080
 #include <math.h>
 namespace f3m_00a41080 {
 
@@ -1261,7 +1260,7 @@ void Sa41080_caller()
 }
 }   // namespace f3m_00a41080
 
-// @f3 0x00a542a0 (community match, verified in this file)
+// @f3 0x00a542a0
 extern const double DAT_00dfc230;
 namespace f3m_00a542a0 {
 struct VecA542 {
@@ -1313,7 +1312,7 @@ void CastA542::FUN_00a542a0(bool* output,void* user,BodyA542* object,const Bound
 }
 }   // namespace f3m_00a542a0
 
-// @f3 0x00a46dc0 (community match, verified in this file)
+// @f3 0x00a46dc0
 namespace f3m_00a46dc0 {
 namespace S00a46dc0_ns
 {
@@ -1447,7 +1446,7 @@ compare:
 }
 }   // namespace f3m_00a46dc0
 
-// @f3 0x00a58ce0 (community match, verified in this file)
+// @f3 0x00a58ce0
 namespace f3m_00a58ce0 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 namespace f3m_00a58ce0 {
@@ -1523,7 +1522,7 @@ void __cdecl FUN_00a58ce0(f3m_00a58ce0::Vec4Array* pts, f3m_00a58ce0::Vec4* exte
 }
 }   // namespace f3m_00a58ce0
 
-// @f3 0x00a51e40 (community match, verified in this file)
+// @f3 0x00a51e40
 namespace f3m_00a51e40 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 struct __declspec(align(16)) V51
@@ -1642,7 +1641,7 @@ void caller51()
 }
 }   // namespace f3m_00a51e40
 
-// @f3 0x00a507b0 (community match, verified in this file)
+// @f3 0x00a507b0
 namespace f3m_00a507b0 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 namespace motor_a507b0 {
@@ -1752,7 +1751,7 @@ void FUN_00a507b0(const motor_a507b0::Vector& v,const motor_a507b0::Vector& p,
 }
 }   // namespace f3m_00a507b0
 
-// @f3 0x00a4e900 (community match, verified in this file)
+// @f3 0x00a4e900
 namespace f3m_00a4e900 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 namespace A4e900 {
@@ -1845,14 +1844,14 @@ void __cdecl FUN_00a4e900(const A4e900::Input& input,const A4e900::Pair& pair,A4
 }
 }   // namespace f3m_00a4e900
 
-// @f3 0x00a41f60 (community match, verified in this file)
+// @f3 0x00a41f60
 namespace f3m_00a41f60 {
 // Havok, x87 build of the math library: closest point of a GSK query between two convex shapes.
 // The transform of B relative to A is built, the GSK solver gives the separating normal in A space (distance in w),
 // the normal is rotated into world space, and the closest point is chosen from the solver's simplex and brought into
 // B space. Stand-in types; unknown fields are named by offset.
 // The function is static (file-local) in the original: under /O2 it receives wTb, wTa and normalOut in eax, esi and
-// edi, so it is written as a static noinline function with one ordinary caller that makes the compiler emit it.
+// edi, so it is written as a static function with one ordinary caller that makes the compiler emit it.
 
 namespace xqa41f60 {
 
@@ -2048,7 +2047,7 @@ void caller_of_FUN_00a41f60()
 }
 }   // namespace f3m_00a41f60
 
-// @f3 0x00a58460 (community match, verified in this file)
+// @f3 0x00a58460
 #include <math.h>
 namespace f3m_00a58460 {
 namespace f3m_00a58460 {
@@ -2201,7 +2200,7 @@ Real __cdecl FUN_00a58460(const Config* config, const Vec4& a, const Vec4& norma
 }
 }   // namespace f3m_00a58460
 
-// @f3 0x00a58180 (community match, verified in this file)
+// @f3 0x00a58180
 #include <math.h>
 #include <float.h>
 namespace f3m_00a58180 {
@@ -2291,7 +2290,7 @@ void __cdecl FUN_00a58180(const Vector& a, const Vector& b, Vector& out)
 }
 }   // namespace f3m_00a58180
 
-// @f3 0x00a4ebf0 (community match, verified in this file)
+// @f3 0x00a4ebf0
 namespace f3m_00a4ebf0 {
 namespace qa4ebf0 {
 
@@ -2486,7 +2485,7 @@ void FUN_00a4ebf0(const LinearBilateralInfo& in, const ConstraintQueryIn& info, 
 }
 }   // namespace f3m_00a4ebf0
 
-// @f3 0x00a413c0 (community match, verified in this file)
+// @f3 0x00a413c0
 extern const double DAT_00dc8080;
 namespace f3m_00a413c0 {
 // Havok 5.5 hk4dGskCalcPointVelocityAssumingAngularVelError (hkpContinuousGsk.cpp, static). Layouts from the Havok 5.5 headers.
@@ -2582,7 +2581,7 @@ public:
 };
 
 // Static in the original: under /O2 it receives separatingNormal, deltaAngles, separatingPoint and msB in edx, ecx,
-// edi and esi, so it is written as a static noinline function with one ordinary caller that makes the compiler emit it.
+// edi and esi, so it is written as a static function with one ordinary caller that makes the compiler emit it.
 // pdb: hk4dGskCalcPointVelocityAssumingAngularVelError | hkpContinuousGsk.obj | fnv360_0822_debug, objrun_prop, low
 static hkReal FUN_00a413c0(const hkMotionState* msA, const hkMotionState* msB,
                            const hkVector4& separatingPoint, const hkVector4& separatingNormal,
@@ -2632,7 +2631,7 @@ float hk4dGskCallerStandIn(const hkMotionState* msA, const hkMotionState* msB, c
 } // namespace f3h_00a413c0
 }   // namespace f3m_00a413c0
 
-// @f3 0x00a41610 (community match, verified in this file)
+// @f3 0x00a41610
 namespace f3m_00a41610 {
 // Havok, x87 build of the math library: set up the working frames of a two-body query at an interpolated time.
 // Both bodies' transforms are interpolated, the transform of B relative to A is built, and the query's points and
@@ -2782,7 +2781,7 @@ void FUN_00a41610(QueryInput* a, float f, QueryFrames* out)
 }
 }   // namespace f3m_00a41610
 
-// @f3 0x00a4e410 (community match, verified in this file)
+// @f3 0x00a4e410
 namespace f3m_00a4e410 {
 namespace f3m_00a4e410 {
 
@@ -2904,7 +2903,7 @@ void __cdecl FUN_00a4e410(const Input* input, const Context* context, Output** c
 }
 }   // namespace f3m_00a4e410
 
-// @f3 0x00a4ef60 (community match, verified in this file)
+// @f3 0x00a4ef60
 namespace f3m_00a4ef60 {
 // Same as v1 with the query-in layout corrected so bodyA/bodyB sit at 0x30/0x34.
 __declspec(align(16)) struct Vec4 {
@@ -3098,7 +3097,7 @@ void caller_of_a4ef60()
 }
 }   // namespace f3m_00a4ef60
 
-// @f3 0x00a4f510 (community match, verified in this file)
+// @f3 0x00a4f510
 namespace f3m_00a4f510 {
 
 __declspec(align(16)) struct Vec4_a4f510
@@ -3355,7 +3354,7 @@ void __cdecl hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema(
 }
 }   // namespace f3m_00a4f510
 
-// @f3 0x00a55c80 (community match, verified in this file)
+// @f3 0x00a55c80
 #include <math.h>
 namespace f3m_00a55c80 {
 
@@ -3415,7 +3414,7 @@ float __cdecl FUN_00a55c80(QVec4a55* p, float* outA, float* outB)
 }
 }   // namespace f3m_00a55c80
 
-// @f3 0x00a56240 (community match, verified in this file)
+// @f3 0x00a56240
 namespace f3m_00a56240 {
 class BoolResult
 {
@@ -3549,7 +3548,7 @@ BoolResult __cdecl FUN_00a56240(
 }
 }   // namespace f3m_00a56240
 
-// @f3 0x00a56c10 (community match, verified in this file)
+// @f3 0x00a56c10
 namespace f3m_00a56c10 {
 // FUN_00a56c10 (0x00a56c10, 249 bytes), Havok-style shape AABB helper.
 //
@@ -3639,7 +3638,7 @@ void Obj::FUN_00a56c10(const Rotation& rotation, float margin, Aabb& out)
 }
 }   // namespace f3m_00a56c10
 
-// @f3 0x00a56e20 (community match, verified in this file)
+// @f3 0x00a56e20
 namespace f3m_00a56e20 {
 namespace f3m_00a56e20 {
 struct hkBool
@@ -3697,7 +3696,7 @@ void __cdecl FUN_00a56e20(hkVector4* arr, int lo, int hi, CompareFn cmp)
 }
 }   // namespace f3m_00a56e20
 
-// @f3 0x00a57050 (community match, verified in this file)
+// @f3 0x00a57050
 namespace f3m_00a57050 {
 
 // Havok's plane-equation utility, built without SIMD: three plane equations (normal, distance) are intersected by
@@ -3798,7 +3797,7 @@ int __cdecl FUN_00a57050(const n00a57050::hkArray& planes, int i, int j, int k, 
 }
 }   // namespace f3m_00a57050
 
-// @f3 0x00a57690 (community match, verified in this file)
+// @f3 0x00a57690
 extern unsigned long DAT_010f3170;
 namespace f3m_00a57690 {
 struct __declspec(align(16)) Vec4_00a57690
@@ -3925,7 +3924,7 @@ void __cdecl FUN_00a57690(Edge_00a57690* edge, PlaneArr_00a57690* vertices, Edge
 }
 }   // namespace f3m_00a57690
 
-// @f3 0x00a58f00 (community match, verified in this file)
+// @f3 0x00a58f00
 namespace f3m_00a58f00 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 namespace f3m_00a58f00 {
@@ -3983,7 +3982,7 @@ void __cdecl FUN_00a58f00(f3m_00a58f00::Vec4Array* pts, f3m_00a58f00::Vec4* exte
 }
 }   // namespace f3m_00a58f00
 
-// @f3 0x00a59540 (community match, verified in this file)
+// @f3 0x00a59540
 extern const double DAT_00e01a58;
 namespace f3m_00a59540 {
 struct __declspec(align(16)) Vec4_a59540 {
@@ -4049,7 +4048,7 @@ void __cdecl FUN_00a59540(Input_a59540* a,Input_a59540* b,Output_a59540* output,
 }
 }   // namespace f3m_00a59540
 
-// @f3 0x00a59c90 (community match, verified in this file)
+// @f3 0x00a59c90
 extern unsigned long DAT_010f3170;
 extern const char str_00e86c18[];
 namespace f3m_00a59c90 {
@@ -4076,7 +4075,7 @@ void __cdecl FUN_00a59c90(const Array* arr)
 }
 }   // namespace f3m_00a59c90
 
-// @f3 0x00a5d940 (community match, verified in this file)
+// @f3 0x00a5d940
 extern unsigned long DAT_010f3170;
 namespace f3m_00a5d940 {
 struct __declspec(align(16)) QueryVector
@@ -4124,7 +4123,7 @@ void* __cdecl FUN_00a5d940(void* output,const void* inputA,const void* inputB,
 }
 }   // namespace f3m_00a5d940
 
-// @f3 0x00a59780 (community match, verified in this file)
+// @f3 0x00a59780
 namespace f3m_00a59780 {
 typedef float hkReal;
 
@@ -4219,7 +4218,7 @@ void __cdecl FUN_00a59780(hkReal tolerance, hkVector4Array* vertices, int* numVe
 }
 }   // namespace f3m_00a59780
 
-// @f3 0x00a4f7f0 (community match, verified in this file)
+// @f3 0x00a4f7f0
 namespace f3m_00a4f7f0 {
 namespace f3m_00a4f7f0 {
 
@@ -4438,7 +4437,7 @@ void __cdecl FUN_00a4f7f0(const BilateralInfo& info, const hkpConstraintQueryIn&
 }
 }   // namespace f3m_00a4f7f0
 
-// @f3 0x00a59e30 (community match, verified in this file)
+// @f3 0x00a59e30
 #include <math.h>
 namespace f3m_00a59e30 {
 
@@ -4568,7 +4567,7 @@ void FUN_00a59e30(hkVector4* points, Body* body, float angle, hkVector4* dir, un
 }
 }   // namespace f3m_00a59e30
 
-// @f3 0x00a54d90 (community match, verified in this file)
+// @f3 0x00a54d90
 namespace f3m_00a54d90 {
 namespace f3m_00a54d90 {
 
@@ -4676,7 +4675,7 @@ void S00a54d90_Projector::hkpMoppShapeMediator_findExtents(const S00a54d90_Vecto
 }
 }   // namespace f3m_00a54d90
 
-// @f3 0x00a45660 (community match, verified in this file)
+// @f3 0x00a45660
 namespace f3m_00a45660 {
 
 namespace f3m_00a45660 {
@@ -4742,7 +4741,7 @@ void caller_of_a45660()
 }
 }   // namespace f3m_00a45660
 
-// @f3 0x00a4f230 (community match, verified in this file)
+// @f3 0x00a4f230
 namespace f3m_00a4f230 {
 namespace f3m_00a4f230 {
 
@@ -4941,7 +4940,7 @@ void __cdecl FUN_00a4f230(const BilateralInfo& info, const hkpConstraintQueryIn&
 }
 }   // namespace f3m_00a4f230
 
-// @f3 0x00a59030 (community match, verified in this file)
+// @f3 0x00a59030
 #include <math.h>
 namespace f3m_00a59030 {
 namespace geom59030 {
@@ -5049,7 +5048,7 @@ Result __cdecl FUN_00a59030(float tolerance,Hull& a,Hull& b,Hull& edges) {
 }
 }   // namespace f3m_00a59030
 
-// @f3 0x00a4fe70 (community match, verified in this file)
+// @f3 0x00a4fe70
 namespace f3m_00a4fe70 {
 
 
@@ -5283,7 +5282,7 @@ extern "C" void __cdecl FUN_00a4fe70(const hkVector4& posA, const hkVector4& pos
 }
 }   // namespace f3m_00a4fe70
 
-// @f3 0x00a4e670 (community match, verified in this file)
+// @f3 0x00a4e670
 namespace f3m_00a4e670 {
 namespace S00a4e670_ns {
 
@@ -5527,7 +5526,7 @@ void __cdecl FUN_00a4e670(const S00a4e670_In* in, const S00a4e670_Info* info, S0
 }
 }   // namespace f3m_00a4e670
 
-// @f3 0x00a4fb30 (community match, verified in this file)
+// @f3 0x00a4fb30
 namespace f3m_00a4fb30 {
 namespace f3m_00a4fb30 {
 
@@ -5739,7 +5738,7 @@ void __cdecl FUN_00a4fb30(const BilateralInfo& info, const hkpConstraintQueryIn&
 }
 }   // namespace f3m_00a4fb30
 
-// @f3 0x00a40940 (community match, verified in this file)
+// @f3 0x00a40940
 namespace f3m_00a40940 {
 namespace gsk_agent {
 
@@ -6064,7 +6063,7 @@ representative:
 
 }   // namespace f3m_00a40940
 
-// @f3 0x00a53120 (community match, verified in this file)
+// @f3 0x00a53120
 namespace f3m_00a53120 {
 // FUN_00a53120 = Havok 5.5.0 hkpMoppLongRayVirtualMachine::queryRayOnTree (hkpInternal.lib,
 // hkpMoppLongRayVirtualMachine.obj; the stock release object is byte-exact against the game): the recursive MOPP

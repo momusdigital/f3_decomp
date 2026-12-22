@@ -1,9 +1,7 @@
-// src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp)
 struct D3DD50CollectorBase {
     virtual void unk00();
     virtual void unk04();
@@ -212,7 +210,7 @@ public:
     float unk10;
     void hkpSphereTriangleAgent_getClosestPoints(S00d3d6b0_BodyHolderB* a, S00d3d6b0_BodyHolderB* b, S00d3d6b0_Input* input, S00d3d6b0_Sink* sink);
 };
-// @f3 0x009c74a0 (community match, verified in this file)
+// @f3 0x009c74a0
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7f23c[], DAT_00e32798[];
 namespace f3m_009c74a0 {
@@ -501,7 +499,7 @@ struct S_00d3d520_Out { S_00d3d520_V4 point; union { S_00d3d520_V4 normal; struc
 
 int __cdecl FUN_00cd7850(const S_00d3d520_V4* pos, const S_00d3d520_V4* tri, int a4, S_00d3d520_Res* out, char* flag);
 
-// @f3 0x009c7290 (community match, verified in this file)
+// @f3 0x009c7290
 struct S_00d3d520_Tol { int unk00; float distance; };
 
 int __cdecl hkpCollideTriangleUtil_closestPointTriangle(const S_00d3d520_V4* pos, const S_00d3d520_V4* tri, int a4, S_00d3d520_Res* out);

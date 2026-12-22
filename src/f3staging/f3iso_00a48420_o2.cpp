@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a48420 (community match, verified in this file)
+// @f3 0x00a48420
 namespace f3m_00a48420 {
 namespace XmlClassFilter {
 int __cdecl hkString_strCmp(const char* a, const char* b);

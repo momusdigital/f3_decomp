@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00925920 (community match, verified in this file)
+// @f3 0x00925920
 namespace f3m_00925920 {
 struct __declspec(align(16)) Vector4 { float x,y,z,w; };
 struct Transform {

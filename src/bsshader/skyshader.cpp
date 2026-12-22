@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/skyshader.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/skyshader.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/skyshader.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/skyshader.cpp)
 
 extern void* g_011ff8d8;
 
@@ -2275,7 +2274,7 @@ struct Shader
     void FUN_00b89d80(float);
 };
 // Sets up transform and shader uniforms from a RenderArg, then dispatches the geometry to the first and second render passes and signals the end device.
-// @f3 0x00b269a0 (community match, verified in this file)
+// @f3 0x00b269a0
 #include <cstring>
 extern const double DAT_00dcc338;
 extern Bound DAT_0108edc8;

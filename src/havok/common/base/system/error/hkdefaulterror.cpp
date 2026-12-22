@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/system/error/hkdefaulterror.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/error/hkdefaulterror.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/system/error/hkdefaulterror.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/error/hkdefaulterror.cpp)
 
 struct FUN_00626490_Class
 {
@@ -137,7 +136,7 @@ struct S_00d2b3e0
 };
 
 // Formats a message with optional file/line/code/kind, invokes m_callback, and optionally dumps a stack trace via DAT_01269a84.
-// @f3 0x0092f010 (community match, verified in this file)
+// @f3 0x0092f010
 struct D3Str
 {
     int unk00;

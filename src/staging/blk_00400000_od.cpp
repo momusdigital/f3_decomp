@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00400000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00400000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -32,7 +31,7 @@ struct EffectSetting
     void* __thiscall FUN_00405e60(void*);
 };
 
-// @f3 0x00402af0 (community match, verified in this file)
+// @f3 0x00402af0
 // pdb: EffectItem::GetEffectName | EffectItem.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: NiTStringMap<class Setting *>::~NiTStringMap<class Setting *>)
 void* __thiscall EffectSetting::FUN_00405e60(void* a0)
 {
@@ -49,7 +48,7 @@ struct BaseExtraList
     BSExtraData* GetExtraData(unsigned char);
     BSExtraData* FUN_00418200();
 };
-// @f3 0x00401b10 (community match, verified in this file)
+// @f3 0x00401b10
 struct Layout_BSExtraList
 {
     BSExtraData* m_pExtra;

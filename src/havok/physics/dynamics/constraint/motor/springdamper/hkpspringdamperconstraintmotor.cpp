@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/motor/springdamper/hkpspringdamperconstraintmotor.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/motor/springdamper/hkpspringdamperconstraintmotor.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/motor/springdamper/hkpspringdamperconstraintmotor.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/motor/springdamper/hkpspringdamperconstraintmotor.cpp)
 
 #include "havok/hkpSpringDamperConstraintMotor.h"
 
@@ -96,7 +95,7 @@ class S00d862a0_Spring : public S00d862a0_Limited
 };
 
 // Allocates a new S00d862a0_Spring via the Havok heap and initializes it as a copy of the current object.
-// @f3 0x00a097e0 (community match, verified in this file)
+// @f3 0x00a097e0
 #include <windows.h>
 #include <new>
 extern DWORD DAT_010f3170;

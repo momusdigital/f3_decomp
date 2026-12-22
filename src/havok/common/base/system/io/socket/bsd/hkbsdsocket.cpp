@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/system/io/socket/bsd/hkbsdsocket.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/socket/bsd/hkbsdsocket.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/system/io/socket/bsd/hkbsdsocket.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/socket/bsd/hkbsdsocket.cpp)
 
 extern "C" void __stdcall closesocket(int);
 struct FUN_00da2dc0_class
@@ -270,7 +269,7 @@ struct S00da2ff0_Err
 };
 
 // When the flag is clear, calls FUN_00ee6d86 with 0x202, reports failure, and sets the flag.
-// @f3 0x00a28cc0 (community match, verified in this file)
+// @f3 0x00a28cc0
 extern char DAT_0116c258;
 extern S00da2ff0_Err* DAT_010f3364;
 int __stdcall FUN_00c208f8(unsigned short, void*);
@@ -467,7 +466,7 @@ class hkBsdSocketDA30
 };
 
 // Binds the socket to the given port, sets it to listen with backlog 2, and logs the host name and port.
-// @f3 0x00a28d90 (community match, verified in this file)
+// @f3 0x00a28d90
 int __stdcall FUN_00c2090a(unsigned int,const void*,int);
 int __stdcall FUN_00c20904(unsigned int,int);
 int __stdcall FUN_00c208fe(char*,int);

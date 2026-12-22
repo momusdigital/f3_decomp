@@ -1,5 +1,4 @@
-// src/havok/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuintegratejob.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuintegratejob.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuintegratejob.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuintegratejob.cpp)
 
 struct Owner {
     unsigned int field00, field04, field08, field0c;
@@ -705,7 +704,7 @@ struct FinishPacket : DynamicsPacket {
 
 }  // namespace fnv_00d95cf0
 
-// @f3 0x00a240d0 (community match, verified in this file)
+// @f3 0x00a240d0
 // Havok 5.5.0 createBuildJacobianAndSolveJacobianTaskCollection (hkpDynamics, hkpCpuIntegrateJob.cpp) for game 0x00a240d0.
 // The hk* declarations and inline definitions below are the SDK's own, cut to what this function uses; the classes
 // marked "stand-in" keep only the members read here at their offsets.
@@ -1916,7 +1915,7 @@ void hkCpuIntegrateJobCaller( SceneIsland* island, JobHeader* taskHeader, FlagBy
     header->m_solveTasks = outSolveCollection;
 }
 
-// @f3 0x00a23e70 (community match, verified in this file)
+// @f3 0x00a23e70
 namespace f3m_00a23e70 {
 namespace f3m_00a23e70
 {

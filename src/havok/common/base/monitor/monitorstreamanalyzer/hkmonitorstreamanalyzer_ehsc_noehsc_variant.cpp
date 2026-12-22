@@ -1,10 +1,7 @@
-// src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp)
 // Returns the smaller of the two float arguments.
 // @fnv 0x00e0c260
 // Returns the larger of the two float arguments.
@@ -1560,7 +1557,7 @@ static __forceinline void renderTextureColumns(const TextureFrame& info, int fra
     }
 }
 
-// @f3 0x00a8d560 (community match, verified in this file)
+// @f3 0x00a8d560
 struct LocalMap
 {
     int* m_data;

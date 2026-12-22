@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_009e0000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_009e0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x009e1ed0 (community match, verified in this file)
+// @f3 0x009e1ed0
 extern unsigned long DAT_0116913c;
 namespace f3m_009e1ed0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -75,7 +74,7 @@ char* FUN_009e1ed0_cls::FUN_009e1ed0(char* flag, unsigned int arg2, Ctx* ctx)
 }
 }   // namespace f3m_009e1ed0
 
-// @f3 0x009e0430 (community match, verified in this file)
+// @f3 0x009e0430
 namespace f3m_009e0430 {
 namespace n9e0430 {
 void __cdecl FUN_00901f10(void* a, int elemSize);
@@ -138,7 +137,7 @@ int Obj::FUN_009e0430(unsigned char reg, float value)
 }
 }   // namespace f3m_009e0430
 
-// @f3 0x009f85c0 (community match, verified in this file)
+// @f3 0x009f85c0
 extern unsigned char DAT_00e817d9[];
 extern unsigned char DAT_00e817da[];
 namespace f3m_009f85c0 {
@@ -196,7 +195,7 @@ void Caller_009f85c0()
 }
 }   // namespace f3m_009f85c0
 
-// @f3 0x009f9e20 (community match, verified in this file)
+// @f3 0x009f9e20
 namespace f3m_009f9e20 {
 namespace f3m_009f9e20 {
 struct __declspec(align(16)) Vec4 {
@@ -238,7 +237,7 @@ void Caller(Frame* o, Frame* s, Info* i, int p1, int p2) { FUN_009f9e20(i, s, o,
 }
 }   // namespace f3m_009f9e20
 
-// @f3 0x009f0d00 (community match, verified in this file)
+// @f3 0x009f0d00
 namespace S009f0d00_ns {
 
 __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long) throw();
@@ -514,7 +513,7 @@ void S009f0d00_Viewer::FUN_009f0d00(char* entity)
 
 }
 
-// @f3 0x009e5870 (community match, verified in this file)
+// @f3 0x009e5870
 #include <math.h>
 extern float DAT_01062ec4;
 namespace f3m_009e5870 {
@@ -615,7 +614,7 @@ void hkpCylinderShape::FUN_009e5870(const unsigned short* ids, int numIds, hkVec
 }
 }   // namespace f3m_009e5870
 
-// @f3 0x009ed620 (community match, verified in this file)
+// @f3 0x009ed620
 namespace f3m_009ed620 {
 namespace f3m_009ed620 {
 
@@ -717,7 +716,7 @@ void hkpTransformShape::FUN_009ed620(const unsigned short* ids, int numIds, hkVe
 }
 }   // namespace f3m_009ed620
 
-// @f3 0x009e3e00 (community match, verified in this file)
+// @f3 0x009e3e00
 #include <stddef.h>
 extern float DAT_00f7ad9c;
 extern int DAT_00e35ff4;
@@ -1023,7 +1022,7 @@ const EmsShape* ExtendedMeshShape::FUN_009e3e00(unsigned int key, void* buffer) 
 }
 }   // namespace f3m_009e3e00
 
-// @f3 0x009fa0a0 (community match, verified in this file)
+// @f3 0x009fa0a0
 #include <math.h>
 namespace f3m_009fa0a0 {
 // Havok 5.5 bulidJacobianFromTwistLimitAtom (hkpBuildJacobianFromAtoms.cpp, static). Layouts from the Havok 5.5
@@ -1233,7 +1232,7 @@ hkResult hkSolverBuildJacobianTwistStandIn(const hkpTwistLimitConstraintAtom& at
 } // namespace f3h_009fa0a0
 }   // namespace f3m_009fa0a0
 
-// @f3 0x009f6cd0 (community match, verified in this file)
+// @f3 0x009f6cd0
 #include <new>
 extern unsigned long DAT_010f3170;
 extern int DAT_0116983c;
@@ -1577,7 +1576,7 @@ void S009f6cd0_Self::FUN_009f6cd0(S009f6cd0_Param* param)
 }
 }   // namespace f3m_009f6cd0
 
-// @f3 0x009eaf10 (community match, verified in this file)
+// @f3 0x009eaf10
 // 0x009eaf10: getMeanAndCovariance(const hkReal* vertexArray, int numVertices, int striding, hkMatrix3& cov,
 // hkVector4& mu, hkBool perturb) of Havok 5.5.0 (hkpInternal, hkpGeometryUtility.cpp; compiled with /MT /Ox /Ob1
 // /Oi /Ot /GF /GS-), a file-local (static) function.
@@ -2515,7 +2514,7 @@ void hkpGeometryUtility::calcObb( const hkStridedVertices& stridedVertsIn, hkVec
 
 }  // namespace f3m_009eaf10
 
-// @f3 0x009f1730 (community match, verified in this file)
+// @f3 0x009f1730
 #include <new>
 extern unsigned long DAT_010f3170;
 extern int DAT_011697f8;
@@ -2878,7 +2877,7 @@ void S9f1730_Self::FUN_009f1730(S9f1730_World* world)
 }
 }   // namespace f3m_009f1730
 
-// @f3 0x009fac30 (community match, verified in this file)
+// @f3 0x009fac30
 namespace f3m_009fac30 {
 // 0x009fac30: buildJacobianFromRagdollMotorAtom(const hkpRagdollMotorConstraintAtom& atom, const hkpConstraintQueryIn& in,
 // const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out) of Havok 5.5.0 (hkpConstraintSolver,
@@ -4178,7 +4177,7 @@ void __cdecl standInCallerOfRagdollMotorAtom( const hkpConstraintAtom* atoms, co
 }  // namespace f3m_009fac30
 }   // namespace f3m_009fac30
 
-// @f3 0x009e16f0 (community match, verified in this file)
+// @f3 0x009e16f0
 // virtual void hkpBallSocketChainData::hkpBallSocketChainData_buildJacobian(class hkpConstraintQueryIn const &,class hkpConstraintQueryOut &)  (?buildJacobian@hkpBallSocketChainData@@UAEXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z; Havok 5.5.0 hkpDynamics.lib / hkpBallSocketChainData.obj)
 // reduced by hktrim.py from sdk.cpp; compile: cl -c -Ox -Ob1 -Oi -Ot -GF -MT -GS- -Z7 -TP -X
 extern "C" {

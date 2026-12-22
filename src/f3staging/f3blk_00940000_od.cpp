@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00940000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00940000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00950780 (community match, verified in this file)
+// @f3 0x00950780
 extern int DAT_01169240;
 extern const char DAT_00df71b0[];
 extern const char DAT_00e7b7cc[];
@@ -84,7 +83,7 @@ void Owner::FUN_00950780(Arr* a)
 }
 }   // namespace f3m_00950780
 
-// @f3 0x00957110 (community match, verified in this file)
+// @f3 0x00957110
 #include <math.h>
 namespace f3m_00957110 {
 namespace f3m_00957110 {
@@ -209,7 +208,7 @@ void hkQuaternion::FUN_00957110(hkReal gain, const hkVector4& from, const hkVect
 }
 }   // namespace f3m_00957110
 
-// @f3 0x009582b0 (community match, verified in this file)
+// @f3 0x009582b0
 namespace f3m_009582b0 {
 namespace f3m_009582b0 {
 
@@ -311,7 +310,7 @@ void hkaSkeletonUtils_transformLocalPoseToWorldPose(int numTransforms, const sho
 }
 }   // namespace f3m_009582b0
 
-// @f3 0x0095b800 (community match, verified in this file)
+// @f3 0x0095b800
 namespace f3m_0095b800 {
 namespace f3m_0095b800 {
 
@@ -421,7 +420,7 @@ void hkQuaternion::FUN_0095b800(const hkVector4& from, const hkVector4& to)
 }
 }   // namespace f3m_0095b800
 
-// @f3 0x0095e7a0 (community match, verified in this file)
+// @f3 0x0095e7a0
 #include <math.h>
 
 namespace f3m_0095e7a0 {
@@ -879,7 +878,7 @@ S0095e7a0_Skeleton* __cdecl FUN_0095e7a0(S0095e7a0_BodyList* bodies, S0095e7a0_C
 
 }  // namespace f3m_0095e7a0
 
-// @f3 0x00942350 (community match, verified in this file)
+// @f3 0x00942350
 // FUN_00942350 = Havok 5.5.0 WorkerThreadFunc (hkpUtilities.lib, hkpMultithreadingUtil.obj; hkpMultithreadingUtil.cpp
 // lines 424-710), the worker thread entry of hkpMultithreadingUtil, with one game-side change: the local stack size
 // is the constant 2000000 instead of state.m_localStackSize. Written from the SDK headers and the library objects
@@ -2171,7 +2170,7 @@ void* __cdecl FUN_00942350(void *v)
 }
 }
 
-// @f3 0x00940e70 (community match, verified in this file)
+// @f3 0x00940e70
 // FUN_00940e70 = Havok 5.5.0 hkVersionUtil::generateCppClassList (hkSerialize.lib, hkVersionUtil.obj).
 // Written from the SDK headers and the library objects' debug records (the .cpp is not shipped); reduced from
 // sdk_final.cpp with hktrim.py. generateEnum (record lines 114-125) is the file-local callee from the same .cpp.

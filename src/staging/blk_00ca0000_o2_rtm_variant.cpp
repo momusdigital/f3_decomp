@@ -1,13 +1,11 @@
 // staging/blk_00ca0000_o2_rtm_variant.cpp: hkQuaternion, AryType, RayCaster_rc1c, VelocityController and more (7 functions)
 #include <xmmintrin.h>
-// src/staging/blk_00ca0000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00ca0000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00ca0000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
 // SSE_DECLARATIONS_DEFER_TO_SDK
 #include <windows.h>
-// src/staging/blk_00ca0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ca0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 void __cdecl _delete(void* p, int);
 extern "C" void NiFreeAlias(void*);
@@ -3453,7 +3451,7 @@ struct hkMemoryRouterC5E0
     hkMemoryAllocatorC5E0* m_pStreamAllocator;
 };
 // FUN_00cb0aa0: allocator-backed string dup. Takes the source string in the
-// caller's edi (private convention derived for this static noinline helper):
+// caller's edi (private convention derived for this static helper):
 // length via hkString_strLen (+1 for the NUL), block allocated through the task
 // memory router's allocator, contents filled by FUN_00cb1090.
 struct FNVTaskMemoryRouter;
@@ -5546,7 +5544,7 @@ struct VelocityController
     void FUN_00cb9290();
 };
 
-// @f3 0x0092b950 (community match, verified in this file)
+// @f3 0x0092b950
 extern "C" VelocityProperty* __cdecl FUN_007235f0(VelocityNode* node);
 
 struct __declspec(align(16)) Vec4f
@@ -5733,7 +5731,7 @@ NTCVt::NTCVt()
     m_50 = 0.0f;
 }
 
-// @f3 0x0092b9f0 (community match, verified in this file)
+// @f3 0x0092b9f0
 extern int DAT_010f33dc;
 extern float flt_00f7b22c;
 extern double dbl_00dbe5e0;
@@ -6439,7 +6437,7 @@ struct S00cbfaa0_Obj
     void hkpWorldRayCaster_castRaysFromSinglePoint(S00cbfaa0_Base* a0, S00cbfaa0_Src* a1, int a2, S00cbfaa0_Dst* a3, int a4, int a5, int a6);
 };
 
-// @f3 0x00943080 (community match, verified in this file)
+// @f3 0x00943080
 struct S00cbfaa0_Slot21
 {
     virtual void vf00();
@@ -7770,7 +7768,7 @@ struct ScriptProgram : ScaleShapeData
 {
 };
 void __cdecl FUN_00cbd9e0(float, ScriptProgram*);
-// @f3 0x0092ce00 (community match, verified in this file)
+// @f3 0x0092ce00
 extern const float g_zeroVec_0092ce00;
 
 namespace fn_0092ce00 {
@@ -8518,7 +8516,7 @@ void hkQuaternion::FUN_00c66320(const hkQuaternion& a, const hkQuaternion& b)
     copyQuaternionVector(&m_vec, &result);
 }
 
-// @f3 0x00924a70 (community match, verified in this file)
+// @f3 0x00924a70
 void hkQuaternion::FUN_00cb2ca0(const hkVector4& axis, hkQuaternion& restOut, float& angleOut) const
 {
     restOut.m_vec.x = m_vec.x;
@@ -8768,7 +8766,7 @@ class bhkForceController : public NiTimeController
 };
 }  // namespace fnv_00cb94a0
 
-// @f3 0x00931b40 (community match, verified in this file)
+// @f3 0x00931b40
 namespace f3m_00931b40 {
 struct S00931b40_Owner;
 
@@ -8809,7 +8807,7 @@ bool S00931b40_Owner::FUN_00931b40(S00931b40_Target* pkTarget)
 }
 }   // namespace f3m_00931b40
 
-// @f3 0x00931b80 (community match, verified in this file)
+// @f3 0x00931b80
 #include <string.h>
 // --- stand-ins for FUN_00931b80 (0x00931b80, 277 bytes) ---
 

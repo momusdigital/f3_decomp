@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess.cpp)
 
 struct Pair
 {
@@ -135,7 +134,7 @@ struct DaNode
     DaSub* unk0c;
 };
 // Calls FUN_00cf1510 to fill dest+0x20 and dest+0x60, sets up dest, its node and result from source, then calls FUN_00cb22f0 on result+0x20.
-// @f3 0x00a2b820 (community match, verified in this file)
+// @f3 0x00a2b820
 namespace wa2b820 {
 struct Src {
     DaSub* unk00;

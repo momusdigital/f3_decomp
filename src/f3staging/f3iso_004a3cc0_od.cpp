@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x004a3cc0 (community match, verified in this file)
+// @f3 0x004a3cc0
 namespace f3m_004a3cc0 {
 typedef int LocalChunkId;
 class TESFile

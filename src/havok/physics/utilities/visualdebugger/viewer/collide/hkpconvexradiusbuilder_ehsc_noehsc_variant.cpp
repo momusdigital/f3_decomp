@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp)
 
 struct hkMemoryAllocator
 {
@@ -175,7 +172,7 @@ struct VertexSource;
 void __cdecl FUN_00d5a6a0(const VertexSource* src, hkArray<hkVector4>* verticesOut);
 void __cdecl InitAndSetB(const FloatArrayDescriptor& vertices, hkGeometry& geometryOut);
 
-// @f3 0x00a692e0 (community match, verified in this file)
+// @f3 0x00a692e0
 #include <xmmintrin.h>
 // 0x00a692e0 - Havok _createConvexDisplayFromPlanes (FNV 0x00de3360): vertices from plane
 // equations, transform them, build a convex hkGeometry and wrap it in a display shape.

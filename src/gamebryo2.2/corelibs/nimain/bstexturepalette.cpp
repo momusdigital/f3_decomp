@@ -34,7 +34,7 @@ BSFileEntry* __cdecl TextureFileEntrySetter::FindEntryForTexture(const NiTexture
 
 
 // Locks the spin lock, looks up the texture's priority bucket, stores the priority on the item and registers the file entry if the item has none.
-// @f3 0x00829410 (community match, verified in this file)
+// @f3 0x00829410
 extern TextureCacheMap* DAT_0108f064;
 extern BSFileEntryMap* DAT_0108f068;
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
@@ -79,7 +79,7 @@ struct FUN_00a61890_stub
 };
 void* __cdecl FindNodeByObject(const void* p);
 extern int DAT_011f4484;
-// @f3 0x00829710 (community match, verified in this file)
+// @f3 0x00829710
 // pdb: BSTexturePalette::RemoveTexture | BSTexturePalette.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTexture
 bool FUN_00a61f30(const void* apTexture)
@@ -221,7 +221,7 @@ struct S_00a61b90_Map : TextureCacheMap
 };
 
 // Locks the spin lock, hashes the path suffix, releases any existing texture in ppTex, and probes up to 7 map slots for a matching texture.
-// @f3 0x00829350 (community match, verified in this file)
+// @f3 0x00829350
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dest, long exchange, long comparand);
 // pdb: BSTexturePalette::GetTexture | BSTexturePalette.obj | fnv360_0822_debug, caller, medium
 // pdb params: apPath, arTexture
@@ -389,7 +389,7 @@ bool __cdecl FUN_00a616e0(TexMapIter& it)
 }
 
 // Iterates texture cache entries, removes entries whose object ref count is 2 up to a limit, then decrements the last object's ref count.
-// @f3 0x008294a0 (community match, verified in this file)
+// @f3 0x008294a0
 // pdb: BSTexturePalette::PurgeUnusedTextures | BSTexturePalette.obj | fnv360_0822_retail, call_seq, medium
 void __cdecl FUN_00a61cd0()
 {

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00e80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e80000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -8320,7 +8319,7 @@ struct Target {
  void FUN_00e8b630();
 };
 // Empties the map: removes and deletes all items, returns pooled nodes, releases object, clears both base maps and frees the bucket array.
-// @f3 0x00883ac0 (community match, verified in this file)
+// @f3 0x00883ac0
 struct F3TargetIface
 {
     void* FUN_004d4210();
@@ -9659,7 +9658,7 @@ struct GlobalPoolStub {
 };
 
 // Pops a free item from the global pool, growing it when empty, marks the item as used, and returns it.
-// @f3 0x0088ed30 (community match, verified in this file)
+// @f3 0x0088ed30
 // pdb: NiD3DTextureStage::InitializePools | NiD3DTextureStage.obj | fnv360_1110_retail, objrun_open, low
 PoolItemStub* __cdecl AllocatePoolItem()
 {
@@ -10485,7 +10484,7 @@ struct ShadowSceneLightList { PoolNode* head; PoolNode* tail; unsigned int count
 };
 struct LightManager { unsigned int field00,field04,field08,field0c; ShadowSceneLightList active; LightDevice* device; MobileTargetObj* render; unsigned int field24,field28; unsigned char field2c; bool enabled; unsigned short field2e;
  unsigned int AllocateBitIndex(); void InsertOrUpdate(SceneLight*,ActiveLight*); void FUN_00e8b740(LightInput* input); };
-// @f3 0x00883be0 (community match, verified in this file)
+// @f3 0x00883be0
 extern long (__stdcall* const DAT_00d9b06c)(volatile long*,long,long);
 extern F3Lock DAT_0106e5a0; extern unsigned int DAT_0106e5a4; extern PoolNode* DAT_0106e588;
 __forceinline void LockRelease(volatile long* lock) { long owner=*lock; DAT_00d9b06c(lock,0,owner); }
@@ -10998,7 +10997,7 @@ public:
 };
 
 // Iterates all map entries, releasing each controller handle, removing its key, and freeing the controller object.
-// @f3 0x008842a0 (community match, verified in this file)
+// @f3 0x008842a0
 struct NativeControllerMap16 {void FUN_00899cf0(KeyObjectE8B*);};
 void __cdecl FUN_0089ec10(void* pvMem, unsigned int uiSize);
 
@@ -14594,7 +14593,7 @@ public:
 };
 
 // Releases all index buffers and arrays in the three maps, clears device indices, releases device resources, and destroys the maps.
-// @f3 0x008899e0 (community match, verified in this file)
+// @f3 0x008899e0
 // pdb: NiDX9IndexBufferManager::~NiDX9IndexBufferManager | NiDX9IBManager.obj | tesv_win, objrun, medium
 void IndexBufferOwnerE8F::FUN_00e8f840()
 {

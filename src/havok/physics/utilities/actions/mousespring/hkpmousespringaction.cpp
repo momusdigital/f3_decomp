@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/actions/mousespring/hkpmousespringaction.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/mousespring/hkpmousespringaction.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/actions/mousespring/hkpmousespringaction.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/mousespring/hkpmousespringaction.cpp)
 
 #include "havok/hkpMouseSpringAction.h"
 
@@ -414,7 +413,7 @@ struct FUN_00cbb4e0
 };
 extern float DAT_01016248, DAT_01017870, DAT_0101ffc0;
 // Initializes the hkpMouseSpringAction fields with default spring constants, zeroed vectors, and the action name.
-// @f3 0x008feb20 (community match, verified in this file)
+// @f3 0x008feb20
 namespace f3m_008feb20 {
 // Makes a copy of this object (FUN_008fa0e0) and, when that worked, gives the copy a freshly made
 // attachment placed at this object's position, converted from physics units to world units.

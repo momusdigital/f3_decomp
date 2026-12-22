@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/dispatch/hkpcollisiondispatcher.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/dispatch/hkpcollisiondispatcher.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/dispatch/hkpcollisiondispatcher.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/dispatch/hkpcollisiondispatcher.cpp)
 
 struct FUN_00cfb1e0
 {
@@ -49,7 +48,7 @@ struct Owner
 };
 
 // If unk1e30 is set, frees the four buffers at unk1e30..unk1e3c and clears them to null.
-// @f3 0x00bfa260 (community match, verified in this file)
+// @f3 0x00bfa260
 struct S_00bfa260_Slot
 {
     void* obj;
@@ -579,7 +578,7 @@ struct FUN_00cfc030_cls
 };
 
 // Initializes the object by zeroing arrays, setting up a reference-counted pointer array from v, and initializing a bit rotation sequence.
-// @f3 0x00985fe0 (community match, verified in this file)
+// @f3 0x00985fe0
 extern const void* DAT_00e7d68c[];
 
 struct HkRefCount
@@ -1610,7 +1609,7 @@ struct S00cfb080_State
 };
 
 // Initializes the state by zeroing map arrays, setting color buffers to 100, assigning allocation and notification callbacks, and calling FUN_00d923b0.
-// @f3 0x009850c0 (community match, verified in this file)
+// @f3 0x009850c0
 void FUN_00985090();
 void FUN_009850a0();
 void FUN_009850b0();
@@ -1932,7 +1931,7 @@ struct Big
 };
 
 // Fills the 7 Block entries in blk from src with conditional overrides based on src flags, and fills the 100-byte table with fixed values.
-// @f3 0x00985630 (community match, verified in this file)
+// @f3 0x00985630
 // Fills the six collision quality records and the 10 by 10 quality lookup table of the collision dispatcher
 // from the settings of the world.
 namespace cq985630 {

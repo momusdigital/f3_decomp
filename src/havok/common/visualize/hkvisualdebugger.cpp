@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/visualize/hkvisualdebugger.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkvisualdebugger.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/hkvisualdebugger.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkvisualdebugger.cpp)
 
 struct FUN_00cd12b0_cls
 {
@@ -15,7 +14,7 @@ struct FUN_00cd12b0_cls
 };
 
 // Scans the entries from the last index down to 0 and calls RemovePair for each entry whose first word is zero.
-// @f3 0x00953520 (community match, verified in this file)
+// @f3 0x00953520
 void FUN_00cd12b0_cls::FUN_00cd12b0() {
     for (int index = (int)m_10 - 1; index >= 0; --index)
         if (!((unsigned int*)m_iThirdValue)[index * 2])
@@ -109,7 +108,7 @@ struct hkVisualDebuggerCD0D : hkVisualDebugger
 };
 
 // Creates the debugger's socket server if absent, listens on iListenPort, and reports the outcome via DAT_01268360->message.
-// @f3 0x00952f70 (community match, verified in this file)
+// @f3 0x00952f70
 // pdb: hkVisualDebugger::serve | hkVisualDebugger.obj | fnv360_0822_retail, ustr, medium
 // pdb params: listenPort
 void hkVisualDebuggerCD0D::CreateServer(int iListenPort)
@@ -212,7 +211,7 @@ class hkOwnerCD0E
     void hkVisualDebugger_writeStep(int i, float t);
 };
 
-// @f3 0x009530f0 (community match, verified in this file)
+// @f3 0x009530f0
 class NativeOwner1480
 {
   public:
@@ -297,7 +296,7 @@ class hkpEntityTrackerCD11
 };
 
 // Finds pkEntity in the entity array and, if present, removes it and the matching entry from m_entityData.
-// @f3 0x009533c0 (community match, verified in this file)
+// @f3 0x009533c0
 namespace Task1561 {struct View {int padding[12];hkArrayCD11<hkpEntityCD11*> entries;hkArrayCD11<void*> details;};}
 // pdb: hkVisualDebugger::removeTrackedObjectCallback | hkVisualDebugger.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: callback
@@ -810,7 +809,7 @@ class hkVisualDebuggerCD1
 };
 
 // Opens a file writer for pcCaptureFilename, adds it as a client, selects default viewers, and logs the capture status via g_pkErrorCD1.
-// @f3 0x00953e70 (community match, verified in this file)
+// @f3 0x00953e70
 namespace f3m_00953e70 {
 extern void* (__stdcall *DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_010f3170;
@@ -1101,7 +1100,7 @@ struct Debugger836
 };
 
 // Removes object from m_tracked and invokes each callback in m_kCallbackFunctions with a false hkBool836 flag.
-// @f3 0x00953330 (community match, verified in this file)
+// @f3 0x00953330
 typedef void (__cdecl *F3Callback)(void*,unsigned long,hkBool836,void*);
 struct TrackedStd836
 {
@@ -1237,7 +1236,7 @@ struct Server_cd14
 };
 
 // Allocates a new entry in m_entries, initializes its process with owner and parameters, enables matching viewer types, and activates the entry.
-// @f3 0x00953680 (community match, verified in this file)
+// @f3 0x00953680
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 void __cdecl FUN_009ef2c0(void* apCompilerInfo);
@@ -1382,7 +1381,7 @@ struct hkVisualDebuggerCD15
 };
 
 // Stops the timer, reports a message and client data when available, then restarts the timer if frame timing is enabled.
-// @f3 0x00953760 (community match, verified in this file)
+// @f3 0x00953760
 unsigned __int64 __cdecl FUN_009ee520();
 struct Timer488 {
     unsigned __int64 started,elapsed,previous,total;
@@ -1635,7 +1634,7 @@ class FUN_00cd1780 : public hkReferencedObjectC17
     hkStopwatchC17 m_kFrameTimer;
 };
 
-// @f3 0x00953a90 (community match, verified in this file)
+// @f3 0x00953a90
 // 0x00953a90 - hkVisualDebugger's constructor.
 //
 // The unit's FUN_00cd1780 keeps the later engine's member order: a bool directly after m_pServer,

@@ -1,7 +1,5 @@
 #include "f3_common.h"
-// src/fallout/ai/actor_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/fallout/ai/actor.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/fallout/ai/actor_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "Actor.h"
 
@@ -276,7 +274,7 @@ struct BlendController {
     void __thiscall FUN_00c7b6a0(int);
     void __thiscall FUN_00c7c870();
 };
-// @f3 0x008e6d70 (community match, verified in this file)
+// @f3 0x008e6d70
 struct GameBlendQuat {
     __declspec(align(16)) float x; float y, z, w;
     GameBlendQuat& operator=(const GameBlendQuat& o) { x=o.x;y=o.y;z=o.z;w=o.w;return *this; }
@@ -981,7 +979,7 @@ struct SceneOwner {
     void FUN_00c79e20();
 };
 
-// @f3 0x008e7d40 (community match, verified in this file)
+// @f3 0x008e7d40
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long);
 extern unsigned long DAT_010f3170;
 extern const void* DAT_00e32a2c[];
@@ -2019,7 +2017,7 @@ struct C74QsTransform {
     C74Vector4 m_vScale;
 };
 
-// @f3 0x008db970 (community match, verified in this file)
+// @f3 0x008db970
 struct FUN_00837260_quat
 {
     float m_fVectorX;
@@ -2478,7 +2476,7 @@ __forceinline void EntryArray::resize(int size) {
     for (int k=0;k<extra;++k) new (dest+k) RagdollEntry;
     count=size;
 }
-// @f3 0x008e48b0 (community match, verified in this file)
+// @f3 0x008e48b0
 extern void* (__stdcall* const DAT_00d9b080)(unsigned int);
 extern int (__stdcall* const DAT_00d9b084)(unsigned int, void*);
 struct __declspec(align(16)) EntryScratch {
@@ -3069,7 +3067,7 @@ public:
     FUN_00c7f060(NodeArg*,NodeOrFlag,void*);
     void FUN_00c7e9a0(NodeArg*,void*);
 };
-// @f3 0x008e83f0 (community match, verified in this file)
+// @f3 0x008e83f0
 inline void Zero83(__m128& v) { v.m128_f32[3]=0.0f; v.m128_f32[2]=0.0f; v.m128_f32[1]=0.0f; v.m128_f32[0]=0.0f; }
 inline void Identity83(__m128& v) { v.m128_f32[0]=0.0f; v.m128_f32[1]=0.0f; v.m128_f32[2]=0.0f; v.m128_f32[3]=1.0f; }
 inline void Ones83(__m128& v) { v.m128_f32[0]=1.0f; v.m128_f32[1]=1.0f; v.m128_f32[2]=1.0f; v.m128_f32[3]=1.0f; }

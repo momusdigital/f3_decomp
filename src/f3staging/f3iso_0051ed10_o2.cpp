@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0051ed10 (community match, verified in this file)
+// @f3 0x0051ed10
 struct ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
 struct QuitGameState
 {

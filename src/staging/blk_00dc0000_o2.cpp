@@ -1,8 +1,7 @@
 // staging/blk_00dc0000_o2.cpp: SpawnedObject, ArrayHost, Lock_dd9, hkOwnerDCB1 and more (52 functions)
 #include "f3_common.h"
 #include <windows.h>
-// src/staging/blk_00dc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00dc0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -169,7 +168,7 @@ struct FUN_00dc9e70_Class
 };
 
 // Initializes the object's fields to zero/defaults, sets up the embedded CountArray at m_0c, and returns this.
-// @f3 0x00a767b0 (community match, verified in this file)
+// @f3 0x00a767b0
 extern "C" void _ReadWriteBarrier();
 struct Heap543 {void* FUN_008f6d90(void*,unsigned int,int);};
 namespace Globals543 {extern int DAT_00e84ed4,DAT_00e84ec4,DAT_00e84eb4,DAT_00dcc494;extern unsigned long DAT_010f3170;extern Heap543* (__stdcall* const DAT_00d9b080)(unsigned long);}
@@ -1925,7 +1924,7 @@ class FUN_00dd92f0_cls
 };
 
 // Locks m_pCrit, calls the function pointer in the Record at m_pRecords[index] with arg, unlocks, and returns the result.
-// @f3 0x00a61000 (community match, verified in this file)
+// @f3 0x00a61000
 struct FUN_00dd92f0_lockobj
 {
     int unk00;
@@ -2288,7 +2287,7 @@ int g_S00dd0ff0_triple;
 int g_S00dd0ff0_size;
 
 // Writes a type 0x1d header and n triples of floats into the buffer at *pp, copies n+1 pointers, and advances *pp by the block size.
-// @f3 0x00a520c0 (community match, verified in this file)
+// @f3 0x00a520c0
 // Builds the solver schema of a stiff-spring constraint chain: header, body offsets, and the factored
 // tridiagonal matrix (one lower/diagonal/upper triple per constraint) from the already built Jacobians.
 namespace chn520c0 {

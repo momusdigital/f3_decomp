@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nicullingprocess.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nicullingprocess.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nicullingprocess.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nicullingprocess.cpp)
 
 extern char const* const g_01201f7c_arg1;
 
@@ -120,7 +119,7 @@ struct WorkerS694a0
     unsigned int flags;
     void __thiscall NiCullingProcess_DoCulling(NiAVObject* object);
 };
-// @f3 0x008338f0 (community match, verified in this file)
+// @f3 0x008338f0
 struct Bound8338
 {
     float m_kCenter[3];

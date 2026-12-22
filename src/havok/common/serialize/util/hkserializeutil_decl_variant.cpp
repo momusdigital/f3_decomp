@@ -1,10 +1,9 @@
 #include "f3_common.h"
-// src/havok/common/serialize/util/hkserializeutil_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00d485a0: the skeleton of src/havok/common/serialize/util/hkserializeutil.cpp
+// src/havok/common/serialize/util/hkserializeutil_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // with declarations corrected to what the original code does (unit: extern "C" void __cdecl FUN_00d485a0(int, int, int, int, int -> extern "C" int __cdecl FUN_00d485a0(int, int, int, int, int)). Move the function to its real unit once
 // that unit declares it this way.
 
-// src/havok/common/serialize/util/hkserializeutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/util/hkserializeutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp)
 void __cdecl FUN_00d48620(int a, int b, int c);
 void __cdecl FUN_00d48640(int a, int b);
 extern "C" int __cdecl FUN_00d485a0(int, int, int, int, int);
@@ -271,7 +270,7 @@ static int helper(int a, void* b, int* c)
     p.refs = 1;
     return dispatch(&p, c, a, b);
 }
-// @f3 0x00934d00 (community match, verified in this file)
+// @f3 0x00934d00
 struct D871A0Array;
 struct FUN_00d873b0_t
 {

@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0090de30 (community match, verified in this file)
+// @f3 0x0090de30
 namespace f3m_0090de30 {
 namespace phantom_bounds {
 struct Shape {

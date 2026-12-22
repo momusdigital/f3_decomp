@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp)
 
 // hkp3AxisSweep: the members getAabbCacheSize reads, at their Fallout 3 offsets (New Vegas Xbox 360 PDB names).
 struct hkp3AxisSweepD116 {
@@ -23,7 +22,7 @@ struct BSAudio { void* p; int a; int b; };
 BSAudio* __cdecl FUN_00c85750();
 void __cdecl ResizeAudioStream(void*, void*, int);
 struct UnkRet { int x; int y; };
-// @f3 0x009919a0 (community match, verified in this file)
+// @f3 0x009919a0
 void __cdecl FUN_00901f10(void* buf, int n);
 // pdb: hkp3AxisSweep::beginOverlap | hkp3AxisSweep.obj | tesv_win, objrun_open, low
 void __fastcall AppendPairToBuffer(UnkRet* apFirst, UnkRet* apSecond, void* apBuffer)
@@ -383,7 +382,7 @@ struct FnvPair8 {
     unsigned int second;
 };
 
-// @f3 0x00991a40 (community match, verified in this file)
+// @f3 0x00991a40
 // pdb: hkp3AxisSweep::beginOverlapCheckMarker | hkp3AxisSweep.obj | tesv_win, objrun_open, low
 void __fastcall FUN_00d11c60(void* base, FnvNode* pNode, unsigned short ausValue, FnvNode* pOther, FnvArr* pPairArr)
 {
@@ -456,7 +455,7 @@ struct FUN_00d11da0_cls {
                       unsigned short a4, unsigned short* outIndex2, unsigned short* outIndex);
 };
 
-// @f3 0x00991c00 (community match, verified in this file)
+// @f3 0x00991c00
 void __cdecl FUN_00901e90(void* arr, int newCap, int elemSize);
 // pdb: hkp3AxisSweep::hkpBpAxis::insert | hkp3AxisSweep.obj | tesv_win, objrun_prop, low
 void FUN_00d11da0_cls::InsertPair(unsigned int auiUnused, unsigned int auiValue, unsigned short ausKey2,
@@ -706,7 +705,7 @@ public:
                       unsigned int axis, Endpoint* scratch);
 };
 
-// @f3 0x009910a0 (community match, verified in this file)
+// @f3 0x009910a0
 // pdb: hkp3AxisSweep::hkpBpAxis::mergeBatch | hkp3AxisSweep.obj | tesv_win, objrun_sim, low
 void FUN_00d11120_cls::MergeEndpoints(char* cells, int aiCount, int aiExtraCount,
                                     unsigned int axis, Endpoint* scratch)
@@ -976,7 +975,7 @@ struct d11Sweep {
     void FUN_00d11fa0(d11Out& __restrict out);
 };
 
-// @f3 0x00991e30 (community match, verified in this file)
+// @f3 0x00991e30
 void __cdecl FUN_00901e90(d11Out* out, int count, int elementSize);
 
 void d11Sweep::FUN_00d11fa0(d11Out& out)
@@ -1457,7 +1456,7 @@ hkVector4q mx; mx.set(fInvScaleX*hx,fInvScaleY*hy,fInvScaleZ*hz,0.0f);
 }
 }  // namespace fnv_00d11650
 
-// Havok axis sweep. Based on community near miss nm_5cdcf740ad53441b93a7.
+// Havok axis sweep. Based on another contributor's draft.
 //
 // The sweep shape keeps a block of 32 sixteen byte records; every block owns
 // a bit mask that marks the records which still overlap the reference record
@@ -1568,7 +1567,7 @@ struct AxisSweep {
 };
 
 // Iterates sweep records matching a bitmask, appending those whose f0c value is even to the events list, growing it when full.
-// @f3 0x00991ca0 (community match, verified in this file)
+// @f3 0x00991ca0
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern void __cdecl FUN_00901f10(EventList*, int);
@@ -1763,7 +1762,7 @@ struct CacheOwner {
 };
 
 // Fills a pool array with (item->m_14 << 4) + m_a0 per item, calls FUN_00d13950 with it and a2, then restores the pool pointer and frees the array.
-// @f3 0x009982c0 (community match, verified in this file)
+// @f3 0x009982c0
 // hkp3AxisSweep::calcAabbCache(const hkArray<hkpCollidable*>&, hkpBroadPhaseAabbCache*) const: collect the sweep
 // nodes of the given collidables into a stack-allocated local array and build the cache from them.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

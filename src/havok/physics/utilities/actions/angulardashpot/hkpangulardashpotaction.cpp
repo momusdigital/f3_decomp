@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/actions/angulardashpot/hkpangulardashpotaction.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/angulardashpot/hkpangulardashpotaction.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/actions/angulardashpot/hkpangulardashpotaction.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/angulardashpot/hkpangulardashpotaction.cpp)
 
 #include "havok/hkpAngularDashpotAction.h"
 
@@ -43,7 +42,7 @@ class FUN_00d4dbe0 : public FUN_00cf4d80
     int unk38, unk3C;
 };
 
-// @f3 0x009da8b0 (community match, verified in this file)
+// @f3 0x009da8b0
 // pdb: hkpAngularDashpotAction::hkpAngularDashpotAction | hkpAngularDashpotAction.obj | fnv360_0822_retail, call_seq, high
 // pdb params: entityA, entityB, userData
 FUN_00d4dbe0::FUN_00d4dbe0(void* pkEntityA, void* pkEntityB, unsigned long ulUserData) throw()

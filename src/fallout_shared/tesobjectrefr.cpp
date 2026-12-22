@@ -5060,7 +5060,7 @@ struct FUN_005726c0
     float m_fLightRadius;
     FUN_005726c0();
 };
-// @f3 0x004471d0 (community match, verified in this file)
+// @f3 0x004471d0
 struct A1450MemoryManager { void Deallocate(void*); };
 extern A1450MemoryManager DAT_011f6238;
 struct Cls_004471d0 {

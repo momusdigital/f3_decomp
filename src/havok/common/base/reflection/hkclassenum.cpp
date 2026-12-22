@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/reflection/hkclassenum.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclassenum.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/reflection/hkclassenum.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclassenum.cpp)
 
 #include "havok/hkClassEnum.h"
 
@@ -139,7 +138,7 @@ class hkOwnerXdb76f0
 };
 
 // Iterates m_entries in reverse, adds entries whose m_flags are a subset of flags to out, and stores the unmatched bits in remaining.
-// @f3 0x009b2470 (community match, verified in this file)
+// @f3 0x009b2470
 void FUN_00901f10(void* arr, int elemSize);
 
 // pdb: hkClassEnum::decomposeFlags | hkClassEnum.obj | fnv360_0721_beta, call_gap_sim, high

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/convex/cylinder/hkpcylindershape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/cylinder/hkpcylindershape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/convex/cylinder/hkpcylindershape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/cylinder/hkpcylindershape.cpp)
 
 #include "havok/hkpCylinderShape.h"
 
@@ -68,7 +67,7 @@ struct S00d57b20_Obj {
     S00d57b20_Obj* __thiscall FUN_00d57b20(int condition);
 };
 
-// @f3 0x009e5f30 (community match, verified in this file)
+// @f3 0x009e5f30
 extern char DAT_00e806bc;
 extern float DAT_01062ec8;
 

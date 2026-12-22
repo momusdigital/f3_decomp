@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00a80000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a80000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a9cb50 (community match, verified in this file)
+// @f3 0x00a9cb50
 extern int DAT_010f3364;
 namespace f3m_00a9cb50 {
 namespace Mopp1964 {extern char str_00e85ef0[],str_00e8918c[];
@@ -383,7 +382,7 @@ append:
 }
 }   // namespace f3m_00a9cb50
 
-// @f3 0x00a92560 (community match, verified in this file)
+// @f3 0x00a92560
 #include <math.h>
 extern const double DAT_00e80570;
 namespace f3m_00a92560 {
@@ -442,7 +441,7 @@ void FUN_00a92560(C925* context,In925* input,void* output,void* work) {
 }
 }   // namespace f3m_00a92560
 
-// @f3 0x00a93090 (community match, verified in this file)
+// @f3 0x00a93090
 extern "C" void __cdecl FUN_00901f10(void* arr, int elemSize);
 
 class hkOstreamD734
@@ -1193,7 +1192,7 @@ end_of_function:
     ;
 }
 
-// @f3 0x00a96780 (community match, verified in this file)
+// @f3 0x00a96780
 extern char str_00e85ef0[], str_00e88d78[];
 #include <string.h>
 #include <math.h>
@@ -1518,7 +1517,7 @@ void MoppMachine::FUN_00a96780(const MoppState* state, const unsigned char* code
 }
 }   // namespace f3m_00a96780
 
-// @f3 0x00a8fe00 (community match, verified in this file)
+// @f3 0x00a8fe00
 #include <math.h>
 extern const double DAT_00e889a0;
 extern const float DAT_00dc076c;
@@ -1704,7 +1703,7 @@ void PlaneDrawObject::FUN_00a8fe00(const f3_a8fe00::Vec4* p1, int p2, const f3_a
 }
 }   // namespace f3m_00a8fe00
 
-// @f3 0x00a95770 (community match, verified in this file)
+// @f3 0x00a95770
 #include <math.h>
 namespace f3m_00a95770 {
 __forceinline float SphereFabs(float r) { return fabsf(r); }
@@ -2248,7 +2247,7 @@ end_of_function:
 }
 }   // namespace f3m_00a95770
 
-// @f3 0x00a987c0 (community match, verified in this file)
+// @f3 0x00a987c0
 namespace f3m_00a987c0 {
 struct __declspec(align(16)) S00a987c0_Vector4
 {
@@ -2337,7 +2336,7 @@ void S00a987c0_Matrix6::FUN_00a987c0(const S00a987c0_Matrix6& in)
 
 }   // namespace f3m_00a987c0
 
-// @f3 0x00a99b30 (community match, verified in this file)
+// @f3 0x00a99b30
 namespace f3m_00a99b30 {
 // 0x00a99b30: hkCvxCvxDistByHeuristicSamplingPerformSample(const hkpConvexShape* shapeA, const hkpConvexShape* shapeB,
 // const hkTransform& aTb, const hkVector4& direction, hkCvxCvxDistByHeuristicSamplingSample& sampleOut) of Havok
@@ -3342,7 +3341,7 @@ extern "C" void hkCvxCvxDistByHeuristicSampling( const hkpConvexShape* shapeA, c
 }  // namespace f3m_00a99b30
 }   // namespace f3m_00a99b30
 
-// @f3 0x00a942b0 (community match, verified in this file)
+// @f3 0x00a942b0
 extern const char DAT_00e85ef0[];
 extern const char DAT_00e88d78[];
 namespace f3m_00a942b0 {

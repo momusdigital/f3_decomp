@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 struct NiObject;
 struct NiStream
@@ -54,7 +53,7 @@ struct StrArr
 };
 
 // Appends the MOTION type name string matching type (DYNAMIC, SPHERE, BOX, KEYFRAMED, FIXED, THIN BOX, else INVALID) to arr.
-// @f3 0x00900970 (community match, verified in this file)
+// @f3 0x00900970
 // pdb: bhkRigidBody::AddMotionType | bhkRigidBody.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings, aeType
 void __cdecl AddMotionTypeName(StrArr* arr, int type)
@@ -180,7 +179,7 @@ struct RigidLinkSource
 };
 
 // Returns unk08 of the record from GetLinkedRecord when unk08 and its unk08 are set, otherwise 0.
-// @f3 0x008fc0f0 (community match, verified in this file)
+// @f3 0x008fc0f0
 struct RigidLinkSourceF3
 {
     virtual void s00();
@@ -433,7 +432,7 @@ struct BodyUpdate
     }
     bool UpdateBody(void*);
 };
-// @f3 0x008ff320 (community match, verified in this file)
+// @f3 0x008ff320
 struct Slot7NativeQuery
 {
     NativeLink* FUN_00477900(NativeLink* link,const NiRTTI* type);
@@ -973,7 +972,7 @@ struct NiNode
     unsigned short childCount;
 };
 extern char DAT_012043f8;
-// @f3 0x00900ce0 (community match, verified in this file)
+// @f3 0x00900ce0
 // pdb: bhkRigidBody::SetFixed | bhkRigidBody.obj | fnv360_0721_retail, call_seq, high
 // pdb params: apObject, abFix, abAddRemainingConstraints
 // pdb: bhkRigidBody::SetFixed | bhkRigidBody.obj | fnv360_0721_retail, call_seq, high (was: ApplyHavokOperation)
@@ -1347,7 +1346,7 @@ struct RigidBodyS
 };
 
 // Copies body members into dest, scales the body stub when c->scale != 1, sets unk28 from unk08->unk210, and clones list nodes into dest.
-// @f3 0x00900e00 (community match, verified in this file)
+// @f3 0x00900e00
 struct NativeRigidCloneAttachment {
     void FUN_00900ad0(NiObject* child);
 };
@@ -1493,7 +1492,7 @@ struct Shell_c8da40 : public FUN_00c9d4c0_holder
 };
 
 // Switches to memory context 0x10, calls FUN_004ee920 on uTmpnk, then calls FUN_00c9d4c0.
-// @f3 0x00752180 (community match, verified in this file)
+// @f3 0x00752180
 class __declspec(novtable) Base470 {
 public:
 
@@ -1737,7 +1736,7 @@ class SceneC8E
     void FUN_00c8ef80(NiObjectC8E* pkObject);
 };
 // Adds pkObject to the object list if it is a geometry or node, using an allocation tag scope of 0x10.
-// @f3 0x00900ad0 (community match, verified in this file)
+// @f3 0x00900ad0
 // pdb: bhkRigidBody::AddActCon | bhkRigidBody.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apActCon
 void SceneC8E::FUN_00c8ef80(NiObjectC8E* pkObject)
@@ -1816,7 +1815,7 @@ void FUN_00c88990_cls::PopAndRelease()
 }
 
 // Recursively visits child nodes, calling FUN_00c8ec60 on the linked shape found via FUN_00653290 on each object's property when present.
-// @f3 0x00900500 (community match, verified in this file)
+// @f3 0x00900500
 HavokLookup* __cdecl FUN_00424fe0(HavokObject* object);
 // pdb: bhkRigidBody::RemoveAllActionConstraints | bhkRigidBody.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apObject
@@ -2274,7 +2273,7 @@ struct BodyBuild
     void ConfigureBody(BuildSettings* settings);
 };
 // Clamps BuildSettings fields, allocates a body via operator new, sets motion and solver, adjusts quality from bounds, then calls FinishBuild.
-// @f3 0x008feed0 (community match, verified in this file)
+// @f3 0x008feed0
 #include <windows.h>
 namespace f3m_008feed0 {
 struct NativeVec_8feed0 { __declspec(align(16)) float x; float y,z,w; float& operator[](int i) {return (&x)[i];} };
@@ -2882,7 +2881,7 @@ class Entity_c8ea : public WorldObject_c8ea
 };
 
 // Calls FUN_00c9d4f0, swaps the rigid body's endianness unless a stream byte is 1, clamps a float to 1000, may set a type byte, and reads m_iSlotCount.
-// @f3 0x00900840 (community match, verified in this file)
+// @f3 0x00900840
 // pdb: bhkRigidBody::LoadBinary | bhkRigidBody.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arStream
 void Entity_c8ea::FUN_00c8ea30(char* pkStream)
@@ -3800,7 +3799,7 @@ struct Target
     void FUN_00c8f080();
 };
 // Replaces each matching object in the list with the result of FUN_00cc81c0, attached to the owner, then sets flag value 4.
-// @f3 0x00900bb0 (community match, verified in this file)
+// @f3 0x00900bb0
 extern RTTI DAT_010f31fc;
 extern float DAT_00db8b4c;
 extern Obj* __cdecl FUN_0094bba0(Obj* obj, float amount);

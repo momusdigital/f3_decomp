@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp)
 
 struct S_d2f5a0_Obj
 {
@@ -262,7 +261,7 @@ struct S_00d2f8f0
     void WriteToStream(S_00d2f8f0_Arg* apStream);
 };
 
-// @f3 0x009b8120 (community match, verified in this file)
+// @f3 0x009b8120
 struct S_00d2f8f0_ArgVtblF3
 {
     void* unk00;
@@ -657,7 +656,7 @@ class ShapeCollectionAgent
 };
 
 // Iterates m_pAgents, creating or cleaning up collision agents per shape key based on filter results, and processes contact points when enabled.
-// @f3 0x009b7fa0 (community match, verified in this file)
+// @f3 0x009b7fa0
 namespace Native1495 {
 CollisionAgent* __cdecl FUN_00990590();
 struct Collection:HkShape{virtual void v04();virtual void v08();virtual void v0c();virtual void v10();virtual const ShapeContainer* GetShapeContainer()const;};
@@ -1125,7 +1124,7 @@ void __cdecl hkpBvTreeAgent_staticLinearCast(const S_00d30f50_CdBody& bodyA, con
                           S_00d30f50_CdPointCollector* startCollector) throw();
 
 // Performs a linear cast against a BvTree shape by querying AABB hits and dispatching narrow-phase linear cast for each hit shape.
-// @f3 0x009b9ff0 (community match, verified in this file)
+// @f3 0x009b9ff0
 void __cdecl FUN_009ba7e0(const S_00d30f50_CdBody& bodyA, const S_00d30f50_CdBody& bodyB, const S_00d30f50_LinearCastInput& input, S_00d30f50_Aabb& aabb);
 
 extern DWORD DAT_010f3170;
@@ -1451,7 +1450,7 @@ struct S00d31110_Shape
 typedef void(__cdecl* S00d31110_Func)(S00d31110_Body* a, S00d31110_Body* b, void* input, void* collector);
 
 // Computes the AABB of bodyB, collects shape hits, and dispatches collision callbacks for each enabled child shape via the dispatcher.
-// @f3 0x009ba1b0 (community match, verified in this file)
+// @f3 0x009ba1b0
 extern unsigned long DAT_0116913c,DAT_010f3170;
 extern const char DAT_00e7eb94[],DAT_00e7e9a0[],DAT_00e7eb84[],DAT_00e0811c[];
 typedef void*(__stdcall* TlsGetter518)(unsigned long);

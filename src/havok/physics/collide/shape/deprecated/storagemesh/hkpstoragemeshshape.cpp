@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/deprecated/storagemesh/hkpstoragemeshshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/storagemesh/hkpstoragemeshshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/deprecated/storagemesh/hkpstoragemeshshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/storagemesh/hkpstoragemeshshape.cpp)
 
 #include "havok/hkpStorageMeshShape.h"
 
@@ -162,7 +161,7 @@ class FUN_00d4bab0 : public FUN_00dcd310
     hkArrayD4B<int> m_60;
 };
 
-// @f3 0x009d69b0 (community match, verified in this file)
+// @f3 0x009d69b0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace MeshMemory2109 {
 extern unsigned long DAT_010f3170;
@@ -393,7 +392,7 @@ class FUN_00d4b400 : public FUN_00d4bd60
 };
 
 // Destructor that calls FUN_00c905b0 on each element of m_children.
-// @f3 0x009d6380 (community match, verified in this file)
+// @f3 0x009d6380
 namespace Native925 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
@@ -674,7 +673,7 @@ __forceinline hkpMeshShapeSubpartD4B* ExpandInit480(hkArrayD4B<hkpMeshShapeSubpa
 }
 
 // Copies a mesh subpart's vertex, index, material, and extra data into owned storage arrays and updates the subpart's pointers and strides.
-// @f3 0x009d6410 (community match, verified in this file)
+// @f3 0x009d6410
 extern "C" void _ReadWriteBarrier(void);
 namespace storage_mesh_subpart {
 extern unsigned int DAT_010f3170;

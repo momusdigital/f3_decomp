@@ -1,10 +1,7 @@
-// src/havok/physics/utilities/serialize/hkpphysicsdata_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/physics/utilities/serialize/hkpphysicsdata.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/serialize/hkpphysicsdata_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/havok/physics/utilities/serialize/hkpphysicsdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/serialize/hkpphysicsdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/serialize/hkpphysicsdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/serialize/hkpphysicsdata.cpp)
 #include "havok/hkpPhysicsData.h"
 int __cdecl hkString_strCasecmp(int, int);
 struct FUN_00d4c000
@@ -964,7 +961,7 @@ static __forceinline void moveConnected(SplitSystem* from, SplitSystem* to, Spli
     hkpPhysicsSystem_removeRigidBody(from, to, encoded);
 }
 
-// @f3 0x009d8f20 (community match, verified in this file)
+// @f3 0x009d8f20
 extern const char DAT_00e32744[];
 extern const char DAT_00e80160[];
 extern const char DAT_00e80174[];

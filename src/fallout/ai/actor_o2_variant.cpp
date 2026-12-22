@@ -1,8 +1,7 @@
 #include <math.h>
 #include <windows.h>
 #include "f3_common.h"
-// src/fallout/ai/actor_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout/ai/actor.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout/ai/actor_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "Actor.h"
 
@@ -271,7 +270,7 @@ struct FUN_00c6ffc0_Class
     void FUN_00c6ffc0();
 };
 
-// @f3 0x008ecaa0 (community match, verified in this file)
+// @f3 0x008ecaa0
 // pdb: bhkCharacterController::KillDisplayGeometry | bhkCharacterController.obj | fnv360_0822_retail, call_seq, medium
 void FUN_00c6ffc0_Class::FUN_00c6ffc0()
 {
@@ -423,7 +422,7 @@ inline unsigned char GetFlag6(unsigned short w)
     return (unsigned char)(w >> 6) & 1;
 }
 
-// @f3 0x008e7690 (community match, verified in this file)
+// @f3 0x008e7690
 // pdb: bhkRagdollController::CopyPoseTo3D | bhkRagdollController.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: apSkeleton, apPose, arPoseA, arbPrevUseVel, arePrevMotion
 void __cdecl FUN_00c7d3b0(NiNode* param_1, void* param_2, void* param_3, char* param_4, unsigned int* param_5)
@@ -557,7 +556,7 @@ struct FUN_00c7d630_t
     void FUN_00c79a50();
 };
 
-// @f3 0x008e7b20 (community match, verified in this file)
+// @f3 0x008e7b20
 namespace f3m_008e7b20 {
 struct WorkArea { int unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c; };
 struct Node {
@@ -1063,7 +1062,7 @@ struct FUN_00c7d5c0_cls
     void FUN_00c7d5c0();
 };
 
-// @f3 0x0097db70 (community match, verified in this file)
+// @f3 0x0097db70
 extern "C" void _ReadWriteBarrier();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
@@ -1296,7 +1295,7 @@ __forceinline bool IsNode_c9b(Obj_c9b* pkObj)
     return false;
 }
 
-// @f3 0x00915d30 (community match, verified in this file)
+// @f3 0x00915d30
 extern unsigned char DAT_0108f200;
 extern int DAT_01092a48;
 extern float DAT_01092a50;
@@ -1419,7 +1418,7 @@ class FUN_00c7f970_cls
     void FUN_00c7f970(unsigned int uiNew, unsigned int uiOld);
 };
 
-// @f3 0x0046e640 (community match, verified in this file)
+// @f3 0x0046e640
 struct FUN_0046e5c0_stub
 {
     void FUN_0046e5c0(char* dst, char* src, unsigned int count);
@@ -1472,7 +1471,7 @@ struct hkArrayStandIn
     hkArrayStandIn() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
     {}
 };
-// @f3 0x007c2870 (community match, verified in this file)
+// @f3 0x007c2870
 extern int DAT_0108ec68;
 extern int DAT_0108ec6c;
 extern int DAT_0108ec70;
@@ -1661,7 +1660,7 @@ struct RagController
     }
     void FUN_00c75580(unsigned char enabled);
 };
-// @f3 0x008dc2e0 (community match, verified in this file)
+// @f3 0x008dc2e0
 // pdb: bhkRagdollController::SetLookIKActive | bhkRagdollController.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abActive
 void RagController::FUN_00c75580(unsigned char enabled)
@@ -1938,7 +1937,7 @@ struct Cls
     void FUN_00c7ba50(void* a1, void* a2, bool* a3);
 };
 
-// @f3 0x008e6750 (community match, verified in this file)
+// @f3 0x008e6750
 struct Native2030Pt3{float x,y,z;};struct Native2030NodeC{unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;Native2030Pt3 trans;};
 struct Native2030InnerC{unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned count;};struct Native2030MidC{unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;Native2030InnerC* inner;void FUN_00960f40(void*,void*);};struct Native2030Obj248{int FUN_00960820(void*,float*);};struct Native2030Obj250{void FUN_00944c30(void*,void*,int);};__int64 __cdecl FUN_0086c140();extern float DAT_00f7975c;extern float DAT_00f75448;extern DWORD DAT_010f3170;
 struct Native2030Arena{virtual void v00();virtual void v04();virtual void v08();virtual void v0c();virtual void v10();virtual char* Allocate(unsigned);virtual void Release(char*);unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;char* top;unsigned unk24;char* base;char* limit;};
@@ -2692,7 +2691,7 @@ struct RagdollCtl
     void bhkRagdollController_DisableRagdollAnim(bool);
 };
 
-// @f3 0x008e6bf0 (community match, verified in this file)
+// @f3 0x008e6bf0
 namespace n8e6bf0 {
 struct RMotion8e { char pad[0x14]; bool unk14; };
 struct RRigid8e {
@@ -2894,7 +2893,7 @@ inline S_Elem* GetPhantom(S_Obj* c)
 {
     return c->unk18 == 2 ? (S_Elem*)GetOwner(c) : 0;
 }
-// @f3 0x008f1bf0 (community match, verified in this file)
+// @f3 0x008f1bf0
 struct S_InnerCall;
 extern int DAT_010f2c30;
 struct S_ElemCall
@@ -3575,7 +3574,7 @@ struct KNode : KObject
 
 __declspec(noalias) void* FUN_00c81c50(void* node);
 
-// @f3 0x008f3e60 (community match, verified in this file)
+// @f3 0x008f3e60
 void* __cdecl FUN_008f3950(void* pNode);
 
 struct KRigidBodyView

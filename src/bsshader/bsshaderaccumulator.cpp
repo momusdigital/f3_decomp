@@ -130,7 +130,7 @@ struct BatchRendererDummy
     }
 };
 
-// @f3 0x00ae6dc0 (community match, verified in this file)
+// @f3 0x00ae6dc0
 // pdb: BSShaderAccumulator::StartGroupingAlphas | BSShaderAccumulator.obj | fnv360_0721_beta, call_gap_sim, medium
 // pdb params: aBound, abZPrePass
 void FUN_00b63500_shell::RenderBound(void* aBound, bool abZPrePass)
@@ -267,7 +267,7 @@ struct Self_00b655b0
 };
 
 // Pops every node from the list, frees each node's element and payload, and returns the nodes to a free pool.
-// @f3 0x00ae87d0 (community match, verified in this file)
+// @f3 0x00ae87d0
 extern unsigned int DAT_0106e5a4;
 extern long (__stdcall* DAT_00d9b06c)(long volatile*, long, long);
 // pdb: BSShaderAccumulator::ClearAllBoundVolumes | BSShaderAccumulator.obj | fnv360_0822_retail, call_gap, low

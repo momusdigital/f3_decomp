@@ -1307,7 +1307,7 @@ struct NiNode_b68770 : NiAVObject_b68770
 };
 
 // Recursively applies shader flags 15, 16 and 36 and a float value to geometry objects whose shader type is 8-12, optionally setting iValueE4.
-// @f3 0x00aebb10 (community match, verified in this file)
+// @f3 0x00aebb10
 // pdb: BSShaderPPLightingProperty::SetRefractionRecurse | BSShaderPPLightingProperty.obj | fnv360_0822_retail, call_seq + bridge(call_gap|caller), high
 void __cdecl BSShaderPPLightingProperty_SetRefractionRecurse(NiAVObject_b68770* obj, bool abFlag15, float afFloatValue, bool abFlag16, float afValueE4,
                           bool abFlag36)
@@ -1560,7 +1560,7 @@ __pragma(comment(
     int m58;
 };
 // Checks the PropObj's flags and alpha property and returns a new FUN_00bb4540 built from this, or null after updating m58/m38/m20.
-// @f3 0x00aebc20 (community match, verified in this file)
+// @f3 0x00aebc20
 struct FUN_00422b50 : NiMemObject {
     FUN_00422b50();
     int a00,a04,a08,a0c,a10,a14;
@@ -1994,7 +1994,7 @@ struct Target
     void FUN_00b71450(StrArr*);
     void FUN_00b690d0(StrArr* a);
 };
-// @f3 0x00aec6a0 (community match, verified in this file)
+// @f3 0x00aec6a0
 extern const char* DAT_0116fd98;
 struct CurrentHelpers { void FUN_00af4060(StrArr*); float FUN_00ae9f70(); float FUN_00aea020(); };
 const char* __cdecl FUN_00aabd00(void*);
@@ -2402,7 +2402,7 @@ struct FUN_00b66f50 : FUN_00b71720
 };
 
 // Initialises the object: allocates six texture pointer arrays of size count, two enabled/channels byte arrays, and sets default fields and flags.
-// @f3 0x00aea2f0 (community match, verified in this file)
+// @f3 0x00aea2f0
 extern bool DAT_0116fd94;
 extern float FUN_00dc8368;
 
@@ -3448,7 +3448,7 @@ struct Shader
     Passes* GetPasses(Geom*, unsigned int, unsigned short*, unsigned int, Context*, unsigned char);
 };
 // Selects a pass list by type and may update distance, material alpha, or pass IDs before returning it.
-// @f3 0x00aeaf80 (community match, verified in this file)
+// @f3 0x00aeaf80
 extern GlobalRenderer* DAT_0108f048;
 extern Bound DAT_0108edc8;
 extern float DAT_0116f248, DAT_0116f250, DAT_0116f258, DAT_0116f25c;

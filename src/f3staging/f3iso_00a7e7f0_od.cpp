@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a7e7f0 (community match, verified in this file)
+// @f3 0x00a7e7f0
 // ABI byte views select actual named float subobjects; source layout stays four named fields.
 // Shared exact draft, with scalar global storage and typed vector view for integration.
 #include <math.h>

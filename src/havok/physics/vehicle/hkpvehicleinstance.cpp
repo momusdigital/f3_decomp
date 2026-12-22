@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/vehicle/hkpvehicleinstance.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/hkpvehicleinstance.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/vehicle/hkpvehicleinstance.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/hkpvehicleinstance.cpp)
 
 #include "havok/hkpVehicleInstance.h"
 
@@ -234,7 +233,7 @@ struct VUC_VehicleInstance
     void __thiscall FUN_00e378e0(void* world, void* param2);
 };
 
-// @f3 0x00748fa0 (community match, verified in this file)
+// @f3 0x00748fa0
 struct Obj38_7988 {
     virtual void v0();
     virtual void v1();
@@ -453,7 +452,7 @@ class FUN_00e37910_cls
 };
 
 // Calls V9 on the stored action, then calls ProcessTarget on the entity's world with the stored entity.
-// @f3 0x00423be0 (community match, verified in this file)
+// @f3 0x00423be0
 class SaveWriter_423be0
 {
   public:

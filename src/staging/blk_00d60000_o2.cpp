@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00d60000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d60000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -471,7 +470,7 @@ class hkDerivedD6A : public hkBaseD6A
 };
 
 // Placement-constructs an hkDerivedD6A at pvObject with a finish-loaded flag built from iFinishing, if pvObject is non-null.
-// @f3 0x008e8c10 (community match, verified in this file)
+// @f3 0x008e8c10
 class FUN_008f7c10 {
 public:
     FUN_008f7c10();
@@ -589,7 +588,7 @@ struct FUN_00d61520_cls
     int unk00;
     int __thiscall FindOffset(int a, int b);
 };
-// @f3 0x00684960 (community match, verified in this file)
+// @f3 0x00684960
 // pdb: StatsMenu::StimpakTargetConditionCallback | StatsMenu.obj | fnv360_0721_beta, call_gap, low
 // pdb params: aHO
 int FUN_00d61520_cls::FindOffset(int a, int b) {
@@ -670,7 +669,7 @@ struct hkStringD618
     ResultFlag ReplaceChar(char from, char to, int replaceType);
 };
 
-// @f3 0x00923a80 (community match, verified in this file)
+// @f3 0x00923a80
 // pdb: hkArrayBase<char>::copy | hkStringBuf.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: dst, src, n
 ResultFlag hkStringD618::ReplaceChar(char from, char to, int replaceType)
@@ -1153,7 +1152,7 @@ class FUN_00d63370_class
 };
 
 // Rebuilds the debug display buffer with each physics world, then passes the buffer and its length to the display handler.
-// @f3 0x009ef890 (community match, verified in this file)
+// @f3 0x009ef890
 class DisplayHandlerX
 {
   public:
@@ -2587,7 +2586,7 @@ const PivotsC320* volatile pivotsSourceC320;
 RigidTransform* volatile outASourceC320;
 RigidTransform* volatile outBSourceC320;
 
-// @f3 0x00a00dd0 (community match, verified in this file)
+// @f3 0x00a00dd0
     extern float DAT_01063590;
     extern float DAT_01063594;
     extern float DAT_00e368bc;
@@ -2639,7 +2638,7 @@ void caller_a00dd0()
 }
 }   // namespace f3m_00a00dd0
 
-// @f3 0x00a00dc0 (community match, verified in this file)
+// @f3 0x00a00dc0
 namespace f3m_00a00dc0 {
 struct Integrator_a00dc0
 {

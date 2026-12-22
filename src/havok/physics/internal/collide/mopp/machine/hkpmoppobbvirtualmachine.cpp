@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/internal/collide/mopp/machine/hkpmoppobbvirtualmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppobbvirtualmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/mopp/machine/hkpmoppobbvirtualmachine.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppobbvirtualmachine.cpp)
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
@@ -93,7 +92,7 @@ struct GridCell {
     void Execute(GridScratch* s, unsigned char* p, int z);
 };
 
-// @f3 0x00a52f70 (community match, verified in this file)
+// @f3 0x00a52f70
 // pdb: hkpMoppObbVirtualMachine::queryAabb | hkpMoppObbVirtualMachine.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: code, aabb, primitives_out
 void GridCell::FUN_00dd1da0(GridSource* a1, GridBounds* a2, int a3) {
@@ -177,7 +176,7 @@ struct VirtualMachine {
   int* destination=&out->data[out->size]; ++out->size; *destination=value; }
 };
 // Executes a MOPP BVH tree traversal from a QueryState, recursing on diagonal and axial branches, and emits a hit via AddHit on a leaf.
-// @f3 0x00a52420 (community match, verified in this file)
+// @f3 0x00a52420
 extern ErrorReporter* DAT_010f3364;
 extern unsigned char DAT_0116c47c;
 extern bool __cdecl FUN_00a284b0(int);

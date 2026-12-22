@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/util/hkpworldconstraintutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldconstraintutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/util/hkpworldconstraintutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldconstraintutil.cpp)
 
 struct S_00d27820_Node;
 struct S_00d27820_Buf
@@ -73,7 +72,7 @@ struct S_00d27820_P
 void __cdecl FUN_00cb1270(int a, int b, char* c);
 
 // Removes the record p->unk30 from its node lists, shifts the following records down, adjusts buffer sizes and counts, and calls FUN_00c905b0.
-// @f3 0x009a9220 (community match, verified in this file)
+// @f3 0x009a9220
 void __cdecl FUN_009234f0(int a, int b, char* c);
 
 /* Local view of the record / node pair, offsets taken from the assembly. */
@@ -372,7 +371,7 @@ extern const hkUint16 DAT_010cb7a8[];
 hkpModifierConstraintAtom* __cdecl FUN_00d277f0(hkpConstraintInstance* instance);
 
 // Splices newModifier into the modifier atom chain of instance, updating child pointers and accumulating solver stats on the owner.
-// @f3 0x009a9550 (community match, verified in this file)
+// @f3 0x009a9550
 struct hkpConstraintInstanceF3
 {
     int unk00;

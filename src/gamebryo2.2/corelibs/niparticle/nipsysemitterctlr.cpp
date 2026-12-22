@@ -879,7 +879,7 @@ extern unsigned char DAT_01096968;
 extern GlobalObjectO2_00a7b610 DAT_011f407c;
 
 // Returns vf54() if nonzero; otherwise looks up an object by DAT_011f407c and returns a value indexed by its key, or 0.
-// @f3 0x00abbd40 (community match, verified in this file)
+// @f3 0x00abbd40
 C1BF90Result* __cdecl FUN_00424d50(const void* objectType, C1BF90Target* target);
 
 // pdb: NiPSysEmitterCtlr::GetEmitterActiveInterpolator | NiPSysEmitterCtlr.obj | fnv360_0822_retail, caller_sim, high

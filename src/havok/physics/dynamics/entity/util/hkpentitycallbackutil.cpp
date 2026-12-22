@@ -1,7 +1,6 @@
 #include "f3_common.h"
 #include "havok/hkMonitorStream.h"
-// src/havok/physics/dynamics/entity/util/hkpentitycallbackutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/util/hkpentitycallbackutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/entity/util/hkpentitycallbackutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/util/hkpentitycallbackutil.cpp)
 
 struct CFF9B0SmallArray
 {
@@ -208,7 +207,7 @@ static void FUN_00cff9b0(Array833& listeners)
     }
 }
 // Invokes HandleContactPointEvent on each non-null contact point listener in world->contactPointListeners, then removes null entries via FUN_00cff9b0.
-// @f3 0x009884d0 (community match, verified in this file)
+// @f3 0x009884d0
 void __cdecl FUN_00cfff00(World833* world, ContactPointEvent* event)
 {
     ActionArrayF3& listeners = world->m_actionListeners;
@@ -406,7 +405,7 @@ struct Class_00cffab0
 };
 
 // Calls vfn2 on the container's listeners, then vfn4 / vfn6 on the other listener arrays until each is empty, with UpdateNodeSlotIndices in between.
-// @f3 0x00987de0 (community match, verified in this file)
+// @f3 0x00987de0
 void __cdecl FUN_00cffab0(Class_00cffab0* obj)
 {
     Container_00cffab0* container = obj->m_container214;
@@ -854,7 +853,7 @@ struct ProfOwner_cffa00
 };
 
 // Iterates pOwner->m_pItems in reverse, writing TtentAddCb/Et rdtsc ticks to the TLS ProfBuf and calling vtbl04 on each item.
-// @f3 0x00987d30 (community match, verified in this file)
+// @f3 0x00987d30
 // pdb: hkpWorldCallbackUtil::fireEntityAdded | hkpWorldCallbackUtil.obj | fnv360_0721_beta, ustr_rel, low, conflict (skyrim: hkpEntityCallbackUtil::fireEntityAdded)
 // pdb params: world, entity
 void __cdecl FUN_00cffa00(ProfOwner_cffa00* pOwner)

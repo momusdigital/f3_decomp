@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/miscagent/transform/hkptransformagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/transform/hkptransformagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/miscagent/transform/hkptransformagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/transform/hkptransformagent.cpp)
 
 struct CollisionAgentFunctionTable {
     void* f0;
@@ -515,7 +514,7 @@ struct HandlerEntry {
     int unk04; int unk08; int unk0c; int unk10;
 };
 // Allocates a 16-byte Header, fills tag/format/userValue, runs workspace setup, selects a handler by kind from a table and stores its return in header->result.
-// @f3 0x009cd4e0 (community match, verified in this file)
+// @f3 0x009cd4e0
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall *DAT_00d9b080)(unsigned long);
 
@@ -741,7 +740,7 @@ struct S_00d431b0 {
 };
 
 // Copies the rows, blk, u90-u9c, fa0-fa8 and ba-bc members from o into this object and returns *this.
-// @f3 0x009cdcb0 (community match, verified in this file)
+// @f3 0x009cdcb0
 // pdb: hkMotionState::hkMotionState | hkpTransformAgent.obj | fnv360_0822_retail, call_seq, high
 // pdb params: __that
 S_00d431b0& S_00d431b0::CopyFrom(const S_00d431b0& o)
@@ -1010,7 +1009,7 @@ template <class AGENT> struct S_00d43030_Symmetric : AGENT {
 };
 
 // Allocates a symmetric TransformAgent for the two bodies and returns it as an Agent pointer.
-// @f3 0x009cdb30 (community match, verified in this file)
+// @f3 0x009cdb30
 struct S9cdb30_TransformAgent : S_00d43030_Agent {
     S_00d43030_Agent* m_pAgent;
     __forceinline void* operator new(unsigned int nbytes)
@@ -1183,7 +1182,7 @@ struct S_00d42b50_Cls {
     void hkpTransformAgent_processCollision(const S_00d42b50_CdBody& bodyA, const S_00d42b50_CdBody& bodyB, const S_00d42b50_Input& input, S_00d42b50_Output& output);
 };
 
-// @f3 0x009cd5c0 (community match, verified in this file)
+// @f3 0x009cd5c0
 // pdb: hkpTransformAgent::processCollision | hkpTransformAgent.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 void S_00d42b50_Cls::hkpTransformAgent_processCollision(const S_00d42b50_CdBody& bodyA, const S_00d42b50_CdBody& bodyB, const S_00d42b50_Input& input, S_00d42b50_Output& output)
 {

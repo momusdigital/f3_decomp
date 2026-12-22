@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/bilateral/limitedhinge/hkplimitedhingeconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/limitedhinge/hkplimitedhingeconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/bilateral/limitedhinge/hkplimitedhingeconstraintdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/limitedhinge/hkplimitedhingeconstraintdata.cpp)
 
 #include "havok/hkpLimitedHingeConstraintData.h"
 
@@ -9,7 +8,7 @@ struct FUN_00cb8af0_cls
     void* __thiscall FUN_00cb8af0(int arg);
 };
 
-// @f3 0x0043bce0 (community match, verified in this file)
+// @f3 0x0043bce0
 extern void* __cdecl FUN_00564400(int arg, void* member, int mode);
 
 // pdb: TESDataHandler::AddTopic | TESDataHandler.obj | fnv360_0822_retail, objrun, medium
@@ -34,7 +33,7 @@ void __thiscall FUN_00cb8b10Class::FUN_00cb8b10(int* apUnused, int* a2)
 }
 
 // Stores b at self+0xa2 and its negation at self+0xb6; if a is non-null, zeroes four floats at a->0x30->0x1c.
-// @f3 0x0092b6d0 (community match, verified in this file)
+// @f3 0x0092b6d0
 // pdb: hkpLimitedHingeConstraintData::setMotorActive | hkpLimitedHingeConstraintData.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: instance, toBeEnabled
 void __fastcall FUN_00cb8fe0(char* self, int, int a, bool b)

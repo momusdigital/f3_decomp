@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp)
 
 extern "C" void __cdecl hkpMoppCodeGenerator_resize();
 
@@ -270,7 +269,7 @@ struct S_00e06aa0
     void hkpMoppDefaultAssembler_releaseNode(S_00e06aa0_Item* item);
 };
 // If the item is not flagged and this object is enabled, frees the item's two pointers through the pool and nulls them.
-// @f3 0x00a86210 (community match, verified in this file)
+// @f3 0x00a86210
 struct R2_Obj
 {
     int unk00;
@@ -1521,7 +1520,7 @@ struct S_00e07da0_Tree
 };
 
 // Recursively builds a region for node from parent and region, merging child bounds and states into node->info.
-// @f3 0x00a87830 (community match, verified in this file)
+// @f3 0x00a87830
 namespace n_a87830
 {
 struct Node;
@@ -2052,7 +2051,7 @@ struct Tree07400
     void hkpMoppDefaultAssembler_calcTermCut(Node07400* node, Region07400* region);
 };
 
-// @f3 0x00a86eb0 (community match, verified in this file)
+// @f3 0x00a86eb0
 // pdb: hkpMoppDefaultAssembler::calcTermCut | hkpMoppDefaultAssembler.obj | fnv360_0822_debug, call_gap_sim, high
 // pdb params: currentNode, currentInfo
 // pdb: hkpMoppDefaultAssembler::calcTermCut | hkpMoppDefaultAssembler.obj | fnv360_0822_debug, call_gap_sim, high (was: ComputeNodeBounds)
@@ -2266,7 +2265,7 @@ struct MyTree
 };
 
 // Recursively returns a shift level for n: a value from f3c, f58 and f60 for a leaf, else the minimum over its children, setting bb on some nodes.
-// @f3 0x00a86c10 (community match, verified in this file)
+// @f3 0x00a86c10
 struct __declspec(align(8)) NativeKdCtx : KdCtx {
     explicit NativeKdCtx(const KdCtx& source):KdCtx(source) {}
     void FUN_00a85e30(KdNode*);
@@ -2429,7 +2428,7 @@ struct FUN_00e07b90_vector
     float x, y, z, w;
 };
 // Stores the minimum corner of bounds into result and sets result->w to a scale factor derived from the largest axis extent.
-// @f3 0x00a87650 (community match, verified in this file)
+// @f3 0x00a87650
 static __forceinline void SetVecF3(FUN_00e07b90_vector* v, float x, float y, float z, float w)
 {
     v->x = x;
@@ -3050,7 +3049,7 @@ struct CodeCopySource : FUN_00e065f0
 };
 
 // Writes converter-produced reference data and then source's data into destination, adjusts fixups, and returns how far destination's offset grew.
-// @f3 0x00a882d0 (community match, verified in this file)
+// @f3 0x00a882d0
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 void* __cdecl FUN_009234e0(void*, const void*, int);
@@ -3298,7 +3297,7 @@ struct Tree : public FUN_00e09640_class
 typedef void(__thiscall* Vf18Fn)(Tree*, S_00e07da0_Node*, void*) throw();
 
 // Sets up MyBounds and MyRegion state for node, then writes node data into streams via m_pAssemblerHelper if present, else calls OptimizeTree.
-// @f3 0x00a88610 (community match, verified in this file)
+// @f3 0x00a88610
 // Game function 00a88610 = hkpMoppDefaultAssembler::assemble (Havok 5.5.0, hkpInternal.lib, hkpMoppDefaultAssembler.obj),
 // defined under the unit's stand-in symbol Tree::hkpMoppDefaultAssembler_assemble, with the file-static function it calls,
 // copyCodeAndEmbedTerminals (FUN_00a882d0). The call at +0x3d7 passes that function's second parameter in esi:

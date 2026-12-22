@@ -173,7 +173,7 @@ static __forceinline int IsShaderProp_00b9e770(char* prop)
 }
 
 // Walks the list at self+0x138, clears field +0x38 of each item's shader property, then nulls the list head.
-// @f3 0x00b20af0 (community match, verified in this file)
+// @f3 0x00b20af0
 static __forceinline int IsShaderPropRange_b20af0(char* prop)
 {
     unsigned int t = *(unsigned int*)(prop + 0x1c);
@@ -1337,7 +1337,7 @@ class MultiBoundLists
     NiRefObject* ActivatePending();
 };
 // If pending is nonempty, pops its last item, appends it to active, and returns the popped value.
-// @f3 0x00af07e0 (community match, verified in this file)
+// @f3 0x00af07e0
 class RestartMultiBoundLayout
 {
   public:
@@ -1958,7 +1958,7 @@ struct ShadowSceneLight_b9f480
 };
 
 // For qualifying shader properties, searches the geometry list; a match may move before pIter, otherwise the geometry is processed and passed to a list helper.
-// @f3 0x00b21960 (community match, verified in this file)
+// @f3 0x00b21960
 struct RTTI504 {const char* name;const RTTI504* parent;};
 extern const RTTI504 DAT_0117a620;
 struct Shader504 {virtual void slot00();virtual void slot04();virtual const RTTI504* Type();};
@@ -3329,7 +3329,7 @@ struct ShadowUpdate_b9e : ShadowSceneLight
     void FUN_00b9e970(CameraCullView_b9e*);
 };
 // Culls the shadow light against the camera frustum, computes distance-based fade factors, and marks lighting shaders dirty when state changes.
-// @f3 0x00b20b40 (community match, verified in this file)
+// @f3 0x00b20b40
 namespace task1896 {
 struct LightView {
     void* vtable;

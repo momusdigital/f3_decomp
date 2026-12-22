@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00d00000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00d00000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00d00000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00d00000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d00000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 
 #include <xmmintrin.h>
@@ -55,7 +52,7 @@ struct BigState
     BigState& FUN_00d105b0(const BigState& o);
 };
 
-// @f3 0x00990200 (community match, verified in this file)
+// @f3 0x00990200
 // pdb: hkpSolverInfo::operator= | hkpContinuousSimulation.obj | fnv360_0822_debug, call_gap, high
 // pdb params: __that
 BigState& BigState::FUN_00d105b0(const BigState& o)
@@ -249,7 +246,7 @@ struct __declspec(align(16)) FUN_00c9ce00_cls
     int unk21c;
     void FUN_00c9ce00(int);
 };
-// @f3 0x009d4840 (community match, verified in this file)
+// @f3 0x009d4840
 struct FUN_0090b6c0_arg
 {
     int iValue;

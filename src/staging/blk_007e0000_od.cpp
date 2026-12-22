@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_007e0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_007e0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -37,7 +36,7 @@ struct Loader_S
     ModelLoader* operator->();
 };
 // If g_011db63c is nonzero, calls the model loader with DAT_011a0bb0, true, true, then sets g_011db63c to 0.
-// @f3 0x00452cd0 (community match, verified in this file)
+// @f3 0x00452cd0
 struct A1450MemoryManager { void Deallocate(void*); };
 extern A1450MemoryManager DAT_011f6238;
 struct FUN_00cbc810_cls { void RemoveKey(unsigned int* key); };

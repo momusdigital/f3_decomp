@@ -550,7 +550,7 @@ struct NiPSysPlanarColliderView : public NiPSysPlanarCollider
 };
 
 // Appends the base collider strings plus collider object name, width, height and X/Y axis strings to pkStrings.
-// @f3 0x00ac9fe0 (community match, verified in this file)
+// @f3 0x00ac9fe0
 // pdb: NiPSysPlanarCollider::GetViewerStrings | NiPSysPlanarCollider.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void NiPSysPlanarColliderView::FUN_00c29b70(NiViewerStringsArray* pkStrings)

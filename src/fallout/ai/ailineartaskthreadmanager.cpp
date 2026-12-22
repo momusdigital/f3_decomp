@@ -225,7 +225,7 @@ struct FUN_008c7a70_shell
     void WaitForEvent(int aiEvent);
 };
 // Waits indefinitely on the event at ppEvents[aiIndex][aiEvent].
-// @f3 0x00406d70 (community match, verified in this file)
+// @f3 0x00406d70
 void __stdcall FUN_00406d70_probe(int a, int b);
 
 struct FUN_00406d70_shell

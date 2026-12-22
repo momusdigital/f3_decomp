@@ -2,7 +2,7 @@
 #include "f3_common.h"
 #include "effectitem_decls.h"
 
-// @f3 0x006f7fa0 (community match, verified in this file)
+// @f3 0x006f7fa0
 struct FUN_0045e360_cls
 {
     bool FUN_0045e360();

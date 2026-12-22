@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x009ce380 (community match, verified in this file)
+// @f3 0x009ce380
 #include <math.h>
 namespace f3m_009ce380 {
 namespace Bounds009ce380 {

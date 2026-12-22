@@ -1,11 +1,10 @@
 #include <windows.h>
-// src/f3staging/f3blk_005a0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_005a0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x005bab10 (community match, verified in this file)
+// @f3 0x005bab10
 namespace f3m_005bab10 {
 
 struct Table { void (__thiscall* f0)(void*); void (__thiscall* f1)(void*); void (__thiscall* release)(void*,void*); };
@@ -57,7 +56,7 @@ Owner::~Owner() {
 }
 }   // namespace f3m_005bab10
 
-// @f3 0x005a72a0 (community match, verified in this file)
+// @f3 0x005a72a0
 namespace f3m_005a72a0 {
 namespace FormCapability {
 
@@ -214,7 +213,7 @@ bool __cdecl FUN_005a72a0(const Form* form, int kind)
 }
 }   // namespace f3m_005a72a0
 
-// @f3 0x005accf0 (community match, verified in this file)
+// @f3 0x005accf0
 namespace f3m_005accf0 {
 struct Owner5accf0 {
     char unk00;
@@ -248,7 +247,7 @@ void Owner5accf0::FUN_005accf0(int a2)
 }
 }   // namespace f3m_005accf0
 
-// @f3 0x005b8620 (community match, verified in this file)
+// @f3 0x005b8620
 namespace f3m_005b8620 {
 struct Array5b8620 {
  void** table; void* buffer; unsigned count; unsigned capacity;
@@ -268,7 +267,7 @@ void Array5b8620::FUN_005b8620(unsigned amount,unsigned copyCount) {
 }
 }   // namespace f3m_005b8620
 
-// @f3 0x005a22f0 (community match, verified in this file)
+// @f3 0x005a22f0
 #include <windows.h>
 namespace f3m_005a22f0 {
 namespace Release160{
@@ -279,7 +278,7 @@ void Owner160::FUN_005a22f0(){if(!InterlockedDecrement(&references)&&this){FUN_0
 }
 }   // namespace f3m_005a22f0
 
-// @f3 0x005aff50 (community match, verified in this file)
+// @f3 0x005aff50
 #include <windows.h>
 namespace f3m_005aff50 {
 
@@ -328,7 +327,7 @@ FUN_005aff50::FUN_005aff50(unsigned int a, float b, unsigned int c, unsigned int
 }
 }   // namespace f3m_005aff50
 
-// @f3 0x005a6550 (community match, verified in this file)
+// @f3 0x005a6550
 namespace f3m_005a6550 {
 namespace q162 {
 struct P3 { float x,y,z; };
@@ -631,7 +630,7 @@ float Owner::FUN_005a6550(Ref* obj, int unused)
 }   // namespace f3m_005a6550
 
 
-// @f3 0x005a11e0 (community match, verified in this file)
+// @f3 0x005a11e0
 #include <windows.h>
 extern unsigned char DAT_01073d7c;
 extern const float DAT_00f65f18;
@@ -910,7 +909,7 @@ void Owner::FUN_005a11e0(PrimitiveSource* source,float factor) {
 
 }   // namespace f3m_005a11e0
 
-// @f3 0x005ae7e0 (community match, verified in this file)
+// @f3 0x005ae7e0
 #include <string.h>
 namespace f3m_005ae7e0 {
 
@@ -976,7 +975,7 @@ void Obj5ae7e0::FUN_005ae7e0(int a0)
 }
 }   // namespace f3m_005ae7e0
 
-// @f3 0x005a2490 (community match, verified in this file)
+// @f3 0x005a2490
 namespace f3m_005a2490 {
 namespace f3m_005a2490 {
 // pdb: ActorValue::ToArrayIndex | ActorValue.obj | fnv360_0822_retail, call_seq, medium

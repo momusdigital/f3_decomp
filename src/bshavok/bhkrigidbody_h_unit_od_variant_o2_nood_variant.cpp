@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/bshavok/bhkrigidbody_h_unit_od_variant_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/bshavok/bhkrigidbody_h_unit_od_variant.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/bshavok/bhkrigidbody_h_unit_od_variant_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/bshavok/bhkrigidbody_h_unit_od_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/bshavok/bhkrigidbody_h_unit.cpp functions whose prologue its flags cannot
-// produce (ebp frame in an /O2 unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/bshavok/bhkrigidbody_h_unit_od_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "bhkrigidbody.h"
 
 struct S8d280_Quad
@@ -371,7 +368,7 @@ struct __declspec(align(16)) AlignedDynamicArray
     }
 };
 extern void __cdecl ExtractPoint(PointFormat*, const FloatVector*);
-// @f3 0x009010b0 (community match, verified in this file)
+// @f3 0x009010b0
 extern const char str_00e348f8[];
 extern const char str_00de0224[];
 extern const char str_00e348f4[];
@@ -867,7 +864,7 @@ struct Q8f6e0_Obj
     int FUN_00c8f6e0(Q8f6e0_Arg* a);
     int FUN_00c87710(Q8f6e0_Arg* a);
 };
-// @f3 0x009018d0 (community match, verified in this file)
+// @f3 0x009018d0
 extern "C" __declspec(dllimport) void* __stdcall fnv_TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 extern Q8f6e0_Report* DAT_010f3364;

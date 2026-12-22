@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsysagedeathmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysagedeathmodifier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nipsysagedeathmodifier.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysagedeathmodifier.cpp)
 
 struct NiRTTI;
 extern NiRTTI g_01202798;
@@ -181,7 +180,7 @@ struct FUN_00c2f2c0_shell : Base00c319e0
     char* m_pSpawnModifier;
     void FUN_00c2f2c0(StrArr* pkStrings);
 };
-// @f3 0x00acf720 (community match, verified in this file)
+// @f3 0x00acf720
 // pdb: NiPSysAgeDeathModifier::GetViewerStrings | NiPSysAgeDeathModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void FUN_00c2f2c0_shell::FUN_00c2f2c0(StrArr* pkStrings)

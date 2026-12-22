@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nilookatcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilookatcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nilookatcontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilookatcontroller.cpp)
 
 struct NiTimeController
 {
@@ -305,7 +304,7 @@ struct LookAt : BaseLoad
     unsigned short flags;
     void FUN_00a4ce20(NiStream& stream);
 };
-// @f3 0x008c6d60 (community match, verified in this file)
+// @f3 0x008c6d60
 struct FnvBaseLoadStd
 {
     void FUN_008381d0(NiStream& stream);

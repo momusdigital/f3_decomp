@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/version/hkversionutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/version/hkversionutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionutil.cpp)
 
 extern "C" void __cdecl VisitObjectList(int, int);
 
@@ -145,7 +144,7 @@ class hkVisitorDC12
     void hkStructureLayout_computeMemberOffsetsInplace(void* pvObject, hkPointerMapDC12& kDone, int iFlags) throw();
 };
 
-// @f3 0x0093e5f0 (community match, verified in this file)
+// @f3 0x0093e5f0
 struct StubPMDC12 {
     int unk00;
     int unk04;

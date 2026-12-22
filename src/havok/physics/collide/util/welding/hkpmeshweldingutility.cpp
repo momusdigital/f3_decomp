@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/util/welding/hkpmeshweldingutility.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/util/welding/hkpmeshweldingutility.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/util/welding/hkpmeshweldingutility.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/util/welding/hkpmeshweldingutility.cpp)
 
 struct ComparisonResult
 {
@@ -224,7 +223,7 @@ __declspec(align(16)) struct QueryBuffer
 int FUN_00dde4c0(Iface* self, void* a, void* b, int idx, int zero, int* out);
 
 // Reads a flag, clears it, runs up to three sub-queries via FUN_00dde4c0, sets result false if any returns 1, then restores the flag.
-// @f3 0x00a56160 (community match, verified in this file)
+// @f3 0x00a56160
 struct SubIface
 {
     virtual void s00();
@@ -804,7 +803,7 @@ struct __declspec(align(16)) Item
     int payload;
 };
 
-// @f3 0x00a560b0 (community match, verified in this file)
+// @f3 0x00a560b0
 extern float DAT_01065384;
 namespace f3m_00a560b0 {
 namespace c_00a560b0 {

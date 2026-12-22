@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00500000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00500000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00515c10 (community match, verified in this file)
+// @f3 0x00515c10
 namespace f3m_00515c10 {
 extern "C" void* __cdecl _alloca(unsigned int);
 
@@ -142,7 +141,7 @@ char Matrix44_shell::FUN_00515c10(CB20B0_Class* a2)
 }
 }   // namespace f3m_00515c10
 
-// @f3 0x0050ae40 (community match, verified in this file)
+// @f3 0x0050ae40
 namespace f3m_0050ae40 {
 extern "C" void* __cdecl _alloca(unsigned);
 struct File50ae{
@@ -305,7 +304,7 @@ struct Owner50ae{void**table;int unk04;int unk08;int unk0C;int unk10;int unk14;i
 bool Owner50ae::FUN_0050ae40(File50ae*file){if(file->TESFile_GetTESForm()!=5)return false;FUN_00454410(file);unsigned chunk=file->TESFile_GetTESChunk();while(chunk){switch(chunk){case 0x4e4f4349:TESTexture_LoadTextureChunk(this?&icon:0,file);break;case 0x444e424f:((void(__thiscall*)(Owner50ae*,File50ae*))table[56])(this,file);break;case 0x44494445:{char*text=(char*)_alloca(file->chunkSize);file->FUN_00447d60(text,512);((void(__thiscall*)(Owner50ae*,char*))table[77])(this,text);break;}}if(!file->TESFile_NextChunk())break;chunk=file->TESFile_GetTESChunk();}return true;}
 }   // namespace f3m_0050ae40
 
-// @f3 0x0050aa60 (community match, verified in this file)
+// @f3 0x0050aa60
 namespace f3m_0050aa60 {
 extern "C" void* __cdecl _alloca(unsigned);
 struct File50aa{
@@ -468,7 +467,7 @@ struct Owner50aa{void**table;int unk04;int unk08;int unk0C;int unk10;int unk14;L
 bool Owner50aa::FUN_0050aa60(File50aa*file){FUN_00454410(file);TESForm_SetInitialized(0);unsigned chunk=file->TESFile_GetTESChunk();while(chunk){switch(chunk){case 0x4d414e4c:{unsigned id=0;file->FUN_00448800(&id);unsigned value=id;list.FUN_0061c430(&value);break;}case 0x444e424f:((void(__thiscall*)(Owner50aa*,File50aa*))table[56])(this,file);break;case 0x44494445:{char*text=(char*)_alloca(file->chunkSize);file->FUN_00447d60(text,512);((void(__thiscall*)(Owner50aa*,char*))table[77])(this,text);break;}}if(!file->TESFile_NextChunk())break;chunk=file->TESFile_GetTESChunk();}return true;}
 }   // namespace f3m_0050aa60
 
-// @f3 0x0050b9a0 (community match, verified in this file)
+// @f3 0x0050b9a0
 #include <malloc.h>
 namespace f3m_0050b9a0 {
 extern "C" void* __cdecl _alloca(unsigned);
@@ -481,7 +480,7 @@ struct Owner50b9 {Table50b9* unk00;int unk04,unk08,unk0C,unk10,unk14;Part50b9 un
 bool Owner50b9::FUN_0050b9a0(Stream50b9* stream){FUN_00454410(stream);TESForm_SetInitialized(0);unsigned tag=stream->TESFile_GetTESChunk();while(tag){switch(tag){case 'MANF':{char* text=(char*)_alloca(stream->unk25C);stream->FUN_00447d60(text,0);unk18.unk00->unk10(&unk18,text);break;}case 'DNBO':unk00->unkE0(this,stream);break;case 'DIDE':{char* text=(char*)_alloca(stream->unk25C);stream->FUN_00447d60(text,0x200);unk00->unk134(this,text);break;}}if(!stream->TESFile_NextChunk())break;tag=stream->TESFile_GetTESChunk();}return true;}
 }   // namespace f3m_0050b9a0
 
-// @f3 0x005066c0 (community match, verified in this file)
+// @f3 0x005066c0
 #include <stdlib.h>
 #include <string.h>
 

@@ -1,13 +1,12 @@
 #include <windows.h>
 #include <windows.h>
 #include <string.h>
-// src/f3staging/f3blk_00620000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00620000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0063ade0 (community match, verified in this file)
+// @f3 0x0063ade0
 namespace f3m_0063ade0 {
 namespace n63ade0 {
 void __cdecl FUN_0063a400();
@@ -137,7 +136,7 @@ bool Menu75d250::FUN_0063ade0(int aiAction, int aiUnused)
 }
 }   // namespace f3m_0063ade0
 
-// @f3 0x00637340 (community match, verified in this file)
+// @f3 0x00637340
 extern const char DAT_00e03f9c[],DAT_00e04758[];
 namespace f3m_00637340 {
 namespace Task1941 {

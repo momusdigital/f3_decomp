@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/convexagent/capsuletriangle/hkpcapsuletriangleagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/capsuletriangle/hkpcapsuletriangleagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/convexagent/capsuletriangle/hkpcapsuletriangleagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/capsuletriangle/hkpcapsuletriangleagent.cpp)
 
 void FUN_00d3a8c0();
 void FUN_00d3a280();
@@ -496,7 +495,7 @@ struct CapsuleTriangleAgent {
 };
 
 // Transforms capsule and triangle vertices into world space, tests for intersection, and reports a hit to the collector if found.
-// @f3 0x009c3990 (community match, verified in this file)
+// @f3 0x009c3990
 namespace f3m_009c3990 {
 struct FloatPair {
     float x, y;
@@ -821,7 +820,7 @@ static __forceinline void mytransform2(Vec4* out, const Shape* shape, int count,
     } while (--i >= 0);
 }
 // Transforms two body shapes, tests for penetration, and adds the pair to the collector if the result normals indicate overlap.
-// @f3 0x009c3cc0 (community match, verified in this file)
+// @f3 0x009c3cc0
 namespace f3m_009c3cc0 {
 struct DeadFloats { float f0; float f1; __forceinline void operator=(const DeadFloats& o) { f0 = o.f0; f1 = o.f1; } };
 struct NativeCollisionInput { int unk00; float tolerance; };

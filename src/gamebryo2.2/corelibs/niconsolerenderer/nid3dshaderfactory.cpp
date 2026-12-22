@@ -820,7 +820,7 @@ struct ShaderFactoryShell : NiD3DShaderFactory
     void FUN_00e92470();
 };
 // Iterates the shader library map and, for each non-default shader, releases its resources and notifies the renderer.
-// @f3 0x0089b770 (community match, verified in this file)
+// @f3 0x0089b770
 namespace f3m_0089b770 {
 struct Renderer89b770;
 struct Shader89b770 {
@@ -1232,7 +1232,7 @@ class ShaderFactoryView
     ShaderRefObject* GetShaderRefObject(const char* pcName) throw();
 };
 // Looks up a ShaderRefObject by name in m_pTaskMap and returns it, releasing the temporary reference in all cases.
-// @f3 0x0089bc00 (community match, verified in this file)
+// @f3 0x0089bc00
 struct ShaderTaskMapF3
 {
     __declspec(noalias) bool FUN_005c8b00(const char* pcName, ShaderRefObject*& rpObject) throw();

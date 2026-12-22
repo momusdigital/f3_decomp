@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/debugutil/statisticscollector/util/hkstatisticscollectorutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/util/hkstatisticscollectorutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/debugutil/statisticscollector/util/hkstatisticscollectorutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/util/hkstatisticscollectorutil.cpp)
 
 class Hasher
 {
@@ -32,7 +31,7 @@ struct Audio
 extern "C" Audio* __cdecl FUN_00c85750();
 
 // If s is non-null, computes its length plus one, hashes it via the audio hasher, and emits it through h with kind 1 and *a.
-// @f3 0x0046b740 (community match, verified in this file)
+// @f3 0x0046b740
 struct FUN_00cf5fe0_Node
 {
     FUN_00cf5fe0_Node* next;
@@ -144,7 +143,7 @@ struct Thing
 };
 
 // Reads the type from apThing, looks up its TypeInfo, and returns m_sValue if positive, else the result of FUN_00d470d0 for kind 0x19, otherwise -1.
-// @f3 0x0097e9c0 (community match, verified in this file)
+// @f3 0x0097e9c0
 // pdb: hkStatisticsCollectorUtil::_getArrayElementSize | hkStatisticsCollectorUtil.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: mem
 // pdb: hkStatisticsCollectorUtil::_getArrayElementSize | hkStatisticsCollectorUtil.obj | fnv360_0822_retail, caller_sim, high (was: GetThingValue)

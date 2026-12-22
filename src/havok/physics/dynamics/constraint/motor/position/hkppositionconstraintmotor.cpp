@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/motor/position/hkppositionconstraintmotor.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/motor/position/hkppositionconstraintmotor.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/motor/position/hkppositionconstraintmotor.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/motor/position/hkppositionconstraintmotor.cpp)
 
 #include "havok/hkpPositionConstraintMotor.h"
 
@@ -52,7 +51,7 @@ struct PositionConstraintMotor
     PositionConstraintMotor* __thiscall Clone();
 };
 // Allocates a 0x24-byte copy of this motor through the global allocator, copies its type and float parameters, and returns it.
-// @f3 0x0095dde0 (community match, verified in this file)
+// @f3 0x0095dde0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 struct ThreadMemory

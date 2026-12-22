@@ -1,21 +1,20 @@
 #include <stdio.h>
 #include <windows.h>
-// src/f3staging/f3blk_00c00000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00c00000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
 
 
-// @f3 0x00c068dc (community match, verified in this file)
+// @f3 0x00c068dc
 namespace f3m_00c068dc {
 void __cdecl FUN_00c16621(int code);
 // pdb: _lockexit | crt0dat.obj | fnv360_0822_retail, caller_sim, low
 void FUN_00c068dc() { FUN_00c16621(8); }
 }   // namespace f3m_00c068dc
 
-// @f3 0x00c0afff (community match, verified in this file)
+// @f3 0x00c0afff
 namespace f3m_00c0afff {
 int __cdecl FUN_00c0aee7(void* value, int mode);
 // pdb: _cropzeros | cvt.obj | tesv_win, caller_sim, low
@@ -25,7 +24,7 @@ int __cdecl FUN_00c0afff(void* value)
 }
 }   // namespace f3m_00c0afff
 
-// @f3 0x00c0468a (community match, verified in this file)
+// @f3 0x00c0468a
 namespace f3m_00c0468a {
 int __cdecl FUN_00c045e1(void* value, int mode);
 int __cdecl FUN_00c0468a(void* value)
@@ -34,7 +33,7 @@ int __cdecl FUN_00c0468a(void* value)
 }
 }   // namespace f3m_00c0468a
 
-// @f3 0x00c03d8b (community match, verified in this file)
+// @f3 0x00c03d8b
 namespace f3m_00c03d8b {
 namespace c00c03d8b {
 struct FILE_ { char* _ptr; int _cnt; char* _base; int _flag; int _file; int _charbuf; int _bufsiz; char* _tmpfname; };
@@ -70,7 +69,7 @@ extern "C" int __cdecl FUN_00c03d8b(FILE_* stream)
 }
 }   // namespace f3m_00c03d8b
 
-// @f3 0x00c058e0 (community match, verified in this file)
+// @f3 0x00c058e0
 namespace f3m_00c058e0 {
 namespace c00c058e0 {
 struct FILE_ { char* _ptr; int _cnt; char* _base; int _flag; int _file; int _charbuf; int _bufsiz; char* _tmpfname; };
@@ -110,7 +109,7 @@ extern "C" int __cdecl FUN_00c058e0(OUTPUTFN outfn, const char* format, void* pl
 }   // namespace f3m_00c058e0
 
 
-// @f3 0x00c0f5da (community match, verified in this file)
+// @f3 0x00c0f5da
 extern int DAT_0117a760;
 namespace f3m_00c0f5da {
 
@@ -121,7 +120,7 @@ void __cdecl FUN_00c0f5da()
 }
 }   // namespace f3m_00c0f5da
 
-// @f3 0x00c1164f (community match, verified in this file)
+// @f3 0x00c1164f
 namespace f3m_00c1164f {
 int __cdecl FUN_00c115ab(void* value, int mode);
 // pdb: _mbctolower | mbtolwr.obj | tesv_win, call_gap, low
@@ -131,7 +130,7 @@ int __cdecl FUN_00c1164f(void* value)
 }
 }   // namespace f3m_00c1164f
 
-// @f3 0x00c171ca (community match, verified in this file)
+// @f3 0x00c171ca
 namespace f3m_00c171ca {
 extern void* DAT_0117a494;
 void __cdecl FUN_00c0c00d(void* p);
@@ -141,7 +140,7 @@ void __cdecl FUN_00c171ca()
     f3m_00c171ca::FUN_00c0c00d(f3m_00c171ca::DAT_0117a494);
 }
 
-// @f3 0x00c0d33a (community match, verified in this file)
+// @f3 0x00c0d33a
 namespace f3m_00c0d33a {
 namespace f3m_00c0d33a {
 int __cdecl FUN_00c0d304(void* p, int flag);
@@ -154,7 +153,7 @@ int __cdecl FUN_00c0d33a(void* p)
 }
 }   // namespace f3m_00c0d33a
 
-// @f3 0x00c0aff1 (community match, verified in this file)
+// @f3 0x00c0aff1
 namespace f3m_00c0aff1 {
 namespace f3m_00c0aff1 {
 int __cdecl FUN_00c0ae76(void* p, int flag);
@@ -167,7 +166,7 @@ int __cdecl FUN_00c0aff1(void* p)
 }
 }   // namespace f3m_00c0aff1
 
-// @f3 0x00c1b6ed (community match, verified in this file)
+// @f3 0x00c1b6ed
 namespace f3m_00c1b6ed {
 // pdb: _ValidateRead | validate.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: data, size
@@ -180,7 +179,7 @@ int __cdecl FUN_00c1b6ed(int value)
 }
 }   // namespace f3m_00c1b6ed
 
-// @f3 0x00c078cc (community match, verified in this file)
+// @f3 0x00c078cc
 namespace f3m_00c078cc {
 namespace f3m_00c078cc {
 extern "C" void* __cdecl FUN_00c0781e(unsigned int size, unsigned int align, unsigned int offset);
@@ -192,7 +191,7 @@ extern "C" void* __cdecl FUN_00c078cc(unsigned int size, unsigned int align)
 }
 }   // namespace f3m_00c078cc
 
-// @f3 0x00c078b7 (community match, verified in this file)
+// @f3 0x00c078b7
 namespace f3m_00c078b7 {
 namespace f3m_00c078b7 {
 extern "C" void __cdecl FUN_00c064b8(void* pBlock);
@@ -211,7 +210,7 @@ extern "C" void __cdecl FUN_00c078b7(void* memblock)
 }
 }   // namespace f3m_00c078b7
 
-// @f3 0x00c0781e (community match, verified in this file)
+// @f3 0x00c0781e
 namespace f3m_00c0781e {
 namespace f3m_00c0781e {
 extern "C" int* __cdecl FUN_00c02a76(void);
@@ -248,7 +247,7 @@ extern "C" void* __cdecl FUN_00c0781e(unsigned int size, unsigned int align, uns
 }
 }   // namespace f3m_00c0781e
 
-// @f3 0x00c12a0f (community match, verified in this file)
+// @f3 0x00c12a0f
 namespace f3m_00c12a0f {
 namespace f3m_00c12a0f {
 struct ioinfo { long osfhnd; char osfile; char pipech; short unk06; int lockinitflag; char lock[0x18]; char textmode; char unicode; char pipech2[2]; long startposLow, startposHigh; int utf8translations; char dbcsBuffer; char dbcsBufferUsed; short unk36; };
@@ -308,7 +307,7 @@ extern "C" int __cdecl FUN_00c12a0f(int fh)
 }
 }   // namespace f3m_00c12a0f
 
-// @f3 0x00c07fe5 (community match, verified in this file)
+// @f3 0x00c07fe5
 namespace crt_c07fe5 {
 struct Descriptor {
     long handle;
@@ -369,7 +368,7 @@ int __cdecl FUN_00c07fe5(FILE* stream)
     return result;
 }
 
-// @f3 0x00c0811c (community match, verified in this file)
+// @f3 0x00c0811c
 #include <stdio.h>
 #include <windows.h>
 namespace crt_c0811c {
@@ -432,7 +431,7 @@ int __cdecl FUN_00c0811c(int character,FILE* stream)
     return result;
 }
 
-// @f3 0x00c1c4d7 (community match, verified in this file)
+// @f3 0x00c1c4d7
 struct QIoInfo39
 {
     int osfhnd;
@@ -512,7 +511,7 @@ extern "C" __int64 __cdecl FUN_00c1c4d7(int fh, __int64 pos, int mthd)
     return r;
 }
 
-// @f3 0x00c06a2b (community match, verified in this file)
+// @f3 0x00c06a2b
 namespace f3m_00c06a2b {
 typedef void (__cdecl *_PVFV)(void);
 enum { _EXIT_LOCK1 = 8 };

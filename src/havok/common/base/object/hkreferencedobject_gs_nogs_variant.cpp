@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/common/base/object/hkreferencedobject_gs_nogs_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/common/base/object/hkreferencedobject.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/base/object/hkreferencedobject_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/base/object/hkreferencedobject.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/object/hkreferencedobject.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/object/hkreferencedobject.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/object/hkreferencedobject.cpp)
 #include "havok/hkReferencedObject.h"
 extern int DAT_012681d4;
 extern int DAT_012681d4;
@@ -653,7 +650,7 @@ struct FUN_00c90e60_cls
     float m_fHalfRadiusOverHeight;
     void FUN_00c90e60(float fRadius, float m_fGlyphExtent);
 };
-// @f3 0x00902100 (community match, verified in this file)
+// @f3 0x00902100
 __forceinline float Round501(float value) {return value;}
 extern double DAT_00db7de8;
 

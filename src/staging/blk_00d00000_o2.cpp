@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00d00000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d00000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -126,7 +125,7 @@ class FUN_00d07910_cls
 };
 
 // Iterates the m_98 element array backwards and calls v10(this) on each non-null element.
-// @f3 0x009897e0 (community match, verified in this file)
+// @f3 0x009897e0
 // pdb: hkpPhantom::firePhantomDeleted | hkpPhantom.obj | fnv360_0822_retail, call_dedup, high
 // pdb: hkpPhantom::firePhantomDeleted | hkpPhantom.obj | fnv360_0822_retail, call_dedup, high (was: NotifyElements)
 void FUN_00d07910_cls::hkpPhantom_firePhantomDeleted() {
@@ -336,7 +335,7 @@ struct FUN_00d1f730 : S_00d1f730_Base
 };
 
 // Constructs the object from the base constructor and stores the third argument into unk2c.
-// @f3 0x0099e9b0 (community match, verified in this file)
+// @f3 0x0099e9b0
 // pdb: hkpSimpleShapePhantom::hkpSimpleShapePhantom | hkpSimpleShapePhantom.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: shape, transform, collisionFilterInfo
 FUN_00d1f730::FUN_00d1f730(int aiArg1, int aiArg2, int aiValue) : S_00d1f730_Base(aiArg1, aiArg2)

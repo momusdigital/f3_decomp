@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/niuvcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/niuvcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/niuvcontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/niuvcontroller.cpp)
 
 // NiUVData's four key channels (FNV360_PDB): count, keys and key type per channel, then the key sizes.
 struct UVData_00a459f0
@@ -910,7 +909,7 @@ struct Holder
 };
 
 // Initialises m14/m18 from two globals, then for each of the four channel arrays in m48 takes the first element as a minimum and the last element as a maximum.
-// @f3 0x008bfd40 (community match, verified in this file)
+// @f3 0x008bfd40
 extern float DAT_00db9568;
 extern float DAT_00db7260;
 // pdb: NiUVController::~NiUVController | NiUVController.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: NiUVController::ResetKeyTimeExtrema)

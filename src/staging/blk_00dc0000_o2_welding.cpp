@@ -1,5 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00dc0000_o2_welding.cpp - staging unit created 2026-10-31 for 0x00ddf070 (flag review): in hkpmeshweldingutility.cpp
+// src/staging/blk_00dc0000_o2_welding.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // the SSE helper methods of NormalVector (used by 0x00ddd620) make VC9 drop the private register convention of static functions
 // compiled after them; this function takes name in eax and stringTable in ebx, so it gets a file without them. The declarations
 // below are copied from hkpmeshweldingutility.cpp.
@@ -80,7 +80,7 @@ struct S00ddf070_Heap
 int __cdecl FUN_00cb0fa0(const char* a, const char* b) throw();
 
 // Finds or creates a child node by name, appends the name to the string pool if new, and accumulates value, count, and two counters on the node.
-// @f3 0x00a64f60 (community match, verified in this file)
+// @f3 0x00a64f60
 #include <windows.h>
 
 struct S_00a64f60r_FreeElem

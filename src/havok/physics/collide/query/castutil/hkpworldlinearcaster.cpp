@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/query/castutil/hkpworldlinearcaster.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/castutil/hkpworldlinearcaster.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/query/castutil/hkpworldlinearcaster.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/castutil/hkpworldlinearcaster.cpp)
 
 struct FloatHolder
 {
@@ -59,7 +58,7 @@ struct FUN_00cfae50_cls
 };
 
 // Looks up a slot target, matches it via m_08, dispatches the handler from the m_20 table by code, and returns m_0c->m_04.
-// @f3 0x0098aaa0 (community match, verified in this file)
+// @f3 0x0098aaa0
 // pdb: hkpWorldLinearCaster::addBroadPhaseHandle | hkpWorldLinearCaster.obj | fnv360_0822_retail, vtable, high
 // pdb params: broadPhaseHandle, castIndex
 // pdb: hkpWorldLinearCaster::addBroadPhaseHandle | hkpWorldLinearCaster.obj | fnv360_0822_retail, vtable, high (was: InvokeSlotHandler)

@@ -1,13 +1,12 @@
 #include <windows.h>
 #include <math.h>
 #include <windows.h>
-// src/f3staging/f3blk_00760000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00760000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00765230 (community match, verified in this file)
+// @f3 0x00765230
 extern double DAT_00dc0778;
 namespace f3m_00765230 {
 float __cdecl FUN_00475910(float);
@@ -528,7 +527,7 @@ void Actor1385::FUN_00765230(float afAngle)
 }
 }   // namespace f3m_00765230
 
-// @f3 0x00769230 (community match, verified in this file)
+// @f3 0x00769230
 namespace f3m_00769230 {
 
 struct Scene;
@@ -1672,7 +1671,7 @@ void Scene::FUN_00769230() {
 }
 }   // namespace f3m_00769230
 
-// @f3 0x007794b0 (community match, verified in this file)
+// @f3 0x007794b0
 namespace f3m_007794b0 {
 
 

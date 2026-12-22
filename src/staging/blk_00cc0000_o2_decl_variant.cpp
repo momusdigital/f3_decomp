@@ -1,10 +1,9 @@
 #include "f3_common.h"
-// src/staging/blk_00cc0000_o2_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00ccc440: the skeleton of src/staging/blk_00cc0000_o2.cpp
+// src/staging/blk_00cc0000_o2_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // with declarations corrected to what the original code does (unit: struct MM { void Deallocate(void*); }; -> struct MM { void Deallocate(void*); void* Allocate(unsigned ). Move the function to its real unit once
 // that unit declares it this way.
 
-// src/staging/blk_00cc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00cc0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 extern "C" void* DAT_010c9314;
 extern "C" void __cdecl _delete(void* p, int flags);
@@ -7358,7 +7357,7 @@ struct Mesh654
     MeshMetadata654* metadata;
     void FUN_00ccc440(BCC9B80Stream&);
 };
-// @f3 0x0094f6d0 (community match, verified in this file)
+// @f3 0x0094f6d0
 void Mesh654::FUN_00ccc440(BCC9B80Stream& stream)
 {
     BCC9B80LoadBinary(stream, vertexCount);

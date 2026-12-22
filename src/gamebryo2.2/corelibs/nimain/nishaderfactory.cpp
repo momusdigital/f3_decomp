@@ -144,7 +144,7 @@ struct NiGlobalConstantEntryStub
 
 void* __cdecl FUN_00aa13e0(unsigned int uiSize);
 
-// @f3 0x0086ab60 (community match, verified in this file)
+// @f3 0x0086ab60
 // pdb: NiShaderFactory::RegisterGlobalShaderConstant | NiShaderFactory.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kKey, eType, uiDataSize, pvInitialData
 bool __cdecl AcquireGlobalConstantEntry(const NiFixedString* pkName, unsigned int a2, unsigned int a3, unsigned int a4)

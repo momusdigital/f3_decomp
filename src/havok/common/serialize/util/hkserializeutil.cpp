@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/util/hkserializeutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/util/hkserializeutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp)
 
 void __cdecl FUN_00d48620(int a, int b, int c);
 
@@ -96,7 +95,7 @@ struct S_00d49350
 };
 
 // Compares the stored string with s using S_00d49350_Compare and returns whether they are equal.
-// @f3 0x00617860 (community match, verified in this file)
+// @f3 0x00617860
 int __cdecl FUN_00c009eb(const char* a, const char* b);
 // pdb: BSStringT<char>::StrCmp | EffectSetting.obj | fnv360_0721_beta, call_gap, low
 // pdb params: apString, abIgnoreCase

@@ -2,13 +2,12 @@
 #include <windows.h>
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_00940000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00940000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x009504f0 (community match, verified in this file)
+// @f3 0x009504f0
 extern DWORD DAT_010f3170;
 extern const float DAT_00f7ad9c;
 namespace f3m_009504f0 {
@@ -68,7 +67,7 @@ void Owner04f0::FUN_009504f0(int a, int b, float c)
 }
 }   // namespace f3m_009504f0
 
-// @f3 0x00944050 (community match, verified in this file)
+// @f3 0x00944050
 namespace f3m_00944050 {
 
 
@@ -114,7 +113,7 @@ FUN_00944050::~FUN_00944050() throw()
 }
 }   // namespace f3m_00944050
 
-// @f3 0x0095aec0 (community match, verified in this file)
+// @f3 0x0095aec0
 #include <windows.h>
 extern unsigned long hkMonitorStreamTls;
 extern unsigned long DAT_010f3170;
@@ -256,7 +255,7 @@ void __cdecl hkpResponseModifier_disableConstraint(hkpConstraintInstance* apInst
 }
 }   // namespace f3m_0095aec0
 
-// @f3 0x00949bf0 (community match, verified in this file)
+// @f3 0x00949bf0
 #include <windows.h>
 extern DWORD DAT_010f3170;
 namespace f3m_00949bf0 {
@@ -331,7 +330,7 @@ void Owner::FUN_00949bf0(Node* dst, Src2* p) {
 }
 }   // namespace f3m_00949bf0
 
-// @f3 0x00943b30 (community match, verified in this file)
+// @f3 0x00943b30
 #include <windows.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_00943b30 {
@@ -355,7 +354,7 @@ Object1148* Object1148::FUN_00943b30(int value) {
 }
 }   // namespace f3m_00943b30
 
-// @f3 0x00946120 (community match, verified in this file)
+// @f3 0x00946120
 #include <windows.h>
 namespace f3m_00946120 {
 extern "C" void _ReadWriteBarrier(void);
@@ -595,7 +594,7 @@ void Cls00946120::FUN_00946120(Arg* a1)
 }
 }   // namespace f3m_00946120
 
-// @f3 0x009459c0 (community match, verified in this file)
+// @f3 0x009459c0
 namespace f3m_009459c0 {
 
 
@@ -836,7 +835,7 @@ void Owner::FUN_009459c0(Arg* arg)
 }
 }   // namespace f3m_009459c0
 
-// @f3 0x00946380 (community match, verified in this file)
+// @f3 0x00946380
 #include <windows.h>
 namespace f3m_00946380 {
 
@@ -961,7 +960,7 @@ void World946380::FUN_00946380(SpringDesc946380* desc) {
 }
 }   // namespace f3m_00946380
 
-// @f3 0x00946970 (community match, verified in this file)
+// @f3 0x00946970
 #include <windows.h>
 extern DWORD DAT_010f3170;
 namespace f3m_00946970 {
@@ -1070,7 +1069,7 @@ void Owner::FUN_00946970(Input* input) {
 }
 }   // namespace f3m_00946970
 
-// @f3 0x0094ea60 (community match, verified in this file)
+// @f3 0x0094ea60
 #include <windows.h>
 extern DWORD DAT_010f3170;
 namespace f3m_0094ea60 {
@@ -1144,7 +1143,7 @@ void Owner::FUN_0094ea60(Info* info){
 }
 }   // namespace f3m_0094ea60
 
-// @f3 0x00942cf0 (community match, verified in this file)
+// @f3 0x00942cf0
 #include <windows.h>
 #include "havok/hkMonitorStream.h"
 extern unsigned long DAT_0116913c;
@@ -1283,7 +1282,7 @@ void Owner::hkpWorldRayCaster_castRayGroup(Obj* a1, Blk* a2, int a3, char* a4, i
 }
 }   // namespace f3m_00942cf0
 
-// @f3 0x00945a80 (community match, verified in this file)
+// @f3 0x00945a80
 namespace f3m_00945a80 {
 
 

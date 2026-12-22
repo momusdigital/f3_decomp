@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00d00000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00d00000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00d00dd0 (community match, verified in this file)
+// @f3 0x00d00dd0
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(__int64* frequency);
 extern const double DAT_00db8c48;
 extern float DAT_00f75448;
@@ -16,7 +15,7 @@ void FUN_00d00dd0()
     DAT_00f75448 = static_cast<float>(frequency / DAT_00db8c48);
 }
 
-// @f3 0x00d02ef0 (community match, verified in this file)
+// @f3 0x00d02ef0
 namespace f3m_00d02ef0 {
 struct __declspec(align(16)) Matrix44 {
     float m00;
@@ -77,7 +76,7 @@ void __cdecl FUN_00d02ef0() {
 }
 }
 
-// @f3 0x00d03940 (community match, verified in this file)
+// @f3 0x00d03940
 struct FnvHkbCharacterSetup {
     void __thiscall FUN_009b08a0(
         void* arg00,
@@ -115,7 +114,7 @@ void __cdecl FUN_00d03940() {
         0);
 }
 
-// @f3 0x00d04dc0 (community match, verified in this file)
+// @f3 0x00d04dc0
 extern char DAT_010f3bd4[];
 extern char DAT_00f7e9b8[];
 extern char DAT_00e41074[];
@@ -130,7 +129,7 @@ void __cdecl FUN_00d04dc0()
 }
 }
 
-// @f3 0x00d06180 (community match, verified in this file)
+// @f3 0x00d06180
 struct FUN_009b08a0_Obj
 {
     void FUN_009b08a0(const char* name, void* parent, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -146,7 +145,7 @@ void FUN_00d06180()
     DAT_010f5fd4.FUN_009b08a0("hkpCollidable", &DAT_010f5f74, 0, 0, 0, &DAT_00e418cc, 1, &DAT_00f80dd8, 6, 0, 0, 0);
 }
 
-// @f3 0x00d05e80 (community match, verified in this file)
+// @f3 0x00d05e80
 struct FUN_00d05e80_reg
 {
     void FUN_009b08a0(const char* name, int a, int b, int c, int d, int e, int f, const void* ptr, int g, int h, int i, int j);
@@ -159,7 +158,7 @@ void __cdecl FUN_00d05e80()
     DAT_010f5cd4.FUN_009b08a0("hkxVertexSelectionChannel", 0, 0, 0, 0, 0, 0, DAT_00f804f0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d03820 (community match, verified in this file)
+// @f3 0x00d03820
 namespace f3m_00d03820 {
 struct FNV_009b08a0_Object {
     void __thiscall FUN_009b08a0(
@@ -200,7 +199,7 @@ void __cdecl FUN_00d03820() {
 }
 }   // namespace f3m_00d03820
 
-// @f3 0x00d04fa0 (community match, verified in this file)
+// @f3 0x00d04fa0
 extern FUN_009b08a0_Obj DAT_010f4f24;
 extern char DAT_010f3f64;
 extern char DAT_00f7f140;
@@ -217,7 +216,7 @@ void FUN_00d04fa0()
 }
 }   // namespace f3m_00d04fa0
 
-// @f3 0x00d04810 (community match, verified in this file)
+// @f3 0x00d04810
 class FUN_00d04810_Registry
 {
   public:
@@ -232,7 +231,7 @@ void FUN_00d04810()
     DAT_010f48c4.FUN_009b08a0("hkbStateMachineTransitionInfo", 0, 0, 0, 0, DAT_00e40d88, 2, DAT_00f85fe0, 11, 0, 0, 0);
 }
 
-// @f3 0x00d036e0 (community match, verified in this file)
+// @f3 0x00d036e0
 class FUN_00d036e0_Registry
 {
   public:
@@ -246,7 +245,7 @@ void FUN_00d036e0()
     DAT_010f38a4.FUN_009b08a0("hkaBoneAttachment", 0, 0, 0, 0, 0, 0, DAT_00f7c0c0, 4, 0, 0, 0);
 }
 
-// @f3 0x00d06910 (community match, verified in this file)
+// @f3 0x00d06910
 class FNV_009b08a0_Owner {
 public:
     void __thiscall FUN_009b08a0(
@@ -283,7 +282,7 @@ void __cdecl FUN_00d06910() {
         0);
 }
 
-// @f3 0x00d056a0 (community match, verified in this file)
+// @f3 0x00d056a0
 struct Registry_00d056a0 {
     void FUN_009b08a0(const char* name, int a2, int a3, int a4, int a5, int a6, int a7, const void* a8, int a9, int a10, int a11, int a12);
 };
@@ -295,7 +294,7 @@ void __cdecl FUN_00d056a0()
     DAT_010f5554.FUN_009b08a0("hkCustomAttributes", 0, 0, 0, 0, 0, 0, &DAT_00f7fba4, 1, 0, 0, 0);
 }
 
-// @f3 0x00d04590 (community match, verified in this file)
+// @f3 0x00d04590
 struct F3D04590Receiver {
     void __thiscall FUN_009b08a0(
         int arg01,
@@ -330,7 +329,7 @@ void __cdecl FUN_00d04590() {
         0);
 }
 
-// @f3 0x00d069c0 (community match, verified in this file)
+// @f3 0x00d069c0
 namespace f3m_00d069c0 {
 namespace f3m_00d069c0 {
 struct hkClass
@@ -353,7 +352,7 @@ void __cdecl FUN_00d069c0()
 }
 }   // namespace f3m_00d069c0
 
-// @f3 0x00d04210 (community match, verified in this file)
+// @f3 0x00d04210
 namespace f3m_00d04210 {
 namespace f3m_00d04210 {
 struct hkClass
@@ -375,7 +374,7 @@ void __cdecl FUN_00d04210()
 }
 }   // namespace f3m_00d04210
 
-// @f3 0x00d04ba0 (community match, verified in this file)
+// @f3 0x00d04ba0
 namespace f3m_00d04ba0 {
 struct hkClass
 {
@@ -394,7 +393,7 @@ void __cdecl FUN_00d04ba0()
     DAT_010f4bf4.FUN_009b08a0("hkbDemoConfigStickVariableInfo", 0, 0, 0, 0, 0, 0, DAT_00f7e650, 3, 0, 0, 0);
 }
 
-// @f3 0x00d050b0 (community match, verified in this file)
+// @f3 0x00d050b0
 namespace f3m_00d050b0 {
 namespace f3m_00d050b0 {
 struct hkClass
@@ -416,7 +415,7 @@ void __cdecl FUN_00d050b0()
 }
 }   // namespace f3m_00d050b0
 
-// @f3 0x00d03880 (community match, verified in this file)
+// @f3 0x00d03880
 namespace f3m_00d03880 {
 namespace f3m_00d03880 {
 struct hkClass
@@ -438,7 +437,7 @@ void __cdecl FUN_00d03880()
 }
 }   // namespace f3m_00d03880
 
-// @f3 0x00d04180 (community match, verified in this file)
+// @f3 0x00d04180
 namespace f3m_00d04180 {
 namespace f3m_00d04180 {
 struct hkClass
@@ -461,7 +460,7 @@ void __cdecl FUN_00d04180()
 }
 }   // namespace f3m_00d04180
 
-// @f3 0x00d03f20 (community match, verified in this file)
+// @f3 0x00d03f20
 namespace f3m_00d03f20 {
 struct hkClass
 {
@@ -480,7 +479,7 @@ void __cdecl FUN_00d03f20()
     DAT_010f4054.FUN_009b08a0("hkbFootIkControlData", 0, 0, 0, 0, 0, 0, DAT_00f7d068, 1, 0, 0, 0);
 }
 
-// @f3 0x00d03770 (community match, verified in this file)
+// @f3 0x00d03770
 namespace f3m_00d03770 {
 struct hkClass
 {
@@ -498,7 +497,7 @@ void __cdecl FUN_00d03770()
     DAT_010f3934.FUN_009b08a0("hkaKeyFrameHierarchyUtility", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d04df0 (community match, verified in this file)
+// @f3 0x00d04df0
 namespace f3m_00d04df0 {
 struct hkClass
 {
@@ -519,7 +518,7 @@ void __cdecl FUN_00d04df0()
     DAT_010f4da4.FUN_009b08a0("hkbBalanceRadialSelectorGenerator", &DAT_010f4d74, 0, 0, 0, 0, 0, DAT_00f7ea60, 3, DAT_00e41098, 0, 0);
 }
 
-// @f3 0x00d038e0 (community match, verified in this file)
+// @f3 0x00d038e0
 struct hkClassStandIn { void FUN_009b08a0(const char* name, int a, int b, int c, int d, void* e, int f, void* g, int h, void* i, int j, int k); };
 extern hkClassStandIn DAT_010f3a84;
 extern char DAT_00e40370[];
@@ -531,7 +530,7 @@ void __cdecl FUN_00d038e0()
     DAT_010f3a84.FUN_009b08a0("hkbCharacterBoneInfo", 0, 0, 0, 0, DAT_00e4035c, 1, DAT_00f7c460, 0xe, DAT_00e40370, 0, 0);
 }
 
-// @f3 0x00d032c0 (community match, verified in this file)
+// @f3 0x00d032c0
 namespace f3m_00d032c0 {
 struct hkClass
 {
@@ -550,7 +549,7 @@ void __cdecl FUN_00d032c0()
     DAT_010f34b4.FUN_009b08a0("hkaAnnotationTrackAnnotation", 0, 0, 0, 0, 0, 0, DAT_00f7b80c, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05dc0 (community match, verified in this file)
+// @f3 0x00d05dc0
 namespace f3m_00d05dc0 {
 struct hkClass
 {
@@ -569,7 +568,7 @@ void __cdecl FUN_00d05dc0()
     DAT_010f5c14.FUN_009b08a0("hkxEdgeSelectionChannel", 0, 0, 0, 0, 0, 0, DAT_00f80490, 1, 0, 0, 0);
 }
 
-// @f3 0x00d03ef0 (community match, verified in this file)
+// @f3 0x00d03ef0
 namespace f3m_00d03ef0 {
 namespace f3m_00d03ef0 {
 struct hkClass
@@ -591,7 +590,7 @@ void __cdecl FUN_00d03ef0()
 }
 }   // namespace f3m_00d03ef0
 
-// @f3 0x00d05c00 (community match, verified in this file)
+// @f3 0x00d05c00
 namespace f3m_00d05c00 {
 struct hkClass
 {
@@ -611,7 +610,7 @@ void __cdecl FUN_00d05c00()
     DAT_010f5a64.FUN_009b08a0("hkxMaterialEffect", 0, 0, 0, 0, DAT_00e417fc, 1, DAT_00f87660, 3, 0, 0, 0);
 }
 
-// @f3 0x00d05470 (community match, verified in this file)
+// @f3 0x00d05470
 namespace f3m_00d05470 {
 struct hkClass
 {
@@ -630,7 +629,7 @@ void __cdecl FUN_00d05470()
     DAT_010f5374.FUN_009b08a0("hkMonitorStreamStringMapStringMap", 0, 0, 0, 0, 0, 0, DAT_00f7fab0, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05ee0 (community match, verified in this file)
+// @f3 0x00d05ee0
 namespace f3m_00d05ee0 {
 struct hkClass
 {
@@ -649,7 +648,7 @@ void __cdecl FUN_00d05ee0()
     DAT_010f5d34.FUN_009b08a0("hkxVertexP4N4C1T2", 0, 0, 0, 0, 0, 0, DAT_00f80520, 6, 0, 0, 0);
 }
 
-// @f3 0x00d056d0 (community match, verified in this file)
+// @f3 0x00d056d0
 namespace f3m_00d056d0 {
 struct hkClass
 {
@@ -668,7 +667,7 @@ void __cdecl FUN_00d056d0()
     DAT_010f5584.FUN_009b08a0("hkAabb", 0, 0, 0, 0, 0, 0, DAT_00f7fbbc, 2, 0, 0, 0);
 }
 
-// @f3 0x00d06880 (community match, verified in this file)
+// @f3 0x00d06880
 namespace f3m_00d06880 {
 namespace f3m_00d06880 {
 struct hkClass
@@ -690,7 +689,7 @@ void __cdecl FUN_00d06880()
 }
 }   // namespace f3m_00d06880
 
-// @f3 0x00d04560 (community match, verified in this file)
+// @f3 0x00d04560
 namespace f3m_00d04560 {
 namespace f3m_00d04560 {
 struct hkClass
@@ -712,7 +711,7 @@ void __cdecl FUN_00d04560()
 }
 }   // namespace f3m_00d04560
 
-// @f3 0x00d03a70 (community match, verified in this file)
+// @f3 0x00d03a70
 namespace f3m_00d03a70 {
 struct hkClass
 {
@@ -731,7 +730,7 @@ void __cdecl FUN_00d03a70()
     DAT_010f3c04.FUN_009b08a0("hkbGeneratorOutputTrackHeader", 0, 0, 0, 0, 0, 0, DAT_00f85818, 6, 0, 0, 0);
 }
 
-// @f3 0x00d04ae0 (community match, verified in this file)
+// @f3 0x00d04ae0
 namespace f3m_00d04ae0 {
 namespace f3m_00d04ae0 {
 struct hkClass
@@ -754,7 +753,7 @@ void __cdecl FUN_00d04ae0()
 }
 }   // namespace f3m_00d04ae0
 
-// @f3 0x00d05f40 (community match, verified in this file)
+// @f3 0x00d05f40
 namespace f3m_00d05f40 {
 struct hkClass
 {
@@ -773,7 +772,7 @@ void __cdecl FUN_00d05f40()
     DAT_010f5d94.FUN_009b08a0("hkxVertexP4N4T4B4W4I4C1Q2", 0, 0, 0, 0, 0, 0, DAT_00f80670, 9, 0, 0, 0);
 }
 
-// @f3 0x00d061b0 (community match, verified in this file)
+// @f3 0x00d061b0
 namespace f3m_00d061b0 {
 struct hkClass
 {
@@ -793,7 +792,7 @@ void __cdecl FUN_00d061b0()
     DAT_010f6004.FUN_009b08a0("hkpTypedBroadPhaseHandle", &DAT_010f82b4, 0, 0, 0, 0, 0, DAT_00f80e68, 4, 0, 0, 0);
 }
 
-// @f3 0x00d05070 (community match, verified in this file)
+// @f3 0x00d05070
 namespace f3m_00d05070 {
 namespace f3m_00d05070 {
 struct hkClass
@@ -817,7 +816,7 @@ void __cdecl FUN_00d05070()
 }
 }   // namespace f3m_00d05070
 
-// @f3 0x00d062b0 (community match, verified in this file)
+// @f3 0x00d062b0
 namespace f3m_00d062b0 {
 struct hkClass
 {
@@ -835,7 +834,7 @@ void __cdecl FUN_00d062b0()
     DAT_010f60f4.FUN_009b08a0("hkpShapeCollectionFilter", 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d04a50 (community match, verified in this file)
+// @f3 0x00d04a50
 namespace f3m_00d04a50 {
 struct hkClass
 {
@@ -855,7 +854,7 @@ void __cdecl FUN_00d04a50()
     DAT_010f4aa4.FUN_009b08a0("hkbVariableInfo", 0, 0, 0, 0, DAT_00e40f70, 1, DAT_00f86520, 2, 0, 0, 0);
 }
 
-// @f3 0x00d03b30 (community match, verified in this file)
+// @f3 0x00d03b30
 namespace f3m_00d03b30 {
 struct hkClass
 {
@@ -874,7 +873,7 @@ void __cdecl FUN_00d03b30()
     DAT_010f3cc4.FUN_009b08a0("hkbGeneratorOutputTrack", &DAT_010f3c94, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d05f70 (community match, verified in this file)
+// @f3 0x00d05f70
 namespace f3m_00d05f70 {
 struct hkClass
 {
@@ -893,7 +892,7 @@ void __cdecl FUN_00d05f70()
     DAT_010f5dc4.FUN_009b08a0("hkxVertexP4N4T4B4W4I4Q4", 0, 0, 0, 0, 0, 0, DAT_00f80748, 8, 0, 0, 0);
 }
 
-// @f3 0x00d058e0 (community match, verified in this file)
+// @f3 0x00d058e0
 namespace f3m_00d058e0 {
 struct hkClass
 {
@@ -913,7 +912,7 @@ void __cdecl FUN_00d058e0()
     DAT_010f5764.FUN_009b08a0("hkxAttribute", 0, 0, 0, 0, DAT_00e41750, 1, DAT_00f7fe34, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05290 (community match, verified in this file)
+// @f3 0x00d05290
 namespace f3m_00d05290 {
 namespace f3m_00d05290 {
 struct hkClass
@@ -936,7 +935,7 @@ void __cdecl FUN_00d05290()
 }
 }   // namespace f3m_00d05290
 
-// @f3 0x00d05320 (community match, verified in this file)
+// @f3 0x00d05320
 namespace f3m_00d05320 {
 struct hkClass
 {
@@ -955,7 +954,7 @@ void __cdecl FUN_00d05320()
     DAT_010f5224.FUN_009b08a0("hkVariableTweakingHelperBoolVariableInfo", 0, 0, 0, 0, 0, 0, DAT_00f7f838, 3, 0, 0, 0);
 }
 
-// @f3 0x00d04b10 (community match, verified in this file)
+// @f3 0x00d04b10
 namespace f3m_00d04b10 {
 struct hkClass
 {
@@ -974,7 +973,7 @@ void __cdecl FUN_00d04b10()
     DAT_010f4b64.FUN_009b08a0("hkbVariableValue", 0, 0, 0, 0, 0, 0, DAT_00f7e4e8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d066d0 (community match, verified in this file)
+// @f3 0x00d066d0
 namespace f3m_00d066d0 {
 struct hkClass
 {
@@ -994,7 +993,7 @@ void __cdecl FUN_00d066d0()
     DAT_010f64b4.FUN_009b08a0("hkpStorageExtendedMeshShape", &DAT_010f6334, 0, 0, 0, 0, 0, DAT_00f81240, 2, 0, 0, 0);
 }
 
-// @f3 0x00d06790 (community match, verified in this file)
+// @f3 0x00d06790
 namespace f3m_00d06790 {
 namespace f3m_00d06790 {
 struct hkClass
@@ -1016,7 +1015,7 @@ void __cdecl FUN_00d06790()
 }
 }   // namespace f3m_00d06790
 
-// @f3 0x00d064c0 (community match, verified in this file)
+// @f3 0x00d064c0
 namespace f3m_00d064c0 {
 struct hkClass
 {
@@ -1037,7 +1036,7 @@ void __cdecl FUN_00d064c0()
     DAT_010f62d4.FUN_009b08a0("hkpExtendedMeshShapeTrianglesSubpart", &DAT_010f62a4, 0, 0, 0, 0, 0, DAT_00f87810, 10, DAT_00e419e4, 0, 0);
 }
 
-// @f3 0x00d03c70 (community match, verified in this file)
+// @f3 0x00d03c70
 namespace f3m_00d03c70 {
 namespace f3m_00d03c70 {
 struct hkClass
@@ -1061,7 +1060,7 @@ void __cdecl FUN_00d03c70()
 }
 }   // namespace f3m_00d03c70
 
-// @f3 0x00d054e0 (community match, verified in this file)
+// @f3 0x00d054e0
 namespace f3m_00d054e0 {
 struct hkClass
 {
@@ -1081,7 +1080,7 @@ void __cdecl FUN_00d054e0()
     DAT_010f53d4.FUN_009b08a0("hkMonitorStreamFrameInfo", 0, 0, 0, 0, DAT_00e414e4, 1, DAT_00f87258, 9, 0, 0, 0);
 }
 
-// @f3 0x00d06400 (community match, verified in this file)
+// @f3 0x00d06400
 namespace f3m_00d06400 {
 struct hkClass
 {
@@ -1101,7 +1100,7 @@ void __cdecl FUN_00d06400()
     DAT_010f6244.FUN_009b08a0("hkpSingleShapeContainer", &DAT_010f6214, 0, 0, 0, 0, 0, DAT_00f80f60, 1, 0, 0, 0);
 }
 
-// @f3 0x00d043a0 (community match, verified in this file)
+// @f3 0x00d043a0
 namespace f3m_00d043a0 {
 namespace f3m_00d043a0 {
 struct hkClass
@@ -1124,7 +1123,7 @@ void __cdecl FUN_00d043a0()
 }
 }   // namespace f3m_00d043a0
 
-// @f3 0x00d04c80 (community match, verified in this file)
+// @f3 0x00d04c80
 namespace f3m_00d04c80 {
 struct hkClass
 {
@@ -1143,7 +1142,7 @@ void __cdecl FUN_00d04c80()
     DAT_010f4c84.FUN_009b08a0("hkbCustomTestGeneratorStruck", 0, 0, 0, 0, 0, 0, DAT_00f86550, 26, 0, 0, 0);
 }
 
-// @f3 0x00d053e0 (community match, verified in this file)
+// @f3 0x00d053e0
 namespace f3m_00d053e0 {
 struct hkClass
 {
@@ -1162,7 +1161,7 @@ void __cdecl FUN_00d053e0()
     DAT_010f52e4.FUN_009b08a0("hkBitField", 0, 0, 0, 0, 0, 0, DAT_00f7f9b8, 2, 0, 0, 0);
 }
 
-// @f3 0x00d03fe0 (community match, verified in this file)
+// @f3 0x00d03fe0
 namespace f3m_00d03fe0 {
 struct hkClass
 {
@@ -1181,7 +1180,7 @@ void __cdecl FUN_00d03fe0()
     DAT_010f4114.FUN_009b08a0("hkbFootIkModifierInternalLegData", 0, 0, 0, 0, 0, 0, DAT_00f7d2d8, 5, 0, 0, 0);
 }
 
-// @f3 0x00d04240 (community match, verified in this file)
+// @f3 0x00d04240
 namespace f3m_00d04240 {
 struct hkClass
 {
@@ -1201,7 +1200,7 @@ void __cdecl FUN_00d04240()
     DAT_010f4354.FUN_009b08a0("hkbPoweredRagdollControlData", 0, 0, 0, 0, 0, 0, DAT_00f7d880, 5, DAT_00e40aa8, 0, 0);
 }
 
-// @f3 0x00d04870 (community match, verified in this file)
+// @f3 0x00d04870
 namespace f3m_00d04870 {
 struct hkClass
 {
@@ -1220,7 +1219,7 @@ void __cdecl FUN_00d04870()
     DAT_010f4924.FUN_009b08a0("hkbStateMachineProspectiveTransitionInfo", 0, 0, 0, 0, 0, 0, DAT_00f7e168, 4, 0, 0, 0);
 }
 
-// @f3 0x00d06090 (community match, verified in this file)
+// @f3 0x00d06090
 namespace f3m_00d06090 {
 struct hkClass
 {
@@ -1239,7 +1238,7 @@ void __cdecl FUN_00d06090()
     DAT_010f5ee4.FUN_009b08a0("hkPackfileSectionHeader", 0, 0, 0, 0, 0, 0, DAT_00f80b80, 9, 0, 0, 0);
 }
 
-// @f3 0x00d04650 (community match, verified in this file)
+// @f3 0x00d04650
 namespace f3m_00d04650 {
 struct hkClass
 {
@@ -1258,7 +1257,7 @@ void __cdecl FUN_00d04650()
     DAT_010f4714.FUN_009b08a0("hkbEventSequencedDataSequencedEvent", 0, 0, 0, 0, 0, 0, DAT_00f7dec0, 2, 0, 0, 0);
 }
 
-// @f3 0x00d06150 (community match, verified in this file)
+// @f3 0x00d06150
 namespace f3m_00d06150 {
 struct hkClass
 {
@@ -1277,7 +1276,7 @@ void __cdecl FUN_00d06150()
     DAT_010f5fa4.FUN_009b08a0("hkpCollidableBoundingVolumeData", 0, 0, 0, 0, 0, 0, DAT_00f80d18, 8, 0, 0, 0);
 }
 
-// @f3 0x00d033c0 (community match, verified in this file)
+// @f3 0x00d033c0
 namespace f3m_00d033c0 {
 struct hkClass
 {
@@ -1297,7 +1296,7 @@ void __cdecl FUN_00d033c0()
     DAT_010f35a4.FUN_009b08a0("hkaInterleavedSkeletalAnimation", &DAT_010f3514, 0, 0, 0, 0, 0, DAT_00f7ba20, 2, 0, 0, 0);
 }
 
-// @f3 0x00d03620 (community match, verified in this file)
+// @f3 0x00d03620
 namespace f3m_00d03620 {
 struct hkClass
 {
@@ -1316,7 +1315,7 @@ void __cdecl FUN_00d03620()
     DAT_010f37e4.FUN_009b08a0("hkaSkeletonMapperData", 0, 0, 0, 0, 0, 0, DAT_00f7bfa0, 6, 0, 0, 0);
 }
 
-// @f3 0x00d06060 (community match, verified in this file)
+// @f3 0x00d06060
 namespace f3m_00d06060 {
 struct hkClass
 {
@@ -1335,7 +1334,7 @@ void __cdecl FUN_00d06060()
     DAT_010f5eb4.FUN_009b08a0("hkPackfileHeader", 0, 0, 0, 0, 0, 0, DAT_00f80a78, 11, 0, 0, 0);
 }
 
-// @f3 0x00d060c0 (community match, verified in this file)
+// @f3 0x00d060c0
 namespace f3m_00d060c0 {
 struct hkClass
 {
@@ -1354,7 +1353,7 @@ void __cdecl FUN_00d060c0()
     DAT_010f5f14.FUN_009b08a0("hkRootLevelContainerNamedVariant", 0, 0, 0, 0, 0, 0, DAT_00f80c58, 3, 0, 0, 0);
 }
 
-// @f3 0x00d04310 (community match, verified in this file)
+// @f3 0x00d04310
 namespace f3m_00d04310 {
 struct hkClass
 {
@@ -1373,7 +1372,7 @@ void __cdecl FUN_00d04310()
 }
 }
 
-// @f3 0x00d06670 (community match, verified in this file)
+// @f3 0x00d06670
 namespace f3m_00d06670 {
 struct hkClass
 {
@@ -1392,7 +1391,7 @@ void __cdecl FUN_00d06670()
 }
 }
 
-// @f3 0x00d05120 (community match, verified in this file)
+// @f3 0x00d05120
 namespace f3m_00d05120 {
 struct hkClass
 {
@@ -1411,7 +1410,7 @@ void __cdecl FUN_00d05120()
 }
 }
 
-// @f3 0x00d041e0 (community match, verified in this file)
+// @f3 0x00d041e0
 namespace f3m_00d041e0 {
 struct hkClass
 {
@@ -1430,7 +1429,7 @@ void __cdecl FUN_00d041e0()
 }
 }
 
-// @f3 0x00d044d0 (community match, verified in this file)
+// @f3 0x00d044d0
 namespace f3m_00d044d0 {
 struct hkClass
 {
@@ -1450,7 +1449,7 @@ void __cdecl FUN_00d044d0()
 }
 }
 
-// @f3 0x00d05a90 (community match, verified in this file)
+// @f3 0x00d05a90
 namespace f3m_00d05a90 {
 struct hkClass
 {
@@ -1468,7 +1467,7 @@ void __cdecl FUN_00d05a90()
 }
 }
 
-// @f3 0x00d05e20 (community match, verified in this file)
+// @f3 0x00d05e20
 namespace f3m_00d05e20 {
 struct hkClass
 {
@@ -1486,7 +1485,7 @@ void __cdecl FUN_00d05e20()
 }
 }
 
-// @f3 0x00d03fb0 (community match, verified in this file)
+// @f3 0x00d03fb0
 namespace f3m_00d03fb0 {
 struct hkClass
 {
@@ -1505,7 +1504,7 @@ void __cdecl FUN_00d03fb0()
 }
 }
 
-// @f3 0x00d043d0 (community match, verified in this file)
+// @f3 0x00d043d0
 namespace f3m_00d043d0 {
 struct hkClass
 {
@@ -1524,7 +1523,7 @@ void __cdecl FUN_00d043d0()
 }
 }
 
-// @f3 0x00d03bf0 (community match, verified in this file)
+// @f3 0x00d03bf0
 namespace f3m_00d03bf0 {
 struct hkClass
 {
@@ -1542,7 +1541,7 @@ void __cdecl FUN_00d03bf0()
 }
 }
 
-// @f3 0x00d046b0 (community match, verified in this file)
+// @f3 0x00d046b0
 namespace f3m_00d046b0 {
 struct hkClass
 {
@@ -1560,7 +1559,7 @@ void __cdecl FUN_00d046b0()
 }
 }
 
-// @f3 0x00d03850 (community match, verified in this file)
+// @f3 0x00d03850
 namespace f3m_00d03850 {
 struct hkClass
 {
@@ -1579,7 +1578,7 @@ void __cdecl FUN_00d03850()
 }
 }
 
-// @f3 0x00d04d30 (community match, verified in this file)
+// @f3 0x00d04d30
 namespace f3m_00d04d30 {
 struct hkClass
 {
@@ -1598,7 +1597,7 @@ void __cdecl FUN_00d04d30()
 }
 }
 
-// @f3 0x00d04ab0 (community match, verified in this file)
+// @f3 0x00d04ab0
 namespace f3m_00d04ab0 {
 struct hkClass
 {
@@ -1616,7 +1615,7 @@ void __cdecl FUN_00d04ab0()
 }
 }
 
-// @f3 0x00d046e0 (community match, verified in this file)
+// @f3 0x00d046e0
 namespace f3m_00d046e0 {
 struct hkClass
 {
@@ -1636,7 +1635,7 @@ void __cdecl FUN_00d046e0()
 }
 }
 
-// @f3 0x00d03390 (community match, verified in this file)
+// @f3 0x00d03390
 namespace f3m_00d03390 {
 struct hkClass
 {
@@ -1655,7 +1654,7 @@ void __cdecl FUN_00d03390()
 }
 }
 
-// @f3 0x00d03710 (community match, verified in this file)
+// @f3 0x00d03710
 namespace f3m_00d03710 {
 struct hkClass
 {
@@ -1673,7 +1672,7 @@ void __cdecl FUN_00d03710()
 }
 }
 
-// @f3 0x00d064f0 (community match, verified in this file)
+// @f3 0x00d064f0
 namespace f3m_00d064f0 {
 struct hkClass
 {
@@ -1692,7 +1691,7 @@ void __cdecl FUN_00d064f0()
 }
 }
 
-// @f3 0x00d03b90 (community match, verified in this file)
+// @f3 0x00d03b90
 namespace f3m_00d03b90 {
 struct hkClass
 {
@@ -1711,7 +1710,7 @@ void __cdecl FUN_00d03b90()
 }
 }
 
-// @f3 0x00d01e60 (community match, verified in this file)
+// @f3 0x00d01e60
 namespace f3m_00d01e60 {
 struct Color
 {
@@ -1727,7 +1726,7 @@ void __cdecl FUN_00d01e60()
 }
 }
 
-// @f3 0x00d06730 (community match, verified in this file)
+// @f3 0x00d06730
 namespace f3m_00d06730 {
 struct hkClass
 {
@@ -1746,7 +1745,7 @@ void __cdecl FUN_00d06730()
 }
 }
 
-// @f3 0x00d05d90 (community match, verified in this file)
+// @f3 0x00d05d90
 namespace f3m_00d05d90 {
 struct hkClass
 {
@@ -1764,7 +1763,7 @@ void __cdecl FUN_00d05d90()
 }
 }
 
-// @f3 0x00d06a20 (community match, verified in this file)
+// @f3 0x00d06a20
 namespace f3m_00d06a20 {
 struct hkClass
 {
@@ -1782,7 +1781,7 @@ void __cdecl FUN_00d06a20()
 }
 }
 
-// @f3 0x00d052c0 (community match, verified in this file)
+// @f3 0x00d052c0
 namespace f3m_00d052c0 {
 struct hkClass
 {
@@ -1802,7 +1801,7 @@ void __cdecl FUN_00d052c0()
 }
 }
 
-// @f3 0x00d050f0 (community match, verified in this file)
+// @f3 0x00d050f0
 namespace f3m_00d050f0 {
 struct hkClass
 {
@@ -1822,7 +1821,7 @@ void __cdecl FUN_00d050f0()
 }
 }
 
-// @f3 0x00d041b0 (community match, verified in this file)
+// @f3 0x00d041b0
 namespace f3m_00d041b0 {
 struct hkClass
 {
@@ -1841,7 +1840,7 @@ void __cdecl FUN_00d041b0()
 }
 }
 
-// @f3 0x00d03b00 (community match, verified in this file)
+// @f3 0x00d03b00
 namespace f3m_00d03b00 {
 struct hkClass
 {
@@ -1859,7 +1858,7 @@ void __cdecl FUN_00d03b00()
 }
 }
 
-// @f3 0x00d04940 (community match, verified in this file)
+// @f3 0x00d04940
 namespace f3m_00d04940 {
 struct hkClass
 {
@@ -1879,7 +1878,7 @@ void __cdecl FUN_00d04940()
 }
 }
 
-// @f3 0x00d05c30 (community match, verified in this file)
+// @f3 0x00d05c30
 namespace f3m_00d05c30 {
 struct hkClass
 {
@@ -1897,7 +1896,7 @@ void __cdecl FUN_00d05c30()
 }
 }
 
-// @f3 0x00d05840 (community match, verified in this file)
+// @f3 0x00d05840
 namespace f3m_00d05840 {
 struct hkClass
 {
@@ -1915,7 +1914,7 @@ void __cdecl FUN_00d05840()
 }
 }
 
-// @f3 0x00d061e0 (community match, verified in this file)
+// @f3 0x00d061e0
 namespace f3m_00d061e0 {
 struct hkClass
 {
@@ -1932,7 +1931,7 @@ void __cdecl FUN_00d061e0()
 }
 }
 
-// @f3 0x00d05000 (community match, verified in this file)
+// @f3 0x00d05000
 namespace f3m_00d05000 {
 struct hkClass
 {
@@ -1951,7 +1950,7 @@ void __cdecl FUN_00d05000()
 }
 }
 
-// @f3 0x00d05ca0 (community match, verified in this file)
+// @f3 0x00d05ca0
 namespace f3m_00d05ca0 {
 struct hkClass
 {
@@ -1970,7 +1969,7 @@ void __cdecl FUN_00d05ca0()
 }
 }
 
-// @f3 0x00d03360 (community match, verified in this file)
+// @f3 0x00d03360
 namespace f3m_00d03360 {
 struct hkClass
 {
@@ -1988,7 +1987,7 @@ void __cdecl FUN_00d03360()
 }
 }
 
-// @f3 0x00d03dd0 (community match, verified in this file)
+// @f3 0x00d03dd0
 struct unkReg_d03dd0 {
     void FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
 };
@@ -2002,7 +2001,7 @@ void FUN_00d03dd0()
     DAT_010f3f04.FUN_009b08a0(DAT_00e438d8, DAT_010f5434, 0, 0, 0, 0, 0, DAT_00f7ce58, 3, DAT_00e4078c, 0, 0);
 }
 
-// @f3 0x00d06700 (community match, verified in this file)
+// @f3 0x00d06700
 namespace f3m_00d06700 {
 struct hkClass
 {
@@ -2020,7 +2019,7 @@ void __cdecl FUN_00d06700()
 }
 }
 
-// @f3 0x00d03cb0 (community match, verified in this file)
+// @f3 0x00d03cb0
 namespace f3m_00d03cb0 {
 struct hkClass
 {
@@ -2038,7 +2037,7 @@ void __cdecl FUN_00d03cb0()
 }
 }
 
-// @f3 0x00d03e00 (community match, verified in this file)
+// @f3 0x00d03e00
 struct hkClass
 {
     int unk00;
@@ -2055,7 +2054,7 @@ void __cdecl FUN_00d03e00()
     DAT_010f3f34.FUN_009b08a0(DAT_00e438f0, (const hkClass*)DAT_010f3bd4, 0, 0, 0, 0, 0, DAT_00f7cea0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d05760 (community match, verified in this file)
+// @f3 0x00d05760
 struct FUN_d05760_reg
 {
     void FUN_009b08a0(const char* name, int a, int b, int c, int d, int e, int f, const void* ptr, int h, int i, int j, int k);
@@ -2068,7 +2067,7 @@ void __cdecl FUN_00d05760()
     DAT_010f5614.FUN_009b08a0(DAT_00e44ae0, 0, 0, 0, 0, 0, 0, DAT_00f7fc98, 2, 0, 0, 0);
 }
 
-// @f3 0x00d06340 (community match, verified in this file)
+// @f3 0x00d06340
 struct Reg_00d06340
 {
     void FUN_009b08a0(const char* name, void* parent, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -2083,7 +2082,7 @@ void FUN_00d06340()
     DAT_010f6184.FUN_009b08a0(DAT_00e44f44, &DAT_010f6064, 0, 0, 0, 0, 0, &DAT_00f80f18, 1, 0, 0, 0);
 }
 
-// @f3 0x00d067f0 (community match, verified in this file)
+// @f3 0x00d067f0
 struct Reg_d067f0
 {
     void FUN_009b08a0(const char* name, const void* parent, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -2096,7 +2095,7 @@ void __cdecl FUN_00d067f0()
     DAT_010f65d4.FUN_009b08a0(DAT_00e45260, DAT_010f65a4, 0, 0, 0, 0, 0, 0xf81348, 1, 0, 0, 0);
 }
 
-// @f3 0x00d045c0 (community match, verified in this file)
+// @f3 0x00d045c0
 struct Reg_00d045c0 {
     void FUN_009b08a0(const char* name, void* parent, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
 };
@@ -2110,7 +2109,7 @@ void __cdecl FUN_00d045c0()
     DAT_010f4684.FUN_009b08a0(DAT_00e43c08, &DAT_010f3f64, 0, 0, 0, 0, 0, &DAT_00f7dd88, 0xb, &DAT_00e40c68, 0, 0);
 }
 
-// @f3 0x00d04620 (community match, verified in this file)
+// @f3 0x00d04620
 struct f3m_00d04620_Obj {
     void __thiscall FUN_009b08a0(const char* name, void* parent, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 };
@@ -2122,7 +2121,7 @@ void __cdecl FUN_00d04620()
     DAT_010f46e4.FUN_009b08a0(DAT_00e43c2c, DAT_010f5434, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d049e0 (community match, verified in this file)
+// @f3 0x00d049e0
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, int e, int f, const void* g, int h, const void* i, int j, int k);
 };
@@ -2134,7 +2133,7 @@ void __cdecl FUN_00d049e0()
     DAT_010f4a44.FUN_009b08a0("hkbVariableBindingSetBinding", 0, 0, 0, 0, 0, 0, DAT_00f7e390, 6, DAT_00e40f24, 0, 0);
 }
 
-// @f3 0x00d035c0 (community match, verified in this file)
+// @f3 0x00d035c0
 struct Reg3784 {
     void __thiscall FUN_009b08a0(const char* name, int a, int b, int c, int d, int e, int f, const void* g, int h, int i, int j, int k);
 };
@@ -2146,7 +2145,7 @@ void __cdecl FUN_00d035c0()
     DAT_010f3784.FUN_009b08a0(DAT_00e43328, 0, 0, 0, 0, 0, 0, DAT_00f7bec8, 3, 0, 0, 0);
 }
 
-// @f3 0x00d06000 (community match, verified in this file)
+// @f3 0x00d06000
 namespace f3m_00d06000 {
 struct HK { void __thiscall FUN_009b08a0(const char*, void*, int, int, int, int, int, void*, int, int, int, int); } DAT_010f5e54;
 
@@ -2156,7 +2155,7 @@ void FUN_00d06000()
 }
 }   // namespace f3m_00d06000
 
-// @f3 0x00d069f0 (community match, verified in this file)
+// @f3 0x00d069f0
 extern const char DAT_00e45354[];
 extern const char DAT_00f815d8[];
 extern hkClass DAT_010f6274;
@@ -2178,7 +2177,7 @@ void __cdecl FUN_00d069f0()
 }
 }   // namespace f3m_00d069f0
 
-// @f3 0x00d03da0 (community match, verified in this file)
+// @f3 0x00d03da0
 namespace f3m_00d03da0 {
 struct hkClass
 {
@@ -2198,7 +2197,7 @@ void __cdecl FUN_00d03da0()
 }
 }   // namespace f3m_00d03da0
 
-// @f3 0x00d034d0 (community match, verified in this file)
+// @f3 0x00d034d0
 struct HkReg {
     void FUN_009b08a0(const char* name, int a, int b, int c, int d, int e, int f, const void* g, int h, int i, int j, int k);
 };
@@ -2210,7 +2209,7 @@ void __cdecl FUN_00d034d0()
     DAT_010f3694.FUN_009b08a0(DAT_00e432a0, 0, 0, 0, 0, 0, 0, DAT_00f7bcb0, 6, 0, 0, 0);
 }
 
-// @f3 0x00d03470 (community match, verified in this file)
+// @f3 0x00d03470
 namespace f3m_00d03470 {
 struct HkReg {
     void __thiscall FUN_009b08a0(const char* name, void* parent, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -2224,7 +2223,7 @@ void __cdecl FUN_00d03470() {
 }
 }   // namespace f3m_00d03470
 
-// @f3 0x00d03410 (community match, verified in this file)
+// @f3 0x00d03410
 class FUN_00d03410_Registry
 {
   public:
@@ -2238,7 +2237,7 @@ void FUN_00d03410()
     DAT_010f35d4.FUN_009b08a0("hkaSplineSkeletalAnimationTrackCompressionParams", 0, 0, 0, 0, DAT_00e40194, 2, DAT_00f854e8, 12, 0, 0, 0);
 }
 
-// @f3 0x00d05030 (community match, verified in this file)
+// @f3 0x00d05030
 struct hkClass44
 {
     int unk00;
@@ -2254,7 +2253,7 @@ void __cdecl FUN_00d05030()
     DAT_010f4fb4.FUN_009b08a0(DAT_00e444ec, &DAT_010f3f64, 0, 0, 0, 0, 0, DAT_00f7f260, 5, 0, 0, 0);
 }
 
-// @f3 0x00d048e0 (community match, verified in this file)
+// @f3 0x00d048e0
 struct Reg_d048e0 {
     void __thiscall FUN_009b08a0(const char* a1, const char* a2, int a3, int a4, int a5, const void* a6, int a7, const void* a8, int a9, const void* a10, int a11, int a12);
 };
@@ -2269,7 +2268,7 @@ void __cdecl FUN_00d048e0()
     DAT_010f4984.FUN_009b08a0(DAT_00e43f60, DAT_010f3bd4, 0, 0, 0, DAT_00e40cec, 1, DAT_00f860e8, 0x1e, DAT_00e40db0, 0, 0);
 }
 
-// @f3 0x00d060f0 (community match, verified in this file)
+// @f3 0x00d060f0
 extern FnvHkbCharacterSetup DAT_010f5f44;
 namespace f3m_00d060f0 {
 struct FnvHkbCharacterSetup {
@@ -2305,7 +2304,7 @@ void __cdecl FUN_00d060f0() {
 }
 }   // namespace f3m_00d060f0
 
-// @f3 0x00d05fd0 (community match, verified in this file)
+// @f3 0x00d05fd0
 extern const char DAT_00e44de0[];
 extern const char DAT_00f808b0[];
 extern const char DAT_00e41850[];
@@ -2327,7 +2326,7 @@ void __cdecl FUN_00d05fd0()
 }
 }   // namespace f3m_00d05fd0
 
-// @f3 0x00d04bd0 (community match, verified in this file)
+// @f3 0x00d04bd0
 struct hkClass443
 {
     int unk00;
@@ -2344,7 +2343,7 @@ void __cdecl FUN_00d04bd0()
     DAT_010f4c24.FUN_009b08a0(DAT_00e31b1c, (const hkClass443*)DAT_010f5434, 0, 0, 0, 0, 0, DAT_00f7e698, 0x17, DAT_00e40fb0, 0, 0);
 }
 
-// @f3 0x00d062e0 (community match, verified in this file)
+// @f3 0x00d062e0
 struct unkObj6124 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 };
@@ -2357,7 +2356,7 @@ void __cdecl FUN_00d062e0()
     DAT_010f6124.FUN_009b08a0(DAT_00e44f18, DAT_010f6094, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d06820 (community match, verified in this file)
+// @f3 0x00d06820
 struct unk_010f6604 {
     void FUN_009b08a0(const char* name, const void* parent, int a3, int a4, int a5, const void* a6, int a7, const void* a8, int a9, int a10, int a11, int a12);
 };
@@ -2384,7 +2383,7 @@ void __cdecl FUN_00d06820()
         0);
 }
 
-// @f3 0x00d03ad0 (community match, verified in this file)
+// @f3 0x00d03ad0
 #include <stdlib.h>
 
 namespace f3m_00d03ad0 {
@@ -2404,7 +2403,7 @@ void __cdecl FUN_00d03ad0()
     DAT_010f3c64.FUN_009b08a0(DAT_00e4360c, 0, 0, 0, 0, 0, 0, DAT_00f7c968, 2, 0, 0, 0);
 }
 
-// @f3 0x00d032f0 (community match, verified in this file)
+// @f3 0x00d032f0
 #include <stdlib.h>
 
 namespace f3m_00d032f0 {
@@ -2424,7 +2423,7 @@ void __cdecl FUN_00d032f0()
     DAT_010f34e4.FUN_009b08a0(DAT_00e430a4, 0, 0, 0, 0, 0, 0, DAT_00f7b83c, 2, 0, 0, 0);
 }
 
-// @f3 0x00d042e0 (community match, verified in this file)
+// @f3 0x00d042e0
 struct Reg_d042e0
 {
     void FUN_009b08a0(const char* name, void* parent, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -2439,7 +2438,7 @@ void FUN_00d042e0()
     g_reg.FUN_009b08a0(DAT_00e43abc, &DAT_X1, 0, 0, 0, 0, 0, &DAT_00f7d928, 8, &DAT_00e40afc, 0, 0);
 }
 
-// @f3 0x00d042b0 (community match, verified in this file)
+// @f3 0x00d042b0
 extern char DAT_00e43aa0[];
 extern char DAT_00e40ae8[];
 extern char DAT_00f85d70[];
@@ -2457,7 +2456,7 @@ void FUN_00d042b0()
 }
 }
 
-// @f3 0x00d03cf0 (community match, verified in this file)
+// @f3 0x00d03cf0
 #include <stdlib.h>
 
 namespace f3m_00d03cf0 {
@@ -2478,7 +2477,7 @@ void __cdecl FUN_00d03cf0()
     f3m_00d03cf0::DAT_010f3e44.FUN_009b08a0(f3m_00d03cf0::DAT_00e43818, f3m_00d03cf0::DAT_010f3bd4, 0, 0, 0, f3m_00d03cf0::DAT_00e40668, 2, f3m_00d03cf0::DAT_00f85968, 17, 0, 0, 0);
 }
 
-// @f3 0x00d03650 (community match, verified in this file)
+// @f3 0x00d03650
 #include <stdlib.h>
 
 namespace f3m_00d03650 {
@@ -2497,7 +2496,7 @@ void __cdecl FUN_00d03650()
     f3m_00d03650::DAT_010f3814.FUN_009b08a0(f3m_00d03650::DAT_00e43388, f3m_00d03650::DAT_010f5434, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d040d0 (community match, verified in this file)
+// @f3 0x00d040d0
 #include <stdlib.h>
 
 namespace f3m_00d040d0 {
@@ -2517,7 +2516,7 @@ void __cdecl FUN_00d040d0()
     f3m_00d040d0::DAT_010f4204.FUN_009b08a0(f3m_00d040d0::DAT_00e319d8, f3m_00d040d0::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d040d0::DAT_00f7d650, 3, 0, 0, 0);
 }
 
-// @f3 0x00d04040 (community match, verified in this file)
+// @f3 0x00d04040
 #include <stdlib.h>
 
 namespace f3m_00d04040 {
@@ -2538,7 +2537,7 @@ void __cdecl FUN_00d04040()
     f3m_00d04040::DAT_010f4174.FUN_009b08a0(f3m_00d04040::DAT_00e31a98, f3m_00d04040::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d04040::DAT_00f7d470, 4, f3m_00d04040::DAT_00e40938, 0, 0);
 }
 
-// @f3 0x00d03e90 (community match, verified in this file)
+// @f3 0x00d03e90
 #include <stdlib.h>
 
 namespace f3m_00d03e90 {
@@ -2558,7 +2557,7 @@ void __cdecl FUN_00d03e90()
     f3m_00d03e90::DAT_010f3fc4.FUN_009b08a0(f3m_00d03e90::DAT_00e43944, f3m_00d03e90::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d03e90::DAT_00f7cff0, 2, 0, 0, 0);
 }
 
-// @f3 0x00d03d20 (community match, verified in this file)
+// @f3 0x00d03d20
 #include <stdlib.h>
 
 namespace f3m_00d03d20 {
@@ -2578,7 +2577,7 @@ void __cdecl FUN_00d03d20()
     f3m_00d03d20::DAT_010f3e74.FUN_009b08a0(f3m_00d03d20::DAT_00e4382c, f3m_00d03d20::DAT_010f3bd4, 0, 0, 0, 0, 0, f3m_00d03d20::DAT_00f7ccbc, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05640 (community match, verified in this file)
+// @f3 0x00d05640
 #include <stdlib.h>
 
 namespace f3m_00d05640 {
@@ -2598,7 +2597,7 @@ void __cdecl FUN_00d05640()
     f3m_00d05640::DAT_010f54f4.FUN_009b08a0(f3m_00d05640::DAT_00e44aac, 0, 0, 0, 0, f3m_00d05640::DAT_00e416b8, 3, f3m_00d05640::DAT_00f87480, 9, 0, 0, 0);
 }
 
-// @f3 0x00d05c60 (community match, verified in this file)
+// @f3 0x00d05c60
 #include <stdlib.h>
 
 namespace f3m_00d05c60 {
@@ -2617,7 +2616,7 @@ void __cdecl FUN_00d05c60()
     f3m_00d05c60::DAT_010f5ac4.FUN_009b08a0(f3m_00d05c60::DAT_00e44c70, 0, 0, 0, 0, 0, 0, f3m_00d05c60::DAT_00f80248, 2, 0, 0, 0);
 }
 
-// @f3 0x00d06120 (community match, verified in this file)
+// @f3 0x00d06120
 #include <stdlib.h>
 
 namespace f3m_00d06120 {
@@ -2636,7 +2635,7 @@ void __cdecl FUN_00d06120()
     f3m_00d06120::DAT_010f5f74.FUN_009b08a0(f3m_00d06120::DAT_00e44e3c, 0, 0, 0, 0, 0, 0, f3m_00d06120::DAT_00f80cb8, 4, 0, 0, 0);
 }
 
-// @f3 0x00d05970 (community match, verified in this file)
+// @f3 0x00d05970
 #include <stdlib.h>
 
 namespace f3m_00d05970 {
@@ -2655,7 +2654,7 @@ void __cdecl FUN_00d05970()
     f3m_00d05970::DAT_010f57f4.FUN_009b08a0(f3m_00d05970::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, f3m_00d05970::DAT_00f7feac, 2, 0, 0, 0);
 }
 
-// @f3 0x00d06030 (community match, verified in this file)
+// @f3 0x00d06030
 #include <stdlib.h>
 
 namespace f3m_00d06030 {
@@ -2674,7 +2673,7 @@ void __cdecl FUN_00d06030()
     f3m_00d06030::DAT_010f5e84.FUN_009b08a0(f3m_00d06030::DAT_00e44e00, 0, 0, 0, 0, 0, 0, f3m_00d06030::DAT_00f80a18, 4, 0, 0, 0);
 }
 
-// @f3 0x00d05730 (community match, verified in this file)
+// @f3 0x00d05730
 #include <stdlib.h>
 
 namespace f3m_00d05730 {
@@ -2693,7 +2692,7 @@ void __cdecl FUN_00d05730()
     f3m_00d05730::DAT_010f55e4.FUN_009b08a0(f3m_00d05730::DAT_00e44ad4, 0, 0, 0, 0, 0, 0, f3m_00d05730::DAT_00f7fc80, 1, 0, 0, 0);
 }
 
-// @f3 0x00d063d0 (community match, verified in this file)
+// @f3 0x00d063d0
 #include <stdlib.h>
 
 namespace f3m_00d063d0 {
@@ -2711,7 +2710,7 @@ void __cdecl FUN_00d063d0()
     f3m_00d063d0::DAT_010f6214.FUN_009b08a0(f3m_00d063d0::DAT_00e44f80, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d055f0 (community match, verified in this file)
+// @f3 0x00d055f0
 #include <stdlib.h>
 
 namespace f3m_00d055f0 {
@@ -2731,7 +2730,7 @@ void __cdecl FUN_00d055f0()
     f3m_00d055f0::DAT_010f54c4.FUN_009b08a0(f3m_00d055f0::DAT_00e44a8c, 0, 0, 0, 0, f3m_00d055f0::DAT_00e41540, 1, f3m_00d055f0::DAT_00f87420, 4, 0, 0, 0);
 }
 
-// @f3 0x00d04f00 (community match, verified in this file)
+// @f3 0x00d04f00
 #include <stdlib.h>
 
 namespace f3m_00d04f00 {
@@ -2751,7 +2750,7 @@ void __cdecl FUN_00d04f00()
     f3m_00d04f00::DAT_010f4e94.FUN_009b08a0(f3m_00d04f00::DAT_00e4447c, f3m_00d04f00::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d04f00::DAT_00f7eca8, 13, 0, 0, 0);
 }
 
-// @f3 0x00d03bc0 (community match, verified in this file)
+// @f3 0x00d03bc0
 #include <stdlib.h>
 
 namespace f3m_00d03bc0 {
@@ -2772,7 +2771,7 @@ void __cdecl FUN_00d03bc0()
     f3m_00d03bc0::DAT_010f3d54.FUN_009b08a0(f3m_00d03bc0::DAT_00e43694, f3m_00d03bc0::DAT_010f3bd4, 0, 0, 0, 0, 0, f3m_00d03bc0::DAT_00f7ca40, 7, f3m_00d03bc0::DAT_00e40528, 0, 0);
 }
 
-// @f3 0x00d04680 (community match, verified in this file)
+// @f3 0x00d04680
 #include <stdlib.h>
 
 namespace f3m_00d04680 {
@@ -2792,7 +2791,7 @@ void __cdecl FUN_00d04680()
     f3m_00d04680::DAT_010f4744.FUN_009b08a0(f3m_00d04680::DAT_00e43c64, f3m_00d04680::DAT_010f46e4, 0, 0, 0, 0, 0, f3m_00d04680::DAT_00f7def0, 2, 0, 0, 0);
 }
 
-// @f3 0x00d052f0 (community match, verified in this file)
+// @f3 0x00d052f0
 #include <stdlib.h>
 
 namespace f3m_00d052f0 {
@@ -2813,7 +2812,7 @@ void __cdecl FUN_00d052f0()
     f3m_00d052f0::DAT_010f51f4.FUN_009b08a0(f3m_00d052f0::DAT_00e448b8, f3m_00d052f0::DAT_010f49e4, 0, 0, 0, 0, 0, f3m_00d052f0::DAT_00f7f7c0, 5, f3m_00d052f0::DAT_00e41464, 0, 0);
 }
 
-// @f3 0x00d04ed0 (community match, verified in this file)
+// @f3 0x00d04ed0
 #include <stdlib.h>
 
 namespace f3m_00d04ed0 {
@@ -2833,7 +2832,7 @@ void __cdecl FUN_00d04ed0()
     f3m_00d04ed0::DAT_010f4e64.FUN_009b08a0(f3m_00d04ed0::DAT_00e44468, f3m_00d04ed0::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d04ed0::DAT_00f7eba0, 11, 0, 0, 0);
 }
 
-// @f3 0x00d05910 (community match, verified in this file)
+// @f3 0x00d05910
 #include <stdlib.h>
 
 namespace f3m_00d05910 {
@@ -2852,7 +2851,7 @@ void __cdecl FUN_00d05910()
     f3m_00d05910::DAT_010f5794.FUN_009b08a0(f3m_00d05910::DAT_00e31bc0, 0, 0, 0, 0, 0, 0, f3m_00d05910::DAT_00f7fe64, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05fa0 (community match, verified in this file)
+// @f3 0x00d05fa0
 #include <stdlib.h>
 
 namespace f3m_00d05fa0 {
@@ -2871,7 +2870,7 @@ void __cdecl FUN_00d05fa0()
     f3m_00d05fa0::DAT_010f5df4.FUN_009b08a0(f3m_00d05fa0::DAT_00e44dc8, 0, 0, 0, 0, 0, 0, f3m_00d05fa0::DAT_00f80808, 7, 0, 0, 0);
 }
 
-// @f3 0x00d04d60 (community match, verified in this file)
+// @f3 0x00d04d60
 #include <stdlib.h>
 
 namespace f3m_00d04d60 {
@@ -2890,7 +2889,7 @@ void __cdecl FUN_00d04d60()
     f3m_00d04d60::DAT_010f4d14.FUN_009b08a0(f3m_00d04d60::DAT_00e4430c, 0, 0, 0, 0, 0, 0, f3m_00d04d60::DAT_00f7e928, 3, 0, 0, 0);
 }
 
-// @f3 0x00d04a10 (community match, verified in this file)
+// @f3 0x00d04a10
 #include <stdlib.h>
 
 namespace f3m_00d04a10 {
@@ -2910,7 +2909,7 @@ void __cdecl FUN_00d04a10()
     f3m_00d04a10::DAT_010f4a74.FUN_009b08a0(f3m_00d04a10::DAT_00e44010, f3m_00d04a10::DAT_010f5434, 0, 0, 0, 0, 0, f3m_00d04a10::DAT_00f7e420, 1, 0, 0, 0);
 }
 
-// @f3 0x00d06280 (community match, verified in this file)
+// @f3 0x00d06280
 #include <stdlib.h>
 
 namespace f3m_00d06280 {
@@ -2928,7 +2927,7 @@ void __cdecl FUN_00d06280()
     f3m_00d06280::DAT_010f60c4.FUN_009b08a0(f3m_00d06280::DAT_00e44ee4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d037e0 (community match, verified in this file)
+// @f3 0x00d037e0
 #include <stdlib.h>
 
 namespace f3m_00d037e0 {
@@ -2949,7 +2948,7 @@ void __cdecl FUN_00d037e0()
     f3m_00d037e0::DAT_010f3994.FUN_009b08a0(f3m_00d037e0::DAT_00e43434, f3m_00d037e0::DAT_010f5434, 0, 0, 0, f3m_00d037e0::DAT_00e40264, 1, f3m_00d037e0::DAT_00f85608, 9, 0, 0, 0);
 }
 
-// @f3 0x00d037a0 (community match, verified in this file)
+// @f3 0x00d037a0
 #include <stdlib.h>
 
 namespace f3m_00d037a0 {
@@ -2969,7 +2968,7 @@ void __cdecl FUN_00d037a0()
     f3m_00d037a0::DAT_010f3964.FUN_009b08a0(f3m_00d037a0::DAT_00e43420, f3m_00d037a0::DAT_010f5434, 0, 0, 0, 0, 0, f3m_00d037a0::DAT_00f7c2b8, 4, 0, 0, 0);
 }
 
-// @f3 0x00d03e30 (community match, verified in this file)
+// @f3 0x00d03e30
 #include <stdlib.h>
 
 namespace f3m_00d03e30 {
@@ -2988,7 +2987,7 @@ void __cdecl FUN_00d03e30()
     f3m_00d03e30::DAT_010f3f64.FUN_009b08a0(f3m_00d03e30::DAT_00e4390c, f3m_00d03e30::DAT_010f4594, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d03530 (community match, verified in this file)
+// @f3 0x00d03530
 #include <stdlib.h>
 
 namespace f3m_00d03530 {
@@ -3007,7 +3006,7 @@ void __cdecl FUN_00d03530()
     f3m_00d03530::DAT_010f36f4.FUN_009b08a0(f3m_00d03530::DAT_00e432ec, 0, 0, 0, 0, 0, 0, f3m_00d03530::DAT_00f7be30, 1, 0, 0, 0);
 }
 
-// @f3 0x00d063a0 (community match, verified in this file)
+// @f3 0x00d063a0
 #include <stdlib.h>
 
 namespace f3m_00d063a0 {
@@ -3027,7 +3026,7 @@ void __cdecl FUN_00d063a0()
     f3m_00d063a0::DAT_010f61e4.FUN_009b08a0(f3m_00d063a0::DAT_00e44f74, f3m_00d063a0::DAT_010f5434, 0, 0, 0, 0, 0, f3m_00d063a0::DAT_00f80f30, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05e50 (community match, verified in this file)
+// @f3 0x00d05e50
 #include <stdlib.h>
 
 namespace f3m_00d05e50 {
@@ -3046,7 +3045,7 @@ void __cdecl FUN_00d05e50()
     f3m_00d05e50::DAT_010f5ca4.FUN_009b08a0(f3m_00d05e50::DAT_00e44d18, 0, 0, 0, 0, 0, 0, f3m_00d05e50::DAT_00f804d8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d06480 (community match, verified in this file)
+// @f3 0x00d06480
 #include <stdlib.h>
 
 namespace f3m_00d06480 {
@@ -3065,7 +3064,7 @@ void __cdecl FUN_00d06480()
     f3m_00d06480::DAT_010f62a4.FUN_009b08a0(f3m_00d06480::DAT_00e4503c, 0, 0, 0, 0, 0, 0, f3m_00d06480::DAT_00f87768, 7, 0, 0, 0);
 }
 
-// @f3 0x00d05cd0 (community match, verified in this file)
+// @f3 0x00d05cd0
 #include <stdlib.h>
 
 namespace f3m_00d05cd0 {
@@ -3085,7 +3084,7 @@ void __cdecl FUN_00d05cd0()
     f3m_00d05cd0::DAT_010f5b24.FUN_009b08a0(f3m_00d05cd0::DAT_00e31b70, f3m_00d05cd0::DAT_010f57c4, 0, 0, 0, 0, 0, f3m_00d05cd0::DAT_00f8027c, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05540 (community match, verified in this file)
+// @f3 0x00d05540
 #include <stdlib.h>
 
 namespace f3m_00d05540 {
@@ -3105,7 +3104,7 @@ void __cdecl FUN_00d05540()
     f3m_00d05540::DAT_010f5434.FUN_009b08a0(f3m_00d05540::DAT_00e44a4c, f3m_00d05540::DAT_010f5404, 0, 0, 0, 0, 0, f3m_00d05540::DAT_00f7fafc, 2, 0, 0, 0);
 }
 
-// @f3 0x00d039d0 (community match, verified in this file)
+// @f3 0x00d039d0
 #include <stdlib.h>
 
 namespace f3m_00d039d0 {
@@ -3124,7 +3123,7 @@ void __cdecl FUN_00d039d0()
     f3m_00d039d0::DAT_010f3b74.FUN_009b08a0(f3m_00d039d0::DAT_00e435a0, 0, 0, 0, 0, 0, 0, f3m_00d039d0::DAT_00f7c820, 8, 0, 0, 0);
 }
 
-// @f3 0x00d04270 (community match, verified in this file)
+// @f3 0x00d04270
 #include <stdlib.h>
 
 namespace f3m_00d04270 {
@@ -3144,7 +3143,7 @@ void __cdecl FUN_00d04270()
     f3m_00d04270::DAT_010f4384.FUN_009b08a0(f3m_00d04270::DAT_00e43a50, f3m_00d04270::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d04270::DAT_00f7d8f8, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05870 (community match, verified in this file)
+// @f3 0x00d05870
 #include <stdlib.h>
 
 namespace f3m_00d05870 {
@@ -3163,7 +3162,7 @@ void __cdecl FUN_00d05870()
     f3m_00d05870::DAT_010f5704.FUN_009b08a0(f3m_00d05870::DAT_00e44b40, 0, 0, 0, 0, 0, 0, f3m_00d05870::DAT_00f7fe18, 1, 0, 0, 0);
 }
 
-// @f3 0x00d04c30 (community match, verified in this file)
+// @f3 0x00d04c30
 extern void* DAT_00f7e43c;
 extern void* DAT_00f7e8d8;
 extern void* DAT_00f86648;
@@ -3196,7 +3195,7 @@ void __cdecl FUN_00d04c30()
 }
 }   // namespace f3m_00d04c30
 
-// @f3 0x00d04b70 (community match, verified in this file)
+// @f3 0x00d04b70
 #include <stdlib.h>
 
 namespace f3m_00d04b70 {
@@ -3215,7 +3214,7 @@ void __cdecl FUN_00d04b70()
     f3m_00d04b70::DAT_010f4bc4.FUN_009b08a0(f3m_00d04b70::DAT_00e440a8, 0, 0, 0, 0, 0, 0, f3m_00d04b70::DAT_00f7e5d8, 5, 0, 0, 0);
 }
 
-// @f3 0x00d06250 (community match, verified in this file)
+// @f3 0x00d06250
 #include <stdlib.h>
 
 namespace f3m_00d06250 {
@@ -3235,7 +3234,7 @@ void __cdecl FUN_00d06250()
     f3m_00d06250::DAT_010f6094.FUN_009b08a0(f3m_00d06250::DAT_00e44ed0, f3m_00d06250::DAT_010f5434, 0, 0, 0, f3m_00d06250::DAT_00e41944, 1, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d04410 (community match, verified in this file)
+// @f3 0x00d04410
 #include <stdlib.h>
 
 namespace f3m_00d04410 {
@@ -3257,7 +3256,7 @@ void __cdecl FUN_00d04410()
     f3m_00d04410::DAT_010f4504.FUN_009b08a0(f3m_00d04410::DAT_00e31a20, f3m_00d04410::DAT_010f3f64, 0, 0, 0, f3m_00d04410::DAT_00e40b5c, 1, f3m_00d04410::DAT_00f85e78, 9, f3m_00d04410::DAT_00e40b70, 0, 0);
 }
 
-// @f3 0x00d03970 (community match, verified in this file)
+// @f3 0x00d03970
 #include <stdlib.h>
 
 namespace f3m_00d03970 {
@@ -3277,7 +3276,7 @@ void __cdecl FUN_00d03970()
     f3m_00d03970::DAT_010f3b14.FUN_009b08a0(f3m_00d03970::DAT_00e43570, f3m_00d03970::DAT_010f5434, 0, 0, 0, 0, 0, f3m_00d03970::DAT_00f7c6e8, 7, 0, 0, 0);
 }
 
-// @f3 0x00d05510 (community match, verified in this file)
+// @f3 0x00d05510
 #include <stdlib.h>
 
 namespace f3m_00d05510 {
@@ -3295,7 +3294,7 @@ void __cdecl FUN_00d05510()
     f3m_00d05510::DAT_010f5404.FUN_009b08a0(f3m_00d05510::DAT_00e34a5c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d065a0 (community match, verified in this file)
+// @f3 0x00d065a0
 #include <stdlib.h>
 
 namespace f3m_00d065a0 {
@@ -3315,7 +3314,7 @@ void __cdecl FUN_00d065a0()
     f3m_00d065a0::DAT_010f6394.FUN_009b08a0(f3m_00d065a0::DAT_00e45128, f3m_00d065a0::DAT_010f6274, 0, 0, 0, 0, 0, f3m_00d065a0::DAT_00f81078, 4, 0, 0, 0);
 }
 
-// @f3 0x00d04010 (community match, verified in this file)
+// @f3 0x00d04010
 #include <stdlib.h>
 
 namespace f3m_00d04010 {
@@ -3336,7 +3335,7 @@ void __cdecl FUN_00d04010()
     f3m_00d04010::DAT_010f4144.FUN_009b08a0(f3m_00d04010::DAT_00e31ac4, f3m_00d04010::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d04010::DAT_00f7d350, 12, f3m_00d04010::DAT_00e40900, 0, 0);
 }
 
-// @f3 0x00d05b20 (community match, verified in this file)
+// @f3 0x00d05b20
 #include <stdlib.h>
 
 namespace f3m_00d05b20 {
@@ -3356,7 +3355,7 @@ void __cdecl FUN_00d05b20()
     f3m_00d05b20::DAT_010f59a4.FUN_009b08a0(f3m_00d05b20::DAT_00e31bb8, f3m_00d05b20::DAT_010f57c4, 0, 0, 0, 0, 0, f3m_00d05b20::DAT_00f80090, 7, 0, 0, 0);
 }
 
-// @f3 0x00d04500 (community match, verified in this file)
+// @f3 0x00d04500
 #include <stdlib.h>
 
 namespace f3m_00d04500 {
@@ -3375,7 +3374,7 @@ void __cdecl FUN_00d04500()
     f3m_00d04500::DAT_010f45c4.FUN_009b08a0(f3m_00d04500::DAT_00e43bbc, f3m_00d04500::DAT_010f5434, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d03440 (community match, verified in this file)
+// @f3 0x00d03440
 #include <stdlib.h>
 
 namespace f3m_00d03440 {
@@ -3394,7 +3393,7 @@ void __cdecl FUN_00d03440()
     f3m_00d03440::DAT_010f3604.FUN_009b08a0(f3m_00d03440::DAT_00e4321c, 0, 0, 0, 0, 0, 0, f3m_00d03440::DAT_00f7ba58, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05580 (community match, verified in this file)
+// @f3 0x00d05580
 #include <stdlib.h>
 
 namespace f3m_00d05580 {
@@ -3414,7 +3413,7 @@ void __cdecl FUN_00d05580()
     f3m_00d05580::DAT_010f5464.FUN_009b08a0(f3m_00d05580::DAT_00e44a74, 0, 0, 0, 0, f3m_00d05580::DAT_00e41510, 2, f3m_00d05580::DAT_00f87330, 10, 0, 0, 0);
 }
 
-// @f3 0x00d068e0 (community match, verified in this file)
+// @f3 0x00d068e0
 #include <stdlib.h>
 
 namespace f3m_00d068e0 {
@@ -3433,7 +3432,7 @@ void __cdecl FUN_00d068e0()
     f3m_00d068e0::DAT_010f66c4.FUN_009b08a0(f3m_00d068e0::DAT_00e452cc, 0, 0, 0, 0, 0, 0, f3m_00d068e0::DAT_00f81458, 3, 0, 0, 0);
 }
 
-// @f3 0x00d04fd0 (community match, verified in this file)
+// @f3 0x00d04fd0
 #include <stdlib.h>
 
 namespace f3m_00d04fd0 {
@@ -3454,7 +3453,7 @@ void __cdecl FUN_00d04fd0()
     f3m_00d04fd0::DAT_010f4f54.FUN_009b08a0(f3m_00d04fd0::DAT_00e444b4, f3m_00d04fd0::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d04fd0::DAT_00f7f188, 3, f3m_00d04fd0::DAT_00e41228, 0, 0);
 }
 
-// @f3 0x00d04370 (community match, verified in this file)
+// @f3 0x00d04370
 #include <stdlib.h>
 
 namespace f3m_00d04370 {
@@ -3474,7 +3473,7 @@ void __cdecl FUN_00d04370()
     f3m_00d04370::DAT_010f4474.FUN_009b08a0(f3m_00d04370::DAT_00e43b10, f3m_00d04370::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d04370::DAT_00f7da30, 1, 0, 0, 0);
 }
 
-// @f3 0x00d04710 (community match, verified in this file)
+// @f3 0x00d04710
 #include <stdlib.h>
 
 namespace f3m_00d04710 {
@@ -3493,7 +3492,7 @@ void __cdecl FUN_00d04710()
     f3m_00d04710::DAT_010f47d4.FUN_009b08a0(f3m_00d04710::DAT_00e43cc0, 0, 0, 0, 0, 0, 0, f3m_00d04710::DAT_00f7df98, 2, 0, 0, 0);
 }
 
-// @f3 0x00d058b0 (community match, verified in this file)
+// @f3 0x00d058b0
 #include <stdlib.h>
 
 namespace f3m_00d058b0 {
@@ -3512,7 +3511,7 @@ void __cdecl FUN_00d058b0()
     f3m_00d058b0::DAT_010f5734.FUN_009b08a0(f3m_00d058b0::DAT_00e44b58, 0, 0, 0, 0, 0, 0, f3m_00d058b0::DAT_00f875b8, 2, 0, 0, 0);
 }
 
-// @f3 0x00d039a0 (community match, verified in this file)
+// @f3 0x00d039a0
 #include <stdlib.h>
 
 namespace f3m_00d039a0 {
@@ -3533,7 +3532,7 @@ void __cdecl FUN_00d039a0()
     f3m_00d039a0::DAT_010f3b44.FUN_009b08a0(f3m_00d039a0::DAT_00e43588, f3m_00d039a0::DAT_010f5434, 0, 0, 0, 0, 0, f3m_00d039a0::DAT_00f7c790, 6, f3m_00d039a0::DAT_00e403b0, 0, 0);
 }
 
-// @f3 0x00d00df0 (community match, verified in this file)
+// @f3 0x00d00df0
 extern bool DAT_01090ba0;
 extern float DAT_01090ba4;
 extern float DAT_01090ba8;
@@ -3558,7 +3557,7 @@ void FUN_00d00df0()
 }
 }   // namespace f3m_00d00df0
 
-// @f3 0x00d038b0 (community match, verified in this file)
+// @f3 0x00d038b0
 #include <stdlib.h>
 
 namespace f3m_00d038b0 {
@@ -3577,7 +3576,7 @@ void __cdecl FUN_00d038b0()
     f3m_00d038b0::DAT_010f3a54.FUN_009b08a0(f3m_00d038b0::DAT_00e43520, 0, 0, 0, 0, 0, 0, f3m_00d038b0::DAT_00f7c3b8, 7, 0, 0, 0);
 }
 
-// @f3 0x00d057c0 (community match, verified in this file)
+// @f3 0x00d057c0
 #include <stdlib.h>
 
 namespace f3m_00d057c0 {
@@ -3596,7 +3595,7 @@ void __cdecl FUN_00d057c0()
     f3m_00d057c0::DAT_010f5674.FUN_009b08a0(f3m_00d057c0::DAT_00e44b08, 0, 0, 0, 0, 0, 0, f3m_00d057c0::DAT_00f7fd40, 9, 0, 0, 0);
 }
 
-// @f3 0x00d04f60 (community match, verified in this file)
+// @f3 0x00d04f60
 #include <stdlib.h>
 
 namespace f3m_00d04f60 {
@@ -3618,7 +3617,7 @@ void __cdecl FUN_00d04f60()
     f3m_00d04f60::DAT_010f4ef4.FUN_009b08a0(f3m_00d04f60::DAT_00e31a08, f3m_00d04f60::DAT_010f3f64, 0, 0, 0, f3m_00d04f60::DAT_00e41110, 1, f3m_00d04f60::DAT_00f7ee58, 31, f3m_00d04f60::DAT_00e41148, 0, 0);
 }
 
-// @f3 0x00d03f50 (community match, verified in this file)
+// @f3 0x00d03f50
 #include <stdlib.h>
 
 namespace f3m_00d03f50 {
@@ -3638,7 +3637,7 @@ void __cdecl FUN_00d03f50()
     f3m_00d03f50::DAT_010f4084.FUN_009b08a0(f3m_00d03f50::DAT_00e31ae8, f3m_00d03f50::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d03f50::DAT_00f7d080, 1, 0, 0, 0);
 }
 
-// @f3 0x00d054a0 (community match, verified in this file)
+// @f3 0x00d054a0
 #include <stdlib.h>
 
 namespace f3m_00d054a0 {
@@ -3657,7 +3656,7 @@ void __cdecl FUN_00d054a0()
     f3m_00d054a0::DAT_010f53a4.FUN_009b08a0(f3m_00d054a0::DAT_00e449d0, 0, 0, 0, 0, 0, 0, f3m_00d054a0::DAT_00f7fae0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d036b0 (community match, verified in this file)
+// @f3 0x00d036b0
 #include <stdlib.h>
 
 namespace f3m_00d036b0 {
@@ -3676,7 +3675,7 @@ void __cdecl FUN_00d036b0()
     f3m_00d036b0::DAT_010f3874.FUN_009b08a0(f3m_00d036b0::DAT_00e433c8, 0, 0, 0, 0, 0, 0, f3m_00d036b0::DAT_00f7c090, 2, 0, 0, 0);
 }
 
-// @f3 0x00d04840 (community match, verified in this file)
+// @f3 0x00d04840
 extern const char DAT_00e43d90[];
 extern const char DAT_00f7e0f0[];
 extern hkClass DAT_010f48f4;
@@ -3698,7 +3697,7 @@ void __cdecl FUN_00d04840()
 }
 }   // namespace f3m_00d04840
 
-// @f3 0x00d067c0 (community match, verified in this file)
+// @f3 0x00d067c0
 #include <stdlib.h>
 
 namespace f3m_00d067c0 {
@@ -3719,7 +3718,7 @@ void __cdecl FUN_00d067c0()
     f3m_00d067c0::DAT_010f65a4.FUN_009b08a0(f3m_00d067c0::DAT_00e45250, f3m_00d067c0::DAT_010f6934, 0, 0, 0, f3m_00d067c0::DAT_00e41a70, 1, f3m_00d067c0::DAT_00f81330, 1, 0, 0, 0);
 }
 
-// @f3 0x00d04e40 (community match, verified in this file)
+// @f3 0x00d04e40
 #include <stdlib.h>
 
 namespace f3m_00d04e40 {
@@ -3740,7 +3739,7 @@ void __cdecl FUN_00d04e40()
     f3m_00d04e40::DAT_010f4dd4.FUN_009b08a0(f3m_00d04e40::DAT_00e44414, f3m_00d04e40::DAT_010f3f64, 0, 0, 0, f3m_00d04e40::DAT_00e410d8, 2, f3m_00d04e40::DAT_00f86b80, 11, 0, 0, 0);
 }
 
-// @f3 0x00d03d60 (community match, verified in this file)
+// @f3 0x00d03d60
 #include <stdlib.h>
 
 namespace f3m_00d03d60 {
@@ -3762,7 +3761,7 @@ void __cdecl FUN_00d03d60()
     f3m_00d03d60::DAT_010f3ea4.FUN_009b08a0(f3m_00d03d60::DAT_00e43894, f3m_00d03d60::DAT_010f3db4, 0, 0, 0, f3m_00d03d60::DAT_00e406a0, 1, f3m_00d03d60::DAT_00f85b00, 15, f3m_00d03d60::DAT_00e406b8, 0, 0);
 }
 
-// @f3 0x00d03aa0 (community match, verified in this file)
+// @f3 0x00d03aa0
 #include <stdlib.h>
 
 namespace f3m_00d03aa0 {
@@ -3781,7 +3780,7 @@ void __cdecl FUN_00d03aa0()
     f3m_00d03aa0::DAT_010f3c34.FUN_009b08a0(f3m_00d03aa0::DAT_00e435e8, 0, 0, 0, 0, 0, 0, f3m_00d03aa0::DAT_00f7c920, 3, 0, 0, 0);
 }
 
-// @f3 0x00d06310 (community match, verified in this file)
+// @f3 0x00d06310
 #include <stdlib.h>
 
 namespace f3m_00d06310 {
@@ -3801,7 +3800,7 @@ void __cdecl FUN_00d06310()
     f3m_00d06310::DAT_010f6154.FUN_009b08a0(f3m_00d06310::DAT_00e44f34, f3m_00d06310::DAT_010f6064, 0, 0, 0, 0, 0, f3m_00d06310::DAT_00f80ed0, 3, 0, 0, 0);
 }
 
-// @f3 0x00d04070 (community match, verified in this file)
+// @f3 0x00d04070
 #include <stdlib.h>
 
 namespace f3m_00d04070 {
@@ -3820,7 +3819,7 @@ void __cdecl FUN_00d04070()
     f3m_00d04070::DAT_010f41a4.FUN_009b08a0(f3m_00d04070::DAT_00e439b8, 0, 0, 0, 0, 0, 0, f3m_00d04070::DAT_00f7d4d0, 7, 0, 0, 0);
 }
 
-// @f3 0x00d06aa0 (community match, verified in this file)
+// @f3 0x00d06aa0
 #include <stdlib.h>
 
 namespace f3m_00d06aa0 {
@@ -3842,7 +3841,7 @@ void __cdecl FUN_00d06aa0()
     f3m_00d06aa0::DAT_010f6844.FUN_009b08a0(f3m_00d06aa0::DAT_00e453a4, f3m_00d06aa0::DAT_010f6274, 0, 0, 0, f3m_00d06aa0::DAT_00e41b68, 2, f3m_00d06aa0::DAT_00f87c90, 7, f3m_00d06aa0::DAT_00e41bd0, 0, 0);
 }
 
-// @f3 0x00d03910 (community match, verified in this file)
+// @f3 0x00d03910
 #include <stdlib.h>
 
 namespace f3m_00d03910 {
@@ -3862,7 +3861,7 @@ void __cdecl FUN_00d03910()
     f3m_00d03910::DAT_010f3ab4.FUN_009b08a0(f3m_00d03910::DAT_00e43548, f3m_00d03910::DAT_010f5434, 0, 0, 0, 0, 0, f3m_00d03910::DAT_00f7c5b0, 7, 0, 0, 0);
 }
 
-// @f3 0x00d04c00 (community match, verified in this file)
+// @f3 0x00d04c00
 #include <stdlib.h>
 
 namespace f3m_00d04c00 {
@@ -3882,7 +3881,7 @@ void __cdecl FUN_00d04c00()
     f3m_00d04c00::DAT_010f4c54.FUN_009b08a0(f3m_00d04c00::DAT_00e440e4, f3m_00d04c00::DAT_010f3bd4, 0, 0, 0, 0, 0, f3m_00d04c00::DAT_00f7e8c0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d05350 (community match, verified in this file)
+// @f3 0x00d05350
 #include <stdlib.h>
 
 namespace f3m_00d05350 {
@@ -3901,7 +3900,7 @@ void __cdecl FUN_00d05350()
     f3m_00d05350::DAT_010f5254.FUN_009b08a0(f3m_00d05350::DAT_00e44908, 0, 0, 0, 0, 0, 0, f3m_00d05350::DAT_00f7f880, 3, 0, 0, 0);
 }
 
-// @f3 0x00d03a00 (community match, verified in this file)
+// @f3 0x00d03a00
 #include <stdlib.h>
 
 namespace f3m_00d03a00 {
@@ -3922,7 +3921,7 @@ void __cdecl FUN_00d03a00()
     f3m_00d03a00::DAT_010f3ba4.FUN_009b08a0(f3m_00d03a00::DAT_00e435ac, 0, 0, 0, 0, f3m_00d03a00::DAT_00e40470, 1, f3m_00d03a00::DAT_00f7c8e4, 2, f3m_00d03a00::DAT_00e40484, 0, 0);
 }
 
-// @f3 0x00d05410 (community match, verified in this file)
+// @f3 0x00d05410
 #include <stdlib.h>
 
 namespace f3m_00d05410 {
@@ -3942,7 +3941,7 @@ void __cdecl FUN_00d05410()
     f3m_00d05410::DAT_010f5314.FUN_009b08a0(f3m_00d05410::DAT_00e44984, 0, 0, 0, 0, f3m_00d05410::DAT_00e414a4, 2, f3m_00d05410::DAT_00f7f9f0, 3, 0, 0, 0);
 }
 
-// @f3 0x00d05d30 (community match, verified in this file)
+// @f3 0x00d05d30
 #include <stdlib.h>
 
 namespace f3m_00d05d30 {
@@ -3961,7 +3960,7 @@ void __cdecl FUN_00d05d30()
     f3m_00d05d30::DAT_010f5b84.FUN_009b08a0(f3m_00d05d30::DAT_00e31b88, 0, 0, 0, 0, 0, 0, f3m_00d05d30::DAT_00f802e0, 4, 0, 0, 0);
 }
 
-// @f3 0x00d05790 (community match, verified in this file)
+// @f3 0x00d05790
 extern hkClass DAT_010f5644;
 extern const char DAT_00e44af0[];
 extern const char DAT_00e4170c[];
@@ -3984,7 +3983,7 @@ void __cdecl FUN_00d05790()
 }
 }   // namespace f3m_00d05790
 
-// @f3 0x00d05f10 (community match, verified in this file)
+// @f3 0x00d05f10
 extern hkClass DAT_010f5d64;
 extern const char DAT_00e44d7c[];
 extern const char DAT_00f805b0[];
@@ -4006,7 +4005,7 @@ void __cdecl FUN_00d05f10()
 }
 }   // namespace f3m_00d05f10
 
-// @f3 0x00d059a0 (community match, verified in this file)
+// @f3 0x00d059a0
 extern hkClass DAT_010f5824;
 extern const char DAT_00e44b84[];
 extern hkClass DAT_010f5854;
@@ -4029,7 +4028,7 @@ void __cdecl FUN_00d059a0()
 }
 }   // namespace f3m_00d059a0
 
-// @f3 0x00d04450 (community match, verified in this file)
+// @f3 0x00d04450
 #include <stdlib.h>
 
 namespace f3m_00d04450 {
@@ -4049,7 +4048,7 @@ void __cdecl FUN_00d04450()
     f3m_00d04450::DAT_010f4534.FUN_009b08a0(f3m_00d04450::DAT_00e43b60, f3m_00d04450::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d04450::DAT_00f7dc2c, 1, 0, 0, 0);
 }
 
-// @f3 0x00d04e70 (community match, verified in this file)
+// @f3 0x00d04e70
 #include <stdlib.h>
 
 namespace f3m_00d04e70 {
@@ -4069,7 +4068,7 @@ void __cdecl FUN_00d04e70()
     f3m_00d04e70::DAT_010f4e04.FUN_009b08a0(f3m_00d04e70::DAT_00e4442c, f3m_00d04e70::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d04e70::DAT_00f7eab0, 8, 0, 0, 0);
 }
 
-// @f3 0x00d051c0 (community match, verified in this file)
+// @f3 0x00d051c0
 #include <stdlib.h>
 
 namespace f3m_00d051c0 {
@@ -4091,7 +4090,7 @@ void __cdecl FUN_00d051c0()
     f3m_00d051c0::DAT_010f5104.FUN_009b08a0(f3m_00d051c0::DAT_00e44740, f3m_00d051c0::DAT_010f3f64, 0, 0, 0, f3m_00d051c0::DAT_00e41344, 1, f3m_00d051c0::DAT_00f7f4b8, 19, f3m_00d051c0::DAT_00e41358, 0, 0);
 }
 
-// @f3 0x00d05ac0 (community match, verified in this file)
+// @f3 0x00d05ac0
 #include <stdlib.h>
 
 namespace f3m_00d05ac0 {
@@ -4110,7 +4109,7 @@ void __cdecl FUN_00d05ac0()
     f3m_00d05ac0::DAT_010f5944.FUN_009b08a0(f3m_00d05ac0::DAT_00e44c18, 0, 0, 0, 0, 0, 0, f3m_00d05ac0::DAT_00f80048, 1, 0, 0, 0);
 }
 
-// @f3 0x00d05800 (community match, verified in this file)
+// @f3 0x00d05800
 #include <stdlib.h>
 
 namespace f3m_00d05800 {
@@ -4129,7 +4128,7 @@ void __cdecl FUN_00d05800()
     f3m_00d05800::DAT_010f56a4.FUN_009b08a0(f3m_00d05800::DAT_00e44b18, 0, 0, 0, 0, 0, 0, f3m_00d05800::DAT_00f87558, 2, 0, 0, 0);
 }
 
-// @f3 0x00d047d0 (community match, verified in this file)
+// @f3 0x00d047d0
 #include <stdlib.h>
 
 namespace f3m_00d047d0 {
@@ -4148,7 +4147,7 @@ void __cdecl FUN_00d047d0()
     f3m_00d047d0::DAT_010f4894.FUN_009b08a0(f3m_00d047d0::DAT_00e43d44, 0, 0, 0, 0, 0, 0, f3m_00d047d0::DAT_00f7e088, 4, 0, 0, 0);
 }
 
-// @f3 0x00d035f0 (community match, verified in this file)
+// @f3 0x00d035f0
 extern hkClass DAT_010f37b4;
 extern const char DAT_00e4334c[];
 extern const char DAT_00f7bf10[];
@@ -4170,7 +4169,7 @@ void __cdecl FUN_00d035f0()
 }
 }   // namespace f3m_00d035f0
 
-// @f3 0x00d03b60 (community match, verified in this file)
+// @f3 0x00d03b60
 extern hkClass DAT_010f3cf4;
 extern const char DAT_00e43660[];
 extern const char DAT_00e40500[];
@@ -4193,7 +4192,7 @@ void __cdecl FUN_00d03b60()
 }
 }   // namespace f3m_00d03b60
 
-// @f3 0x00d065d0 (community match, verified in this file)
+// @f3 0x00d065d0
 extern hkClass DAT_010f63c4;
 extern const char DAT_00e45138[];
 extern const char DAT_00f810d8[];
@@ -4215,7 +4214,7 @@ void __cdecl FUN_00d065d0()
 }
 }   // namespace f3m_00d065d0
 
-// @f3 0x00d03c20 (community match, verified in this file)
+// @f3 0x00d03c20
 #include <stdlib.h>
 
 namespace f3m_00d03c20 {
@@ -4237,7 +4236,7 @@ void __cdecl FUN_00d03c20()
     f3m_00d03c20::DAT_010f3db4.FUN_009b08a0(f3m_00d03c20::DAT_00e436d4, f3m_00d03c20::DAT_010f3bd4, 0, 0, 0, f3m_00d03c20::DAT_00e4057c, 1, f3m_00d03c20::DAT_00f7cae8, 14, f3m_00d03c20::DAT_00e40590, 0, 0);
 }
 
-// @f3 0x00d05a00 (community match, verified in this file)
+// @f3 0x00d05a00
 #include <stdlib.h>
 
 namespace f3m_00d05a00 {
@@ -4256,7 +4255,7 @@ void __cdecl FUN_00d05a00()
     f3m_00d05a00::DAT_010f5884.FUN_009b08a0(f3m_00d05a00::DAT_00e44bb4, 0, 0, 0, 0, 0, 0, f3m_00d05a00::DAT_00f7ff24, 1, 0, 0, 0);
 }
 
-// @f3 0x00d04740 (community match, verified in this file)
+// @f3 0x00d04740
 #include <stdlib.h>
 
 namespace f3m_00d04740 {
@@ -4277,7 +4276,7 @@ void __cdecl FUN_00d04740()
     f3m_00d04740::DAT_010f4804.FUN_009b08a0(f3m_00d04740::DAT_00e43ce4, f3m_00d04740::DAT_010f46e4, 0, 0, 0, 0, 0, f3m_00d04740::DAT_00f7dfc8, 3, f3m_00d04740::DAT_00e40cac, 0, 0);
 }
 
-// @f3 0x00d04150 (community match, verified in this file)
+// @f3 0x00d04150
 #include <stdlib.h>
 
 namespace f3m_00d04150 {
@@ -4298,7 +4297,7 @@ void __cdecl FUN_00d04150()
     f3m_00d04150::DAT_010f4264.FUN_009b08a0(f3m_00d04150::DAT_00e439f8, f3m_00d04150::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d04150::DAT_00f7d6a0, 3, f3m_00d04150::DAT_00e40a1c, 0, 0);
 }
 
-// @f3 0x00d066a0 (community match, verified in this file)
+// @f3 0x00d066a0
 #include <stdlib.h>
 
 namespace f3m_00d066a0 {
@@ -4318,7 +4317,7 @@ void __cdecl FUN_00d066a0()
     f3m_00d066a0::DAT_010f6484.FUN_009b08a0(f3m_00d066a0::DAT_00e451a8, f3m_00d066a0::DAT_010f5434, 0, 0, 0, 0, 0, f3m_00d066a0::DAT_00f811e0, 4, 0, 0, 0);
 }
 
-// @f3 0x00d05260 (community match, verified in this file)
+// @f3 0x00d05260
 #include <stdlib.h>
 
 namespace f3m_00d05260 {
@@ -4339,7 +4338,7 @@ void __cdecl FUN_00d05260()
     f3m_00d05260::DAT_010f5164.FUN_009b08a0(f3m_00d05260::DAT_00e4486c, f3m_00d05260::DAT_010f3f64, 0, 0, 0, f3m_00d05260::DAT_00e41400, 3, f3m_00d05260::DAT_00f87048, 22, 0, 0, 0);
 }
 
-// @f3 0x00d034a0 (community match, verified in this file)
+// @f3 0x00d034a0
 #include <stdlib.h>
 
 namespace f3m_00d034a0 {
@@ -4358,7 +4357,7 @@ void __cdecl FUN_00d034a0()
     f3m_00d034a0::DAT_010f3664.FUN_009b08a0(f3m_00d034a0::DAT_00e43270, 0, 0, 0, 0, 0, 0, f3m_00d034a0::DAT_00f7bbc0, 10, 0, 0, 0);
 }
 
-// @f3 0x00d04d00 (community match, verified in this file)
+// @f3 0x00d04d00
 #include <stdlib.h>
 
 namespace f3m_00d04d00 {
@@ -4379,7 +4378,7 @@ void __cdecl FUN_00d04d00()
     f3m_00d04d00::DAT_010f4cb4.FUN_009b08a0(f3m_00d04d00::DAT_00e442d8, f3m_00d04d00::DAT_010f3f34, 0, 0, 0, f3m_00d04d00::DAT_00e4104c, 2, f3m_00d04d00::DAT_00f867c0, 40, 0, 0, 0);
 }
 
-// @f3 0x00d06a60 (community match, verified in this file)
+// @f3 0x00d06a60
 #include <stdlib.h>
 
 namespace f3m_00d06a60 {
@@ -4399,7 +4398,7 @@ void __cdecl FUN_00d06a60()
     f3m_00d06a60::DAT_010f6814.FUN_009b08a0(f3m_00d06a60::DAT_00e45390, 0, 0, 0, 0, 0, 0, f3m_00d06a60::DAT_00f87b28, 15, f3m_00d06a60::DAT_00e41b90, 0, 0);
 }
 
-// @f3 0x00d06640 (community match, verified in this file)
+// @f3 0x00d06640
 #include <stdlib.h>
 
 namespace f3m_00d06640 {
@@ -4420,7 +4419,7 @@ void __cdecl FUN_00d06640()
     f3m_00d06640::DAT_010f6424.FUN_009b08a0(f3m_00d06640::DAT_00e45164, f3m_00d06640::DAT_010f6274, 0, 0, 0, 0, 0, f3m_00d06640::DAT_00f87a08, 5, f3m_00d06640::DAT_00e41a40, 0, 0);
 }
 
-// @f3 0x00d05700 (community match, verified in this file)
+// @f3 0x00d05700
 #include <stdlib.h>
 
 namespace f3m_00d05700 {
@@ -4439,7 +4438,7 @@ void __cdecl FUN_00d05700()
     f3m_00d05700::DAT_010f55b4.FUN_009b08a0(f3m_00d05700::DAT_00e44ac4, 0, 0, 0, 0, 0, 0, f3m_00d05700::DAT_00f7fbf0, 6, 0, 0, 0);
 }
 
-// @f3 0x00d05b90 (community match, verified in this file)
+// @f3 0x00d05b90
 #include <stdlib.h>
 
 namespace f3m_00d05b90 {
@@ -4458,7 +4457,7 @@ void __cdecl FUN_00d05b90()
     f3m_00d05b90::DAT_010f5a04.FUN_009b08a0(f3m_00d05b90::DAT_00e31ba0, 0, 0, 0, 0, 0, 0, f3m_00d05b90::DAT_00f8013c, 2, 0, 0, 0);
 }
 
-// @f3 0x00d053b0 (community match, verified in this file)
+// @f3 0x00d053b0
 #include <stdlib.h>
 
 namespace f3m_00d053b0 {
@@ -4477,7 +4476,7 @@ void __cdecl FUN_00d053b0()
     f3m_00d053b0::DAT_010f52b4.FUN_009b08a0(f3m_00d053b0::DAT_00e4495c, 0, 0, 0, 0, 0, 0, f3m_00d053b0::DAT_00f7f910, 7, 0, 0, 0);
 }
 
-// @f3 0x00d05940 (community match, verified in this file)
+// @f3 0x00d05940
 #include <stdlib.h>
 
 namespace f3m_00d05940 {
@@ -4496,7 +4495,7 @@ void __cdecl FUN_00d05940()
     f3m_00d05940::DAT_010f57c4.FUN_009b08a0(f3m_00d05940::DAT_00e31b5c, 0, 0, 0, 0, 0, 0, f3m_00d05940::DAT_00f7fe94, 1, 0, 0, 0);
 }
 
-// @f3 0x00d05d60 (community match, verified in this file)
+// @f3 0x00d05d60
 #include <stdlib.h>
 
 namespace f3m_00d05d60 {
@@ -4515,7 +4514,7 @@ void __cdecl FUN_00d05d60()
     f3m_00d05d60::DAT_010f5bb4.FUN_009b08a0(f3m_00d05d60::DAT_00e44ca8, 0, 0, 0, 0, 0, 0, f3m_00d05d60::DAT_00f80340, 2, 0, 0, 0);
 }
 
-// @f3 0x00d04110 (community match, verified in this file)
+// @f3 0x00d04110
 #include <stdlib.h>
 
 namespace f3m_00d04110 {
@@ -4537,7 +4536,7 @@ void __cdecl FUN_00d04110()
     f3m_00d04110::DAT_010f4234.FUN_009b08a0(f3m_00d04110::DAT_00e31a88, f3m_00d04110::DAT_010f5434, 0, 0, 0, f3m_00d04110::DAT_00e409c0, 1, f3m_00d04110::DAT_00f85c68, 11, f3m_00d04110::DAT_00e409d8, 0, 0);
 }
 
-// @f3 0x00d06370 (community match, verified in this file)
+// @f3 0x00d06370
 #include <stdlib.h>
 
 namespace f3m_00d06370 {
@@ -4556,7 +4555,7 @@ void __cdecl FUN_00d06370()
     f3m_00d06370::DAT_010f61b4.FUN_009b08a0(f3m_00d06370::DAT_00e44f5c, f3m_00d06370::DAT_010f6064, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d04b40 (community match, verified in this file)
+// @f3 0x00d04b40
 #include <stdlib.h>
 
 namespace f3m_00d04b40 {
@@ -4576,7 +4575,7 @@ void __cdecl FUN_00d04b40()
     f3m_00d04b40::DAT_010f4b94.FUN_009b08a0(f3m_00d04b40::DAT_00e4408c, f3m_00d04b40::DAT_010f5434, 0, 0, 0, 0, 0, f3m_00d04b40::DAT_00f7e500, 9, 0, 0, 0);
 }
 
-// @f3 0x00d03290 (community match, verified in this file)
+// @f3 0x00d03290
 #include <stdlib.h>
 
 namespace f3m_00d03290 {
@@ -4596,7 +4595,7 @@ void __cdecl FUN_00d03290()
     f3m_00d03290::DAT_010f3484.FUN_009b08a0(f3m_00d03290::DAT_00e43070, 0, 0, 0, 0, f3m_00d03290::DAT_00e400fc, 1, f3m_00d03290::DAT_00f853f8, 4, 0, 0, 0);
 }
 
-// @f3 0x00d03330 (community match, verified in this file)
+// @f3 0x00d03330
 #include <stdlib.h>
 
 namespace f3m_00d03330 {
@@ -4617,7 +4616,7 @@ void __cdecl FUN_00d03330()
     f3m_00d03330::DAT_010f3514.FUN_009b08a0(f3m_00d03330::DAT_00e43108, f3m_00d03330::DAT_010f5434, 0, 0, 0, f3m_00d03330::DAT_00e40140, 1, f3m_00d03330::DAT_00f85458, 6, 0, 0, 0);
 }
 
-// @f3 0x00d03740 (community match, verified in this file)
+// @f3 0x00d03740
 #include <stdlib.h>
 
 namespace f3m_00d03740 {
@@ -4637,7 +4636,7 @@ void __cdecl FUN_00d03740()
     f3m_00d03740::DAT_010f3904.FUN_009b08a0(f3m_00d03740::DAT_00e433dc, 0, 0, 0, 0, 0, 0, f3m_00d03740::DAT_00f7c198, 12, f3m_00d03740::DAT_00e401e8, 0, 0);
 }
 
-// @f3 0x00d04d90 (community match, verified in this file)
+// @f3 0x00d04d90
 #include <stdlib.h>
 
 namespace f3m_00d04d90 {
@@ -4656,7 +4655,7 @@ void __cdecl FUN_00d04d90()
     f3m_00d04d90::DAT_010f4d44.FUN_009b08a0(f3m_00d04d90::DAT_00e44334, 0, 0, 0, 0, 0, 0, f3m_00d04d90::DAT_00f7e970, 3, 0, 0, 0);
 }
 
-// @f3 0x00d06570 (community match, verified in this file)
+// @f3 0x00d06570
 #include <stdlib.h>
 
 namespace f3m_00d06570 {
@@ -4675,7 +4674,7 @@ void __cdecl FUN_00d06570()
     f3m_00d06570::DAT_010f6364.FUN_009b08a0(f3m_00d06570::DAT_00e45110, 0, 0, 0, 0, 0, 0, f3m_00d06570::DAT_00f81018, 4, 0, 0, 0);
 }
 
-// @f3 0x00d048a0 (community match, verified in this file)
+// @f3 0x00d048a0
 #include <stdlib.h>
 
 namespace f3m_00d048a0 {
@@ -4694,7 +4693,7 @@ void __cdecl FUN_00d048a0()
     f3m_00d048a0::DAT_010f4954.FUN_009b08a0(f3m_00d048a0::DAT_00e43de0, 0, 0, 0, 0, 0, 0, f3m_00d048a0::DAT_00f7e1c8, 7, 0, 0, 0);
 }
 
-// @f3 0x00d03e60 (community match, verified in this file)
+// @f3 0x00d03e60
 #include <stdlib.h>
 
 namespace f3m_00d03e60 {
@@ -4714,7 +4713,7 @@ void __cdecl FUN_00d03e60()
     f3m_00d03e60::DAT_010f3f94.FUN_009b08a0(f3m_00d03e60::DAT_00e43918, 0, 0, 0, 0, 0, 0, f3m_00d03e60::DAT_00f7ceb8, 13, f3m_00d03e60::DAT_00e407b8, 0, 0);
 }
 
-// @f3 0x00d068b0 (community match, verified in this file)
+// @f3 0x00d068b0
 #include <stdlib.h>
 
 namespace f3m_00d068b0 {
@@ -4734,7 +4733,7 @@ void __cdecl FUN_00d068b0()
     f3m_00d068b0::DAT_010f6694.FUN_009b08a0(f3m_00d068b0::DAT_00e452ac, f3m_00d068b0::DAT_010f5434, 0, 0, 0, 0, 0, f3m_00d068b0::DAT_00f81428, 2, 0, 0, 0);
 }
 
-// @f3 0x00d049b0 (community match, verified in this file)
+// @f3 0x00d049b0
 #include <stdlib.h>
 
 namespace f3m_00d049b0 {
@@ -4755,7 +4754,7 @@ void __cdecl FUN_00d049b0()
     f3m_00d049b0::DAT_010f4a14.FUN_009b08a0(f3m_00d049b0::DAT_00e43fd0, f3m_00d049b0::DAT_010f49b4, 0, 0, 0, f3m_00d049b0::DAT_00e40f10, 1, f3m_00d049b0::DAT_00f7e288, 11, 0, 0, 0);
 }
 
-// @f3 0x00d03560 (community match, verified in this file)
+// @f3 0x00d03560
 #include <stdlib.h>
 
 namespace f3m_00d03560 {
@@ -4774,7 +4773,7 @@ void __cdecl FUN_00d03560()
     f3m_00d03560::DAT_010f3724.FUN_009b08a0(f3m_00d03560::DAT_00e43304, 0, 0, 0, 0, 0, 0, f3m_00d03560::DAT_00f7be48, 4, 0, 0, 0);
 }
 
-// @f3 0x00d03250 (community match, verified in this file)
+// @f3 0x00d03250
 #include <stdlib.h>
 
 namespace f3m_00d03250 {
@@ -4793,7 +4792,7 @@ void __cdecl FUN_00d03250()
     f3m_00d03250::DAT_010f3454.FUN_009b08a0(f3m_00d03250::DAT_00e43058, 0, 0, 0, 0, 0, 0, f3m_00d03250::DAT_00f7b790, 5, 0, 0, 0);
 }
 
-// @f3 0x00d03ec0 (community match, verified in this file)
+// @f3 0x00d03ec0
 #include <stdlib.h>
 
 namespace f3m_00d03ec0 {
@@ -4813,7 +4812,7 @@ void __cdecl FUN_00d03ec0()
     f3m_00d03ec0::DAT_010f3ff4.FUN_009b08a0(f3m_00d03ec0::DAT_00e4395c, 0, 0, 0, 0, 0, 0, f3m_00d03ec0::DAT_00f7d020, 2, f3m_00d03ec0::DAT_00e4080c, 0, 0);
 }
 
-// @f3 0x00d05190 (community match, verified in this file)
+// @f3 0x00d05190
 #include <stdlib.h>
 
 namespace f3m_00d05190 {
@@ -4834,7 +4833,7 @@ void __cdecl FUN_00d05190()
     f3m_00d05190::DAT_010f50d4.FUN_009b08a0(f3m_00d05190::DAT_00e44720, f3m_00d05190::DAT_010f3f64, 0, 0, 0, f3m_00d05190::DAT_00e4130c, 2, f3m_00d05190::DAT_00f86df0, 25, 0, 0, 0);
 }
 
-// @f3 0x00d05df0 (community match, verified in this file)
+// @f3 0x00d05df0
 #include <stdlib.h>
 
 namespace f3m_00d05df0 {
@@ -4853,7 +4852,7 @@ void __cdecl FUN_00d05df0()
     f3m_00d05df0::DAT_010f5c44.FUN_009b08a0(f3m_00d05df0::DAT_00e44ce0, 0, 0, 0, 0, 0, 0, f3m_00d05df0::DAT_00f804a8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d04a80 (community match, verified in this file)
+// @f3 0x00d04a80
 #include <stdlib.h>
 
 namespace f3m_00d04a80 {
@@ -4872,7 +4871,7 @@ void __cdecl FUN_00d04a80()
     f3m_00d04a80::DAT_010f4ad4.FUN_009b08a0(f3m_00d04a80::DAT_00e44038, 0, 0, 0, 0, 0, 0, f3m_00d04a80::DAT_00f7e440, 4, 0, 0, 0);
 }
 
-// @f3 0x00d04770 (community match, verified in this file)
+// @f3 0x00d04770
 #include <stdlib.h>
 
 namespace f3m_00d04770 {
@@ -4891,7 +4890,7 @@ void __cdecl FUN_00d04770()
     f3m_00d04770::DAT_010f4834.FUN_009b08a0(f3m_00d04770::DAT_00e43d04, 0, 0, 0, 0, 0, 0, f3m_00d04770::DAT_00f7e010, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05eb0 (community match, verified in this file)
+// @f3 0x00d05eb0
 #include <stdlib.h>
 
 namespace f3m_00d05eb0 {
@@ -4910,7 +4909,7 @@ void __cdecl FUN_00d05eb0()
     f3m_00d05eb0::DAT_010f5d04.FUN_009b08a0(f3m_00d05eb0::DAT_00e44d4c, 0, 0, 0, 0, 0, 0, f3m_00d05eb0::DAT_00f80508, 1, 0, 0, 0);
 }
 
-// @f3 0x00d05670 (community match, verified in this file)
+// @f3 0x00d05670
 #include <stdlib.h>
 
 namespace f3m_00d05670 {
@@ -4929,7 +4928,7 @@ void __cdecl FUN_00d05670()
     f3m_00d05670::DAT_010f5524.FUN_009b08a0(f3m_00d05670::DAT_00e31b40, 0, 0, 0, 0, 0, 0, f3m_00d05670::DAT_00f7fb74, 2, 0, 0, 0);
 }
 
-// @f3 0x00d03680 (community match, verified in this file)
+// @f3 0x00d03680
 #include <stdlib.h>
 
 namespace f3m_00d03680 {
@@ -4949,7 +4948,7 @@ void __cdecl FUN_00d03680()
     f3m_00d03680::DAT_010f3844.FUN_009b08a0(f3m_00d03680::DAT_00e433a4, f3m_00d03680::DAT_010f3814, 0, 0, 0, 0, 0, f3m_00d03680::DAT_00f7c030, 4, 0, 0, 0);
 }
 
-// @f3 0x00d03590 (community match, verified in this file)
+// @f3 0x00d03590
 #include <stdlib.h>
 
 namespace f3m_00d03590 {
@@ -4970,7 +4969,7 @@ void __cdecl FUN_00d03590()
     f3m_00d03590::DAT_010f3754.FUN_009b08a0(f3m_00d03590::DAT_00e43314, f3m_00d03590::DAT_010f5434, 0, 0, 0, f3m_00d03590::DAT_00e401d4, 1, f3m_00d03590::DAT_00f7beac, 1, 0, 0, 0);
 }
 
-// @f3 0x00d05200 (community match, verified in this file)
+// @f3 0x00d05200
 #include <stdlib.h>
 
 namespace f3m_00d05200 {
@@ -4990,7 +4989,7 @@ void __cdecl FUN_00d05200()
     f3m_00d05200::DAT_010f5134.FUN_009b08a0(f3m_00d05200::DAT_00e44760, f3m_00d05200::DAT_010f5434, 0, 0, 0, 0, 0, f3m_00d05200::DAT_00f7f680, 5, 0, 0, 0);
 }
 
-// @f3 0x00d06530 (community match, verified in this file)
+// @f3 0x00d06530
 #include <stdlib.h>
 
 namespace f3m_00d06530 {
@@ -5012,7 +5011,7 @@ void __cdecl FUN_00d06530()
     f3m_00d06530::DAT_010f6334.FUN_009b08a0(f3m_00d06530::DAT_00e450f8, f3m_00d06530::DAT_010f6274, 0, 0, 0, f3m_00d06530::DAT_00e419a8, 3, f3m_00d06530::DAT_00f87900, 11, f3m_00d06530::DAT_00e41a10, 0, 0);
 }
 
-// @f3 0x00d059d0 (community match, verified in this file)
+// @f3 0x00d059d0
 #include <stdlib.h>
 
 namespace f3m_00d059d0 {
@@ -5031,7 +5030,7 @@ void __cdecl FUN_00d059d0()
     f3m_00d059d0::DAT_010f5854.FUN_009b08a0(f3m_00d059d0::DAT_00e44b9c, 0, 0, 0, 0, 0, 0, f3m_00d059d0::DAT_00f7fef4, 2, 0, 0, 0);
 }
 
-// @f3 0x00d06760 (community match, verified in this file)
+// @f3 0x00d06760
 #include <stdlib.h>
 
 namespace f3m_00d06760 {
@@ -5051,7 +5050,7 @@ void __cdecl FUN_00d06760()
     f3m_00d06760::DAT_010f6544.FUN_009b08a0(f3m_00d06760::DAT_00e4521c, f3m_00d06760::DAT_010f6514, 0, 0, 0, 0, 0, f3m_00d06760::DAT_00f812d0, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05af0 (community match, verified in this file)
+// @f3 0x00d05af0
 #include <stdlib.h>
 
 namespace f3m_00d05af0 {
@@ -5070,7 +5069,7 @@ void __cdecl FUN_00d05af0()
     f3m_00d05af0::DAT_010f5974.FUN_009b08a0(f3m_00d05af0::DAT_00e44c28, 0, 0, 0, 0, 0, 0, f3m_00d05af0::DAT_00f80060, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05380 (community match, verified in this file)
+// @f3 0x00d05380
 #include <stdlib.h>
 
 namespace f3m_00d05380 {
@@ -5089,7 +5088,7 @@ void __cdecl FUN_00d05380()
     f3m_00d05380::DAT_010f5284.FUN_009b08a0(f3m_00d05380::DAT_00e44930, 0, 0, 0, 0, 0, 0, f3m_00d05380::DAT_00f7f8c8, 3, 0, 0, 0);
 }
 
-// @f3 0x00d04980 (community match, verified in this file)
+// @f3 0x00d04980
 #include <stdlib.h>
 
 namespace f3m_00d04980 {
@@ -5110,7 +5109,7 @@ void __cdecl FUN_00d04980()
     f3m_00d04980::DAT_010f49e4.FUN_009b08a0(f3m_00d04980::DAT_00e43fb4, f3m_00d04980::DAT_010f49b4, 0, 0, 0, f3m_00d04980::DAT_00e40ec8, 2, f3m_00d04980::DAT_00f863e8, 13, 0, 0, 0);
 }
 
-// @f3 0x00d04340 (community match, verified in this file)
+// @f3 0x00d04340
 #include <stdlib.h>
 
 namespace f3m_00d04340 {
@@ -5130,7 +5129,7 @@ void __cdecl FUN_00d04340()
     f3m_00d04340::DAT_010f4444.FUN_009b08a0(f3m_00d04340::DAT_00e43af0, 0, 0, 0, 0, 0, 0, f3m_00d04340::DAT_00f7da00, 2, f3m_00d04340::DAT_00e40b20, 0, 0);
 }
 
-// @f3 0x00d06850 (community match, verified in this file)
+// @f3 0x00d06850
 #include <stdlib.h>
 
 namespace f3m_00d06850 {
@@ -5150,7 +5149,7 @@ void __cdecl FUN_00d06850()
     f3m_00d06850::DAT_010f6634.FUN_009b08a0(f3m_00d06850::DAT_00e4527c, f3m_00d06850::DAT_010f65a4, 0, 0, 0, 0, 0, f3m_00d06850::DAT_00f81398, 3, 0, 0, 0);
 }
 
-// @f3 0x00d05150 (community match, verified in this file)
+// @f3 0x00d05150
 #include <stdlib.h>
 
 namespace f3m_00d05150 {
@@ -5170,7 +5169,7 @@ void __cdecl FUN_00d05150()
     f3m_00d05150::DAT_010f50a4.FUN_009b08a0(f3m_00d05150::DAT_00e4458c, f3m_00d05150::DAT_010f3f64, 0, 0, 0, 0, 0, f3m_00d05150::DAT_00f7f448, 4, 0, 0, 0);
 }
 
-// @f3 0x00d05a30 (community match, verified in this file)
+// @f3 0x00d05a30
 #include <stdlib.h>
 
 namespace f3m_00d05a30 {
@@ -5189,7 +5188,7 @@ void __cdecl FUN_00d05a30()
     f3m_00d05a30::DAT_010f58b4.FUN_009b08a0(f3m_00d05a30::DAT_00e44bd8, 0, 0, 0, 0, 0, 0, f3m_00d05a30::DAT_00f7ff3c, 2, 0, 0, 0);
 }
 
-// @f3 0x00d03a30 (community match, verified in this file)
+// @f3 0x00d03a30
 #include <stdlib.h>
 
 namespace f3m_00d03a30 {
@@ -5208,7 +5207,7 @@ void __cdecl FUN_00d03a30()
     f3m_00d03a30::DAT_010f3bd4.FUN_009b08a0(f3m_00d03a30::DAT_00e435b8, f3m_00d03a30::DAT_010f4594, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d04cb0 (community match, verified in this file)
+// @f3 0x00d04cb0
 namespace f3m_00d04cb0 {
 extern int DAT_00f7e43c;
 extern int DAT_00f7e8d8;
@@ -5231,7 +5230,7 @@ void __cdecl FUN_00d04cb0()
 }
 }   // namespace f3m_00d04cb0
 
-// @f3 0x00d04f30 (community match, verified in this file)
+// @f3 0x00d04f30
 #include <stdlib.h>
 
 namespace f3m_00d04f30 {
@@ -5251,7 +5250,7 @@ void __cdecl FUN_00d04f30()
     f3m_00d04f30::DAT_010f4ec4.FUN_009b08a0(f3m_00d04f30::DAT_00e319ec, 0, 0, 0, 0, 0, 0, f3m_00d04f30::DAT_00f7ede0, 5, f3m_00d04f30::DAT_00e41124, 0, 0);
 }
 
-// @f3 0x00d05440 (community match, verified in this file)
+// @f3 0x00d05440
 #include <stdlib.h>
 
 namespace f3m_00d05440 {
@@ -5270,7 +5269,7 @@ void __cdecl FUN_00d05440()
     f3m_00d05440::DAT_010f5344.FUN_009b08a0(f3m_00d05440::DAT_00e44998, 0, 0, 0, 0, 0, 0, f3m_00d05440::DAT_00f7fa38, 5, 0, 0, 0);
 }
 
-// @f3 0x00d05a60 (community match, verified in this file)
+// @f3 0x00d05a60
 #include <stdlib.h>
 
 namespace f3m_00d05a60 {
@@ -5289,7 +5288,7 @@ void __cdecl FUN_00d05a60()
     f3m_00d05a60::DAT_010f58e4.FUN_009b08a0(f3m_00d05a60::DAT_00e44bf4, 0, 0, 0, 0, 0, 0, f3m_00d05a60::DAT_00f7ff70, 7, 0, 0, 0);
 }
 
-// @f3 0x00d040a0 (community match, verified in this file)
+// @f3 0x00d040a0
 #include <stdlib.h>
 
 namespace f3m_00d040a0 {
@@ -5309,7 +5308,7 @@ void __cdecl FUN_00d040a0()
     f3m_00d040a0::DAT_010f41d4.FUN_009b08a0(f3m_00d040a0::DAT_00e319c0, 0, 0, 0, 0, 0, 0, f3m_00d040a0::DAT_00f7d578, 9, f3m_00d040a0::DAT_00e40950, 0, 0);
 }
 
-// @f3 0x00d055b0 (community match, verified in this file)
+// @f3 0x00d055b0
 #include <stdlib.h>
 
 namespace f3m_00d055b0 {
@@ -5328,7 +5327,7 @@ void __cdecl FUN_00d055b0()
     f3m_00d055b0::DAT_010f5494.FUN_009b08a0(f3m_00d055b0::DAT_00e44a7c, 0, 0, 0, 0, 0, 0, f3m_00d055b0::DAT_00f7fb38, 2, 0, 0, 0);
 }
 
-// @f3 0x00d06220 (community match, verified in this file)
+// @f3 0x00d06220
 #include <stdlib.h>
 
 namespace f3m_00d06220 {
@@ -5349,7 +5348,7 @@ void __cdecl FUN_00d06220()
     f3m_00d06220::DAT_010f6064.FUN_009b08a0(f3m_00d06220::DAT_00e44ebc, f3m_00d06220::DAT_010f5434, 0, 0, 4, f3m_00d06220::DAT_00e41918, 1, f3m_00d06220::DAT_00f87720, 3, 0, 0, 0);
 }
 
-// @f3 0x00d03500 (community match, verified in this file)
+// @f3 0x00d03500
 #include <stdlib.h>
 
 namespace f3m_00d03500 {
@@ -5369,7 +5368,7 @@ void __cdecl FUN_00d03500()
     f3m_00d03500::DAT_010f36c4.FUN_009b08a0(f3m_00d03500::DAT_00e432d0, f3m_00d03500::DAT_010f3514, 0, 0, 0, 0, 0, f3m_00d03500::DAT_00f7bd40, 10, 0, 0, 0);
 }
 
-// @f3 0x00d04490 (community match, verified in this file)
+// @f3 0x00d04490
 #include <stdlib.h>
 
 namespace f3m_00d04490 {
@@ -5391,7 +5390,7 @@ void __cdecl FUN_00d04490()
     f3m_00d04490::DAT_010f4564.FUN_009b08a0(f3m_00d04490::DAT_00e43ba0, f3m_00d04490::DAT_010f3f64, 0, 0, 0, f3m_00d04490::DAT_00e40bf8, 1, f3m_00d04490::DAT_00f85f50, 6, f3m_00d04490::DAT_00e40c0c, 0, 0);
 }
 
-// @f3 0x00d04ea0 (community match, verified in this file)
+// @f3 0x00d04ea0
 struct Obj_d04ea0
 {
     int unk00;
@@ -5407,7 +5406,7 @@ void __cdecl FUN_00d04ea0()
     DAT_010f4e34.FUN_009b08a0(DAT_00e4444c, 0, 0, 0, 0, 0, 0, DAT_00f7eb70, 2, 0, 0, 0);
 }
 
-// @f3 0x00d047a0 (community match, verified in this file)
+// @f3 0x00d047a0
 #include <stdlib.h>
 
 namespace f3m_00d047a0 {
@@ -5428,7 +5427,7 @@ void __cdecl FUN_00d047a0()
     f3m_00d047a0::DAT_010f4864.FUN_009b08a0(f3m_00d047a0::DAT_00e43d28, f3m_00d047a0::DAT_010f46e4, 0, 0, 0, 0, 0, f3m_00d047a0::DAT_00f7e040, 3, f3m_00d047a0::DAT_00e40cbc, 0, 0);
 }
 
-// @f3 0x00d04530 (community match, verified in this file)
+// @f3 0x00d04530
 struct F3D04530Receiver {
     void __thiscall FUN_009b08a0(
         int arg01, int arg02, int arg03, int arg04, int arg05, int arg06,
@@ -5447,7 +5446,7 @@ void __cdecl FUN_00d04530()
         0, 0, 0);
 }
 
-// @f3 0x00d06430 (community match, verified in this file)
+// @f3 0x00d06430
 namespace f3m_00d06430 {
 struct Registry {
     void FUN_009b08a0(const char* name, void* a2, int a3, int a4, int a5, int a6, int a7, void* a8, int a9, int a10, int a11, int a12);
@@ -5462,7 +5461,7 @@ void __cdecl FUN_00d06430()
 }
 }   // namespace f3m_00d06430
 
-// @f3 0x00d06600 (community match, verified in this file)
+// @f3 0x00d06600
 extern FUN_009b08a0_Obj DAT_010f63f4;
 extern char DAT_00e45148[];
 extern char DAT_00f810f0[];
@@ -5477,7 +5476,7 @@ void __cdecl FUN_00d06600()
 }
 }   // namespace f3m_00d06600
 
-// @f3 0x00d045f0 (community match, verified in this file)
+// @f3 0x00d045f0
 namespace f3m_00d045f0 {
 struct hkClass {
     void FUN_009b08a0(const char* name, const void* parent, int a, int b, int c, int d, int e,
@@ -5493,7 +5492,7 @@ void __cdecl FUN_00d045f0()
     f3m_00d045f0::DAT_010f46b4.FUN_009b08a0("hkbSequenceStringData", &f3m_00d045f0::DAT_010f5434, 0, 0, 0, 0, 0, f3m_00d045f0::DAT_00f7de90, 2, 0, 0, 0);
 }
 
-// @f3 0x00d05bc0 (community match, verified in this file)
+// @f3 0x00d05bc0
 struct F3D05BC0Receiver {
     void __thiscall FUN_009b08a0(const char* arg01, const void* arg02, int arg03, int arg04, int arg05,
                                   const void* arg06, int arg07, const void* arg08, int arg09,
@@ -5510,7 +5509,7 @@ void __cdecl FUN_00d05bc0()
     DAT_010f5a34.FUN_009b08a0(DAT_00e31be4, &DAT_010f57c4, 0, 0, 0, &DAT_00e417c0, 1, &DAT_00f80170, 8, 0, 0, 0);
 }
 
-// @f3 0x00d05d00 (community match, verified in this file)
+// @f3 0x00d05d00
 extern Registry DAT_010f5b54;
 extern char DAT_00e31b98[];
 extern char DAT_00f802ac[];
@@ -5527,7 +5526,7 @@ void __cdecl FUN_00d05d00()
 }
 }   // namespace f3m_00d05d00
 
-// @f3 0x00d03f80 (community match, verified in this file)
+// @f3 0x00d03f80
 extern hkClass DAT_010f40b4;
 extern const char DAT_00e31ad8[];
 extern const char DAT_00f7d098[];
@@ -5550,7 +5549,7 @@ void __cdecl FUN_00d03f80()
 }
 }   // namespace f3m_00d03f80
 
-// @f3 0x00d05b60 (community match, verified in this file)
+// @f3 0x00d05b60
 namespace f3m_00d05b60 {
 struct Registry
 {
@@ -5569,7 +5568,7 @@ void __cdecl FUN_00d05b60()
     DAT_010f59d4.FUN_009b08a0(DAT_00e44c40, 0, 0, 0, 0, DAT_00e4177c, 1, DAT_00f875e8, 5, 0, 0, 0);
 }
 
-// @f3 0x00d06940 (community match, verified in this file)
+// @f3 0x00d06940
 #include <stdlib.h>
 
 namespace f3m_00d06940 {
@@ -5591,7 +5590,7 @@ void __cdecl FUN_00d06940()
     f3m_00d06940::DAT_010f6724.FUN_009b08a0(f3m_00d06940::DAT_00e45308, f3m_00d06940::DAT_010f65a4, 0, 0, 0, f3m_00d06940::DAT_00e41ad8, 1, f3m_00d06940::DAT_00f81530, 6, f3m_00d06940::DAT_00e41aec, 0, 0);
 }
 
-// @f3 0x00d06980 (community match, verified in this file)
+// @f3 0x00d06980
 namespace f3m_00d06980
 {
 class FNV_00d06980_Owner
@@ -5612,7 +5611,7 @@ void __cdecl FUN_00d06980()
     DAT_010f6754.FUN_009b08a0("hkpSphereShape", DAT_010f65a4, 0, 0, 0, 0, 0, &DAT_00f815c0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0f340 (community match, verified in this file)
+// @f3 0x00d0f340
 // Registers one table entry on the global registrar, then publishes it.
 
 class F3Registrar_9b0c90
@@ -5634,7 +5633,7 @@ void __cdecl FUN_00d0f340()
     FUN_00c00d1f(&DAT_00d98db0);
 }
 
-// @f3 0x00d151b0 (community match, verified in this file)
+// @f3 0x00d151b0
 extern F3Registrar_9b0c90 DAT_01104374;
 extern int DAT_00e4c200;
 extern int DAT_00e49e50;
@@ -5658,7 +5657,7 @@ void __cdecl FUN_00d151b0()
 }
 }   // namespace f3m_00d151b0
 
-// @f3 0x00d1af90 (community match, verified in this file)
+// @f3 0x00d1af90
 extern F3Registrar_9b0c90 DAT_01109c3c;
 extern int DAT_00e4ecb8;
 extern int DAT_00e4ca70;
@@ -5682,7 +5681,7 @@ void __cdecl FUN_00d1af90()
 }
 }   // namespace f3m_00d1af90
 
-// @f3 0x00d14480 (community match, verified in this file)
+// @f3 0x00d14480
 namespace f3m_00d14480 {
 struct Receiver {
     void __thiscall FUN_009b08a0(const char* a1, const void* a2, int a3, int a4, int a5,
@@ -5708,7 +5707,7 @@ void __cdecl FUN_00d14480()
         8, 0, 0, 1);
 }
 
-// @f3 0x00d10b70 (community match, verified in this file)
+// @f3 0x00d10b70
 extern int DAT_00f98460;
 extern int DAT_00f98464;
 extern int DAT_00f9ffc0, DAT_00f9ffd8, DAT_00f9fff0, DAT_00fa0008, DAT_00fa0020, DAT_00fa0038;
@@ -5732,7 +5731,7 @@ void FUN_00d10b70() {
 }
 }   // namespace f3m_00d10b70
 
-// @f3 0x00d08470 (community match, verified in this file)
+// @f3 0x00d08470
 extern char DAT_00e34e00[], DAT_010f5434[], DAT_00e42474[], DAT_00f83510[];
 struct ObjD08470 {
     void FUN_009b08a0(void* a, void* b, int c, int d, int e, void* f, int g, void* h, int i, int j, int k, int l);
@@ -5743,7 +5742,7 @@ void FUN_00d08470()
     DAT_010f8164.FUN_009b08a0(DAT_00e34e00, DAT_010f5434, 0, 0, 0, DAT_00e42474, 2, DAT_00f83510, 0x44, 0, 0, 1);
 }
 
-// @f3 0x00d14360 (community match, verified in this file)
+// @f3 0x00d14360
 extern char DAT_00e34e00[], DAT_01100804[], DAT_00e4bdec[], DAT_00f9d050[];
 struct ObjD14360 {
     void FUN_009b08a0(void* a, void* b, int c, int d, int e, void* f, int g, void* h, int i, int j, int k, int l);
@@ -5754,7 +5753,7 @@ void FUN_00d14360()
     DAT_01103594.FUN_009b08a0(DAT_00e34e00, DAT_01100804, 0, 0, 0, DAT_00e4bdec, 2, DAT_00f9d050, 0x43, 0, 0, 1);
 }
 
-// @f3 0x00d092d0 (community match, verified in this file)
+// @f3 0x00d092d0
 extern char DAT_00e428c0[], DAT_00e400d8[];
 void FUN_00d98da0();
 struct Obj00d092d0 {
@@ -5767,7 +5766,7 @@ void FUN_00d092d0()
     FUN_00c00d1f((void*)&FUN_00d98da0);
 }
 
-// @f3 0x00d0e610 (community match, verified in this file)
+// @f3 0x00d0e610
 namespace ReflectionRegistration {
 struct Registry { void FUN_009b08a0(const void*, const void*, int, int, int, const void*, int, const void*, int, int, int, int); };
 extern Registry DAT_010fdcfc;
@@ -5777,7 +5776,7 @@ void FUN_00d0e610() {
 }
 }
 
-// @f3 0x00d10af0 (community match, verified in this file)
+// @f3 0x00d10af0
 namespace Init00d10af0 {
 extern unsigned DAT_00f98460,DAT_00f98464;
 extern unsigned DAT_00f9fd50;
@@ -5810,7 +5809,7 @@ DAT_00f9fe58=DAT_00f98464;
 }
 }
 
-// @f3 0x00d168d0 (community match, verified in this file)
+// @f3 0x00d168d0
 extern unsigned DAT_00fa45e4,DAT_00fa4a20;
 extern unsigned DAT_00fac2e0;
 extern unsigned DAT_00fac2f8;
@@ -5845,7 +5844,7 @@ DAT_00fac3e8=DAT_00fa4a20;
 }
 }   // namespace f3m_00d168d0
 
-// @f3 0x00d16950 (community match, verified in this file)
+// @f3 0x00d16950
 extern unsigned DAT_00fa45e4,DAT_00fa4a20;
 extern unsigned DAT_00fac550;
 extern unsigned DAT_00fac568;
@@ -5880,7 +5879,7 @@ DAT_00fac658=DAT_00fa4a20;
 }
 }   // namespace f3m_00d16950
 
-// @f3 0x00d1c680 (community match, verified in this file)
+// @f3 0x00d1c680
 extern unsigned DAT_00fb0e84,DAT_00fb0f30;
 extern unsigned DAT_00fb88e0;
 extern unsigned DAT_00fb88f8;
@@ -5915,7 +5914,7 @@ DAT_00fb89e8=DAT_00fb0f30;
 }
 }   // namespace f3m_00d1c680
 
-// @f3 0x00d1c700 (community match, verified in this file)
+// @f3 0x00d1c700
 extern unsigned DAT_00fb0e84,DAT_00fb0f30;
 extern unsigned DAT_00fb8b38;
 extern unsigned DAT_00fb8b50;
@@ -5950,7 +5949,7 @@ DAT_00fb8c40=DAT_00fb0f30;
 }
 }   // namespace f3m_00d1c700
 
-// @f3 0x00d0ad30 (community match, verified in this file)
+// @f3 0x00d0ad30
 extern int DAT_00f8b3d4;
 extern int DAT_00f93898;
 extern int DAT_00f938b0;
@@ -5987,7 +5986,7 @@ extern "C" void __cdecl FUN_00d0ad30() {
 }
 }   // namespace f3m_00d0ad30
 
-// @f3 0x00d08590 (community match, verified in this file)
+// @f3 0x00d08590
 extern char DAT_00e3199c[];
 extern char DAT_010f5434[];
 extern char DAT_00e42768[];
@@ -6001,7 +6000,7 @@ void FUN_00d08590()
     DAT_0x10f8224.FUN_0x9b08a0(DAT_00e3199c, DAT_010f5434, 0, 0, 0, DAT_00e42768, 2, DAT_00f88530, 8, 0, 0, 1);
 }
 
-// @f3 0x00d0e4f0 (community match, verified in this file)
+// @f3 0x00d0e4f0
 extern char DAT_00e34e00[];
 extern char DAT_010faf0c[];
 extern char DAT_00e49134[];
@@ -6015,7 +6014,7 @@ void FUN_00d0e4f0()
     DAT_0x10fdc3c.FUN_0x9b08a0(DAT_00e34e00, DAT_010faf0c, 0, 0, 0, DAT_00e49134, 2, DAT_00f90478, 0x45, 0, 0, 1);
 }
 
-// @f3 0x00d1a140 (community match, verified in this file)
+// @f3 0x00d1a140
 extern char DAT_00e34e00[];
 extern char DAT_011060cc[];
 extern char DAT_00e4e8a4[];
@@ -6029,7 +6028,7 @@ void FUN_00d1a140()
     DAT_0x1108e5c.FUN_0x9b08a0(DAT_00e34e00, DAT_011060cc, 0, 0, 0, DAT_00e4e8a4, 2, DAT_00fa95f8, 0x43, 0, 0, 1);
 }
 
-// @f3 0x00d1a260 (community match, verified in this file)
+// @f3 0x00d1a260
 extern char DAT_00e3199c[];
 extern char DAT_011060cc[];
 extern char DAT_00e4eb84[];
@@ -6043,7 +6042,7 @@ void FUN_00d1a260()
     DAT_0x1108f1c.FUN_0x9b08a0(DAT_00e3199c, DAT_011060cc, 0, 0, 0, DAT_00e4eb84, 2, DAT_00fae228, 8, 0, 0, 1);
 }
 
-// @f3 0x00d0acb0 (community match, verified in this file)
+// @f3 0x00d0acb0
 extern int DAT_00f8b3d4;
 extern int DAT_00f8b870;
 extern int DAT_00f93628;
@@ -6076,7 +6075,7 @@ void FUN_00d0acb0()
 }
 }   // namespace f3m_00d0acb0
 
-// @f3 0x00d00b90 (community match, verified in this file)
+// @f3 0x00d00b90
 namespace f3m_00d00b90 {
 void FUN_00d985b0();
 int __cdecl FUN_00c00d1f(void (__cdecl* cleanup)());
@@ -6084,7 +6083,7 @@ int __cdecl FUN_00c00d1f(void (__cdecl* cleanup)());
 void FUN_00d00b90() { FUN_00c00d1f(FUN_00d985b0); }
 }   // namespace f3m_00d00b90
 
-// @f3 0x00d00f70 (community match, verified in this file)
+// @f3 0x00d00f70
 #include <stdlib.h>
 namespace f3m_00d00f70 {
 
@@ -6096,7 +6095,7 @@ void __cdecl FUN_00d00f70() {
 }
 }   // namespace f3m_00d00f70
 
-// @f3 0x00d00e60 (community match, verified in this file)
+// @f3 0x00d00e60
 namespace f3m_00d00e60 {
 
 struct Target
@@ -6114,7 +6113,7 @@ void __cdecl FUN_00d00e60()
 
 }
 
-// @f3 0x00d00c90 (community match, verified in this file)
+// @f3 0x00d00c90
 #include <stdlib.h>
 namespace f3m_00d00c90 {
 
@@ -6125,7 +6124,7 @@ void __cdecl FUN_00d00c90() {
 }
 }   // namespace f3m_00d00c90
 
-// @f3 0x00d00ce0 (community match, verified in this file)
+// @f3 0x00d00ce0
 namespace f3m_00d00ce0 {
 void __cdecl FUN_00d98680();
 int __cdecl FUN_00c00d1f(void (__cdecl* cleanup)());
@@ -6133,7 +6132,7 @@ int __cdecl FUN_00c00d1f(void (__cdecl* cleanup)());
 void FUN_00d00ce0() { FUN_00c00d1f(FUN_00d98680); }
 }   // namespace f3m_00d00ce0
 
-// @f3 0x00d001f0 (community match, verified in this file)
+// @f3 0x00d001f0
 namespace f3m_00d001f0 {
 void __cdecl FUN_00d98410();
 void __cdecl FUN_00c00d1f(void* entry);
@@ -6142,21 +6141,21 @@ void __cdecl FUN_00d001f0() {
 }
 }   // namespace f3m_00d001f0
 
-// @f3 0x00d00c00 (community match, verified in this file)
+// @f3 0x00d00c00
 namespace f3m_00d00c00 {
 void __cdecl FUN_00d985e0();
 void __cdecl FUN_00c00d1f(void (__cdecl* callback)());
 void __cdecl FUN_00d00c00() { FUN_00c00d1f(FUN_00d985e0); }
 }   // namespace f3m_00d00c00
 
-// @f3 0x00d00300 (community match, verified in this file)
+// @f3 0x00d00300
 #include <stdlib.h>
 namespace f3m_00d00300 {
 void FUN_00d98440();
 void FUN_00d00300() { atexit(FUN_00d98440); }
 }   // namespace f3m_00d00300
 
-// @f3 0x00d00e50 (community match, verified in this file)
+// @f3 0x00d00e50
 #include <stdlib.h>
 namespace f3m_00d00e50 {
 void FUN_00d986f0();
@@ -6164,7 +6163,7 @@ void FUN_00d986f0();
 void FUN_00d00e50() { atexit(FUN_00d986f0); }
 }   // namespace f3m_00d00e50
 
-// @f3 0x00d02d70 (community match, verified in this file)
+// @f3 0x00d02d70
 #include <stdlib.h>
 namespace f3m_00d02d70 {
 
@@ -6175,7 +6174,7 @@ void __cdecl FUN_00d02d70() {
 }
 }   // namespace f3m_00d02d70
 
-// @f3 0x00d000a0 (community match, verified in this file)
+// @f3 0x00d000a0
 #include <stdlib.h>
 namespace f3m_00d000a0 {
 
@@ -6192,7 +6191,7 @@ void __cdecl FUN_00d000a0()
 }
 }   // namespace f3m_00d000a0
 
-// @f3 0x00d00350 (community match, verified in this file)
+// @f3 0x00d00350
 #include <stdlib.h>
 namespace f3m_00d00350 {
 
@@ -6208,7 +6207,7 @@ void __cdecl FUN_00d00350()
 }
 }   // namespace f3m_00d00350
 
-// @f3 0x00d00850 (community match, verified in this file)
+// @f3 0x00d00850
 #include <stdlib.h>
 namespace f3m_00d00850 {
 
@@ -6224,7 +6223,7 @@ void __cdecl FUN_00d00850()
 }
 }   // namespace f3m_00d00850
 
-// @f3 0x00d009f0 (community match, verified in this file)
+// @f3 0x00d009f0
 #include <stdlib.h>
 namespace f3m_00d009f0 {
 
@@ -6240,7 +6239,7 @@ void __cdecl FUN_00d009f0()
 }
 }   // namespace f3m_00d009f0
 
-// @f3 0x00d00a40 (community match, verified in this file)
+// @f3 0x00d00a40
 #include <stdlib.h>
 namespace f3m_00d00a40 {
 
@@ -6257,7 +6256,7 @@ void __cdecl FUN_00d00a40()
 }
 }   // namespace f3m_00d00a40
 
-// @f3 0x00d01d20 (community match, verified in this file)
+// @f3 0x00d01d20
 #include <stdlib.h>
 namespace f3m_00d01d20 {
 
@@ -6273,7 +6272,7 @@ void __cdecl FUN_00d01d20()
 }
 }   // namespace f3m_00d01d20
 
-// @f3 0x00d02930 (community match, verified in this file)
+// @f3 0x00d02930
 #include <stdlib.h>
 namespace f3m_00d02930 {
 
@@ -6289,7 +6288,7 @@ void __cdecl FUN_00d02930()
 }
 }   // namespace f3m_00d02930
 
-// @f3 0x00d0ec50 (community match, verified in this file)
+// @f3 0x00d0ec50
 namespace f3m_00d0ec50 {
 struct h_00d0ec50_Reg {
     void FUN_009b08a0(
@@ -6327,7 +6326,7 @@ void __cdecl FUN_00d0ec50()
 }
 }
 
-// @f3 0x00d1aed0 (community match, verified in this file)
+// @f3 0x00d1aed0
 namespace f3_00d1aed0 {
 struct Obj_01109b7c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6342,7 +6341,7 @@ void __cdecl FUN_00d1aed0() {
     f3_00d1aed0::DAT_01109b7c.FUN_009b08a0(&f3_00d1aed0::DAT_00e46cb4, &f3_00d1aed0::DAT_01109b4c, 0, 0, 0, 0, 0, &f3_00d1aed0::DAT_00fab438, 3, 0, 0, 0);
 }
 
-// @f3 0x00d14870 (community match, verified in this file)
+// @f3 0x00d14870
 namespace f3_00d14870 {
 struct Obj_01103a44 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6357,7 +6356,7 @@ void __cdecl FUN_00d14870() {
     f3_00d14870::DAT_01103a44.FUN_009b08a0(&f3_00d14870::DAT_00e46718, &f3_00d14870::DAT_01101434, 0, 0, 1, 0, 0, &f3_00d14870::DAT_00f9dea0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d08900 (community match, verified in this file)
+// @f3 0x00d08900
 namespace f3_00d08900 {
 struct Obj_010f8584 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6371,7 +6370,7 @@ void __cdecl FUN_00d08900() {
     f3_00d08900::DAT_010f8584.FUN_009b08a0(&f3_00d08900::DAT_00e466c4, 0, 0, 0, 0, 0, 0, &f3_00d08900::DAT_00f84288, 2, 0, 0, 0);
 }
 
-// @f3 0x00d19ff0 (community match, verified in this file)
+// @f3 0x00d19ff0
 namespace f3_00d19ff0 {
 struct Obj_01108d0c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6386,7 +6385,7 @@ void __cdecl FUN_00d19ff0() {
     f3_00d19ff0::DAT_01108d0c.FUN_009b08a0(&f3_00d19ff0::DAT_00e46230, &f3_00d19ff0::DAT_01108d6c, 0, 0, 0, 0, 0, &f3_00d19ff0::DAT_00fa9470, 2, 0, 0, 0);
 }
 
-// @f3 0x00d184e0 (community match, verified in this file)
+// @f3 0x00d184e0
 namespace f3_00d184e0 {
 struct Obj_011072cc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6401,7 +6400,7 @@ void __cdecl FUN_00d184e0() {
     f3_00d184e0::DAT_011072cc.FUN_009b08a0(&f3_00d184e0::DAT_00e45204, &f3_00d184e0::DAT_0110729c, 0, 0, 0, 0, 0, &f3_00d184e0::DAT_00fa73d8, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1f730 (community match, verified in this file)
+// @f3 0x00d1f730
 namespace f3_00d1f730 {
 struct Obj_0110df74 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6415,7 +6414,7 @@ void __cdecl FUN_00d1f730() {
     f3_00d1f730::DAT_0110df74.FUN_009b08a0(&f3_00d1f730::DAT_00e45dc8, 0, 0, 0, 0, 0, 0, &f3_00d1f730::DAT_00fb53a0, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0d2b0 (community match, verified in this file)
+// @f3 0x00d0d2b0
 namespace f3_00d0d2b0 {
 struct Obj_010fca6c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6430,7 +6429,7 @@ void __cdecl FUN_00d0d2b0() {
     f3_00d0d2b0::DAT_010fca6c.FUN_009b08a0(&f3_00d0d2b0::DAT_00e457b0, &f3_00d0d2b0::DAT_010fc6dc, 0, 0, 0, 0, 0, &f3_00d0d2b0::DAT_00f8ee18, 7, 0, 0, 0);
 }
 
-// @f3 0x00d18df0 (community match, verified in this file)
+// @f3 0x00d18df0
 namespace f3_00d18df0 {
 struct Obj_01107b9c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6445,7 +6444,7 @@ void __cdecl FUN_00d18df0() {
     f3_00d18df0::DAT_01107b9c.FUN_009b08a0(&f3_00d18df0::DAT_00e456f4, &f3_00d18df0::DAT_0110792c, 0, 0, 0, 0, 0, &f3_00d18df0::DAT_00fa7de8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d19530 (community match, verified in this file)
+// @f3 0x00d19530
 namespace f3_00d19530 {
 struct Obj_0110828c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6460,7 +6459,7 @@ void __cdecl FUN_00d19530() {
     f3_00d19530::DAT_0110828c.FUN_009b08a0(&f3_00d19530::DAT_00e45b4c, 0, 0, 0, 0, &f3_00d19530::DAT_00e4e4a4, 1, &f3_00d19530::DAT_00fa8698, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0c900 (community match, verified in this file)
+// @f3 0x00d0c900
 namespace f3_00d0c900 {
 struct Obj_010fc13c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6475,7 +6474,7 @@ void __cdecl FUN_00d0c900() {
     f3_00d0c900::DAT_010fc13c.FUN_009b08a0(&f3_00d0c900::DAT_00e45294, &f3_00d0c900::DAT_010fc07c, 0, 0, 0, 0, 0, &f3_00d0c900::DAT_00f8e378, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1c160 (community match, verified in this file)
+// @f3 0x00d1c160
 namespace f3_00d1c160 {
 struct Obj_0110ad34 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6490,7 +6489,7 @@ void __cdecl FUN_00d1c160() {
     f3_00d1c160::DAT_0110ad34.FUN_009b08a0(&f3_00d1c160::DAT_00e43ca0, &f3_00d1c160::DAT_0110ac74, 0, 0, 0, 0, 0, &f3_00d1c160::DAT_00fb0620, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1eca0 (community match, verified in this file)
+// @f3 0x00d1eca0
 namespace f3_00d1eca0 {
 struct Obj_0110d524 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -6507,7 +6506,7 @@ void __cdecl FUN_00d1eca0() {
     f3_00d1eca0::DAT_0110d524.FUN_009b08a0(&f3_00d1eca0::DAT_00e45774, &f3_00d1eca0::DAT_0110d1f4, 0, 0, 0, &f3_00d1eca0::DAT_00e50b5c, 1, &f3_00d1eca0::DAT_00fba048, 7, &f3_00d1eca0::DAT_00e50b70, 0, 0);
 }
 
-// @f3 0x00d16db0 (community match, verified in this file)
+// @f3 0x00d16db0
 namespace f3_00d16db0 {
 struct Obj_01105d3c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6522,7 +6521,7 @@ void __cdecl FUN_00d16db0() {
     f3_00d16db0::DAT_01105d3c.FUN_009b08a0(&f3_00d16db0::DAT_00e4458c, &f3_00d16db0::DAT_01104d1c, 0, 0, 0, 0, 0, &f3_00d16db0::DAT_00fa54e8, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0df00 (community match, verified in this file)
+// @f3 0x00d0df00
 namespace f3_00d0df00 {
 struct Obj_010fd66c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6537,7 +6536,7 @@ void __cdecl FUN_00d0df00() {
     f3_00d0df00::DAT_010fd66c.FUN_009b08a0(&f3_00d0df00::DAT_00e45f20, &f3_00d0df00::DAT_010fd5dc, 0, 0, 0, 0, 0, &f3_00d0df00::DAT_00f8fee0, 2, 0, 0, 0);
 }
 
-// @f3 0x00d155f0 (community match, verified in this file)
+// @f3 0x00d155f0
 namespace f3_00d155f0 {
 struct Obj_0110477c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6551,7 +6550,7 @@ void __cdecl FUN_00d155f0() {
     f3_00d155f0::DAT_0110477c.FUN_009b08a0(&f3_00d155f0::DAT_00e433d0, 0, 0, 0, 0, 0, 0, &f3_00d155f0::DAT_00fa2698, 4, 0, 0, 0);
 }
 
-// @f3 0x00d08df0 (community match, verified in this file)
+// @f3 0x00d08df0
 namespace f3m_00d08df0 {
 extern const char DAT_00e46a1c[];
 extern const char DAT_010f5434[];
@@ -6569,7 +6568,7 @@ void __cdecl FUN_00d08df0()
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0cd10 (community match, verified in this file)
+// @f3 0x00d0cd10
 namespace f3_00d0cd10 {
 struct Obj_010fc4fc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6584,7 +6583,7 @@ void __cdecl FUN_00d0cd10() {
     f3_00d0cd10::DAT_010fc4fc.FUN_009b08a0(&f3_00d0cd10::DAT_00e4549c, &f3_00d0cd10::DAT_010fbd4c, 0, 0, 0, 0, 0, &f3_00d0cd10::DAT_00f8e800, 2, 0, 0, 0);
 }
 
-// @f3 0x00d13430 (community match, verified in this file)
+// @f3 0x00d13430
 namespace f3_00d13430 {
 struct Obj_011026c4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6599,7 +6598,7 @@ void __cdecl FUN_00d13430() {
     f3_00d13430::DAT_011026c4.FUN_009b08a0(&f3_00d13430::DAT_00e4597c, 0, 0, 0, 0, &f3_00d13430::DAT_00e4b7d8, 1, &f3_00d13430::DAT_00fa15c0, 3, 0, 0, 0);
 }
 
-// @f3 0x00d14c10 (community match, verified in this file)
+// @f3 0x00d14c10
 namespace f3_00d14c10 {
 struct Obj_01103dd4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6614,7 +6613,7 @@ void __cdecl FUN_00d14c10() {
     f3_00d14c10::DAT_01103dd4.FUN_009b08a0(&f3_00d14c10::DAT_00e469a4, &f3_00d14c10::DAT_01103da4, 0, 0, 0, 0, 0, &f3_00d14c10::DAT_00f9e758, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1be60 (community match, verified in this file)
+// @f3 0x00d1be60
 namespace f3_00d1be60 {
 struct Obj_0110aa34 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -6630,7 +6629,7 @@ void __cdecl FUN_00d1be60() {
     f3_00d1be60::DAT_0110aa34.FUN_009b08a0(&f3_00d1be60::DAT_00e43b34, &f3_00d1be60::DAT_0110a5b4, 0, 0, 0, 0, 0, &f3_00d1be60::DAT_00fb00c8, 7, &f3_00d1be60::DAT_00e4fb1c, 0, 0);
 }
 
-// @f3 0x00d14bb0 (community match, verified in this file)
+// @f3 0x00d14bb0
 struct Obj_00d14bb0 {
     void FUN_009b08a0(void *a0, void *a1, int a2, int a3, int a4, int a5, int a6, void *a7, int a8, int a9, int a10, int a11);
 };
@@ -6643,7 +6642,7 @@ void __cdecl FUN_00d14bb0()
     DAT_01103d74.FUN_009b08a0(&DAT_00e46978, &DAT_01102694, 0, 0, 0, 0, 0, &DAT_00f9e500, 0x19, 0, 0, 0);
 }
 
-// @f3 0x00d12b50 (community match, verified in this file)
+// @f3 0x00d12b50
 namespace f3_00d12b50 {
 struct Obj_01101e24 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6658,7 +6657,7 @@ void __cdecl FUN_00d12b50() {
     f3_00d12b50::DAT_01101e24.FUN_009b08a0(&f3_00d12b50::DAT_00e45478, &f3_00d12b50::DAT_011019d4, 0, 0, 0, 0, 0, &f3_00d12b50::DAT_00f9b380, 2, 0, 0, 0);
 }
 
-// @f3 0x00d09640 (community match, verified in this file)
+// @f3 0x00d09640
 namespace f3_00d09640 {
 struct Obj_010f925c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6672,7 +6671,7 @@ void __cdecl FUN_00d09640() {
     f3_00d09640::DAT_010f925c.FUN_009b08a0(&f3_00d09640::DAT_00e43328, 0, 0, 0, 0, 0, 0, &f3_00d09640::DAT_00f88e90, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0f410 (community match, verified in this file)
+// @f3 0x00d0f410
 namespace f3_00d0f410 {
 struct Obj_010feac4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6686,7 +6685,7 @@ void __cdecl FUN_00d0f410() {
     f3_00d0f410::DAT_010feac4.FUN_009b08a0(&f3_00d0f410::DAT_00e430a4, 0, 0, 0, 0, 0, 0, &f3_00d0f410::DAT_00f957cc, 2, 0, 0, 0);
 }
 
-// @f3 0x00d08290 (community match, verified in this file)
+// @f3 0x00d08290
 namespace f3_00d08290 {
 struct Obj_010f7f84 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -6700,7 +6699,7 @@ void __cdecl FUN_00d08290() {
     f3_00d08290::DAT_010f7f84.FUN_009b08a0(&f3_00d08290::DAT_00e461e8, &f3_00d08290::DAT_010f7e64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1ee30 (community match, verified in this file)
+// @f3 0x00d1ee30
 namespace f3_00d1ee30 {
 struct Obj_0110d6a4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6715,7 +6714,7 @@ void __cdecl FUN_00d1ee30() {
     f3_00d1ee30::DAT_0110d6a4.FUN_009b08a0(&f3_00d1ee30::DAT_00e4585c, &f3_00d1ee30::DAT_0110d674, 0, 0, 0, 0, 0, &f3_00d1ee30::DAT_00fb4840, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1f610 (community match, verified in this file)
+// @f3 0x00d1f610
 namespace f3_00d1f610 {
 struct Obj_0110de54 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6730,7 +6729,7 @@ void __cdecl FUN_00d1f610() {
     f3_00d1f610::DAT_0110de54.FUN_009b08a0(&f3_00d1f610::DAT_00e45d30, 0, 0, 0, 0, &f3_00d1f610::DAT_00e50e84, 1, &f3_00d1f610::DAT_00fb5160, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0ae10 (community match, verified in this file)
+// @f3 0x00d0ae10
 namespace f3_00d0ae10 {
 struct Obj_010fa81c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6744,7 +6743,7 @@ void __cdecl FUN_00d0ae10() {
     f3_00d0ae10::DAT_010fa81c.FUN_009b08a0(&f3_00d0ae10::DAT_00e44334, 0, 0, 0, 0, 0, 0, &f3_00d0ae10::DAT_00f8b908, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1eda0 (community match, verified in this file)
+// @f3 0x00d1eda0
 namespace f3_00d1eda0 {
 struct Obj_0110d614 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6759,7 +6758,7 @@ void __cdecl FUN_00d1eda0() {
     f3_00d1eda0::DAT_0110d614.FUN_009b08a0(&f3_00d1eda0::DAT_00e4580c, &f3_00d1eda0::DAT_0110d1f4, 0, 0, 0, 0, 0, &f3_00d1eda0::DAT_00fb46f0, 6, 0, 0, 0);
 }
 
-// @f3 0x00d14b20 (community match, verified in this file)
+// @f3 0x00d14b20
 namespace f3_00d14b20 {
 struct Obj_01103ce4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6773,7 +6772,7 @@ void __cdecl FUN_00d14b20() {
     f3_00d14b20::DAT_01103ce4.FUN_009b08a0(&f3_00d14b20::DAT_00e46928, 0, 0, 0, 0, 0, 0, &f3_00d14b20::DAT_00f9e0b0, 10, 0, 0, 0);
 }
 
-// @f3 0x00d14930 (community match, verified in this file)
+// @f3 0x00d14930
 namespace f3_00d14930 {
 struct Obj_01103b04 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6788,7 +6787,7 @@ void __cdecl FUN_00d14930() {
     f3_00d14930::DAT_01103b04.FUN_009b08a0(&f3_00d14930::DAT_00e4678c, &f3_00d14930::DAT_01103ad4, 0, 0, 0, 0, 0, &f3_00d14930::DAT_00f9df30, 2, 0, 0, 0);
 }
 
-// @f3 0x00d14120 (community match, verified in this file)
+// @f3 0x00d14120
 namespace f3_00d14120 {
 struct Obj_01103354 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -6802,7 +6801,7 @@ void __cdecl FUN_00d14120() {
     f3_00d14120::DAT_01103354.FUN_009b08a0(&f3_00d14120::DAT_00e461c4, &f3_00d14120::DAT_01103324, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d16050 (community match, verified in this file)
+// @f3 0x00d16050
 namespace f3_00d16050 {
 struct Obj_0110513c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -6818,7 +6817,7 @@ void __cdecl FUN_00d16050() {
     f3_00d16050::DAT_0110513c.FUN_009b08a0(&f3_00d16050::DAT_00e43abc, &f3_00d16050::DAT_01104d1c, 0, 0, 0, 0, 0, &f3_00d16050::DAT_00fa3b40, 8, &f3_00d16050::DAT_00e4d204, 0, 0);
 }
 
-// @f3 0x00d1dfa0 (community match, verified in this file)
+// @f3 0x00d1dfa0
 namespace f3_00d1dfa0 {
 struct Obj_0110c8c4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -6835,7 +6834,7 @@ void __cdecl FUN_00d1dfa0() {
     f3_00d1dfa0::DAT_0110c8c4.FUN_009b08a0(&f3_00d1dfa0::DAT_00e450f8, &f3_00d1dfa0::DAT_0110c7d4, 0, 0, 0, &f3_00d1dfa0::DAT_00e506f0, 3, &f3_00d1dfa0::DAT_00fb9b38, 10, &f3_00d1dfa0::DAT_00e50758, 0, 0);
 }
 
-// @f3 0x00d17e10 (community match, verified in this file)
+// @f3 0x00d17e10
 namespace f3_00d17e10 {
 struct Obj_01106c9c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6850,7 +6849,7 @@ void __cdecl FUN_00d17e10() {
     f3_00d17e10::DAT_01106c9c.FUN_009b08a0(&f3_00d17e10::DAT_00e44e78, &f3_00d17e10::DAT_01108fac, 0, 0, 0, 0, 0, &f3_00d17e10::DAT_00fa6ed8, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0c230 (community match, verified in this file)
+// @f3 0x00d0c230
 extern const char DAT_00f8de00[];
 extern hkClass DAT_010fdd8c;
 extern hkClass DAT_010fbadc;
@@ -6871,7 +6870,7 @@ void __cdecl FUN_00d0c230()
 }
 }   // namespace f3m_00d0c230
 
-// @f3 0x00d0a450 (community match, verified in this file)
+// @f3 0x00d0a450
 namespace f3_00d0a450 {
 struct Obj_010f9fac {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6886,7 +6885,7 @@ void __cdecl FUN_00d0a450() {
     f3_00d0a450::DAT_010f9fac.FUN_009b08a0(&f3_00d0a450::DAT_00e319ac, &f3_00d0a450::DAT_010f9a3c, 0, 0, 0, 0, 0, &f3_00d0a450::DAT_00f8aa88, 13, 0, 0, 0);
 }
 
-// @f3 0x00d09410 (community match, verified in this file)
+// @f3 0x00d09410
 namespace f3_00d09410 {
 struct Obj_010f904c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6900,7 +6899,7 @@ void __cdecl FUN_00d09410() {
     f3_00d09410::DAT_010f904c.FUN_009b08a0(&f3_00d09410::DAT_00e43120, 0, 0, 0, 0, 0, 0, &f3_00d09410::DAT_00f88868, 6, 0, 0, 0);
 }
 
-// @f3 0x00d076d0 (community match, verified in this file)
+// @f3 0x00d076d0
 namespace f3_00d076d0 {
 struct Obj_010f7414 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6915,7 +6914,7 @@ void __cdecl FUN_00d076d0() {
     f3_00d076d0::DAT_010f7414.FUN_009b08a0(&f3_00d076d0::DAT_00e45a4c, &f3_00d076d0::DAT_010f7324, 0, 0, 0, 0, 0, &f3_00d076d0::DAT_00f82428, 1, 0, 0, 0);
 }
 
-// @f3 0x00d18cd0 (community match, verified in this file)
+// @f3 0x00d18cd0
 namespace f3_00d18cd0 {
 struct Obj_01107a7c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6930,7 +6929,7 @@ void __cdecl FUN_00d18cd0() {
     f3_00d18cd0::DAT_01107a7c.FUN_009b08a0(&f3_00d18cd0::DAT_00e45638, &f3_00d18cd0::DAT_0110792c, 0, 0, 0, 0, 0, &f3_00d18cd0::DAT_00fa7cc8, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18610 (community match, verified in this file)
+// @f3 0x00d18610
 namespace f3_00d18610 {
 struct Obj_011073ec {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6946,7 +6945,7 @@ void __cdecl FUN_00d18610() {
     f3_00d18610::DAT_011073ec.FUN_009b08a0(&f3_00d18610::DAT_00e4526c, &f3_00d18610::DAT_0110738c, 0, 0, 0, &f3_00d18610::DAT_00e4dfa4, 1, &f3_00d18610::DAT_00fa74cc, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0de30 (community match, verified in this file)
+// @f3 0x00d0de30
 struct FUN_00d0de30_reg
 {
     void FUN_009b08a0(const void* name, const void* parent, int a3, int a4, int a5, const void* a6, int a7, const void* a8, int a9, int a10, int a11, int a12);
@@ -6960,7 +6959,7 @@ void FUN_00d0de30()
     DAT_010fd5ac.FUN_009b08a0(DAT_00e45e90, DAT_010faf0c, 0, 0, 0, DAT_00e48e90, 1, DAT_00f94f88, 1, 0, 0, 0);
 }
 
-// @f3 0x00d130e0 (community match, verified in this file)
+// @f3 0x00d130e0
 namespace f3_00d130e0 {
 struct Obj_01102394 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -6977,7 +6976,7 @@ void __cdecl FUN_00d130e0() {
     f3_00d130e0::DAT_01102394.FUN_009b08a0(&f3_00d130e0::DAT_00e45774, &f3_00d130e0::DAT_01102064, 0, 0, 0, &f3_00d130e0::DAT_00e4b774, 1, &f3_00d130e0::DAT_00fa1500, 8, &f3_00d130e0::DAT_00e4b788, 0, 0);
 }
 
-// @f3 0x00d0e7c0 (community match, verified in this file)
+// @f3 0x00d0e7c0
 namespace f3_00d0e7c0 {
 struct Obj_010fdeac {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6992,7 +6991,7 @@ void __cdecl FUN_00d0e7c0() {
     f3_00d0e7c0::DAT_010fdeac.FUN_009b08a0(&f3_00d0e7c0::DAT_00e465ec, &f3_00d0e7c0::DAT_010fcd0c, 0, 0, 0, 0, 0, &f3_00d0e7c0::DAT_00f90d68, 4, 0, 0, 0);
 }
 
-// @f3 0x00d18580 (community match, verified in this file)
+// @f3 0x00d18580
 namespace f3_00d18580 {
 struct Obj_0110735c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7007,7 +7006,7 @@ void __cdecl FUN_00d18580() {
     f3_00d18580::DAT_0110735c.FUN_009b08a0(&f3_00d18580::DAT_00e45230, &f3_00d18580::DAT_011060cc, 0, 0, 1, 0, 0, &f3_00d18580::DAT_00fa7468, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1b000 (community match, verified in this file)
+// @f3 0x00d1b000
 namespace f3_00d1b000 {
 struct Obj_01109c84 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7022,7 +7021,7 @@ void __cdecl FUN_00d1b000() {
     f3_00d1b000::DAT_01109c84.FUN_009b08a0(&f3_00d1b000::DAT_00e43070, 0, 0, 0, 0, &f3_00d1b000::DAT_00e4f59c, 1, &f3_00d1b000::DAT_00fb7ae0, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1eec0 (community match, verified in this file)
+// @f3 0x00d1eec0
 namespace f3_00d1eec0 {
 struct Obj_0110d734 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7037,7 +7036,7 @@ void __cdecl FUN_00d1eec0() {
     f3_00d1eec0::DAT_0110d734.FUN_009b08a0(&f3_00d1eec0::DAT_00e458d4, &f3_00d1eec0::DAT_0110d674, 0, 0, 0, 0, 0, &f3_00d1eec0::DAT_00fb48b8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d105a0 (community match, verified in this file)
+// @f3 0x00d105a0
 struct ObjD105a0 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int aA, int aB);
 };
@@ -7050,7 +7049,7 @@ void __cdecl FUN_00d105a0()
     DAT_010ffba4.FUN_009b08a0(&DAT_00e43ca0, &DAT_010ffae4, 0, 0, 0, 0, 0, &DAT_00f97b20, 3, 0, 0, 0);
 }
 
-// @f3 0x00d113c0 (community match, verified in this file)
+// @f3 0x00d113c0
 namespace f3_00d113c0 {
 struct Obj_01100804 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7065,7 +7064,7 @@ void __cdecl FUN_00d113c0() {
     f3_00d113c0::DAT_01100804.FUN_009b08a0(&f3_00d113c0::DAT_00e44a4c, &f3_00d113c0::DAT_011007d4, 0, 0, 0, 0, 0, &f3_00d113c0::DAT_00f995b0, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1ad80 (community match, verified in this file)
+// @f3 0x00d1ad80
 namespace f3_00d1ad80 {
 struct Obj_01109a2c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7080,7 +7079,7 @@ void __cdecl FUN_00d1ad80() {
     f3_00d1ad80::DAT_01109a2c.FUN_009b08a0(&f3_00d1ad80::DAT_00e46c08, &f3_00d1ad80::DAT_011099cc, 0, 0, 0, 0, 0, &f3_00d1ad80::DAT_00fab2b8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0a510 (community match, verified in this file)
+// @f3 0x00d0a510
 namespace f3_00d0a510 {
 struct Obj_010fa03c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -7097,7 +7096,7 @@ void __cdecl FUN_00d0a510() {
     f3_00d0a510::DAT_010fa03c.FUN_009b08a0(&f3_00d0a510::DAT_00e43ba0, &f3_00d0a510::DAT_010f9a3c, 0, 0, 0, &f3_00d0a510::DAT_00e478d0, 1, &f3_00d0a510::DAT_00f92f30, 6, &f3_00d0a510::DAT_00e478e4, 0, 0);
 }
 
-// @f3 0x00d0d1a0 (community match, verified in this file)
+// @f3 0x00d0d1a0
 namespace f3_00d0d1a0 {
 struct Obj_010fc97c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7112,7 +7111,7 @@ void __cdecl FUN_00d0d1a0() {
     f3_00d0d1a0::DAT_010fc97c.FUN_009b08a0(&f3_00d0d1a0::DAT_00e4570c, &f3_00d0d1a0::DAT_010fc6dc, 0, 0, 0, 0, 0, &f3_00d0d1a0::DAT_00f8ec80, 2, 0, 0, 0);
 }
 
-// @f3 0x00d09860 (community match, verified in this file)
+// @f3 0x00d09860
 namespace f3m_00d09860 {
 extern const char DAT_00e43434[];
 extern const char DAT_010faf0c[];
@@ -7128,7 +7127,7 @@ void FUN_00d09860()
 }
 }
 
-// @f3 0x00d19920 (community match, verified in this file)
+// @f3 0x00d19920
 namespace f3_00d19920 {
 struct Obj_0110867c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7143,7 +7142,7 @@ void __cdecl FUN_00d19920() {
     f3_00d19920::DAT_0110867c.FUN_009b08a0(&f3_00d19920::DAT_00e45db0, &f3_00d19920::DAT_0110801c, 0, 0, 0, 0, 0, &f3_00d19920::DAT_00fa8da0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d800 (community match, verified in this file)
+// @f3 0x00d1d800
 struct reg_00d1d800
 {
     void FUN_009b08a0(const char* name, int a, int b, int c, int d, int e, int f, const void* ptr, int g, int h, int i, int j);
@@ -7156,7 +7155,7 @@ void __cdecl FUN_00d1d800()
     DAT_0110c174.FUN_009b08a0("hkxEdgeSelectionChannel", 0, 0, 0, 0, 0, 0, DAT_00fb2b00, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0e730 (community match, verified in this file)
+// @f3 0x00d0e730
 namespace f3_00d0e730 {
 struct Obj_010fde1c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7170,7 +7169,7 @@ void __cdecl FUN_00d0e730() {
     f3_00d0e730::DAT_010fde1c.FUN_009b08a0(&f3_00d0e730::DAT_00e465c0, 0, 0, 0, 0, 0, 0, &f3_00d0e730::DAT_00f90cd8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d06f10 (community match, verified in this file)
+// @f3 0x00d06f10
 namespace f3_00d06f10 {
 struct Obj_010f6c94 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7185,7 +7184,7 @@ void __cdecl FUN_00d06f10() {
     f3_00d06f10::DAT_010f6c94.FUN_009b08a0(&f3_00d06f10::DAT_00e455b8, &f3_00d06f10::DAT_010f6c04, 0, 0, 0, 0, 0, &f3_00d06f10::DAT_00f81ad8, 8, 0, 0, 0);
 }
 
-// @f3 0x00d119e0 (community match, verified in this file)
+// @f3 0x00d119e0
 namespace f3_00d119e0 {
 struct Obj_01100da4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7200,7 +7199,7 @@ void __cdecl FUN_00d119e0() {
     f3_00d119e0::DAT_01100da4.FUN_009b08a0(&f3_00d119e0::DAT_00e44c40, 0, 0, 0, 0, &f3_00d119e0::DAT_00e4b0dc, 1, &f3_00d119e0::DAT_00fa0cd8, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0b520 (community match, verified in this file)
+// @f3 0x00d0b520
 namespace f3_00d0b520 {
 struct Obj_010fae7c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7214,7 +7213,7 @@ void __cdecl FUN_00d0b520() {
     f3_00d0b520::DAT_010fae7c.FUN_009b08a0(&f3_00d0b520::DAT_00e449d0, 0, 0, 0, 0, 0, 0, &f3_00d0b520::DAT_00f8ca78, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1bec0 (community match, verified in this file)
+// @f3 0x00d1bec0
 namespace f3_00d1bec0 {
 struct Obj_0110aa94 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7229,7 +7228,7 @@ void __cdecl FUN_00d1bec0() {
     f3_00d1bec0::DAT_0110aa94.FUN_009b08a0(&f3_00d1bec0::DAT_00e319ac, &f3_00d1bec0::DAT_0110a5b4, 0, 0, 0, 0, 0, &f3_00d1bec0::DAT_00fb0188, 13, 0, 0, 0);
 }
 
-// @f3 0x00d173f0 (community match, verified in this file)
+// @f3 0x00d173f0
 namespace f3_00d173f0 {
 struct Obj_011062dc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7244,7 +7243,7 @@ void __cdecl FUN_00d173f0() {
     f3_00d173f0::DAT_011062dc.FUN_009b08a0(&f3_00d173f0::DAT_00e44af0, 0, 0, 0, 0, &f3_00d173f0::DAT_00e4db24, 1, &f3_00d173f0::DAT_00fa5d38, 5, 0, 0, 0);
 }
 
-// @f3 0x00d082f0 (community match, verified in this file)
+// @f3 0x00d082f0
 namespace f3_00d082f0 {
 struct Obj_010f7fe4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7258,7 +7257,7 @@ void __cdecl FUN_00d082f0() {
     f3_00d082f0::DAT_010f7fe4.FUN_009b08a0(&f3_00d082f0::DAT_00e4621c, &f3_00d082f0::DAT_010f7e64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d16810 (community match, verified in this file)
+// @f3 0x00d16810
 namespace f3_00d16810 {
 struct Obj_0110588c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7273,7 +7272,7 @@ void __cdecl FUN_00d16810() {
     f3_00d16810::DAT_0110588c.FUN_009b08a0(&f3_00d16810::DAT_00e4408c, &f3_00d16810::DAT_011060cc, 0, 0, 0, 0, 0, &f3_00d16810::DAT_00fa46a8, 9, 0, 0, 0);
 }
 
-// @f3 0x00d1ef20 (community match, verified in this file)
+// @f3 0x00d1ef20
 namespace f3_00d1ef20 {
 struct Obj_0110d794 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7288,7 +7287,7 @@ void __cdecl FUN_00d1ef20() {
     f3_00d1ef20::DAT_0110d794.FUN_009b08a0(&f3_00d1ef20::DAT_00e45940, &f3_00d1ef20::DAT_0110b994, 0, 0, 0, 0, 0, &f3_00d1ef20::DAT_00fb4918, 4, 0, 0, 0);
 }
 
-// @f3 0x00d09960 (community match, verified in this file)
+// @f3 0x00d09960
 namespace f3_00d09960 {
 struct Obj_010f955c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -7304,7 +7303,7 @@ void __cdecl FUN_00d09960() {
     f3_00d09960::DAT_010f955c.FUN_009b08a0(&f3_00d09960::DAT_00e43530, 0, 0, 0, 0, &f3_00d09960::DAT_00e47054, 1, &f3_00d09960::DAT_00f89428, 14, &f3_00d09960::DAT_00e47068, 0, 0);
 }
 
-// @f3 0x00d12e30 (community match, verified in this file)
+// @f3 0x00d12e30
 namespace f3_00d12e30 {
 struct Obj_011020f4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7319,7 +7318,7 @@ void __cdecl FUN_00d12e30() {
     f3_00d12e30::DAT_011020f4.FUN_009b08a0(&f3_00d12e30::DAT_00e455b8, &f3_00d12e30::DAT_01102064, 0, 0, 0, 0, 0, &f3_00d12e30::DAT_00f9b618, 8, 0, 0, 0);
 }
 
-// @f3 0x00d10f70 (community match, verified in this file)
+// @f3 0x00d10f70
 class F3Registrar_9b08a0_d10f70
 {
   public:
@@ -7332,7 +7331,7 @@ void __cdecl FUN_00d10f70()
     DAT_01100414.FUN_009b08a0(0xe44550, 0x10ff3c4, 0, 0, 0, 0xe4ac48, 1, 0xfa0438, 7, 0, 0, 0);
 }
 
-// @f3 0x00d175d0 (community match, verified in this file)
+// @f3 0x00d175d0
 namespace f3_00d175d0 {
 struct Obj_0110648c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7346,7 +7345,7 @@ void __cdecl FUN_00d175d0() {
     f3_00d175d0::DAT_0110648c.FUN_009b08a0(&f3_00d175d0::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, &f3_00d175d0::DAT_00fa5f1c, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0d140 (community match, verified in this file)
+// @f3 0x00d0d140
 namespace f3_00d0d140 {
 struct Obj_010fc91c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7361,7 +7360,7 @@ void __cdecl FUN_00d0d140() {
     f3_00d0d140::DAT_010fc91c.FUN_009b08a0(&f3_00d0d140::DAT_00e456d8, &f3_00d0d140::DAT_010fc6dc, 0, 0, 0, 0, 0, &f3_00d0d140::DAT_00f8ec20, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0c200 (community match, verified in this file)
+// @f3 0x00d0c200
 namespace f3_00d0c200 {
 struct Obj_010fbaac {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7377,7 +7376,7 @@ void __cdecl FUN_00d0c200() {
     f3_00d0c200::DAT_010fbaac.FUN_009b08a0(&f3_00d0c200::DAT_00e44e68, &f3_00d0c200::DAT_010fba4c, 0, 0, 0, &f3_00d0c200::DAT_00e4858c, 1, &f3_00d0c200::DAT_00f8dd70, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0a550 (community match, verified in this file)
+// @f3 0x00d0a550
 namespace f3_00d0a550 {
 struct Obj_010fa06c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7393,7 +7392,7 @@ void __cdecl FUN_00d0a550() {
     f3_00d0a550::DAT_010fa06c.FUN_009b08a0(&f3_00d0a550::DAT_00e43bb4, &f3_00d0a550::DAT_010faf0c, 0, 0, 0, &f3_00d0a550::DAT_00e4792c, 1, &f3_00d0a550::DAT_00f8abe4, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0d580 (community match, verified in this file)
+// @f3 0x00d0d580
 namespace f3_00d0d580 {
 struct Obj_010fcd3c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7408,7 +7407,7 @@ void __cdecl FUN_00d0d580() {
     f3_00d0d580::DAT_010fcd3c.FUN_009b08a0(&f3_00d0d580::DAT_00e4596c, &f3_00d0d580::DAT_010fccac, 0, 0, 0, 0, 0, &f3_00d0d580::DAT_00f8f250, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0a3f0 (community match, verified in this file)
+// @f3 0x00d0a3f0
 namespace f3_00d0a3f0 {
 struct Obj_010f9f4c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7423,7 +7422,7 @@ void __cdecl FUN_00d0a3f0() {
     f3_00d0a3f0::DAT_010f9f4c.FUN_009b08a0(&f3_00d0a3f0::DAT_00e43b10, &f3_00d0a3f0::DAT_010f9a3c, 0, 0, 0, 0, 0, &f3_00d0a3f0::DAT_00f8a9c8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1be90 (community match, verified in this file)
+// @f3 0x00d1be90
 namespace f3_00d1be90 {
 struct Obj_0110aa64 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7438,7 +7437,7 @@ void __cdecl FUN_00d1be90() {
     f3_00d1be90::DAT_0110aa64.FUN_009b08a0(&f3_00d1be90::DAT_00e43b10, &f3_00d1be90::DAT_0110a5b4, 0, 0, 0, 0, 0, &f3_00d1be90::DAT_00fb0170, 1, 0, 0, 0);
 }
 
-// @f3 0x00d103c0 (community match, verified in this file)
+// @f3 0x00d103c0
 namespace f3_00d103c0 {
 struct Obj_010ff9c4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7452,7 +7451,7 @@ void __cdecl FUN_00d103c0() {
     f3_00d103c0::DAT_010ff9c4.FUN_009b08a0(&f3_00d103c0::DAT_00e43bbc, &f3_00d103c0::DAT_01100804, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d17040 (community match, verified in this file)
+// @f3 0x00d17040
 namespace f3_00d17040 {
 struct Obj_01105f7c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7466,7 +7465,7 @@ void __cdecl FUN_00d17040() {
     f3_00d17040::DAT_01105f7c.FUN_009b08a0(&f3_00d17040::DAT_00e44978, 0, 0, 0, 0, 0, 0, &f3_00d17040::DAT_00fa5a28, 2, 0, 0, 0);
 }
 
-// @f3 0x00d09b50 (community match, verified in this file)
+// @f3 0x00d09b50
 namespace f3_00d09b50 {
 struct Obj_010f973c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7480,7 +7479,7 @@ void __cdecl FUN_00d09b50() {
     f3_00d09b50::DAT_010f973c.FUN_009b08a0(&f3_00d09b50::DAT_00e4360c, 0, 0, 0, 0, 0, 0, &f3_00d09b50::DAT_00f89930, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0c300 (community match, verified in this file)
+// @f3 0x00d0c300
 extern char Arg_00d0c300_0[];
 struct Shim_00d0c300 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0c300 Obj_00d0c300;
@@ -7489,7 +7488,7 @@ void FUN_00d0c300()
     Obj_00d0c300.FUN_009b08a0(Arg_00d0c300_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0c330 (community match, verified in this file)
+// @f3 0x00d0c330
 extern char Arg_00d0c330_0[];
 struct Shim_00d0c330 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0c330 Obj_00d0c330;
@@ -7498,7 +7497,7 @@ void FUN_00d0c330()
     Obj_00d0c330.FUN_009b08a0(Arg_00d0c330_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0c450 (community match, verified in this file)
+// @f3 0x00d0c450
 extern char Arg_00d0c450_0[];
 struct Shim_00d0c450 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0c450 Obj_00d0c450;
@@ -7507,7 +7506,7 @@ void FUN_00d0c450()
     Obj_00d0c450.FUN_009b08a0(Arg_00d0c450_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d14b80 (community match, verified in this file)
+// @f3 0x00d14b80
 namespace f3_00d14b80 {
 struct Obj_01103d44 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7521,7 +7520,7 @@ void __cdecl FUN_00d14b80() {
     f3_00d14b80::DAT_01103d44.FUN_009b08a0(&f3_00d14b80::DAT_00e4695c, 0, 0, 0, 0, 0, 0, &f3_00d14b80::DAT_00f9e368, 17, 0, 0, 0);
 }
 
-// @f3 0x00d1b570 (community match, verified in this file)
+// @f3 0x00d1b570
 namespace f3_00d1b570 {
 struct Obj_0110a1c4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7535,7 +7534,7 @@ void __cdecl FUN_00d1b570() {
     f3_00d1b570::DAT_0110a1c4.FUN_009b08a0(&f3_00d1b570::DAT_00e4c984, 0, 0, 0, 0, 0, 0, &f3_00d1b570::DAT_00faeea0, 4, 0, 0, 0);
 }
 
-// @f3 0x00d18480 (community match, verified in this file)
+// @f3 0x00d18480
 namespace f3_00d18480 {
 struct Obj_0110726c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7550,7 +7549,7 @@ void __cdecl FUN_00d18480() {
     f3_00d18480::DAT_0110726c.FUN_009b08a0(&f3_00d18480::DAT_00e453ec, &f3_00d18480::DAT_0110711c, 0, 0, 0, 0, 0, &f3_00d18480::DAT_00fa73c0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d104e0 (community match, verified in this file)
+// @f3 0x00d104e0
 namespace f3_00d104e0 {
 struct Obj_010ffae4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7564,7 +7563,7 @@ void __cdecl FUN_00d104e0() {
     f3_00d104e0::DAT_010ffae4.FUN_009b08a0(&f3_00d104e0::DAT_00e43c2c, &f3_00d104e0::DAT_01100804, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0ce60 (community match, verified in this file)
+// @f3 0x00d0ce60
 extern char Arg_00d0ce60_0[];
 struct Shim_00d0ce60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0ce60 Obj_00d0ce60;
@@ -7573,7 +7572,7 @@ void FUN_00d0ce60()
     Obj_00d0ce60.FUN_009b08a0(Arg_00d0ce60_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0f7e0 (community match, verified in this file)
+// @f3 0x00d0f7e0
 extern char Arg_00d0f7e0_0[];
 struct Shim_00d0f7e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0f7e0 Obj_00d0f7e0;
@@ -7582,7 +7581,7 @@ void FUN_00d0f7e0()
     Obj_00d0f7e0.FUN_009b08a0(Arg_00d0f7e0_0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0ed40 (community match, verified in this file)
+// @f3 0x00d0ed40
 namespace f3_00d0ed40 {
 struct Obj_010fe41c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7597,7 +7596,7 @@ void __cdecl FUN_00d0ed40() {
     f3_00d0ed40::DAT_010fe41c.FUN_009b08a0(&f3_00d0ed40::DAT_00e46978, &f3_00d0ed40::DAT_010fcd3c, 0, 0, 0, 0, 0, &f3_00d0ed40::DAT_00f91958, 25, 0, 0, 0);
 }
 
-// @f3 0x00d1f2b0 (community match, verified in this file)
+// @f3 0x00d1f2b0
 namespace f3_00d1f2b0 {
 struct Obj_0110daf4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7611,7 +7610,7 @@ void __cdecl FUN_00d1f2b0() {
     f3_00d1f2b0::DAT_0110daf4.FUN_009b08a0(&f3_00d1f2b0::DAT_00e45b08, 0, 0, 0, 0, 0, 0, &f3_00d1f2b0::DAT_00fb4c38, 2, 0, 0, 0);
 }
 
-// @f3 0x00d12060 (community match, verified in this file)
+// @f3 0x00d12060
 extern char Arg_00d12060_0[];
 struct Shim_00d12060 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d12060 Obj_00d12060;
@@ -7620,7 +7619,7 @@ void FUN_00d12060()
     Obj_00d12060.FUN_009b08a0(Arg_00d12060_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d18150 (community match, verified in this file)
+// @f3 0x00d18150
 namespace f3_00d18150 {
 struct Obj_01106f9c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -7636,7 +7635,7 @@ void __cdecl FUN_00d18150() {
     f3_00d18150::DAT_01106f9c.FUN_009b08a0(&f3_00d18150::DAT_00e45080, &f3_00d18150::DAT_01106f6c, 0, 0, 0, 0, 0, &f3_00d18150::DAT_00fad478, 10, &f3_00d18150::DAT_00e4ddfc, 0, 0);
 }
 
-// @f3 0x00d1bf50 (community match, verified in this file)
+// @f3 0x00d1bf50
 namespace f3_00d1bf50 {
 struct Obj_0110ab24 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7652,7 +7651,7 @@ void __cdecl FUN_00d1bf50() {
     f3_00d1bf50::DAT_0110ab24.FUN_009b08a0(&f3_00d1bf50::DAT_00e43bb4, &f3_00d1bf50::DAT_0110b994, 0, 0, 0, &f3_00d1bf50::DAT_00e4fb54, 1, &f3_00d1bf50::DAT_00fb0368, 2, 0, 0, 0);
 }
 
-// @f3 0x00d097f0 (community match, verified in this file)
+// @f3 0x00d097f0
 extern char Arg_00d097f0_0[];
 struct Shim_00d097f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d097f0 Obj_00d097f0;
@@ -7661,7 +7660,7 @@ void FUN_00d097f0()
     Obj_00d097f0.FUN_009b08a0(Arg_00d097f0_0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0b590 (community match, verified in this file)
+// @f3 0x00d0b590
 extern char Arg_00d0b590_0[];
 struct Shim_00d0b590 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0b590 Obj_00d0b590;
@@ -7670,7 +7669,7 @@ void FUN_00d0b590()
     Obj_00d0b590.FUN_009b08a0(Arg_00d0b590_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d16ba0 (community match, verified in this file)
+// @f3 0x00d16ba0
 namespace f3_00d16ba0 {
 struct Obj_01105b5c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7685,7 +7684,7 @@ void __cdecl FUN_00d16ba0() {
     f3_00d16ba0::DAT_01105b5c.FUN_009b08a0(&f3_00d16ba0::DAT_00e4447c, &f3_00d16ba0::DAT_01104d1c, 0, 0, 0, 0, 0, &f3_00d16ba0::DAT_00fa4df0, 13, 0, 0, 0);
 }
 
-// @f3 0x00d0c260 (community match, verified in this file)
+// @f3 0x00d0c260
 extern char Arg_00d0c260_0[];
 struct Shim_00d0c260 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0c260 Obj_00d0c260;
@@ -7694,7 +7693,7 @@ void FUN_00d0c260()
     Obj_00d0c260.FUN_009b08a0(Arg_00d0c260_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0cc20 (community match, verified in this file)
+// @f3 0x00d0cc20
 namespace f3_00d0cc20 {
 struct Obj_010fc40c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7708,7 +7707,7 @@ void __cdecl FUN_00d0cc20() {
     f3_00d0cc20::DAT_010fc40c.FUN_009b08a0(&f3_00d0cc20::DAT_00e45414, &f3_00d0cc20::DAT_010fbcbc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d12250 (community match, verified in this file)
+// @f3 0x00d12250
 extern char Arg_00d12250_0[];
 struct Shim_00d12250 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d12250 Obj_00d12250;
@@ -7717,7 +7716,7 @@ void FUN_00d12250()
     Obj_00d12250.FUN_009b08a0(Arg_00d12250_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d12d00 (community match, verified in this file)
+// @f3 0x00d12d00
 extern char Arg_00d12d00_0[];
 struct Shim_00d12d00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d12d00 Obj_00d12d00;
@@ -7726,7 +7725,7 @@ void FUN_00d12d00()
     Obj_00d12d00.FUN_009b08a0(Arg_00d12d00_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d09bb0 (community match, verified in this file)
+// @f3 0x00d09bb0
 namespace f3_00d09bb0 {
 struct Obj_010f979c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7740,7 +7739,7 @@ void __cdecl FUN_00d09bb0() {
     f3_00d09bb0::DAT_010f979c.FUN_009b08a0(&f3_00d09bb0::DAT_00e43648, &f3_00d09bb0::DAT_010f976c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d15650 (community match, verified in this file)
+// @f3 0x00d15650
 extern char Arg_00d15650_0[];
 struct Shim_00d15650 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d15650 Obj_00d15650;
@@ -7749,7 +7748,7 @@ void FUN_00d15650()
     Obj_00d15650.FUN_009b08a0(Arg_00d15650_0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d17170 (community match, verified in this file)
+// @f3 0x00d17170
 extern char Arg_00d17170_0[];
 struct Shim_00d17170 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d17170 Obj_00d17170;
@@ -7758,7 +7757,7 @@ void FUN_00d17170()
     Obj_00d17170.FUN_009b08a0(Arg_00d17170_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1fe30 (community match, verified in this file)
+// @f3 0x00d1fe30
 namespace f3_00d1fe30 {
 struct Obj_0110e634 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7773,7 +7772,7 @@ void __cdecl FUN_00d1fe30() {
     f3_00d1fe30::DAT_0110e634.FUN_009b08a0(&f3_00d1fe30::DAT_00e46258, &f3_00d1fe30::DAT_0110e784, 0, 0, 0, 0, 0, &f3_00d1fe30::DAT_00fb5aa4, 2, 0, 0, 0);
 }
 
-// @f3 0x00d16bd0 (community match, verified in this file)
+// @f3 0x00d16bd0
 namespace f3_00d16bd0 {
 struct Obj_01105b8c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7789,7 +7788,7 @@ void __cdecl FUN_00d16bd0() {
     f3_00d16bd0::DAT_01105b8c.FUN_009b08a0(&f3_00d16bd0::DAT_00e31a08, &f3_00d16bd0::DAT_01104d1c, 0, 0, 0, &f3_00d16bd0::DAT_00e4d658, 1, &f3_00d16bd0::DAT_00fa4f28, 29, 0, 0, 0);
 }
 
-// @f3 0x00d1d560 (community match, verified in this file)
+// @f3 0x00d1d560
 namespace f3_00d1d560 {
 struct Obj_0110bf04 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7804,7 +7803,7 @@ void __cdecl FUN_00d1d560() {
     f3_00d1d560::DAT_0110bf04.FUN_009b08a0(&f3_00d1d560::DAT_00e31bb8, &f3_00d1d560::DAT_0110bd24, 0, 0, 0, 0, 0, &f3_00d1d560::DAT_00fb2700, 7, 0, 0, 0);
 }
 
-// @f3 0x00d13ec0 (community match, verified in this file)
+// @f3 0x00d13ec0
 namespace f3_00d13ec0 {
 struct Obj_01103114 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -7821,7 +7820,7 @@ void __cdecl FUN_00d13ec0() {
     f3_00d13ec0::DAT_01103114.FUN_009b08a0(&f3_00d13ec0::DAT_00e45ffc, &f3_00d13ec0::DAT_011035f4, 0, 0, 0, &f3_00d13ec0::DAT_00e4bbc0, 1, &f3_00d13ec0::DAT_00f9cc58, 17, &f3_00d13ec0::DAT_00e4bbd8, 0, 0);
 }
 
-// @f3 0x00d0f950 (community match, verified in this file)
+// @f3 0x00d0f950
 namespace f3_00d0f950 {
 struct Obj_010fefd4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7835,7 +7834,7 @@ void __cdecl FUN_00d0f950() {
     f3_00d0f950::DAT_010fefd4.FUN_009b08a0(&f3_00d0f950::DAT_00e43520, 0, 0, 0, 0, 0, 0, &f3_00d0f950::DAT_00f961f0, 7, 0, 0, 0);
 }
 
-// @f3 0x00d18f60 (community match, verified in this file)
+// @f3 0x00d18f60
 namespace f3_00d18f60 {
 struct Obj_01107cec {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7850,7 +7849,7 @@ void __cdecl FUN_00d18f60() {
     f3_00d18f60::DAT_01107cec.FUN_009b08a0(&f3_00d18f60::DAT_00e457cc, &f3_00d18f60::DAT_0110792c, 0, 0, 0, 0, 0, &f3_00d18f60::DAT_00fa8040, 5, 0, 0, 0);
 }
 
-// @f3 0x00d15470 (community match, verified in this file)
+// @f3 0x00d15470
 namespace f3_00d15470 {
 struct Obj_011045fc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7866,7 +7865,7 @@ void __cdecl FUN_00d15470() {
     f3_00d15470::DAT_011045fc.FUN_009b08a0(&f3_00d15470::DAT_00e43314, &f3_00d15470::DAT_011060cc, 0, 0, 0, &f3_00d15470::DAT_00e4cafc, 1, &f3_00d15470::DAT_00fa2424, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0f780 (community match, verified in this file)
+// @f3 0x00d0f780
 namespace f3_00d0f780 {
 struct Obj_010fee24 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7880,7 +7879,7 @@ void __cdecl FUN_00d0f780() {
     f3_00d0f780::DAT_010fee24.FUN_009b08a0(&f3_00d0f780::DAT_00e433d0, 0, 0, 0, 0, 0, 0, &f3_00d0f780::DAT_00f95f10, 4, 0, 0, 0);
 }
 
-// @f3 0x00d11010 (community match, verified in this file)
+// @f3 0x00d11010
 namespace f3_00d11010 {
 struct Obj_011004a4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7896,7 +7895,7 @@ void __cdecl FUN_00d11010() {
     f3_00d11010::DAT_011004a4.FUN_009b08a0(&f3_00d11010::DAT_00e44720, &f3_00d11010::DAT_010ff3c4, 0, 0, 0, &f3_00d11010::DAT_00e4ac94, 2, &f3_00d11010::DAT_00fa04e0, 25, 0, 0, 0);
 }
 
-// @f3 0x00d09d30 (community match, verified in this file)
+// @f3 0x00d09d30
 namespace f3_00d09d30 {
 struct Obj_010f98ec {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7910,7 +7909,7 @@ void __cdecl FUN_00d09d30() {
     f3_00d09d30::DAT_010f98ec.FUN_009b08a0(&f3_00d09d30::DAT_00e43724, 0, 0, 0, 0, 0, 0, &f3_00d09d30::DAT_00f89c08, 5, 0, 0, 0);
 }
 
-// @f3 0x00d11d60 (community match, verified in this file)
+// @f3 0x00d11d60
 namespace f3_00d11d60 {
 struct Obj_01101104 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7924,7 +7923,7 @@ void __cdecl FUN_00d11d60() {
     f3_00d11d60::DAT_01101104.FUN_009b08a0(&f3_00d11d60::DAT_00e44d68, 0, 0, 0, 0, 0, 0, &f3_00d11d60::DAT_00f99fd0, 6, 0, 0, 0);
 }
 
-// @f3 0x00d17390 (community match, verified in this file)
+// @f3 0x00d17390
 namespace f3_00d17390 {
 struct Obj_0110627c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7938,7 +7937,7 @@ void __cdecl FUN_00d17390() {
     f3_00d17390::DAT_0110627c.FUN_009b08a0(&f3_00d17390::DAT_00e44ad4, 0, 0, 0, 0, 0, 0, &f3_00d17390::DAT_00fa5cf0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1ed10 (community match, verified in this file)
+// @f3 0x00d1ed10
 namespace f3_00d1ed10 {
 struct Obj_0110d584 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7953,7 +7952,7 @@ void __cdecl FUN_00d1ed10() {
     f3_00d1ed10::DAT_0110d584.FUN_009b08a0(&f3_00d1ed10::DAT_00e457b0, &f3_00d1ed10::DAT_0110d1f4, 0, 0, 0, 0, 0, &f3_00d1ed10::DAT_00fb4588, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1da10 (community match, verified in this file)
+// @f3 0x00d1da10
 namespace f3_00d1da10 {
 struct Obj_0110c384 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -7968,7 +7967,7 @@ void __cdecl FUN_00d1da10() {
     f3_00d1da10::DAT_0110c384.FUN_009b08a0(&f3_00d1da10::DAT_00e44de0, 0, 0, 0, 0, 0, 0, &f3_00d1da10::DAT_00fb2f20, 13, &f3_00d1da10::DAT_00e50598, 0, 0);
 }
 
-// @f3 0x00d0aec0 (community match, verified in this file)
+// @f3 0x00d0aec0
 namespace f3_00d0aec0 {
 struct Obj_010fa8ac {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7984,7 +7983,7 @@ void __cdecl FUN_00d0aec0() {
     f3_00d0aec0::DAT_010fa8ac.FUN_009b08a0(&f3_00d0aec0::DAT_00e44414, &f3_00d0aec0::DAT_010f9a3c, 0, 0, 0, &f3_00d0aec0::DAT_00e47db0, 2, &f3_00d0aec0::DAT_00f93b60, 11, 0, 0, 0);
 }
 
-// @f3 0x00d19240 (community match, verified in this file)
+// @f3 0x00d19240
 namespace f3_00d19240 {
 struct Obj_01107fbc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7998,7 +7997,7 @@ void __cdecl FUN_00d19240() {
     f3_00d19240::DAT_01107fbc.FUN_009b08a0(&f3_00d19240::DAT_00e45988, 0, 0, 0, 0, 0, 0, &f3_00d19240::DAT_00fa83ec, 1, 0, 0, 0);
 }
 
-// @f3 0x00d16380 (community match, verified in this file)
+// @f3 0x00d16380
 namespace f3_00d16380 {
 struct Obj_0110546c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8012,7 +8011,7 @@ void __cdecl FUN_00d16380() {
     f3_00d16380::DAT_0110546c.FUN_009b08a0(&f3_00d16380::DAT_00e43c7c, 0, 0, 0, 0, 0, 0, &f3_00d16380::DAT_00fa40e0, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1efb0 (community match, verified in this file)
+// @f3 0x00d1efb0
 namespace f3_00d1efb0 {
 struct Obj_0110d824 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8027,7 +8026,7 @@ void __cdecl FUN_00d1efb0() {
     f3_00d1efb0::DAT_0110d824.FUN_009b08a0(&f3_00d1efb0::DAT_00e4596c, &f3_00d1efb0::DAT_0110d794, 0, 0, 0, 0, 0, &f3_00d1efb0::DAT_00fb49c0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13f30 (community match, verified in this file)
+// @f3 0x00d13f30
 namespace f3_00d13f30 {
 struct Obj_01103174 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -8041,7 +8040,7 @@ void __cdecl FUN_00d13f30() {
     f3_00d13f30::DAT_01103174.FUN_009b08a0(&f3_00d13f30::DAT_00e46020, &f3_00d13f30::DAT_011031d4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d16260 (community match, verified in this file)
+// @f3 0x00d16260
 namespace f3_00d16260 {
 struct Obj_0110534c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8056,7 +8055,7 @@ void __cdecl FUN_00d16260() {
     f3_00d16260::DAT_0110534c.FUN_009b08a0(&f3_00d16260::DAT_00e43bf0, &f3_00d16260::DAT_011060cc, 0, 0, 0, 0, 0, &f3_00d16260::DAT_00fa3ee8, 7, 0, 0, 0);
 }
 
-// @f3 0x00d14e50 (community match, verified in this file)
+// @f3 0x00d14e50
 namespace f3_00d14e50 {
 struct Obj_01104014 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8070,7 +8069,7 @@ void __cdecl FUN_00d14e50() {
     f3_00d14e50::DAT_01104014.FUN_009b08a0(&f3_00d14e50::DAT_00e46b14, 0, 0, 0, 0, 0, 0, &f3_00d14e50::DAT_00f9eb30, 9, 0, 0, 0);
 }
 
-// @f3 0x00d144e0 (community match, verified in this file)
+// @f3 0x00d144e0
 namespace f3_00d144e0 {
 struct Obj_011036b4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8085,7 +8084,7 @@ void __cdecl FUN_00d144e0() {
     f3_00d144e0::DAT_011036b4.FUN_009b08a0(&f3_00d144e0::DAT_00e4655c, &f3_00d144e0::DAT_011013a4, 0, 0, 0, 0, 0, &f3_00d144e0::DAT_00f9d7e0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0aa60 (community match, verified in this file)
+// @f3 0x00d0aa60
 namespace f3_00d0aa60 {
 struct Obj_010fa51c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -8100,7 +8099,7 @@ void __cdecl FUN_00d0aa60() {
     f3_00d0aa60::DAT_010fa51c.FUN_009b08a0(&f3_00d0aa60::DAT_00e43ff0, 0, 0, 0, 0, 0, 0, &f3_00d0aa60::DAT_00f8b328, 6, &f3_00d0aa60::DAT_00e47bfc, 0, 0);
 }
 
-// @f3 0x00d1dd80 (community match, verified in this file)
+// @f3 0x00d1dd80
 namespace f3_00d1dd80 {
 struct Obj_0110c6e4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8115,7 +8114,7 @@ void __cdecl FUN_00d1dd80() {
     f3_00d1dd80::DAT_0110c6e4.FUN_009b08a0(&f3_00d1dd80::DAT_00e44f44, &f3_00d1dd80::DAT_0110c5c4, 0, 0, 0, 0, 0, &f3_00d1dd80::DAT_00fb3590, 1, 0, 0, 0);
 }
 
-// @f3 0x00d11b50 (community match, verified in this file)
+// @f3 0x00d11b50
 namespace f3_00d11b50 {
 struct Obj_01100ef4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8130,7 +8129,7 @@ void __cdecl FUN_00d11b50() {
     f3_00d11b50::DAT_01100ef4.FUN_009b08a0(&f3_00d11b50::DAT_00e31b70, &f3_00d11b50::DAT_01100b94, 0, 0, 0, 0, 0, &f3_00d11b50::DAT_00f99d30, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1ec60 (community match, verified in this file)
+// @f3 0x00d1ec60
 namespace f3_00d1ec60 {
 struct Obj_0110d4f4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -8146,7 +8145,7 @@ void __cdecl FUN_00d1ec60() {
     f3_00d1ec60::DAT_0110d4f4.FUN_009b08a0(&f3_00d1ec60::DAT_00e45740, &f3_00d1ec60::DAT_0110d1f4, 0, 0, 0, 0, 0, &f3_00d1ec60::DAT_00fb4490, 6, &f3_00d1ec60::DAT_00e50b30, 0, 0);
 }
 
-// @f3 0x00d10660 (community match, verified in this file)
+// @f3 0x00d10660
 namespace f3_00d10660 {
 struct Obj_010ffc64 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8161,7 +8160,7 @@ void __cdecl FUN_00d10660() {
     f3_00d10660::DAT_010ffc64.FUN_009b08a0(&f3_00d10660::DAT_00e43d28, &f3_00d10660::DAT_010ffae4, 0, 0, 0, 0, 0, &f3_00d10660::DAT_00f97c10, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0abf0 (community match, verified in this file)
+// @f3 0x00d0abf0
 namespace f3_00d0abf0 {
 struct Obj_010fa69c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8175,7 +8174,7 @@ void __cdecl FUN_00d0abf0() {
     f3_00d0abf0::DAT_010fa69c.FUN_009b08a0(&f3_00d0abf0::DAT_00e440a8, 0, 0, 0, 0, 0, 0, &f3_00d0abf0::DAT_00f8b570, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1fd70 (community match, verified in this file)
+// @f3 0x00d1fd70
 namespace f3_00d1fd70 {
 struct Obj_0110e574 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -8189,7 +8188,7 @@ void __cdecl FUN_00d1fd70() {
     f3_00d1fd70::DAT_0110e574.FUN_009b08a0(&f3_00d1fd70::DAT_00e46200, &f3_00d1fd70::DAT_0110e514, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d10c50 (community match, verified in this file)
+// @f3 0x00d10c50
 namespace f3_00d10c50 {
 struct Obj_01100144 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8203,7 +8202,7 @@ void __cdecl FUN_00d10c50() {
     f3_00d10c50::DAT_01100144.FUN_009b08a0(&f3_00d10c50::DAT_00e44334, 0, 0, 0, 0, 0, 0, &f3_00d10c50::DAT_00f984f8, 3, 0, 0, 0);
 }
 
-// @f3 0x00d18a20 (community match, verified in this file)
+// @f3 0x00d18a20
 namespace f3_00d18a20 {
 struct Obj_011077dc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8218,7 +8217,7 @@ void __cdecl FUN_00d18a20() {
     f3_00d18a20::DAT_011077dc.FUN_009b08a0(&f3_00d18a20::DAT_00e454f4, &f3_00d18a20::DAT_01106e7c, 0, 0, 0, 0, 0, &f3_00d18a20::DAT_00fa7a70, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0dcd0 (community match, verified in this file)
+// @f3 0x00d0dcd0
 namespace f3_00d0dcd0 {
 struct Obj_010fd45c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8233,7 +8232,7 @@ void __cdecl FUN_00d0dcd0() {
     f3_00d0dcd0::DAT_010fd45c.FUN_009b08a0(&f3_00d0dcd0::DAT_00e45db0, &f3_00d0dcd0::DAT_010fcdfc, 0, 0, 0, 0, 0, &f3_00d0dcd0::DAT_00f8fc20, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1e7a0 (community match, verified in this file)
+// @f3 0x00d1e7a0
 namespace f3_00d1e7a0 {
 struct Obj_0110d044 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8248,7 +8247,7 @@ void __cdecl FUN_00d1e7a0() {
     f3_00d1e7a0::DAT_0110d044.FUN_009b08a0(&f3_00d1e7a0::DAT_00e454cc, &f3_00d1e7a0::DAT_0110cc54, 0, 0, 1, 0, 0, &f3_00d1e7a0::DAT_00fb3fb8, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1a750 (community match, verified in this file)
+// @f3 0x00d1a750
 namespace f3_00d1a750 {
 struct Obj_011093fc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8264,7 +8263,7 @@ void __cdecl FUN_00d1a750() {
     f3_00d1a750::DAT_011093fc.FUN_009b08a0(&f3_00d1a750::DAT_00e46810, &f3_00d1a750::DAT_011060cc, 0, 0, 0, &f3_00d1a750::DAT_00e4ec50, 1, &f3_00d1a750::DAT_00fae2e8, 14, 0, 0, 0);
 }
 
-// @f3 0x00d06ae0 (community match, verified in this file)
+// @f3 0x00d06ae0
 struct Init119 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
 };
@@ -8276,7 +8275,7 @@ void FUN_00d06ae0() {
  DAT_010f6874.FUN_009b08a0(&DAT_00e453b4,&DAT_010f6934,0,0,0,0,0,&DAT_00f81628,2,0,0,0);
 }
 
-// @f3 0x00d06b10 (community match, verified in this file)
+// @f3 0x00d06b10
 extern Init119 DAT_010f68a4;
 extern char DAT_010f5434[];
 extern const char DAT_00e453c8;
@@ -8290,7 +8289,7 @@ void FUN_00d06b10() {
 }
 }   // namespace f3m_00d06b10
 
-// @f3 0x00d06b40 (community match, verified in this file)
+// @f3 0x00d06b40
 extern Init119 DAT_010f68d4;
 extern char DAT_010f6844;
 extern const char DAT_00e453ec;
@@ -8304,7 +8303,7 @@ void FUN_00d06b40() {
 }
 }   // namespace f3m_00d06b40
 
-// @f3 0x00d06b70 (community match, verified in this file)
+// @f3 0x00d06b70
 extern Init119 DAT_010f6904;
 extern char DAT_010f61e4;
 extern const char DAT_00e45400;
@@ -8317,7 +8316,7 @@ void FUN_00d06b70() {
 }
 }   // namespace f3m_00d06b70
 
-// @f3 0x00d06ba0 (community match, verified in this file)
+// @f3 0x00d06ba0
 namespace f3m_00d06ba0 {
 struct Init119 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8330,7 +8329,7 @@ void FUN_00d06ba0() {
 }
 }   // namespace f3m_00d06ba0
 
-// @f3 0x00d06db0 (community match, verified in this file)
+// @f3 0x00d06db0
 struct InitBC1 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
 };
@@ -8342,7 +8341,7 @@ void FUN_00d06db0() {
  DAT_010f6b44.FUN_009b08a0(&DAT_00e45520,&DAT_010f61e4,0,0,0,0,0,&DAT_00f819d0,3,0,0,0);
 }
 
-// @f3 0x00d06cc0 (community match, verified in this file)
+// @f3 0x00d06cc0
 namespace bb1 {
 struct Init {
  void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8356,7 +8355,7 @@ void FUN_00d06cc0() {
 }
 }
 
-// @f3 0x00d06bd0 (community match, verified in this file)
+// @f3 0x00d06bd0
 namespace f3m_00d06bd0 {
 struct InitBA1 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8370,7 +8369,7 @@ void FUN_00d06bd0() {
 }
 }   // namespace f3m_00d06bd0
 
-// @f3 0x00d06de0 (community match, verified in this file)
+// @f3 0x00d06de0
 struct InitBC2 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
 };
@@ -8380,7 +8379,7 @@ void FUN_00d06de0() {
  DAT_010f6b74.FUN_009b08a0(&DAT_00e45534,0,0,0,1,0,0,0,0,0,0,0);
 }
 
-// @f3 0x00d06cf0 (community match, verified in this file)
+// @f3 0x00d06cf0
 namespace bb2 {
 struct Init {
  void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8394,7 +8393,7 @@ void FUN_00d06cf0() {
 }
 }
 
-// @f3 0x00d06c00 (community match, verified in this file)
+// @f3 0x00d06c00
 namespace f3m_00d06c00 {
 struct InitBA2 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8408,7 +8407,7 @@ void FUN_00d06c00() {
 }
 }   // namespace f3m_00d06c00
 
-// @f3 0x00d06e10 (community match, verified in this file)
+// @f3 0x00d06e10
 struct InitBC3 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
 };
@@ -8419,7 +8418,7 @@ void FUN_00d06e10() {
  DAT_010f6ba4.FUN_009b08a0(&DAT_00e45550,0,0,0,0,0,0,&DAT_00f81a18,4,0,0,0);
 }
 
-// @f3 0x00d06d20 (community match, verified in this file)
+// @f3 0x00d06d20
 namespace bb3 {
 struct Init {
  void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8432,7 +8431,7 @@ void FUN_00d06d20() {
 }
 }
 
-// @f3 0x00d06c30 (community match, verified in this file)
+// @f3 0x00d06c30
 struct InitBA3 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
 };
@@ -8444,7 +8443,7 @@ void FUN_00d06c30() {
  DAT_010f69c4.FUN_009b08a0(&DAT_00e45454,&DAT_010f6994,0,0,0,0,0,&DAT_00f81808,2,0,0,0);
 }
 
-// @f3 0x00d06d50 (community match, verified in this file)
+// @f3 0x00d06d50
 namespace bb4 {
 struct Init {
  void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8458,7 +8457,7 @@ void FUN_00d06d50() {
 }
 }
 
-// @f3 0x00d06e40 (community match, verified in this file)
+// @f3 0x00d06e40
 struct InitBC4 {
  void FUN_009b08a0(const void*,void*,int,int,int,const void*,int,const void*,int,int,int,int);
 };
@@ -8469,7 +8468,7 @@ void FUN_00d06e40() {
  DAT_010f6bd4.FUN_009b08a0(&DAT_00e45568,0,0,0,0,&DAT_00e41c40,3,0,0,0,0,0);
 }
 
-// @f3 0x00d06c60 (community match, verified in this file)
+// @f3 0x00d06c60
 struct InitBA4 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
 };
@@ -8481,7 +8480,7 @@ void FUN_00d06c60() {
  DAT_010f69f4.FUN_009b08a0(&DAT_00e45478,&DAT_010f64e4,0,0,0,0,0,&DAT_00f81838,3,0,0,0);
 }
 
-// @f3 0x00d06e80 (community match, verified in this file)
+// @f3 0x00d06e80
 struct InitBC5 {
  void FUN_009b08a0(const void*,void*,int,int,int,const void*,int,const void*,int,int,int,int);
 };
@@ -8493,7 +8492,7 @@ void FUN_00d06e80() {
  DAT_010f6c04.FUN_009b08a0(&DAT_00e4557c,0,0,0,0,&DAT_00e41d88,2,&DAT_00f87d38,1,0,0,0);
 }
 
-// @f3 0x00d06d80 (community match, verified in this file)
+// @f3 0x00d06d80
 namespace bb5 {
 struct Init {
  void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8506,7 +8505,7 @@ void FUN_00d06d80() {
 }
 }
 
-// @f3 0x00d06c90 (community match, verified in this file)
+// @f3 0x00d06c90
 struct InitBA5 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
 };
@@ -8517,7 +8516,7 @@ void FUN_00d06c90() {
  DAT_010f6a24.FUN_009b08a0(&DAT_00e4549c,&DAT_010f6274,0,0,0,0,0,&DAT_00f81880,3,0,0,0);
 }
 
-// @f3 0x00d07090 (community match, verified in this file)
+// @f3 0x00d07090
 namespace Oa2 {
 struct Init {void FUN_009b08a0(const void*, const void*, int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f6e14;
@@ -8529,7 +8528,7 @@ void FUN_00d07090() {
 }
 }
 
-// @f3 0x00d07150 (community match, verified in this file)
+// @f3 0x00d07150
 namespace Qa1 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int);};
 extern Init DAT_010f6ed4;
@@ -8539,7 +8538,7 @@ void FUN_00d07150() {
 }
 }
 
-// @f3 0x00d07500 (community match, verified in this file)
+// @f3 0x00d07500
 namespace QB1 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7264;
@@ -8551,7 +8550,7 @@ void FUN_00d07500() {
 }
 }
 
-// @f3 0x00d07180 (community match, verified in this file)
+// @f3 0x00d07180
 namespace Qa2 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int);};
 extern Init DAT_010f6f04;
@@ -8561,7 +8560,7 @@ void FUN_00d07180() {
 }
 }
 
-// @f3 0x00d07920 (community match, verified in this file)
+// @f3 0x00d07920
 namespace qc1 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f7654;
@@ -8570,7 +8569,7 @@ extern const char DAT_00f82738;
 void FUN_00d07920() { DAT_010f7654.FUN_009b08a0(&DAT_00e45bc4,0,0,0,0,0,0,&DAT_00f82738,2,0,0,0); }
 }
 
-// @f3 0x00d071c0 (community match, verified in this file)
+// @f3 0x00d071c0
 namespace Qa3 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int);};
 extern Init DAT_010f6f34;
@@ -8580,7 +8579,7 @@ void FUN_00d071c0() {
 }
 }
 
-// @f3 0x00d07950 (community match, verified in this file)
+// @f3 0x00d07950
 namespace qc2 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f7684;
@@ -8590,7 +8589,7 @@ extern const char DAT_010f7324;
 void FUN_00d07950() { DAT_010f7684.FUN_009b08a0(&DAT_00e45be8,&DAT_010f7324,0,0,0,0,0,&DAT_00f82768,1,0,0,0); }
 }
 
-// @f3 0x00d07540 (community match, verified in this file)
+// @f3 0x00d07540
 namespace QB2 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7294;
@@ -8602,7 +8601,7 @@ void FUN_00d07540() {
 }
 }
 
-// @f3 0x00d07200 (community match, verified in this file)
+// @f3 0x00d07200
 namespace Qa4 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f6f64;
@@ -8612,7 +8611,7 @@ void FUN_00d07200() {
 }
 }
 
-// @f3 0x00d07980 (community match, verified in this file)
+// @f3 0x00d07980
 namespace qc3 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f76b4;
@@ -8622,7 +8621,7 @@ extern const char DAT_00e42100;
 void FUN_00d07980() { DAT_010f76b4.FUN_009b08a0(&DAT_00e45c08,0,0,0,0,&DAT_00e42100,1,&DAT_00f82788,7,0,0,0); }
 }
 
-// @f3 0x00d07570 (community match, verified in this file)
+// @f3 0x00d07570
 namespace QB3 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f72c4;
@@ -8633,7 +8632,7 @@ void FUN_00d07570() {
 }
 }
 
-// @f3 0x00d07230 (community match, verified in this file)
+// @f3 0x00d07230
 namespace Qa5 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f6f94;
@@ -8643,7 +8642,7 @@ void FUN_00d07230() {
 }
 }
 
-// @f3 0x00d079b0 (community match, verified in this file)
+// @f3 0x00d079b0
 namespace qc4 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f76e4;
@@ -8653,7 +8652,7 @@ extern const char DAT_010f7324;
 void FUN_00d079b0() { DAT_010f76e4.FUN_009b08a0(&DAT_00e45c24,&DAT_010f7324,0,0,0,0,0,&DAT_00f82830,3,0,0,0); }
 }
 
-// @f3 0x00d079e0 (community match, verified in this file)
+// @f3 0x00d079e0
 namespace qc5 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f7714;
@@ -8662,7 +8661,7 @@ extern const char DAT_00f82878;
 void FUN_00d079e0() { DAT_010f7714.FUN_009b08a0(&DAT_00e45c3c,0,0,0,0,0,0,&DAT_00f82878,2,0,0,0); }
 }
 
-// @f3 0x00d075d0 (community match, verified in this file)
+// @f3 0x00d075d0
 namespace QB4 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7324;
@@ -8672,7 +8671,7 @@ void FUN_00d075d0() {
 }
 }
 
-// @f3 0x00d07610 (community match, verified in this file)
+// @f3 0x00d07610
 namespace QB5 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7354;
@@ -8682,7 +8681,7 @@ void FUN_00d07610() {
 }
 }
 
-// @f3 0x00d07260 (community match, verified in this file)
+// @f3 0x00d07260
 namespace Ra1 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f6fc4;
@@ -8692,7 +8691,7 @@ void FUN_00d07260() {
 }
 }
 
-// @f3 0x00d07640 (community match, verified in this file)
+// @f3 0x00d07640
 namespace RB1 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7384;
@@ -8701,7 +8700,7 @@ extern const char DAT_00f82390[];
 void FUN_00d07640() { DAT_010f7384.FUN_009b08a0(DAT_00e459ec,0,0,0,0,0,0,DAT_00f82390,2,0,0,0); }
 }
 
-// @f3 0x00d07670 (community match, verified in this file)
+// @f3 0x00d07670
 namespace RB2 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f73b4;
@@ -8711,7 +8710,7 @@ extern const char DAT_00f823c0[];
 void FUN_00d07670() { DAT_010f73b4.FUN_009b08a0(DAT_00e45a10,DAT_010f7324,0,0,0,0,0,DAT_00f823c0,1,0,0,0); }
 }
 
-// @f3 0x00d07290 (community match, verified in this file)
+// @f3 0x00d07290
 namespace Ra2 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f6ff4;
@@ -8721,7 +8720,7 @@ void FUN_00d07290() {
 }
 }
 
-// @f3 0x00d076a0 (community match, verified in this file)
+// @f3 0x00d076a0
 namespace RB3 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f73e4;
@@ -8731,7 +8730,7 @@ extern const char DAT_00f823e0[];
 void FUN_00d076a0() { DAT_010f73e4.FUN_009b08a0(DAT_00e45a30,0,0,0,0,DAT_00e41fe8,1,DAT_00f823e0,3,0,0,0); }
 }
 
-// @f3 0x00d07700 (community match, verified in this file)
+// @f3 0x00d07700
 namespace RB4 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7444;
@@ -8741,7 +8740,7 @@ extern const char DAT_00f82440[];
 void FUN_00d07700() { DAT_010f7444.FUN_009b08a0(DAT_00e45a64,0,0,0,0,DAT_00e42014,1,DAT_00f82440,6,0,0,0); }
 }
 
-// @f3 0x00d07a10 (community match, verified in this file)
+// @f3 0x00d07a10
 namespace rc1 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f7744;
@@ -8751,7 +8750,7 @@ extern const char DAT_010f7324;
 void FUN_00d07a10() { DAT_010f7744.FUN_009b08a0(&DAT_00e45c60,&DAT_010f7324,0,0,0,0,0,&DAT_00f828a8,1,0,0,0); }
 }
 
-// @f3 0x00d07730 (community match, verified in this file)
+// @f3 0x00d07730
 namespace RB5 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7474;
@@ -8761,7 +8760,7 @@ extern const char DAT_00f824d0[];
 void FUN_00d07730() { DAT_010f7474.FUN_009b08a0(DAT_00e45a88,DAT_010f7324,0,0,0,0,0,DAT_00f824d0,1,0,0,0); }
 }
 
-// @f3 0x00d07760 (community match, verified in this file)
+// @f3 0x00d07760
 namespace RB6 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f74a4;
@@ -8771,7 +8770,7 @@ extern const char DAT_00f824e8[];
 void FUN_00d07760() { DAT_010f74a4.FUN_009b08a0(DAT_00e45aa8,DAT_010f74d4,0,0,0,0,0,DAT_00f824e8,5,0,0,0); }
 }
 
-// @f3 0x00d07790 (community match, verified in this file)
+// @f3 0x00d07790
 namespace RB7 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f74d4;
@@ -8780,7 +8779,7 @@ extern const char DAT_010f5434[];
 void FUN_00d07790() { DAT_010f74d4.FUN_009b08a0(DAT_00e45ac4,DAT_010f5434,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d072c0 (community match, verified in this file)
+// @f3 0x00d072c0
 namespace Ra3 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f7024;
@@ -8790,7 +8789,7 @@ void FUN_00d072c0() {
 }
 }
 
-// @f3 0x00d07a40 (community match, verified in this file)
+// @f3 0x00d07a40
 namespace rc2 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f7774;
@@ -8800,7 +8799,7 @@ extern const char DAT_010f7324;
 void FUN_00d07a40() { DAT_010f7774.FUN_009b08a0(&DAT_00e45c7c,&DAT_010f7324,0,0,0,0,0,&DAT_00f828c0,8,0,0,0); }
 }
 
-// @f3 0x00d072f0 (community match, verified in this file)
+// @f3 0x00d072f0
 namespace Ra4 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f7054;
@@ -8810,7 +8809,7 @@ void FUN_00d072f0() {
 }
 }
 
-// @f3 0x00d07a70 (community match, verified in this file)
+// @f3 0x00d07a70
 namespace rc3 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f77a4;
@@ -8819,7 +8818,7 @@ extern const char DAT_010f7324;
 void FUN_00d07a70() { DAT_010f77a4.FUN_009b08a0(&DAT_00e45c98,&DAT_010f7324,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d07320 (community match, verified in this file)
+// @f3 0x00d07320
 namespace Ra5 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f7084;
@@ -8829,7 +8828,7 @@ void FUN_00d07320() {
 }
 }
 
-// @f3 0x00d07b00 (community match, verified in this file)
+// @f3 0x00d07b00
 namespace rc4 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f7834;
@@ -8838,7 +8837,7 @@ extern const char DAT_00f829c8;
 void FUN_00d07b00() { DAT_010f7834.FUN_009b08a0(&DAT_00e45cf0,0,0,0,0,0,0,&DAT_00f829c8,2,0,0,0); }
 }
 
-// @f3 0x00d07350 (community match, verified in this file)
+// @f3 0x00d07350
 namespace Ra6 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f70b4;
@@ -8848,7 +8847,7 @@ void FUN_00d07350() {
 }
 }
 
-// @f3 0x00d07380 (community match, verified in this file)
+// @f3 0x00d07380
 namespace Ra7 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f70e4;
@@ -8858,7 +8857,7 @@ void FUN_00d07380() {
 }
 }
 
-// @f3 0x00d07ad0 (community match, verified in this file)
+// @f3 0x00d07ad0
 namespace rc5 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f7804;
@@ -8868,7 +8867,7 @@ extern const char DAT_010f71d4;
 void FUN_00d07ad0() { DAT_010f7804.FUN_009b08a0(&DAT_00e45ccc,&DAT_010f71d4,0,0,0,0,0,&DAT_00f829b0,1,0,0,0); }
 }
 
-// @f3 0x00d07b30 (community match, verified in this file)
+// @f3 0x00d07b30
 namespace rc6 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f7864;
@@ -8878,7 +8877,7 @@ extern const char DAT_010f77a4;
 void FUN_00d07b30() { DAT_010f7864.FUN_009b08a0(&DAT_00e45d18,&DAT_010f77a4,0,0,0,0,0,&DAT_00f829f8,6,0,0,0); }
 }
 
-// @f3 0x00d077d0 (community match, verified in this file)
+// @f3 0x00d077d0
 namespace SB1 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f7504;
@@ -8889,7 +8888,7 @@ extern const char DAT_010f7324[];
 void FUN_00d077d0() { DAT_010f7504.FUN_009b08a0(DAT_00e45ae8,DAT_010f7324,0,0,0,DAT_00e42050,1,DAT_00f87f30,5,0,0,0); }
 }
 
-// @f3 0x00d07800 (community match, verified in this file)
+// @f3 0x00d07800
 namespace SB2 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f7534;
@@ -8898,7 +8897,7 @@ extern const char DAT_00f82564[];
 void FUN_00d07800() { DAT_010f7534.FUN_009b08a0(DAT_00e45b08,0,0,0,0,0,0,DAT_00f82564,2,0,0,0); }
 }
 
-// @f3 0x00d07830 (community match, verified in this file)
+// @f3 0x00d07830
 namespace SB3 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f7564;
@@ -8908,7 +8907,7 @@ extern const char DAT_010f7324[];
 void FUN_00d07830() { DAT_010f7564.FUN_009b08a0(DAT_00e45b2c,DAT_010f7324,0,0,0,0,0,DAT_00f82594,1,0,0,0); }
 }
 
-// @f3 0x00d07860 (community match, verified in this file)
+// @f3 0x00d07860
 namespace SB4 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f7594;
@@ -8918,7 +8917,7 @@ extern const char DAT_00f825b0[];
 void FUN_00d07860() { DAT_010f7594.FUN_009b08a0(DAT_00e45b4c,0,0,0,0,DAT_00e42074,1,DAT_00f825b0,7,0,0,0); }
 }
 
-// @f3 0x00d07890 (community match, verified in this file)
+// @f3 0x00d07890
 namespace SB5 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f75c4;
@@ -8928,7 +8927,7 @@ extern const char DAT_010f7324[];
 void FUN_00d07890() { DAT_010f75c4.FUN_009b08a0(DAT_00e45b6c,DAT_010f7324,0,0,0,0,0,DAT_00f82658,1,0,0,0); }
 }
 
-// @f3 0x00d078c0 (community match, verified in this file)
+// @f3 0x00d078c0
 namespace SB6 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f75f4;
@@ -8938,7 +8937,7 @@ extern const char DAT_00f82678[];
 void FUN_00d078c0() { DAT_010f75f4.FUN_009b08a0(DAT_00e45b88,0,0,0,0,DAT_00e420cc,1,DAT_00f82678,7,0,0,0); }
 }
 
-// @f3 0x00d078f0 (community match, verified in this file)
+// @f3 0x00d078f0
 namespace SB7 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f7624;
@@ -8949,7 +8948,7 @@ extern const char DAT_010f7324[];
 void FUN_00d078f0() { DAT_010f7624.FUN_009b08a0(DAT_00e45ba8,DAT_010f7324,0,0,0,DAT_00e420a0,1,DAT_00f82720,1,0,0,0); }
 }
 
-// @f3 0x00d073b0 (community match, verified in this file)
+// @f3 0x00d073b0
 namespace Sa1 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010f7114;
@@ -8959,7 +8958,7 @@ void FUN_00d073b0() {
 }
 }
 
-// @f3 0x00d08410 (community match, verified in this file)
+// @f3 0x00d08410
 namespace SB8 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8104;
@@ -8969,7 +8968,7 @@ extern const char DAT_010f80a4[];
 void FUN_00d08410() { DAT_010f8104.FUN_009b08a0(DAT_00e4629c,DAT_010f80a4,0,0,0,0,0,DAT_00f83430,1,0,0,0); }
 }
 
-// @f3 0x00d08440 (community match, verified in this file)
+// @f3 0x00d08440
 namespace SB9 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8134;
@@ -8980,7 +8979,7 @@ extern const char DAT_010f5434[];
 void FUN_00d08440() { DAT_010f8134.FUN_009b08a0(DAT_00e462b4,DAT_010f5434,0,0,0,0,0,DAT_00f83448,7,DAT_00e4234c,0,0); }
 }
 
-// @f3 0x00d073e0 (community match, verified in this file)
+// @f3 0x00d073e0
 namespace Sa2 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7144;
@@ -8990,7 +8989,7 @@ void FUN_00d073e0() {
 }
 }
 
-// @f3 0x00d084d0 (community match, verified in this file)
+// @f3 0x00d084d0
 namespace SB10 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8194;
@@ -9002,7 +9001,7 @@ extern const char DAT_010f5434[];
 void FUN_00d084d0() { DAT_010f8194.FUN_009b08a0(DAT_00e464c4,DAT_010f5434,0,0,0,DAT_00e42550,4,DAT_00f88140,42,DAT_00e425a0,0,0); }
 }
 
-// @f3 0x00d07440 (community match, verified in this file)
+// @f3 0x00d07440
 namespace Sa3 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f71a4;
@@ -9012,7 +9011,7 @@ void FUN_00d07440() {
 }
 }
 
-// @f3 0x00d08510 (community match, verified in this file)
+// @f3 0x00d08510
 namespace SB11 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f81c4;
@@ -9023,7 +9022,7 @@ extern const char DAT_010f5434[];
 void FUN_00d08510() { DAT_010f81c4.FUN_009b08a0(DAT_00e464d4,DAT_010f5434,0,0,0,DAT_00e42700,1,DAT_00f83b88,6,0,0,0); }
 }
 
-// @f3 0x00d08b20 (community match, verified in this file)
+// @f3 0x00d08b20
 namespace sc1 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8794;
@@ -9032,7 +9031,7 @@ extern const char DAT_00f84480;
 void FUN_00d08b20() { DAT_010f8794.FUN_009b08a0(&DAT_00e46868,0,0,0,0,0,0,&DAT_00f84480,2,0,0,0); }
 }
 
-// @f3 0x00d07470 (community match, verified in this file)
+// @f3 0x00d07470
 namespace Sa4 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f71d4;
@@ -9042,7 +9041,7 @@ void FUN_00d07470() {
 }
 }
 
-// @f3 0x00d08540 (community match, verified in this file)
+// @f3 0x00d08540
 namespace SB12 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f81f4;
@@ -9052,7 +9051,7 @@ extern const char DAT_010f5434[];
 void FUN_00d08540() { DAT_010f81f4.FUN_009b08a0(DAT_00e464e4,DAT_010f5434,0,0,0,0,0,DAT_00f83c18,1,0,0,0); }
 }
 
-// @f3 0x00d08b50 (community match, verified in this file)
+// @f3 0x00d08b50
 namespace sc2 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f87c4;
@@ -9062,7 +9061,7 @@ extern const char DAT_00f844b0;
 void FUN_00d08b50() { DAT_010f87c4.FUN_009b08a0(&DAT_00e46880,&DAT_010f5434,0,0,0,0,0,&DAT_00f844b0,2,0,0,0); }
 }
 
-// @f3 0x00d085c0 (community match, verified in this file)
+// @f3 0x00d085c0
 namespace SB13 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8254;
@@ -9071,7 +9070,7 @@ extern const char DAT_00f83c38[];
 void FUN_00d085c0() { DAT_010f8254.FUN_009b08a0(DAT_00e46548,0,0,0,0,0,0,DAT_00f83c38,5,0,0,0); }
 }
 
-// @f3 0x00d08b80 (community match, verified in this file)
+// @f3 0x00d08b80
 namespace sc3 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f87f4;
@@ -9081,7 +9080,7 @@ extern const char DAT_00f844e0;
 void FUN_00d08b80() { DAT_010f87f4.FUN_009b08a0(&DAT_00e46890,&DAT_010f5434,0,0,0,0,0,&DAT_00f844e0,1,0,0,0); }
 }
 
-// @f3 0x00d085f0 (community match, verified in this file)
+// @f3 0x00d085f0
 namespace SB14 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8284;
@@ -9091,7 +9090,7 @@ extern const char DAT_010f5fd4[];
 void FUN_00d085f0() { DAT_010f8284.FUN_009b08a0(DAT_00e4655c,DAT_010f5fd4,0,0,0,0,0,DAT_00f83cb0,1,0,0,0); }
 }
 
-// @f3 0x00d08be0 (community match, verified in this file)
+// @f3 0x00d08be0
 namespace sc4 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8854;
@@ -9100,7 +9099,7 @@ extern const char DAT_00f84510;
 void FUN_00d08be0() { DAT_010f8854.FUN_009b08a0(&DAT_00e468cc,0,0,0,0,0,0,&DAT_00f84510,2,0,0,0); }
 }
 
-// @f3 0x00d08620 (community match, verified in this file)
+// @f3 0x00d08620
 namespace SB15 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f82b4;
@@ -9109,7 +9108,7 @@ extern const char DAT_00f83cc8[];
 void FUN_00d08620() { DAT_010f82b4.FUN_009b08a0(DAT_00e46570,0,0,0,0,0,0,DAT_00f83cc8,1,0,0,0); }
 }
 
-// @f3 0x00d08650 (community match, verified in this file)
+// @f3 0x00d08650
 namespace SB16 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f82e4;
@@ -9119,7 +9118,7 @@ extern const char DAT_010f5434[];
 void FUN_00d08650() { DAT_010f82e4.FUN_009b08a0(DAT_00e46584,DAT_010f5434,0,0,0,0,0,DAT_00f83ce0,3,0,0,0); }
 }
 
-// @f3 0x00d074a0 (community match, verified in this file)
+// @f3 0x00d074a0
 namespace Sa5 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7204;
@@ -9129,7 +9128,7 @@ void FUN_00d074a0() {
 }
 }
 
-// @f3 0x00d08680 (community match, verified in this file)
+// @f3 0x00d08680
 namespace SB17 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8314;
@@ -9138,7 +9137,7 @@ extern const char DAT_00f83d28[];
 void FUN_00d08680() { DAT_010f8314.FUN_009b08a0(DAT_00e465a0,0,0,0,0,0,0,DAT_00f83d28,2,0,0,0); }
 }
 
-// @f3 0x00d08c10 (community match, verified in this file)
+// @f3 0x00d08c10
 namespace sc5 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8884;
@@ -9148,7 +9147,7 @@ extern const char DAT_00f84540;
 void FUN_00d08c10() { DAT_010f8884.FUN_009b08a0(&DAT_00e46904,&DAT_010f5434,0,0,0,0,0,&DAT_00f84540,1,0,0,0); }
 }
 
-// @f3 0x00d074d0 (community match, verified in this file)
+// @f3 0x00d074d0
 namespace Sa6 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7234;
@@ -9158,7 +9157,7 @@ void FUN_00d074d0() {
 }
 }
 
-// @f3 0x00d08c40 (community match, verified in this file)
+// @f3 0x00d08c40
 namespace sc6 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f88b4;
@@ -9167,7 +9166,7 @@ extern const char DAT_00f84558;
 void FUN_00d08c40() { DAT_010f88b4.FUN_009b08a0(&DAT_00e46928,0,0,0,0,0,0,&DAT_00f84558,10,0,0,0); }
 }
 
-// @f3 0x00d07d10 (community match, verified in this file)
+// @f3 0x00d07d10
 namespace Sa7 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7a44;
@@ -9177,7 +9176,7 @@ void FUN_00d07d10() {
 }
 }
 
-// @f3 0x00d08c70 (community match, verified in this file)
+// @f3 0x00d08c70
 namespace sc7 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010f88e4;
@@ -9188,7 +9187,7 @@ extern const char DAT_00e42870;
 void FUN_00d08c70() { DAT_010f88e4.FUN_009b08a0(&DAT_00e4694c,&DAT_010f5434,0,0,0,0,0,&DAT_00f84648,19,&DAT_00e42870,0,0); }
 }
 
-// @f3 0x00d07d40 (community match, verified in this file)
+// @f3 0x00d07d40
 namespace Sa8 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7a74;
@@ -9198,7 +9197,7 @@ void FUN_00d07d40() {
 }
 }
 
-// @f3 0x00d08ca0 (community match, verified in this file)
+// @f3 0x00d08ca0
 namespace sc8 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8914;
@@ -9207,7 +9206,7 @@ extern const char DAT_00f84810;
 void FUN_00d08ca0() { DAT_010f8914.FUN_009b08a0(&DAT_00e4695c,0,0,0,0,0,0,&DAT_00f84810,17,0,0,0); }
 }
 
-// @f3 0x00d07d70 (community match, verified in this file)
+// @f3 0x00d07d70
 namespace Sa9 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7aa4;
@@ -9217,7 +9216,7 @@ void FUN_00d07d70() {
 }
 }
 
-// @f3 0x00d08cd0 (community match, verified in this file)
+// @f3 0x00d08cd0
 namespace sc9 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8944;
@@ -9227,7 +9226,7 @@ extern const char DAT_00f849a8;
 void FUN_00d08cd0() { DAT_010f8944.FUN_009b08a0(&DAT_00e46978,&DAT_010f7264,0,0,0,0,0,&DAT_00f849a8,25,0,0,0); }
 }
 
-// @f3 0x00d07db0 (community match, verified in this file)
+// @f3 0x00d07db0
 namespace Sa10 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7ad4;
@@ -9237,7 +9236,7 @@ void FUN_00d07db0() {
 }
 }
 
-// @f3 0x00d08d00 (community match, verified in this file)
+// @f3 0x00d08d00
 namespace sc10 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8974;
@@ -9246,7 +9245,7 @@ extern const char DAT_010f5434;
 void FUN_00d08d00() { DAT_010f8974.FUN_009b08a0(&DAT_00e4698c,&DAT_010f5434,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d07de0 (community match, verified in this file)
+// @f3 0x00d07de0
 namespace Sa11 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7b04;
@@ -9256,7 +9255,7 @@ void FUN_00d07de0() {
 }
 }
 
-// @f3 0x00d08d30 (community match, verified in this file)
+// @f3 0x00d08d30
 namespace sc11 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f89a4;
@@ -9266,7 +9265,7 @@ extern const char DAT_00f84c00;
 void FUN_00d08d30() { DAT_010f89a4.FUN_009b08a0(&DAT_00e469a4,&DAT_010f8974,0,0,0,0,0,&DAT_00f84c00,5,0,0,0); }
 }
 
-// @f3 0x00d07e20 (community match, verified in this file)
+// @f3 0x00d07e20
 namespace Sa12 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7b34;
@@ -9276,7 +9275,7 @@ void FUN_00d07e20() {
 }
 }
 
-// @f3 0x00d08d60 (community match, verified in this file)
+// @f3 0x00d08d60
 namespace sc12 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f89d4;
@@ -9285,7 +9284,7 @@ extern const char DAT_010f5434;
 void FUN_00d08d60() { DAT_010f89d4.FUN_009b08a0(&DAT_00e469c4,&DAT_010f5434,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d07e50 (community match, verified in this file)
+// @f3 0x00d07e50
 namespace Sa13 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7b64;
@@ -9295,7 +9294,7 @@ void FUN_00d07e50() {
 }
 }
 
-// @f3 0x00d08d90 (community match, verified in this file)
+// @f3 0x00d08d90
 namespace sc13 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8a04;
@@ -9304,7 +9303,7 @@ extern const char DAT_00f84c78;
 void FUN_00d08d90() { DAT_010f8a04.FUN_009b08a0(&DAT_00e469d4,0,0,0,0,0,0,&DAT_00f84c78,3,0,0,0); }
 }
 
-// @f3 0x00d07e80 (community match, verified in this file)
+// @f3 0x00d07e80
 namespace Sa14 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7b94;
@@ -9314,7 +9313,7 @@ void FUN_00d07e80() {
 }
 }
 
-// @f3 0x00d08dc0 (community match, verified in this file)
+// @f3 0x00d08dc0
 namespace sc14 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8a34;
@@ -9324,7 +9323,7 @@ extern const char DAT_00f84cc0;
 void FUN_00d08dc0() { DAT_010f8a34.FUN_009b08a0(&DAT_00e46a04,&DAT_010f89d4,0,0,0,0,0,&DAT_00f84cc0,2,0,0,0); }
 }
 
-// @f3 0x00d07eb0 (community match, verified in this file)
+// @f3 0x00d07eb0
 namespace Sa15 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7bc4;
@@ -9334,7 +9333,7 @@ void FUN_00d07eb0() {
 }
 }
 
-// @f3 0x00d08e20 (community match, verified in this file)
+// @f3 0x00d08e20
 namespace sc15 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8a94;
@@ -9343,7 +9342,7 @@ extern const char DAT_010f5434;
 void FUN_00d08e20() { DAT_010f8a94.FUN_009b08a0(&DAT_00e46a38,&DAT_010f5434,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d07ee0 (community match, verified in this file)
+// @f3 0x00d07ee0
 namespace Sa16 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7bf4;
@@ -9353,7 +9352,7 @@ void FUN_00d07ee0() {
 }
 }
 
-// @f3 0x00d08e50 (community match, verified in this file)
+// @f3 0x00d08e50
 namespace sc16 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8ac4;
@@ -9363,7 +9362,7 @@ extern const char DAT_00f84cf0;
 void FUN_00d08e50() { DAT_010f8ac4.FUN_009b08a0(&DAT_00e46a50,&DAT_010f8a64,0,0,0,0,0,&DAT_00f84cf0,4,0,0,0); }
 }
 
-// @f3 0x00d07f10 (community match, verified in this file)
+// @f3 0x00d07f10
 namespace Sa17 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7c24;
@@ -9373,7 +9372,7 @@ void FUN_00d07f10() {
 }
 }
 
-// @f3 0x00d07fd0 (community match, verified in this file)
+// @f3 0x00d07fd0
 // FUN_00d07fd0 builds the reflection record for hkpEntity. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
@@ -9403,7 +9402,7 @@ void FUN_00d07fd0()
         0, 0, f3m_00d07fd0::DAT_00e42248, 1, f3m_00d07fd0::DAT_00f83110, 17, f3m_00d07fd0::DAT_00e42260, 0, 0);
 }
 
-// @f3 0x00d07f40 (community match, verified in this file)
+// @f3 0x00d07f40
 namespace f3m_00d07f40 {
 namespace Sa1 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -9415,7 +9414,7 @@ void FUN_00d07f40() {
 }
 }   // namespace f3m_00d07f40
 
-// @f3 0x00d07f70 (community match, verified in this file)
+// @f3 0x00d07f70
 namespace f3m_00d07f70 {
 namespace Sa2 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -9427,7 +9426,7 @@ void FUN_00d07f70() {
 }
 }   // namespace f3m_00d07f70
 
-// @f3 0x00d07fa0 (community match, verified in this file)
+// @f3 0x00d07fa0
 namespace f3m_00d07fa0 {
 namespace Sa3 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -9439,7 +9438,7 @@ void FUN_00d07fa0() {
 }
 }   // namespace f3m_00d07fa0
 
-// @f3 0x00d08010 (community match, verified in this file)
+// @f3 0x00d08010
 namespace f3m_00d08010 {
 namespace Sa4 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -9451,7 +9450,7 @@ void FUN_00d08010() {
 }
 }   // namespace f3m_00d08010
 
-// @f3 0x00d08040 (community match, verified in this file)
+// @f3 0x00d08040
 namespace f3m_00d08040 {
 namespace Sa5 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -9463,7 +9462,7 @@ void FUN_00d08040() {
 }
 }   // namespace f3m_00d08040
 
-// @f3 0x00d08070 (community match, verified in this file)
+// @f3 0x00d08070
 namespace f3m_00d08070 {
 namespace Sa6 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -9475,7 +9474,7 @@ void FUN_00d08070() {
 }
 }   // namespace f3m_00d08070
 
-// @f3 0x00d080a0 (community match, verified in this file)
+// @f3 0x00d080a0
 namespace f3m_00d080a0 {
 namespace Sa7 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*,const void*,const void*);};
@@ -9487,7 +9486,7 @@ void FUN_00d080a0() {
 }
 }   // namespace f3m_00d080a0
 
-// @f3 0x00d086b0 (community match, verified in this file)
+// @f3 0x00d086b0
 namespace TB1 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8344;
@@ -9496,7 +9495,7 @@ extern const char DAT_00f83d5c[];
 void FUN_00d086b0() { DAT_010f8344.FUN_009b08a0(DAT_00e465c0,0,0,0,0,0,0,DAT_00f83d5c,1,0,0,0); }
 }
 
-// @f3 0x00d080d0 (community match, verified in this file)
+// @f3 0x00d080d0
 namespace f3m_00d080d0 {
 namespace Sa8 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -9508,7 +9507,7 @@ void FUN_00d080d0() {
 }
 }   // namespace f3m_00d080d0
 
-// @f3 0x00d086f0 (community match, verified in this file)
+// @f3 0x00d086f0
 namespace TB2 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8374;
@@ -9519,7 +9518,7 @@ extern const char DAT_010f5434[];
 void FUN_00d086f0() { DAT_010f8374.FUN_009b08a0(DAT_00e34a74,DAT_010f5434,0,0,0,DAT_00e427a0,1,DAT_00f885f0,3,0,0,0); }
 }
 
-// @f3 0x00d08720 (community match, verified in this file)
+// @f3 0x00d08720
 namespace TB3 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f83a4;
@@ -9529,7 +9528,7 @@ extern const char DAT_010f7234[];
 void FUN_00d08720() { DAT_010f83a4.FUN_009b08a0(DAT_00e465d4,DAT_010f7234,0,0,0,0,0,DAT_00f83d78,3,0,0,0); }
 }
 
-// @f3 0x00d08750 (community match, verified in this file)
+// @f3 0x00d08750
 namespace TB4 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f83d4;
@@ -9539,7 +9538,7 @@ extern const char DAT_010f7234[];
 void FUN_00d08750() { DAT_010f83d4.FUN_009b08a0(DAT_00e465ec,DAT_010f7234,0,0,0,0,0,DAT_00f83dc0,4,0,0,0); }
 }
 
-// @f3 0x00d08780 (community match, verified in this file)
+// @f3 0x00d08780
 namespace TB5 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8404;
@@ -9549,7 +9548,7 @@ extern const char DAT_010f7264[];
 void FUN_00d08780() { DAT_010f8404.FUN_009b08a0(DAT_00e46600,DAT_010f7264,0,0,0,0,0,DAT_00f83e20,4,0,0,0); }
 }
 
-// @f3 0x00d08100 (community match, verified in this file)
+// @f3 0x00d08100
 namespace f3m_00d08100 {
 namespace Sa9 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -9561,7 +9560,7 @@ void FUN_00d08100() {
 }
 }   // namespace f3m_00d08100
 
-// @f3 0x00d08e80 (community match, verified in this file)
+// @f3 0x00d08e80
 namespace tc1 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8af4;
@@ -9571,7 +9570,7 @@ extern const char DAT_00f84d50;
 void FUN_00d08e80() { DAT_010f8af4.FUN_009b08a0(&DAT_00e46a74,&DAT_010f8a94,0,0,0,0,0,&DAT_00f84d50,4,0,0,0); }
 }
 
-// @f3 0x00d087b0 (community match, verified in this file)
+// @f3 0x00d087b0
 namespace TB6 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8434;
@@ -9581,7 +9580,7 @@ extern const char DAT_010f7264[];
 void FUN_00d087b0() { DAT_010f8434.FUN_009b08a0(DAT_00e46610,DAT_010f7264,0,0,0,0,0,DAT_00f83e80,8,0,0,0); }
 }
 
-// @f3 0x00d08140 (community match, verified in this file)
+// @f3 0x00d08140
 namespace f3m_00d08140 {
 namespace Sa10 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
@@ -9593,7 +9592,7 @@ void FUN_00d08140() {
 }
 }   // namespace f3m_00d08140
 
-// @f3 0x00d08eb0 (community match, verified in this file)
+// @f3 0x00d08eb0
 namespace tc2 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8b24;
@@ -9602,7 +9601,7 @@ extern const char DAT_010f5434;
 void FUN_00d08eb0() { DAT_010f8b24.FUN_009b08a0(&DAT_00e46a98,&DAT_010f5434,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d087e0 (community match, verified in this file)
+// @f3 0x00d087e0
 namespace TB7 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8464;
@@ -9612,7 +9611,7 @@ extern const char DAT_010f7264[];
 void FUN_00d087e0() { DAT_010f8464.FUN_009b08a0(DAT_00e46628,DAT_010f7264,0,0,0,0,0,DAT_00f83f40,4,0,0,0); }
 }
 
-// @f3 0x00d08170 (community match, verified in this file)
+// @f3 0x00d08170
 namespace f3m_00d08170 {
 namespace Sa11 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -9624,7 +9623,7 @@ void FUN_00d08170() {
 }
 }   // namespace f3m_00d08170
 
-// @f3 0x00d08ee0 (community match, verified in this file)
+// @f3 0x00d08ee0
 namespace tc3 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8b54;
@@ -9634,7 +9633,7 @@ extern const char DAT_00f84db0;
 void FUN_00d08ee0() { DAT_010f8b54.FUN_009b08a0(&DAT_00e46aac,&DAT_010f8b24,0,0,0,0,0,&DAT_00f84db0,10,0,0,0); }
 }
 
-// @f3 0x00d08810 (community match, verified in this file)
+// @f3 0x00d08810
 namespace TB8 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8494;
@@ -9644,7 +9643,7 @@ extern const char DAT_010f7234[];
 void FUN_00d08810() { DAT_010f8494.FUN_009b08a0(DAT_00e4663c,DAT_010f7234,0,0,0,0,0,DAT_00f83fa0,8,0,0,0); }
 }
 
-// @f3 0x00d081a0 (community match, verified in this file)
+// @f3 0x00d081a0
 namespace f3m_00d081a0 {
 namespace Sa12 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -9656,7 +9655,7 @@ void FUN_00d081a0() {
 }
 }   // namespace f3m_00d081a0
 
-// @f3 0x00d08f10 (community match, verified in this file)
+// @f3 0x00d08f10
 namespace tc4 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8b84;
@@ -9665,7 +9664,7 @@ extern const char DAT_00f84ea0;
 void FUN_00d08f10() { DAT_010f8b84.FUN_009b08a0(&DAT_00e46ac4,0,0,0,0,0,0,&DAT_00f84ea0,10,0,0,0); }
 }
 
-// @f3 0x00d08840 (community match, verified in this file)
+// @f3 0x00d08840
 namespace TB9 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f84c4;
@@ -9675,7 +9674,7 @@ extern const char DAT_00f84060[];
 void FUN_00d08840() { DAT_010f84c4.FUN_009b08a0(DAT_00e4664c,0,0,0,0,0,0,DAT_00f84060,19,DAT_00e427b8,0,0); }
 }
 
-// @f3 0x00d081d0 (community match, verified in this file)
+// @f3 0x00d081d0
 namespace f3m_00d081d0 {
 namespace Sa13 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -9687,7 +9686,7 @@ void FUN_00d081d0() {
 }
 }   // namespace f3m_00d081d0
 
-// @f3 0x00d08f40 (community match, verified in this file)
+// @f3 0x00d08f40
 namespace tc5 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8bb4;
@@ -9696,7 +9695,7 @@ extern const char DAT_00f84f90;
 void FUN_00d08f40() { DAT_010f8bb4.FUN_009b08a0(&DAT_00e46af4,0,0,0,0,0,0,&DAT_00f84f90,3,0,0,0); }
 }
 
-// @f3 0x00d08870 (community match, verified in this file)
+// @f3 0x00d08870
 namespace TB10 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f84f4;
@@ -9706,7 +9705,7 @@ extern const char DAT_010f6064[];
 void FUN_00d08870() { DAT_010f84f4.FUN_009b08a0(DAT_00e46664,DAT_010f6064,0,0,1,0,0,DAT_00f84228,1,0,0,0); }
 }
 
-// @f3 0x00d08200 (community match, verified in this file)
+// @f3 0x00d08200
 namespace f3m_00d08200 {
 namespace Sa14 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -9718,7 +9717,7 @@ void FUN_00d08200() {
 }
 }   // namespace f3m_00d08200
 
-// @f3 0x00d08f70 (community match, verified in this file)
+// @f3 0x00d08f70
 namespace tc6 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8be4;
@@ -9727,7 +9726,7 @@ extern const char DAT_00f84fd8;
 void FUN_00d08f70() { DAT_010f8be4.FUN_009b08a0(&DAT_00e46b14,0,0,0,0,0,0,&DAT_00f84fd8,9,0,0,0); }
 }
 
-// @f3 0x00d088a0 (community match, verified in this file)
+// @f3 0x00d088a0
 namespace TB11 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8524;
@@ -9736,7 +9735,7 @@ extern const char DAT_00f84240[];
 void FUN_00d088a0() { DAT_010f8524.FUN_009b08a0(DAT_00e46680,0,0,0,0,0,0,DAT_00f84240,2,0,0,0); }
 }
 
-// @f3 0x00d088d0 (community match, verified in this file)
+// @f3 0x00d088d0
 namespace TB12 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8554;
@@ -9746,7 +9745,7 @@ extern const char DAT_010f6064[];
 void FUN_00d088d0() { DAT_010f8554.FUN_009b08a0(DAT_00e466a8,DAT_010f6064,0,0,1,0,0,DAT_00f84270,1,0,0,0); }
 }
 
-// @f3 0x00d08230 (community match, verified in this file)
+// @f3 0x00d08230
 namespace f3m_00d08230 {
 namespace Sa15 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -9758,7 +9757,7 @@ void FUN_00d08230() {
 }
 }   // namespace f3m_00d08230
 
-// @f3 0x00d08930 (community match, verified in this file)
+// @f3 0x00d08930
 namespace TB13 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f85b4;
@@ -9767,7 +9766,7 @@ extern const char DAT_00f842b8[];
 void FUN_00d08930() { DAT_010f85b4.FUN_009b08a0(DAT_00e466e0,0,0,0,0,0,0,DAT_00f842b8,3,0,0,0); }
 }
 
-// @f3 0x00d08260 (community match, verified in this file)
+// @f3 0x00d08260
 namespace f3m_00d08260 {
 namespace Sa16 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -9779,7 +9778,7 @@ void FUN_00d08260() {
 }
 }   // namespace f3m_00d08260
 
-// @f3 0x00d08fa0 (community match, verified in this file)
+// @f3 0x00d08fa0
 namespace tc7 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8c14;
@@ -9788,7 +9787,7 @@ extern const char DAT_00f850b0;
 void FUN_00d08fa0() { DAT_010f8c14.FUN_009b08a0(&DAT_00e46b38,0,0,0,0,0,0,&DAT_00f850b0,1,0,0,0); }
 }
 
-// @f3 0x00d08990 (community match, verified in this file)
+// @f3 0x00d08990
 namespace TB14 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8614;
@@ -9798,7 +9797,7 @@ extern const char DAT_010f6064[];
 void FUN_00d08990() { DAT_010f8614.FUN_009b08a0(DAT_00e46718,DAT_010f6064,0,0,1,0,0,DAT_00f84348,1,0,0,0); }
 }
 
-// @f3 0x00d08fd0 (community match, verified in this file)
+// @f3 0x00d08fd0
 namespace tc8 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8c44;
@@ -9807,7 +9806,7 @@ extern const char DAT_010f5434;
 void FUN_00d08fd0() { DAT_010f8c44.FUN_009b08a0(&DAT_00e46b54,&DAT_010f5434,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d089c0 (community match, verified in this file)
+// @f3 0x00d089c0
 namespace TB15 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8644;
@@ -9817,7 +9816,7 @@ extern const char DAT_010f6064[];
 void FUN_00d089c0() { DAT_010f8644.FUN_009b08a0(DAT_00e46738,DAT_010f6064,0,0,0,0,0,DAT_00f84360,2,0,0,0); }
 }
 
-// @f3 0x00d089f0 (community match, verified in this file)
+// @f3 0x00d089f0
 namespace TB16 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8674;
@@ -9827,7 +9826,7 @@ extern const char DAT_010f8134[];
 void FUN_00d089f0() { DAT_010f8674.FUN_009b08a0(DAT_00e46750,DAT_010f8134,0,0,0,0,0,DAT_00f84390,1,0,0,0); }
 }
 
-// @f3 0x00d09000 (community match, verified in this file)
+// @f3 0x00d09000
 namespace tc9 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8c74;
@@ -9837,7 +9836,7 @@ extern const char DAT_00f850c8;
 void FUN_00d09000() { DAT_010f8c74.FUN_009b08a0(&DAT_00e46b68,&DAT_010f8c44,0,0,0,0,0,&DAT_00f850c8,3,0,0,0); }
 }
 
-// @f3 0x00d08a20 (community match, verified in this file)
+// @f3 0x00d08a20
 namespace TB17 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f86a4;
@@ -9846,7 +9845,7 @@ extern const char DAT_00f843a8[];
 void FUN_00d08a20() { DAT_010f86a4.FUN_009b08a0(DAT_00e46770,0,0,0,0,0,0,DAT_00f843a8,2,0,0,0); }
 }
 
-// @f3 0x00d09030 (community match, verified in this file)
+// @f3 0x00d09030
 namespace tc10 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8ca4;
@@ -9855,7 +9854,7 @@ extern const char DAT_00f85110;
 void FUN_00d09030() { DAT_010f8ca4.FUN_009b08a0(&DAT_00e46b84,0,0,0,0,0,0,&DAT_00f85110,3,0,0,0); }
 }
 
-// @f3 0x00d082c0 (community match, verified in this file)
+// @f3 0x00d082c0
 namespace f3m_00d082c0 {
 namespace Sa17 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -9867,7 +9866,7 @@ void FUN_00d082c0() {
 }
 }   // namespace f3m_00d082c0
 
-// @f3 0x00d08a50 (community match, verified in this file)
+// @f3 0x00d08a50
 namespace TB18 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f86d4;
@@ -9877,7 +9876,7 @@ extern const char DAT_010f86a4[];
 void FUN_00d08a50() { DAT_010f86d4.FUN_009b08a0(DAT_00e4678c,DAT_010f86a4,0,0,0,0,0,DAT_00f843d8,2,0,0,0); }
 }
 
-// @f3 0x00d09060 (community match, verified in this file)
+// @f3 0x00d09060
 namespace tc11 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8cd4;
@@ -9887,7 +9886,7 @@ extern const char DAT_00f85158;
 void FUN_00d09060() { DAT_010f8cd4.FUN_009b08a0(&DAT_00e46bb4,&DAT_010f5434,0,0,0,0,0,&DAT_00f85158,1,0,0,0); }
 }
 
-// @f3 0x00d08320 (community match, verified in this file)
+// @f3 0x00d08320
 namespace Sa18 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f8014;
@@ -9897,7 +9896,7 @@ void FUN_00d08320() {
 }
 }
 
-// @f3 0x00d08a90 (community match, verified in this file)
+// @f3 0x00d08a90
 namespace TB19 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8704;
@@ -9908,7 +9907,7 @@ extern const char DAT_010f5434[];
 void FUN_00d08a90() { DAT_010f8704.FUN_009b08a0(DAT_00e46810,DAT_010f5434,0,0,0,DAT_00e42858,1,DAT_00f88638,14,0,0,0); }
 }
 
-// @f3 0x00d09090 (community match, verified in this file)
+// @f3 0x00d09090
 namespace tc12 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8d04;
@@ -9917,7 +9916,7 @@ extern const char DAT_00f85170;
 void FUN_00d09090() { DAT_010f8d04.FUN_009b08a0(&DAT_00e46bcc,0,0,0,0,0,0,&DAT_00f85170,3,0,0,0); }
 }
 
-// @f3 0x00d08350 (community match, verified in this file)
+// @f3 0x00d08350
 namespace Sa19 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f8044;
@@ -9927,7 +9926,7 @@ void FUN_00d08350() {
 }
 }
 
-// @f3 0x00d08ac0 (community match, verified in this file)
+// @f3 0x00d08ac0
 namespace TB20 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8734;
@@ -9936,7 +9935,7 @@ extern const char DAT_00f84408[];
 void FUN_00d08ac0() { DAT_010f8734.FUN_009b08a0(DAT_00e4682c,0,0,0,0,0,0,DAT_00f84408,3,0,0,0); }
 }
 
-// @f3 0x00d08380 (community match, verified in this file)
+// @f3 0x00d08380
 namespace Sa20 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f8074;
@@ -9946,7 +9945,7 @@ void FUN_00d08380() {
 }
 }
 
-// @f3 0x00d08af0 (community match, verified in this file)
+// @f3 0x00d08af0
 namespace TB21 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8764;
@@ -9955,7 +9954,7 @@ extern const char DAT_00f84450[];
 void FUN_00d08af0() { DAT_010f8764.FUN_009b08a0(DAT_00e46848,0,0,0,0,0,0,DAT_00f84450,2,0,0,0); }
 }
 
-// @f3 0x00d090c0 (community match, verified in this file)
+// @f3 0x00d090c0
 namespace tc13 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8d34;
@@ -9965,7 +9964,7 @@ extern const char DAT_00f851b8;
 void FUN_00d090c0() { DAT_010f8d34.FUN_009b08a0(&DAT_00e46c08,&DAT_010f8cd4,0,0,0,0,0,&DAT_00f851b8,1,0,0,0); }
 }
 
-// @f3 0x00d083b0 (community match, verified in this file)
+// @f3 0x00d083b0
 namespace Sa21 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f80a4;
@@ -9975,7 +9974,7 @@ void FUN_00d083b0() {
 }
 }
 
-// @f3 0x00d09b20 (community match, verified in this file)
+// @f3 0x00d09b20
 namespace TB22 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f970c;
@@ -9984,7 +9983,7 @@ extern const char DAT_00f898e8[];
 void FUN_00d09b20() { DAT_010f970c.FUN_009b08a0(DAT_00e435e8,0,0,0,0,0,0,DAT_00f898e8,3,0,0,0); }
 }
 
-// @f3 0x00d090f0 (community match, verified in this file)
+// @f3 0x00d090f0
 namespace tc14 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8d64;
@@ -9993,7 +9992,7 @@ extern const char DAT_010f5434;
 void FUN_00d090f0() { DAT_010f8d64.FUN_009b08a0(&DAT_00e46c24,&DAT_010f5434,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d09b80 (community match, verified in this file)
+// @f3 0x00d09b80
 namespace TB23 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f976c;
@@ -10002,7 +10001,7 @@ extern const char DAT_00f89960[];
 void FUN_00d09b80() { DAT_010f976c.FUN_009b08a0(DAT_00e43628,0,0,0,0,0,0,DAT_00f89960,2,0,0,0); }
 }
 
-// @f3 0x00d083e0 (community match, verified in this file)
+// @f3 0x00d083e0
 namespace Sa22 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f80d4;
@@ -10012,7 +10011,7 @@ void FUN_00d083e0() {
 }
 }
 
-// @f3 0x00d09120 (community match, verified in this file)
+// @f3 0x00d09120
 namespace tc15 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8d94;
@@ -10022,7 +10021,7 @@ extern const char DAT_00f851d0;
 void FUN_00d09120() { DAT_010f8d94.FUN_009b08a0(&DAT_00e46c3c,&DAT_010f8d64,0,0,0,0,0,&DAT_00f851d0,7,0,0,0); }
 }
 
-// @f3 0x00d09be0 (community match, verified in this file)
+// @f3 0x00d09be0
 namespace TB24 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f97cc;
@@ -10032,7 +10031,7 @@ extern const char DAT_00f89990[];
 void FUN_00d09be0() { DAT_010f97cc.FUN_009b08a0(DAT_00e43660,0,0,0,0,DAT_00e471f0,2,DAT_00f89990,3,0,0,0); }
 }
 
-// @f3 0x00d09300 (community match, verified in this file)
+// @f3 0x00d09300
 namespace Sa23 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f8f5c;
@@ -10042,7 +10041,7 @@ void FUN_00d09300() {
 }
 }
 
-// @f3 0x00d09150 (community match, verified in this file)
+// @f3 0x00d09150
 namespace tc16 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8dc4;
@@ -10051,7 +10050,7 @@ extern const char DAT_00f85278;
 void FUN_00d09150() { DAT_010f8dc4.FUN_009b08a0(&DAT_00e46c5c,0,0,0,0,0,0,&DAT_00f85278,2,0,0,0); }
 }
 
-// @f3 0x00d09c10 (community match, verified in this file)
+// @f3 0x00d09c10
 namespace TB25 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f97fc;
@@ -10061,7 +10060,7 @@ extern const char DAT_010f96ac[];
 void FUN_00d09c10() { DAT_010f97fc.FUN_009b08a0(DAT_00e43674,DAT_010f96ac,0,0,0,0,0,DAT_00f899d8,2,0,0,0); }
 }
 
-// @f3 0x00d09340 (community match, verified in this file)
+// @f3 0x00d09340
 namespace Sa24 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f8f8c;
@@ -10071,7 +10070,7 @@ void FUN_00d09340() {
 }
 }
 
-// @f3 0x00d09180 (community match, verified in this file)
+// @f3 0x00d09180
 namespace tc17 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8df4;
@@ -10081,7 +10080,7 @@ extern const char DAT_00f852a8;
 void FUN_00d09180() { DAT_010f8df4.FUN_009b08a0(&DAT_00e46c70,&DAT_010f5434,0,0,0,0,0,&DAT_00f852a8,3,0,0,0); }
 }
 
-// @f3 0x00d09c40 (community match, verified in this file)
+// @f3 0x00d09c40
 namespace TB26 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f982c;
@@ -10092,7 +10091,7 @@ extern const char DAT_010f96ac[];
 void FUN_00d09c40() { DAT_010f982c.FUN_009b08a0(DAT_00e43694,DAT_010f96ac,0,0,0,0,0,DAT_00f89a08,7,DAT_00e47218,0,0); }
 }
 
-// @f3 0x00d091b0 (community match, verified in this file)
+// @f3 0x00d091b0
 namespace tc18 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8e24;
@@ -10102,7 +10101,7 @@ extern const char DAT_00f852f0;
 void FUN_00d091b0() { DAT_010f8e24.FUN_009b08a0(&DAT_00e46c84,&DAT_010f5434,0,0,0,0,0,&DAT_00f852f0,3,0,0,0); }
 }
 
-// @f3 0x00d09c70 (community match, verified in this file)
+// @f3 0x00d09c70
 namespace TB27 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f985c;
@@ -10111,7 +10110,7 @@ extern const char DAT_010f982c[];
 void FUN_00d09c70() { DAT_010f985c.FUN_009b08a0(DAT_00e436b0,DAT_010f982c,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d09370 (community match, verified in this file)
+// @f3 0x00d09370
 namespace Sa25 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f8fbc;
@@ -10121,7 +10120,7 @@ void FUN_00d09370() {
 }
 }
 
-// @f3 0x00d09ca0 (community match, verified in this file)
+// @f3 0x00d09ca0
 namespace TB28 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f988c;
@@ -10133,7 +10132,7 @@ extern const char DAT_010f96ac[];
 void FUN_00d09ca0() { DAT_010f988c.FUN_009b08a0(DAT_00e436d4,DAT_010f96ac,0,0,0,DAT_00e47264,1,DAT_00f89ab0,14,DAT_00e47278,0,0); }
 }
 
-// @f3 0x00d093a0 (community match, verified in this file)
+// @f3 0x00d093a0
 namespace Sa26 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f8fec;
@@ -10143,7 +10142,7 @@ void FUN_00d093a0() {
 }
 }
 
-// @f3 0x00d09cf0 (community match, verified in this file)
+// @f3 0x00d09cf0
 namespace TB29 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f98bc;
@@ -10155,7 +10154,7 @@ extern const char DAT_010faf0c[];
 void FUN_00d09cf0() { DAT_010f98bc.FUN_009b08a0(DAT_00e43708,DAT_010faf0c,0,0,0,DAT_00e472d0,1,DAT_00f92888,8,DAT_00e472e4,0,0); }
 }
 
-// @f3 0x00d093e0 (community match, verified in this file)
+// @f3 0x00d093e0
 namespace Sa27 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f901c;
@@ -10165,7 +10164,7 @@ void FUN_00d093e0() {
 }
 }
 
-// @f3 0x00d091e0 (community match, verified in this file)
+// @f3 0x00d091e0
 namespace tc19 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8e54;
@@ -10174,7 +10173,7 @@ extern const char DAT_010f5434;
 void FUN_00d091e0() { DAT_010f8e54.FUN_009b08a0(&DAT_00e46c98,&DAT_010f5434,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d09440 (community match, verified in this file)
+// @f3 0x00d09440
 namespace Sa28 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f907c;
@@ -10184,7 +10183,7 @@ void FUN_00d09440() {
 }
 }
 
-// @f3 0x00d09210 (community match, verified in this file)
+// @f3 0x00d09210
 namespace tc20 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8e84;
@@ -10194,7 +10193,7 @@ extern const char DAT_00f85338;
 void FUN_00d09210() { DAT_010f8e84.FUN_009b08a0(&DAT_00e46cb4,&DAT_010f8e54,0,0,0,0,0,&DAT_00f85338,3,0,0,0); }
 }
 
-// @f3 0x00d09470 (community match, verified in this file)
+// @f3 0x00d09470
 namespace Sa29 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f90ac;
@@ -10204,7 +10203,7 @@ void FUN_00d09470() {
 }
 }
 
-// @f3 0x00d09240 (community match, verified in this file)
+// @f3 0x00d09240
 namespace tc21 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8eb4;
@@ -10214,7 +10213,7 @@ extern const char DAT_00f85380;
 void FUN_00d09240() { DAT_010f8eb4.FUN_009b08a0(&DAT_00e46cd4,&DAT_010f5434,0,0,0,0,0,&DAT_00f85380,1,0,0,0); }
 }
 
-// @f3 0x00d094c0 (community match, verified in this file)
+// @f3 0x00d094c0
 namespace Sa30 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f90dc;
@@ -10224,7 +10223,7 @@ void FUN_00d094c0() {
 }
 }
 
-// @f3 0x00d09270 (community match, verified in this file)
+// @f3 0x00d09270
 namespace tc22 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8ee4;
@@ -10234,7 +10233,7 @@ extern const char DAT_00f85398;
 void FUN_00d09270() { DAT_010f8ee4.FUN_009b08a0(&DAT_00e46cec,&DAT_010f5434,0,0,1,0,0,&DAT_00f85398,1,0,0,0); }
 }
 
-// @f3 0x00d094f0 (community match, verified in this file)
+// @f3 0x00d094f0
 namespace Sa31 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f910c;
@@ -10244,7 +10243,7 @@ void FUN_00d094f0() {
 }
 }
 
-// @f3 0x00d092a0 (community match, verified in this file)
+// @f3 0x00d092a0
 namespace tc23 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8f14;
@@ -10254,7 +10253,7 @@ extern const char DAT_00f853b0;
 void FUN_00d092a0() { DAT_010f8f14.FUN_009b08a0(&DAT_00e46d08,&DAT_010f8eb4,0,0,0,0,0,&DAT_00f853b0,3,0,0,0); }
 }
 
-// @f3 0x00d0a420 (community match, verified in this file)
+// @f3 0x00d0a420
 namespace tc24 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010f9f7c;
@@ -10265,7 +10264,7 @@ extern const char DAT_00e47804;
 void FUN_00d0a420() { DAT_010f9f7c.FUN_009b08a0(&DAT_00e43b34,&DAT_010f9a3c,0,0,0,0,0,&DAT_00f8a9e0,7,&DAT_00e47804,0,0); }
 }
 
-// @f3 0x00d09520 (community match, verified in this file)
+// @f3 0x00d09520
 namespace Sa32 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f913c;
@@ -10275,7 +10274,7 @@ void FUN_00d09520() {
 }
 }
 
-// @f3 0x00d09550 (community match, verified in this file)
+// @f3 0x00d09550
 namespace Sa33 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f916c;
@@ -10285,7 +10284,7 @@ void FUN_00d09550() {
 }
 }
 
-// @f3 0x00d09580 (community match, verified in this file)
+// @f3 0x00d09580
 namespace Sa34 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f919c;
@@ -10295,7 +10294,7 @@ void FUN_00d09580() {
 }
 }
 
-// @f3 0x00d0a490 (community match, verified in this file)
+// @f3 0x00d0a490
 namespace tc25 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010f9fdc;
@@ -10307,7 +10306,7 @@ extern const char DAT_00e47848;
 void FUN_00d0a490() { DAT_010f9fdc.FUN_009b08a0(&DAT_00e31a20,&DAT_010f9a3c,0,0,0,&DAT_00e47834,1,&DAT_00f92e58,9,&DAT_00e47848,0,0); }
 }
 
-// @f3 0x00d0a4d0 (community match, verified in this file)
+// @f3 0x00d0a4d0
 namespace tc26 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010fa00c;
@@ -10317,7 +10316,7 @@ extern const char DAT_00f8abc4;
 void FUN_00d0a4d0() { DAT_010fa00c.FUN_009b08a0(&DAT_00e43b60,&DAT_010f9a3c,0,0,0,0,0,&DAT_00f8abc4,1,0,0,0); }
 }
 
-// @f3 0x00d09e20 (community match, verified in this file)
+// @f3 0x00d09e20
 namespace TB30 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f99ac;
@@ -10328,7 +10327,7 @@ extern const char DAT_010f96ac[];
 void FUN_00d09e20() { DAT_010f99ac.FUN_009b08a0(DAT_00e438b0,DAT_010f96ac,0,0,0,0,0,DAT_00f89cb8,15,DAT_00e473f0,0,0); }
 }
 
-// @f3 0x00d0a580 (community match, verified in this file)
+// @f3 0x00d0a580
 namespace tc27 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010fa09c;
@@ -10337,7 +10336,7 @@ extern const char DAT_010faf0c;
 void FUN_00d0a580() { DAT_010fa09c.FUN_009b08a0(&DAT_00e43bbc,&DAT_010faf0c,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d09d70 (community match, verified in this file)
+// @f3 0x00d09d70
 namespace TB31 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f991c;
@@ -10348,7 +10347,7 @@ extern const char DAT_010f96ac[];
 void FUN_00d09d70() { DAT_010f991c.FUN_009b08a0(DAT_00e43818,DAT_010f96ac,0,0,0,DAT_00e47348,2,DAT_00f92948,17,0,0,0); }
 }
 
-// @f3 0x00d0a5b0 (community match, verified in this file)
+// @f3 0x00d0a5b0
 namespace tc28 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010fa0cc;
@@ -10358,7 +10357,7 @@ extern const char DAT_00f8ac14;
 void FUN_00d0a5b0() { DAT_010fa0cc.FUN_009b08a0(&DAT_00e43bcc,&DAT_010fa09c,0,0,0,0,0,&DAT_00f8ac14,1,0,0,0); }
 }
 
-// @f3 0x00d09da0 (community match, verified in this file)
+// @f3 0x00d09da0
 namespace TB32 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f994c;
@@ -10368,7 +10367,7 @@ extern const char DAT_010f96ac[];
 void FUN_00d09da0() { DAT_010f994c.FUN_009b08a0(DAT_00e4382c,DAT_010f96ac,0,0,0,0,0,DAT_00f89c84,2,0,0,0); }
 }
 
-// @f3 0x00d09de0 (community match, verified in this file)
+// @f3 0x00d09de0
 namespace TB33 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f997c;
@@ -10380,7 +10379,7 @@ extern const char DAT_010f988c[];
 void FUN_00d09de0() { DAT_010f997c.FUN_009b08a0(DAT_00e43894,DAT_010f988c,0,0,0,DAT_00e47380,1,DAT_00f92ae0,15,DAT_00e47398,0,0); }
 }
 
-// @f3 0x00d0a5e0 (community match, verified in this file)
+// @f3 0x00d0a5e0
 namespace tc29 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010fa0fc;
@@ -10390,7 +10389,7 @@ extern const char DAT_00f8ac30;
 void FUN_00d0a5e0() { DAT_010fa0fc.FUN_009b08a0(&DAT_00e43be0,&DAT_010faf0c,0,0,0,0,0,&DAT_00f8ac30,3,0,0,0); }
 }
 
-// @f3 0x00d0a610 (community match, verified in this file)
+// @f3 0x00d0a610
 namespace tc30 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010fa12c;
@@ -10400,7 +10399,7 @@ extern const char DAT_00f8ac78;
 void FUN_00d0a610() { DAT_010fa12c.FUN_009b08a0(&DAT_00e43bf0,&DAT_010faf0c,0,0,0,0,0,&DAT_00f8ac78,7,0,0,0); }
 }
 
-// @f3 0x00d0a640 (community match, verified in this file)
+// @f3 0x00d0a640
 namespace tc31 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010fa15c;
@@ -10411,7 +10410,7 @@ extern const char DAT_00e47940;
 void FUN_00d0a640() { DAT_010fa15c.FUN_009b08a0(&DAT_00e43c08,&DAT_010f9a3c,0,0,0,0,0,&DAT_00f8ad20,11,&DAT_00e47940,0,0); }
 }
 
-// @f3 0x00d0a670 (community match, verified in this file)
+// @f3 0x00d0a670
 namespace tc32 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010fa18c;
@@ -10421,7 +10420,7 @@ extern const char DAT_00f8ae28;
 void FUN_00d0a670() { DAT_010fa18c.FUN_009b08a0(&DAT_00e43c14,&DAT_010faf0c,0,0,0,0,0,&DAT_00f8ae28,2,0,0,0); }
 }
 
-// @f3 0x00d0a6a0 (community match, verified in this file)
+// @f3 0x00d0a6a0
 namespace tc33 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010fa1bc;
@@ -10430,7 +10429,7 @@ extern const char DAT_010faf0c;
 void FUN_00d0a6a0() { DAT_010fa1bc.FUN_009b08a0(&DAT_00e43c2c,&DAT_010faf0c,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d06f40 (community match, verified in this file)
+// @f3 0x00d06f40
 namespace f3m_00d06f40 {
 namespace Sa1 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -10442,7 +10441,7 @@ void FUN_00d06f40() {
 }
 }   // namespace f3m_00d06f40
 
-// @f3 0x00d06f70 (community match, verified in this file)
+// @f3 0x00d06f70
 namespace f3m_00d06f70 {
 namespace Sa2 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10454,7 +10453,7 @@ void FUN_00d06f70() {
 }
 }   // namespace f3m_00d06f70
 
-// @f3 0x00d06fa0 (community match, verified in this file)
+// @f3 0x00d06fa0
 namespace f3m_00d06fa0 {
 namespace Sa3 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10466,7 +10465,7 @@ void FUN_00d06fa0() {
 }
 }   // namespace f3m_00d06fa0
 
-// @f3 0x00d06fd0 (community match, verified in this file)
+// @f3 0x00d06fd0
 namespace f3m_00d06fd0 {
 namespace Sa4 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10478,7 +10477,7 @@ void FUN_00d06fd0() {
 }
 }   // namespace f3m_00d06fd0
 
-// @f3 0x00d07000 (community match, verified in this file)
+// @f3 0x00d07000
 namespace f3m_00d07000 {
 namespace Sa5 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10490,7 +10489,7 @@ void FUN_00d07000() {
 }
 }   // namespace f3m_00d07000
 
-// @f3 0x00d07030 (community match, verified in this file)
+// @f3 0x00d07030
 namespace f3m_00d07030 {
 namespace Sa6 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10502,7 +10501,7 @@ void FUN_00d07030() {
 }
 }   // namespace f3m_00d07030
 
-// @f3 0x00d10020 (community match, verified in this file)
+// @f3 0x00d10020
 namespace uc1 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010ff634;
@@ -10512,7 +10511,7 @@ extern const char DAT_00e4a578;
 void FUN_00d10020() { DAT_010ff634.FUN_009b08a0(&DAT_00e319c0,0,0,0,0,0,0,&DAT_00f97110,5,&DAT_00e4a578,0,0); }
 }
 
-// @f3 0x00d07060 (community match, verified in this file)
+// @f3 0x00d07060
 namespace f3m_00d07060 {
 namespace Sa7 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10524,7 +10523,7 @@ void FUN_00d07060() {
 }
 }   // namespace f3m_00d07060
 
-// @f3 0x00d10050 (community match, verified in this file)
+// @f3 0x00d10050
 namespace uc2 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ff664;
@@ -10534,7 +10533,7 @@ extern const char DAT_00f97188;
 void FUN_00d10050() { DAT_010ff664.FUN_009b08a0(&DAT_00e319d8,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97188,3,0,0,0); }
 }
 
-// @f3 0x00d070c0 (community match, verified in this file)
+// @f3 0x00d070c0
 namespace f3m_00d070c0 {
 namespace Sa8 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10546,7 +10545,7 @@ void FUN_00d070c0() {
 }
 }   // namespace f3m_00d070c0
 
-// @f3 0x00d100b0 (community match, verified in this file)
+// @f3 0x00d100b0
 namespace uc3 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010ff6c4;
@@ -10557,7 +10556,7 @@ extern const char DAT_00e4a5e0;
 void FUN_00d100b0() { DAT_010ff6c4.FUN_009b08a0(&DAT_00e439f8,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f972d8,3,&DAT_00e4a5e0,0,0); }
 }
 
-// @f3 0x00d100e0 (community match, verified in this file)
+// @f3 0x00d100e0
 namespace uc4 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010ff6f4;
@@ -10568,7 +10567,7 @@ extern const char DAT_00e4a5f0;
 void FUN_00d100e0() { DAT_010ff6f4.FUN_009b08a0(&DAT_00e31a58,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97320,13,&DAT_00e4a5f0,0,0); }
 }
 
-// @f3 0x00d070f0 (community match, verified in this file)
+// @f3 0x00d070f0
 namespace f3m_00d070f0 {
 namespace Sa9 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10580,7 +10579,7 @@ void FUN_00d070f0() {
 }
 }   // namespace f3m_00d070f0
 
-// @f3 0x00d10110 (community match, verified in this file)
+// @f3 0x00d10110
 namespace uc5 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010ff724;
@@ -10589,7 +10588,7 @@ extern const char DAT_010ff3c4;
 void FUN_00d10110() { DAT_010ff724.FUN_009b08a0(&DAT_00e43a0c,&DAT_010ff3c4,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d07b60 (community match, verified in this file)
+// @f3 0x00d07b60
 namespace f3m_00d07b60 {
 namespace Sa10 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
@@ -10601,7 +10600,7 @@ void FUN_00d07b60() {
 }
 }   // namespace f3m_00d07b60
 
-// @f3 0x00d09e50 (community match, verified in this file)
+// @f3 0x00d09e50
 namespace f3m_00d09e50 {
 namespace Sa1 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10613,7 +10612,7 @@ void FUN_00d09e50() {
 }
 }   // namespace f3m_00d09e50
 
-// @f3 0x00d10140 (community match, verified in this file)
+// @f3 0x00d10140
 namespace uc6 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ff754;
@@ -10623,7 +10622,7 @@ extern const char DAT_00f97458;
 void FUN_00d10140() { DAT_010ff754.FUN_009b08a0(&DAT_00e31a6c,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97458,1,0,0,0); }
 }
 
-// @f3 0x00d07b90 (community match, verified in this file)
+// @f3 0x00d07b90
 namespace f3m_00d07b90 {
 namespace Sa11 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10635,7 +10634,7 @@ void FUN_00d07b90() {
 }
 }   // namespace f3m_00d07b90
 
-// @f3 0x00d09e80 (community match, verified in this file)
+// @f3 0x00d09e80
 namespace f3m_00d09e80 {
 namespace Sa2 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10647,7 +10646,7 @@ void FUN_00d09e80() {
 }
 }   // namespace f3m_00d09e80
 
-// @f3 0x00d10170 (community match, verified in this file)
+// @f3 0x00d10170
 namespace uc7 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ff784;
@@ -10657,7 +10656,7 @@ extern const char DAT_00f97470;
 void FUN_00d10170() { DAT_010ff784.FUN_009b08a0(&DAT_00e43a20,&DAT_01100804,0,0,0,0,0,&DAT_00f97470,2,0,0,0); }
 }
 
-// @f3 0x00d07bc0 (community match, verified in this file)
+// @f3 0x00d07bc0
 namespace f3m_00d07bc0 {
 namespace Sa12 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10669,7 +10668,7 @@ void FUN_00d07bc0() {
 }
 }   // namespace f3m_00d07bc0
 
-// @f3 0x00d09eb0 (community match, verified in this file)
+// @f3 0x00d09eb0
 namespace f3m_00d09eb0 {
 namespace Sa3 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -10681,7 +10680,7 @@ void FUN_00d09eb0() {
 }
 }   // namespace f3m_00d09eb0
 
-// @f3 0x00d101a0 (community match, verified in this file)
+// @f3 0x00d101a0
 namespace uc8 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010ff7b4;
@@ -10691,7 +10690,7 @@ extern const char DAT_00e4a668;
 void FUN_00d101a0() { DAT_010ff7b4.FUN_009b08a0(&DAT_00e43a30,0,0,0,0,0,0,&DAT_00f974a0,5,&DAT_00e4a668,0,0); }
 }
 
-// @f3 0x00d07bf0 (community match, verified in this file)
+// @f3 0x00d07bf0
 namespace f3m_00d07bf0 {
 namespace Sa13 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10703,7 +10702,7 @@ void FUN_00d07bf0() {
 }
 }   // namespace f3m_00d07bf0
 
-// @f3 0x00d101d0 (community match, verified in this file)
+// @f3 0x00d101d0
 namespace uc9 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ff7e4;
@@ -10713,7 +10712,7 @@ extern const char DAT_00f97518;
 void FUN_00d101d0() { DAT_010ff7e4.FUN_009b08a0(&DAT_00e43a50,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97518,2,0,0,0); }
 }
 
-// @f3 0x00d09ee0 (community match, verified in this file)
+// @f3 0x00d09ee0
 namespace f3m_00d09ee0 {
 namespace Sa4 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10725,7 +10724,7 @@ void FUN_00d09ee0() {
 }
 }   // namespace f3m_00d09ee0
 
-// @f3 0x00d07c20 (community match, verified in this file)
+// @f3 0x00d07c20
 namespace f3m_00d07c20 {
 namespace Sa14 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
@@ -10737,7 +10736,7 @@ void FUN_00d07c20() {
 }
 }   // namespace f3m_00d07c20
 
-// @f3 0x00d10210 (community match, verified in this file)
+// @f3 0x00d10210
 namespace uc10 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ff814;
@@ -10748,7 +10747,7 @@ extern const char DAT_00f9f5f8;
 void FUN_00d10210() { DAT_010ff814.FUN_009b08a0(&DAT_00e43aa0,&DAT_010ff3c4,0,0,0,&DAT_00e4a6a8,1,&DAT_00f9f5f8,11,0,0,0); }
 }
 
-// @f3 0x00d09f10 (community match, verified in this file)
+// @f3 0x00d09f10
 namespace f3m_00d09f10 {
 namespace Sa5 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10760,7 +10759,7 @@ void FUN_00d09f10() {
 }
 }   // namespace f3m_00d09f10
 
-// @f3 0x00d07c50 (community match, verified in this file)
+// @f3 0x00d07c50
 namespace f3m_00d07c50 {
 namespace Sa15 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10772,7 +10771,7 @@ void FUN_00d07c50() {
 }
 }   // namespace f3m_00d07c50
 
-// @f3 0x00d10240 (community match, verified in this file)
+// @f3 0x00d10240
 namespace uc11 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010ff844;
@@ -10783,7 +10782,7 @@ extern const char DAT_00e4a6bc;
 void FUN_00d10240() { DAT_010ff844.FUN_009b08a0(&DAT_00e43abc,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97550,8,&DAT_00e4a6bc,0,0); }
 }
 
-// @f3 0x00d09f40 (community match, verified in this file)
+// @f3 0x00d09f40
 namespace f3m_00d09f40 {
 namespace Sa6 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10795,7 +10794,7 @@ void FUN_00d09f40() {
 }
 }   // namespace f3m_00d09f40
 
-// @f3 0x00d10270 (community match, verified in this file)
+// @f3 0x00d10270
 namespace uc12 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ff874;
@@ -10805,7 +10804,7 @@ extern const char DAT_00f97610;
 void FUN_00d10270() { DAT_010ff874.FUN_009b08a0(&DAT_00e43ad8,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97610,1,0,0,0); }
 }
 
-// @f3 0x00d07c80 (community match, verified in this file)
+// @f3 0x00d07c80
 namespace f3m_00d07c80 {
 namespace Sa16 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10817,7 +10816,7 @@ void FUN_00d07c80() {
 }
 }   // namespace f3m_00d07c80
 
-// @f3 0x00d09f70 (community match, verified in this file)
+// @f3 0x00d09f70
 namespace f3m_00d09f70 {
 namespace Sa7 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10829,7 +10828,7 @@ void FUN_00d09f70() {
 }
 }   // namespace f3m_00d09f70
 
-// @f3 0x00d102a0 (community match, verified in this file)
+// @f3 0x00d102a0
 namespace uc13 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010ff8a4;
@@ -10839,7 +10838,7 @@ extern const char DAT_00e4a6e0;
 void FUN_00d102a0() { DAT_010ff8a4.FUN_009b08a0(&DAT_00e43af0,0,0,0,0,0,0,&DAT_00f97628,2,&DAT_00e4a6e0,0,0); }
 }
 
-// @f3 0x00d07cb0 (community match, verified in this file)
+// @f3 0x00d07cb0
 namespace f3m_00d07cb0 {
 namespace Sa17 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10851,7 +10850,7 @@ void FUN_00d07cb0() {
 }
 }   // namespace f3m_00d07cb0
 
-// @f3 0x00d09fa0 (community match, verified in this file)
+// @f3 0x00d09fa0
 namespace f3m_00d09fa0 {
 namespace Sa8 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10863,7 +10862,7 @@ void FUN_00d09fa0() {
 }
 }   // namespace f3m_00d09fa0
 
-// @f3 0x00d102d0 (community match, verified in this file)
+// @f3 0x00d102d0
 namespace uc14 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ff8d4;
@@ -10873,7 +10872,7 @@ extern const char DAT_00f97658;
 void FUN_00d102d0() { DAT_010ff8d4.FUN_009b08a0(&DAT_00e43b10,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97658,1,0,0,0); }
 }
 
-// @f3 0x00d07ce0 (community match, verified in this file)
+// @f3 0x00d07ce0
 namespace f3m_00d07ce0 {
 namespace Sa18 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10885,7 +10884,7 @@ void FUN_00d07ce0() {
 }
 }   // namespace f3m_00d07ce0
 
-// @f3 0x00d09fd0 (community match, verified in this file)
+// @f3 0x00d09fd0
 namespace f3m_00d09fd0 {
 namespace Sa9 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10897,7 +10896,7 @@ void FUN_00d09fd0() {
 }
 }   // namespace f3m_00d09fd0
 
-// @f3 0x00d10300 (community match, verified in this file)
+// @f3 0x00d10300
 namespace uc15 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010ff904;
@@ -10908,7 +10907,7 @@ extern const char DAT_00e4a6ec;
 void FUN_00d10300() { DAT_010ff904.FUN_009b08a0(&DAT_00e43b34,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97670,7,&DAT_00e4a6ec,0,0); }
 }
 
-// @f3 0x00d09610 (community match, verified in this file)
+// @f3 0x00d09610
 namespace f3m_00d09610 {
 namespace Sa19 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
@@ -10920,7 +10919,7 @@ void FUN_00d09610() {
 }
 }   // namespace f3m_00d09610
 
-// @f3 0x00d0a000 (community match, verified in this file)
+// @f3 0x00d0a000
 namespace f3m_00d0a000 {
 namespace Sa10 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10932,7 +10931,7 @@ void FUN_00d0a000() {
 }
 }   // namespace f3m_00d0a000
 
-// @f3 0x00d10330 (community match, verified in this file)
+// @f3 0x00d10330
 namespace uc16 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ff934;
@@ -10942,7 +10941,7 @@ extern const char DAT_00f97718;
 void FUN_00d10330() { DAT_010ff934.FUN_009b08a0(&DAT_00e319ac,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97718,13,0,0,0); }
 }
 
-// @f3 0x00d09670 (community match, verified in this file)
+// @f3 0x00d09670
 namespace f3m_00d09670 {
 namespace Sa20 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10954,7 +10953,7 @@ void FUN_00d09670() {
 }
 }   // namespace f3m_00d09670
 
-// @f3 0x00d10360 (community match, verified in this file)
+// @f3 0x00d10360
 namespace uc17 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ff964;
@@ -10964,7 +10963,7 @@ extern const char DAT_00f97850;
 void FUN_00d10360() { DAT_010ff964.FUN_009b08a0(&DAT_00e43b60,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97850,1,0,0,0); }
 }
 
-// @f3 0x00d0a030 (community match, verified in this file)
+// @f3 0x00d0a030
 namespace f3m_00d0a030 {
 namespace Sa11 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10976,7 +10975,7 @@ void FUN_00d0a030() {
 }
 }   // namespace f3m_00d0a030
 
-// @f3 0x00d10390 (community match, verified in this file)
+// @f3 0x00d10390
 namespace uc18 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ff994;
@@ -10987,7 +10986,7 @@ extern const char DAT_00f97868;
 void FUN_00d10390() { DAT_010ff994.FUN_009b08a0(&DAT_00e43bb4,&DAT_01100804,0,0,0,&DAT_00e4a724,1,&DAT_00f97868,2,0,0,0); }
 }
 
-// @f3 0x00d0a060 (community match, verified in this file)
+// @f3 0x00d0a060
 namespace f3m_00d0a060 {
 namespace Sa12 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10999,7 +10998,7 @@ void FUN_00d0a060() {
 }
 }   // namespace f3m_00d0a060
 
-// @f3 0x00d096a0 (community match, verified in this file)
+// @f3 0x00d096a0
 namespace f3m_00d096a0 {
 namespace Sa21 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11011,7 +11010,7 @@ void FUN_00d096a0() {
 }
 }   // namespace f3m_00d096a0
 
-// @f3 0x00d103f0 (community match, verified in this file)
+// @f3 0x00d103f0
 namespace uc19 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ff9f4;
@@ -11021,7 +11020,7 @@ extern const char DAT_00f97898;
 void FUN_00d103f0() { DAT_010ff9f4.FUN_009b08a0(&DAT_00e43bcc,&DAT_010ff9c4,0,0,0,0,0,&DAT_00f97898,1,0,0,0); }
 }
 
-// @f3 0x00d0a090 (community match, verified in this file)
+// @f3 0x00d0a090
 namespace f3m_00d0a090 {
 namespace Sa13 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11033,7 +11032,7 @@ void FUN_00d0a090() {
 }
 }   // namespace f3m_00d0a090
 
-// @f3 0x00d096d0 (community match, verified in this file)
+// @f3 0x00d096d0
 namespace f3m_00d096d0 {
 namespace Sa22 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -11045,7 +11044,7 @@ void FUN_00d096d0() {
 }
 }   // namespace f3m_00d096d0
 
-// @f3 0x00d10420 (community match, verified in this file)
+// @f3 0x00d10420
 namespace uc20 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffa24;
@@ -11055,7 +11054,7 @@ extern const char DAT_00f978b0;
 void FUN_00d10420() { DAT_010ffa24.FUN_009b08a0(&DAT_00e43be0,&DAT_01100804,0,0,0,0,0,&DAT_00f978b0,3,0,0,0); }
 }
 
-// @f3 0x00d0a0c0 (community match, verified in this file)
+// @f3 0x00d0a0c0
 namespace f3m_00d0a0c0 {
 namespace Sa14 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11067,7 +11066,7 @@ void FUN_00d0a0c0() {
 }
 }   // namespace f3m_00d0a0c0
 
-// @f3 0x00d09700 (community match, verified in this file)
+// @f3 0x00d09700
 namespace f3m_00d09700 {
 namespace Sa23 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11079,7 +11078,7 @@ void FUN_00d09700() {
 }
 }   // namespace f3m_00d09700
 
-// @f3 0x00d0a0f0 (community match, verified in this file)
+// @f3 0x00d0a0f0
 namespace f3m_00d0a0f0 {
 namespace Sa15 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11091,7 +11090,7 @@ void FUN_00d0a0f0() {
 }
 }   // namespace f3m_00d0a0f0
 
-// @f3 0x00d09730 (community match, verified in this file)
+// @f3 0x00d09730
 namespace f3m_00d09730 {
 namespace Sa24 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11103,7 +11102,7 @@ void FUN_00d09730() {
 }
 }   // namespace f3m_00d09730
 
-// @f3 0x00d0a120 (community match, verified in this file)
+// @f3 0x00d0a120
 namespace f3m_00d0a120 {
 namespace Sa16 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11115,7 +11114,7 @@ void FUN_00d0a120() {
 }
 }   // namespace f3m_00d0a120
 
-// @f3 0x00d09760 (community match, verified in this file)
+// @f3 0x00d09760
 namespace f3m_00d09760 {
 namespace Sa25 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11127,7 +11126,7 @@ void FUN_00d09760() {
 }
 }   // namespace f3m_00d09760
 
-// @f3 0x00d0a150 (community match, verified in this file)
+// @f3 0x00d0a150
 namespace f3m_00d0a150 {
 namespace Sa17 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11139,7 +11138,7 @@ void FUN_00d0a150() {
 }
 }   // namespace f3m_00d0a150
 
-// @f3 0x00d09790 (community match, verified in this file)
+// @f3 0x00d09790
 namespace f3m_00d09790 {
 namespace Sa26 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11151,7 +11150,7 @@ void FUN_00d09790() {
 }
 }   // namespace f3m_00d09790
 
-// @f3 0x00d10450 (community match, verified in this file)
+// @f3 0x00d10450
 namespace uc21 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffa54;
@@ -11161,7 +11160,7 @@ extern const char DAT_00f978f8;
 void FUN_00d10450() { DAT_010ffa54.FUN_009b08a0(&DAT_00e43bf0,&DAT_01100804,0,0,0,0,0,&DAT_00f978f8,7,0,0,0); }
 }
 
-// @f3 0x00d0a190 (community match, verified in this file)
+// @f3 0x00d0a190
 namespace f3m_00d0a190 {
 namespace Sa18 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
@@ -11173,7 +11172,7 @@ void FUN_00d0a190() {
 }
 }   // namespace f3m_00d0a190
 
-// @f3 0x00d097c0 (community match, verified in this file)
+// @f3 0x00d097c0
 namespace f3m_00d097c0 {
 namespace Sa27 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11185,7 +11184,7 @@ void FUN_00d097c0() {
 }
 }   // namespace f3m_00d097c0
 
-// @f3 0x00d10480 (community match, verified in this file)
+// @f3 0x00d10480
 namespace uc22 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010ffa84;
@@ -11196,7 +11195,7 @@ extern const char DAT_00e4a738;
 void FUN_00d10480() { DAT_010ffa84.FUN_009b08a0(&DAT_00e43c08,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f979a0,8,&DAT_00e4a738,0,0); }
 }
 
-// @f3 0x00d0a1d0 (community match, verified in this file)
+// @f3 0x00d0a1d0
 namespace f3m_00d0a1d0 {
 namespace Sa19 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11208,7 +11207,7 @@ void FUN_00d0a1d0() {
 }
 }   // namespace f3m_00d0a1d0
 
-// @f3 0x00d09820 (community match, verified in this file)
+// @f3 0x00d09820
 namespace f3m_00d09820 {
 namespace Sa28 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11220,7 +11219,7 @@ void FUN_00d09820() {
 }
 }   // namespace f3m_00d09820
 
-// @f3 0x00d104b0 (community match, verified in this file)
+// @f3 0x00d104b0
 namespace uc23 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffab4;
@@ -11230,7 +11229,7 @@ extern const char DAT_00f97a60;
 void FUN_00d104b0() { DAT_010ffab4.FUN_009b08a0(&DAT_00e43c14,&DAT_01100804,0,0,0,0,0,&DAT_00f97a60,2,0,0,0); }
 }
 
-// @f3 0x00d0a200 (community match, verified in this file)
+// @f3 0x00d0a200
 namespace f3m_00d0a200 {
 namespace Sa20 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11242,7 +11241,7 @@ void FUN_00d0a200() {
 }
 }   // namespace f3m_00d0a200
 
-// @f3 0x00d098a0 (community match, verified in this file)
+// @f3 0x00d098a0
 namespace f3m_00d098a0 {
 namespace Sa29 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
@@ -11254,7 +11253,7 @@ void FUN_00d098a0() {
 }
 }   // namespace f3m_00d098a0
 
-// @f3 0x00d10510 (community match, verified in this file)
+// @f3 0x00d10510
 namespace uc24 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffb14;
@@ -11263,7 +11262,7 @@ extern const char DAT_00f97a90;
 void FUN_00d10510() { DAT_010ffb14.FUN_009b08a0(&DAT_00e43c40,0,0,0,0,0,0,&DAT_00f97a90,2,0,0,0); }
 }
 
-// @f3 0x00d0a230 (community match, verified in this file)
+// @f3 0x00d0a230
 namespace f3m_00d0a230 {
 namespace Sa21 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11275,7 +11274,7 @@ void FUN_00d0a230() {
 }
 }   // namespace f3m_00d0a230
 
-// @f3 0x00d10540 (community match, verified in this file)
+// @f3 0x00d10540
 namespace uc25 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffb44;
@@ -11285,7 +11284,7 @@ extern const char DAT_00f97ac0;
 void FUN_00d10540() { DAT_010ffb44.FUN_009b08a0(&DAT_00e43c64,&DAT_010ffae4,0,0,0,0,0,&DAT_00f97ac0,2,0,0,0); }
 }
 
-// @f3 0x00d098d0 (community match, verified in this file)
+// @f3 0x00d098d0
 namespace f3m_00d098d0 {
 namespace Sa30 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11297,7 +11296,7 @@ void FUN_00d098d0() {
 }
 }   // namespace f3m_00d098d0
 
-// @f3 0x00d0a260 (community match, verified in this file)
+// @f3 0x00d0a260
 namespace f3m_00d0a260 {
 namespace Sa22 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11309,7 +11308,7 @@ void FUN_00d0a260() {
 }
 }   // namespace f3m_00d0a260
 
-// @f3 0x00d10570 (community match, verified in this file)
+// @f3 0x00d10570
 namespace uc26 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffb74;
@@ -11318,7 +11317,7 @@ extern const char DAT_00f97af0;
 void FUN_00d10570() { DAT_010ffb74.FUN_009b08a0(&DAT_00e43c7c,0,0,0,0,0,0,&DAT_00f97af0,2,0,0,0); }
 }
 
-// @f3 0x00d0a290 (community match, verified in this file)
+// @f3 0x00d0a290
 namespace f3m_00d0a290 {
 namespace Sa23 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11330,7 +11329,7 @@ void FUN_00d0a290() {
 }
 }   // namespace f3m_00d0a290
 
-// @f3 0x00d105d0 (community match, verified in this file)
+// @f3 0x00d105d0
 namespace uc27 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffbd4;
@@ -11339,7 +11338,7 @@ extern const char DAT_00f97b68;
 void FUN_00d105d0() { DAT_010ffbd4.FUN_009b08a0(&DAT_00e43cc0,0,0,0,0,0,0,&DAT_00f97b68,2,0,0,0); }
 }
 
-// @f3 0x00d10600 (community match, verified in this file)
+// @f3 0x00d10600
 namespace uc28 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffc04;
@@ -11349,7 +11348,7 @@ extern const char DAT_00f97b98;
 void FUN_00d10600() { DAT_010ffc04.FUN_009b08a0(&DAT_00e43ce4,&DAT_010ffae4,0,0,0,0,0,&DAT_00f97b98,3,0,0,0); }
 }
 
-// @f3 0x00d0a2c0 (community match, verified in this file)
+// @f3 0x00d0a2c0
 namespace f3m_00d0a2c0 {
 namespace Sa24 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11361,7 +11360,7 @@ void FUN_00d0a2c0() {
 }
 }   // namespace f3m_00d0a2c0
 
-// @f3 0x00d10630 (community match, verified in this file)
+// @f3 0x00d10630
 namespace uc29 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffc34;
@@ -11370,7 +11369,7 @@ extern const char DAT_00f97be0;
 void FUN_00d10630() { DAT_010ffc34.FUN_009b08a0(&DAT_00e43d04,0,0,0,0,0,0,&DAT_00f97be0,2,0,0,0); }
 }
 
-// @f3 0x00d0a2f0 (community match, verified in this file)
+// @f3 0x00d0a2f0
 namespace f3m_00d0a2f0 {
 namespace Sa25 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11382,7 +11381,7 @@ void FUN_00d0a2f0() {
 }
 }   // namespace f3m_00d0a2f0
 
-// @f3 0x00d0a330 (community match, verified in this file)
+// @f3 0x00d0a330
 namespace f3m_00d0a330 {
 namespace Sa26 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
@@ -11394,7 +11393,7 @@ void FUN_00d0a330() {
 }
 }   // namespace f3m_00d0a330
 
-// @f3 0x00d09900 (community match, verified in this file)
+// @f3 0x00d09900
 namespace f3m_00d09900 {
 namespace Sa31 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11406,7 +11405,7 @@ void FUN_00d09900() {
 }
 }   // namespace f3m_00d09900
 
-// @f3 0x00d0a360 (community match, verified in this file)
+// @f3 0x00d0a360
 namespace f3m_00d0a360 {
 namespace Sa27 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11418,7 +11417,7 @@ void FUN_00d0a360() {
 }
 }   // namespace f3m_00d0a360
 
-// @f3 0x00d09930 (community match, verified in this file)
+// @f3 0x00d09930
 namespace f3m_00d09930 {
 namespace Sa32 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11430,7 +11429,7 @@ void FUN_00d09930() {
 }
 }   // namespace f3m_00d09930
 
-// @f3 0x00d0a390 (community match, verified in this file)
+// @f3 0x00d0a390
 namespace f3m_00d0a390 {
 namespace Sa28 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11442,7 +11441,7 @@ void FUN_00d0a390() {
 }
 }   // namespace f3m_00d0a390
 
-// @f3 0x00d09990 (community match, verified in this file)
+// @f3 0x00d09990
 namespace f3m_00d09990 {
 namespace Sa33 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11454,7 +11453,7 @@ void FUN_00d09990() {
 }
 }   // namespace f3m_00d09990
 
-// @f3 0x00d10690 (community match, verified in this file)
+// @f3 0x00d10690
 namespace uc30 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffc94;
@@ -11463,7 +11462,7 @@ extern const char DAT_00f97c60;
 void FUN_00d10690() { DAT_010ffc94.FUN_009b08a0(&DAT_00e43d44,0,0,0,0,0,0,&DAT_00f97c60,4,0,0,0); }
 }
 
-// @f3 0x00d099c0 (community match, verified in this file)
+// @f3 0x00d099c0
 namespace f3m_00d099c0 {
 namespace Sa34 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11475,7 +11474,7 @@ void FUN_00d099c0() {
 }
 }   // namespace f3m_00d099c0
 
-// @f3 0x00d0a3c0 (community match, verified in this file)
+// @f3 0x00d0a3c0
 namespace f3m_00d0a3c0 {
 namespace Sa29 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11487,7 +11486,7 @@ void FUN_00d0a3c0() {
 }
 }   // namespace f3m_00d0a3c0
 
-// @f3 0x00d106d0 (community match, verified in this file)
+// @f3 0x00d106d0
 namespace uc31 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffcc4;
@@ -11497,7 +11496,7 @@ extern const char DAT_00f9f700;
 void FUN_00d106d0() { DAT_010ffcc4.FUN_009b08a0(&DAT_00e43d70,0,0,0,0,&DAT_00e4a820,2,&DAT_00f9f700,11,0,0,0); }
 }
 
-// @f3 0x00d099f0 (community match, verified in this file)
+// @f3 0x00d099f0
 namespace Sa35 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f95ec;
@@ -11507,7 +11506,7 @@ void FUN_00d099f0() {
 }
 }
 
-// @f3 0x00d0a6d0 (community match, verified in this file)
+// @f3 0x00d0a6d0
 namespace f3m_00d0a6d0 {
 namespace Sa30 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11519,7 +11518,7 @@ void FUN_00d0a6d0() {
 }
 }   // namespace f3m_00d0a6d0
 
-// @f3 0x00d09a20 (community match, verified in this file)
+// @f3 0x00d09a20
 namespace Sa36 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f961c;
@@ -11529,7 +11528,7 @@ void FUN_00d09a20() {
 }
 }
 
-// @f3 0x00d0a700 (community match, verified in this file)
+// @f3 0x00d0a700
 namespace f3m_00d0a700 {
 namespace Sa31 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11541,7 +11540,7 @@ void FUN_00d0a700() {
 }
 }   // namespace f3m_00d0a700
 
-// @f3 0x00d10700 (community match, verified in this file)
+// @f3 0x00d10700
 namespace uc32 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffcf4;
@@ -11550,7 +11549,7 @@ extern const char DAT_00f97cc8;
 void FUN_00d10700() { DAT_010ffcf4.FUN_009b08a0(&DAT_00e43d90,0,0,0,0,0,0,&DAT_00f97cc8,5,0,0,0); }
 }
 
-// @f3 0x00d09a50 (community match, verified in this file)
+// @f3 0x00d09a50
 namespace Sa37 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f964c;
@@ -11560,7 +11559,7 @@ void FUN_00d09a50() {
 }
 }
 
-// @f3 0x00d0a730 (community match, verified in this file)
+// @f3 0x00d0a730
 namespace f3m_00d0a730 {
 namespace Sa32 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11572,7 +11571,7 @@ void FUN_00d0a730() {
 }
 }   // namespace f3m_00d0a730
 
-// @f3 0x00d10730 (community match, verified in this file)
+// @f3 0x00d10730
 namespace uc33 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffd24;
@@ -11581,7 +11580,7 @@ extern const char DAT_00f97d40;
 void FUN_00d10730() { DAT_010ffd24.FUN_009b08a0(&DAT_00e43db4,0,0,0,0,0,0,&DAT_00f97d40,4,0,0,0); }
 }
 
-// @f3 0x00d09a80 (community match, verified in this file)
+// @f3 0x00d09a80
 namespace Sa38 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f967c;
@@ -11591,7 +11590,7 @@ void FUN_00d09a80() {
 }
 }
 
-// @f3 0x00d0a760 (community match, verified in this file)
+// @f3 0x00d0a760
 namespace f3m_00d0a760 {
 namespace Sa33 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11603,7 +11602,7 @@ void FUN_00d0a760() {
 }
 }   // namespace f3m_00d0a760
 
-// @f3 0x00d10760 (community match, verified in this file)
+// @f3 0x00d10760
 namespace uc34 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffd54;
@@ -11612,7 +11611,7 @@ extern const char DAT_00f97da0;
 void FUN_00d10760() { DAT_010ffd54.FUN_009b08a0(&DAT_00e43de0,0,0,0,0,0,0,&DAT_00f97da0,7,0,0,0); }
 }
 
-// @f3 0x00d09ab0 (community match, verified in this file)
+// @f3 0x00d09ab0
 namespace Sa39 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010f96ac;
@@ -11622,7 +11621,7 @@ void FUN_00d09ab0() {
 }
 }
 
-// @f3 0x00d107a0 (community match, verified in this file)
+// @f3 0x00d107a0
 namespace uc35 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010ffd84;
@@ -11634,7 +11633,7 @@ extern const char DAT_00e4a848;
 void FUN_00d107a0() { DAT_010ffd84.FUN_009b08a0(&DAT_00e43f60,&DAT_010ff154,0,0,0,&DAT_00e4a780,1,&DAT_00f9f808,30,&DAT_00e4a848,0,0); }
 }
 
-// @f3 0x00d0a790 (community match, verified in this file)
+// @f3 0x00d0a790
 namespace f3m_00d0a790 {
 namespace Sa34 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11646,7 +11645,7 @@ void FUN_00d0a790() {
 }
 }   // namespace f3m_00d0a790
 
-// @f3 0x00d09af0 (community match, verified in this file)
+// @f3 0x00d09af0
 namespace Sa40 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f96dc;
@@ -11656,7 +11655,7 @@ void FUN_00d09af0() {
 }
 }
 
-// @f3 0x00d0a7c0 (community match, verified in this file)
+// @f3 0x00d0a7c0
 namespace f3m_00d0a7c0 {
 namespace Sa35 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11668,7 +11667,7 @@ void FUN_00d0a7c0() {
 }
 }   // namespace f3m_00d0a7c0
 
-// @f3 0x00d10800 (community match, verified in this file)
+// @f3 0x00d10800
 namespace uc36 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffdb4;
@@ -11679,7 +11678,7 @@ extern const char DAT_00f9fad8;
 void FUN_00d10800() { DAT_010ffdb4.FUN_009b08a0(&DAT_00e43f7c,&DAT_010ff154,0,0,0,&DAT_00e4a908,2,&DAT_00f9fad8,2,0,0,0); }
 }
 
-// @f3 0x00d10840 (community match, verified in this file)
+// @f3 0x00d10840
 namespace uc37 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffde4;
@@ -11690,7 +11689,7 @@ extern const char DAT_00f9fb08;
 void FUN_00d10840() { DAT_010ffde4.FUN_009b08a0(&DAT_00e43fb4,&DAT_010ffdb4,0,0,0,&DAT_00e4a960,2,&DAT_00f9fb08,12,0,0,0); }
 }
 
-// @f3 0x00d0a7f0 (community match, verified in this file)
+// @f3 0x00d0a7f0
 namespace f3m_00d0a7f0 {
 namespace Sa36 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11702,7 +11701,7 @@ void FUN_00d0a7f0() {
 }
 }   // namespace f3m_00d0a7f0
 
-// @f3 0x00d10870 (community match, verified in this file)
+// @f3 0x00d10870
 namespace uc38 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffe14;
@@ -11713,7 +11712,7 @@ extern const char DAT_00f97e58;
 void FUN_00d10870() { DAT_010ffe14.FUN_009b08a0(&DAT_00e43fd0,&DAT_010ffdb4,0,0,0,&DAT_00e4a9a8,1,&DAT_00f97e58,9,0,0,0); }
 }
 
-// @f3 0x00d0a820 (community match, verified in this file)
+// @f3 0x00d0a820
 namespace f3m_00d0a820 {
 namespace Sa37 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11725,7 +11724,7 @@ void FUN_00d0a820() {
 }
 }   // namespace f3m_00d0a820
 
-// @f3 0x00d108a0 (community match, verified in this file)
+// @f3 0x00d108a0
 namespace uc39 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_010ffe44;
@@ -11735,7 +11734,7 @@ extern const char DAT_00e4a9bc;
 void FUN_00d108a0() { DAT_010ffe44.FUN_009b08a0(&DAT_00e43ff0,0,0,0,0,0,0,&DAT_00f97f30,6,&DAT_00e4a9bc,0,0); }
 }
 
-// @f3 0x00d0a850 (community match, verified in this file)
+// @f3 0x00d0a850
 namespace f3m_00d0a850 {
 namespace Sa38 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11747,7 +11746,7 @@ void FUN_00d0a850() {
 }
 }   // namespace f3m_00d0a850
 
-// @f3 0x00d0a890 (community match, verified in this file)
+// @f3 0x00d0a890
 namespace f3m_00d0a890 {
 namespace Sa39 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
@@ -11759,7 +11758,7 @@ void FUN_00d0a890() {
 }
 }   // namespace f3m_00d0a890
 
-// @f3 0x00d108d0 (community match, verified in this file)
+// @f3 0x00d108d0
 namespace uc40 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffe74;
@@ -11769,7 +11768,7 @@ extern const char DAT_00f97fc0;
 void FUN_00d108d0() { DAT_010ffe74.FUN_009b08a0(&DAT_00e44010,&DAT_01100804,0,0,0,0,0,&DAT_00f97fc0,1,0,0,0); }
 }
 
-// @f3 0x00d0a8c0 (community match, verified in this file)
+// @f3 0x00d0a8c0
 namespace f3m_00d0a8c0 {
 namespace Sa40 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11781,7 +11780,7 @@ void FUN_00d0a8c0() {
 }
 }   // namespace f3m_00d0a8c0
 
-// @f3 0x00d0a8f0 (community match, verified in this file)
+// @f3 0x00d0a8f0
 namespace Sa41 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa3fc;
@@ -11791,7 +11790,7 @@ void FUN_00d0a8f0() {
 }
 }
 
-// @f3 0x00d0a920 (community match, verified in this file)
+// @f3 0x00d0a920
 namespace Sa42 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa42c;
@@ -11801,7 +11800,7 @@ void FUN_00d0a920() {
 }
 }
 
-// @f3 0x00d10910 (community match, verified in this file)
+// @f3 0x00d10910
 namespace uc41 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffea4;
@@ -11811,7 +11810,7 @@ extern const char DAT_00f9fc28;
 void FUN_00d10910() { DAT_010ffea4.FUN_009b08a0(&DAT_00e44028,0,0,0,0,&DAT_00e4aa08,1,&DAT_00f9fc28,2,0,0,0); }
 }
 
-// @f3 0x00d0a960 (community match, verified in this file)
+// @f3 0x00d0a960
 namespace Sa43 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa45c;
@@ -11821,7 +11820,7 @@ void FUN_00d0a960() {
 }
 }
 
-// @f3 0x00d10940 (community match, verified in this file)
+// @f3 0x00d10940
 namespace uc42 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffed4;
@@ -11830,7 +11829,7 @@ extern const char DAT_00f97fe0;
 void FUN_00d10940() { DAT_010ffed4.FUN_009b08a0(&DAT_00e44038,0,0,0,0,0,0,&DAT_00f97fe0,4,0,0,0); }
 }
 
-// @f3 0x00d10970 (community match, verified in this file)
+// @f3 0x00d10970
 namespace uc43 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010fff04;
@@ -11839,7 +11838,7 @@ extern const char DAT_00f98040;
 void FUN_00d10970() { DAT_010fff04.FUN_009b08a0(&DAT_00e44050,0,0,0,0,0,0,&DAT_00f98040,2,0,0,0); }
 }
 
-// @f3 0x00d1c560 (community match, verified in this file)
+// @f3 0x00d1c560
 namespace f3_00d1c560 {
 struct Obj_0110b0c4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -11854,7 +11853,7 @@ void __cdecl FUN_00d1c560() {
     f3_00d1c560::DAT_0110b0c4.FUN_009b08a0(&f3_00d1c560::DAT_00e44028, 0, 0, 0, 0, &f3_00d1c560::DAT_00e4fde8, 1, &f3_00d1c560::DAT_00fb87d0, 2, 0, 0, 0);
 }
 
-// @f3 0x00d109a0 (community match, verified in this file)
+// @f3 0x00d109a0
 namespace uc44 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_010fff34;
@@ -11865,7 +11864,7 @@ extern const char DAT_00f98070;
 void FUN_00d109a0() { DAT_010fff34.FUN_009b08a0(&DAT_00e44068,&DAT_01100804,0,0,0,&DAT_00e4aa34,1,&DAT_00f98070,1,0,0,0); }
 }
 
-// @f3 0x00d109d0 (community match, verified in this file)
+// @f3 0x00d109d0
 namespace uc45 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010fff64;
@@ -11874,7 +11873,7 @@ extern const char DAT_00f98088;
 void FUN_00d109d0() { DAT_010fff64.FUN_009b08a0(&DAT_00e44078,0,0,0,0,0,0,&DAT_00f98088,1,0,0,0); }
 }
 
-// @f3 0x00d10a00 (community match, verified in this file)
+// @f3 0x00d10a00
 namespace uc46 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010fff94;
@@ -11884,7 +11883,7 @@ extern const char DAT_00f980a0;
 void FUN_00d10a00() { DAT_010fff94.FUN_009b08a0(&DAT_00e4408c,&DAT_01100804,0,0,0,0,0,&DAT_00f980a0,9,0,0,0); }
 }
 
-// @f3 0x00d1d2b0 (community match, verified in this file)
+// @f3 0x00d1d2b0
 namespace f3_00d1d2b0 {
 struct Obj_0110bc64 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -11898,7 +11897,7 @@ void __cdecl FUN_00d1d2b0() {
     f3_00d1d2b0::DAT_0110bc64.FUN_009b08a0(&f3_00d1d2b0::DAT_00e44b40, 0, 0, 0, 0, 0, 0, &f3_00d1d2b0::DAT_00fb2490, 1, 0, 0, 0);
 }
 
-// @f3 0x00d10a30 (community match, verified in this file)
+// @f3 0x00d10a30
 namespace uc47 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010fffc4;
@@ -11907,7 +11906,7 @@ extern const char DAT_00f98178;
 void FUN_00d10a30() { DAT_010fffc4.FUN_009b08a0(&DAT_00e440a8,0,0,0,0,0,0,&DAT_00f98178,5,0,0,0); }
 }
 
-// @f3 0x00d0a9c0 (community match, verified in this file)
+// @f3 0x00d0a9c0
 namespace Sa44 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa48c;
@@ -11917,7 +11916,7 @@ void FUN_00d0a9c0() {
 }
 }
 
-// @f3 0x00d10a60 (community match, verified in this file)
+// @f3 0x00d10a60
 namespace uc48 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010ffff4;
@@ -11926,7 +11925,7 @@ extern const char DAT_00f981f0;
 void FUN_00d10a60() { DAT_010ffff4.FUN_009b08a0(&DAT_00e440c4,0,0,0,0,0,0,&DAT_00f981f0,3,0,0,0); }
 }
 
-// @f3 0x00d10a90 (community match, verified in this file)
+// @f3 0x00d10a90
 namespace uc49 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_01100024;
@@ -11937,7 +11936,7 @@ extern const char DAT_00e4aa48;
 void FUN_00d10a90() { DAT_01100024.FUN_009b08a0(&DAT_00e31b1c,&DAT_01100804,0,0,0,0,0,&DAT_00f98238,22,&DAT_00e4aa48,0,0); }
 }
 
-// @f3 0x00d10ac0 (community match, verified in this file)
+// @f3 0x00d10ac0
 namespace uc50 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100054;
@@ -11947,7 +11946,7 @@ extern const char DAT_00f98448;
 void FUN_00d10ac0() { DAT_01100054.FUN_009b08a0(&DAT_00e440e4,&DAT_010ff154,0,0,0,0,0,&DAT_00f98448,1,0,0,0); }
 }
 
-// @f3 0x00d10b40 (community match, verified in this file)
+// @f3 0x00d10b40
 namespace uc51 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100084;
@@ -11956,7 +11955,7 @@ extern const char DAT_00f9fc58;
 void FUN_00d10b40() { DAT_01100084.FUN_009b08a0(&DAT_00e441e4,0,0,0,0,0,0,&DAT_00f9fc58,26,0,0,0); }
 }
 
-// @f3 0x00d10bc0 (community match, verified in this file)
+// @f3 0x00d10bc0
 namespace uc52 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_011000b4;
@@ -11967,7 +11966,7 @@ extern const char DAT_00f9fec8;
 void FUN_00d10bc0() { DAT_011000b4.FUN_009b08a0(&DAT_00e442d8,&DAT_010ff394,0,0,0,&DAT_00e4aadc,2,&DAT_00f9fec8,40,0,0,0); }
 }
 
-// @f3 0x00d0aa00 (community match, verified in this file)
+// @f3 0x00d0aa00
 namespace Sa45 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa4bc;
@@ -11977,7 +11976,7 @@ void FUN_00d0aa00() {
 }
 }
 
-// @f3 0x00d10bf0 (community match, verified in this file)
+// @f3 0x00d10bf0
 namespace uc53 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011000e4;
@@ -11987,7 +11986,7 @@ extern const char DAT_00f98468;
 void FUN_00d10bf0() { DAT_011000e4.FUN_009b08a0(&DAT_00e442f0,&DAT_010ff154,0,0,0,0,0,&DAT_00f98468,3,0,0,0); }
 }
 
-// @f3 0x00d0aa30 (community match, verified in this file)
+// @f3 0x00d0aa30
 namespace Sa46 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa4ec;
@@ -11997,7 +11996,7 @@ void FUN_00d0aa30() {
 }
 }
 
-// @f3 0x00d10c20 (community match, verified in this file)
+// @f3 0x00d10c20
 namespace uc54 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100114;
@@ -12006,7 +12005,7 @@ extern const char DAT_00f984b0;
 void FUN_00d10c20() { DAT_01100114.FUN_009b08a0(&DAT_00e4430c,0,0,0,0,0,0,&DAT_00f984b0,3,0,0,0); }
 }
 
-// @f3 0x00d0b9f0 (community match, verified in this file)
+// @f3 0x00d0b9f0
 namespace f3_00d0b9f0 {
 struct Obj_010fb2cc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -12020,7 +12019,7 @@ void __cdecl FUN_00d0b9f0() {
     f3_00d0b9f0::DAT_010fb2cc.FUN_009b08a0(&f3_00d0b9f0::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, &f3_00d0b9f0::DAT_00f8ce44, 2, 0, 0, 0);
 }
 
-// @f3 0x00d10c80 (community match, verified in this file)
+// @f3 0x00d10c80
 namespace uc55 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_01100174;
@@ -12031,7 +12030,7 @@ extern const char DAT_00e4ab04;
 void FUN_00d10c80() { DAT_01100174.FUN_009b08a0(&DAT_00e4435c,&DAT_010ff154,0,0,0,0,0,&DAT_00f98540,7,&DAT_00e4ab04,0,0); }
 }
 
-// @f3 0x00d10cb0 (community match, verified in this file)
+// @f3 0x00d10cb0
 namespace uc56 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_011001a4;
@@ -12042,7 +12041,7 @@ extern const char DAT_00e4ab28;
 void FUN_00d10cb0() { DAT_011001a4.FUN_009b08a0(&DAT_00e44378,&DAT_01100174,0,0,0,0,0,&DAT_00f985e8,3,&DAT_00e4ab28,0,0); }
 }
 
-// @f3 0x00d10d00 (community match, verified in this file)
+// @f3 0x00d10d00
 namespace uc57 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_011001d4;
@@ -12053,7 +12052,7 @@ extern const char DAT_00fa0288;
 void FUN_00d10d00() { DAT_011001d4.FUN_009b08a0(&DAT_00e44414,&DAT_010ff3c4,0,0,0,&DAT_00e4ab68,2,&DAT_00fa0288,11,0,0,0); }
 }
 
-// @f3 0x00d10d30 (community match, verified in this file)
+// @f3 0x00d10d30
 namespace uc58 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100204;
@@ -12063,7 +12062,7 @@ extern const char DAT_00f98638;
 void FUN_00d10d30() { DAT_01100204.FUN_009b08a0(&DAT_00e4442c,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f98638,8,0,0,0); }
 }
 
-// @f3 0x00d10d60 (community match, verified in this file)
+// @f3 0x00d10d60
 namespace uc59 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100234;
@@ -12072,7 +12071,7 @@ extern const char DAT_00f986f8;
 void FUN_00d10d60() { DAT_01100234.FUN_009b08a0(&DAT_00e4444c,0,0,0,0,0,0,&DAT_00f986f8,2,0,0,0); }
 }
 
-// @f3 0x00d10d90 (community match, verified in this file)
+// @f3 0x00d10d90
 namespace uc60 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100264;
@@ -12082,7 +12081,7 @@ extern const char DAT_00f98728;
 void FUN_00d10d90() { DAT_01100264.FUN_009b08a0(&DAT_00e44468,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f98728,11,0,0,0); }
 }
 
-// @f3 0x00d10dc0 (community match, verified in this file)
+// @f3 0x00d10dc0
 namespace uc61 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100294;
@@ -12092,7 +12091,7 @@ extern const char DAT_00f98830;
 void FUN_00d10dc0() { DAT_01100294.FUN_009b08a0(&DAT_00e4447c,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f98830,13,0,0,0); }
 }
 
-// @f3 0x00d10df0 (community match, verified in this file)
+// @f3 0x00d10df0
 namespace uc62 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_011002c4;
@@ -12103,7 +12102,7 @@ extern const char DAT_00f98970;
 void FUN_00d10df0() { DAT_011002c4.FUN_009b08a0(&DAT_00e31a08,&DAT_010ff3c4,0,0,0,&DAT_00e4aba0,1,&DAT_00f98970,29,0,0,0); }
 }
 
-// @f3 0x00d10e20 (community match, verified in this file)
+// @f3 0x00d10e20
 namespace uc63 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011002f4;
@@ -12113,7 +12112,7 @@ extern const char DAT_00f98c28;
 void FUN_00d10e20() { DAT_011002f4.FUN_009b08a0(&DAT_00e44494,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f98c28,3,0,0,0); }
 }
 
-// @f3 0x00d10e50 (community match, verified in this file)
+// @f3 0x00d10e50
 namespace uc64 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_01100324;
@@ -12124,7 +12123,7 @@ extern const char DAT_00e4abb4;
 void FUN_00d10e50() { DAT_01100324.FUN_009b08a0(&DAT_00e444b4,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f98c70,3,&DAT_00e4abb4,0,0); }
 }
 
-// @f3 0x00d10e80 (community match, verified in this file)
+// @f3 0x00d10e80
 namespace uc65 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100354;
@@ -12134,7 +12133,7 @@ extern const char DAT_00f98cb8;
 void FUN_00d10e80() { DAT_01100354.FUN_009b08a0(&DAT_00e444d8,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f98cb8,6,0,0,0); }
 }
 
-// @f3 0x00d1e550 (community match, verified in this file)
+// @f3 0x00d1e550
 namespace f3_00d1e550 {
 struct Obj_0110ce04 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -12148,7 +12147,7 @@ void __cdecl FUN_00d1e550() {
     f3_00d1e550::DAT_0110ce04.FUN_009b08a0(&f3_00d1e550::DAT_00e4c9f0, 0, 0, 0, 0, 0, 0, &f3_00d1e550::DAT_00fb3d30, 4, 0, 0, 0);
 }
 
-// @f3 0x00d10eb0 (community match, verified in this file)
+// @f3 0x00d10eb0
 namespace uc66 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100384;
@@ -12158,7 +12157,7 @@ extern const char DAT_00f98d48;
 void FUN_00d10eb0() { DAT_01100384.FUN_009b08a0(&DAT_00e444ec,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f98d48,5,0,0,0); }
 }
 
-// @f3 0x00d19400 (community match, verified in this file)
+// @f3 0x00d19400
 namespace f3_00d19400 {
 struct Obj_0110816c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -12173,7 +12172,7 @@ void __cdecl FUN_00d19400() {
     f3_00d19400::DAT_0110816c.FUN_009b08a0(&f3_00d19400::DAT_00e45a88, &f3_00d19400::DAT_0110801c, 0, 0, 0, 0, 0, &f3_00d19400::DAT_00fa85b8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d10ef0 (community match, verified in this file)
+// @f3 0x00d10ef0
 namespace uc67 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_011003b4;
@@ -12185,7 +12184,7 @@ extern const char DAT_00e4abf4;
 void FUN_00d10ef0() { DAT_011003b4.FUN_009b08a0(&DAT_00e31a3c,&DAT_010ff3c4,0,0,0,&DAT_00e4abe0,1,&DAT_00fa0390,7,&DAT_00e4abf4,0,0); }
 }
 
-// @f3 0x00d10f30 (community match, verified in this file)
+// @f3 0x00d10f30
 namespace uc68 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011003e4;
@@ -12195,7 +12194,7 @@ extern const char DAT_00f98dc0;
 void FUN_00d10f30() { DAT_011003e4.FUN_009b08a0(&DAT_00e44518,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f98dc0,5,0,0,0); }
 }
 
-// @f3 0x00d10fa0 (community match, verified in this file)
+// @f3 0x00d10fa0
 namespace uc69 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100444;
@@ -12205,7 +12204,7 @@ extern const char DAT_00f98e40;
 void FUN_00d10fa0() { DAT_01100444.FUN_009b08a0(&DAT_00e44570,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f98e40,10,0,0,0); }
 }
 
-// @f3 0x00d0aa90 (community match, verified in this file)
+// @f3 0x00d0aa90
 namespace Sa47 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa54c;
@@ -12215,7 +12214,7 @@ void FUN_00d0aa90() {
 }
 }
 
-// @f3 0x00d10fd0 (community match, verified in this file)
+// @f3 0x00d10fd0
 namespace uc70 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100474;
@@ -12225,7 +12224,7 @@ extern const char DAT_00f98f30;
 void FUN_00d10fd0() { DAT_01100474.FUN_009b08a0(&DAT_00e4458c,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f98f30,4,0,0,0); }
 }
 
-// @f3 0x00d0aad0 (community match, verified in this file)
+// @f3 0x00d0aad0
 namespace Sa48 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa57c;
@@ -12235,7 +12234,7 @@ void FUN_00d0aad0() {
 }
 }
 
-// @f3 0x00d11040 (community match, verified in this file)
+// @f3 0x00d11040
 namespace uc71 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_011004d4;
@@ -12247,7 +12246,7 @@ extern const char DAT_00e4ace0;
 void FUN_00d11040() { DAT_011004d4.FUN_009b08a0(&DAT_00e44740,&DAT_010ff3c4,0,0,0,&DAT_00e4accc,1,&DAT_00f98f98,19,&DAT_00e4ace0,0,0); }
 }
 
-// @f3 0x00d0ab00 (community match, verified in this file)
+// @f3 0x00d0ab00
 namespace Sa49 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa5ac;
@@ -12257,7 +12256,7 @@ void FUN_00d0ab00() {
 }
 }
 
-// @f3 0x00d11080 (community match, verified in this file)
+// @f3 0x00d11080
 namespace uc72 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100504;
@@ -12267,7 +12266,7 @@ extern const char DAT_00f99160;
 void FUN_00d11080() { DAT_01100504.FUN_009b08a0(&DAT_00e44760,&DAT_01100804,0,0,0,0,0,&DAT_00f99160,4,0,0,0); }
 }
 
-// @f3 0x00d0ab30 (community match, verified in this file)
+// @f3 0x00d0ab30
 namespace Sa50 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa5dc;
@@ -12277,7 +12276,7 @@ void FUN_00d0ab30() {
 }
 }
 
-// @f3 0x00d110e0 (community match, verified in this file)
+// @f3 0x00d110e0
 namespace uc73 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100534;
@@ -12288,7 +12287,7 @@ extern const char DAT_00fa0738;
 void FUN_00d110e0() { DAT_01100534.FUN_009b08a0(&DAT_00e4486c,&DAT_010ff3c4,0,0,0,&DAT_00e4ad88,3,&DAT_00fa0738,22,0,0,0); }
 }
 
-// @f3 0x00d0ab60 (community match, verified in this file)
+// @f3 0x00d0ab60
 namespace Sa51 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa60c;
@@ -12298,7 +12297,7 @@ void FUN_00d0ab60() {
 }
 }
 
-// @f3 0x00d11110 (community match, verified in this file)
+// @f3 0x00d11110
 namespace uc74 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100564;
@@ -12308,7 +12307,7 @@ extern const char DAT_00f991d0;
 void FUN_00d11110() { DAT_01100564.FUN_009b08a0(&DAT_00e44888,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f991d0,3,0,0,0); }
 }
 
-// @f3 0x00d0ab90 (community match, verified in this file)
+// @f3 0x00d0ab90
 namespace Sa52 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa63c;
@@ -12318,7 +12317,7 @@ void FUN_00d0ab90() {
 }
 }
 
-// @f3 0x00d11140 (community match, verified in this file)
+// @f3 0x00d11140
 namespace uc75 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100594;
@@ -12328,7 +12327,7 @@ extern const char DAT_00f99218;
 void FUN_00d11140() { DAT_01100594.FUN_009b08a0(&DAT_00e4489c,&DAT_010ff9c4,0,0,0,0,0,&DAT_00f99218,4,0,0,0); }
 }
 
-// @f3 0x00d0abc0 (community match, verified in this file)
+// @f3 0x00d0abc0
 namespace Sa53 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fa66c;
@@ -12338,7 +12337,7 @@ void FUN_00d0abc0() {
 }
 }
 
-// @f3 0x00d11170 (community match, verified in this file)
+// @f3 0x00d11170
 namespace uc76 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_011005c4;
@@ -12349,7 +12348,7 @@ extern const char DAT_00e4adc4;
 void FUN_00d11170() { DAT_011005c4.FUN_009b08a0(&DAT_00e448b8,&DAT_010ffde4,0,0,0,0,0,&DAT_00f99278,5,&DAT_00e4adc4,0,0); }
 }
 
-// @f3 0x00d111a0 (community match, verified in this file)
+// @f3 0x00d111a0
 namespace uc77 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011005f4;
@@ -12358,7 +12357,7 @@ extern const char DAT_00f992f0;
 void FUN_00d111a0() { DAT_011005f4.FUN_009b08a0(&DAT_00e448dc,0,0,0,0,0,0,&DAT_00f992f0,3,0,0,0); }
 }
 
-// @f3 0x00d111d0 (community match, verified in this file)
+// @f3 0x00d111d0
 namespace uc78 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100624;
@@ -12367,7 +12366,7 @@ extern const char DAT_00f99338;
 void FUN_00d111d0() { DAT_01100624.FUN_009b08a0(&DAT_00e44908,0,0,0,0,0,0,&DAT_00f99338,3,0,0,0); }
 }
 
-// @f3 0x00d11200 (community match, verified in this file)
+// @f3 0x00d11200
 namespace uc79 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100654;
@@ -12376,7 +12375,7 @@ extern const char DAT_00f99380;
 void FUN_00d11200() { DAT_01100654.FUN_009b08a0(&DAT_00e44930,0,0,0,0,0,0,&DAT_00f99380,3,0,0,0); }
 }
 
-// @f3 0x00d1dcf0 (community match, verified in this file)
+// @f3 0x00d1dcf0
 struct Obj_d1dcf0 {
     void FUN_009b08a0(const char* name, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 };
@@ -12387,7 +12386,7 @@ void __cdecl FUN_00d1dcf0() {
     DAT_0110c654.FUN_009b08a0(DAT_00e44efc, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d11230 (community match, verified in this file)
+// @f3 0x00d11230
 namespace uc80 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100684;
@@ -12396,7 +12395,7 @@ extern const char DAT_00f993c8;
 void FUN_00d11230() { DAT_01100684.FUN_009b08a0(&DAT_00e4495c,0,0,0,0,0,0,&DAT_00f993c8,7,0,0,0); }
 }
 
-// @f3 0x00d11260 (community match, verified in this file)
+// @f3 0x00d11260
 namespace uc81 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011006b4;
@@ -12405,7 +12404,7 @@ extern const char DAT_00f99470;
 void FUN_00d11260() { DAT_011006b4.FUN_009b08a0(&DAT_00e44978,0,0,0,0,0,0,&DAT_00f99470,2,0,0,0); }
 }
 
-// @f3 0x00d11290 (community match, verified in this file)
+// @f3 0x00d11290
 namespace uc82 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_011006e4;
@@ -12415,7 +12414,7 @@ extern const char DAT_00f994a8;
 void FUN_00d11290() { DAT_011006e4.FUN_009b08a0(&DAT_00e44984,0,0,0,0,&DAT_00e4ae04,2,&DAT_00f994a8,3,0,0,0); }
 }
 
-// @f3 0x00d112c0 (community match, verified in this file)
+// @f3 0x00d112c0
 namespace uc83 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100714;
@@ -12424,7 +12423,7 @@ extern const char DAT_00f994f0;
 void FUN_00d112c0() { DAT_01100714.FUN_009b08a0(&DAT_00e44998,0,0,0,0,0,0,&DAT_00f994f0,5,0,0,0); }
 }
 
-// @f3 0x00d112f0 (community match, verified in this file)
+// @f3 0x00d112f0
 namespace uc84 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100744;
@@ -12433,7 +12432,7 @@ extern const char DAT_00f99568;
 void FUN_00d112f0() { DAT_01100744.FUN_009b08a0(&DAT_00e449ac,0,0,0,0,0,0,&DAT_00f99568,2,0,0,0); }
 }
 
-// @f3 0x00d11320 (community match, verified in this file)
+// @f3 0x00d11320
 namespace uc85 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100774;
@@ -12442,7 +12441,7 @@ extern const char DAT_00f99598;
 void FUN_00d11320() { DAT_01100774.FUN_009b08a0(&DAT_00e449d0,0,0,0,0,0,0,&DAT_00f99598,1,0,0,0); }
 }
 
-// @f3 0x00d0fff0 (community match, verified in this file)
+// @f3 0x00d0fff0
 namespace Sa54 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff604;
@@ -12452,7 +12451,7 @@ void FUN_00d0fff0() {
 }
 }
 
-// @f3 0x00d1d890 (community match, verified in this file)
+// @f3 0x00d1d890
 namespace f3_00d1d890 {
 struct Obj_0110c204 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -12466,7 +12465,7 @@ void __cdecl FUN_00d1d890() {
     f3_00d1d890::DAT_0110c204.FUN_009b08a0(&f3_00d1d890::DAT_00e44d18, 0, 0, 0, 0, 0, 0, &f3_00d1d890::DAT_00fb2b48, 1, 0, 0, 0);
 }
 
-// @f3 0x00d11360 (community match, verified in this file)
+// @f3 0x00d11360
 namespace uc86 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_011007a4;
@@ -12476,7 +12475,7 @@ extern const char DAT_00fa0948;
 void FUN_00d11360() { DAT_011007a4.FUN_009b08a0(&DAT_00e44a30,0,0,0,0,&DAT_00e4ae44,1,&DAT_00fa0948,9,0,0,0); }
 }
 
-// @f3 0x00d0ffc0 (community match, verified in this file)
+// @f3 0x00d0ffc0
 namespace Sa55 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff5d4;
@@ -12486,7 +12485,7 @@ void FUN_00d0ffc0() {
 }
 }
 
-// @f3 0x00d11390 (community match, verified in this file)
+// @f3 0x00d11390
 namespace uc87 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_011007d4;
@@ -12494,7 +12493,7 @@ extern const char DAT_00e34a5c;
 void FUN_00d11390() { DAT_011007d4.FUN_009b08a0(&DAT_00e34a5c,0,0,0,1,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d0ff90 (community match, verified in this file)
+// @f3 0x00d0ff90
 namespace Sa56 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff5a4;
@@ -12504,7 +12503,7 @@ void FUN_00d0ff90() {
 }
 }
 
-// @f3 0x00d11400 (community match, verified in this file)
+// @f3 0x00d11400
 namespace uc88 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100834;
@@ -12514,7 +12513,7 @@ extern const char DAT_00fa0a20;
 void FUN_00d11400() { DAT_01100834.FUN_009b08a0(&DAT_00e44a74,0,0,0,0,&DAT_00e4ae70,2,&DAT_00fa0a20,10,0,0,0); }
 }
 
-// @f3 0x00d1bbb0 (community match, verified in this file)
+// @f3 0x00d1bbb0
 namespace f3_00d1bbb0 {
 struct Obj_0110a794 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -12529,7 +12528,7 @@ void __cdecl FUN_00d1bbb0() {
     f3_00d1bbb0::DAT_0110a794.FUN_009b08a0(&f3_00d1bbb0::DAT_00e31ae8, &f3_00d1bbb0::DAT_0110a5b4, 0, 0, 0, 0, 0, &f3_00d1bbb0::DAT_00fafbe0, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0ff60 (community match, verified in this file)
+// @f3 0x00d0ff60
 namespace Sa57 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff574;
@@ -12539,7 +12538,7 @@ void FUN_00d0ff60() {
 }
 }
 
-// @f3 0x00d11430 (community match, verified in this file)
+// @f3 0x00d11430
 namespace uc89 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100864;
@@ -12548,7 +12547,7 @@ extern const char DAT_00f995ec;
 void FUN_00d11430() { DAT_01100864.FUN_009b08a0(&DAT_00e44a7c,0,0,0,0,0,0,&DAT_00f995ec,2,0,0,0); }
 }
 
-// @f3 0x00d0ff30 (community match, verified in this file)
+// @f3 0x00d0ff30
 namespace Sa58 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff544;
@@ -12558,7 +12557,7 @@ void FUN_00d0ff30() {
 }
 }
 
-// @f3 0x00d11470 (community match, verified in this file)
+// @f3 0x00d11470
 namespace uc90 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100894;
@@ -12568,7 +12567,7 @@ extern const char DAT_00fa0b10;
 void FUN_00d11470() { DAT_01100894.FUN_009b08a0(&DAT_00e44a8c,0,0,0,0,&DAT_00e4aea0,1,&DAT_00fa0b10,4,0,0,0); }
 }
 
-// @f3 0x00d17b70 (community match, verified in this file)
+// @f3 0x00d17b70
 namespace f3_00d17b70 {
 struct Obj_011069fc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -12582,7 +12581,7 @@ void __cdecl FUN_00d17b70() {
     f3_00d17b70::DAT_011069fc.FUN_009b08a0(&f3_00d17b70::DAT_00e44d7c, 0, 0, 0, 0, 0, 0, &f3_00d17b70::DAT_00fa6620, 8, 0, 0, 0);
 }
 
-// @f3 0x00d0ff00 (community match, verified in this file)
+// @f3 0x00d0ff00
 namespace Sa59 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff514;
@@ -12592,7 +12591,7 @@ void FUN_00d0ff00() {
 }
 }
 
-// @f3 0x00d114c0 (community match, verified in this file)
+// @f3 0x00d114c0
 namespace uc91 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_011008c4;
@@ -12602,7 +12601,7 @@ extern const char DAT_00fa0b70;
 void FUN_00d114c0() { DAT_011008c4.FUN_009b08a0(&DAT_00e44aac,0,0,0,0,&DAT_00e4b018,3,&DAT_00fa0b70,9,0,0,0); }
 }
 
-// @f3 0x00d0fed0 (community match, verified in this file)
+// @f3 0x00d0fed0
 namespace Sa60 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff4e4;
@@ -12612,7 +12611,7 @@ void FUN_00d0fed0() {
 }
 }
 
-// @f3 0x00d114f0 (community match, verified in this file)
+// @f3 0x00d114f0
 namespace uc92 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011008f4;
@@ -12621,7 +12620,7 @@ extern const char DAT_00f99628;
 void FUN_00d114f0() { DAT_011008f4.FUN_009b08a0(&DAT_00e31b40,0,0,0,0,0,0,&DAT_00f99628,2,0,0,0); }
 }
 
-// @f3 0x00d0fea0 (community match, verified in this file)
+// @f3 0x00d0fea0
 namespace Sa61 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff4b4;
@@ -12631,7 +12630,7 @@ void FUN_00d0fea0() {
 }
 }
 
-// @f3 0x00d11520 (community match, verified in this file)
+// @f3 0x00d11520
 namespace uc93 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100924;
@@ -12640,7 +12639,7 @@ extern const char DAT_00f99658;
 void FUN_00d11520() { DAT_01100924.FUN_009b08a0(&DAT_00e31b2c,0,0,0,0,0,0,&DAT_00f99658,1,0,0,0); }
 }
 
-// @f3 0x00d0fe70 (community match, verified in this file)
+// @f3 0x00d0fe70
 namespace Sa62 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff484;
@@ -12650,7 +12649,7 @@ void FUN_00d0fe70() {
 }
 }
 
-// @f3 0x00d11550 (community match, verified in this file)
+// @f3 0x00d11550
 namespace uc94 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100954;
@@ -12659,7 +12658,7 @@ extern const char DAT_00f99670;
 void FUN_00d11550() { DAT_01100954.FUN_009b08a0(&DAT_00e44abc,0,0,0,0,0,0,&DAT_00f99670,2,0,0,0); }
 }
 
-// @f3 0x00d0fe10 (community match, verified in this file)
+// @f3 0x00d0fe10
 namespace Sa63 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff424;
@@ -12669,7 +12668,7 @@ void FUN_00d0fe10() {
 }
 }
 
-// @f3 0x00d11580 (community match, verified in this file)
+// @f3 0x00d11580
 namespace uc95 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100984;
@@ -12678,7 +12677,7 @@ extern const char DAT_00f996a0;
 void FUN_00d11580() { DAT_01100984.FUN_009b08a0(&DAT_00e44ac4,0,0,0,0,0,0,&DAT_00f996a0,6,0,0,0); }
 }
 
-// @f3 0x00d0fde0 (community match, verified in this file)
+// @f3 0x00d0fde0
 namespace Sa64 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff3f4;
@@ -12688,7 +12687,7 @@ void FUN_00d0fde0() {
 }
 }
 
-// @f3 0x00d115b0 (community match, verified in this file)
+// @f3 0x00d115b0
 namespace uc96 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011009b4;
@@ -12697,7 +12696,7 @@ extern const char DAT_00f99730;
 void FUN_00d115b0() { DAT_011009b4.FUN_009b08a0(&DAT_00e44ad4,0,0,0,0,0,0,&DAT_00f99730,1,0,0,0); }
 }
 
-// @f3 0x00d0fdb0 (community match, verified in this file)
+// @f3 0x00d0fdb0
 namespace Sa65 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010ff3c4;
@@ -12707,7 +12706,7 @@ void FUN_00d0fdb0() {
 }
 }
 
-// @f3 0x00d115e0 (community match, verified in this file)
+// @f3 0x00d115e0
 namespace uc97 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011009e4;
@@ -12716,7 +12715,7 @@ extern const char DAT_00f99748;
 void FUN_00d115e0() { DAT_011009e4.FUN_009b08a0(&DAT_00e44ae0,0,0,0,0,0,0,&DAT_00f99748,2,0,0,0); }
 }
 
-// @f3 0x00d12e90 (community match, verified in this file)
+// @f3 0x00d12e90
 namespace f3_00d12e90 {
 struct Obj_01102154 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -12731,7 +12730,7 @@ void __cdecl FUN_00d12e90() {
     f3_00d12e90::DAT_01102154.FUN_009b08a0(&f3_00d12e90::DAT_00e455f4, &f3_00d12e90::DAT_01102064, 0, 0, 0, 0, 0, &f3_00d12e90::DAT_00f9b6d8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0fd80 (community match, verified in this file)
+// @f3 0x00d0fd80
 namespace Sa66 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff394;
@@ -12741,7 +12740,7 @@ void FUN_00d0fd80() {
 }
 }
 
-// @f3 0x00d11610 (community match, verified in this file)
+// @f3 0x00d11610
 namespace uc98 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100a14;
@@ -12751,7 +12750,7 @@ extern const char DAT_00f99780;
 void FUN_00d11610() { DAT_01100a14.FUN_009b08a0(&DAT_00e44af0,0,0,0,0,&DAT_00e4b06c,1,&DAT_00f99780,5,0,0,0); }
 }
 
-// @f3 0x00d0fd40 (community match, verified in this file)
+// @f3 0x00d0fd40
 namespace Sa67 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff364;
@@ -12761,7 +12760,7 @@ void FUN_00d0fd40() {
 }
 }
 
-// @f3 0x00d15590 (community match, verified in this file)
+// @f3 0x00d15590
 namespace f3_00d15590 {
 struct Obj_0110471c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -12775,7 +12774,7 @@ void __cdecl FUN_00d15590() {
     f3_00d15590::DAT_0110471c.FUN_009b08a0(&f3_00d15590::DAT_00e433c8, 0, 0, 0, 0, 0, 0, &f3_00d15590::DAT_00fa2608, 2, 0, 0, 0);
 }
 
-// @f3 0x00d11680 (community match, verified in this file)
+// @f3 0x00d11680
 namespace uc99 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100a74;
@@ -12784,7 +12783,7 @@ extern const char DAT_00fa0c48;
 void FUN_00d11680() { DAT_01100a74.FUN_009b08a0(&DAT_00e44b18,0,0,0,0,0,0,&DAT_00fa0c48,2,0,0,0); }
 }
 
-// @f3 0x00d0fd00 (community match, verified in this file)
+// @f3 0x00d0fd00
 namespace Sa68 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff334;
@@ -12794,7 +12793,7 @@ void FUN_00d0fd00() {
 }
 }
 
-// @f3 0x00d116c0 (community match, verified in this file)
+// @f3 0x00d116c0
 namespace uc100 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100aa4;
@@ -12803,7 +12802,7 @@ extern const char DAT_00fa0c78;
 void FUN_00d116c0() { DAT_01100aa4.FUN_009b08a0(&DAT_00e44b2c,0,0,0,0,0,0,&DAT_00fa0c78,2,0,0,0); }
 }
 
-// @f3 0x00d0fcd0 (community match, verified in this file)
+// @f3 0x00d0fcd0
 namespace Sa69 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff304;
@@ -12813,7 +12812,7 @@ void FUN_00d0fcd0() {
 }
 }
 
-// @f3 0x00d0fc90 (community match, verified in this file)
+// @f3 0x00d0fc90
 namespace Sa70 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff2d4;
@@ -12823,7 +12822,7 @@ void FUN_00d0fc90() {
 }
 }
 
-// @f3 0x00d193d0 (community match, verified in this file)
+// @f3 0x00d193d0
 namespace f3_00d193d0 {
 struct Obj_0110813c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -12838,7 +12837,7 @@ void __cdecl FUN_00d193d0() {
     f3_00d193d0::DAT_0110813c.FUN_009b08a0(&f3_00d193d0::DAT_00e45a64, 0, 0, 0, 0, &f3_00d193d0::DAT_00e4e444, 1, &f3_00d193d0::DAT_00fa8528, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0fc50 (community match, verified in this file)
+// @f3 0x00d0fc50
 namespace Sa71 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff2a4;
@@ -12848,7 +12847,7 @@ void FUN_00d0fc50() {
 }
 }
 
-// @f3 0x00d19c70 (community match, verified in this file)
+// @f3 0x00d19c70
 namespace f3_00d19c70 {
 struct Obj_011089ac {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -12862,7 +12861,7 @@ void __cdecl FUN_00d19c70() {
     f3_00d19c70::DAT_011089ac.FUN_009b08a0(&f3_00d19c70::DAT_00e45fe0, 0, 0, 0, 0, 0, 0, &f3_00d19c70::DAT_00fa91c8, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0fc10 (community match, verified in this file)
+// @f3 0x00d0fc10
 namespace Sa72 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff274;
@@ -12872,7 +12871,7 @@ void FUN_00d0fc10() {
 }
 }
 
-// @f3 0x00d116f0 (community match, verified in this file)
+// @f3 0x00d116f0
 namespace uc101 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100ad4;
@@ -12881,7 +12880,7 @@ extern const char DAT_00f998d0;
 void FUN_00d116f0() { DAT_01100ad4.FUN_009b08a0(&DAT_00e44b40,0,0,0,0,0,0,&DAT_00f998d0,1,0,0,0); }
 }
 
-// @f3 0x00d0fbd0 (community match, verified in this file)
+// @f3 0x00d0fbd0
 namespace Sa73 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010ff244;
@@ -12891,7 +12890,7 @@ void FUN_00d0fbd0() {
 }
 }
 
-// @f3 0x00d11730 (community match, verified in this file)
+// @f3 0x00d11730
 namespace uc102 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100b04;
@@ -12900,7 +12899,7 @@ extern const char DAT_00fa0ca8;
 void FUN_00d11730() { DAT_01100b04.FUN_009b08a0(&DAT_00e44b58,0,0,0,0,0,0,&DAT_00fa0ca8,2,0,0,0); }
 }
 
-// @f3 0x00d0fba0 (community match, verified in this file)
+// @f3 0x00d0fba0
 namespace Sa74 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff214;
@@ -12910,7 +12909,7 @@ void FUN_00d0fba0() {
 }
 }
 
-// @f3 0x00d11760 (community match, verified in this file)
+// @f3 0x00d11760
 namespace uc103 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100b34;
@@ -12920,7 +12919,7 @@ extern const char DAT_00f998e8;
 void FUN_00d11760() { DAT_01100b34.FUN_009b08a0(&DAT_00e31bd4,0,0,0,0,&DAT_00e4b0b0,1,&DAT_00f998e8,2,0,0,0); }
 }
 
-// @f3 0x00d0fb70 (community match, verified in this file)
+// @f3 0x00d0fb70
 namespace Sa75 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff1e4;
@@ -12930,7 +12929,7 @@ void FUN_00d0fb70() {
 }
 }
 
-// @f3 0x00d11790 (community match, verified in this file)
+// @f3 0x00d11790
 namespace uc104 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100b64;
@@ -12939,7 +12938,7 @@ extern const char DAT_00f99918;
 void FUN_00d11790() { DAT_01100b64.FUN_009b08a0(&DAT_00e31bc0,0,0,0,0,0,0,&DAT_00f99918,2,0,0,0); }
 }
 
-// @f3 0x00d0fb40 (community match, verified in this file)
+// @f3 0x00d0fb40
 namespace Sa76 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff1b4;
@@ -12949,7 +12948,7 @@ void FUN_00d0fb40() {
 }
 }
 
-// @f3 0x00d0db80 (community match, verified in this file)
+// @f3 0x00d0db80
 class F3Registrar_9b08a0_d0db80
 {
   public:
@@ -12962,7 +12961,7 @@ void __cdecl FUN_00d0db80()
     DAT_010fd30c.FUN_009b08a0(0xe45cf0, 0, 0, 0, 0, 0, 0, 0xf8f930, 2, 0, 0, 0);
 }
 
-// @f3 0x00d117c0 (community match, verified in this file)
+// @f3 0x00d117c0
 namespace uc105 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100b94;
@@ -12971,7 +12970,7 @@ extern const char DAT_00f99948;
 void FUN_00d117c0() { DAT_01100b94.FUN_009b08a0(&DAT_00e31b5c,0,0,0,0,0,0,&DAT_00f99948,1,0,0,0); }
 }
 
-// @f3 0x00d0fb10 (community match, verified in this file)
+// @f3 0x00d0fb10
 namespace Sa77 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff184;
@@ -12981,7 +12980,7 @@ void FUN_00d0fb10() {
 }
 }
 
-// @f3 0x00d117f0 (community match, verified in this file)
+// @f3 0x00d117f0
 namespace uc106 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100bc4;
@@ -12990,7 +12989,7 @@ extern const char DAT_00f99960;
 void FUN_00d117f0() { DAT_01100bc4.FUN_009b08a0(&DAT_00e44b6c,0,0,0,0,0,0,&DAT_00f99960,2,0,0,0); }
 }
 
-// @f3 0x00d0fad0 (community match, verified in this file)
+// @f3 0x00d0fad0
 namespace Sa78 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010ff154;
@@ -13000,7 +12999,7 @@ void FUN_00d0fad0() {
 }
 }
 
-// @f3 0x00d11820 (community match, verified in this file)
+// @f3 0x00d11820
 namespace uc107 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100bf4;
@@ -13010,7 +13009,7 @@ extern const char DAT_00f99990;
 void FUN_00d11820() { DAT_01100bf4.FUN_009b08a0(&DAT_00e44b84,&DAT_01100c24,0,0,0,0,0,&DAT_00f99990,1,0,0,0); }
 }
 
-// @f3 0x00d0faa0 (community match, verified in this file)
+// @f3 0x00d0faa0
 namespace Sa79 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff124;
@@ -13020,7 +13019,7 @@ void FUN_00d0faa0() {
 }
 }
 
-// @f3 0x00d11850 (community match, verified in this file)
+// @f3 0x00d11850
 namespace uc108 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100c24;
@@ -13029,7 +13028,7 @@ extern const char DAT_00f999a8;
 void FUN_00d11850() { DAT_01100c24.FUN_009b08a0(&DAT_00e44b9c,0,0,0,0,0,0,&DAT_00f999a8,2,0,0,0); }
 }
 
-// @f3 0x00d0fa70 (community match, verified in this file)
+// @f3 0x00d0fa70
 namespace Sa80 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff0f4;
@@ -13039,7 +13038,7 @@ void FUN_00d0fa70() {
 }
 }
 
-// @f3 0x00d11880 (community match, verified in this file)
+// @f3 0x00d11880
 namespace uc109 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100c54;
@@ -13048,7 +13047,7 @@ extern const char DAT_00f999d8;
 void FUN_00d11880() { DAT_01100c54.FUN_009b08a0(&DAT_00e44bb4,0,0,0,0,0,0,&DAT_00f999d8,1,0,0,0); }
 }
 
-// @f3 0x00d0fa40 (community match, verified in this file)
+// @f3 0x00d0fa40
 namespace Sa81 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff0c4;
@@ -13058,7 +13057,7 @@ void FUN_00d0fa40() {
 }
 }
 
-// @f3 0x00d118b0 (community match, verified in this file)
+// @f3 0x00d118b0
 namespace uc110 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100c84;
@@ -13067,7 +13066,7 @@ extern const char DAT_00f999f0;
 void FUN_00d118b0() { DAT_01100c84.FUN_009b08a0(&DAT_00e44bd8,0,0,0,0,0,0,&DAT_00f999f0,2,0,0,0); }
 }
 
-// @f3 0x00d118e0 (community match, verified in this file)
+// @f3 0x00d118e0
 namespace uc111 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100cb4;
@@ -13076,7 +13075,7 @@ extern const char DAT_00f99a20;
 void FUN_00d118e0() { DAT_01100cb4.FUN_009b08a0(&DAT_00e44bf4,0,0,0,0,0,0,&DAT_00f99a20,7,0,0,0); }
 }
 
-// @f3 0x00d0fa10 (community match, verified in this file)
+// @f3 0x00d0fa10
 namespace Sa82 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff094;
@@ -13086,7 +13085,7 @@ void FUN_00d0fa10() {
 }
 }
 
-// @f3 0x00d0f9e0 (community match, verified in this file)
+// @f3 0x00d0f9e0
 namespace Sa83 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff064;
@@ -13096,7 +13095,7 @@ void FUN_00d0f9e0() {
 }
 }
 
-// @f3 0x00d11910 (community match, verified in this file)
+// @f3 0x00d11910
 namespace uc112 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100ce4;
@@ -13105,7 +13104,7 @@ extern const char DAT_00f99ac8;
 void FUN_00d11910() { DAT_01100ce4.FUN_009b08a0(&DAT_00e44c00,0,0,0,0,0,0,&DAT_00f99ac8,2,0,0,0); }
 }
 
-// @f3 0x00d13180 (community match, verified in this file)
+// @f3 0x00d13180
 namespace f3_00d13180 {
 struct Obj_01102424 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -13120,7 +13119,7 @@ void __cdecl FUN_00d13180() {
     f3_00d13180::DAT_01102424.FUN_009b08a0(&f3_00d13180::DAT_00e457cc, &f3_00d13180::DAT_01102064, 0, 0, 0, 0, 0, &f3_00d13180::DAT_00f9baa0, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0f9b0 (community match, verified in this file)
+// @f3 0x00d0f9b0
 namespace Sa84 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff034;
@@ -13130,7 +13129,7 @@ void FUN_00d0f9b0() {
 }
 }
 
-// @f3 0x00d11940 (community match, verified in this file)
+// @f3 0x00d11940
 namespace uc113 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100d14;
@@ -13139,7 +13138,7 @@ extern const char DAT_00f99af8;
 void FUN_00d11940() { DAT_01100d14.FUN_009b08a0(&DAT_00e44c18,0,0,0,0,0,0,&DAT_00f99af8,1,0,0,0); }
 }
 
-// @f3 0x00d149a0 (community match, verified in this file)
+// @f3 0x00d149a0
 namespace f3_00d149a0 {
 struct Obj_01103b64 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -13153,7 +13152,7 @@ void __cdecl FUN_00d149a0() {
     f3_00d149a0::DAT_01103b64.FUN_009b08a0(&f3_00d149a0::DAT_00e4682c, 0, 0, 0, 0, 0, 0, &f3_00d149a0::DAT_00f9df60, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0f980 (community match, verified in this file)
+// @f3 0x00d0f980
 namespace Sa85 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010ff004;
@@ -13163,7 +13162,7 @@ void FUN_00d0f980() {
 }
 }
 
-// @f3 0x00d11970 (community match, verified in this file)
+// @f3 0x00d11970
 namespace uc114 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100d44;
@@ -13172,7 +13171,7 @@ extern const char DAT_00f99b10;
 void FUN_00d11970() { DAT_01100d44.FUN_009b08a0(&DAT_00e44c28,0,0,0,0,0,0,&DAT_00f99b10,2,0,0,0); }
 }
 
-// @f3 0x00d0f920 (community match, verified in this file)
+// @f3 0x00d0f920
 namespace Sa86 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fefa4;
@@ -13182,7 +13181,7 @@ void FUN_00d0f920() {
 }
 }
 
-// @f3 0x00d119a0 (community match, verified in this file)
+// @f3 0x00d119a0
 namespace uc115 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100d74;
@@ -13192,7 +13191,7 @@ extern const char DAT_00f99b40;
 void FUN_00d119a0() { DAT_01100d74.FUN_009b08a0(&DAT_00e31bb8,&DAT_01100b94,0,0,0,0,0,&DAT_00f99b40,7,0,0,0); }
 }
 
-// @f3 0x00d0f8f0 (community match, verified in this file)
+// @f3 0x00d0f8f0
 namespace Sa87 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fef74;
@@ -13202,7 +13201,7 @@ void FUN_00d0f8f0() {
 }
 }
 
-// @f3 0x00d11a10 (community match, verified in this file)
+// @f3 0x00d11a10
 namespace uc116 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100dd4;
@@ -13211,7 +13210,7 @@ extern const char DAT_00f99bf0;
 void FUN_00d11a10() { DAT_01100dd4.FUN_009b08a0(&DAT_00e31ba0,0,0,0,0,0,0,&DAT_00f99bf0,2,0,0,0); }
 }
 
-// @f3 0x00d0f8c0 (community match, verified in this file)
+// @f3 0x00d0f8c0
 namespace Sa88 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fef44;
@@ -13221,7 +13220,7 @@ void FUN_00d0f8c0() {
 }
 }
 
-// @f3 0x00d0f890 (community match, verified in this file)
+// @f3 0x00d0f890
 namespace Sa89 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fef14;
@@ -13231,7 +13230,7 @@ void FUN_00d0f890() {
 }
 }
 
-// @f3 0x00d1b310 (community match, verified in this file)
+// @f3 0x00d1b310
 namespace f3_00d1b310 {
 struct Obj_01109f84 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13245,7 +13244,7 @@ void __cdecl FUN_00d1b310() {
     f3_00d1b310::DAT_01109f84.FUN_009b08a0(&f3_00d1b310::DAT_00e43388, &f3_00d1b310::DAT_0110b994, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d11a80 (community match, verified in this file)
+// @f3 0x00d11a80
 namespace uc117 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100e34;
@@ -13255,7 +13254,7 @@ extern const char DAT_00fa0d50;
 void FUN_00d11a80() { DAT_01100e34.FUN_009b08a0(&DAT_00e44c4c,0,0,0,0,&DAT_00e4b15c,1,&DAT_00fa0d50,3,0,0,0); }
 }
 
-// @f3 0x00d0f850 (community match, verified in this file)
+// @f3 0x00d0f850
 namespace Sa90 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010feee4;
@@ -13265,7 +13264,7 @@ void FUN_00d0f850() {
 }
 }
 
-// @f3 0x00d11ab0 (community match, verified in this file)
+// @f3 0x00d11ab0
 namespace uc118 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100e64;
@@ -13274,7 +13273,7 @@ extern const char DAT_00f99ce4;
 void FUN_00d11ab0() { DAT_01100e64.FUN_009b08a0(&DAT_00e44c60,0,0,0,0,0,0,&DAT_00f99ce4,1,0,0,0); }
 }
 
-// @f3 0x00d176c0 (community match, verified in this file)
+// @f3 0x00d176c0
 namespace f3_00d176c0 {
 struct Obj_0110657c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -13288,7 +13287,7 @@ void __cdecl FUN_00d176c0() {
     f3_00d176c0::DAT_0110657c.FUN_009b08a0(&f3_00d176c0::DAT_00e44bf4, 0, 0, 0, 0, 0, 0, &f3_00d176c0::DAT_00fa5fe0, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0f810 (community match, verified in this file)
+// @f3 0x00d0f810
 namespace Sa91 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010feeb4;
@@ -13298,7 +13297,7 @@ void FUN_00d0f810() {
 }
 }
 
-// @f3 0x00d11ae0 (community match, verified in this file)
+// @f3 0x00d11ae0
 namespace uc119 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100e94;
@@ -13307,7 +13306,7 @@ extern const char DAT_00f99cfc;
 void FUN_00d11ae0() { DAT_01100e94.FUN_009b08a0(&DAT_00e44c70,0,0,0,0,0,0,&DAT_00f99cfc,2,0,0,0); }
 }
 
-// @f3 0x00d0f7b0 (community match, verified in this file)
+// @f3 0x00d0f7b0
 namespace Sa92 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fee54;
@@ -13317,7 +13316,7 @@ void FUN_00d0f7b0() {
 }
 }
 
-// @f3 0x00d11b20 (community match, verified in this file)
+// @f3 0x00d11b20
 namespace uc120 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100ec4;
@@ -13327,7 +13326,7 @@ extern const char DAT_00fa0d98;
 void FUN_00d11b20() { DAT_01100ec4.FUN_009b08a0(&DAT_00e44c98,0,0,0,0,&DAT_00e4b198,1,&DAT_00fa0d98,5,0,0,0); }
 }
 
-// @f3 0x00d0f750 (community match, verified in this file)
+// @f3 0x00d0f750
 namespace Sa93 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fedf4;
@@ -13337,7 +13336,7 @@ void FUN_00d0f750() {
 }
 }
 
-// @f3 0x00d0f720 (community match, verified in this file)
+// @f3 0x00d0f720
 namespace Sa94 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fedc4;
@@ -13347,7 +13346,7 @@ void FUN_00d0f720() {
 }
 }
 
-// @f3 0x00d11b80 (community match, verified in this file)
+// @f3 0x00d11b80
 namespace uc121 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100f24;
@@ -13356,7 +13355,7 @@ extern const char DAT_00f99d60;
 void FUN_00d11b80() { DAT_01100f24.FUN_009b08a0(&DAT_00e31b98,0,0,0,0,0,0,&DAT_00f99d60,2,0,0,0); }
 }
 
-// @f3 0x00d11bb0 (community match, verified in this file)
+// @f3 0x00d11bb0
 namespace uc122 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100f54;
@@ -13365,7 +13364,7 @@ extern const char DAT_00f99d90;
 void FUN_00d11bb0() { DAT_01100f54.FUN_009b08a0(&DAT_00e31b88,0,0,0,0,0,0,&DAT_00f99d90,4,0,0,0); }
 }
 
-// @f3 0x00d0f6f0 (community match, verified in this file)
+// @f3 0x00d0f6f0
 namespace Sa95 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fed94;
@@ -13375,7 +13374,7 @@ void FUN_00d0f6f0() {
 }
 }
 
-// @f3 0x00d11a40 (community match, verified in this file)
+// @f3 0x00d11a40
 namespace f3_00d11a40 {
 struct Obj_01100e04 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -13391,7 +13390,7 @@ void __cdecl FUN_00d11a40() {
     f3_00d11a40::DAT_01100e04.FUN_009b08a0(&f3_00d11a40::DAT_00e31be4, &f3_00d11a40::DAT_01100b94, 0, 0, 0, &f3_00d11a40::DAT_00e4b120, 1, &f3_00d11a40::DAT_00f99c20, 8, 0, 0, 0);
 }
 
-// @f3 0x00d0f6c0 (community match, verified in this file)
+// @f3 0x00d0f6c0
 namespace Sa96 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fed64;
@@ -13401,7 +13400,7 @@ void FUN_00d0f6c0() {
 }
 }
 
-// @f3 0x00d11be0 (community match, verified in this file)
+// @f3 0x00d11be0
 namespace uc123 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100f84;
@@ -13410,7 +13409,7 @@ extern const char DAT_00f99df0;
 void FUN_00d11be0() { DAT_01100f84.FUN_009b08a0(&DAT_00e44ca8,0,0,0,0,0,0,&DAT_00f99df0,2,0,0,0); }
 }
 
-// @f3 0x00d0f690 (community match, verified in this file)
+// @f3 0x00d0f690
 namespace Sa97 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fed34;
@@ -13420,7 +13419,7 @@ void FUN_00d0f690() {
 }
 }
 
-// @f3 0x00d11c10 (community match, verified in this file)
+// @f3 0x00d11c10
 namespace uc124 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100fb4;
@@ -13429,7 +13428,7 @@ extern const char DAT_00f99e20;
 void FUN_00d11c10() { DAT_01100fb4.FUN_009b08a0(&DAT_00e44cb8,0,0,0,0,0,0,&DAT_00f99e20,12,0,0,0); }
 }
 
-// @f3 0x00d11c40 (community match, verified in this file)
+// @f3 0x00d11c40
 namespace uc125 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100fe4;
@@ -13438,7 +13437,7 @@ extern const char DAT_00f99f40;
 void FUN_00d11c40() { DAT_01100fe4.FUN_009b08a0(&DAT_00e44cc8,0,0,0,0,0,0,&DAT_00f99f40,1,0,0,0); }
 }
 
-// @f3 0x00d0f660 (community match, verified in this file)
+// @f3 0x00d0f660
 namespace Sa98 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fed04;
@@ -13448,7 +13447,7 @@ void FUN_00d0f660() {
 }
 }
 
-// @f3 0x00d11c70 (community match, verified in this file)
+// @f3 0x00d11c70
 namespace uc126 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101014;
@@ -13457,7 +13456,7 @@ extern const char DAT_00f99f58;
 void FUN_00d11c70() { DAT_01101014.FUN_009b08a0(&DAT_00e44ce0,0,0,0,0,0,0,&DAT_00f99f58,1,0,0,0); }
 }
 
-// @f3 0x00d0f630 (community match, verified in this file)
+// @f3 0x00d0f630
 namespace Sa99 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fecd4;
@@ -13467,7 +13466,7 @@ void FUN_00d0f630() {
 }
 }
 
-// @f3 0x00d0f600 (community match, verified in this file)
+// @f3 0x00d0f600
 namespace Sa100 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010feca4;
@@ -13477,7 +13476,7 @@ void FUN_00d0f600() {
 }
 }
 
-// @f3 0x00d11ca0 (community match, verified in this file)
+// @f3 0x00d11ca0
 namespace uc127 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101044;
@@ -13486,7 +13485,7 @@ extern const char DAT_00f99f70;
 void FUN_00d11ca0() { DAT_01101044.FUN_009b08a0(&DAT_00e44cfc,0,0,0,0,0,0,&DAT_00f99f70,1,0,0,0); }
 }
 
-// @f3 0x00d0f5d0 (community match, verified in this file)
+// @f3 0x00d0f5d0
 namespace Sa101 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fec74;
@@ -13496,7 +13495,7 @@ void FUN_00d0f5d0() {
 }
 }
 
-// @f3 0x00d11cd0 (community match, verified in this file)
+// @f3 0x00d11cd0
 namespace uc128 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101074;
@@ -13505,7 +13504,7 @@ extern const char DAT_00f99f88;
 void FUN_00d11cd0() { DAT_01101074.FUN_009b08a0(&DAT_00e44d18,0,0,0,0,0,0,&DAT_00f99f88,1,0,0,0); }
 }
 
-// @f3 0x00d0f5a0 (community match, verified in this file)
+// @f3 0x00d0f5a0
 namespace Sa102 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fec44;
@@ -13515,7 +13514,7 @@ void FUN_00d0f5a0() {
 }
 }
 
-// @f3 0x00d11d00 (community match, verified in this file)
+// @f3 0x00d11d00
 namespace uc129 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011010a4;
@@ -13524,7 +13523,7 @@ extern const char DAT_00f99fa0;
 void FUN_00d11d00() { DAT_011010a4.FUN_009b08a0(&DAT_00e44d30,0,0,0,0,0,0,&DAT_00f99fa0,1,0,0,0); }
 }
 
-// @f3 0x00d0f570 (community match, verified in this file)
+// @f3 0x00d0f570
 namespace Sa103 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fec14;
@@ -13534,7 +13533,7 @@ void FUN_00d0f570() {
 }
 }
 
-// @f3 0x00d11d30 (community match, verified in this file)
+// @f3 0x00d11d30
 namespace uc130 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011010d4;
@@ -13543,7 +13542,7 @@ extern const char DAT_00f99fb8;
 void FUN_00d11d30() { DAT_011010d4.FUN_009b08a0(&DAT_00e44d4c,0,0,0,0,0,0,&DAT_00f99fb8,1,0,0,0); }
 }
 
-// @f3 0x00d0f540 (community match, verified in this file)
+// @f3 0x00d0f540
 namespace Sa104 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010febe4;
@@ -13553,7 +13552,7 @@ void FUN_00d0f540() {
 }
 }
 
-// @f3 0x00d11d90 (community match, verified in this file)
+// @f3 0x00d11d90
 namespace uc131 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101134;
@@ -13562,7 +13561,7 @@ extern const char DAT_00f9a060;
 void FUN_00d11d90() { DAT_01101134.FUN_009b08a0(&DAT_00e44d7c,0,0,0,0,0,0,&DAT_00f9a060,8,0,0,0); }
 }
 
-// @f3 0x00d0f510 (community match, verified in this file)
+// @f3 0x00d0f510
 namespace Sa105 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010febb4;
@@ -13572,7 +13571,7 @@ void FUN_00d0f510() {
 }
 }
 
-// @f3 0x00d11dc0 (community match, verified in this file)
+// @f3 0x00d11dc0
 namespace uc132 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101164;
@@ -13581,7 +13580,7 @@ extern const char DAT_00f9a120;
 void FUN_00d11dc0() { DAT_01101164.FUN_009b08a0(&DAT_00e44d94,0,0,0,0,0,0,&DAT_00f9a120,9,0,0,0); }
 }
 
-// @f3 0x00d1b250 (community match, verified in this file)
+// @f3 0x00d1b250
 namespace f3_00d1b250 {
 struct Obj_01109ec4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -13597,7 +13596,7 @@ void __cdecl FUN_00d1b250() {
     f3_00d1b250::DAT_01109ec4.FUN_009b08a0(&f3_00d1b250::DAT_00e43314, &f3_00d1b250::DAT_0110b994, 0, 0, 0, &f3_00d1b250::DAT_00e4f604, 1, &f3_00d1b250::DAT_00fae9b4, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0f4e0 (community match, verified in this file)
+// @f3 0x00d0f4e0
 namespace Sa106 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010feb84;
@@ -13607,7 +13606,7 @@ void FUN_00d0f4e0() {
 }
 }
 
-// @f3 0x00d11df0 (community match, verified in this file)
+// @f3 0x00d11df0
 namespace uc133 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101194;
@@ -13616,7 +13615,7 @@ extern const char DAT_00f9a1f8;
 void FUN_00d11df0() { DAT_01101194.FUN_009b08a0(&DAT_00e44db0,0,0,0,0,0,0,&DAT_00f9a1f8,8,0,0,0); }
 }
 
-// @f3 0x00d0f4b0 (community match, verified in this file)
+// @f3 0x00d0f4b0
 namespace Sa107 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010feb54;
@@ -13626,7 +13625,7 @@ void FUN_00d0f4b0() {
 }
 }
 
-// @f3 0x00d11e20 (community match, verified in this file)
+// @f3 0x00d11e20
 namespace uc134 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011011c4;
@@ -13635,7 +13634,7 @@ extern const char DAT_00f9a2b8;
 void FUN_00d11e20() { DAT_011011c4.FUN_009b08a0(&DAT_00e44dc8,0,0,0,0,0,0,&DAT_00f9a2b8,7,0,0,0); }
 }
 
-// @f3 0x00d0f480 (community match, verified in this file)
+// @f3 0x00d0f480
 namespace Sa108 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010feb24;
@@ -13645,7 +13644,7 @@ void FUN_00d0f480() {
 }
 }
 
-// @f3 0x00d11e50 (community match, verified in this file)
+// @f3 0x00d11e50
 namespace uc135 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_011011f4;
@@ -13655,7 +13654,7 @@ extern const char DAT_00e4b1b0;
 void FUN_00d11e50() { DAT_011011f4.FUN_009b08a0(&DAT_00e44de0,0,0,0,0,0,0,&DAT_00f9a360,13,&DAT_00e4b1b0,0,0); }
 }
 
-// @f3 0x00d1f490 (community match, verified in this file)
+// @f3 0x00d1f490
 namespace f3_00d1f490 {
 struct Obj_0110dcd4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -13669,7 +13668,7 @@ void __cdecl FUN_00d1f490() {
     f3_00d1f490::DAT_0110dcd4.FUN_009b08a0(&f3_00d1f490::DAT_00e45c3c, 0, 0, 0, 0, 0, 0, &f3_00d1f490::DAT_00fb4f48, 2, 0, 0, 0);
 }
 
-// @f3 0x00d11e80 (community match, verified in this file)
+// @f3 0x00d11e80
 namespace uc136 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101224;
@@ -13679,7 +13678,7 @@ extern const char DAT_00f9a498;
 void FUN_00d11e80() { DAT_01101224.FUN_009b08a0(&DAT_00e44dec,&DAT_01100b94,0,0,0,0,0,&DAT_00f9a498,2,0,0,0); }
 }
 
-// @f3 0x00d0f450 (community match, verified in this file)
+// @f3 0x00d0f450
 namespace Sa109 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010feaf4;
@@ -13689,7 +13688,7 @@ void FUN_00d0f450() {
 }
 }
 
-// @f3 0x00d11eb0 (community match, verified in this file)
+// @f3 0x00d11eb0
 namespace uc137 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101254;
@@ -13698,7 +13697,7 @@ extern const char DAT_00f9a4c8;
 void FUN_00d11eb0() { DAT_01101254.FUN_009b08a0(&DAT_00e44e00,0,0,0,0,0,0,&DAT_00f9a4c8,4,0,0,0); }
 }
 
-// @f3 0x00d0f3e0 (community match, verified in this file)
+// @f3 0x00d0f3e0
 namespace Sa110 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fea94;
@@ -13708,7 +13707,7 @@ void FUN_00d0f3e0() {
 }
 }
 
-// @f3 0x00d11ee0 (community match, verified in this file)
+// @f3 0x00d11ee0
 namespace uc138 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101284;
@@ -13717,7 +13716,7 @@ extern const char DAT_00f9a528;
 void FUN_00d11ee0() { DAT_01101284.FUN_009b08a0(&DAT_00e44e10,0,0,0,0,0,0,&DAT_00f9a528,11,0,0,0); }
 }
 
-// @f3 0x00d0f3b0 (community match, verified in this file)
+// @f3 0x00d0f3b0
 namespace Sa111 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fea64;
@@ -13727,7 +13726,7 @@ void FUN_00d0f3b0() {
 }
 }
 
-// @f3 0x00d11f10 (community match, verified in this file)
+// @f3 0x00d11f10
 namespace uc139 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011012b4;
@@ -13736,7 +13735,7 @@ extern const char DAT_00f9a630;
 void FUN_00d11f10() { DAT_011012b4.FUN_009b08a0(&DAT_00e44e24,0,0,0,0,0,0,&DAT_00f9a630,9,0,0,0); }
 }
 
-// @f3 0x00d0f370 (community match, verified in this file)
+// @f3 0x00d0f370
 namespace Sa112 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fea34;
@@ -13746,7 +13745,7 @@ void FUN_00d0f370() {
 }
 }
 
-// @f3 0x00d11f40 (community match, verified in this file)
+// @f3 0x00d11f40
 namespace uc140 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011012e4;
@@ -13755,7 +13754,7 @@ extern const char DAT_00f9a708;
 void FUN_00d11f40() { DAT_011012e4.FUN_009b08a0(&DAT_00e31bf0,0,0,0,0,0,0,&DAT_00f9a708,3,0,0,0); }
 }
 
-// @f3 0x00d0f310 (community match, verified in this file)
+// @f3 0x00d0f310
 namespace Sa113 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe9ec;
@@ -13765,7 +13764,7 @@ void FUN_00d0f310() {
 }
 }
 
-// @f3 0x00d0f2e0 (community match, verified in this file)
+// @f3 0x00d0f2e0
 namespace Sa114 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,int,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe9bc;
@@ -13775,7 +13774,7 @@ void FUN_00d0f2e0() {
 }
 }
 
-// @f3 0x00d0f2b0 (community match, verified in this file)
+// @f3 0x00d0f2b0
 namespace Sa115 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe98c;
@@ -13785,7 +13784,7 @@ void FUN_00d0f2b0() {
 }
 }
 
-// @f3 0x00d0f280 (community match, verified in this file)
+// @f3 0x00d0f280
 namespace Sa116 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe95c;
@@ -13795,7 +13794,7 @@ void FUN_00d0f280() {
 }
 }
 
-// @f3 0x00d11f70 (community match, verified in this file)
+// @f3 0x00d11f70
 namespace uc141 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101314;
@@ -13804,7 +13803,7 @@ extern const char DAT_00f9a750;
 void FUN_00d11f70() { DAT_01101314.FUN_009b08a0(&DAT_00e31c14,0,0,0,0,0,0,&DAT_00f9a750,1,0,0,0); }
 }
 
-// @f3 0x00d0f250 (community match, verified in this file)
+// @f3 0x00d0f250
 namespace Sa117 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe92c;
@@ -13814,7 +13813,7 @@ void FUN_00d0f250() {
 }
 }
 
-// @f3 0x00d11fa0 (community match, verified in this file)
+// @f3 0x00d11fa0
 namespace uc142 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101344;
@@ -13823,7 +13822,7 @@ extern const char DAT_00f9a768;
 void FUN_00d11fa0() { DAT_01101344.FUN_009b08a0(&DAT_00e44e3c,0,0,0,0,0,0,&DAT_00f9a768,4,0,0,0); }
 }
 
-// @f3 0x00d0f220 (community match, verified in this file)
+// @f3 0x00d0f220
 namespace Sa118 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe8fc;
@@ -13833,7 +13832,7 @@ void FUN_00d0f220() {
 }
 }
 
-// @f3 0x00d11fd0 (community match, verified in this file)
+// @f3 0x00d11fd0
 namespace uc143 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101374;
@@ -13842,7 +13841,7 @@ extern const char DAT_00f9a7d0;
 void FUN_00d11fd0() { DAT_01101374.FUN_009b08a0(&DAT_00e44e48,0,0,0,0,0,0,&DAT_00f9a7d0,8,0,0,0); }
 }
 
-// @f3 0x00d0f1f0 (community match, verified in this file)
+// @f3 0x00d0f1f0
 namespace Sa119 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe8cc;
@@ -13852,7 +13851,7 @@ void FUN_00d0f1f0() {
 }
 }
 
-// @f3 0x00d12000 (community match, verified in this file)
+// @f3 0x00d12000
 namespace uc144 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_011013a4;
@@ -13863,7 +13862,7 @@ extern const char DAT_00f9a890;
 void FUN_00d12000() { DAT_011013a4.FUN_009b08a0(&DAT_00e44e68,&DAT_01101344,0,0,0,&DAT_00e4b22c,1,&DAT_00f9a890,6,0,0,0); }
 }
 
-// @f3 0x00d0f1c0 (community match, verified in this file)
+// @f3 0x00d0f1c0
 namespace Sa120 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe89c;
@@ -13873,7 +13872,7 @@ void FUN_00d0f1c0() {
 }
 }
 
-// @f3 0x00d12030 (community match, verified in this file)
+// @f3 0x00d12030
 namespace uc145 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011013d4;
@@ -13883,7 +13882,7 @@ extern const char DAT_00f9a920;
 void FUN_00d12030() { DAT_011013d4.FUN_009b08a0(&DAT_00e44e78,&DAT_011036e4,0,0,0,0,0,&DAT_00f9a920,4,0,0,0); }
 }
 
-// @f3 0x00d0f190 (community match, verified in this file)
+// @f3 0x00d0f190
 namespace Sa121 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe86c;
@@ -13893,7 +13892,7 @@ void FUN_00d0f190() {
 }
 }
 
-// @f3 0x00d120a0 (community match, verified in this file)
+// @f3 0x00d120a0
 namespace uc146 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101434;
@@ -13904,7 +13903,7 @@ extern const char DAT_00fa0e10;
 void FUN_00d120a0() { DAT_01101434.FUN_009b08a0(&DAT_00e44ebc,&DAT_01100804,0,0,4,&DAT_00e4b278,1,&DAT_00fa0e10,2,0,0,0); }
 }
 
-// @f3 0x00d0f160 (community match, verified in this file)
+// @f3 0x00d0f160
 namespace Sa122 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe83c;
@@ -13914,7 +13913,7 @@ void FUN_00d0f160() {
 }
 }
 
-// @f3 0x00d120d0 (community match, verified in this file)
+// @f3 0x00d120d0
 namespace uc147 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,int,int,int,int,int); };
 extern Metadata DAT_01101464;
@@ -13924,7 +13923,7 @@ extern const char DAT_00e4b2a4;
 void FUN_00d120d0() { DAT_01101464.FUN_009b08a0(&DAT_00e44ed0,&DAT_01100804,0,0,0,&DAT_00e4b2a4,1,0,0,0,0,0); }
 }
 
-// @f3 0x00d0f130 (community match, verified in this file)
+// @f3 0x00d0f130
 namespace Sa123 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe80c;
@@ -13934,7 +13933,7 @@ void FUN_00d0f130() {
 }
 }
 
-// @f3 0x00d12100 (community match, verified in this file)
+// @f3 0x00d12100
 namespace uc148 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01101494;
@@ -13942,7 +13941,7 @@ extern const char DAT_00e44ee4;
 void FUN_00d12100() { DAT_01101494.FUN_009b08a0(&DAT_00e44ee4,0,0,0,1,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d0f100 (community match, verified in this file)
+// @f3 0x00d0f100
 namespace Sa124 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe7dc;
@@ -13952,7 +13951,7 @@ void FUN_00d0f100() {
 }
 }
 
-// @f3 0x00d12130 (community match, verified in this file)
+// @f3 0x00d12130
 namespace uc149 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_011014c4;
@@ -13960,7 +13959,7 @@ extern const char DAT_00e44efc;
 void FUN_00d12130() { DAT_011014c4.FUN_009b08a0(&DAT_00e44efc,0,0,0,1,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d0f0d0 (community match, verified in this file)
+// @f3 0x00d0f0d0
 namespace Sa125 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe7ac;
@@ -13970,7 +13969,7 @@ void FUN_00d0f0d0() {
 }
 }
 
-// @f3 0x00d12160 (community match, verified in this file)
+// @f3 0x00d12160
 namespace uc150 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_011014f4;
@@ -13979,7 +13978,7 @@ extern const char DAT_01101464;
 void FUN_00d12160() { DAT_011014f4.FUN_009b08a0(&DAT_00e44f18,&DAT_01101464,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d12190 (community match, verified in this file)
+// @f3 0x00d12190
 namespace uc151 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101524;
@@ -13989,7 +13988,7 @@ extern const char DAT_00f9a988;
 void FUN_00d12190() { DAT_01101524.FUN_009b08a0(&DAT_00e44f34,&DAT_01101434,0,0,0,0,0,&DAT_00f9a988,3,0,0,0); }
 }
 
-// @f3 0x00d0f0a0 (community match, verified in this file)
+// @f3 0x00d0f0a0
 namespace Sa126 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe77c;
@@ -13999,7 +13998,7 @@ void FUN_00d0f0a0() {
 }
 }
 
-// @f3 0x00d121c0 (community match, verified in this file)
+// @f3 0x00d121c0
 namespace uc152 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101554;
@@ -14009,7 +14008,7 @@ extern const char DAT_00f9a9d0;
 void FUN_00d121c0() { DAT_01101554.FUN_009b08a0(&DAT_00e44f44,&DAT_01101434,0,0,0,0,0,&DAT_00f9a9d0,1,0,0,0); }
 }
 
-// @f3 0x00d0f070 (community match, verified in this file)
+// @f3 0x00d0f070
 namespace Sa127 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe74c;
@@ -14019,7 +14018,7 @@ void FUN_00d0f070() {
 }
 }
 
-// @f3 0x00d121f0 (community match, verified in this file)
+// @f3 0x00d121f0
 namespace uc153 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01101584;
@@ -14028,7 +14027,7 @@ extern const char DAT_01101434;
 void FUN_00d121f0() { DAT_01101584.FUN_009b08a0(&DAT_00e44f5c,&DAT_01101434,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d0f040 (community match, verified in this file)
+// @f3 0x00d0f040
 namespace Sa128 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe71c;
@@ -14038,7 +14037,7 @@ void FUN_00d0f040() {
 }
 }
 
-// @f3 0x00d12220 (community match, verified in this file)
+// @f3 0x00d12220
 namespace uc154 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011015b4;
@@ -14048,7 +14047,7 @@ extern const char DAT_00f9a9e8;
 void FUN_00d12220() { DAT_011015b4.FUN_009b08a0(&DAT_00e44f74,&DAT_01100804,0,0,0,0,0,&DAT_00f9a9e8,2,0,0,0); }
 }
 
-// @f3 0x00d0f010 (community match, verified in this file)
+// @f3 0x00d0f010
 namespace Sa129 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe6ec;
@@ -14058,7 +14057,7 @@ void FUN_00d0f010() {
 }
 }
 
-// @f3 0x00d12280 (community match, verified in this file)
+// @f3 0x00d12280
 namespace uc155 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101614;
@@ -14068,7 +14067,7 @@ extern const char DAT_00f9aa18;
 void FUN_00d12280() { DAT_01101614.FUN_009b08a0(&DAT_00e44f94,&DAT_011015e4,0,0,0,0,0,&DAT_00f9aa18,1,0,0,0); }
 }
 
-// @f3 0x00d0efe0 (community match, verified in this file)
+// @f3 0x00d0efe0
 namespace Sa130 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe6bc;
@@ -14078,7 +14077,7 @@ void FUN_00d0efe0() {
 }
 }
 
-// @f3 0x00d122b0 (community match, verified in this file)
+// @f3 0x00d122b0
 namespace uc156 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101644;
@@ -14088,7 +14087,7 @@ extern const char DAT_00f9aa30;
 void FUN_00d122b0() { DAT_01101644.FUN_009b08a0(&DAT_00e44fac,&DAT_011015b4,0,0,1,0,0,&DAT_00f9aa30,1,0,0,0); }
 }
 
-// @f3 0x00d0efb0 (community match, verified in this file)
+// @f3 0x00d0efb0
 namespace Sa131 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe68c;
@@ -14098,7 +14097,7 @@ void FUN_00d0efb0() {
 }
 }
 
-// @f3 0x00d122e0 (community match, verified in this file)
+// @f3 0x00d122e0
 namespace uc157 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101674;
@@ -14108,7 +14107,7 @@ extern const char DAT_00f9aa48;
 void FUN_00d122e0() { DAT_01101674.FUN_009b08a0(&DAT_00e45354,&DAT_01101644,0,0,0,0,0,&DAT_00f9aa48,3,0,0,0); }
 }
 
-// @f3 0x00d0ef80 (community match, verified in this file)
+// @f3 0x00d0ef80
 namespace Sa132 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe65c;
@@ -14118,7 +14117,7 @@ void FUN_00d0ef80() {
 }
 }
 
-// @f3 0x00d12330 (community match, verified in this file)
+// @f3 0x00d12330
 namespace uc158 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011016a4;
@@ -14127,7 +14126,7 @@ extern const char DAT_00fa0e40;
 void FUN_00d12330() { DAT_011016a4.FUN_009b08a0(&DAT_00e4503c,0,0,0,0,0,0,&DAT_00fa0e40,7,0,0,0); }
 }
 
-// @f3 0x00d0ef50 (community match, verified in this file)
+// @f3 0x00d0ef50
 namespace Sa133 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe62c;
@@ -14137,7 +14136,7 @@ void FUN_00d0ef50() {
 }
 }
 
-// @f3 0x00d12370 (community match, verified in this file)
+// @f3 0x00d12370
 namespace uc159 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_011016d4;
@@ -14148,7 +14147,7 @@ extern const char DAT_00e4b344;
 void FUN_00d12370() { DAT_011016d4.FUN_009b08a0(&DAT_00e45080,&DAT_011016a4,0,0,0,0,0,&DAT_00fa0ee8,10,&DAT_00e4b344,0,0); }
 }
 
-// @f3 0x00d0ef20 (community match, verified in this file)
+// @f3 0x00d0ef20
 namespace Sa134 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe5fc;
@@ -14158,7 +14157,7 @@ void FUN_00d0ef20() {
 }
 }
 
-// @f3 0x00d123a0 (community match, verified in this file)
+// @f3 0x00d123a0
 namespace uc160 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101704;
@@ -14168,7 +14167,7 @@ extern const char DAT_00f9aa98;
 void FUN_00d123a0() { DAT_01101704.FUN_009b08a0(&DAT_00e450a8,&DAT_011016a4,0,0,0,0,0,&DAT_00f9aa98,5,0,0,0); }
 }
 
-// @f3 0x00d0eef0 (community match, verified in this file)
+// @f3 0x00d0eef0
 namespace Sa135 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe5cc;
@@ -14178,7 +14177,7 @@ void FUN_00d0eef0() {
 }
 }
 
-// @f3 0x00d0eec0 (community match, verified in this file)
+// @f3 0x00d0eec0
 namespace Sa136 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe59c;
@@ -14188,7 +14187,7 @@ void FUN_00d0eec0() {
 }
 }
 
-// @f3 0x00d0ee90 (community match, verified in this file)
+// @f3 0x00d0ee90
 namespace Sa137 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe56c;
@@ -14198,7 +14197,7 @@ void FUN_00d0ee90() {
 }
 }
 
-// @f3 0x00d0ee60 (community match, verified in this file)
+// @f3 0x00d0ee60
 namespace Sa138 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe53c;
@@ -14208,7 +14207,7 @@ void FUN_00d0ee60() {
 }
 }
 
-// @f3 0x00d123e0 (community match, verified in this file)
+// @f3 0x00d123e0
 namespace uc161 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_01101734;
@@ -14220,7 +14219,7 @@ extern const char DAT_00e4b370;
 void FUN_00d123e0() { DAT_01101734.FUN_009b08a0(&DAT_00e450f8,&DAT_01101644,0,0,0,&DAT_00e4b308,3,&DAT_00fa0fd8,11,&DAT_00e4b370,0,0); }
 }
 
-// @f3 0x00d0db20 (community match, verified in this file)
+// @f3 0x00d0db20
 namespace f3_00d0db20 {
 struct Obj_010fd2ac {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -14235,7 +14234,7 @@ void __cdecl FUN_00d0db20() {
     f3_00d0db20::DAT_010fd2ac.FUN_009b08a0(&f3_00d0db20::DAT_00e45cb0, &f3_00d0db20::DAT_010fce2c, 0, 0, 0, 0, 0, &f3_00d0db20::DAT_00f8f8e8, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0ee30 (community match, verified in this file)
+// @f3 0x00d0ee30
 namespace Sa139 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe50c;
@@ -14245,7 +14244,7 @@ void FUN_00d0ee30() {
 }
 }
 
-// @f3 0x00d12420 (community match, verified in this file)
+// @f3 0x00d12420
 namespace uc162 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01101764;
@@ -14254,7 +14253,7 @@ extern const char DAT_01101854;
 void FUN_00d12420() { DAT_01101764.FUN_009b08a0(&DAT_00e4536c,&DAT_01101854,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d0ee00 (community match, verified in this file)
+// @f3 0x00d0ee00
 namespace Sa140 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe4dc;
@@ -14264,7 +14263,7 @@ void FUN_00d0ee00() {
 }
 }
 
-// @f3 0x00d12450 (community match, verified in this file)
+// @f3 0x00d12450
 namespace uc163 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101794;
@@ -14273,7 +14272,7 @@ extern const char DAT_00f9ab10;
 void FUN_00d12450() { DAT_01101794.FUN_009b08a0(&DAT_00e45110,0,0,0,0,0,0,&DAT_00f9ab10,4,0,0,0); }
 }
 
-// @f3 0x00d0edd0 (community match, verified in this file)
+// @f3 0x00d0edd0
 namespace Sa141 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe4ac;
@@ -14283,7 +14282,7 @@ void FUN_00d0edd0() {
 }
 }
 
-// @f3 0x00d19710 (community match, verified in this file)
+// @f3 0x00d19710
 namespace f3_00d19710 {
 struct Obj_0110846c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -14298,7 +14297,7 @@ void __cdecl FUN_00d19710() {
     f3_00d19710::DAT_0110846c.FUN_009b08a0(&f3_00d19710::DAT_00e45c7c, &f3_00d19710::DAT_0110801c, 0, 0, 0, 0, 0, &f3_00d19710::DAT_00fa89a8, 8, 0, 0, 0);
 }
 
-// @f3 0x00d12480 (community match, verified in this file)
+// @f3 0x00d12480
 namespace uc164 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011017c4;
@@ -14308,7 +14307,7 @@ extern const char DAT_00f9ab70;
 void FUN_00d12480() { DAT_011017c4.FUN_009b08a0(&DAT_00e45128,&DAT_01101644,0,0,0,0,0,&DAT_00f9ab70,4,0,0,0); }
 }
 
-// @f3 0x00d0eda0 (community match, verified in this file)
+// @f3 0x00d0eda0
 namespace Sa142 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe47c;
@@ -14318,7 +14317,7 @@ void FUN_00d0eda0() {
 }
 }
 
-// @f3 0x00d0ac80 (community match, verified in this file)
+// @f3 0x00d0ac80
 extern char Arg_00d0ac80_0[];
 extern char Arg_00d0ac80_1[];
 extern char Arg_00d0ac80_7[];
@@ -14329,7 +14328,7 @@ void FUN_00d0ac80()
     Obj_00d0ac80.FUN_009b08a0(Arg_00d0ac80_0, Arg_00d0ac80_1, 0, 0, 0, 0, 0, Arg_00d0ac80_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d075a0 (community match, verified in this file)
+// @f3 0x00d075a0
 extern char Arg_00d075a0_0[];
 extern char Arg_00d075a0_7[];
 struct Shim_00d075a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -14339,7 +14338,7 @@ void FUN_00d075a0()
     Obj_00d075a0.FUN_009b08a0(Arg_00d075a0_0, 0, 0, 0, 0, 0, 0, Arg_00d075a0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0ad00 (community match, verified in this file)
+// @f3 0x00d0ad00
 extern char Arg_00d0ad00_0[];
 extern char Arg_00d0ad00_7[];
 struct Shim_00d0ad00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -14349,7 +14348,7 @@ void FUN_00d0ad00()
     Obj_00d0ad00.FUN_009b08a0(Arg_00d0ad00_0, 0, 0, 0, 0, 0, 0, Arg_00d0ad00_7, 0x1a, 0, 0, 0);
 }
 
-// @f3 0x00d0ad80 (community match, verified in this file)
+// @f3 0x00d0ad80
 extern char Arg_00d0ad80_0[];
 extern char Arg_00d0ad80_1[];
 extern char Arg_00d0ad80_5[];
@@ -14361,7 +14360,7 @@ void FUN_00d0ad80()
     Obj_00d0ad80.FUN_009b08a0(Arg_00d0ad80_0, Arg_00d0ad80_1, 0, 0, 0, Arg_00d0ad80_5, 2, Arg_00d0ad80_7, 0x28, 0, 0, 0);
 }
 
-// @f3 0x00d0ade0 (community match, verified in this file)
+// @f3 0x00d0ade0
 extern char Arg_00d0ade0_0[];
 extern char Arg_00d0ade0_7[];
 struct Shim_00d0ade0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -14371,7 +14370,7 @@ void FUN_00d0ade0()
     Obj_00d0ade0.FUN_009b08a0(Arg_00d0ade0_0, 0, 0, 0, 0, 0, 0, Arg_00d0ade0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d124b0 (community match, verified in this file)
+// @f3 0x00d124b0
 namespace uc165 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011017f4;
@@ -14380,7 +14379,7 @@ extern const char DAT_00f9abd0;
 void FUN_00d124b0() { DAT_011017f4.FUN_009b08a0(&DAT_00e45138,0,0,0,0,0,0,&DAT_00f9abd0,1,0,0,0); }
 }
 
-// @f3 0x00d0ed70 (community match, verified in this file)
+// @f3 0x00d0ed70
 namespace Sa143 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe44c;
@@ -14390,7 +14389,7 @@ void FUN_00d0ed70() {
 }
 }
 
-// @f3 0x00d124f0 (community match, verified in this file)
+// @f3 0x00d124f0
 namespace uc166 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_01101824;
@@ -14400,7 +14399,7 @@ extern const char DAT_00e4b408;
 void FUN_00d124f0() { DAT_01101824.FUN_009b08a0(&DAT_00e45390,0,0,0,0,0,0,&DAT_00fa10e0,15,&DAT_00e4b408,0,0); }
 }
 
-// @f3 0x00d0ed10 (community match, verified in this file)
+// @f3 0x00d0ed10
 namespace Sa144 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe3ec;
@@ -14410,7 +14409,7 @@ void FUN_00d0ed10() {
 }
 }
 
-// @f3 0x00d12530 (community match, verified in this file)
+// @f3 0x00d12530
 namespace uc167 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_01101854;
@@ -14422,7 +14421,7 @@ extern const char DAT_00e4b448;
 void FUN_00d12530() { DAT_01101854.FUN_009b08a0(&DAT_00e453a4,&DAT_01101644,0,0,0,&DAT_00e4b3e0,2,&DAT_00fa1248,7,&DAT_00e4b448,0,0); }
 }
 
-// @f3 0x00d0ece0 (community match, verified in this file)
+// @f3 0x00d0ece0
 namespace Sa145 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe3bc;
@@ -14432,7 +14431,7 @@ void FUN_00d0ece0() {
 }
 }
 
-// @f3 0x00d0bf90 (community match, verified in this file)
+// @f3 0x00d0bf90
 namespace f3_00d0bf90 {
 struct Obj_010fb83c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -14446,7 +14445,7 @@ void __cdecl FUN_00d0bf90() {
     f3_00d0bf90::DAT_010fb83c.FUN_009b08a0(&f3_00d0bf90::DAT_00e44d7c, 0, 0, 0, 0, 0, 0, &f3_00d0bf90::DAT_00f8d548, 8, 0, 0, 0);
 }
 
-// @f3 0x00d12570 (community match, verified in this file)
+// @f3 0x00d12570
 namespace uc168 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101884;
@@ -14455,7 +14454,7 @@ extern const char DAT_00f9abf0;
 void FUN_00d12570() { DAT_01101884.FUN_009b08a0(&DAT_00e45148,0,0,0,0,0,0,&DAT_00f9abf0,4,0,0,0); }
 }
 
-// @f3 0x00d0ecb0 (community match, verified in this file)
+// @f3 0x00d0ecb0
 namespace Sa146 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe38c;
@@ -14465,7 +14464,7 @@ void FUN_00d0ecb0() {
 }
 }
 
-// @f3 0x00d125b0 (community match, verified in this file)
+// @f3 0x00d125b0
 namespace uc169 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_011018b4;
@@ -14476,7 +14475,7 @@ extern const char DAT_00e4b468;
 void FUN_00d125b0() { DAT_011018b4.FUN_009b08a0(&DAT_00e45164,&DAT_01101644,0,0,0,0,0,&DAT_00fa12f0,5,&DAT_00e4b468,0,0); }
 }
 
-// @f3 0x00d15220 (community match, verified in this file)
+// @f3 0x00d15220
 namespace f3_00d15220 {
 struct Obj_011043bc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -14491,7 +14490,7 @@ void __cdecl FUN_00d15220() {
     f3_00d15220::DAT_011043bc.FUN_009b08a0(&f3_00d15220::DAT_00e43070, 0, 0, 0, 0, &f3_00d15220::DAT_00e4ca94, 1, &f3_00d15220::DAT_00fab4f8, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0ec80 (community match, verified in this file)
+// @f3 0x00d0ec80
 namespace Sa147 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe35c;
@@ -14501,7 +14500,7 @@ void FUN_00d0ec80() {
 }
 }
 
-// @f3 0x00d125e0 (community match, verified in this file)
+// @f3 0x00d125e0
 namespace uc170 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011018e4;
@@ -14511,7 +14510,7 @@ extern const char DAT_00f9ac50;
 void FUN_00d125e0() { DAT_011018e4.FUN_009b08a0(&DAT_00e45178,&DAT_01100804,0,0,0,0,0,&DAT_00f9ac50,6,0,0,0); }
 }
 
-// @f3 0x00d0ec20 (community match, verified in this file)
+// @f3 0x00d0ec20
 namespace Sa148 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe2fc;
@@ -14521,7 +14520,7 @@ void FUN_00d0ec20() {
 }
 }
 
-// @f3 0x00d12610 (community match, verified in this file)
+// @f3 0x00d12610
 namespace uc171 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101914;
@@ -14531,7 +14530,7 @@ extern const char DAT_00f9ace0;
 void FUN_00d12610() { DAT_01101914.FUN_009b08a0(&DAT_00e451a8,&DAT_01100804,0,0,0,0,0,&DAT_00f9ace0,4,0,0,0); }
 }
 
-// @f3 0x00d0ebf0 (community match, verified in this file)
+// @f3 0x00d0ebf0
 namespace Sa149 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe2cc;
@@ -14541,7 +14540,7 @@ void FUN_00d0ebf0() {
 }
 }
 
-// @f3 0x00d12640 (community match, verified in this file)
+// @f3 0x00d12640
 namespace uc172 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101944;
@@ -14551,7 +14550,7 @@ extern const char DAT_00f9ad40;
 void FUN_00d12640() { DAT_01101944.FUN_009b08a0(&DAT_00e451d8,&DAT_01101734,0,0,0,0,0,&DAT_00f9ad40,2,0,0,0); }
 }
 
-// @f3 0x00d0ebc0 (community match, verified in this file)
+// @f3 0x00d0ebc0
 namespace Sa150 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe29c;
@@ -14561,7 +14560,7 @@ void FUN_00d0ebc0() {
 }
 }
 
-// @f3 0x00d12670 (community match, verified in this file)
+// @f3 0x00d12670
 namespace uc173 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101974;
@@ -14571,7 +14570,7 @@ extern const char DAT_00f9ad70;
 void FUN_00d12670() { DAT_01101974.FUN_009b08a0(&DAT_00e453c8,&DAT_01100804,0,0,0,0,0,&DAT_00f9ad70,6,0,0,0); }
 }
 
-// @f3 0x00d0eb90 (community match, verified in this file)
+// @f3 0x00d0eb90
 namespace Sa151 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe26c;
@@ -14581,7 +14580,7 @@ void FUN_00d0eb90() {
 }
 }
 
-// @f3 0x00d126a0 (community match, verified in this file)
+// @f3 0x00d126a0
 namespace uc174 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011019a4;
@@ -14591,7 +14590,7 @@ extern const char DAT_00f9ae00;
 void FUN_00d126a0() { DAT_011019a4.FUN_009b08a0(&DAT_00e453ec,&DAT_01101854,0,0,0,0,0,&DAT_00f9ae00,1,0,0,0); }
 }
 
-// @f3 0x00d0eb60 (community match, verified in this file)
+// @f3 0x00d0eb60
 namespace Sa152 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe23c;
@@ -14601,7 +14600,7 @@ void FUN_00d0eb60() {
 }
 }
 
-// @f3 0x00d0ae40 (community match, verified in this file)
+// @f3 0x00d0ae40
 extern char Arg_00d0ae40_0[];
 extern char Arg_00d0ae40_1[];
 extern char Arg_00d0ae40_7[];
@@ -14613,7 +14612,7 @@ void FUN_00d0ae40()
     Obj_00d0ae40.FUN_009b08a0(Arg_00d0ae40_0, Arg_00d0ae40_1, 0, 0, 0, 0, 0, Arg_00d0ae40_7, 7, (int)Arg_00d0ae40_9, 0, 0);
 }
 
-// @f3 0x00d126d0 (community match, verified in this file)
+// @f3 0x00d126d0
 namespace uc175 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_011019d4;
@@ -14622,7 +14621,7 @@ extern const char DAT_011015b4;
 void FUN_00d126d0() { DAT_011019d4.FUN_009b08a0(&DAT_00e451f4,&DAT_011015b4,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d0eb30 (community match, verified in this file)
+// @f3 0x00d0eb30
 namespace Sa153 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe20c;
@@ -14632,7 +14631,7 @@ void FUN_00d0eb30() {
 }
 }
 
-// @f3 0x00d12700 (community match, verified in this file)
+// @f3 0x00d12700
 namespace uc176 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101a04;
@@ -14642,7 +14641,7 @@ extern const char DAT_00f9ae18;
 void FUN_00d12700() { DAT_01101a04.FUN_009b08a0(&DAT_00e45204,&DAT_011019d4,0,0,0,0,0,&DAT_00f9ae18,4,0,0,0); }
 }
 
-// @f3 0x00d0eb00 (community match, verified in this file)
+// @f3 0x00d0eb00
 namespace Sa154 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe1dc;
@@ -14652,7 +14651,7 @@ void FUN_00d0eb00() {
 }
 }
 
-// @f3 0x00d12730 (community match, verified in this file)
+// @f3 0x00d12730
 namespace uc177 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101a34;
@@ -14662,7 +14661,7 @@ extern const char DAT_00f9ae78;
 void FUN_00d12730() { DAT_01101a34.FUN_009b08a0(&DAT_00e4521c,&DAT_01101a04,0,0,0,0,0,&DAT_00f9ae78,2,0,0,0); }
 }
 
-// @f3 0x00d0eac0 (community match, verified in this file)
+// @f3 0x00d0eac0
 namespace Sa155 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe1ac;
@@ -14672,7 +14671,7 @@ void FUN_00d0eac0() {
 }
 }
 
-// @f3 0x00d12770 (community match, verified in this file)
+// @f3 0x00d12770
 namespace uc178 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_01101a64;
@@ -14683,7 +14682,7 @@ extern const char DAT_00e4b480;
 void FUN_00d12770() { DAT_01101a64.FUN_009b08a0(&DAT_00e4c9b0,&DAT_01101a04,0,0,1,0,0,&DAT_00fa1368,9,&DAT_00e4b480,0,0); }
 }
 
-// @f3 0x00d0ea90 (community match, verified in this file)
+// @f3 0x00d0ea90
 namespace Sa156 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe17c;
@@ -14693,7 +14692,7 @@ void FUN_00d0ea90() {
 }
 }
 
-// @f3 0x00d127a0 (community match, verified in this file)
+// @f3 0x00d127a0
 namespace uc179 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101a94;
@@ -14703,7 +14702,7 @@ extern const char DAT_00f9aea8;
 void FUN_00d127a0() { DAT_01101a94.FUN_009b08a0(&DAT_00e45230,&DAT_01100804,0,0,1,0,0,&DAT_00f9aea8,2,0,0,0); }
 }
 
-// @f3 0x00d0ea60 (community match, verified in this file)
+// @f3 0x00d0ea60
 namespace Sa157 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe14c;
@@ -14713,7 +14712,7 @@ void FUN_00d0ea60() {
 }
 }
 
-// @f3 0x00d127d0 (community match, verified in this file)
+// @f3 0x00d127d0
 namespace uc180 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101ac4;
@@ -14724,7 +14723,7 @@ extern const char DAT_00f9aedc;
 void FUN_00d127d0() { DAT_01101ac4.FUN_009b08a0(&DAT_00e45250,&DAT_01101d64,0,0,0,&DAT_00e4b4c0,1,&DAT_00f9aedc,1,0,0,0); }
 }
 
-// @f3 0x00d13560 (community match, verified in this file)
+// @f3 0x00d13560
 namespace f3_00d13560 {
 struct Obj_011027e4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -14739,7 +14738,7 @@ void __cdecl FUN_00d13560() {
     f3_00d13560::DAT_011027e4.FUN_009b08a0(&f3_00d13560::DAT_00e45a10, &f3_00d13560::DAT_01102754, 0, 0, 0, 0, 0, &f3_00d13560::DAT_00f9bf04, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0ea30 (community match, verified in this file)
+// @f3 0x00d0ea30
 namespace Sa158 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe11c;
@@ -14749,7 +14748,7 @@ void FUN_00d0ea30() {
 }
 }
 
-// @f3 0x00d0ea00 (community match, verified in this file)
+// @f3 0x00d0ea00
 namespace Sa159 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,int,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe0ec;
@@ -14759,7 +14758,7 @@ void FUN_00d0ea00() {
 }
 }
 
-// @f3 0x00d0af50 (community match, verified in this file)
+// @f3 0x00d0af50
 extern char Arg_00d0af50_0[];
 extern char Arg_00d0af50_1[];
 extern char Arg_00d0af50_7[];
@@ -14770,7 +14769,7 @@ void FUN_00d0af50()
     Obj_00d0af50.FUN_009b08a0(Arg_00d0af50_0, Arg_00d0af50_1, 0, 0, 0, 0, 0, Arg_00d0af50_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d0af80 (community match, verified in this file)
+// @f3 0x00d0af80
 extern char Arg_00d0af80_0[];
 extern char Arg_00d0af80_1[];
 extern char Arg_00d0af80_7[];
@@ -14781,7 +14780,7 @@ void FUN_00d0af80()
     Obj_00d0af80.FUN_009b08a0(Arg_00d0af80_0, Arg_00d0af80_1, 0, 0, 0, 0, 0, Arg_00d0af80_7, 0xd, 0, 0, 0);
 }
 
-// @f3 0x00d0ae70 (community match, verified in this file)
+// @f3 0x00d0ae70
 extern char Arg_00d0ae70_0[];
 extern char Arg_00d0ae70_1[];
 extern char Arg_00d0ae70_7[];
@@ -14793,7 +14792,7 @@ void FUN_00d0ae70()
     Obj_00d0ae70.FUN_009b08a0(Arg_00d0ae70_0, Arg_00d0ae70_1, 0, 0, 0, 0, 0, Arg_00d0ae70_7, 3, (int)Arg_00d0ae70_9, 0, 0);
 }
 
-// @f3 0x00d0aef0 (community match, verified in this file)
+// @f3 0x00d0aef0
 extern char Arg_00d0aef0_0[];
 extern char Arg_00d0aef0_1[];
 extern char Arg_00d0aef0_7[];
@@ -14804,7 +14803,7 @@ void FUN_00d0aef0()
     Obj_00d0aef0.FUN_009b08a0(Arg_00d0aef0_0, Arg_00d0aef0_1, 0, 0, 0, 0, 0, Arg_00d0aef0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d0e9d0 (community match, verified in this file)
+// @f3 0x00d0e9d0
 namespace Sa160 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe0bc;
@@ -14814,7 +14813,7 @@ void FUN_00d0e9d0() {
 }
 }
 
-// @f3 0x00d0afb0 (community match, verified in this file)
+// @f3 0x00d0afb0
 extern char Arg_00d0afb0_0[];
 extern char Arg_00d0afb0_7[];
 extern char Arg_00d0afb0_9[];
@@ -14825,7 +14824,7 @@ void FUN_00d0afb0()
     Obj_00d0afb0.FUN_009b08a0(Arg_00d0afb0_0, 0, 0, 0, 0, 0, 0, Arg_00d0afb0_7, 5, (int)Arg_00d0afb0_9, 0, 0);
 }
 
-// @f3 0x00d0af20 (community match, verified in this file)
+// @f3 0x00d0af20
 extern char Arg_00d0af20_0[];
 extern char Arg_00d0af20_7[];
 struct Shim_00d0af20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -14835,7 +14834,7 @@ void FUN_00d0af20()
     Obj_00d0af20.FUN_009b08a0(Arg_00d0af20_0, 0, 0, 0, 0, 0, 0, Arg_00d0af20_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d12800 (community match, verified in this file)
+// @f3 0x00d12800
 namespace uc181 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101af4;
@@ -14845,7 +14844,7 @@ extern const char DAT_00f9aef4;
 void FUN_00d12800() { DAT_01101af4.FUN_009b08a0(&DAT_00e45260,&DAT_01101ac4,0,0,0,0,0,&DAT_00f9aef4,1,0,0,0); }
 }
 
-// @f3 0x00d0b020 (community match, verified in this file)
+// @f3 0x00d0b020
 extern char Arg_00d0b020_0[];
 extern char Arg_00d0b020_1[];
 extern char Arg_00d0b020_7[];
@@ -14856,7 +14855,7 @@ void FUN_00d0b020()
     Obj_00d0b020.FUN_009b08a0(Arg_00d0b020_0, Arg_00d0b020_1, 0, 0, 0, 0, 0, Arg_00d0b020_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0afe0 (community match, verified in this file)
+// @f3 0x00d0afe0
 extern char Arg_00d0afe0_0[];
 extern char Arg_00d0afe0_1[];
 extern char Arg_00d0afe0_5[];
@@ -14869,7 +14868,7 @@ void FUN_00d0afe0()
     Obj_00d0afe0.FUN_009b08a0(Arg_00d0afe0_0, Arg_00d0afe0_1, 0, 0, 0, Arg_00d0afe0_5, 1, Arg_00d0afe0_7, 0x1f, (int)Arg_00d0afe0_9, 0, 0);
 }
 
-// @f3 0x00d0e9a0 (community match, verified in this file)
+// @f3 0x00d0e9a0
 namespace Sa161 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe08c;
@@ -14879,7 +14878,7 @@ void FUN_00d0e9a0() {
 }
 }
 
-// @f3 0x00d0b080 (community match, verified in this file)
+// @f3 0x00d0b080
 extern char Arg_00d0b080_0[];
 extern char Arg_00d0b080_1[];
 extern char Arg_00d0b080_7[];
@@ -14890,7 +14889,7 @@ void FUN_00d0b080()
     Obj_00d0b080.FUN_009b08a0(Arg_00d0b080_0, Arg_00d0b080_1, 0, 0, 0, 0, 0, Arg_00d0b080_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0b050 (community match, verified in this file)
+// @f3 0x00d0b050
 extern char Arg_00d0b050_0[];
 extern char Arg_00d0b050_1[];
 extern char Arg_00d0b050_7[];
@@ -14902,7 +14901,7 @@ void FUN_00d0b050()
     Obj_00d0b050.FUN_009b08a0(Arg_00d0b050_0, Arg_00d0b050_1, 0, 0, 0, 0, 0, Arg_00d0b050_7, 3, (int)Arg_00d0b050_9, 0, 0);
 }
 
-// @f3 0x00d0b0f0 (community match, verified in this file)
+// @f3 0x00d0b0f0
 extern char Arg_00d0b0f0_0[];
 extern char Arg_00d0b0f0_1[];
 extern char Arg_00d0b0f0_5[];
@@ -14915,7 +14914,7 @@ void FUN_00d0b0f0()
     Obj_00d0b0f0.FUN_009b08a0(Arg_00d0b0f0_0, Arg_00d0b0f0_1, 0, 0, 0, Arg_00d0b0f0_5, 1, Arg_00d0b0f0_7, 8, (int)Arg_00d0b0f0_9, 0, 0);
 }
 
-// @f3 0x00d12830 (community match, verified in this file)
+// @f3 0x00d12830
 namespace uc182 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101b24;
@@ -14926,7 +14925,7 @@ extern const char DAT_00f9af10;
 void FUN_00d12830() { DAT_01101b24.FUN_009b08a0(&DAT_00e4526c,&DAT_01101ac4,0,0,0,&DAT_00e4b4ec,1,&DAT_00f9af10,2,0,0,0); }
 }
 
-// @f3 0x00d0b0b0 (community match, verified in this file)
+// @f3 0x00d0b0b0
 extern char Arg_00d0b0b0_0[];
 extern char Arg_00d0b0b0_1[];
 extern char Arg_00d0b0b0_7[];
@@ -14937,7 +14936,7 @@ void FUN_00d0b0b0()
     Obj_00d0b0b0.FUN_009b08a0(Arg_00d0b0b0_0, Arg_00d0b0b0_1, 0, 0, 0, 0, 0, Arg_00d0b0b0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0b130 (community match, verified in this file)
+// @f3 0x00d0b130
 extern char Arg_00d0b130_0[];
 extern char Arg_00d0b130_1[];
 extern char Arg_00d0b130_7[];
@@ -14948,7 +14947,7 @@ void FUN_00d0b130()
     Obj_00d0b130.FUN_009b08a0(Arg_00d0b130_0, Arg_00d0b130_1, 0, 0, 0, 0, 0, Arg_00d0b130_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0e970 (community match, verified in this file)
+// @f3 0x00d0e970
 namespace Sa162 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe05c;
@@ -14958,7 +14957,7 @@ void FUN_00d0e970() {
 }
 }
 
-// @f3 0x00d0b170 (community match, verified in this file)
+// @f3 0x00d0b170
 extern char Arg_00d0b170_0[];
 extern char Arg_00d0b170_1[];
 extern char Arg_00d0b170_5[];
@@ -14970,7 +14969,7 @@ void FUN_00d0b170()
     Obj_00d0b170.FUN_009b08a0(Arg_00d0b170_0, Arg_00d0b170_1, 0, 0, 0, Arg_00d0b170_5, 1, Arg_00d0b170_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0b1a0 (community match, verified in this file)
+// @f3 0x00d0b1a0
 extern char Arg_00d0b1a0_0[];
 extern char Arg_00d0b1a0_1[];
 extern char Arg_00d0b1a0_7[];
@@ -14981,7 +14980,7 @@ void FUN_00d0b1a0()
     Obj_00d0b1a0.FUN_009b08a0(Arg_00d0b1a0_0, Arg_00d0b1a0_1, 0, 0, 0, 0, 0, Arg_00d0b1a0_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d12860 (community match, verified in this file)
+// @f3 0x00d12860
 namespace uc183 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101b54;
@@ -14991,7 +14990,7 @@ extern const char DAT_00f9af40;
 void FUN_00d12860() { DAT_01101b54.FUN_009b08a0(&DAT_00e4527c,&DAT_01101ac4,0,0,0,0,0,&DAT_00f9af40,3,0,0,0); }
 }
 
-// @f3 0x00d0b1d0 (community match, verified in this file)
+// @f3 0x00d0b1d0
 extern char Arg_00d0b1d0_0[];
 extern char Arg_00d0b1d0_1[];
 extern char Arg_00d0b1d0_7[];
@@ -15002,7 +15001,7 @@ void FUN_00d0b1d0()
     Obj_00d0b1d0.FUN_009b08a0(Arg_00d0b1d0_0, Arg_00d0b1d0_1, 0, 0, 0, 0, 0, Arg_00d0b1d0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0b210 (community match, verified in this file)
+// @f3 0x00d0b210
 extern char Arg_00d0b210_0[];
 extern char Arg_00d0b210_1[];
 extern char Arg_00d0b210_5[];
@@ -15014,7 +15013,7 @@ void FUN_00d0b210()
     Obj_00d0b210.FUN_009b08a0(Arg_00d0b210_0, Arg_00d0b210_1, 0, 0, 0, Arg_00d0b210_5, 2, Arg_00d0b210_7, 0x19, 0, 0, 0);
 }
 
-// @f3 0x00d0b240 (community match, verified in this file)
+// @f3 0x00d0b240
 extern char Arg_00d0b240_0[];
 extern char Arg_00d0b240_1[];
 extern char Arg_00d0b240_5[];
@@ -15027,7 +15026,7 @@ void FUN_00d0b240()
     Obj_00d0b240.FUN_009b08a0(Arg_00d0b240_0, Arg_00d0b240_1, 0, 0, 0, Arg_00d0b240_5, 1, Arg_00d0b240_7, 0x13, (int)Arg_00d0b240_9, 0, 0);
 }
 
-// @f3 0x00d0e940 (community match, verified in this file)
+// @f3 0x00d0e940
 namespace Sa163 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,int,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe02c;
@@ -15037,7 +15036,7 @@ void FUN_00d0e940() {
 }
 }
 
-// @f3 0x00d0b280 (community match, verified in this file)
+// @f3 0x00d0b280
 extern char Arg_00d0b280_0[];
 extern char Arg_00d0b280_1[];
 extern char Arg_00d0b280_7[];
@@ -15048,7 +15047,7 @@ void FUN_00d0b280()
     Obj_00d0b280.FUN_009b08a0(Arg_00d0b280_0, Arg_00d0b280_1, 0, 0, 0, 0, 0, Arg_00d0b280_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d12890 (community match, verified in this file)
+// @f3 0x00d12890
 namespace uc184 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101b84;
@@ -15058,7 +15057,7 @@ extern const char DAT_00f9af88;
 void FUN_00d12890() { DAT_01101b84.FUN_009b08a0(&DAT_00e45294,&DAT_01101ac4,0,0,0,0,0,&DAT_00f9af88,3,0,0,0); }
 }
 
-// @f3 0x00d0b2e0 (community match, verified in this file)
+// @f3 0x00d0b2e0
 extern char Arg_00d0b2e0_0[];
 extern char Arg_00d0b2e0_1[];
 extern char Arg_00d0b2e0_5[];
@@ -15070,7 +15069,7 @@ void FUN_00d0b2e0()
     Obj_00d0b2e0.FUN_009b08a0(Arg_00d0b2e0_0, Arg_00d0b2e0_1, 0, 0, 0, Arg_00d0b2e0_5, 3, Arg_00d0b2e0_7, 0x16, 0, 0, 0);
 }
 
-// @f3 0x00d0b340 (community match, verified in this file)
+// @f3 0x00d0b340
 extern char Arg_00d0b340_0[];
 extern char Arg_00d0b340_1[];
 extern char Arg_00d0b340_7[];
@@ -15082,7 +15081,7 @@ void FUN_00d0b340()
     Obj_00d0b340.FUN_009b08a0(Arg_00d0b340_0, Arg_00d0b340_1, 0, 0, 0, 0, 0, Arg_00d0b340_7, 5, (int)Arg_00d0b340_9, 0, 0);
 }
 
-// @f3 0x00d0b310 (community match, verified in this file)
+// @f3 0x00d0b310
 extern char Arg_00d0b310_0[];
 extern char Arg_00d0b310_1[];
 extern char Arg_00d0b310_7[];
@@ -15094,7 +15093,7 @@ void FUN_00d0b310()
     Obj_00d0b310.FUN_009b08a0(Arg_00d0b310_0, Arg_00d0b310_1, 0, 0, 0, 0, 0, Arg_00d0b310_7, 3, (int)Arg_00d0b310_9, 0, 0);
 }
 
-// @f3 0x00d0b3a0 (community match, verified in this file)
+// @f3 0x00d0b3a0
 extern char Arg_00d0b3a0_0[];
 extern char Arg_00d0b3a0_7[];
 struct Shim_00d0b3a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15104,7 +15103,7 @@ void FUN_00d0b3a0()
     Obj_00d0b3a0.FUN_009b08a0(Arg_00d0b3a0_0, 0, 0, 0, 0, 0, 0, Arg_00d0b3a0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0b370 (community match, verified in this file)
+// @f3 0x00d0b370
 extern char Arg_00d0b370_0[];
 extern char Arg_00d0b370_1[];
 extern char Arg_00d0b370_7[];
@@ -15116,7 +15115,7 @@ void FUN_00d0b370()
     Obj_00d0b370.FUN_009b08a0(Arg_00d0b370_0, Arg_00d0b370_1, 0, 0, 0, 0, 0, Arg_00d0b370_7, 5, (int)Arg_00d0b370_9, 0, 0);
 }
 
-// @f3 0x00d0e910 (community match, verified in this file)
+// @f3 0x00d0e910
 namespace Sa164 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdffc;
@@ -15126,7 +15125,7 @@ void FUN_00d0e910() {
 }
 }
 
-// @f3 0x00d0b3d0 (community match, verified in this file)
+// @f3 0x00d0b3d0
 extern char Arg_00d0b3d0_0[];
 extern char Arg_00d0b3d0_7[];
 struct Shim_00d0b3d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15136,7 +15135,7 @@ void FUN_00d0b3d0()
     Obj_00d0b3d0.FUN_009b08a0(Arg_00d0b3d0_0, 0, 0, 0, 0, 0, 0, Arg_00d0b3d0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d128c0 (community match, verified in this file)
+// @f3 0x00d128c0
 namespace uc185 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101bb4;
@@ -15145,7 +15144,7 @@ extern const char DAT_00f9afd0;
 void FUN_00d128c0() { DAT_01101bb4.FUN_009b08a0(&DAT_00e452cc,0,0,0,0,0,0,&DAT_00f9afd0,3,0,0,0); }
 }
 
-// @f3 0x00d0b430 (community match, verified in this file)
+// @f3 0x00d0b430
 extern char Arg_00d0b430_0[];
 extern char Arg_00d0b430_7[];
 struct Shim_00d0b430 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15155,7 +15154,7 @@ void FUN_00d0b430()
     Obj_00d0b430.FUN_009b08a0(Arg_00d0b430_0, 0, 0, 0, 0, 0, 0, Arg_00d0b430_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0b400 (community match, verified in this file)
+// @f3 0x00d0b400
 extern char Arg_00d0b400_0[];
 extern char Arg_00d0b400_7[];
 struct Shim_00d0b400 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15165,7 +15164,7 @@ void FUN_00d0b400()
     Obj_00d0b400.FUN_009b08a0(Arg_00d0b400_0, 0, 0, 0, 0, 0, 0, Arg_00d0b400_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0b460 (community match, verified in this file)
+// @f3 0x00d0b460
 extern char Arg_00d0b460_0[];
 extern char Arg_00d0b460_7[];
 struct Shim_00d0b460 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15175,7 +15174,7 @@ void FUN_00d0b460()
     Obj_00d0b460.FUN_009b08a0(Arg_00d0b460_0, 0, 0, 0, 0, 0, 0, Arg_00d0b460_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0e8e0 (community match, verified in this file)
+// @f3 0x00d0e8e0
 namespace Sa165 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,int,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdfcc;
@@ -15185,7 +15184,7 @@ void FUN_00d0e8e0() {
 }
 }
 
-// @f3 0x00d0b490 (community match, verified in this file)
+// @f3 0x00d0b490
 extern char Arg_00d0b490_0[];
 extern char Arg_00d0b490_5[];
 extern char Arg_00d0b490_7[];
@@ -15196,7 +15195,7 @@ void FUN_00d0b490()
     Obj_00d0b490.FUN_009b08a0(Arg_00d0b490_0, 0, 0, 0, 0, Arg_00d0b490_5, 2, Arg_00d0b490_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0b4c0 (community match, verified in this file)
+// @f3 0x00d0b4c0
 extern char Arg_00d0b4c0_0[];
 extern char Arg_00d0b4c0_7[];
 struct Shim_00d0b4c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15206,7 +15205,7 @@ void FUN_00d0b4c0()
     Obj_00d0b4c0.FUN_009b08a0(Arg_00d0b4c0_0, 0, 0, 0, 0, 0, 0, Arg_00d0b4c0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d128f0 (community match, verified in this file)
+// @f3 0x00d128f0
 namespace uc186 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101be4;
@@ -15216,7 +15215,7 @@ extern const char DAT_00f9b018;
 void FUN_00d128f0() { DAT_01101be4.FUN_009b08a0(&DAT_00e452f0,&DAT_01101ac4,0,0,0,0,0,&DAT_00f9b018,5,0,0,0); }
 }
 
-// @f3 0x00d0b560 (community match, verified in this file)
+// @f3 0x00d0b560
 extern char Arg_00d0b560_0[];
 extern char Arg_00d0b560_5[];
 extern char Arg_00d0b560_7[];
@@ -15227,7 +15226,7 @@ void FUN_00d0b560()
     Obj_00d0b560.FUN_009b08a0(Arg_00d0b560_0, 0, 0, 0, 0, Arg_00d0b560_5, 1, Arg_00d0b560_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d0b4f0 (community match, verified in this file)
+// @f3 0x00d0b4f0
 extern char Arg_00d0b4f0_0[];
 extern char Arg_00d0b4f0_7[];
 struct Shim_00d0b4f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15237,7 +15236,7 @@ void FUN_00d0b4f0()
     Obj_00d0b4f0.FUN_009b08a0(Arg_00d0b4f0_0, 0, 0, 0, 0, 0, 0, Arg_00d0b4f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e620 (community match, verified in this file)
+// @f3 0x00d1e620
 namespace f3_00d1e620 {
 struct Obj_0110cec4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -15251,7 +15250,7 @@ void __cdecl FUN_00d1e620() {
     f3_00d1e620::DAT_0110cec4.FUN_009b08a0(&f3_00d1e620::DAT_00e45400, &f3_00d1e620::DAT_0110c744, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0b5c0 (community match, verified in this file)
+// @f3 0x00d0b5c0
 extern char Arg_00d0b5c0_0[];
 extern char Arg_00d0b5c0_1[];
 extern char Arg_00d0b5c0_7[];
@@ -15262,7 +15261,7 @@ void FUN_00d0b5c0()
     Obj_00d0b5c0.FUN_009b08a0(Arg_00d0b5c0_0, Arg_00d0b5c0_1, 0, 0, 0, 0, 0, Arg_00d0b5c0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0e8b0 (community match, verified in this file)
+// @f3 0x00d0e8b0
 namespace Sa166 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdf9c;
@@ -15272,7 +15271,7 @@ void FUN_00d0e8b0() {
 }
 }
 
-// @f3 0x00d12920 (community match, verified in this file)
+// @f3 0x00d12920
 namespace uc187 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_01101c14;
@@ -15284,7 +15283,7 @@ extern const char DAT_00e4b53c;
 void FUN_00d12920() { DAT_01101c14.FUN_009b08a0(&DAT_00e45308,&DAT_01101ac4,0,0,0,&DAT_00e4b528,1,&DAT_00f9b098,6,&DAT_00e4b53c,0,0); }
 }
 
-// @f3 0x00d0b600 (community match, verified in this file)
+// @f3 0x00d0b600
 extern char Arg_00d0b600_0[];
 extern char Arg_00d0b600_5[];
 extern char Arg_00d0b600_7[];
@@ -15295,7 +15294,7 @@ void FUN_00d0b600()
     Obj_00d0b600.FUN_009b08a0(Arg_00d0b600_0, 0, 0, 0, 0, Arg_00d0b600_5, 2, Arg_00d0b600_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d0b630 (community match, verified in this file)
+// @f3 0x00d0b630
 extern char Arg_00d0b630_0[];
 extern char Arg_00d0b630_7[];
 struct Shim_00d0b630 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15305,7 +15304,7 @@ void FUN_00d0b630()
     Obj_00d0b630.FUN_009b08a0(Arg_00d0b630_0, 0, 0, 0, 0, 0, 0, Arg_00d0b630_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0b670 (community match, verified in this file)
+// @f3 0x00d0b670
 extern char Arg_00d0b670_0[];
 extern char Arg_00d0b670_5[];
 extern char Arg_00d0b670_7[];
@@ -15316,7 +15315,7 @@ void FUN_00d0b670()
     Obj_00d0b670.FUN_009b08a0(Arg_00d0b670_0, 0, 0, 0, 0, Arg_00d0b670_5, 1, Arg_00d0b670_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0b6c0 (community match, verified in this file)
+// @f3 0x00d0b6c0
 extern char Arg_00d0b6c0_0[];
 extern char Arg_00d0b6c0_5[];
 extern char Arg_00d0b6c0_7[];
@@ -15327,7 +15326,7 @@ void FUN_00d0b6c0()
     Obj_00d0b6c0.FUN_009b08a0(Arg_00d0b6c0_0, 0, 0, 0, 0, Arg_00d0b6c0_5, 3, Arg_00d0b6c0_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d0b6f0 (community match, verified in this file)
+// @f3 0x00d0b6f0
 extern char Arg_00d0b6f0_0[];
 extern char Arg_00d0b6f0_7[];
 struct Shim_00d0b6f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15337,7 +15336,7 @@ void FUN_00d0b6f0()
     Obj_00d0b6f0.FUN_009b08a0(Arg_00d0b6f0_0, 0, 0, 0, 0, 0, 0, Arg_00d0b6f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0e880 (community match, verified in this file)
+// @f3 0x00d0e880
 namespace Sa167 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdf6c;
@@ -15347,7 +15346,7 @@ void FUN_00d0e880() {
 }
 }
 
-// @f3 0x00d0b720 (community match, verified in this file)
+// @f3 0x00d0b720
 extern char Arg_00d0b720_0[];
 extern char Arg_00d0b720_7[];
 struct Shim_00d0b720 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15357,7 +15356,7 @@ void FUN_00d0b720()
     Obj_00d0b720.FUN_009b08a0(Arg_00d0b720_0, 0, 0, 0, 0, 0, 0, Arg_00d0b720_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d12960 (community match, verified in this file)
+// @f3 0x00d12960
 namespace uc188 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101c44;
@@ -15366,7 +15365,7 @@ extern const char DAT_00f9b128;
 void FUN_00d12960() { DAT_01101c44.FUN_009b08a0(&DAT_00e4c9c8,0,0,0,0,0,0,&DAT_00f9b128,3,0,0,0); }
 }
 
-// @f3 0x00d14b50 (community match, verified in this file)
+// @f3 0x00d14b50
 namespace f3_00d14b50 {
 struct Obj_01103d14 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -15382,7 +15381,7 @@ void __cdecl FUN_00d14b50() {
     f3_00d14b50::DAT_01103d14.FUN_009b08a0(&f3_00d14b50::DAT_00e4694c, &f3_00d14b50::DAT_01100804, 0, 0, 0, 0, 0, &f3_00d14b50::DAT_00f9e1a0, 19, &f3_00d14b50::DAT_00e4c1b0, 0, 0);
 }
 
-// @f3 0x00d0b750 (community match, verified in this file)
+// @f3 0x00d0b750
 extern char Arg_00d0b750_0[];
 extern char Arg_00d0b750_7[];
 struct Shim_00d0b750 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15392,7 +15391,7 @@ void FUN_00d0b750()
     Obj_00d0b750.FUN_009b08a0(Arg_00d0b750_0, 0, 0, 0, 0, 0, 0, Arg_00d0b750_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0b780 (community match, verified in this file)
+// @f3 0x00d0b780
 extern char Arg_00d0b780_0[];
 extern char Arg_00d0b780_7[];
 struct Shim_00d0b780 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15402,7 +15401,7 @@ void FUN_00d0b780()
     Obj_00d0b780.FUN_009b08a0(Arg_00d0b780_0, 0, 0, 0, 0, 0, 0, Arg_00d0b780_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0b7b0 (community match, verified in this file)
+// @f3 0x00d0b7b0
 extern char Arg_00d0b7b0_0[];
 extern char Arg_00d0b7b0_7[];
 struct Shim_00d0b7b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15412,7 +15411,7 @@ void FUN_00d0b7b0()
     Obj_00d0b7b0.FUN_009b08a0(Arg_00d0b7b0_0, 0, 0, 0, 0, 0, 0, Arg_00d0b7b0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d07120 (community match, verified in this file)
+// @f3 0x00d07120
 namespace f3m_00d07120 {
 struct Obj010f6ea4 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010f6ea4 DAT_010f6ea4;
@@ -15425,7 +15424,7 @@ void __cdecl FUN_00d07120()
 }
 }
 
-// @f3 0x00d0adb0 (community match, verified in this file)
+// @f3 0x00d0adb0
 namespace f3m_00d0adb0 {
 struct Obj010fa7bc { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010fa7bc DAT_010fa7bc;
@@ -15438,7 +15437,7 @@ void __cdecl FUN_00d0adb0()
 }
 }
 
-// @f3 0x00d1ca70 (community match, verified in this file)
+// @f3 0x00d1ca70
 namespace f3m_00d1ca70 {
 struct Obj0110b514 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj0110b514 DAT_0110b514;
@@ -15451,7 +15450,7 @@ void __cdecl FUN_00d1ca70()
 }
 }
 
-// @f3 0x00d07aa0 (community match, verified in this file)
+// @f3 0x00d07aa0
 namespace f3m_00d07aa0 {
 struct Obj010f77d4 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010f77d4 DAT_010f77d4;
@@ -15464,7 +15463,7 @@ void __cdecl FUN_00d07aa0()
 }
 }
 
-// @f3 0x00d19500 (community match, verified in this file)
+// @f3 0x00d19500
 namespace f3m_00d19500 {
 struct Obj0110825c { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj0110825c DAT_0110825c;
@@ -15477,7 +15476,7 @@ void __cdecl FUN_00d19500()
 }
 }
 
-// @f3 0x00d0fe40 (community match, verified in this file)
+// @f3 0x00d0fe40
 namespace f3m_00d0fe40 {
 struct Obj010ff454 { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11); };
 extern Obj010ff454 DAT_010ff454;
@@ -15490,7 +15489,7 @@ void __cdecl FUN_00d0fe40()
 }
 }
 
-// @f3 0x00d197a0 (community match, verified in this file)
+// @f3 0x00d197a0
 namespace f3m_00d197a0 {
 struct Obj011084fc { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj011084fc DAT_011084fc;
@@ -15503,7 +15502,7 @@ void __cdecl FUN_00d197a0()
 }
 }
 
-// @f3 0x00d1c490 (community match, verified in this file)
+// @f3 0x00d1c490
 namespace f3m_00d1c490 {
 struct Obj0110b004 { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj0110b004 DAT_0110b004;
@@ -15515,7 +15514,7 @@ void __cdecl FUN_00d1c490()
 }
 }
 
-// @f3 0x00d10080 (community match, verified in this file)
+// @f3 0x00d10080
 namespace f3m_00d10080 {
 struct Obj010ff694 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11); };
 extern Obj010ff694 DAT_010ff694;
@@ -15529,7 +15528,7 @@ void __cdecl FUN_00d10080()
 }
 }
 
-// @f3 0x00d139f0 (community match, verified in this file)
+// @f3 0x00d139f0
 namespace f3m_00d139f0 {
 struct Obj01102c64 { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj01102c64 DAT_01102c64;
@@ -15541,7 +15540,7 @@ void __cdecl FUN_00d139f0()
 }
 }
 
-// @f3 0x00d15ce0 (community match, verified in this file)
+// @f3 0x00d15ce0
 namespace f3m_00d15ce0 {
 struct Obj01104ddc { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj01104ddc DAT_01104ddc;
@@ -15554,7 +15553,7 @@ void __cdecl FUN_00d15ce0()
 }
 }
 
-// @f3 0x00d1c650 (community match, verified in this file)
+// @f3 0x00d1c650
 namespace f3m_00d1c650 {
 struct Obj0110b1b4 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj0110b1b4 DAT_0110b1b4;
@@ -15568,7 +15567,7 @@ void __cdecl FUN_00d1c650()
 }
 }
 
-// @f3 0x00d0cb60 (community match, verified in this file)
+// @f3 0x00d0cb60
 namespace f3m_00d0cb60 {
 struct Obj010fc34c { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010fc34c DAT_010fc34c;
@@ -15581,7 +15580,7 @@ void __cdecl FUN_00d0cb60()
 }
 }
 
-// @f3 0x00d0e180 (community match, verified in this file)
+// @f3 0x00d0e180
 namespace f3m_00d0e180 {
 struct Obj010fd8dc { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010fd8dc DAT_010fd8dc;
@@ -15594,7 +15593,7 @@ void __cdecl FUN_00d0e180()
 }
 }
 
-// @f3 0x00d15820 (community match, verified in this file)
+// @f3 0x00d15820
 namespace f3m_00d15820 {
 struct Obj0110498c { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11); };
 extern Obj0110498c DAT_0110498c;
@@ -15608,7 +15607,7 @@ void __cdecl FUN_00d15820()
 }
 }
 
-// @f3 0x00d1e5b0 (community match, verified in this file)
+// @f3 0x00d1e5b0
 namespace f3m_00d1e5b0 {
 struct Obj0110ce64 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj0110ce64 DAT_0110ce64;
@@ -15621,7 +15620,7 @@ void __cdecl FUN_00d1e5b0()
 }
 }
 
-// @f3 0x00d06eb0 (community match, verified in this file)
+// @f3 0x00d06eb0
 // 0x00d06eb0, __cdecl, 44 bytes: registers the hkpBridgeConstraintAtom class with the Havok
 // class-registry constructor at 0x009b08a0. The whole body is one call, so the shape is taken from
 // the sibling registrants already present in this unit, such as the one at line 76 of the pack,
@@ -15668,7 +15667,7 @@ void __cdecl FUN_00d06eb0()
         0);
 }
 
-// @f3 0x00d15350 (community match, verified in this file)
+// @f3 0x00d15350
 namespace f3m_00d15350 {
 struct Obj011044dc { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj011044dc DAT_011044dc;
@@ -15681,7 +15680,7 @@ void __cdecl FUN_00d15350()
 }
 }
 
-// @f3 0x00d0c5f0 (community match, verified in this file)
+// @f3 0x00d0c5f0
 namespace f3m_00d0c5f0 {
 struct Obj010fbe3c { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010fbe3c DAT_010fbe3c;
@@ -15693,7 +15692,7 @@ void __cdecl FUN_00d0c5f0()
 }
 }
 
-// @f3 0x00d06ee0 (community match, verified in this file)
+// @f3 0x00d06ee0
 // FUN_00d06ee0 registers one Havok class with the class registry constructor at 0x009b08a0. The body is a
 // single call: eleven pushes and the object in ecx, which is the twelve argument list in reverse. The
 // shape is taken from the matched registrants already in this unit, which declare a struct carrying
@@ -15737,7 +15736,7 @@ void __cdecl FUN_00d06ee0()
         0);
 }
 
-// @f3 0x00d07410 (community match, verified in this file)
+// @f3 0x00d07410
 namespace f3m_00d07410 {
 struct Obj010f7174 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11); };
 extern Obj010f7174 DAT_010f7174;
@@ -15749,7 +15748,7 @@ void __cdecl FUN_00d07410()
 }
 }
 
-// @f3 0x00d08960 (community match, verified in this file)
+// @f3 0x00d08960
 namespace f3m_00d08960 {
 struct Obj010f85e4 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010f85e4 DAT_010f85e4;
@@ -15762,7 +15761,7 @@ void __cdecl FUN_00d08960()
 }
 }
 
-// @f3 0x00d19f90 (community match, verified in this file)
+// @f3 0x00d19f90
 namespace f3m_00d19f90 {
 struct Obj01108cac { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11); };
 extern Obj01108cac DAT_01108cac;
@@ -15774,7 +15773,7 @@ void __cdecl FUN_00d19f90()
 }
 }
 
-// @f3 0x00d1ee90 (community match, verified in this file)
+// @f3 0x00d1ee90
 namespace f3m_00d1ee90 {
 struct Obj0110d704 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11); };
 extern Obj0110d704 DAT_0110d704;
@@ -15786,7 +15785,7 @@ void __cdecl FUN_00d1ee90()
 }
 }
 
-// @f3 0x00d1ef50 (community match, verified in this file)
+// @f3 0x00d1ef50
 namespace f3m_00d1ef50 {
 struct Obj0110d7c4 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj0110d7c4 DAT_0110d7c4;
@@ -15799,7 +15798,7 @@ void __cdecl FUN_00d1ef50()
 }
 }
 
-// @f3 0x00d142d0 (community match, verified in this file)
+// @f3 0x00d142d0
 namespace f3m_00d142d0 {
 struct Obj01103504 { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj01103504 DAT_01103504;
@@ -15811,7 +15810,7 @@ void __cdecl FUN_00d142d0()
 }
 }
 
-// @f3 0x00d0dd90 (community match, verified in this file)
+// @f3 0x00d0dd90
 namespace f3m_00d0dd90 {
 struct Obj010fd51c { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010fd51c DAT_010fd51c;
@@ -15823,7 +15822,7 @@ void __cdecl FUN_00d0dd90()
 }
 }
 
-// @f3 0x00d11640 (community match, verified in this file)
+// @f3 0x00d11640
 namespace f3m_00d11640 {
 struct Obj01100a44 { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj01100a44 DAT_01100a44;
@@ -15835,7 +15834,7 @@ void __cdecl FUN_00d11640()
 }
 }
 
-// @f3 0x00d19be0 (community match, verified in this file)
+// @f3 0x00d19be0
 namespace f3m_00d19be0 {
 struct Obj0110891c { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj0110891c DAT_0110891c;
@@ -15848,7 +15847,7 @@ void __cdecl FUN_00d19be0()
 }
 }
 
-// @f3 0x00d08bb0 (community match, verified in this file)
+// @f3 0x00d08bb0
 namespace f3m_00d08bb0 {
 struct Obj010f8824 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010f8824 DAT_010f8824;
@@ -15861,7 +15860,7 @@ void __cdecl FUN_00d08bb0()
 }
 }
 
-// @f3 0x00d14f10 (community match, verified in this file)
+// @f3 0x00d14f10
 namespace f3m_00d14f10 {
 struct Obj011040d4 { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj011040d4 DAT_011040d4;
@@ -15873,7 +15872,7 @@ void __cdecl FUN_00d14f10()
 }
 }
 
-// @f3 0x00d17cf0 (community match, verified in this file)
+// @f3 0x00d17cf0
 namespace f3m_00d17cf0 {
 struct Obj01106b7c { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj01106b7c DAT_01106b7c;
@@ -15885,7 +15884,7 @@ void __cdecl FUN_00d17cf0()
 }
 }
 
-// @f3 0x00d157f0 (community match, verified in this file)
+// @f3 0x00d157f0
 namespace f3m_00d157f0 {
 struct Obj0110495c { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, const void* a5, int a6, const void* a7, int a8, const void* a9, int a10, int a11); };
 extern Obj0110495c DAT_0110495c;
@@ -15899,7 +15898,7 @@ void __cdecl FUN_00d157f0()
 }
 }
 
-// @f3 0x00d0bb10 (community match, verified in this file)
+// @f3 0x00d0bb10
 namespace f3m_00d0bb10 {
 struct Obj010fb3ec { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010fb3ec DAT_010fb3ec;
@@ -15911,7 +15910,7 @@ void __cdecl FUN_00d0bb10()
 }
 }
 
-// @f3 0x00d0b7e0 (community match, verified in this file)
+// @f3 0x00d0b7e0
 extern char Arg_00d0b7e0_0[];
 extern char Arg_00d0b7e0_7[];
 struct Shim_00d0b7e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15921,7 +15920,7 @@ void FUN_00d0b7e0()
     Obj_00d0b7e0.FUN_009b08a0(Arg_00d0b7e0_0, 0, 0, 0, 0, 0, 0, Arg_00d0b7e0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0b810 (community match, verified in this file)
+// @f3 0x00d0b810
 extern char Arg_00d0b810_0[];
 extern char Arg_00d0b810_5[];
 extern char Arg_00d0b810_7[];
@@ -15932,7 +15931,7 @@ void FUN_00d0b810()
     Obj_00d0b810.FUN_009b08a0(Arg_00d0b810_0, 0, 0, 0, 0, Arg_00d0b810_5, 1, Arg_00d0b810_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0e850 (community match, verified in this file)
+// @f3 0x00d0e850
 namespace Sa168 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdf3c;
@@ -15942,7 +15941,7 @@ void FUN_00d0e850() {
 }
 }
 
-// @f3 0x00d12990 (community match, verified in this file)
+// @f3 0x00d12990
 namespace uc189 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101c74;
@@ -15951,7 +15950,7 @@ extern const char DAT_00f9b170;
 void FUN_00d12990() { DAT_01101c74.FUN_009b08a0(&DAT_00e4c9f0,0,0,0,0,0,0,&DAT_00f9b170,4,0,0,0); }
 }
 
-// @f3 0x00d0b840 (community match, verified in this file)
+// @f3 0x00d0b840
 extern char Arg_00d0b840_0[];
 extern char Arg_00d0b840_7[];
 struct Shim_00d0b840 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15961,7 +15960,7 @@ void FUN_00d0b840()
     Obj_00d0b840.FUN_009b08a0(Arg_00d0b840_0, 0, 0, 0, 0, 0, 0, Arg_00d0b840_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d0b880 (community match, verified in this file)
+// @f3 0x00d0b880
 extern char Arg_00d0b880_0[];
 extern char Arg_00d0b880_7[];
 struct Shim_00d0b880 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15971,7 +15970,7 @@ void FUN_00d0b880()
     Obj_00d0b880.FUN_009b08a0(Arg_00d0b880_0, 0, 0, 0, 0, 0, 0, Arg_00d0b880_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0b8c0 (community match, verified in this file)
+// @f3 0x00d0b8c0
 extern char Arg_00d0b8c0_0[];
 extern char Arg_00d0b8c0_7[];
 struct Shim_00d0b8c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15981,7 +15980,7 @@ void FUN_00d0b8c0()
     Obj_00d0b8c0.FUN_009b08a0(Arg_00d0b8c0_0, 0, 0, 0, 0, 0, 0, Arg_00d0b8c0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0b8f0 (community match, verified in this file)
+// @f3 0x00d0b8f0
 extern char Arg_00d0b8f0_0[];
 extern char Arg_00d0b8f0_7[];
 struct Shim_00d0b8f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15991,7 +15990,7 @@ void FUN_00d0b8f0()
     Obj_00d0b8f0.FUN_009b08a0(Arg_00d0b8f0_0, 0, 0, 0, 0, 0, 0, Arg_00d0b8f0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0e820 (community match, verified in this file)
+// @f3 0x00d0e820
 namespace Sa169 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdf0c;
@@ -16001,7 +16000,7 @@ void FUN_00d0e820() {
 }
 }
 
-// @f3 0x00d0b930 (community match, verified in this file)
+// @f3 0x00d0b930
 extern char Arg_00d0b930_0[];
 extern char Arg_00d0b930_7[];
 struct Shim_00d0b930 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16011,7 +16010,7 @@ void FUN_00d0b930()
     Obj_00d0b930.FUN_009b08a0(Arg_00d0b930_0, 0, 0, 0, 0, 0, 0, Arg_00d0b930_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d129c0 (community match, verified in this file)
+// @f3 0x00d129c0
 namespace uc190 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101ca4;
@@ -16021,7 +16020,7 @@ extern const char DAT_00f9b1d0;
 void FUN_00d129c0() { DAT_01101ca4.FUN_009b08a0(&DAT_00e4ca18,&DAT_01101ac4,0,0,0,0,0,&DAT_00f9b1d0,4,0,0,0); }
 }
 
-// @f3 0x00d0b960 (community match, verified in this file)
+// @f3 0x00d0b960
 extern char Arg_00d0b960_0[];
 extern char Arg_00d0b960_5[];
 extern char Arg_00d0b960_7[];
@@ -16032,7 +16031,7 @@ void FUN_00d0b960()
     Obj_00d0b960.FUN_009b08a0(Arg_00d0b960_0, 0, 0, 0, 0, Arg_00d0b960_5, 1, Arg_00d0b960_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0b990 (community match, verified in this file)
+// @f3 0x00d0b990
 extern char Arg_00d0b990_0[];
 extern char Arg_00d0b990_7[];
 struct Shim_00d0b990 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16042,7 +16041,7 @@ void FUN_00d0b990()
     Obj_00d0b990.FUN_009b08a0(Arg_00d0b990_0, 0, 0, 0, 0, 0, 0, Arg_00d0b990_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0b9c0 (community match, verified in this file)
+// @f3 0x00d0b9c0
 extern char Arg_00d0b9c0_0[];
 extern char Arg_00d0b9c0_7[];
 struct Shim_00d0b9c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16052,7 +16051,7 @@ void FUN_00d0b9c0()
     Obj_00d0b9c0.FUN_009b08a0(Arg_00d0b9c0_0, 0, 0, 0, 0, 0, 0, Arg_00d0b9c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0ba20 (community match, verified in this file)
+// @f3 0x00d0ba20
 extern char Arg_00d0ba20_0[];
 extern char Arg_00d0ba20_1[];
 extern char Arg_00d0ba20_7[];
@@ -16063,7 +16062,7 @@ void FUN_00d0ba20()
     Obj_00d0ba20.FUN_009b08a0(Arg_00d0ba20_0, Arg_00d0ba20_1, 0, 0, 0, 0, 0, Arg_00d0ba20_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0e7f0 (community match, verified in this file)
+// @f3 0x00d0e7f0
 namespace Sa170 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdedc;
@@ -16073,7 +16072,7 @@ void FUN_00d0e7f0() {
 }
 }
 
-// @f3 0x00d129f0 (community match, verified in this file)
+// @f3 0x00d129f0
 namespace uc191 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101cd4;
@@ -16083,7 +16082,7 @@ extern const char DAT_00f9b230;
 void FUN_00d129f0() { DAT_01101cd4.FUN_009b08a0(&DAT_00e4531c,&DAT_01101ac4,0,0,0,0,0,&DAT_00f9b230,1,0,0,0); }
 }
 
-// @f3 0x00d0ba50 (community match, verified in this file)
+// @f3 0x00d0ba50
 extern char Arg_00d0ba50_0[];
 extern char Arg_00d0ba50_7[];
 struct Shim_00d0ba50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16093,7 +16092,7 @@ void FUN_00d0ba50()
     Obj_00d0ba50.FUN_009b08a0(Arg_00d0ba50_0, 0, 0, 0, 0, 0, 0, Arg_00d0ba50_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0ba80 (community match, verified in this file)
+// @f3 0x00d0ba80
 extern char Arg_00d0ba80_0[];
 extern char Arg_00d0ba80_7[];
 struct Shim_00d0ba80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16103,7 +16102,7 @@ void FUN_00d0ba80()
     Obj_00d0ba80.FUN_009b08a0(Arg_00d0ba80_0, 0, 0, 0, 0, 0, 0, Arg_00d0ba80_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0bab0 (community match, verified in this file)
+// @f3 0x00d0bab0
 extern char Arg_00d0bab0_0[];
 extern char Arg_00d0bab0_7[];
 struct Shim_00d0bab0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16113,7 +16112,7 @@ void FUN_00d0bab0()
     Obj_00d0bab0.FUN_009b08a0(Arg_00d0bab0_0, 0, 0, 0, 0, 0, 0, Arg_00d0bab0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0bae0 (community match, verified in this file)
+// @f3 0x00d0bae0
 extern char Arg_00d0bae0_0[];
 extern char Arg_00d0bae0_7[];
 struct Shim_00d0bae0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16123,7 +16122,7 @@ void FUN_00d0bae0()
     Obj_00d0bae0.FUN_009b08a0(Arg_00d0bae0_0, 0, 0, 0, 0, 0, 0, Arg_00d0bae0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0e790 (community match, verified in this file)
+// @f3 0x00d0e790
 namespace Sa171 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fde7c;
@@ -16133,7 +16132,7 @@ void FUN_00d0e790() {
 }
 }
 
-// @f3 0x00d12a30 (community match, verified in this file)
+// @f3 0x00d12a30
 namespace uc192 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_01101d04;
@@ -16144,7 +16143,7 @@ extern const char DAT_00e4b558;
 void FUN_00d12a30() { DAT_01101d04.FUN_009b08a0(&DAT_00e45340,&DAT_01101ac4,0,0,0,0,0,&DAT_00fa1440,7,&DAT_00e4b558,0,0); }
 }
 
-// @f3 0x00d0bb70 (community match, verified in this file)
+// @f3 0x00d0bb70
 extern char Arg_00d0bb70_0[];
 extern char Arg_00d0bb70_7[];
 struct Shim_00d0bb70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16154,7 +16153,7 @@ void FUN_00d0bb70()
     Obj_00d0bb70.FUN_009b08a0(Arg_00d0bb70_0, 0, 0, 0, 0, 0, 0, Arg_00d0bb70_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0bbe0 (community match, verified in this file)
+// @f3 0x00d0bbe0
 extern char Arg_00d0bbe0_0[];
 extern char Arg_00d0bbe0_5[];
 extern char Arg_00d0bbe0_7[];
@@ -16165,7 +16164,7 @@ void FUN_00d0bbe0()
     Obj_00d0bbe0.FUN_009b08a0(Arg_00d0bbe0_0, 0, 0, 0, 0, Arg_00d0bbe0_5, 1, Arg_00d0bbe0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0bb40 (community match, verified in this file)
+// @f3 0x00d0bb40
 extern char Arg_00d0bb40_0[];
 extern char Arg_00d0bb40_7[];
 struct Shim_00d0bb40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16175,7 +16174,7 @@ void FUN_00d0bb40()
     Obj_00d0bb40.FUN_009b08a0(Arg_00d0bb40_0, 0, 0, 0, 0, 0, 0, Arg_00d0bb40_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0bba0 (community match, verified in this file)
+// @f3 0x00d0bba0
 extern char Arg_00d0bba0_0[];
 extern char Arg_00d0bba0_1[];
 extern char Arg_00d0bba0_7[];
@@ -16186,7 +16185,7 @@ void FUN_00d0bba0()
     Obj_00d0bba0.FUN_009b08a0(Arg_00d0bba0_0, Arg_00d0bba0_1, 0, 0, 0, 0, 0, Arg_00d0bba0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0bc10 (community match, verified in this file)
+// @f3 0x00d0bc10
 extern char Arg_00d0bc10_0[];
 extern char Arg_00d0bc10_7[];
 struct Shim_00d0bc10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16196,7 +16195,7 @@ void FUN_00d0bc10()
     Obj_00d0bc10.FUN_009b08a0(Arg_00d0bc10_0, 0, 0, 0, 0, 0, 0, Arg_00d0bc10_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0bc40 (community match, verified in this file)
+// @f3 0x00d0bc40
 extern char Arg_00d0bc40_0[];
 extern char Arg_00d0bc40_1[];
 extern char Arg_00d0bc40_5[];
@@ -16208,7 +16207,7 @@ void FUN_00d0bc40()
     Obj_00d0bc40.FUN_009b08a0(Arg_00d0bc40_0, Arg_00d0bc40_1, 0, 0, 0, Arg_00d0bc40_5, 1, Arg_00d0bc40_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d0e760 (community match, verified in this file)
+// @f3 0x00d0e760
 namespace Sa172 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fde4c;
@@ -16218,7 +16217,7 @@ void FUN_00d0e760() {
 }
 }
 
-// @f3 0x00d12a60 (community match, verified in this file)
+// @f3 0x00d12a60
 namespace uc193 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01101d34;
@@ -16227,7 +16226,7 @@ extern const char DAT_011015b4;
 void FUN_00d12a60() { DAT_01101d34.FUN_009b08a0(&DAT_00e45400,&DAT_011015b4,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d0bc80 (community match, verified in this file)
+// @f3 0x00d0bc80
 extern char Arg_00d0bc80_0[];
 extern char Arg_00d0bc80_5[];
 extern char Arg_00d0bc80_7[];
@@ -16238,7 +16237,7 @@ void FUN_00d0bc80()
     Obj_00d0bc80.FUN_009b08a0(Arg_00d0bc80_0, 0, 0, 0, 0, Arg_00d0bc80_5, 1, Arg_00d0bc80_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0bcb0 (community match, verified in this file)
+// @f3 0x00d0bcb0
 extern char Arg_00d0bcb0_0[];
 extern char Arg_00d0bcb0_7[];
 struct Shim_00d0bcb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16248,7 +16247,7 @@ void FUN_00d0bcb0()
     Obj_00d0bcb0.FUN_009b08a0(Arg_00d0bcb0_0, 0, 0, 0, 0, 0, 0, Arg_00d0bcb0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0bce0 (community match, verified in this file)
+// @f3 0x00d0bce0
 extern char Arg_00d0bce0_0[];
 extern char Arg_00d0bce0_7[];
 struct Shim_00d0bce0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16258,7 +16257,7 @@ void FUN_00d0bce0()
     Obj_00d0bce0.FUN_009b08a0(Arg_00d0bce0_0, 0, 0, 0, 0, 0, 0, Arg_00d0bce0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0e700 (community match, verified in this file)
+// @f3 0x00d0e700
 namespace Sa173 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fddec;
@@ -16268,7 +16267,7 @@ void FUN_00d0e700() {
 }
 }
 
-// @f3 0x00d0bd50 (community match, verified in this file)
+// @f3 0x00d0bd50
 extern char Arg_00d0bd50_0[];
 extern char Arg_00d0bd50_1[];
 extern char Arg_00d0bd50_7[];
@@ -16279,7 +16278,7 @@ void FUN_00d0bd50()
     Obj_00d0bd50.FUN_009b08a0(Arg_00d0bd50_0, Arg_00d0bd50_1, 0, 0, 0, 0, 0, Arg_00d0bd50_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d12a90 (community match, verified in this file)
+// @f3 0x00d12a90
 namespace uc194 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01101d64;
@@ -16288,7 +16287,7 @@ extern const char DAT_011015b4;
 void FUN_00d12a90() { DAT_01101d64.FUN_009b08a0(&DAT_00e45414,&DAT_011015b4,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d0bd20 (community match, verified in this file)
+// @f3 0x00d0bd20
 extern char Arg_00d0bd20_0[];
 extern char Arg_00d0bd20_5[];
 extern char Arg_00d0bd20_7[];
@@ -16299,7 +16298,7 @@ void FUN_00d0bd20()
     Obj_00d0bd20.FUN_009b08a0(Arg_00d0bd20_0, 0, 0, 0, 0, Arg_00d0bd20_5, 1, Arg_00d0bd20_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0bd80 (community match, verified in this file)
+// @f3 0x00d0bd80
 extern char Arg_00d0bd80_0[];
 extern char Arg_00d0bd80_7[];
 struct Shim_00d0bd80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16309,7 +16308,7 @@ void FUN_00d0bd80()
     Obj_00d0bd80.FUN_009b08a0(Arg_00d0bd80_0, 0, 0, 0, 0, 0, 0, Arg_00d0bd80_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0bdb0 (community match, verified in this file)
+// @f3 0x00d0bdb0
 extern char Arg_00d0bdb0_0[];
 extern char Arg_00d0bdb0_7[];
 struct Shim_00d0bdb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16319,7 +16318,7 @@ void FUN_00d0bdb0()
     Obj_00d0bdb0.FUN_009b08a0(Arg_00d0bdb0_0, 0, 0, 0, 0, 0, 0, Arg_00d0bdb0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0bde0 (community match, verified in this file)
+// @f3 0x00d0bde0
 extern char Arg_00d0bde0_0[];
 extern char Arg_00d0bde0_7[];
 struct Shim_00d0bde0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16329,7 +16328,7 @@ void FUN_00d0bde0()
     Obj_00d0bde0.FUN_009b08a0(Arg_00d0bde0_0, 0, 0, 0, 0, 0, 0, Arg_00d0bde0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0be10 (community match, verified in this file)
+// @f3 0x00d0be10
 extern char Arg_00d0be10_0[];
 extern char Arg_00d0be10_7[];
 struct Shim_00d0be10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16339,7 +16338,7 @@ void FUN_00d0be10()
     Obj_00d0be10.FUN_009b08a0(Arg_00d0be10_0, 0, 0, 0, 0, 0, 0, Arg_00d0be10_7, 0xc, 0, 0, 0);
 }
 
-// @f3 0x00d0e6d0 (community match, verified in this file)
+// @f3 0x00d0e6d0
 namespace Sa174 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fddbc;
@@ -16349,7 +16348,7 @@ void FUN_00d0e6d0() {
 }
 }
 
-// @f3 0x00d12ac0 (community match, verified in this file)
+// @f3 0x00d12ac0
 namespace uc195 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101d94;
@@ -16359,7 +16358,7 @@ extern const char DAT_00f9b248;
 void FUN_00d12ac0() { DAT_01101d94.FUN_009b08a0(&DAT_00e45428,&DAT_01101d34,0,0,0,0,0,&DAT_00f9b248,3,0,0,0); }
 }
 
-// @f3 0x00d0be40 (community match, verified in this file)
+// @f3 0x00d0be40
 extern char Arg_00d0be40_0[];
 extern char Arg_00d0be40_7[];
 struct Shim_00d0be40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16369,7 +16368,7 @@ void FUN_00d0be40()
     Obj_00d0be40.FUN_009b08a0(Arg_00d0be40_0, 0, 0, 0, 0, 0, 0, Arg_00d0be40_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0be70 (community match, verified in this file)
+// @f3 0x00d0be70
 extern char Arg_00d0be70_0[];
 extern char Arg_00d0be70_7[];
 struct Shim_00d0be70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16379,7 +16378,7 @@ void FUN_00d0be70()
     Obj_00d0be70.FUN_009b08a0(Arg_00d0be70_0, 0, 0, 0, 0, 0, 0, Arg_00d0be70_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1fd40 (community match, verified in this file)
+// @f3 0x00d1fd40
 namespace f3_00d1fd40 {
 struct Obj_0110e544 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -16393,7 +16392,7 @@ void __cdecl FUN_00d1fd40() {
     f3_00d1fd40::DAT_0110e544.FUN_009b08a0(&f3_00d1fd40::DAT_00e461e8, &f3_00d1fd40::DAT_0110e424, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0bea0 (community match, verified in this file)
+// @f3 0x00d0bea0
 extern char Arg_00d0bea0_0[];
 extern char Arg_00d0bea0_7[];
 struct Shim_00d0bea0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16403,7 +16402,7 @@ void FUN_00d0bea0()
     Obj_00d0bea0.FUN_009b08a0(Arg_00d0bea0_0, 0, 0, 0, 0, 0, 0, Arg_00d0bea0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0bed0 (community match, verified in this file)
+// @f3 0x00d0bed0
 extern char Arg_00d0bed0_0[];
 extern char Arg_00d0bed0_7[];
 struct Shim_00d0bed0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16413,7 +16412,7 @@ void FUN_00d0bed0()
     Obj_00d0bed0.FUN_009b08a0(Arg_00d0bed0_0, 0, 0, 0, 0, 0, 0, Arg_00d0bed0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0bf00 (community match, verified in this file)
+// @f3 0x00d0bf00
 extern char Arg_00d0bf00_0[];
 extern char Arg_00d0bf00_7[];
 struct Shim_00d0bf00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16423,7 +16422,7 @@ void FUN_00d0bf00()
     Obj_00d0bf00.FUN_009b08a0(Arg_00d0bf00_0, 0, 0, 0, 0, 0, 0, Arg_00d0bf00_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0bf30 (community match, verified in this file)
+// @f3 0x00d0bf30
 extern char Arg_00d0bf30_0[];
 extern char Arg_00d0bf30_7[];
 struct Shim_00d0bf30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16433,7 +16432,7 @@ void FUN_00d0bf30()
     Obj_00d0bf30.FUN_009b08a0(Arg_00d0bf30_0, 0, 0, 0, 0, 0, 0, Arg_00d0bf30_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0e6a0 (community match, verified in this file)
+// @f3 0x00d0e6a0
 namespace Sa175 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdd8c;
@@ -16443,7 +16442,7 @@ void FUN_00d0e6a0() {
 }
 }
 
-// @f3 0x00d12af0 (community match, verified in this file)
+// @f3 0x00d12af0
 namespace uc196 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101dc4;
@@ -16453,7 +16452,7 @@ extern const char DAT_00f9b290;
 void FUN_00d12af0() { DAT_01101dc4.FUN_009b08a0(&DAT_00e45438,&DAT_01101d34,0,0,0,0,0,&DAT_00f9b290,8,0,0,0); }
 }
 
-// @f3 0x00d0bf60 (community match, verified in this file)
+// @f3 0x00d0bf60
 extern char Arg_00d0bf60_0[];
 extern char Arg_00d0bf60_7[];
 struct Shim_00d0bf60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16463,7 +16462,7 @@ void FUN_00d0bf60()
     Obj_00d0bf60.FUN_009b08a0(Arg_00d0bf60_0, 0, 0, 0, 0, 0, 0, Arg_00d0bf60_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0bff0 (community match, verified in this file)
+// @f3 0x00d0bff0
 extern char Arg_00d0bff0_0[];
 extern char Arg_00d0bff0_7[];
 struct Shim_00d0bff0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16473,7 +16472,7 @@ void FUN_00d0bff0()
     Obj_00d0bff0.FUN_009b08a0(Arg_00d0bff0_0, 0, 0, 0, 0, 0, 0, Arg_00d0bff0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d0bfc0 (community match, verified in this file)
+// @f3 0x00d0bfc0
 extern char Arg_00d0bfc0_0[];
 extern char Arg_00d0bfc0_7[];
 struct Shim_00d0bfc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16483,7 +16482,7 @@ void FUN_00d0bfc0()
     Obj_00d0bfc0.FUN_009b08a0(Arg_00d0bfc0_0, 0, 0, 0, 0, 0, 0, Arg_00d0bfc0_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d0c050 (community match, verified in this file)
+// @f3 0x00d0c050
 extern char Arg_00d0c050_0[];
 extern char Arg_00d0c050_7[];
 extern char Arg_00d0c050_9[];
@@ -16494,7 +16493,7 @@ void FUN_00d0c050()
     Obj_00d0c050.FUN_009b08a0(Arg_00d0c050_0, 0, 0, 0, 0, 0, 0, Arg_00d0c050_7, 0xd, (int)Arg_00d0c050_9, 0, 0);
 }
 
-// @f3 0x00d0c020 (community match, verified in this file)
+// @f3 0x00d0c020
 extern char Arg_00d0c020_0[];
 extern char Arg_00d0c020_7[];
 struct Shim_00d0c020 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16504,7 +16503,7 @@ void FUN_00d0c020()
     Obj_00d0c020.FUN_009b08a0(Arg_00d0c020_0, 0, 0, 0, 0, 0, 0, Arg_00d0c020_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0e670 (community match, verified in this file)
+// @f3 0x00d0e670
 namespace Sa176 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdd5c;
@@ -16514,7 +16513,7 @@ void FUN_00d0e670() {
 }
 }
 
-// @f3 0x00d12b20 (community match, verified in this file)
+// @f3 0x00d12b20
 namespace uc197 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101df4;
@@ -16524,7 +16523,7 @@ extern const char DAT_00f9b350;
 void FUN_00d12b20() { DAT_01101df4.FUN_009b08a0(&DAT_00e45454,&DAT_01101dc4,0,0,0,0,0,&DAT_00f9b350,2,0,0,0); }
 }
 
-// @f3 0x00d0c080 (community match, verified in this file)
+// @f3 0x00d0c080
 extern char Arg_00d0c080_0[];
 extern char Arg_00d0c080_1[];
 extern char Arg_00d0c080_7[];
@@ -16535,7 +16534,7 @@ void FUN_00d0c080()
     Obj_00d0c080.FUN_009b08a0(Arg_00d0c080_0, Arg_00d0c080_1, 0, 0, 0, 0, 0, Arg_00d0c080_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0c0b0 (community match, verified in this file)
+// @f3 0x00d0c0b0
 extern char Arg_00d0c0b0_0[];
 extern char Arg_00d0c0b0_7[];
 struct Shim_00d0c0b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16545,7 +16544,7 @@ void FUN_00d0c0b0()
     Obj_00d0c0b0.FUN_009b08a0(Arg_00d0c0b0_0, 0, 0, 0, 0, 0, 0, Arg_00d0c0b0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0c0e0 (community match, verified in this file)
+// @f3 0x00d0c0e0
 extern char Arg_00d0c0e0_0[];
 extern char Arg_00d0c0e0_7[];
 struct Shim_00d0c0e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16555,7 +16554,7 @@ void FUN_00d0c0e0()
     Obj_00d0c0e0.FUN_009b08a0(Arg_00d0c0e0_0, 0, 0, 0, 0, 0, 0, Arg_00d0c0e0_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d0c110 (community match, verified in this file)
+// @f3 0x00d0c110
 extern char Arg_00d0c110_0[];
 extern char Arg_00d0c110_7[];
 struct Shim_00d0c110 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16565,7 +16564,7 @@ void FUN_00d0c110()
     Obj_00d0c110.FUN_009b08a0(Arg_00d0c110_0, 0, 0, 0, 0, 0, 0, Arg_00d0c110_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d0d080 (community match, verified in this file)
+// @f3 0x00d0d080
 namespace f3_00d0d080 {
 struct Obj_010fc85c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -16580,7 +16579,7 @@ void __cdecl FUN_00d0d080() {
     f3_00d0d080::DAT_010fc85c.FUN_009b08a0(&f3_00d0d080::DAT_00e45660, &f3_00d0d080::DAT_010fc6dc, 0, 0, 0, 0, 0, &f3_00d0d080::DAT_00f8eb78, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0e640 (community match, verified in this file)
+// @f3 0x00d0e640
 namespace Sa177 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdd2c;
@@ -16590,7 +16589,7 @@ void FUN_00d0e640() {
 }
 }
 
-// @f3 0x00d12b80 (community match, verified in this file)
+// @f3 0x00d12b80
 namespace uc198 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101e54;
@@ -16600,7 +16599,7 @@ extern const char DAT_00f9b3b0;
 void FUN_00d12b80() { DAT_01101e54.FUN_009b08a0(&DAT_00e4549c,&DAT_01101644,0,0,0,0,0,&DAT_00f9b3b0,2,0,0,0); }
 }
 
-// @f3 0x00d0c140 (community match, verified in this file)
+// @f3 0x00d0c140
 extern char Arg_00d0c140_0[];
 extern char Arg_00d0c140_7[];
 struct Shim_00d0c140 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16610,7 +16609,7 @@ void FUN_00d0c140()
     Obj_00d0c140.FUN_009b08a0(Arg_00d0c140_0, 0, 0, 0, 0, 0, 0, Arg_00d0c140_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0c170 (community match, verified in this file)
+// @f3 0x00d0c170
 extern char Arg_00d0c170_0[];
 extern char Arg_00d0c170_7[];
 struct Shim_00d0c170 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16620,7 +16619,7 @@ void FUN_00d0c170()
     Obj_00d0c170.FUN_009b08a0(Arg_00d0c170_0, 0, 0, 0, 0, 0, 0, Arg_00d0c170_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0c1a0 (community match, verified in this file)
+// @f3 0x00d0c1a0
 extern char Arg_00d0c1a0_0[];
 extern char Arg_00d0c1a0_7[];
 struct Shim_00d0c1a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16630,7 +16629,7 @@ void FUN_00d0c1a0()
     Obj_00d0c1a0.FUN_009b08a0(Arg_00d0c1a0_0, 0, 0, 0, 0, 0, 0, Arg_00d0c1a0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0c1d0 (community match, verified in this file)
+// @f3 0x00d0c1d0
 extern char Arg_00d0c1d0_0[];
 extern char Arg_00d0c1d0_7[];
 struct Shim_00d0c1d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16640,7 +16639,7 @@ void FUN_00d0c1d0()
     Obj_00d0c1d0.FUN_009b08a0(Arg_00d0c1d0_0, 0, 0, 0, 0, 0, 0, Arg_00d0c1d0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d0c2a0 (community match, verified in this file)
+// @f3 0x00d0c2a0
 extern char Arg_00d0c2a0_0[];
 extern char Arg_00d0c2a0_1[];
 extern char Arg_00d0c2a0_5[];
@@ -16652,7 +16651,7 @@ void FUN_00d0c2a0()
     Obj_00d0c2a0.FUN_009b08a0(Arg_00d0c2a0_0, Arg_00d0c2a0_1, 0, 0, 4, Arg_00d0c2a0_5, 1, Arg_00d0c2a0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0c2d0 (community match, verified in this file)
+// @f3 0x00d0c2d0
 extern char Arg_00d0c2d0_0[];
 extern char Arg_00d0c2d0_1[];
 extern char Arg_00d0c2d0_5[];
@@ -16663,7 +16662,7 @@ void FUN_00d0c2d0()
     Obj_00d0c2d0.FUN_009b08a0(Arg_00d0c2d0_0, Arg_00d0c2d0_1, 0, 0, 0, Arg_00d0c2d0_5, 1, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0e5c0 (community match, verified in this file)
+// @f3 0x00d0e5c0
 namespace Sa178 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdccc;
@@ -16673,7 +16672,7 @@ void FUN_00d0e5c0() {
 }
 }
 
-// @f3 0x00d12bb0 (community match, verified in this file)
+// @f3 0x00d12bb0
 namespace uc199 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101e84;
@@ -16683,7 +16682,7 @@ extern const char DAT_00f9b3e0;
 void FUN_00d12bb0() { DAT_01101e84.FUN_009b08a0(&DAT_00e454c0,&DAT_011015b4,0,0,0,0,0,&DAT_00f9b3e0,2,0,0,0); }
 }
 
-// @f3 0x00d0c360 (community match, verified in this file)
+// @f3 0x00d0c360
 extern char Arg_00d0c360_0[];
 extern char Arg_00d0c360_1[];
 struct Shim_00d0c360 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16693,7 +16692,7 @@ void FUN_00d0c360()
     Obj_00d0c360.FUN_009b08a0(Arg_00d0c360_0, Arg_00d0c360_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0c3c0 (community match, verified in this file)
+// @f3 0x00d0c3c0
 extern char Arg_00d0c3c0_0[];
 extern char Arg_00d0c3c0_1[];
 extern char Arg_00d0c3c0_7[];
@@ -16704,7 +16703,7 @@ void FUN_00d0c3c0()
     Obj_00d0c3c0.FUN_009b08a0(Arg_00d0c3c0_0, Arg_00d0c3c0_1, 0, 0, 0, 0, 0, Arg_00d0c3c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0c390 (community match, verified in this file)
+// @f3 0x00d0c390
 extern char Arg_00d0c390_0[];
 extern char Arg_00d0c390_1[];
 extern char Arg_00d0c390_7[];
@@ -16715,7 +16714,7 @@ void FUN_00d0c390()
     Obj_00d0c390.FUN_009b08a0(Arg_00d0c390_0, Arg_00d0c390_1, 0, 0, 0, 0, 0, Arg_00d0c390_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0c3f0 (community match, verified in this file)
+// @f3 0x00d0c3f0
 extern char Arg_00d0c3f0_0[];
 extern char Arg_00d0c3f0_1[];
 struct Shim_00d0c3f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16725,7 +16724,7 @@ void FUN_00d0c3f0()
     Obj_00d0c3f0.FUN_009b08a0(Arg_00d0c3f0_0, Arg_00d0c3f0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0c420 (community match, verified in this file)
+// @f3 0x00d0c420
 extern char Arg_00d0c420_0[];
 extern char Arg_00d0c420_1[];
 extern char Arg_00d0c420_7[];
@@ -16736,7 +16735,7 @@ void FUN_00d0c420()
     Obj_00d0c420.FUN_009b08a0(Arg_00d0c420_0, Arg_00d0c420_1, 0, 0, 0, 0, 0, Arg_00d0c420_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0e590 (community match, verified in this file)
+// @f3 0x00d0e590
 namespace Sa179 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdc9c;
@@ -16746,7 +16745,7 @@ void FUN_00d0e590() {
 }
 }
 
-// @f3 0x00d0c480 (community match, verified in this file)
+// @f3 0x00d0c480
 extern char Arg_00d0c480_0[];
 extern char Arg_00d0c480_1[];
 extern char Arg_00d0c480_7[];
@@ -16757,7 +16756,7 @@ void FUN_00d0c480()
     Obj_00d0c480.FUN_009b08a0(Arg_00d0c480_0, Arg_00d0c480_1, 0, 0, 0, 0, 0, Arg_00d0c480_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d12be0 (community match, verified in this file)
+// @f3 0x00d12be0
 namespace uc200 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101eb4;
@@ -16767,7 +16766,7 @@ extern const char DAT_00f9b410;
 void FUN_00d12be0() { DAT_01101eb4.FUN_009b08a0(&DAT_00e454cc,&DAT_01101ac4,0,0,1,0,0,&DAT_00f9b410,5,0,0,0); }
 }
 
-// @f3 0x00d0c4b0 (community match, verified in this file)
+// @f3 0x00d0c4b0
 extern char Arg_00d0c4b0_0[];
 extern char Arg_00d0c4b0_1[];
 extern char Arg_00d0c4b0_7[];
@@ -16778,7 +16777,7 @@ void FUN_00d0c4b0()
     Obj_00d0c4b0.FUN_009b08a0(Arg_00d0c4b0_0, Arg_00d0c4b0_1, 0, 0, 1, 0, 0, Arg_00d0c4b0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0c500 (community match, verified in this file)
+// @f3 0x00d0c500
 extern char Arg_00d0c500_0[];
 extern char Arg_00d0c500_7[];
 struct Shim_00d0c500 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16788,7 +16787,7 @@ void FUN_00d0c500()
     Obj_00d0c500.FUN_009b08a0(Arg_00d0c500_0, 0, 0, 0, 0, 0, 0, Arg_00d0c500_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0c540 (community match, verified in this file)
+// @f3 0x00d0c540
 extern char Arg_00d0c540_0[];
 extern char Arg_00d0c540_1[];
 extern char Arg_00d0c540_7[];
@@ -16800,7 +16799,7 @@ void FUN_00d0c540()
     Obj_00d0c540.FUN_009b08a0(Arg_00d0c540_0, Arg_00d0c540_1, 0, 0, 0, 0, 0, Arg_00d0c540_7, 0xa, (int)Arg_00d0c540_9, 0, 0);
 }
 
-// @f3 0x00d0c570 (community match, verified in this file)
+// @f3 0x00d0c570
 extern char Arg_00d0c570_0[];
 extern char Arg_00d0c570_1[];
 extern char Arg_00d0c570_7[];
@@ -16811,7 +16810,7 @@ void FUN_00d0c570()
     Obj_00d0c570.FUN_009b08a0(Arg_00d0c570_0, Arg_00d0c570_1, 0, 0, 0, 0, 0, Arg_00d0c570_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0c5b0 (community match, verified in this file)
+// @f3 0x00d0c5b0
 extern char Arg_00d0c5b0_0[];
 extern char Arg_00d0c5b0_1[];
 extern char Arg_00d0c5b0_5[];
@@ -16824,7 +16823,7 @@ void FUN_00d0c5b0()
     Obj_00d0c5b0.FUN_009b08a0(Arg_00d0c5b0_0, Arg_00d0c5b0_1, 0, 0, 0, Arg_00d0c5b0_5, 3, Arg_00d0c5b0_7, 0xb, (int)Arg_00d0c5b0_9, 0, 0);
 }
 
-// @f3 0x00d0e550 (community match, verified in this file)
+// @f3 0x00d0e550
 namespace Sa180 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdc6c;
@@ -16834,7 +16833,7 @@ void FUN_00d0e550() {
 }
 }
 
-// @f3 0x00d0c620 (community match, verified in this file)
+// @f3 0x00d0c620
 extern char Arg_00d0c620_0[];
 extern char Arg_00d0c620_1[];
 extern char Arg_00d0c620_7[];
@@ -16845,7 +16844,7 @@ void FUN_00d0c620()
     Obj_00d0c620.FUN_009b08a0(Arg_00d0c620_0, Arg_00d0c620_1, 0, 0, 0, 0, 0, Arg_00d0c620_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0c650 (community match, verified in this file)
+// @f3 0x00d0c650
 extern char Arg_00d0c650_0[];
 extern char Arg_00d0c650_7[];
 struct Shim_00d0c650 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16855,7 +16854,7 @@ void FUN_00d0c650()
     Obj_00d0c650.FUN_009b08a0(Arg_00d0c650_0, 0, 0, 0, 0, 0, 0, Arg_00d0c650_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0c680 (community match, verified in this file)
+// @f3 0x00d0c680
 extern char Arg_00d0c680_0[];
 extern char Arg_00d0c680_7[];
 struct Shim_00d0c680 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16865,7 +16864,7 @@ void FUN_00d0c680()
     Obj_00d0c680.FUN_009b08a0(Arg_00d0c680_0, 0, 0, 0, 0, 0, 0, Arg_00d0c680_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0c6c0 (community match, verified in this file)
+// @f3 0x00d0c6c0
 extern char Arg_00d0c6c0_0[];
 extern char Arg_00d0c6c0_1[];
 extern char Arg_00d0c6c0_7[];
@@ -16877,7 +16876,7 @@ void FUN_00d0c6c0()
     Obj_00d0c6c0.FUN_009b08a0(Arg_00d0c6c0_0, Arg_00d0c6c0_1, 0, 0, 0, 0, 0, Arg_00d0c6c0_7, 5, (int)Arg_00d0c6c0_9, 0, 0);
 }
 
-// @f3 0x00d0c6f0 (community match, verified in this file)
+// @f3 0x00d0c6f0
 extern char Arg_00d0c6f0_0[];
 extern char Arg_00d0c6f0_1[];
 extern char Arg_00d0c6f0_7[];
@@ -16888,7 +16887,7 @@ void FUN_00d0c6f0()
     Obj_00d0c6f0.FUN_009b08a0(Arg_00d0c6f0_0, Arg_00d0c6f0_1, 0, 0, 0, 0, 0, Arg_00d0c6f0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0e4c0 (community match, verified in this file)
+// @f3 0x00d0e4c0
 namespace Sa181 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdc0c;
@@ -16898,7 +16897,7 @@ void FUN_00d0e4c0() {
 }
 }
 
-// @f3 0x00d0c720 (community match, verified in this file)
+// @f3 0x00d0c720
 extern char Arg_00d0c720_0[];
 extern char Arg_00d0c720_1[];
 extern char Arg_00d0c720_7[];
@@ -16909,7 +16908,7 @@ void FUN_00d0c720()
     Obj_00d0c720.FUN_009b08a0(Arg_00d0c720_0, Arg_00d0c720_1, 0, 0, 0, 0, 0, Arg_00d0c720_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0c750 (community match, verified in this file)
+// @f3 0x00d0c750
 extern char Arg_00d0c750_0[];
 extern char Arg_00d0c750_1[];
 extern char Arg_00d0c750_7[];
@@ -16920,7 +16919,7 @@ void FUN_00d0c750()
     Obj_00d0c750.FUN_009b08a0(Arg_00d0c750_0, Arg_00d0c750_1, 0, 0, 0, 0, 0, Arg_00d0c750_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0c780 (community match, verified in this file)
+// @f3 0x00d0c780
 extern char Arg_00d0c780_0[];
 extern char Arg_00d0c780_1[];
 struct Shim_00d0c780 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16930,7 +16929,7 @@ void FUN_00d0c780()
     Obj_00d0c780.FUN_009b08a0(Arg_00d0c780_0, Arg_00d0c780_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0c7e0 (community match, verified in this file)
+// @f3 0x00d0c7e0
 extern char Arg_00d0c7e0_0[];
 extern char Arg_00d0c7e0_1[];
 extern char Arg_00d0c7e0_7[];
@@ -16941,7 +16940,7 @@ void FUN_00d0c7e0()
     Obj_00d0c7e0.FUN_009b08a0(Arg_00d0c7e0_0, Arg_00d0c7e0_1, 0, 0, 0, 0, 0, Arg_00d0c7e0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0c7b0 (community match, verified in this file)
+// @f3 0x00d0c7b0
 extern char Arg_00d0c7b0_0[];
 extern char Arg_00d0c7b0_1[];
 extern char Arg_00d0c7b0_7[];
@@ -16952,7 +16951,7 @@ void FUN_00d0c7b0()
     Obj_00d0c7b0.FUN_009b08a0(Arg_00d0c7b0_0, Arg_00d0c7b0_1, 0, 0, 0, 0, 0, Arg_00d0c7b0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0c810 (community match, verified in this file)
+// @f3 0x00d0c810
 extern char Arg_00d0c810_0[];
 extern char Arg_00d0c810_1[];
 extern char Arg_00d0c810_7[];
@@ -16963,7 +16962,7 @@ void FUN_00d0c810()
     Obj_00d0c810.FUN_009b08a0(Arg_00d0c810_0, Arg_00d0c810_1, 0, 0, 1, 0, 0, Arg_00d0c810_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0e490 (community match, verified in this file)
+// @f3 0x00d0e490
 namespace Sa182 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdbdc;
@@ -16973,7 +16972,7 @@ void FUN_00d0e490() {
 }
 }
 
-// @f3 0x00d12c10 (community match, verified in this file)
+// @f3 0x00d12c10
 namespace uc201 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101ee4;
@@ -16982,7 +16981,7 @@ extern const char DAT_00f9b488;
 void FUN_00d12c10() { DAT_01101ee4.FUN_009b08a0(&DAT_00e454e0,0,0,0,0,0,0,&DAT_00f9b488,2,0,0,0); }
 }
 
-// @f3 0x00d0c840 (community match, verified in this file)
+// @f3 0x00d0c840
 extern char Arg_00d0c840_0[];
 extern char Arg_00d0c840_1[];
 extern char Arg_00d0c840_5[];
@@ -16994,7 +16993,7 @@ void FUN_00d0c840()
     Obj_00d0c840.FUN_009b08a0(Arg_00d0c840_0, Arg_00d0c840_1, 0, 0, 0, Arg_00d0c840_5, 1, Arg_00d0c840_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0c870 (community match, verified in this file)
+// @f3 0x00d0c870
 extern char Arg_00d0c870_0[];
 extern char Arg_00d0c870_1[];
 extern char Arg_00d0c870_7[];
@@ -17005,7 +17004,7 @@ void FUN_00d0c870()
     Obj_00d0c870.FUN_009b08a0(Arg_00d0c870_0, Arg_00d0c870_1, 0, 0, 0, 0, 0, Arg_00d0c870_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0c8a0 (community match, verified in this file)
+// @f3 0x00d0c8a0
 extern char Arg_00d0c8a0_0[];
 extern char Arg_00d0c8a0_1[];
 extern char Arg_00d0c8a0_5[];
@@ -17017,7 +17016,7 @@ void FUN_00d0c8a0()
     Obj_00d0c8a0.FUN_009b08a0(Arg_00d0c8a0_0, Arg_00d0c8a0_1, 0, 0, 0, Arg_00d0c8a0_5, 1, Arg_00d0c8a0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0c8d0 (community match, verified in this file)
+// @f3 0x00d0c8d0
 extern char Arg_00d0c8d0_0[];
 extern char Arg_00d0c8d0_1[];
 extern char Arg_00d0c8d0_7[];
@@ -17028,7 +17027,7 @@ void FUN_00d0c8d0()
     Obj_00d0c8d0.FUN_009b08a0(Arg_00d0c8d0_0, Arg_00d0c8d0_1, 0, 0, 0, 0, 0, Arg_00d0c8d0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0c930 (community match, verified in this file)
+// @f3 0x00d0c930
 extern char Arg_00d0c930_0[];
 extern char Arg_00d0c930_1[];
 extern char Arg_00d0c930_7[];
@@ -17039,7 +17038,7 @@ void FUN_00d0c930()
     Obj_00d0c930.FUN_009b08a0(Arg_00d0c930_0, Arg_00d0c930_1, 0, 0, 0, 0, 0, Arg_00d0c930_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0e460 (community match, verified in this file)
+// @f3 0x00d0e460
 namespace Sa183 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdbac;
@@ -17049,7 +17048,7 @@ void FUN_00d0e460() {
 }
 }
 
-// @f3 0x00d12c40 (community match, verified in this file)
+// @f3 0x00d12c40
 namespace uc202 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101f14;
@@ -17059,7 +17058,7 @@ extern const char DAT_00f9b4b8;
 void FUN_00d12c40() { DAT_01101f14.FUN_009b08a0(&DAT_00e454f4,&DAT_011015b4,0,0,0,0,0,&DAT_00f9b4b8,2,0,0,0); }
 }
 
-// @f3 0x00d0c960 (community match, verified in this file)
+// @f3 0x00d0c960
 extern char Arg_00d0c960_0[];
 extern char Arg_00d0c960_7[];
 struct Shim_00d0c960 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17069,7 +17068,7 @@ void FUN_00d0c960()
     Obj_00d0c960.FUN_009b08a0(Arg_00d0c960_0, 0, 0, 0, 0, 0, 0, Arg_00d0c960_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0c9c0 (community match, verified in this file)
+// @f3 0x00d0c9c0
 extern char Arg_00d0c9c0_0[];
 extern char Arg_00d0c9c0_1[];
 extern char Arg_00d0c9c0_5[];
@@ -17082,7 +17081,7 @@ void FUN_00d0c9c0()
     Obj_00d0c9c0.FUN_009b08a0(Arg_00d0c9c0_0, Arg_00d0c9c0_1, 0, 0, 0, Arg_00d0c9c0_5, 1, Arg_00d0c9c0_7, 6, (int)Arg_00d0c9c0_9, 0, 0);
 }
 
-// @f3 0x00d0c990 (community match, verified in this file)
+// @f3 0x00d0c990
 extern char Arg_00d0c990_0[];
 extern char Arg_00d0c990_1[];
 extern char Arg_00d0c990_7[];
@@ -17093,7 +17092,7 @@ void FUN_00d0c990()
     Obj_00d0c990.FUN_009b08a0(Arg_00d0c990_0, Arg_00d0c990_1, 0, 0, 0, 0, 0, Arg_00d0c990_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0ca00 (community match, verified in this file)
+// @f3 0x00d0ca00
 extern char Arg_00d0ca00_0[];
 extern char Arg_00d0ca00_1[];
 extern char Arg_00d0ca00_7[];
@@ -17104,7 +17103,7 @@ void FUN_00d0ca00()
     Obj_00d0ca00.FUN_009b08a0(Arg_00d0ca00_0, Arg_00d0ca00_1, 0, 0, 0, 0, 0, Arg_00d0ca00_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0ca70 (community match, verified in this file)
+// @f3 0x00d0ca70
 extern char Arg_00d0ca70_0[];
 extern char Arg_00d0ca70_1[];
 extern char Arg_00d0ca70_7[];
@@ -17115,7 +17114,7 @@ void FUN_00d0ca70()
     Obj_00d0ca70.FUN_009b08a0(Arg_00d0ca70_0, Arg_00d0ca70_1, 0, 0, 0, 0, 0, Arg_00d0ca70_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0e430 (community match, verified in this file)
+// @f3 0x00d0e430
 namespace Sa184 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdb7c;
@@ -17125,7 +17124,7 @@ void FUN_00d0e430() {
 }
 }
 
-// @f3 0x00d0ca40 (community match, verified in this file)
+// @f3 0x00d0ca40
 extern char Arg_00d0ca40_0[];
 extern char Arg_00d0ca40_1[];
 extern char Arg_00d0ca40_7[];
@@ -17137,7 +17136,7 @@ void FUN_00d0ca40()
     Obj_00d0ca40.FUN_009b08a0(Arg_00d0ca40_0, Arg_00d0ca40_1, 0, 0, 0, 0, 0, Arg_00d0ca40_7, 7, (int)Arg_00d0ca40_9, 0, 0);
 }
 
-// @f3 0x00d12c70 (community match, verified in this file)
+// @f3 0x00d12c70
 namespace uc203 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101f44;
@@ -17147,7 +17146,7 @@ extern const char DAT_00f9b4e8;
 void FUN_00d12c70() { DAT_01101f44.FUN_009b08a0(&DAT_00e453b4,&DAT_01101d64,0,0,0,0,0,&DAT_00f9b4e8,2,0,0,0); }
 }
 
-// @f3 0x00d0caa0 (community match, verified in this file)
+// @f3 0x00d0caa0
 extern char Arg_00d0caa0_0[];
 extern char Arg_00d0caa0_1[];
 struct Shim_00d0caa0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17157,7 +17156,7 @@ void FUN_00d0caa0()
     Obj_00d0caa0.FUN_009b08a0(Arg_00d0caa0_0, Arg_00d0caa0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0cb20 (community match, verified in this file)
+// @f3 0x00d0cb20
 extern char Arg_00d0cb20_0[];
 extern char Arg_00d0cb20_1[];
 extern char Arg_00d0cb20_5[];
@@ -17170,7 +17169,7 @@ void FUN_00d0cb20()
     Obj_00d0cb20.FUN_009b08a0(Arg_00d0cb20_0, Arg_00d0cb20_1, 0, 0, 0, Arg_00d0cb20_5, 2, Arg_00d0cb20_7, 7, (int)Arg_00d0cb20_9, 0, 0);
 }
 
-// @f3 0x00d0cae0 (community match, verified in this file)
+// @f3 0x00d0cae0
 extern char Arg_00d0cae0_0[];
 extern char Arg_00d0cae0_7[];
 extern char Arg_00d0cae0_9[];
@@ -17181,7 +17180,7 @@ void FUN_00d0cae0()
     Obj_00d0cae0.FUN_009b08a0(Arg_00d0cae0_0, 0, 0, 0, 0, 0, 0, Arg_00d0cae0_7, 0xf, (int)Arg_00d0cae0_9, 0, 0);
 }
 
-// @f3 0x00d0cb90 (community match, verified in this file)
+// @f3 0x00d0cb90
 extern char Arg_00d0cb90_0[];
 extern char Arg_00d0cb90_1[];
 extern char Arg_00d0cb90_7[];
@@ -17192,7 +17191,7 @@ void FUN_00d0cb90()
     Obj_00d0cb90.FUN_009b08a0(Arg_00d0cb90_0, Arg_00d0cb90_1, 0, 0, 0, 0, 0, Arg_00d0cb90_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0e400 (community match, verified in this file)
+// @f3 0x00d0e400
 namespace Sa185 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdb4c;
@@ -17202,7 +17201,7 @@ void FUN_00d0e400() {
 }
 }
 
-// @f3 0x00d12ca0 (community match, verified in this file)
+// @f3 0x00d12ca0
 namespace uc204 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01101f74;
@@ -17211,7 +17210,7 @@ extern const char DAT_011015b4;
 void FUN_00d12ca0() { DAT_01101f74.FUN_009b08a0(&DAT_00e45508,&DAT_011015b4,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d0cbc0 (community match, verified in this file)
+// @f3 0x00d0cbc0
 extern char Arg_00d0cbc0_0[];
 extern char Arg_00d0cbc0_1[];
 extern char Arg_00d0cbc0_7[];
@@ -17222,7 +17221,7 @@ void FUN_00d0cbc0()
     Obj_00d0cbc0.FUN_009b08a0(Arg_00d0cbc0_0, Arg_00d0cbc0_1, 0, 0, 0, 0, 0, Arg_00d0cbc0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0cbf0 (community match, verified in this file)
+// @f3 0x00d0cbf0
 extern char Arg_00d0cbf0_0[];
 extern char Arg_00d0cbf0_1[];
 struct Shim_00d0cbf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17232,7 +17231,7 @@ void FUN_00d0cbf0()
     Obj_00d0cbf0.FUN_009b08a0(Arg_00d0cbf0_0, Arg_00d0cbf0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0cc50 (community match, verified in this file)
+// @f3 0x00d0cc50
 extern char Arg_00d0cc50_0[];
 extern char Arg_00d0cc50_1[];
 extern char Arg_00d0cc50_7[];
@@ -17243,7 +17242,7 @@ void FUN_00d0cc50()
     Obj_00d0cc50.FUN_009b08a0(Arg_00d0cc50_0, Arg_00d0cc50_1, 0, 0, 0, 0, 0, Arg_00d0cc50_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0cc80 (community match, verified in this file)
+// @f3 0x00d0cc80
 extern char Arg_00d0cc80_0[];
 extern char Arg_00d0cc80_1[];
 extern char Arg_00d0cc80_7[];
@@ -17254,7 +17253,7 @@ void FUN_00d0cc80()
     Obj_00d0cc80.FUN_009b08a0(Arg_00d0cc80_0, Arg_00d0cc80_1, 0, 0, 0, 0, 0, Arg_00d0cc80_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d0ccb0 (community match, verified in this file)
+// @f3 0x00d0ccb0
 extern char Arg_00d0ccb0_0[];
 extern char Arg_00d0ccb0_1[];
 extern char Arg_00d0ccb0_7[];
@@ -17265,7 +17264,7 @@ void FUN_00d0ccb0()
     Obj_00d0ccb0.FUN_009b08a0(Arg_00d0ccb0_0, Arg_00d0ccb0_1, 0, 0, 0, 0, 0, Arg_00d0ccb0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0cce0 (community match, verified in this file)
+// @f3 0x00d0cce0
 extern char Arg_00d0cce0_0[];
 extern char Arg_00d0cce0_1[];
 extern char Arg_00d0cce0_7[];
@@ -17276,7 +17275,7 @@ void FUN_00d0cce0()
     Obj_00d0cce0.FUN_009b08a0(Arg_00d0cce0_0, Arg_00d0cce0_1, 0, 0, 0, 0, 0, Arg_00d0cce0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0e3d0 (community match, verified in this file)
+// @f3 0x00d0e3d0
 namespace Sa186 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdb1c;
@@ -17286,7 +17285,7 @@ void FUN_00d0e3d0() {
 }
 }
 
-// @f3 0x00d12cd0 (community match, verified in this file)
+// @f3 0x00d12cd0
 namespace uc205 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101fa4;
@@ -17296,7 +17295,7 @@ extern const char DAT_00f9b518;
 void FUN_00d12cd0() { DAT_01101fa4.FUN_009b08a0(&DAT_00e45520,&DAT_011015b4,0,0,0,0,0,&DAT_00f9b518,3,0,0,0); }
 }
 
-// @f3 0x00d0cd40 (community match, verified in this file)
+// @f3 0x00d0cd40
 extern char Arg_00d0cd40_0[];
 extern char Arg_00d0cd40_1[];
 extern char Arg_00d0cd40_7[];
@@ -17307,7 +17306,7 @@ void FUN_00d0cd40()
     Obj_00d0cd40.FUN_009b08a0(Arg_00d0cd40_0, Arg_00d0cd40_1, 0, 0, 0, 0, 0, Arg_00d0cd40_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0cd70 (community match, verified in this file)
+// @f3 0x00d0cd70
 extern char Arg_00d0cd70_0[];
 extern char Arg_00d0cd70_1[];
 extern char Arg_00d0cd70_7[];
@@ -17318,7 +17317,7 @@ void FUN_00d0cd70()
     Obj_00d0cd70.FUN_009b08a0(Arg_00d0cd70_0, Arg_00d0cd70_1, 0, 0, 1, 0, 0, Arg_00d0cd70_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0cda0 (community match, verified in this file)
+// @f3 0x00d0cda0
 extern char Arg_00d0cda0_0[];
 extern char Arg_00d0cda0_7[];
 struct Shim_00d0cda0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17328,7 +17327,7 @@ void FUN_00d0cda0()
     Obj_00d0cda0.FUN_009b08a0(Arg_00d0cda0_0, 0, 0, 0, 0, 0, 0, Arg_00d0cda0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0cdd0 (community match, verified in this file)
+// @f3 0x00d0cdd0
 extern char Arg_00d0cdd0_0[];
 extern char Arg_00d0cdd0_1[];
 extern char Arg_00d0cdd0_7[];
@@ -17339,7 +17338,7 @@ void FUN_00d0cdd0()
     Obj_00d0cdd0.FUN_009b08a0(Arg_00d0cdd0_0, Arg_00d0cdd0_1, 0, 0, 0, 0, 0, Arg_00d0cdd0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1fbb0 (community match, verified in this file)
+// @f3 0x00d1fbb0
 namespace f3_00d1fbb0 {
 struct Obj_0110e3c4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17354,7 +17353,7 @@ void __cdecl FUN_00d1fbb0() {
     f3_00d1fbb0::DAT_0110e3c4.FUN_009b08a0(&f3_00d1fbb0::DAT_00e4607c, &f3_00d1fbb0::DAT_0110e364, 0, 0, 0, 0, 0, &f3_00d1fbb0::DAT_00fb59b0, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0ce00 (community match, verified in this file)
+// @f3 0x00d0ce00
 extern char Arg_00d0ce00_0[];
 extern char Arg_00d0ce00_1[];
 struct Shim_00d0ce00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17364,7 +17363,7 @@ void FUN_00d0ce00()
     Obj_00d0ce00.FUN_009b08a0(Arg_00d0ce00_0, Arg_00d0ce00_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0e3a0 (community match, verified in this file)
+// @f3 0x00d0e3a0
 namespace Sa187 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdaec;
@@ -17374,7 +17373,7 @@ void FUN_00d0e3a0() {
 }
 }
 
-// @f3 0x00d0ce30 (community match, verified in this file)
+// @f3 0x00d0ce30
 extern char Arg_00d0ce30_0[];
 extern char Arg_00d0ce30_1[];
 extern char Arg_00d0ce30_7[];
@@ -17385,7 +17384,7 @@ void FUN_00d0ce30()
     Obj_00d0ce30.FUN_009b08a0(Arg_00d0ce30_0, Arg_00d0ce30_1, 0, 0, 0, 0, 0, Arg_00d0ce30_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d12d30 (community match, verified in this file)
+// @f3 0x00d12d30
 namespace uc206 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102004;
@@ -17394,7 +17393,7 @@ extern const char DAT_00f9b560;
 void FUN_00d12d30() { DAT_01102004.FUN_009b08a0(&DAT_00e45550,0,0,0,0,0,0,&DAT_00f9b560,4,0,0,0); }
 }
 
-// @f3 0x00d0ce90 (community match, verified in this file)
+// @f3 0x00d0ce90
 extern char Arg_00d0ce90_0[];
 extern char Arg_00d0ce90_7[];
 struct Shim_00d0ce90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17404,7 +17403,7 @@ void FUN_00d0ce90()
     Obj_00d0ce90.FUN_009b08a0(Arg_00d0ce90_0, 0, 0, 0, 0, 0, 0, Arg_00d0ce90_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0cec0 (community match, verified in this file)
+// @f3 0x00d0cec0
 extern char Arg_00d0cec0_0[];
 extern char Arg_00d0cec0_5[];
 struct Shim_00d0cec0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17414,7 +17413,7 @@ void FUN_00d0cec0()
     Obj_00d0cec0.FUN_009b08a0(Arg_00d0cec0_0, 0, 0, 0, 0, Arg_00d0cec0_5, 3, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0cf00 (community match, verified in this file)
+// @f3 0x00d0cf00
 extern char Arg_00d0cf00_0[];
 extern char Arg_00d0cf00_5[];
 extern char Arg_00d0cf00_7[];
@@ -17425,7 +17424,7 @@ void FUN_00d0cf00()
     Obj_00d0cf00.FUN_009b08a0(Arg_00d0cf00_0, 0, 0, 0, 0, Arg_00d0cf00_5, 2, Arg_00d0cf00_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0cf30 (community match, verified in this file)
+// @f3 0x00d0cf30
 extern char Arg_00d0cf30_0[];
 extern char Arg_00d0cf30_1[];
 extern char Arg_00d0cf30_7[];
@@ -17436,7 +17435,7 @@ void FUN_00d0cf30()
     Obj_00d0cf30.FUN_009b08a0(Arg_00d0cf30_0, Arg_00d0cf30_1, 0, 0, 0, 0, 0, Arg_00d0cf30_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0d850 (community match, verified in this file)
+// @f3 0x00d0d850
 namespace f3m_00d0d850 {
 struct Registry {
     void FUN_009b08a0(const char* name, const void* a, int b, int c, int d, const void* e, int f, const void* g, int h, int i, int j, int k);
@@ -17451,7 +17450,7 @@ void __cdecl FUN_00d0d850()
 }
 }
 
-// @f3 0x00d0e370 (community match, verified in this file)
+// @f3 0x00d0e370
 namespace Sa188 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fdabc;
@@ -17461,7 +17460,7 @@ void FUN_00d0e370() {
 }
 }
 
-// @f3 0x00d0cf60 (community match, verified in this file)
+// @f3 0x00d0cf60
 extern char Arg_00d0cf60_0[];
 extern char Arg_00d0cf60_7[];
 struct Shim_00d0cf60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17471,7 +17470,7 @@ void FUN_00d0cf60()
     Obj_00d0cf60.FUN_009b08a0(Arg_00d0cf60_0, 0, 0, 0, 0, 0, 0, Arg_00d0cf60_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0cf90 (community match, verified in this file)
+// @f3 0x00d0cf90
 extern char Arg_00d0cf90_0[];
 extern char Arg_00d0cf90_1[];
 extern char Arg_00d0cf90_7[];
@@ -17482,7 +17481,7 @@ void FUN_00d0cf90()
     Obj_00d0cf90.FUN_009b08a0(Arg_00d0cf90_0, Arg_00d0cf90_1, 0, 0, 0, 0, 0, Arg_00d0cf90_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d12d60 (community match, verified in this file)
+// @f3 0x00d12d60
 namespace uc207 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,int,int,int,int,int); };
 extern Metadata DAT_01102034;
@@ -17491,7 +17490,7 @@ extern const char DAT_00e4b5c8;
 void FUN_00d12d60() { DAT_01102034.FUN_009b08a0(&DAT_00e45568,0,0,0,0,&DAT_00e4b5c8,3,0,0,0,0,0); }
 }
 
-// @f3 0x00d0cff0 (community match, verified in this file)
+// @f3 0x00d0cff0
 extern char Arg_00d0cff0_0[];
 extern char Arg_00d0cff0_1[];
 extern char Arg_00d0cff0_7[];
@@ -17502,7 +17501,7 @@ void FUN_00d0cff0()
     Obj_00d0cff0.FUN_009b08a0(Arg_00d0cff0_0, Arg_00d0cff0_1, 0, 0, 0, 0, 0, Arg_00d0cff0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0cfc0 (community match, verified in this file)
+// @f3 0x00d0cfc0
 extern char Arg_00d0cfc0_0[];
 extern char Arg_00d0cfc0_1[];
 struct Shim_00d0cfc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17512,7 +17511,7 @@ void FUN_00d0cfc0()
     Obj_00d0cfc0.FUN_009b08a0(Arg_00d0cfc0_0, Arg_00d0cfc0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0d020 (community match, verified in this file)
+// @f3 0x00d0d020
 extern char Arg_00d0d020_0[];
 extern char Arg_00d0d020_1[];
 extern char Arg_00d0d020_7[];
@@ -17523,7 +17522,7 @@ void FUN_00d0d020()
     Obj_00d0d020.FUN_009b08a0(Arg_00d0d020_0, Arg_00d0d020_1, 0, 0, 0, 0, 0, Arg_00d0d020_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0d050 (community match, verified in this file)
+// @f3 0x00d0d050
 extern char Arg_00d0d050_0[];
 extern char Arg_00d0d050_1[];
 extern char Arg_00d0d050_7[];
@@ -17534,7 +17533,7 @@ void FUN_00d0d050()
     Obj_00d0d050.FUN_009b08a0(Arg_00d0d050_0, Arg_00d0d050_1, 0, 0, 0, 0, 0, Arg_00d0d050_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0e340 (community match, verified in this file)
+// @f3 0x00d0e340
 namespace Sa189 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fda8c;
@@ -17544,7 +17543,7 @@ void FUN_00d0e340() {
 }
 }
 
-// @f3 0x00d0d0b0 (community match, verified in this file)
+// @f3 0x00d0d0b0
 extern char Arg_00d0d0b0_0[];
 extern char Arg_00d0d0b0_1[];
 extern char Arg_00d0d0b0_7[];
@@ -17555,7 +17554,7 @@ void FUN_00d0d0b0()
     Obj_00d0d0b0.FUN_009b08a0(Arg_00d0d0b0_0, Arg_00d0d0b0_1, 0, 0, 0, 0, 0, Arg_00d0d0b0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d12da0 (community match, verified in this file)
+// @f3 0x00d12da0
 namespace uc208 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102064;
@@ -17565,7 +17564,7 @@ extern const char DAT_00fa14e8;
 void FUN_00d12da0() { DAT_01102064.FUN_009b08a0(&DAT_00e4557c,0,0,0,0,&DAT_00e4b708,2,&DAT_00fa14e8,1,0,0,0); }
 }
 
-// @f3 0x00d0d0e0 (community match, verified in this file)
+// @f3 0x00d0d0e0
 extern char Arg_00d0d0e0_0[];
 extern char Arg_00d0d0e0_1[];
 extern char Arg_00d0d0e0_7[];
@@ -17576,7 +17575,7 @@ void FUN_00d0d0e0()
     Obj_00d0d0e0.FUN_009b08a0(Arg_00d0d0e0_0, Arg_00d0d0e0_1, 0, 0, 0, 0, 0, Arg_00d0d0e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1e770 (community match, verified in this file)
+// @f3 0x00d1e770
 namespace f3_00d1e770 {
 struct Obj_0110d014 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17591,7 +17590,7 @@ void __cdecl FUN_00d1e770() {
     f3_00d1e770::DAT_0110d014.FUN_009b08a0(&f3_00d1e770::DAT_00e454c0, &f3_00d1e770::DAT_0110c744, 0, 0, 0, 0, 0, &f3_00d1e770::DAT_00fb3f88, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0d110 (community match, verified in this file)
+// @f3 0x00d0d110
 extern char Arg_00d0d110_0[];
 extern char Arg_00d0d110_1[];
 extern char Arg_00d0d110_7[];
@@ -17602,7 +17601,7 @@ void FUN_00d0d110()
     Obj_00d0d110.FUN_009b08a0(Arg_00d0d110_0, Arg_00d0d110_1, 0, 0, 0, 0, 0, Arg_00d0d110_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0d170 (community match, verified in this file)
+// @f3 0x00d0d170
 extern char Arg_00d0d170_0[];
 extern char Arg_00d0d170_1[];
 extern char Arg_00d0d170_7[];
@@ -17613,7 +17612,7 @@ void FUN_00d0d170()
     Obj_00d0d170.FUN_009b08a0(Arg_00d0d170_0, Arg_00d0d170_1, 0, 0, 0, 0, 0, Arg_00d0d170_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0d1d0 (community match, verified in this file)
+// @f3 0x00d0d1d0
 extern char Arg_00d0d1d0_0[];
 extern char Arg_00d0d1d0_1[];
 extern char Arg_00d0d1d0_7[];
@@ -17625,7 +17624,7 @@ void FUN_00d0d1d0()
     Obj_00d0d1d0.FUN_009b08a0(Arg_00d0d1d0_0, Arg_00d0d1d0_1, 0, 0, 0, 0, 0, Arg_00d0d1d0_7, 5, (int)Arg_00d0d1d0_9, 0, 0);
 }
 
-// @f3 0x00d0d200 (community match, verified in this file)
+// @f3 0x00d0d200
 extern char Arg_00d0d200_0[];
 extern char Arg_00d0d200_1[];
 extern char Arg_00d0d200_7[];
@@ -17637,7 +17636,7 @@ void FUN_00d0d200()
     Obj_00d0d200.FUN_009b08a0(Arg_00d0d200_0, Arg_00d0d200_1, 0, 0, 0, 0, 0, Arg_00d0d200_7, 6, (int)Arg_00d0d200_9, 0, 0);
 }
 
-// @f3 0x00d12dd0 (community match, verified in this file)
+// @f3 0x00d12dd0
 namespace uc209 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102094;
@@ -17647,7 +17646,7 @@ extern const char DAT_00f9b5d0;
 void FUN_00d12dd0() { DAT_01102094.FUN_009b08a0(&DAT_00e45590,&DAT_01102064,0,0,0,0,0,&DAT_00f9b5d0,2,0,0,0); }
 }
 
-// @f3 0x00d0d240 (community match, verified in this file)
+// @f3 0x00d0d240
 extern char Arg_00d0d240_0[];
 extern char Arg_00d0d240_1[];
 extern char Arg_00d0d240_5[];
@@ -17660,7 +17659,7 @@ void FUN_00d0d240()
     Obj_00d0d240.FUN_009b08a0(Arg_00d0d240_0, Arg_00d0d240_1, 0, 0, 0, Arg_00d0d240_5, 1, Arg_00d0d240_7, 8, (int)Arg_00d0d240_9, 0, 0);
 }
 
-// @f3 0x00d0e310 (community match, verified in this file)
+// @f3 0x00d0e310
 namespace Sa190 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fda5c;
@@ -17670,7 +17669,7 @@ void FUN_00d0e310() {
 }
 }
 
-// @f3 0x00d0d280 (community match, verified in this file)
+// @f3 0x00d0d280
 extern char Arg_00d0d280_0[];
 extern char Arg_00d0d280_1[];
 extern char Arg_00d0d280_7[];
@@ -17681,7 +17680,7 @@ void FUN_00d0d280()
     Obj_00d0d280.FUN_009b08a0(Arg_00d0d280_0, Arg_00d0d280_1, 0, 0, 0, 0, 0, Arg_00d0d280_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0d2e0 (community match, verified in this file)
+// @f3 0x00d0d2e0
 extern char Arg_00d0d2e0_0[];
 extern char Arg_00d0d2e0_1[];
 extern char Arg_00d0d2e0_7[];
@@ -17692,7 +17691,7 @@ void FUN_00d0d2e0()
     Obj_00d0d2e0.FUN_009b08a0(Arg_00d0d2e0_0, Arg_00d0d2e0_1, 0, 0, 0, 0, 0, Arg_00d0d2e0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0d310 (community match, verified in this file)
+// @f3 0x00d0d310
 extern char Arg_00d0d310_0[];
 extern char Arg_00d0d310_1[];
 extern char Arg_00d0d310_7[];
@@ -17703,7 +17702,7 @@ void FUN_00d0d310()
     Obj_00d0d310.FUN_009b08a0(Arg_00d0d310_0, Arg_00d0d310_1, 0, 0, 0, 0, 0, Arg_00d0d310_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0d340 (community match, verified in this file)
+// @f3 0x00d0d340
 extern char Arg_00d0d340_0[];
 extern char Arg_00d0d340_1[];
 extern char Arg_00d0d340_7[];
@@ -17714,7 +17713,7 @@ void FUN_00d0d340()
     Obj_00d0d340.FUN_009b08a0(Arg_00d0d340_0, Arg_00d0d340_1, 0, 0, 0, 0, 0, Arg_00d0d340_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0d370 (community match, verified in this file)
+// @f3 0x00d0d370
 extern char Arg_00d0d370_0[];
 extern char Arg_00d0d370_1[];
 extern char Arg_00d0d370_7[];
@@ -17725,7 +17724,7 @@ void FUN_00d0d370()
     Obj_00d0d370.FUN_009b08a0(Arg_00d0d370_0, Arg_00d0d370_1, 0, 0, 0, 0, 0, Arg_00d0d370_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d12e00 (community match, verified in this file)
+// @f3 0x00d12e00
 namespace uc210 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011020c4;
@@ -17734,7 +17733,7 @@ extern const char DAT_00f9b600;
 void FUN_00d12e00() { DAT_011020c4.FUN_009b08a0(&DAT_00e455a8,0,0,0,0,0,0,&DAT_00f9b600,1,0,0,0); }
 }
 
-// @f3 0x00d0e2e0 (community match, verified in this file)
+// @f3 0x00d0e2e0
 namespace Sa191 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fda2c;
@@ -17744,7 +17743,7 @@ void FUN_00d0e2e0() {
 }
 }
 
-// @f3 0x00d0d3a0 (community match, verified in this file)
+// @f3 0x00d0d3a0
 extern char Arg_00d0d3a0_0[];
 extern char Arg_00d0d3a0_1[];
 extern char Arg_00d0d3a0_7[];
@@ -17755,7 +17754,7 @@ void FUN_00d0d3a0()
     Obj_00d0d3a0.FUN_009b08a0(Arg_00d0d3a0_0, Arg_00d0d3a0_1, 0, 0, 0, 0, 0, Arg_00d0d3a0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0d3d0 (community match, verified in this file)
+// @f3 0x00d0d3d0
 extern char Arg_00d0d3d0_0[];
 extern char Arg_00d0d3d0_1[];
 extern char Arg_00d0d3d0_7[];
@@ -17766,7 +17765,7 @@ void FUN_00d0d3d0()
     Obj_00d0d3d0.FUN_009b08a0(Arg_00d0d3d0_0, Arg_00d0d3d0_1, 0, 0, 0, 0, 0, Arg_00d0d3d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0d400 (community match, verified in this file)
+// @f3 0x00d0d400
 extern char Arg_00d0d400_0[];
 extern char Arg_00d0d400_1[];
 extern char Arg_00d0d400_7[];
@@ -17777,7 +17776,7 @@ void FUN_00d0d400()
     Obj_00d0d400.FUN_009b08a0(Arg_00d0d400_0, Arg_00d0d400_1, 0, 0, 0, 0, 0, Arg_00d0d400_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0d430 (community match, verified in this file)
+// @f3 0x00d0d430
 extern char Arg_00d0d430_0[];
 extern char Arg_00d0d430_1[];
 struct Shim_00d0d430 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17787,7 +17786,7 @@ void FUN_00d0d430()
     Obj_00d0d430.FUN_009b08a0(Arg_00d0d430_0, Arg_00d0d430_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0d460 (community match, verified in this file)
+// @f3 0x00d0d460
 extern char Arg_00d0d460_0[];
 extern char Arg_00d0d460_1[];
 extern char Arg_00d0d460_7[];
@@ -17798,7 +17797,7 @@ void FUN_00d0d460()
     Obj_00d0d460.FUN_009b08a0(Arg_00d0d460_0, Arg_00d0d460_1, 0, 0, 0, 0, 0, Arg_00d0d460_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0d490 (community match, verified in this file)
+// @f3 0x00d0d490
 extern char Arg_00d0d490_0[];
 extern char Arg_00d0d490_1[];
 struct Shim_00d0d490 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17808,7 +17807,7 @@ void FUN_00d0d490()
     Obj_00d0d490.FUN_009b08a0(Arg_00d0d490_0, Arg_00d0d490_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d12e60 (community match, verified in this file)
+// @f3 0x00d12e60
 namespace uc211 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01102124;
@@ -17817,7 +17816,7 @@ extern const char DAT_01102064;
 void FUN_00d12e60() { DAT_01102124.FUN_009b08a0(&DAT_00e455d8,&DAT_01102064,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d0e250 (community match, verified in this file)
+// @f3 0x00d0e250
 namespace Sa192 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fd99c;
@@ -17827,7 +17826,7 @@ void FUN_00d0e250() {
 }
 }
 
-// @f3 0x00d0d4c0 (community match, verified in this file)
+// @f3 0x00d0d4c0
 extern char Arg_00d0d4c0_0[];
 extern char Arg_00d0d4c0_7[];
 struct Shim_00d0d4c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17837,7 +17836,7 @@ void FUN_00d0d4c0()
     Obj_00d0d4c0.FUN_009b08a0(Arg_00d0d4c0_0, 0, 0, 0, 0, 0, 0, Arg_00d0d4c0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0d4f0 (community match, verified in this file)
+// @f3 0x00d0d4f0
 extern char Arg_00d0d4f0_0[];
 extern char Arg_00d0d4f0_1[];
 extern char Arg_00d0d4f0_7[];
@@ -17848,7 +17847,7 @@ void FUN_00d0d4f0()
     Obj_00d0d4f0.FUN_009b08a0(Arg_00d0d4f0_0, Arg_00d0d4f0_1, 0, 0, 0, 0, 0, Arg_00d0d4f0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0d520 (community match, verified in this file)
+// @f3 0x00d0d520
 extern char Arg_00d0d520_0[];
 extern char Arg_00d0d520_1[];
 extern char Arg_00d0d520_7[];
@@ -17859,7 +17858,7 @@ void FUN_00d0d520()
     Obj_00d0d520.FUN_009b08a0(Arg_00d0d520_0, Arg_00d0d520_1, 0, 0, 0, 0, 0, Arg_00d0d520_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0d550 (community match, verified in this file)
+// @f3 0x00d0d550
 extern char Arg_00d0d550_0[];
 extern char Arg_00d0d550_1[];
 extern char Arg_00d0d550_7[];
@@ -17870,7 +17869,7 @@ void FUN_00d0d550()
     Obj_00d0d550.FUN_009b08a0(Arg_00d0d550_0, Arg_00d0d550_1, 0, 0, 0, 0, 0, Arg_00d0d550_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0d5c0 (community match, verified in this file)
+// @f3 0x00d0d5c0
 extern char Arg_00d0d5c0_0[];
 extern char Arg_00d0d5c0_5[];
 extern char Arg_00d0d5c0_7[];
@@ -17881,7 +17880,7 @@ void FUN_00d0d5c0()
     Obj_00d0d5c0.FUN_009b08a0(Arg_00d0d5c0_0, 0, 0, 0, 0, Arg_00d0d5c0_5, 1, Arg_00d0d5c0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0e220 (community match, verified in this file)
+// @f3 0x00d0e220
 namespace Sa193 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fd96c;
@@ -17891,7 +17890,7 @@ void FUN_00d0e220() {
 }
 }
 
-// @f3 0x00d0d5f0 (community match, verified in this file)
+// @f3 0x00d0d5f0
 extern char Arg_00d0d5f0_0[];
 extern char Arg_00d0d5f0_7[];
 struct Shim_00d0d5f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17901,7 +17900,7 @@ void FUN_00d0d5f0()
     Obj_00d0d5f0.FUN_009b08a0(Arg_00d0d5f0_0, 0, 0, 0, 0, 0, 0, Arg_00d0d5f0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0d620 (community match, verified in this file)
+// @f3 0x00d0d620
 extern char Arg_00d0d620_0[];
 extern char Arg_00d0d620_7[];
 struct Shim_00d0d620 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17911,7 +17910,7 @@ void FUN_00d0d620()
     Obj_00d0d620.FUN_009b08a0(Arg_00d0d620_0, 0, 0, 0, 0, 0, 0, Arg_00d0d620_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0d650 (community match, verified in this file)
+// @f3 0x00d0d650
 extern char Arg_00d0d650_0[];
 extern char Arg_00d0d650_1[];
 extern char Arg_00d0d650_5[];
@@ -17923,7 +17922,7 @@ void FUN_00d0d650()
     Obj_00d0d650.FUN_009b08a0(Arg_00d0d650_0, Arg_00d0d650_1, 0, 0, 0, Arg_00d0d650_5, 1, Arg_00d0d650_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0d690 (community match, verified in this file)
+// @f3 0x00d0d690
 extern char Arg_00d0d690_0[];
 extern char Arg_00d0d690_1[];
 extern char Arg_00d0d690_5[];
@@ -17935,7 +17934,7 @@ void FUN_00d0d690()
     Obj_00d0d690.FUN_009b08a0(Arg_00d0d690_0, Arg_00d0d690_1, 0, 0, 0, Arg_00d0d690_5, 4, Arg_00d0d690_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d0d6c0 (community match, verified in this file)
+// @f3 0x00d0d6c0
 extern char Arg_00d0d6c0_0[];
 extern char Arg_00d0d6c0_7[];
 struct Shim_00d0d6c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17945,7 +17944,7 @@ void FUN_00d0d6c0()
     Obj_00d0d6c0.FUN_009b08a0(Arg_00d0d6c0_0, 0, 0, 0, 0, 0, 0, Arg_00d0d6c0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0e1f0 (community match, verified in this file)
+// @f3 0x00d0e1f0
 namespace Sa194 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fd93c;
@@ -17955,7 +17954,7 @@ void FUN_00d0e1f0() {
 }
 }
 
-// @f3 0x00d0d720 (community match, verified in this file)
+// @f3 0x00d0d720
 extern char Arg_00d0d720_0[];
 extern char Arg_00d0d720_5[];
 extern char Arg_00d0d720_7[];
@@ -17966,7 +17965,7 @@ void FUN_00d0d720()
     Obj_00d0d720.FUN_009b08a0(Arg_00d0d720_0, 0, 0, 0, 0, Arg_00d0d720_5, 1, Arg_00d0d720_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0d6f0 (community match, verified in this file)
+// @f3 0x00d0d6f0
 extern char Arg_00d0d6f0_0[];
 extern char Arg_00d0d6f0_1[];
 extern char Arg_00d0d6f0_7[];
@@ -17977,7 +17976,7 @@ void FUN_00d0d6f0()
     Obj_00d0d6f0.FUN_009b08a0(Arg_00d0d6f0_0, Arg_00d0d6f0_1, 0, 0, 0, 0, 0, Arg_00d0d6f0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0d750 (community match, verified in this file)
+// @f3 0x00d0d750
 extern char Arg_00d0d750_0[];
 extern char Arg_00d0d750_1[];
 extern char Arg_00d0d750_7[];
@@ -17988,7 +17987,7 @@ void FUN_00d0d750()
     Obj_00d0d750.FUN_009b08a0(Arg_00d0d750_0, Arg_00d0d750_1, 0, 0, 0, 0, 0, Arg_00d0d750_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d12ec0 (community match, verified in this file)
+// @f3 0x00d12ec0
 namespace uc212 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102184;
@@ -17998,7 +17997,7 @@ extern const char DAT_00f9b6f0;
 void FUN_00d12ec0() { DAT_01102184.FUN_009b08a0(&DAT_00e45614,&DAT_01102064,0,0,0,0,0,&DAT_00f9b6f0,2,0,0,0); }
 }
 
-// @f3 0x00d0d7b0 (community match, verified in this file)
+// @f3 0x00d0d7b0
 extern char Arg_00d0d7b0_0[];
 extern char Arg_00d0d7b0_1[];
 extern char Arg_00d0d7b0_7[];
@@ -18009,7 +18008,7 @@ void FUN_00d0d7b0()
     Obj_00d0d7b0.FUN_009b08a0(Arg_00d0d7b0_0, Arg_00d0d7b0_1, 0, 0, 0, 0, 0, Arg_00d0d7b0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0d780 (community match, verified in this file)
+// @f3 0x00d0d780
 extern char Arg_00d0d780_0[];
 extern char Arg_00d0d780_5[];
 extern char Arg_00d0d780_7[];
@@ -18020,7 +18019,7 @@ void FUN_00d0d780()
     Obj_00d0d780.FUN_009b08a0(Arg_00d0d780_0, 0, 0, 0, 0, Arg_00d0d780_5, 1, Arg_00d0d780_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0d7e0 (community match, verified in this file)
+// @f3 0x00d0d7e0
 extern char Arg_00d0d7e0_0[];
 extern char Arg_00d0d7e0_1[];
 extern char Arg_00d0d7e0_7[];
@@ -18031,7 +18030,7 @@ void FUN_00d0d7e0()
     Obj_00d0d7e0.FUN_009b08a0(Arg_00d0d7e0_0, Arg_00d0d7e0_1, 0, 0, 0, 0, 0, Arg_00d0d7e0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0e1c0 (community match, verified in this file)
+// @f3 0x00d0e1c0
 namespace Sa195 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fd90c;
@@ -18041,7 +18040,7 @@ void FUN_00d0e1c0() {
 }
 }
 
-// @f3 0x00d0d810 (community match, verified in this file)
+// @f3 0x00d0d810
 extern char Arg_00d0d810_0[];
 extern char Arg_00d0d810_1[];
 struct Shim_00d0d810 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18051,7 +18050,7 @@ void FUN_00d0d810()
     Obj_00d0d810.FUN_009b08a0(Arg_00d0d810_0, Arg_00d0d810_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0d8b0 (community match, verified in this file)
+// @f3 0x00d0d8b0
 extern char Arg_00d0d8b0_0[];
 extern char Arg_00d0d8b0_1[];
 extern char Arg_00d0d8b0_7[];
@@ -18062,7 +18061,7 @@ void FUN_00d0d8b0()
     Obj_00d0d8b0.FUN_009b08a0(Arg_00d0d8b0_0, Arg_00d0d8b0_1, 0, 0, 0, 0, 0, Arg_00d0d8b0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0d880 (community match, verified in this file)
+// @f3 0x00d0d880
 extern char Arg_00d0d880_0[];
 extern char Arg_00d0d880_7[];
 struct Shim_00d0d880 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18072,7 +18071,7 @@ void FUN_00d0d880()
     Obj_00d0d880.FUN_009b08a0(Arg_00d0d880_0, 0, 0, 0, 0, 0, 0, Arg_00d0d880_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d12ef0 (community match, verified in this file)
+// @f3 0x00d12ef0
 namespace uc213 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011021b4;
@@ -18082,7 +18081,7 @@ extern const char DAT_00f9b720;
 void FUN_00d12ef0() { DAT_011021b4.FUN_009b08a0(&DAT_00e45638,&DAT_01102064,0,0,0,0,0,&DAT_00f9b720,2,0,0,0); }
 }
 
-// @f3 0x00d0d8e0 (community match, verified in this file)
+// @f3 0x00d0d8e0
 extern char Arg_00d0d8e0_0[];
 extern char Arg_00d0d8e0_5[];
 extern char Arg_00d0d8e0_7[];
@@ -18093,7 +18092,7 @@ void FUN_00d0d8e0()
     Obj_00d0d8e0.FUN_009b08a0(Arg_00d0d8e0_0, 0, 0, 0, 0, Arg_00d0d8e0_5, 1, Arg_00d0d8e0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0d910 (community match, verified in this file)
+// @f3 0x00d0d910
 extern char Arg_00d0d910_0[];
 extern char Arg_00d0d910_1[];
 extern char Arg_00d0d910_7[];
@@ -18104,7 +18103,7 @@ void FUN_00d0d910()
     Obj_00d0d910.FUN_009b08a0(Arg_00d0d910_0, Arg_00d0d910_1, 0, 0, 0, 0, 0, Arg_00d0d910_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0e150 (community match, verified in this file)
+// @f3 0x00d0e150
 namespace Sa196 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fd8ac;
@@ -18114,7 +18113,7 @@ void FUN_00d0e150() {
 }
 }
 
-// @f3 0x00d0d940 (community match, verified in this file)
+// @f3 0x00d0d940
 extern char Arg_00d0d940_0[];
 extern char Arg_00d0d940_5[];
 extern char Arg_00d0d940_7[];
@@ -18125,7 +18124,7 @@ void FUN_00d0d940()
     Obj_00d0d940.FUN_009b08a0(Arg_00d0d940_0, 0, 0, 0, 0, Arg_00d0d940_5, 1, Arg_00d0d940_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0d970 (community match, verified in this file)
+// @f3 0x00d0d970
 extern char Arg_00d0d970_0[];
 extern char Arg_00d0d970_1[];
 extern char Arg_00d0d970_5[];
@@ -18137,7 +18136,7 @@ void FUN_00d0d970()
     Obj_00d0d970.FUN_009b08a0(Arg_00d0d970_0, Arg_00d0d970_1, 0, 0, 0, Arg_00d0d970_5, 1, Arg_00d0d970_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0d9a0 (community match, verified in this file)
+// @f3 0x00d0d9a0
 extern char Arg_00d0d9a0_0[];
 extern char Arg_00d0d9a0_7[];
 struct Shim_00d0d9a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18147,7 +18146,7 @@ void FUN_00d0d9a0()
     Obj_00d0d9a0.FUN_009b08a0(Arg_00d0d9a0_0, 0, 0, 0, 0, 0, 0, Arg_00d0d9a0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d12f20 (community match, verified in this file)
+// @f3 0x00d12f20
 namespace uc214 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011021e4;
@@ -18157,7 +18156,7 @@ extern const char DAT_00f9b750;
 void FUN_00d12f20() { DAT_011021e4.FUN_009b08a0(&DAT_00e45660,&DAT_01102064,0,0,0,0,0,&DAT_00f9b750,2,0,0,0); }
 }
 
-// @f3 0x00d0d9d0 (community match, verified in this file)
+// @f3 0x00d0d9d0
 extern char Arg_00d0d9d0_0[];
 extern char Arg_00d0d9d0_1[];
 extern char Arg_00d0d9d0_7[];
@@ -18168,7 +18167,7 @@ void FUN_00d0d9d0()
     Obj_00d0d9d0.FUN_009b08a0(Arg_00d0d9d0_0, Arg_00d0d9d0_1, 0, 0, 0, 0, 0, Arg_00d0d9d0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0da00 (community match, verified in this file)
+// @f3 0x00d0da00
 extern char Arg_00d0da00_0[];
 extern char Arg_00d0da00_5[];
 extern char Arg_00d0da00_7[];
@@ -18179,7 +18178,7 @@ void FUN_00d0da00()
     Obj_00d0da00.FUN_009b08a0(Arg_00d0da00_0, 0, 0, 0, 0, Arg_00d0da00_5, 1, Arg_00d0da00_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d0da30 (community match, verified in this file)
+// @f3 0x00d0da30
 extern char Arg_00d0da30_0[];
 extern char Arg_00d0da30_1[];
 extern char Arg_00d0da30_7[];
@@ -18190,7 +18189,7 @@ void FUN_00d0da30()
     Obj_00d0da30.FUN_009b08a0(Arg_00d0da30_0, Arg_00d0da30_1, 0, 0, 0, 0, 0, Arg_00d0da30_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0e120 (community match, verified in this file)
+// @f3 0x00d0e120
 namespace Sa197 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fd87c;
@@ -18200,7 +18199,7 @@ void FUN_00d0e120() {
 }
 }
 
-// @f3 0x00d0da60 (community match, verified in this file)
+// @f3 0x00d0da60
 extern char Arg_00d0da60_0[];
 extern char Arg_00d0da60_7[];
 struct Shim_00d0da60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18210,7 +18209,7 @@ void FUN_00d0da60()
     Obj_00d0da60.FUN_009b08a0(Arg_00d0da60_0, 0, 0, 0, 0, 0, 0, Arg_00d0da60_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0da90 (community match, verified in this file)
+// @f3 0x00d0da90
 extern char Arg_00d0da90_0[];
 extern char Arg_00d0da90_1[];
 extern char Arg_00d0da90_7[];
@@ -18221,7 +18220,7 @@ void FUN_00d0da90()
     Obj_00d0da90.FUN_009b08a0(Arg_00d0da90_0, Arg_00d0da90_1, 0, 0, 0, 0, 0, Arg_00d0da90_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d12f50 (community match, verified in this file)
+// @f3 0x00d12f50
 namespace uc215 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102214;
@@ -18231,7 +18230,7 @@ extern const char DAT_00f9b780;
 void FUN_00d12f50() { DAT_01102214.FUN_009b08a0(&DAT_00e45684,&DAT_01102064,0,0,0,0,0,&DAT_00f9b780,1,0,0,0); }
 }
 
-// @f3 0x00d0daf0 (community match, verified in this file)
+// @f3 0x00d0daf0
 extern char Arg_00d0daf0_0[];
 extern char Arg_00d0daf0_1[];
 struct Shim_00d0daf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18241,7 +18240,7 @@ void FUN_00d0daf0()
     Obj_00d0daf0.FUN_009b08a0(Arg_00d0daf0_0, Arg_00d0daf0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d0dac0 (community match, verified in this file)
+// @f3 0x00d0dac0
 extern char Arg_00d0dac0_0[];
 extern char Arg_00d0dac0_1[];
 extern char Arg_00d0dac0_7[];
@@ -18252,7 +18251,7 @@ void FUN_00d0dac0()
     Obj_00d0dac0.FUN_009b08a0(Arg_00d0dac0_0, Arg_00d0dac0_1, 0, 0, 0, 0, 0, Arg_00d0dac0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d0db50 (community match, verified in this file)
+// @f3 0x00d0db50
 extern char Arg_00d0db50_0[];
 extern char Arg_00d0db50_1[];
 extern char Arg_00d0db50_7[];
@@ -18263,7 +18262,7 @@ void FUN_00d0db50()
     Obj_00d0db50.FUN_009b08a0(Arg_00d0db50_0, Arg_00d0db50_1, 0, 0, 0, 0, 0, Arg_00d0db50_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d0e0f0 (community match, verified in this file)
+// @f3 0x00d0e0f0
 namespace Sa198 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fd84c;
@@ -18273,7 +18272,7 @@ void FUN_00d0e0f0() {
 }
 }
 
-// @f3 0x00d0dbb0 (community match, verified in this file)
+// @f3 0x00d0dbb0
 extern char Arg_00d0dbb0_0[];
 extern char Arg_00d0dbb0_1[];
 extern char Arg_00d0dbb0_7[];
@@ -18284,7 +18283,7 @@ void FUN_00d0dbb0()
     Obj_00d0dbb0.FUN_009b08a0(Arg_00d0dbb0_0, Arg_00d0dbb0_1, 0, 0, 0, 0, 0, Arg_00d0dbb0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0dbe0 (community match, verified in this file)
+// @f3 0x00d0dbe0
 extern char Arg_00d0dbe0_0[];
 extern char Arg_00d0dbe0_5[];
 extern char Arg_00d0dbe0_7[];
@@ -18295,7 +18294,7 @@ void FUN_00d0dbe0()
     Obj_00d0dbe0.FUN_009b08a0(Arg_00d0dbe0_0, 0, 0, 0, 0, Arg_00d0dbe0_5, 1, Arg_00d0dbe0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0dc10 (community match, verified in this file)
+// @f3 0x00d0dc10
 extern char Arg_00d0dc10_0[];
 extern char Arg_00d0dc10_1[];
 extern char Arg_00d0dc10_7[];
@@ -18306,7 +18305,7 @@ void FUN_00d0dc10()
     Obj_00d0dc10.FUN_009b08a0(Arg_00d0dc10_0, Arg_00d0dc10_1, 0, 0, 0, 0, 0, Arg_00d0dc10_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a960 (community match, verified in this file)
+// @f3 0x00d1a960
 namespace f3_00d1a960 {
 struct Obj_0110960c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18320,7 +18319,7 @@ void __cdecl FUN_00d1a960() {
     f3_00d1a960::DAT_0110960c.FUN_009b08a0(&f3_00d1a960::DAT_00e4695c, 0, 0, 0, 0, 0, 0, &f3_00d1a960::DAT_00faa910, 17, 0, 0, 0);
 }
 
-// @f3 0x00d12f80 (community match, verified in this file)
+// @f3 0x00d12f80
 namespace uc216 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102244;
@@ -18330,7 +18329,7 @@ extern const char DAT_00f9b798;
 void FUN_00d12f80() { DAT_01102244.FUN_009b08a0(&DAT_00e456a4,&DAT_01102064,0,0,0,0,0,&DAT_00f9b798,1,0,0,0); }
 }
 
-// @f3 0x00d0dc70 (community match, verified in this file)
+// @f3 0x00d0dc70
 extern char Arg_00d0dc70_0[];
 extern char Arg_00d0dc70_1[];
 extern char Arg_00d0dc70_7[];
@@ -18342,7 +18341,7 @@ void FUN_00d0dc70()
     Obj_00d0dc70.FUN_009b08a0(Arg_00d0dc70_0, Arg_00d0dc70_1, 0, 0, 0, 0, 0, Arg_00d0dc70_7, 9, (int)Arg_00d0dc70_9, 0, 0);
 }
 
-// @f3 0x00d0dc40 (community match, verified in this file)
+// @f3 0x00d0dc40
 extern char Arg_00d0dc40_0[];
 extern char Arg_00d0dc40_7[];
 struct Shim_00d0dc40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18352,7 +18351,7 @@ void FUN_00d0dc40()
     Obj_00d0dc40.FUN_009b08a0(Arg_00d0dc40_0, 0, 0, 0, 0, 0, 0, Arg_00d0dc40_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d0dca0 (community match, verified in this file)
+// @f3 0x00d0dca0
 extern char Arg_00d0dca0_0[];
 extern char Arg_00d0dca0_5[];
 extern char Arg_00d0dca0_7[];
@@ -18363,7 +18362,7 @@ void FUN_00d0dca0()
     Obj_00d0dca0.FUN_009b08a0(Arg_00d0dca0_0, 0, 0, 0, 0, Arg_00d0dca0_5, 1, Arg_00d0dca0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0e0c0 (community match, verified in this file)
+// @f3 0x00d0e0c0
 namespace Sa199 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fd81c;
@@ -18373,7 +18372,7 @@ void FUN_00d0e0c0() {
 }
 }
 
-// @f3 0x00d0dd00 (community match, verified in this file)
+// @f3 0x00d0dd00
 extern char Arg_00d0dd00_0[];
 extern char Arg_00d0dd00_7[];
 struct Shim_00d0dd00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18383,7 +18382,7 @@ void FUN_00d0dd00()
     Obj_00d0dd00.FUN_009b08a0(Arg_00d0dd00_0, 0, 0, 0, 0, 0, 0, Arg_00d0dd00_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0dd30 (community match, verified in this file)
+// @f3 0x00d0dd30
 extern char Arg_00d0dd30_0[];
 extern char Arg_00d0dd30_1[];
 extern char Arg_00d0dd30_7[];
@@ -18394,7 +18393,7 @@ void FUN_00d0dd30()
     Obj_00d0dd30.FUN_009b08a0(Arg_00d0dd30_0, Arg_00d0dd30_1, 0, 0, 0, 0, 0, Arg_00d0dd30_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0dd60 (community match, verified in this file)
+// @f3 0x00d0dd60
 extern char Arg_00d0dd60_0[];
 extern char Arg_00d0dd60_1[];
 extern char Arg_00d0dd60_7[];
@@ -18405,7 +18404,7 @@ void FUN_00d0dd60()
     Obj_00d0dd60.FUN_009b08a0(Arg_00d0dd60_0, Arg_00d0dd60_1, 0, 0, 0, 0, 0, Arg_00d0dd60_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d12fb0 (community match, verified in this file)
+// @f3 0x00d12fb0
 namespace uc217 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102274;
@@ -18415,7 +18414,7 @@ extern const char DAT_00f9b7b0;
 void FUN_00d12fb0() { DAT_01102274.FUN_009b08a0(&DAT_00e456bc,&DAT_01102064,0,0,0,0,0,&DAT_00f9b7b0,3,0,0,0); }
 }
 
-// @f3 0x00d0ddf0 (community match, verified in this file)
+// @f3 0x00d0ddf0
 extern char Arg_00d0ddf0_0[];
 extern char Arg_00d0ddf0_1[];
 extern char Arg_00d0ddf0_7[];
@@ -18426,7 +18425,7 @@ void FUN_00d0ddf0()
     Obj_00d0ddf0.FUN_009b08a0(Arg_00d0ddf0_0, Arg_00d0ddf0_1, 0, 0, 0, 0, 0, Arg_00d0ddf0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0ddc0 (community match, verified in this file)
+// @f3 0x00d0ddc0
 extern char Arg_00d0ddc0_0[];
 extern char Arg_00d0ddc0_7[];
 struct Shim_00d0ddc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18436,7 +18435,7 @@ void FUN_00d0ddc0()
     Obj_00d0ddc0.FUN_009b08a0(Arg_00d0ddc0_0, 0, 0, 0, 0, 0, 0, Arg_00d0ddc0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0e090 (community match, verified in this file)
+// @f3 0x00d0e090
 namespace Sa200 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fd7ec;
@@ -18446,7 +18445,7 @@ void FUN_00d0e090() {
 }
 }
 
-// @f3 0x00d0de60 (community match, verified in this file)
+// @f3 0x00d0de60
 extern char Arg_00d0de60_0[];
 extern char Arg_00d0de60_1[];
 extern char Arg_00d0de60_7[];
@@ -18457,7 +18456,7 @@ void FUN_00d0de60()
     Obj_00d0de60.FUN_009b08a0(Arg_00d0de60_0, Arg_00d0de60_1, 0, 0, 0, 0, 0, Arg_00d0de60_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d0dea0 (community match, verified in this file)
+// @f3 0x00d0dea0
 extern char Arg_00d0dea0_0[];
 extern char Arg_00d0dea0_1[];
 extern char Arg_00d0dea0_5[];
@@ -18469,7 +18468,7 @@ void FUN_00d0dea0()
     Obj_00d0dea0.FUN_009b08a0(Arg_00d0dea0_0, Arg_00d0dea0_1, 0, 0, 0, Arg_00d0dea0_5, 1, Arg_00d0dea0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d0ded0 (community match, verified in this file)
+// @f3 0x00d0ded0
 extern char Arg_00d0ded0_0[];
 extern char Arg_00d0ded0_1[];
 extern char Arg_00d0ded0_7[];
@@ -18480,7 +18479,7 @@ void FUN_00d0ded0()
     Obj_00d0ded0.FUN_009b08a0(Arg_00d0ded0_0, Arg_00d0ded0_1, 0, 0, 0, 0, 0, Arg_00d0ded0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d12fe0 (community match, verified in this file)
+// @f3 0x00d12fe0
 namespace uc218 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011022a4;
@@ -18490,7 +18489,7 @@ extern const char DAT_00f9b7f8;
 void FUN_00d12fe0() { DAT_011022a4.FUN_009b08a0(&DAT_00e456d8,&DAT_01102064,0,0,0,0,0,&DAT_00f9b7f8,3,0,0,0); }
 }
 
-// @f3 0x00d0df30 (community match, verified in this file)
+// @f3 0x00d0df30
 extern char Arg_00d0df30_0[];
 extern char Arg_00d0df30_1[];
 extern char Arg_00d0df30_7[];
@@ -18501,7 +18500,7 @@ void FUN_00d0df30()
     Obj_00d0df30.FUN_009b08a0(Arg_00d0df30_0, Arg_00d0df30_1, 0, 0, 0, 0, 0, Arg_00d0df30_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0dff0 (community match, verified in this file)
+// @f3 0x00d0dff0
 extern char Arg_00d0dff0_0[];
 extern char Arg_00d0dff0_7[];
 struct Shim_00d0dff0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18511,7 +18510,7 @@ void FUN_00d0dff0()
     Obj_00d0dff0.FUN_009b08a0(Arg_00d0dff0_0, 0, 0, 0, 0, 0, 0, Arg_00d0dff0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d0dfc0 (community match, verified in this file)
+// @f3 0x00d0dfc0
 extern char Arg_00d0dfc0_0[];
 extern char Arg_00d0dfc0_7[];
 struct Shim_00d0dfc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18521,7 +18520,7 @@ void FUN_00d0dfc0()
     Obj_00d0dfc0.FUN_009b08a0(Arg_00d0dfc0_0, 0, 0, 0, 0, 0, 0, Arg_00d0dfc0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d0e050 (community match, verified in this file)
+// @f3 0x00d0e050
 namespace Sa201 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fd7bc;
@@ -18531,7 +18530,7 @@ void FUN_00d0e050() {
 }
 }
 
-// @f3 0x00d0e020 (community match, verified in this file)
+// @f3 0x00d0e020
 extern char Arg_00d0e020_0[];
 extern char Arg_00d0e020_7[];
 struct Shim_00d0e020 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18541,7 +18540,7 @@ void FUN_00d0e020()
     Obj_00d0e020.FUN_009b08a0(Arg_00d0e020_0, 0, 0, 0, 0, 0, 0, Arg_00d0e020_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d13500 (community match, verified in this file)
+// @f3 0x00d13500
 namespace f3_00d13500 {
 struct Obj_01102784 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -18557,7 +18556,7 @@ void __cdecl FUN_00d13500() {
     f3_00d13500::DAT_01102784.FUN_009b08a0(&f3_00d13500::DAT_00e459d4, &f3_00d13500::DAT_01100804, 0, 0, 0, &f3_00d13500::DAT_00e4b908, 4, &f3_00d13500::DAT_00fa1608, 9, 0, 0, 0);
 }
 
-// @f3 0x00d13010 (community match, verified in this file)
+// @f3 0x00d13010
 namespace uc219 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011022d4;
@@ -18567,7 +18566,7 @@ extern const char DAT_00f9b840;
 void FUN_00d13010() { DAT_011022d4.FUN_009b08a0(&DAT_00e456f4,&DAT_01102064,0,0,0,0,0,&DAT_00f9b840,1,0,0,0); }
 }
 
-// @f3 0x00d13040 (community match, verified in this file)
+// @f3 0x00d13040
 namespace uc220 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102304;
@@ -18577,7 +18576,7 @@ extern const char DAT_00f9b858;
 void FUN_00d13040() { DAT_01102304.FUN_009b08a0(&DAT_00e4570c,&DAT_01102064,0,0,0,0,0,&DAT_00f9b858,2,0,0,0); }
 }
 
-// @f3 0x00d13150 (community match, verified in this file)
+// @f3 0x00d13150
 extern char Arg_00d13150_0[];
 extern char Arg_00d13150_1[];
 extern char Arg_00d13150_7[];
@@ -18588,7 +18587,7 @@ void FUN_00d13150()
     Obj_00d13150.FUN_009b08a0(Arg_00d13150_0, Arg_00d13150_1, 0, 0, 0, 0, 0, Arg_00d13150_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d13070 (community match, verified in this file)
+// @f3 0x00d13070
 extern char Arg_00d13070_0[];
 extern char Arg_00d13070_1[];
 extern char Arg_00d13070_7[];
@@ -18600,7 +18599,7 @@ void FUN_00d13070()
     Obj_00d13070.FUN_009b08a0(Arg_00d13070_0, Arg_00d13070_1, 0, 0, 0, 0, 0, Arg_00d13070_7, 5, (int)Arg_00d13070_9, 0, 0);
 }
 
-// @f3 0x00d130a0 (community match, verified in this file)
+// @f3 0x00d130a0
 extern char Arg_00d130a0_0[];
 extern char Arg_00d130a0_1[];
 extern char Arg_00d130a0_7[];
@@ -18612,7 +18611,7 @@ void FUN_00d130a0()
     Obj_00d130a0.FUN_009b08a0(Arg_00d130a0_0, Arg_00d130a0_1, 0, 0, 0, 0, 0, Arg_00d130a0_7, 6, (int)Arg_00d130a0_9, 0, 0);
 }
 
-// @f3 0x00d131e0 (community match, verified in this file)
+// @f3 0x00d131e0
 extern char Arg_00d131e0_0[];
 extern char Arg_00d131e0_1[];
 extern char Arg_00d131e0_7[];
@@ -18623,7 +18622,7 @@ void FUN_00d131e0()
     Obj_00d131e0.FUN_009b08a0(Arg_00d131e0_0, Arg_00d131e0_1, 0, 0, 0, 0, 0, Arg_00d131e0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d13120 (community match, verified in this file)
+// @f3 0x00d13120
 extern char Arg_00d13120_0[];
 extern char Arg_00d13120_1[];
 extern char Arg_00d13120_7[];
@@ -18634,7 +18633,7 @@ void FUN_00d13120()
     Obj_00d13120.FUN_009b08a0(Arg_00d13120_0, Arg_00d13120_1, 0, 0, 0, 0, 0, Arg_00d13120_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d131b0 (community match, verified in this file)
+// @f3 0x00d131b0
 extern char Arg_00d131b0_0[];
 extern char Arg_00d131b0_1[];
 extern char Arg_00d131b0_7[];
@@ -18645,7 +18644,7 @@ void FUN_00d131b0()
     Obj_00d131b0.FUN_009b08a0(Arg_00d131b0_0, Arg_00d131b0_1, 0, 0, 0, 0, 0, Arg_00d131b0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d13210 (community match, verified in this file)
+// @f3 0x00d13210
 extern char Arg_00d13210_0[];
 extern char Arg_00d13210_1[];
 extern char Arg_00d13210_7[];
@@ -18656,7 +18655,7 @@ void FUN_00d13210()
     Obj_00d13210.FUN_009b08a0(Arg_00d13210_0, Arg_00d13210_1, 0, 0, 0, 0, 0, Arg_00d13210_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d13240 (community match, verified in this file)
+// @f3 0x00d13240
 extern char Arg_00d13240_0[];
 extern char Arg_00d13240_1[];
 extern char Arg_00d13240_7[];
@@ -18667,7 +18666,7 @@ void FUN_00d13240()
     Obj_00d13240.FUN_009b08a0(Arg_00d13240_0, Arg_00d13240_1, 0, 0, 0, 0, 0, Arg_00d13240_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d132a0 (community match, verified in this file)
+// @f3 0x00d132a0
 extern char Arg_00d132a0_0[];
 extern char Arg_00d132a0_1[];
 extern char Arg_00d132a0_7[];
@@ -18678,7 +18677,7 @@ void FUN_00d132a0()
     Obj_00d132a0.FUN_009b08a0(Arg_00d132a0_0, Arg_00d132a0_1, 0, 0, 0, 0, 0, Arg_00d132a0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d13270 (community match, verified in this file)
+// @f3 0x00d13270
 extern char Arg_00d13270_0[];
 extern char Arg_00d13270_1[];
 extern char Arg_00d13270_7[];
@@ -18689,7 +18688,7 @@ void FUN_00d13270()
     Obj_00d13270.FUN_009b08a0(Arg_00d13270_0, Arg_00d13270_1, 0, 0, 0, 0, 0, Arg_00d13270_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d132d0 (community match, verified in this file)
+// @f3 0x00d132d0
 extern char Arg_00d132d0_0[];
 extern char Arg_00d132d0_1[];
 struct Shim_00d132d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18699,7 +18698,7 @@ void FUN_00d132d0()
     Obj_00d132d0.FUN_009b08a0(Arg_00d132d0_0, Arg_00d132d0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d13300 (community match, verified in this file)
+// @f3 0x00d13300
 extern char Arg_00d13300_0[];
 extern char Arg_00d13300_1[];
 extern char Arg_00d13300_7[];
@@ -18710,7 +18709,7 @@ void FUN_00d13300()
     Obj_00d13300.FUN_009b08a0(Arg_00d13300_0, Arg_00d13300_1, 0, 0, 0, 0, 0, Arg_00d13300_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13330 (community match, verified in this file)
+// @f3 0x00d13330
 extern char Arg_00d13330_0[];
 extern char Arg_00d13330_7[];
 struct Shim_00d13330 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18720,7 +18719,7 @@ void FUN_00d13330()
     Obj_00d13330.FUN_009b08a0(Arg_00d13330_0, 0, 0, 0, 0, 0, 0, Arg_00d13330_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d13360 (community match, verified in this file)
+// @f3 0x00d13360
 extern char Arg_00d13360_0[];
 extern char Arg_00d13360_1[];
 extern char Arg_00d13360_7[];
@@ -18731,7 +18730,7 @@ void FUN_00d13360()
     Obj_00d13360.FUN_009b08a0(Arg_00d13360_0, Arg_00d13360_1, 0, 0, 0, 0, 0, Arg_00d13360_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d13390 (community match, verified in this file)
+// @f3 0x00d13390
 extern char Arg_00d13390_0[];
 extern char Arg_00d13390_1[];
 extern char Arg_00d13390_7[];
@@ -18742,7 +18741,7 @@ void FUN_00d13390()
     Obj_00d13390.FUN_009b08a0(Arg_00d13390_0, Arg_00d13390_1, 0, 0, 0, 0, 0, Arg_00d13390_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d133c0 (community match, verified in this file)
+// @f3 0x00d133c0
 extern char Arg_00d133c0_0[];
 extern char Arg_00d133c0_1[];
 extern char Arg_00d133c0_7[];
@@ -18753,7 +18752,7 @@ void FUN_00d133c0()
     Obj_00d133c0.FUN_009b08a0(Arg_00d133c0_0, Arg_00d133c0_1, 0, 0, 0, 0, 0, Arg_00d133c0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17f10 (community match, verified in this file)
+// @f3 0x00d17f10
 namespace f3_00d17f10 {
 struct Obj_01106d8c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -18766,7 +18765,7 @@ void __cdecl FUN_00d17f10() {
     f3_00d17f10::DAT_01106d8c.FUN_009b08a0(&f3_00d17f10::DAT_00e44efc, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d133f0 (community match, verified in this file)
+// @f3 0x00d133f0
 extern char Arg_00d133f0_0[];
 extern char Arg_00d133f0_1[];
 extern char Arg_00d133f0_7[];
@@ -18777,7 +18776,7 @@ void FUN_00d133f0()
     Obj_00d133f0.FUN_009b08a0(Arg_00d133f0_0, Arg_00d133f0_1, 0, 0, 0, 0, 0, Arg_00d133f0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13460 (community match, verified in this file)
+// @f3 0x00d13460
 extern char Arg_00d13460_0[];
 extern char Arg_00d13460_7[];
 struct Shim_00d13460 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18787,7 +18786,7 @@ void FUN_00d13460()
     Obj_00d13460.FUN_009b08a0(Arg_00d13460_0, 0, 0, 0, 0, 0, 0, Arg_00d13460_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13490 (community match, verified in this file)
+// @f3 0x00d13490
 extern char Arg_00d13490_0[];
 extern char Arg_00d13490_7[];
 struct Shim_00d13490 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18797,7 +18796,7 @@ void FUN_00d13490()
     Obj_00d13490.FUN_009b08a0(Arg_00d13490_0, 0, 0, 0, 0, 0, 0, Arg_00d13490_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d134c0 (community match, verified in this file)
+// @f3 0x00d134c0
 extern char Arg_00d134c0_0[];
 extern char Arg_00d134c0_1[];
 extern char Arg_00d134c0_5[];
@@ -18809,7 +18808,7 @@ void FUN_00d134c0()
     Obj_00d134c0.FUN_009b08a0(Arg_00d134c0_0, Arg_00d134c0_1, 0, 0, 0, Arg_00d134c0_5, 1, Arg_00d134c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13590 (community match, verified in this file)
+// @f3 0x00d13590
 extern char Arg_00d13590_0[];
 extern char Arg_00d13590_5[];
 extern char Arg_00d13590_7[];
@@ -18820,7 +18819,7 @@ void FUN_00d13590()
     Obj_00d13590.FUN_009b08a0(Arg_00d13590_0, 0, 0, 0, 0, Arg_00d13590_5, 1, Arg_00d13590_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d13530 (community match, verified in this file)
+// @f3 0x00d13530
 extern char Arg_00d13530_0[];
 extern char Arg_00d13530_7[];
 struct Shim_00d13530 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18830,7 +18829,7 @@ void FUN_00d13530()
     Obj_00d13530.FUN_009b08a0(Arg_00d13530_0, 0, 0, 0, 0, 0, 0, Arg_00d13530_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d135c0 (community match, verified in this file)
+// @f3 0x00d135c0
 extern char Arg_00d135c0_0[];
 extern char Arg_00d135c0_1[];
 extern char Arg_00d135c0_7[];
@@ -18841,7 +18840,7 @@ void FUN_00d135c0()
     Obj_00d135c0.FUN_009b08a0(Arg_00d135c0_0, Arg_00d135c0_1, 0, 0, 0, 0, 0, Arg_00d135c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d135f0 (community match, verified in this file)
+// @f3 0x00d135f0
 extern char Arg_00d135f0_0[];
 extern char Arg_00d135f0_5[];
 extern char Arg_00d135f0_7[];
@@ -18852,7 +18851,7 @@ void FUN_00d135f0()
     Obj_00d135f0.FUN_009b08a0(Arg_00d135f0_0, 0, 0, 0, 0, Arg_00d135f0_5, 1, Arg_00d135f0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d13620 (community match, verified in this file)
+// @f3 0x00d13620
 extern char Arg_00d13620_0[];
 extern char Arg_00d13620_1[];
 extern char Arg_00d13620_7[];
@@ -18863,7 +18862,7 @@ void FUN_00d13620()
     Obj_00d13620.FUN_009b08a0(Arg_00d13620_0, Arg_00d13620_1, 0, 0, 0, 0, 0, Arg_00d13620_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13650 (community match, verified in this file)
+// @f3 0x00d13650
 extern char Arg_00d13650_0[];
 extern char Arg_00d13650_1[];
 extern char Arg_00d13650_7[];
@@ -18874,7 +18873,7 @@ void FUN_00d13650()
     Obj_00d13650.FUN_009b08a0(Arg_00d13650_0, Arg_00d13650_1, 0, 0, 0, 0, 0, Arg_00d13650_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d136c0 (community match, verified in this file)
+// @f3 0x00d136c0
 extern char Arg_00d136c0_0[];
 extern char Arg_00d136c0_1[];
 extern char Arg_00d136c0_5[];
@@ -18886,7 +18885,7 @@ void FUN_00d136c0()
     Obj_00d136c0.FUN_009b08a0(Arg_00d136c0_0, Arg_00d136c0_1, 0, 0, 0, Arg_00d136c0_5, 1, Arg_00d136c0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d13680 (community match, verified in this file)
+// @f3 0x00d13680
 extern char Arg_00d13680_0[];
 extern char Arg_00d13680_1[];
 struct Shim_00d13680 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18896,7 +18895,7 @@ void FUN_00d13680()
     Obj_00d13680.FUN_009b08a0(Arg_00d13680_0, Arg_00d13680_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d136f0 (community match, verified in this file)
+// @f3 0x00d136f0
 extern char Arg_00d136f0_0[];
 extern char Arg_00d136f0_7[];
 struct Shim_00d136f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18906,7 +18905,7 @@ void FUN_00d136f0()
     Obj_00d136f0.FUN_009b08a0(Arg_00d136f0_0, 0, 0, 0, 0, 0, 0, Arg_00d136f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d13720 (community match, verified in this file)
+// @f3 0x00d13720
 extern char Arg_00d13720_0[];
 extern char Arg_00d13720_1[];
 extern char Arg_00d13720_7[];
@@ -18917,7 +18916,7 @@ void FUN_00d13720()
     Obj_00d13720.FUN_009b08a0(Arg_00d13720_0, Arg_00d13720_1, 0, 0, 0, 0, 0, Arg_00d13720_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13750 (community match, verified in this file)
+// @f3 0x00d13750
 extern char Arg_00d13750_0[];
 extern char Arg_00d13750_5[];
 extern char Arg_00d13750_7[];
@@ -18928,7 +18927,7 @@ void FUN_00d13750()
     Obj_00d13750.FUN_009b08a0(Arg_00d13750_0, 0, 0, 0, 0, Arg_00d13750_5, 1, Arg_00d13750_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d13780 (community match, verified in this file)
+// @f3 0x00d13780
 extern char Arg_00d13780_0[];
 extern char Arg_00d13780_1[];
 extern char Arg_00d13780_7[];
@@ -18939,7 +18938,7 @@ void FUN_00d13780()
     Obj_00d13780.FUN_009b08a0(Arg_00d13780_0, Arg_00d13780_1, 0, 0, 0, 0, 0, Arg_00d13780_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d137b0 (community match, verified in this file)
+// @f3 0x00d137b0
 extern char Arg_00d137b0_0[];
 extern char Arg_00d137b0_5[];
 extern char Arg_00d137b0_7[];
@@ -18950,7 +18949,7 @@ void FUN_00d137b0()
     Obj_00d137b0.FUN_009b08a0(Arg_00d137b0_0, 0, 0, 0, 0, Arg_00d137b0_5, 1, Arg_00d137b0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d137e0 (community match, verified in this file)
+// @f3 0x00d137e0
 extern char Arg_00d137e0_0[];
 extern char Arg_00d137e0_1[];
 extern char Arg_00d137e0_5[];
@@ -18962,7 +18961,7 @@ void FUN_00d137e0()
     Obj_00d137e0.FUN_009b08a0(Arg_00d137e0_0, Arg_00d137e0_1, 0, 0, 0, Arg_00d137e0_5, 1, Arg_00d137e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13840 (community match, verified in this file)
+// @f3 0x00d13840
 extern char Arg_00d13840_0[];
 extern char Arg_00d13840_1[];
 extern char Arg_00d13840_7[];
@@ -18973,7 +18972,7 @@ void FUN_00d13840()
     Obj_00d13840.FUN_009b08a0(Arg_00d13840_0, Arg_00d13840_1, 0, 0, 0, 0, 0, Arg_00d13840_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13810 (community match, verified in this file)
+// @f3 0x00d13810
 extern char Arg_00d13810_0[];
 extern char Arg_00d13810_7[];
 struct Shim_00d13810 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18983,7 +18982,7 @@ void FUN_00d13810()
     Obj_00d13810.FUN_009b08a0(Arg_00d13810_0, 0, 0, 0, 0, 0, 0, Arg_00d13810_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d13870 (community match, verified in this file)
+// @f3 0x00d13870
 extern char Arg_00d13870_0[];
 extern char Arg_00d13870_5[];
 extern char Arg_00d13870_7[];
@@ -18994,7 +18993,7 @@ void FUN_00d13870()
     Obj_00d13870.FUN_009b08a0(Arg_00d13870_0, 0, 0, 0, 0, Arg_00d13870_5, 1, Arg_00d13870_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d138a0 (community match, verified in this file)
+// @f3 0x00d138a0
 extern char Arg_00d138a0_0[];
 extern char Arg_00d138a0_1[];
 extern char Arg_00d138a0_7[];
@@ -19005,7 +19004,7 @@ void FUN_00d138a0()
     Obj_00d138a0.FUN_009b08a0(Arg_00d138a0_0, Arg_00d138a0_1, 0, 0, 0, 0, 0, Arg_00d138a0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d138d0 (community match, verified in this file)
+// @f3 0x00d138d0
 extern char Arg_00d138d0_0[];
 extern char Arg_00d138d0_7[];
 struct Shim_00d138d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19015,7 +19014,7 @@ void FUN_00d138d0()
     Obj_00d138d0.FUN_009b08a0(Arg_00d138d0_0, 0, 0, 0, 0, 0, 0, Arg_00d138d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d13900 (community match, verified in this file)
+// @f3 0x00d13900
 extern char Arg_00d13900_0[];
 extern char Arg_00d13900_1[];
 extern char Arg_00d13900_7[];
@@ -19026,7 +19025,7 @@ void FUN_00d13900()
     Obj_00d13900.FUN_009b08a0(Arg_00d13900_0, Arg_00d13900_1, 0, 0, 0, 0, 0, Arg_00d13900_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13930 (community match, verified in this file)
+// @f3 0x00d13930
 extern char Arg_00d13930_0[];
 extern char Arg_00d13930_1[];
 extern char Arg_00d13930_7[];
@@ -19037,7 +19036,7 @@ void FUN_00d13930()
     Obj_00d13930.FUN_009b08a0(Arg_00d13930_0, Arg_00d13930_1, 0, 0, 0, 0, 0, Arg_00d13930_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d13960 (community match, verified in this file)
+// @f3 0x00d13960
 extern char Arg_00d13960_0[];
 extern char Arg_00d13960_1[];
 struct Shim_00d13960 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19047,7 +19046,7 @@ void FUN_00d13960()
     Obj_00d13960.FUN_009b08a0(Arg_00d13960_0, Arg_00d13960_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d13990 (community match, verified in this file)
+// @f3 0x00d13990
 extern char Arg_00d13990_0[];
 extern char Arg_00d13990_1[];
 extern char Arg_00d13990_7[];
@@ -19058,7 +19057,7 @@ void FUN_00d13990()
     Obj_00d13990.FUN_009b08a0(Arg_00d13990_0, Arg_00d13990_1, 0, 0, 0, 0, 0, Arg_00d13990_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d139c0 (community match, verified in this file)
+// @f3 0x00d139c0
 extern char Arg_00d139c0_0[];
 extern char Arg_00d139c0_1[];
 extern char Arg_00d139c0_7[];
@@ -19069,7 +19068,7 @@ void FUN_00d139c0()
     Obj_00d139c0.FUN_009b08a0(Arg_00d139c0_0, Arg_00d139c0_1, 0, 0, 0, 0, 0, Arg_00d139c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13a50 (community match, verified in this file)
+// @f3 0x00d13a50
 extern char Arg_00d13a50_0[];
 extern char Arg_00d13a50_5[];
 extern char Arg_00d13a50_7[];
@@ -19080,7 +19079,7 @@ void FUN_00d13a50()
     Obj_00d13a50.FUN_009b08a0(Arg_00d13a50_0, 0, 0, 0, 0, Arg_00d13a50_5, 1, Arg_00d13a50_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d13a20 (community match, verified in this file)
+// @f3 0x00d13a20
 extern char Arg_00d13a20_0[];
 extern char Arg_00d13a20_1[];
 extern char Arg_00d13a20_7[];
@@ -19091,7 +19090,7 @@ void FUN_00d13a20()
     Obj_00d13a20.FUN_009b08a0(Arg_00d13a20_0, Arg_00d13a20_1, 0, 0, 0, 0, 0, Arg_00d13a20_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d13ae0 (community match, verified in this file)
+// @f3 0x00d13ae0
 extern char Arg_00d13ae0_0[];
 extern char Arg_00d13ae0_1[];
 extern char Arg_00d13ae0_7[];
@@ -19103,7 +19102,7 @@ void FUN_00d13ae0()
     Obj_00d13ae0.FUN_009b08a0(Arg_00d13ae0_0, Arg_00d13ae0_1, 0, 0, 0, 0, 0, Arg_00d13ae0_7, 9, (int)Arg_00d13ae0_9, 0, 0);
 }
 
-// @f3 0x00d1bf20 (community match, verified in this file)
+// @f3 0x00d1bf20
 namespace f3_00d1bf20 {
 struct Obj_0110aaf4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19118,7 +19117,7 @@ void __cdecl FUN_00d1bf20() {
     f3_00d1bf20::DAT_0110aaf4.FUN_009b08a0(&f3_00d1bf20::DAT_00e43a0c, &f3_00d1bf20::DAT_0110a5b4, 0, 0, 0, 0, 0, &f3_00d1bf20::DAT_00fb02d8, 6, 0, 0, 0);
 }
 
-// @f3 0x00d13ab0 (community match, verified in this file)
+// @f3 0x00d13ab0
 extern char Arg_00d13ab0_0[];
 extern char Arg_00d13ab0_7[];
 struct Shim_00d13ab0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19128,7 +19127,7 @@ void FUN_00d13ab0()
     Obj_00d13ab0.FUN_009b08a0(Arg_00d13ab0_0, 0, 0, 0, 0, 0, 0, Arg_00d13ab0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d13a80 (community match, verified in this file)
+// @f3 0x00d13a80
 extern char Arg_00d13a80_0[];
 extern char Arg_00d13a80_1[];
 extern char Arg_00d13a80_7[];
@@ -19139,7 +19138,7 @@ void FUN_00d13a80()
     Obj_00d13a80.FUN_009b08a0(Arg_00d13a80_0, Arg_00d13a80_1, 0, 0, 0, 0, 0, Arg_00d13a80_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13b40 (community match, verified in this file)
+// @f3 0x00d13b40
 extern char Arg_00d13b40_0[];
 extern char Arg_00d13b40_1[];
 extern char Arg_00d13b40_7[];
@@ -19150,7 +19149,7 @@ void FUN_00d13b40()
     Obj_00d13b40.FUN_009b08a0(Arg_00d13b40_0, Arg_00d13b40_1, 0, 0, 0, 0, 0, Arg_00d13b40_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13ba0 (community match, verified in this file)
+// @f3 0x00d13ba0
 extern char Arg_00d13ba0_0[];
 extern char Arg_00d13ba0_1[];
 extern char Arg_00d13ba0_7[];
@@ -19161,7 +19160,7 @@ void FUN_00d13ba0()
     Obj_00d13ba0.FUN_009b08a0(Arg_00d13ba0_0, Arg_00d13ba0_1, 0, 0, 0, 0, 0, Arg_00d13ba0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d13bd0 (community match, verified in this file)
+// @f3 0x00d13bd0
 extern char Arg_00d13bd0_0[];
 extern char Arg_00d13bd0_1[];
 extern char Arg_00d13bd0_7[];
@@ -19172,7 +19171,7 @@ void FUN_00d13bd0()
     Obj_00d13bd0.FUN_009b08a0(Arg_00d13bd0_0, Arg_00d13bd0_1, 0, 0, 0, 0, 0, Arg_00d13bd0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d13c00 (community match, verified in this file)
+// @f3 0x00d13c00
 extern char Arg_00d13c00_0[];
 extern char Arg_00d13c00_7[];
 struct Shim_00d13c00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19182,7 +19181,7 @@ void FUN_00d13c00()
     Obj_00d13c00.FUN_009b08a0(Arg_00d13c00_0, 0, 0, 0, 0, 0, 0, Arg_00d13c00_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d13c30 (community match, verified in this file)
+// @f3 0x00d13c30
 extern char Arg_00d13c30_0[];
 extern char Arg_00d13c30_7[];
 struct Shim_00d13c30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19192,7 +19191,7 @@ void FUN_00d13c30()
     Obj_00d13c30.FUN_009b08a0(Arg_00d13c30_0, 0, 0, 0, 0, 0, 0, Arg_00d13c30_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d13c60 (community match, verified in this file)
+// @f3 0x00d13c60
 extern char Arg_00d13c60_0[];
 extern char Arg_00d13c60_1[];
 extern char Arg_00d13c60_7[];
@@ -19203,7 +19202,7 @@ void FUN_00d13c60()
     Obj_00d13c60.FUN_009b08a0(Arg_00d13c60_0, Arg_00d13c60_1, 0, 0, 0, 0, 0, Arg_00d13c60_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d13ca0 (community match, verified in this file)
+// @f3 0x00d13ca0
 extern char Arg_00d13ca0_0[];
 extern char Arg_00d13ca0_1[];
 extern char Arg_00d13ca0_5[];
@@ -19215,7 +19214,7 @@ void FUN_00d13ca0()
     Obj_00d13ca0.FUN_009b08a0(Arg_00d13ca0_0, Arg_00d13ca0_1, 0, 0, 0, Arg_00d13ca0_5, 1, Arg_00d13ca0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13cd0 (community match, verified in this file)
+// @f3 0x00d13cd0
 extern char Arg_00d13cd0_0[];
 extern char Arg_00d13cd0_1[];
 extern char Arg_00d13cd0_7[];
@@ -19226,7 +19225,7 @@ void FUN_00d13cd0()
     Obj_00d13cd0.FUN_009b08a0(Arg_00d13cd0_0, Arg_00d13cd0_1, 0, 0, 0, 0, 0, Arg_00d13cd0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d13d10 (community match, verified in this file)
+// @f3 0x00d13d10
 extern char Arg_00d13d10_0[];
 extern char Arg_00d13d10_1[];
 extern char Arg_00d13d10_5[];
@@ -19238,7 +19237,7 @@ void FUN_00d13d10()
     Obj_00d13d10.FUN_009b08a0(Arg_00d13d10_0, Arg_00d13d10_1, 0, 0, 0, Arg_00d13d10_5, 1, Arg_00d13d10_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d13d40 (community match, verified in this file)
+// @f3 0x00d13d40
 extern char Arg_00d13d40_0[];
 extern char Arg_00d13d40_1[];
 extern char Arg_00d13d40_7[];
@@ -19249,7 +19248,7 @@ void FUN_00d13d40()
     Obj_00d13d40.FUN_009b08a0(Arg_00d13d40_0, Arg_00d13d40_1, 0, 0, 0, 0, 0, Arg_00d13d40_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d13da0 (community match, verified in this file)
+// @f3 0x00d13da0
 extern char Arg_00d13da0_0[];
 extern char Arg_00d13da0_1[];
 extern char Arg_00d13da0_7[];
@@ -19260,7 +19259,7 @@ void FUN_00d13da0()
     Obj_00d13da0.FUN_009b08a0(Arg_00d13da0_0, Arg_00d13da0_1, 0, 0, 0, 0, 0, Arg_00d13da0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d13d70 (community match, verified in this file)
+// @f3 0x00d13d70
 extern char Arg_00d13d70_0[];
 extern char Arg_00d13d70_1[];
 extern char Arg_00d13d70_7[];
@@ -19271,7 +19270,7 @@ void FUN_00d13d70()
     Obj_00d13d70.FUN_009b08a0(Arg_00d13d70_0, Arg_00d13d70_1, 0, 0, 0, 0, 0, Arg_00d13d70_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d13dd0 (community match, verified in this file)
+// @f3 0x00d13dd0
 extern char Arg_00d13dd0_0[];
 extern char Arg_00d13dd0_7[];
 struct Shim_00d13dd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19281,7 +19280,7 @@ void FUN_00d13dd0()
     Obj_00d13dd0.FUN_009b08a0(Arg_00d13dd0_0, 0, 0, 0, 0, 0, 0, Arg_00d13dd0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d13e00 (community match, verified in this file)
+// @f3 0x00d13e00
 extern char Arg_00d13e00_0[];
 extern char Arg_00d13e00_1[];
 extern char Arg_00d13e00_7[];
@@ -19292,7 +19291,7 @@ void FUN_00d13e00()
     Obj_00d13e00.FUN_009b08a0(Arg_00d13e00_0, Arg_00d13e00_1, 0, 0, 0, 0, 0, Arg_00d13e00_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13e30 (community match, verified in this file)
+// @f3 0x00d13e30
 extern char Arg_00d13e30_0[];
 extern char Arg_00d13e30_7[];
 struct Shim_00d13e30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19302,7 +19301,7 @@ void FUN_00d13e30()
     Obj_00d13e30.FUN_009b08a0(Arg_00d13e30_0, 0, 0, 0, 0, 0, 0, Arg_00d13e30_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d13e60 (community match, verified in this file)
+// @f3 0x00d13e60
 extern char Arg_00d13e60_0[];
 extern char Arg_00d13e60_7[];
 struct Shim_00d13e60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19312,7 +19311,7 @@ void FUN_00d13e60()
     Obj_00d13e60.FUN_009b08a0(Arg_00d13e60_0, 0, 0, 0, 0, 0, 0, Arg_00d13e60_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d13e90 (community match, verified in this file)
+// @f3 0x00d13e90
 extern char Arg_00d13e90_0[];
 extern char Arg_00d13e90_7[];
 struct Shim_00d13e90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19322,7 +19321,7 @@ void FUN_00d13e90()
     Obj_00d13e90.FUN_009b08a0(Arg_00d13e90_0, 0, 0, 0, 0, 0, 0, Arg_00d13e90_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d13f00 (community match, verified in this file)
+// @f3 0x00d13f00
 extern char Arg_00d13f00_0[];
 extern char Arg_00d13f00_1[];
 struct Shim_00d13f00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19332,7 +19331,7 @@ void FUN_00d13f00()
     Obj_00d13f00.FUN_009b08a0(Arg_00d13f00_0, Arg_00d13f00_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d13f60 (community match, verified in this file)
+// @f3 0x00d13f60
 extern char Arg_00d13f60_0[];
 extern char Arg_00d13f60_1[];
 struct Shim_00d13f60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19342,7 +19341,7 @@ void FUN_00d13f60()
     Obj_00d13f60.FUN_009b08a0(Arg_00d13f60_0, Arg_00d13f60_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d13f90 (community match, verified in this file)
+// @f3 0x00d13f90
 extern char Arg_00d13f90_0[];
 extern char Arg_00d13f90_1[];
 extern char Arg_00d13f90_5[];
@@ -19353,7 +19352,7 @@ void FUN_00d13f90()
     Obj_00d13f90.FUN_009b08a0(Arg_00d13f90_0, Arg_00d13f90_1, 0, 0, 0, Arg_00d13f90_5, 1, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d13fc0 (community match, verified in this file)
+// @f3 0x00d13fc0
 extern char Arg_00d13fc0_0[];
 extern char Arg_00d13fc0_7[];
 struct Shim_00d13fc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19363,7 +19362,7 @@ void FUN_00d13fc0()
     Obj_00d13fc0.FUN_009b08a0(Arg_00d13fc0_0, 0, 0, 0, 0, 0, 0, Arg_00d13fc0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d13ff0 (community match, verified in this file)
+// @f3 0x00d13ff0
 extern char Arg_00d13ff0_0[];
 extern char Arg_00d13ff0_1[];
 extern char Arg_00d13ff0_7[];
@@ -19374,7 +19373,7 @@ void FUN_00d13ff0()
     Obj_00d13ff0.FUN_009b08a0(Arg_00d13ff0_0, Arg_00d13ff0_1, 0, 0, 0, 0, 0, Arg_00d13ff0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d14030 (community match, verified in this file)
+// @f3 0x00d14030
 extern char Arg_00d14030_0[];
 extern char Arg_00d14030_1[];
 extern char Arg_00d14030_5[];
@@ -19386,7 +19385,7 @@ void FUN_00d14030()
     Obj_00d14030.FUN_009b08a0(Arg_00d14030_0, Arg_00d14030_1, 0, 0, 0, Arg_00d14030_5, 1, Arg_00d14030_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d14060 (community match, verified in this file)
+// @f3 0x00d14060
 extern char Arg_00d14060_0[];
 extern char Arg_00d14060_1[];
 struct Shim_00d14060 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19396,7 +19395,7 @@ void FUN_00d14060()
     Obj_00d14060.FUN_009b08a0(Arg_00d14060_0, Arg_00d14060_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19a80 (community match, verified in this file)
+// @f3 0x00d19a80
 namespace f3_00d19a80 {
 struct Obj_011087cc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19412,7 +19411,7 @@ void __cdecl FUN_00d19a80() {
     f3_00d19a80::DAT_011087cc.FUN_009b08a0(&f3_00d19a80::DAT_00e45e90, &f3_00d19a80::DAT_011060cc, 0, 0, 0, &f3_00d19a80::DAT_00e4e600, 1, &f3_00d19a80::DAT_00fadce8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14090 (community match, verified in this file)
+// @f3 0x00d14090
 extern char Arg_00d14090_0[];
 extern char Arg_00d14090_1[];
 struct Shim_00d14090 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19422,7 +19421,7 @@ void FUN_00d14090()
     Obj_00d14090.FUN_009b08a0(Arg_00d14090_0, Arg_00d14090_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d140c0 (community match, verified in this file)
+// @f3 0x00d140c0
 extern char Arg_00d140c0_0[];
 extern char Arg_00d140c0_1[];
 struct Shim_00d140c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19432,7 +19431,7 @@ void FUN_00d140c0()
     Obj_00d140c0.FUN_009b08a0(Arg_00d140c0_0, Arg_00d140c0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d140f0 (community match, verified in this file)
+// @f3 0x00d140f0
 extern char Arg_00d140f0_0[];
 extern char Arg_00d140f0_1[];
 struct Shim_00d140f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19442,7 +19441,7 @@ void FUN_00d140f0()
     Obj_00d140f0.FUN_009b08a0(Arg_00d140f0_0, Arg_00d140f0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d14150 (community match, verified in this file)
+// @f3 0x00d14150
 extern char Arg_00d14150_0[];
 extern char Arg_00d14150_1[];
 struct Shim_00d14150 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19452,7 +19451,7 @@ void FUN_00d14150()
     Obj_00d14150.FUN_009b08a0(Arg_00d14150_0, Arg_00d14150_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d14180 (community match, verified in this file)
+// @f3 0x00d14180
 extern char Arg_00d14180_0[];
 extern char Arg_00d14180_1[];
 struct Shim_00d14180 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19462,7 +19461,7 @@ void FUN_00d14180()
     Obj_00d14180.FUN_009b08a0(Arg_00d14180_0, Arg_00d14180_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d141e0 (community match, verified in this file)
+// @f3 0x00d141e0
 extern char Arg_00d141e0_0[];
 extern char Arg_00d141e0_1[];
 struct Shim_00d141e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19472,7 +19471,7 @@ void FUN_00d141e0()
     Obj_00d141e0.FUN_009b08a0(Arg_00d141e0_0, Arg_00d141e0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d141b0 (community match, verified in this file)
+// @f3 0x00d141b0
 extern char Arg_00d141b0_0[];
 extern char Arg_00d141b0_1[];
 struct Shim_00d141b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19482,7 +19481,7 @@ void FUN_00d141b0()
     Obj_00d141b0.FUN_009b08a0(Arg_00d141b0_0, Arg_00d141b0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d14210 (community match, verified in this file)
+// @f3 0x00d14210
 extern char Arg_00d14210_0[];
 extern char Arg_00d14210_1[];
 extern char Arg_00d14210_7[];
@@ -19493,7 +19492,7 @@ void FUN_00d14210()
     Obj_00d14210.FUN_009b08a0(Arg_00d14210_0, Arg_00d14210_1, 0, 0, 0, 0, 0, Arg_00d14210_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d14240 (community match, verified in this file)
+// @f3 0x00d14240
 extern char Arg_00d14240_0[];
 extern char Arg_00d14240_1[];
 extern char Arg_00d14240_7[];
@@ -19504,7 +19503,7 @@ void FUN_00d14240()
     Obj_00d14240.FUN_009b08a0(Arg_00d14240_0, Arg_00d14240_1, 0, 0, 0, 0, 0, Arg_00d14240_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14270 (community match, verified in this file)
+// @f3 0x00d14270
 extern char Arg_00d14270_0[];
 extern char Arg_00d14270_1[];
 extern char Arg_00d14270_7[];
@@ -19515,7 +19514,7 @@ void FUN_00d14270()
     Obj_00d14270.FUN_009b08a0(Arg_00d14270_0, Arg_00d14270_1, 0, 0, 0, 0, 0, Arg_00d14270_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d142a0 (community match, verified in this file)
+// @f3 0x00d142a0
 extern char Arg_00d142a0_0[];
 extern char Arg_00d142a0_1[];
 extern char Arg_00d142a0_7[];
@@ -19526,7 +19525,7 @@ void FUN_00d142a0()
     Obj_00d142a0.FUN_009b08a0(Arg_00d142a0_0, Arg_00d142a0_1, 0, 0, 0, 0, 0, Arg_00d142a0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14300 (community match, verified in this file)
+// @f3 0x00d14300
 extern char Arg_00d14300_0[];
 extern char Arg_00d14300_1[];
 extern char Arg_00d14300_7[];
@@ -19537,7 +19536,7 @@ void FUN_00d14300()
     Obj_00d14300.FUN_009b08a0(Arg_00d14300_0, Arg_00d14300_1, 0, 0, 0, 0, 0, Arg_00d14300_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14330 (community match, verified in this file)
+// @f3 0x00d14330
 extern char Arg_00d14330_0[];
 extern char Arg_00d14330_1[];
 extern char Arg_00d14330_7[];
@@ -19549,7 +19548,7 @@ void FUN_00d14330()
     Obj_00d14330.FUN_009b08a0(Arg_00d14330_0, Arg_00d14330_1, 0, 0, 0, 0, 0, Arg_00d14330_7, 7, (int)Arg_00d14330_9, 0, 0);
 }
 
-// @f3 0x00d143c0 (community match, verified in this file)
+// @f3 0x00d143c0
 extern char Arg_00d143c0_0[];
 extern char Arg_00d143c0_1[];
 extern char Arg_00d143c0_5[];
@@ -19562,7 +19561,7 @@ void FUN_00d143c0()
     Obj_00d143c0.FUN_009b08a0(Arg_00d143c0_0, Arg_00d143c0_1, 0, 0, 0, Arg_00d143c0_5, 4, Arg_00d143c0_7, 0x27, (int)Arg_00d143c0_9, 0, 0);
 }
 
-// @f3 0x00d14400 (community match, verified in this file)
+// @f3 0x00d14400
 extern char Arg_00d14400_0[];
 extern char Arg_00d14400_1[];
 extern char Arg_00d14400_5[];
@@ -19574,7 +19573,7 @@ void FUN_00d14400()
     Obj_00d14400.FUN_009b08a0(Arg_00d14400_0, Arg_00d14400_1, 0, 0, 0, Arg_00d14400_5, 1, Arg_00d14400_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d18930 (community match, verified in this file)
+// @f3 0x00d18930
 namespace f3_00d18930 {
 struct Obj_011076ec {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19589,7 +19588,7 @@ void __cdecl FUN_00d18930() {
     f3_00d18930::DAT_011076ec.FUN_009b08a0(&f3_00d18930::DAT_00e45478, &f3_00d18930::DAT_0110729c, 0, 0, 0, 0, 0, &f3_00d18930::DAT_00fa7938, 2, 0, 0, 0);
 }
 
-// @f3 0x00d14430 (community match, verified in this file)
+// @f3 0x00d14430
 extern char Arg_00d14430_0[];
 extern char Arg_00d14430_1[];
 extern char Arg_00d14430_7[];
@@ -19600,7 +19599,7 @@ void FUN_00d14430()
     Obj_00d14430.FUN_009b08a0(Arg_00d14430_0, Arg_00d14430_1, 0, 0, 0, 0, 0, Arg_00d14430_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d144b0 (community match, verified in this file)
+// @f3 0x00d144b0
 extern char Arg_00d144b0_0[];
 extern char Arg_00d144b0_7[];
 struct Shim_00d144b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19610,7 +19609,7 @@ void FUN_00d144b0()
     Obj_00d144b0.FUN_009b08a0(Arg_00d144b0_0, 0, 0, 0, 0, 0, 0, Arg_00d144b0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d14540 (community match, verified in this file)
+// @f3 0x00d14540
 extern char Arg_00d14540_0[];
 extern char Arg_00d14540_1[];
 extern char Arg_00d14540_7[];
@@ -19621,7 +19620,7 @@ void FUN_00d14540()
     Obj_00d14540.FUN_009b08a0(Arg_00d14540_0, Arg_00d14540_1, 0, 0, 0, 0, 0, Arg_00d14540_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d14510 (community match, verified in this file)
+// @f3 0x00d14510
 extern char Arg_00d14510_0[];
 extern char Arg_00d14510_7[];
 struct Shim_00d14510 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19631,7 +19630,7 @@ void FUN_00d14510()
     Obj_00d14510.FUN_009b08a0(Arg_00d14510_0, 0, 0, 0, 0, 0, 0, Arg_00d14510_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14570 (community match, verified in this file)
+// @f3 0x00d14570
 extern char Arg_00d14570_0[];
 extern char Arg_00d14570_7[];
 struct Shim_00d14570 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19641,7 +19640,7 @@ void FUN_00d14570()
     Obj_00d14570.FUN_009b08a0(Arg_00d14570_0, 0, 0, 0, 0, 0, 0, Arg_00d14570_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d145a0 (community match, verified in this file)
+// @f3 0x00d145a0
 extern char Arg_00d145a0_0[];
 extern char Arg_00d145a0_7[];
 struct Shim_00d145a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19651,7 +19650,7 @@ void FUN_00d145a0()
     Obj_00d145a0.FUN_009b08a0(Arg_00d145a0_0, 0, 0, 0, 0, 0, 0, Arg_00d145a0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d145d0 (community match, verified in this file)
+// @f3 0x00d145d0
 extern char Arg_00d145d0_0[];
 extern char Arg_00d145d0_1[];
 extern char Arg_00d145d0_7[];
@@ -19662,7 +19661,7 @@ void FUN_00d145d0()
     Obj_00d145d0.FUN_009b08a0(Arg_00d145d0_0, Arg_00d145d0_1, 0, 0, 0, 0, 0, Arg_00d145d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1c1c0 (community match, verified in this file)
+// @f3 0x00d1c1c0
 namespace f3_00d1c1c0 {
 struct Obj_0110ad94 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19677,7 +19676,7 @@ void __cdecl FUN_00d1c1c0() {
     f3_00d1c1c0::DAT_0110ad94.FUN_009b08a0(&f3_00d1c1c0::DAT_00e43ce4, &f3_00d1c1c0::DAT_0110ac74, 0, 0, 0, 0, 0, &f3_00d1c1c0::DAT_00fb0698, 3, 0, 0, 0);
 }
 
-// @f3 0x00d14600 (community match, verified in this file)
+// @f3 0x00d14600
 extern char Arg_00d14600_0[];
 extern char Arg_00d14600_1[];
 extern char Arg_00d14600_7[];
@@ -19688,7 +19687,7 @@ void FUN_00d14600()
     Obj_00d14600.FUN_009b08a0(Arg_00d14600_0, Arg_00d14600_1, 0, 0, 0, 0, 0, Arg_00d14600_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d14630 (community match, verified in this file)
+// @f3 0x00d14630
 extern char Arg_00d14630_0[];
 extern char Arg_00d14630_1[];
 extern char Arg_00d14630_7[];
@@ -19699,7 +19698,7 @@ void FUN_00d14630()
     Obj_00d14630.FUN_009b08a0(Arg_00d14630_0, Arg_00d14630_1, 0, 0, 0, 0, 0, Arg_00d14630_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d14660 (community match, verified in this file)
+// @f3 0x00d14660
 extern char Arg_00d14660_0[];
 extern char Arg_00d14660_1[];
 extern char Arg_00d14660_7[];
@@ -19710,7 +19709,7 @@ void FUN_00d14660()
     Obj_00d14660.FUN_009b08a0(Arg_00d14660_0, Arg_00d14660_1, 0, 0, 0, 0, 0, Arg_00d14660_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d18000 (community match, verified in this file)
+// @f3 0x00d18000
 namespace uc221 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01106e7c;
@@ -19720,7 +19719,7 @@ extern const char DAT_00fa6fa0;
 void FUN_00d18000() { DAT_01106e7c.FUN_009b08a0(&DAT_00e44f74,&DAT_011060cc,0,0,0,0,0,&DAT_00fa6fa0,2,0,0,0); }
 }
 
-// @f3 0x00d14690 (community match, verified in this file)
+// @f3 0x00d14690
 extern char Arg_00d14690_0[];
 extern char Arg_00d14690_1[];
 extern char Arg_00d14690_7[];
@@ -19731,7 +19730,7 @@ void FUN_00d14690()
     Obj_00d14690.FUN_009b08a0(Arg_00d14690_0, Arg_00d14690_1, 0, 0, 0, 0, 0, Arg_00d14690_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d146c0 (community match, verified in this file)
+// @f3 0x00d146c0
 extern char Arg_00d146c0_0[];
 extern char Arg_00d146c0_1[];
 extern char Arg_00d146c0_7[];
@@ -19742,7 +19741,7 @@ void FUN_00d146c0()
     Obj_00d146c0.FUN_009b08a0(Arg_00d146c0_0, Arg_00d146c0_1, 0, 0, 0, 0, 0, Arg_00d146c0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d146f0 (community match, verified in this file)
+// @f3 0x00d146f0
 extern char Arg_00d146f0_0[];
 extern char Arg_00d146f0_1[];
 extern char Arg_00d146f0_7[];
@@ -19753,7 +19752,7 @@ void FUN_00d146f0()
     Obj_00d146f0.FUN_009b08a0(Arg_00d146f0_0, Arg_00d146f0_1, 0, 0, 0, 0, 0, Arg_00d146f0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d14720 (community match, verified in this file)
+// @f3 0x00d14720
 extern char Arg_00d14720_0[];
 extern char Arg_00d14720_7[];
 extern char Arg_00d14720_9[];
@@ -19764,7 +19763,7 @@ void FUN_00d14720()
     Obj_00d14720.FUN_009b08a0(Arg_00d14720_0, 0, 0, 0, 0, 0, 0, Arg_00d14720_7, 0x13, (int)Arg_00d14720_9, 0, 0);
 }
 
-// @f3 0x00d14750 (community match, verified in this file)
+// @f3 0x00d14750
 extern char Arg_00d14750_0[];
 extern char Arg_00d14750_1[];
 extern char Arg_00d14750_7[];
@@ -19775,7 +19774,7 @@ void FUN_00d14750()
     Obj_00d14750.FUN_009b08a0(Arg_00d14750_0, Arg_00d14750_1, 0, 0, 1, 0, 0, Arg_00d14750_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14780 (community match, verified in this file)
+// @f3 0x00d14780
 extern char Arg_00d14780_0[];
 extern char Arg_00d14780_7[];
 struct Shim_00d14780 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19785,7 +19784,7 @@ void FUN_00d14780()
     Obj_00d14780.FUN_009b08a0(Arg_00d14780_0, 0, 0, 0, 0, 0, 0, Arg_00d14780_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d147e0 (community match, verified in this file)
+// @f3 0x00d147e0
 extern char Arg_00d147e0_0[];
 extern char Arg_00d147e0_7[];
 struct Shim_00d147e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19795,7 +19794,7 @@ void FUN_00d147e0()
     Obj_00d147e0.FUN_009b08a0(Arg_00d147e0_0, 0, 0, 0, 0, 0, 0, Arg_00d147e0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d147b0 (community match, verified in this file)
+// @f3 0x00d147b0
 extern char Arg_00d147b0_0[];
 extern char Arg_00d147b0_1[];
 extern char Arg_00d147b0_7[];
@@ -19806,7 +19805,7 @@ void FUN_00d147b0()
     Obj_00d147b0.FUN_009b08a0(Arg_00d147b0_0, Arg_00d147b0_1, 0, 0, 1, 0, 0, Arg_00d147b0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d18030 (community match, verified in this file)
+// @f3 0x00d18030
 namespace uc222 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01106eac;
@@ -19814,7 +19813,7 @@ extern const char DAT_00e44f80;
 void FUN_00d18030() { DAT_01106eac.FUN_009b08a0(&DAT_00e44f80,0,0,0,1,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d14810 (community match, verified in this file)
+// @f3 0x00d14810
 extern char Arg_00d14810_0[];
 extern char Arg_00d14810_7[];
 struct Shim_00d14810 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19824,7 +19823,7 @@ void FUN_00d14810()
     Obj_00d14810.FUN_009b08a0(Arg_00d14810_0, 0, 0, 0, 0, 0, 0, Arg_00d14810_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d14840 (community match, verified in this file)
+// @f3 0x00d14840
 extern char Arg_00d14840_0[];
 extern char Arg_00d14840_1[];
 extern char Arg_00d14840_7[];
@@ -19835,7 +19834,7 @@ void FUN_00d14840()
     Obj_00d14840.FUN_009b08a0(Arg_00d14840_0, Arg_00d14840_1, 0, 0, 0, 0, 0, Arg_00d14840_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d148a0 (community match, verified in this file)
+// @f3 0x00d148a0
 extern char Arg_00d148a0_0[];
 extern char Arg_00d148a0_1[];
 extern char Arg_00d148a0_7[];
@@ -19846,7 +19845,7 @@ void FUN_00d148a0()
     Obj_00d148a0.FUN_009b08a0(Arg_00d148a0_0, Arg_00d148a0_1, 0, 0, 0, 0, 0, Arg_00d148a0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18260 (community match, verified in this file)
+// @f3 0x00d18260
 namespace f3_00d18260 {
 struct Obj_0110708c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19861,7 +19860,7 @@ void __cdecl FUN_00d18260() {
     f3_00d18260::DAT_0110708c.FUN_009b08a0(&f3_00d18260::DAT_00e45128, &f3_00d18260::DAT_01106f0c, 0, 0, 0, 0, 0, &f3_00d18260::DAT_00fa7130, 4, 0, 0, 0);
 }
 
-// @f3 0x00d148d0 (community match, verified in this file)
+// @f3 0x00d148d0
 extern char Arg_00d148d0_0[];
 extern char Arg_00d148d0_1[];
 extern char Arg_00d148d0_7[];
@@ -19872,7 +19871,7 @@ void FUN_00d148d0()
     Obj_00d148d0.FUN_009b08a0(Arg_00d148d0_0, Arg_00d148d0_1, 0, 0, 0, 0, 0, Arg_00d148d0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14900 (community match, verified in this file)
+// @f3 0x00d14900
 extern char Arg_00d14900_0[];
 extern char Arg_00d14900_7[];
 struct Shim_00d14900 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19882,7 +19881,7 @@ void FUN_00d14900()
     Obj_00d14900.FUN_009b08a0(Arg_00d14900_0, 0, 0, 0, 0, 0, 0, Arg_00d14900_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18060 (community match, verified in this file)
+// @f3 0x00d18060
 namespace uc223 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01106edc;
@@ -19892,7 +19891,7 @@ extern const char DAT_00fa6fd0;
 void FUN_00d18060() { DAT_01106edc.FUN_009b08a0(&DAT_00e44f94,&DAT_01106eac,0,0,0,0,0,&DAT_00fa6fd0,1,0,0,0); }
 }
 
-// @f3 0x00d14970 (community match, verified in this file)
+// @f3 0x00d14970
 extern char Arg_00d14970_0[];
 extern char Arg_00d14970_1[];
 extern char Arg_00d14970_5[];
@@ -19904,7 +19903,7 @@ void FUN_00d14970()
     Obj_00d14970.FUN_009b08a0(Arg_00d14970_0, Arg_00d14970_1, 0, 0, 0, Arg_00d14970_5, 1, Arg_00d14970_7, 0xe, 0, 0, 0);
 }
 
-// @f3 0x00d149d0 (community match, verified in this file)
+// @f3 0x00d149d0
 extern char Arg_00d149d0_0[];
 extern char Arg_00d149d0_7[];
 struct Shim_00d149d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19914,7 +19913,7 @@ void FUN_00d149d0()
     Obj_00d149d0.FUN_009b08a0(Arg_00d149d0_0, 0, 0, 0, 0, 0, 0, Arg_00d149d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d14a00 (community match, verified in this file)
+// @f3 0x00d14a00
 extern char Arg_00d14a00_0[];
 extern char Arg_00d14a00_7[];
 struct Shim_00d14a00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19924,7 +19923,7 @@ void FUN_00d14a00()
     Obj_00d14a00.FUN_009b08a0(Arg_00d14a00_0, 0, 0, 0, 0, 0, 0, Arg_00d14a00_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d14a30 (community match, verified in this file)
+// @f3 0x00d14a30
 extern char Arg_00d14a30_0[];
 extern char Arg_00d14a30_1[];
 extern char Arg_00d14a30_7[];
@@ -19935,7 +19934,7 @@ void FUN_00d14a30()
     Obj_00d14a30.FUN_009b08a0(Arg_00d14a30_0, Arg_00d14a30_1, 0, 0, 0, 0, 0, Arg_00d14a30_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d14a60 (community match, verified in this file)
+// @f3 0x00d14a60
 extern char Arg_00d14a60_0[];
 extern char Arg_00d14a60_1[];
 extern char Arg_00d14a60_7[];
@@ -19946,7 +19945,7 @@ void FUN_00d14a60()
     Obj_00d14a60.FUN_009b08a0(Arg_00d14a60_0, Arg_00d14a60_1, 0, 0, 0, 0, 0, Arg_00d14a60_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d18090 (community match, verified in this file)
+// @f3 0x00d18090
 namespace uc224 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01106f0c;
@@ -19956,7 +19955,7 @@ extern const char DAT_00fa6fe8;
 void FUN_00d18090() { DAT_01106f0c.FUN_009b08a0(&DAT_00e44fac,&DAT_01106e7c,0,0,1,0,0,&DAT_00fa6fe8,1,0,0,0); }
 }
 
-// @f3 0x00d14a90 (community match, verified in this file)
+// @f3 0x00d14a90
 extern char Arg_00d14a90_0[];
 extern char Arg_00d14a90_1[];
 extern char Arg_00d14a90_7[];
@@ -19967,7 +19966,7 @@ void FUN_00d14a90()
     Obj_00d14a90.FUN_009b08a0(Arg_00d14a90_0, Arg_00d14a90_1, 0, 0, 0, 0, 0, Arg_00d14a90_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14ac0 (community match, verified in this file)
+// @f3 0x00d14ac0
 extern char Arg_00d14ac0_0[];
 extern char Arg_00d14ac0_7[];
 struct Shim_00d14ac0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19977,7 +19976,7 @@ void FUN_00d14ac0()
     Obj_00d14ac0.FUN_009b08a0(Arg_00d14ac0_0, 0, 0, 0, 0, 0, 0, Arg_00d14ac0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d14af0 (community match, verified in this file)
+// @f3 0x00d14af0
 extern char Arg_00d14af0_0[];
 extern char Arg_00d14af0_1[];
 extern char Arg_00d14af0_7[];
@@ -19988,7 +19987,7 @@ void FUN_00d14af0()
     Obj_00d14af0.FUN_009b08a0(Arg_00d14af0_0, Arg_00d14af0_1, 0, 0, 0, 0, 0, Arg_00d14af0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14be0 (community match, verified in this file)
+// @f3 0x00d14be0
 extern char Arg_00d14be0_0[];
 extern char Arg_00d14be0_1[];
 struct Shim_00d14be0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19998,7 +19997,7 @@ void FUN_00d14be0()
     Obj_00d14be0.FUN_009b08a0(Arg_00d14be0_0, Arg_00d14be0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d14c40 (community match, verified in this file)
+// @f3 0x00d14c40
 extern char Arg_00d14c40_0[];
 extern char Arg_00d14c40_1[];
 struct Shim_00d14c40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20008,7 +20007,7 @@ void FUN_00d14c40()
     Obj_00d14c40.FUN_009b08a0(Arg_00d14c40_0, Arg_00d14c40_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d180c0 (community match, verified in this file)
+// @f3 0x00d180c0
 namespace uc225 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01106f3c;
@@ -20018,7 +20017,7 @@ extern const char DAT_00fa7000;
 void FUN_00d180c0() { DAT_01106f3c.FUN_009b08a0(&DAT_00e45354,&DAT_01106f0c,0,0,0,0,0,&DAT_00fa7000,3,0,0,0); }
 }
 
-// @f3 0x00d14c70 (community match, verified in this file)
+// @f3 0x00d14c70
 extern char Arg_00d14c70_0[];
 extern char Arg_00d14c70_7[];
 struct Shim_00d14c70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20028,7 +20027,7 @@ void FUN_00d14c70()
     Obj_00d14c70.FUN_009b08a0(Arg_00d14c70_0, 0, 0, 0, 0, 0, 0, Arg_00d14c70_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d14ca0 (community match, verified in this file)
+// @f3 0x00d14ca0
 extern char Arg_00d14ca0_0[];
 extern char Arg_00d14ca0_1[];
 extern char Arg_00d14ca0_7[];
@@ -20039,7 +20038,7 @@ void FUN_00d14ca0()
     Obj_00d14ca0.FUN_009b08a0(Arg_00d14ca0_0, Arg_00d14ca0_1, 0, 0, 0, 0, 0, Arg_00d14ca0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d14cd0 (community match, verified in this file)
+// @f3 0x00d14cd0
 extern char Arg_00d14cd0_0[];
 extern char Arg_00d14cd0_1[];
 struct Shim_00d14cd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20049,7 +20048,7 @@ void FUN_00d14cd0()
     Obj_00d14cd0.FUN_009b08a0(Arg_00d14cd0_0, Arg_00d14cd0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d14d00 (community match, verified in this file)
+// @f3 0x00d14d00
 extern char Arg_00d14d00_0[];
 extern char Arg_00d14d00_1[];
 struct Shim_00d14d00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20059,7 +20058,7 @@ void FUN_00d14d00()
     Obj_00d14d00.FUN_009b08a0(Arg_00d14d00_0, Arg_00d14d00_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d18110 (community match, verified in this file)
+// @f3 0x00d18110
 namespace uc226 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01106f6c;
@@ -20068,7 +20067,7 @@ extern const char DAT_00fad3d0;
 void FUN_00d18110() { DAT_01106f6c.FUN_009b08a0(&DAT_00e4503c,0,0,0,0,0,0,&DAT_00fad3d0,7,0,0,0); }
 }
 
-// @f3 0x00d14d30 (community match, verified in this file)
+// @f3 0x00d14d30
 extern char Arg_00d14d30_0[];
 extern char Arg_00d14d30_1[];
 extern char Arg_00d14d30_7[];
@@ -20079,7 +20078,7 @@ void FUN_00d14d30()
     Obj_00d14d30.FUN_009b08a0(Arg_00d14d30_0, Arg_00d14d30_1, 0, 0, 0, 0, 0, Arg_00d14d30_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d14d60 (community match, verified in this file)
+// @f3 0x00d14d60
 extern char Arg_00d14d60_0[];
 extern char Arg_00d14d60_1[];
 extern char Arg_00d14d60_7[];
@@ -20090,7 +20089,7 @@ void FUN_00d14d60()
     Obj_00d14d60.FUN_009b08a0(Arg_00d14d60_0, Arg_00d14d60_1, 0, 0, 0, 0, 0, Arg_00d14d60_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d14d90 (community match, verified in this file)
+// @f3 0x00d14d90
 extern char Arg_00d14d90_0[];
 extern char Arg_00d14d90_1[];
 struct Shim_00d14d90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20100,7 +20099,7 @@ void FUN_00d14d90()
     Obj_00d14d90.FUN_009b08a0(Arg_00d14d90_0, Arg_00d14d90_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d14dc0 (community match, verified in this file)
+// @f3 0x00d14dc0
 extern char Arg_00d14dc0_0[];
 extern char Arg_00d14dc0_1[];
 extern char Arg_00d14dc0_7[];
@@ -20111,7 +20110,7 @@ void FUN_00d14dc0()
     Obj_00d14dc0.FUN_009b08a0(Arg_00d14dc0_0, Arg_00d14dc0_1, 0, 0, 0, 0, 0, Arg_00d14dc0_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d14df0 (community match, verified in this file)
+// @f3 0x00d14df0
 extern char Arg_00d14df0_0[];
 extern char Arg_00d14df0_7[];
 struct Shim_00d14df0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20121,7 +20120,7 @@ void FUN_00d14df0()
     Obj_00d14df0.FUN_009b08a0(Arg_00d14df0_0, 0, 0, 0, 0, 0, 0, Arg_00d14df0_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d18180 (community match, verified in this file)
+// @f3 0x00d18180
 namespace uc227 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01106fcc;
@@ -20131,7 +20130,7 @@ extern const char DAT_00fa7058;
 void FUN_00d18180() { DAT_01106fcc.FUN_009b08a0(&DAT_00e450a8,&DAT_01106f6c,0,0,0,0,0,&DAT_00fa7058,5,0,0,0); }
 }
 
-// @f3 0x00d14e80 (community match, verified in this file)
+// @f3 0x00d14e80
 extern char Arg_00d14e80_0[];
 extern char Arg_00d14e80_7[];
 struct Shim_00d14e80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20141,7 +20140,7 @@ void FUN_00d14e80()
     Obj_00d14e80.FUN_009b08a0(Arg_00d14e80_0, 0, 0, 0, 0, 0, 0, Arg_00d14e80_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14e20 (community match, verified in this file)
+// @f3 0x00d14e20
 extern char Arg_00d14e20_0[];
 extern char Arg_00d14e20_7[];
 struct Shim_00d14e20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20151,7 +20150,7 @@ void FUN_00d14e20()
     Obj_00d14e20.FUN_009b08a0(Arg_00d14e20_0, 0, 0, 0, 0, 0, 0, Arg_00d14e20_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d14ee0 (community match, verified in this file)
+// @f3 0x00d14ee0
 extern char Arg_00d14ee0_0[];
 extern char Arg_00d14ee0_1[];
 extern char Arg_00d14ee0_7[];
@@ -20162,7 +20161,7 @@ void FUN_00d14ee0()
     Obj_00d14ee0.FUN_009b08a0(Arg_00d14ee0_0, Arg_00d14ee0_1, 0, 0, 0, 0, 0, Arg_00d14ee0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d14eb0 (community match, verified in this file)
+// @f3 0x00d14eb0
 extern char Arg_00d14eb0_0[];
 extern char Arg_00d14eb0_1[];
 struct Shim_00d14eb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20172,7 +20171,7 @@ void FUN_00d14eb0()
     Obj_00d14eb0.FUN_009b08a0(Arg_00d14eb0_0, Arg_00d14eb0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d181c0 (community match, verified in this file)
+// @f3 0x00d181c0
 namespace uc228 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_01106ffc;
@@ -20184,7 +20183,7 @@ extern const char DAT_00e4de28;
 void FUN_00d181c0() { DAT_01106ffc.FUN_009b08a0(&DAT_00e450f8,&DAT_01106f0c,0,0,0,&DAT_00e4ddc0,3,&DAT_00fad568,11,&DAT_00e4de28,0,0); }
 }
 
-// @f3 0x00d14f40 (community match, verified in this file)
+// @f3 0x00d14f40
 extern char Arg_00d14f40_0[];
 extern char Arg_00d14f40_1[];
 extern char Arg_00d14f40_7[];
@@ -20195,7 +20194,7 @@ void FUN_00d14f40()
     Obj_00d14f40.FUN_009b08a0(Arg_00d14f40_0, Arg_00d14f40_1, 0, 0, 0, 0, 0, Arg_00d14f40_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14f70 (community match, verified in this file)
+// @f3 0x00d14f70
 extern char Arg_00d14f70_0[];
 extern char Arg_00d14f70_7[];
 struct Shim_00d14f70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20205,7 +20204,7 @@ void FUN_00d14f70()
     Obj_00d14f70.FUN_009b08a0(Arg_00d14f70_0, 0, 0, 0, 0, 0, 0, Arg_00d14f70_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d14fa0 (community match, verified in this file)
+// @f3 0x00d14fa0
 extern char Arg_00d14fa0_0[];
 extern char Arg_00d14fa0_1[];
 extern char Arg_00d14fa0_7[];
@@ -20216,7 +20215,7 @@ void FUN_00d14fa0()
     Obj_00d14fa0.FUN_009b08a0(Arg_00d14fa0_0, Arg_00d14fa0_1, 0, 0, 0, 0, 0, Arg_00d14fa0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d14fd0 (community match, verified in this file)
+// @f3 0x00d14fd0
 extern char Arg_00d14fd0_0[];
 extern char Arg_00d14fd0_1[];
 struct Shim_00d14fd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20226,7 +20225,7 @@ void FUN_00d14fd0()
     Obj_00d14fd0.FUN_009b08a0(Arg_00d14fd0_0, Arg_00d14fd0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d15000 (community match, verified in this file)
+// @f3 0x00d15000
 extern char Arg_00d15000_0[];
 extern char Arg_00d15000_1[];
 extern char Arg_00d15000_7[];
@@ -20237,7 +20236,7 @@ void FUN_00d15000()
     Obj_00d15000.FUN_009b08a0(Arg_00d15000_0, Arg_00d15000_1, 0, 0, 0, 0, 0, Arg_00d15000_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d18200 (community match, verified in this file)
+// @f3 0x00d18200
 namespace uc229 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_0110702c;
@@ -20246,7 +20245,7 @@ extern const char DAT_0110711c;
 void FUN_00d18200() { DAT_0110702c.FUN_009b08a0(&DAT_00e4536c,&DAT_0110711c,0,0,0,0,0,0,0,0,0,0); }
 }
 
-// @f3 0x00d15030 (community match, verified in this file)
+// @f3 0x00d15030
 extern char Arg_00d15030_0[];
 extern char Arg_00d15030_7[];
 struct Shim_00d15030 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20256,7 +20255,7 @@ void FUN_00d15030()
     Obj_00d15030.FUN_009b08a0(Arg_00d15030_0, 0, 0, 0, 0, 0, 0, Arg_00d15030_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d15060 (community match, verified in this file)
+// @f3 0x00d15060
 extern char Arg_00d15060_0[];
 extern char Arg_00d15060_1[];
 extern char Arg_00d15060_7[];
@@ -20267,7 +20266,7 @@ void FUN_00d15060()
     Obj_00d15060.FUN_009b08a0(Arg_00d15060_0, Arg_00d15060_1, 0, 0, 0, 0, 0, Arg_00d15060_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d15090 (community match, verified in this file)
+// @f3 0x00d15090
 extern char Arg_00d15090_0[];
 extern char Arg_00d15090_1[];
 extern char Arg_00d15090_7[];
@@ -20278,7 +20277,7 @@ void FUN_00d15090()
     Obj_00d15090.FUN_009b08a0(Arg_00d15090_0, Arg_00d15090_1, 0, 0, 0, 0, 0, Arg_00d15090_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d150c0 (community match, verified in this file)
+// @f3 0x00d150c0
 extern char Arg_00d150c0_0[];
 extern char Arg_00d150c0_1[];
 struct Shim_00d150c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20288,7 +20287,7 @@ void FUN_00d150c0()
     Obj_00d150c0.FUN_009b08a0(Arg_00d150c0_0, Arg_00d150c0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d18230 (community match, verified in this file)
+// @f3 0x00d18230
 namespace uc230 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_0110705c;
@@ -20297,7 +20296,7 @@ extern const char DAT_00fa70d0;
 void FUN_00d18230() { DAT_0110705c.FUN_009b08a0(&DAT_00e45110,0,0,0,0,0,0,&DAT_00fa70d0,4,0,0,0); }
 }
 
-// @f3 0x00d150f0 (community match, verified in this file)
+// @f3 0x00d150f0
 extern char Arg_00d150f0_0[];
 extern char Arg_00d150f0_1[];
 extern char Arg_00d150f0_7[];
@@ -20308,7 +20307,7 @@ void FUN_00d150f0()
     Obj_00d150f0.FUN_009b08a0(Arg_00d150f0_0, Arg_00d150f0_1, 0, 0, 0, 0, 0, Arg_00d150f0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d15150 (community match, verified in this file)
+// @f3 0x00d15150
 extern char Arg_00d15150_0[];
 extern char Arg_00d15150_1[];
 extern char Arg_00d15150_7[];
@@ -20319,7 +20318,7 @@ void FUN_00d15150()
     Obj_00d15150.FUN_009b08a0(Arg_00d15150_0, Arg_00d15150_1, 0, 0, 1, 0, 0, Arg_00d15150_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d15120 (community match, verified in this file)
+// @f3 0x00d15120
 extern char Arg_00d15120_0[];
 extern char Arg_00d15120_1[];
 extern char Arg_00d15120_7[];
@@ -20330,7 +20329,7 @@ void FUN_00d15120()
     Obj_00d15120.FUN_009b08a0(Arg_00d15120_0, Arg_00d15120_1, 0, 0, 0, 0, 0, Arg_00d15120_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d15180 (community match, verified in this file)
+// @f3 0x00d15180
 extern char Arg_00d15180_0[];
 extern char Arg_00d15180_1[];
 extern char Arg_00d15180_7[];
@@ -20341,7 +20340,7 @@ void FUN_00d15180()
     Obj_00d15180.FUN_009b08a0(Arg_00d15180_0, Arg_00d15180_1, 0, 0, 0, 0, 0, Arg_00d15180_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d151e0 (community match, verified in this file)
+// @f3 0x00d151e0
 extern char Arg_00d151e0_0[];
 extern char Arg_00d151e0_7[];
 struct Shim_00d151e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20351,7 +20350,7 @@ void FUN_00d151e0()
     Obj_00d151e0.FUN_009b08a0(Arg_00d151e0_0, 0, 0, 0, 0, 0, 0, Arg_00d151e0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d15250 (community match, verified in this file)
+// @f3 0x00d15250
 extern char Arg_00d15250_0[];
 extern char Arg_00d15250_7[];
 struct Shim_00d15250 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20361,7 +20360,7 @@ void FUN_00d15250()
     Obj_00d15250.FUN_009b08a0(Arg_00d15250_0, 0, 0, 0, 0, 0, 0, Arg_00d15250_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18290 (community match, verified in this file)
+// @f3 0x00d18290
 namespace uc231 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011070bc;
@@ -20370,7 +20369,7 @@ extern const char DAT_00fa7190;
 void FUN_00d18290() { DAT_011070bc.FUN_009b08a0(&DAT_00e45138,0,0,0,0,0,0,&DAT_00fa7190,1,0,0,0); }
 }
 
-// @f3 0x00d1a930 (community match, verified in this file)
+// @f3 0x00d1a930
 namespace f3_00d1a930 {
 struct Obj_011095dc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -20386,7 +20385,7 @@ void __cdecl FUN_00d1a930() {
     f3_00d1a930::DAT_011095dc.FUN_009b08a0(&f3_00d1a930::DAT_00e4694c, &f3_00d1a930::DAT_011060cc, 0, 0, 0, 0, 0, &f3_00d1a930::DAT_00faa748, 19, &f3_00d1a930::DAT_00e4ec68, 0, 0);
 }
 
-// @f3 0x00d152f0 (community match, verified in this file)
+// @f3 0x00d152f0
 extern char Arg_00d152f0_0[];
 extern char Arg_00d152f0_7[];
 struct Shim_00d152f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20396,7 +20395,7 @@ void FUN_00d152f0()
     Obj_00d152f0.FUN_009b08a0(Arg_00d152f0_0, 0, 0, 0, 0, 0, 0, Arg_00d152f0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d152c0 (community match, verified in this file)
+// @f3 0x00d152c0
 extern char Arg_00d152c0_0[];
 extern char Arg_00d152c0_1[];
 extern char Arg_00d152c0_5[];
@@ -20408,7 +20407,7 @@ void FUN_00d152c0()
     Obj_00d152c0.FUN_009b08a0(Arg_00d152c0_0, Arg_00d152c0_1, 0, 0, 0, Arg_00d152c0_5, 1, Arg_00d152c0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d15280 (community match, verified in this file)
+// @f3 0x00d15280
 extern char Arg_00d15280_0[];
 extern char Arg_00d15280_7[];
 struct Shim_00d15280 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20418,7 +20417,7 @@ void FUN_00d15280()
     Obj_00d15280.FUN_009b08a0(Arg_00d15280_0, 0, 0, 0, 0, 0, 0, Arg_00d15280_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d182d0 (community match, verified in this file)
+// @f3 0x00d182d0
 namespace uc232 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_011070ec;
@@ -20428,7 +20427,7 @@ extern const char DAT_00e4dec0;
 void FUN_00d182d0() { DAT_011070ec.FUN_009b08a0(&DAT_00e45390,0,0,0,0,0,0,&DAT_00fad670,15,&DAT_00e4dec0,0,0); }
 }
 
-// @f3 0x00d15320 (community match, verified in this file)
+// @f3 0x00d15320
 extern char Arg_00d15320_0[];
 extern char Arg_00d15320_1[];
 extern char Arg_00d15320_7[];
@@ -20439,7 +20438,7 @@ void FUN_00d15320()
     Obj_00d15320.FUN_009b08a0(Arg_00d15320_0, Arg_00d15320_1, 0, 0, 0, 0, 0, Arg_00d15320_7, 0xc, 0, 0, 0);
 }
 
-// @f3 0x00d15380 (community match, verified in this file)
+// @f3 0x00d15380
 extern char Arg_00d15380_0[];
 extern char Arg_00d15380_7[];
 struct Shim_00d15380 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20449,7 +20448,7 @@ void FUN_00d15380()
     Obj_00d15380.FUN_009b08a0(Arg_00d15380_0, 0, 0, 0, 0, 0, 0, Arg_00d15380_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d153b0 (community match, verified in this file)
+// @f3 0x00d153b0
 extern char Arg_00d153b0_0[];
 extern char Arg_00d153b0_7[];
 struct Shim_00d153b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20459,7 +20458,7 @@ void FUN_00d153b0()
     Obj_00d153b0.FUN_009b08a0(Arg_00d153b0_0, 0, 0, 0, 0, 0, 0, Arg_00d153b0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d153e0 (community match, verified in this file)
+// @f3 0x00d153e0
 extern char Arg_00d153e0_0[];
 extern char Arg_00d153e0_1[];
 extern char Arg_00d153e0_7[];
@@ -20470,7 +20469,7 @@ void FUN_00d153e0()
     Obj_00d153e0.FUN_009b08a0(Arg_00d153e0_0, Arg_00d153e0_1, 0, 0, 0, 0, 0, Arg_00d153e0_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d15410 (community match, verified in this file)
+// @f3 0x00d15410
 extern char Arg_00d15410_0[];
 extern char Arg_00d15410_7[];
 struct Shim_00d15410 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20480,7 +20479,7 @@ void FUN_00d15410()
     Obj_00d15410.FUN_009b08a0(Arg_00d15410_0, 0, 0, 0, 0, 0, 0, Arg_00d15410_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d15440 (community match, verified in this file)
+// @f3 0x00d15440
 extern char Arg_00d15440_0[];
 extern char Arg_00d15440_7[];
 struct Shim_00d15440 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20490,7 +20489,7 @@ void FUN_00d15440()
     Obj_00d15440.FUN_009b08a0(Arg_00d15440_0, 0, 0, 0, 0, 0, 0, Arg_00d15440_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d18310 (community match, verified in this file)
+// @f3 0x00d18310
 namespace uc233 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_0110711c;
@@ -20502,7 +20501,7 @@ extern const char DAT_00e4df00;
 void FUN_00d18310() { DAT_0110711c.FUN_009b08a0(&DAT_00e453a4,&DAT_01106f0c,0,0,0,&DAT_00e4de98,2,&DAT_00fad7d8,7,&DAT_00e4df00,0,0); }
 }
 
-// @f3 0x00d154a0 (community match, verified in this file)
+// @f3 0x00d154a0
 extern char Arg_00d154a0_0[];
 extern char Arg_00d154a0_7[];
 struct Shim_00d154a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20512,7 +20511,7 @@ void FUN_00d154a0()
     Obj_00d154a0.FUN_009b08a0(Arg_00d154a0_0, 0, 0, 0, 0, 0, 0, Arg_00d154a0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d154d0 (community match, verified in this file)
+// @f3 0x00d154d0
 extern char Arg_00d154d0_0[];
 extern char Arg_00d154d0_7[];
 struct Shim_00d154d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20522,7 +20521,7 @@ void FUN_00d154d0()
     Obj_00d154d0.FUN_009b08a0(Arg_00d154d0_0, 0, 0, 0, 0, 0, 0, Arg_00d154d0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d15500 (community match, verified in this file)
+// @f3 0x00d15500
 extern char Arg_00d15500_0[];
 extern char Arg_00d15500_7[];
 struct Shim_00d15500 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20532,7 +20531,7 @@ void FUN_00d15500()
     Obj_00d15500.FUN_009b08a0(Arg_00d15500_0, 0, 0, 0, 0, 0, 0, Arg_00d15500_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1ffc0 (community match, verified in this file)
+// @f3 0x00d1ffc0
 namespace f3_00d1ffc0 {
 struct Obj_0110e784 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20548,7 +20547,7 @@ void __cdecl FUN_00d1ffc0() {
     f3_00d1ffc0::DAT_0110e784.FUN_009b08a0(&f3_00d1ffc0::DAT_00e464d4, &f3_00d1ffc0::DAT_0110b994, 0, 0, 0, &f3_00d1ffc0::DAT_00e51444, 1, &f3_00d1ffc0::DAT_00fb6240, 6, 0, 0, 0);
 }
 
-// @f3 0x00d15530 (community match, verified in this file)
+// @f3 0x00d15530
 extern char Arg_00d15530_0[];
 extern char Arg_00d15530_1[];
 struct Shim_00d15530 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20558,7 +20557,7 @@ void FUN_00d15530()
     Obj_00d15530.FUN_009b08a0(Arg_00d15530_0, Arg_00d15530_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d15560 (community match, verified in this file)
+// @f3 0x00d15560
 extern char Arg_00d15560_0[];
 extern char Arg_00d15560_1[];
 extern char Arg_00d15560_7[];
@@ -20569,7 +20568,7 @@ void FUN_00d15560()
     Obj_00d15560.FUN_009b08a0(Arg_00d15560_0, Arg_00d15560_1, 0, 0, 0, 0, 0, Arg_00d15560_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d18350 (community match, verified in this file)
+// @f3 0x00d18350
 namespace uc234 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_0110714c;
@@ -20578,7 +20577,7 @@ extern const char DAT_00fa71b0;
 void FUN_00d18350() { DAT_0110714c.FUN_009b08a0(&DAT_00e45148,0,0,0,0,0,0,&DAT_00fa71b0,4,0,0,0); }
 }
 
-// @f3 0x00d155c0 (community match, verified in this file)
+// @f3 0x00d155c0
 extern char Arg_00d155c0_0[];
 extern char Arg_00d155c0_7[];
 struct Shim_00d155c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20588,7 +20587,7 @@ void FUN_00d155c0()
     Obj_00d155c0.FUN_009b08a0(Arg_00d155c0_0, 0, 0, 0, 0, 0, 0, Arg_00d155c0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d15620 (community match, verified in this file)
+// @f3 0x00d15620
 extern char Arg_00d15620_0[];
 extern char Arg_00d15620_7[];
 extern char Arg_00d15620_9[];
@@ -20599,7 +20598,7 @@ void FUN_00d15620()
     Obj_00d15620.FUN_009b08a0(Arg_00d15620_0, 0, 0, 0, 0, 0, 0, Arg_00d15620_7, 0xc, (int)Arg_00d15620_9, 0, 0);
 }
 
-// @f3 0x00d15680 (community match, verified in this file)
+// @f3 0x00d15680
 extern char Arg_00d15680_0[];
 extern char Arg_00d15680_1[];
 extern char Arg_00d15680_7[];
@@ -20610,7 +20609,7 @@ void FUN_00d15680()
     Obj_00d15680.FUN_009b08a0(Arg_00d15680_0, Arg_00d15680_1, 0, 0, 0, 0, 0, Arg_00d15680_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d156c0 (community match, verified in this file)
+// @f3 0x00d156c0
 extern char Arg_00d156c0_0[];
 extern char Arg_00d156c0_1[];
 extern char Arg_00d156c0_5[];
@@ -20622,7 +20621,7 @@ void FUN_00d156c0()
     Obj_00d156c0.FUN_009b08a0(Arg_00d156c0_0, Arg_00d156c0_1, 0, 0, 0, Arg_00d156c0_5, 1, Arg_00d156c0_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d18390 (community match, verified in this file)
+// @f3 0x00d18390
 namespace uc235 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_0110717c;
@@ -20633,7 +20632,7 @@ extern const char DAT_00e4df20;
 void FUN_00d18390() { DAT_0110717c.FUN_009b08a0(&DAT_00e45164,&DAT_01106f0c,0,0,0,0,0,&DAT_00fad880,5,&DAT_00e4df20,0,0); }
 }
 
-// @f3 0x00d15700 (community match, verified in this file)
+// @f3 0x00d15700
 extern char Arg_00d15700_0[];
 extern char Arg_00d15700_1[];
 extern char Arg_00d15700_5[];
@@ -20645,7 +20644,7 @@ void FUN_00d15700()
     Obj_00d15700.FUN_009b08a0(Arg_00d15700_0, Arg_00d15700_1, 0, 0, 0, Arg_00d15700_5, 1, Arg_00d15700_7, 0xc, 0, 0, 0);
 }
 
-// @f3 0x00d15730 (community match, verified in this file)
+// @f3 0x00d15730
 extern char Arg_00d15730_0[];
 extern char Arg_00d15730_1[];
 extern char Arg_00d15730_7[];
@@ -20656,7 +20655,7 @@ void FUN_00d15730()
     Obj_00d15730.FUN_009b08a0(Arg_00d15730_0, Arg_00d15730_1, 0, 0, 0, 0, 0, Arg_00d15730_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d15790 (community match, verified in this file)
+// @f3 0x00d15790
 extern char Arg_00d15790_0[];
 extern char Arg_00d15790_7[];
 struct Shim_00d15790 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20666,7 +20665,7 @@ void FUN_00d15790()
     Obj_00d15790.FUN_009b08a0(Arg_00d15790_0, 0, 0, 0, 0, 0, 0, Arg_00d15790_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d15760 (community match, verified in this file)
+// @f3 0x00d15760
 extern char Arg_00d15760_0[];
 extern char Arg_00d15760_1[];
 extern char Arg_00d15760_7[];
@@ -20677,7 +20676,7 @@ void FUN_00d15760()
     Obj_00d15760.FUN_009b08a0(Arg_00d15760_0, Arg_00d15760_1, 0, 0, 0, 0, 0, Arg_00d15760_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d183c0 (community match, verified in this file)
+// @f3 0x00d183c0
 namespace uc236 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011071ac;
@@ -20687,7 +20686,7 @@ extern const char DAT_00fa7210;
 void FUN_00d183c0() { DAT_011071ac.FUN_009b08a0(&DAT_00e45178,&DAT_011060cc,0,0,0,0,0,&DAT_00fa7210,6,0,0,0); }
 }
 
-// @f3 0x00d15850 (community match, verified in this file)
+// @f3 0x00d15850
 extern char Arg_00d15850_0[];
 extern char Arg_00d15850_1[];
 extern char Arg_00d15850_7[];
@@ -20698,7 +20697,7 @@ void FUN_00d15850()
     Obj_00d15850.FUN_009b08a0(Arg_00d15850_0, Arg_00d15850_1, 0, 0, 0, 0, 0, Arg_00d15850_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d157c0 (community match, verified in this file)
+// @f3 0x00d157c0
 extern char Arg_00d157c0_0[];
 extern char Arg_00d157c0_7[];
 struct Shim_00d157c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20708,7 +20707,7 @@ void FUN_00d157c0()
     Obj_00d157c0.FUN_009b08a0(Arg_00d157c0_0, 0, 0, 0, 0, 0, 0, Arg_00d157c0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d15880 (community match, verified in this file)
+// @f3 0x00d15880
 extern char Arg_00d15880_0[];
 extern char Arg_00d15880_1[];
 extern char Arg_00d15880_7[];
@@ -20719,7 +20718,7 @@ void FUN_00d15880()
     Obj_00d15880.FUN_009b08a0(Arg_00d15880_0, Arg_00d15880_1, 0, 0, 0, 0, 0, Arg_00d15880_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d158b0 (community match, verified in this file)
+// @f3 0x00d158b0
 extern char Arg_00d158b0_0[];
 extern char Arg_00d158b0_1[];
 extern char Arg_00d158b0_7[];
@@ -20730,7 +20729,7 @@ void FUN_00d158b0()
     Obj_00d158b0.FUN_009b08a0(Arg_00d158b0_0, Arg_00d158b0_1, 0, 0, 0, 0, 0, Arg_00d158b0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d15910 (community match, verified in this file)
+// @f3 0x00d15910
 extern char Arg_00d15910_0[];
 extern char Arg_00d15910_5[];
 extern char Arg_00d15910_7[];
@@ -20741,7 +20740,7 @@ void FUN_00d15910()
     Obj_00d15910.FUN_009b08a0(Arg_00d15910_0, 0, 0, 0, 0, Arg_00d15910_5, 1, Arg_00d15910_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d158e0 (community match, verified in this file)
+// @f3 0x00d158e0
 extern char Arg_00d158e0_0[];
 extern char Arg_00d158e0_7[];
 struct Shim_00d158e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20751,7 +20750,7 @@ void FUN_00d158e0()
     Obj_00d158e0.FUN_009b08a0(Arg_00d158e0_0, 0, 0, 0, 0, 0, 0, Arg_00d158e0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d183f0 (community match, verified in this file)
+// @f3 0x00d183f0
 namespace uc237 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011071dc;
@@ -20761,7 +20760,7 @@ extern const char DAT_00fa72a0;
 void FUN_00d183f0() { DAT_011071dc.FUN_009b08a0(&DAT_00e451a8,&DAT_011060cc,0,0,0,0,0,&DAT_00fa72a0,4,0,0,0); }
 }
 
-// @f3 0x00d15980 (community match, verified in this file)
+// @f3 0x00d15980
 extern char Arg_00d15980_0[];
 extern char Arg_00d15980_7[];
 struct Shim_00d15980 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20771,7 +20770,7 @@ void FUN_00d15980()
     Obj_00d15980.FUN_009b08a0(Arg_00d15980_0, 0, 0, 0, 0, 0, 0, Arg_00d15980_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d15940 (community match, verified in this file)
+// @f3 0x00d15940
 extern char Arg_00d15940_0[];
 extern char Arg_00d15940_1[];
 struct Shim_00d15940 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20781,7 +20780,7 @@ void FUN_00d15940()
     Obj_00d15940.FUN_009b08a0(Arg_00d15940_0, Arg_00d15940_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d159b0 (community match, verified in this file)
+// @f3 0x00d159b0
 extern char Arg_00d159b0_0[];
 extern char Arg_00d159b0_5[];
 extern char Arg_00d159b0_7[];
@@ -20792,7 +20791,7 @@ void FUN_00d159b0()
     Obj_00d159b0.FUN_009b08a0(Arg_00d159b0_0, 0, 0, 0, 0, Arg_00d159b0_5, 2, Arg_00d159b0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d159e0 (community match, verified in this file)
+// @f3 0x00d159e0
 extern char Arg_00d159e0_0[];
 extern char Arg_00d159e0_1[];
 extern char Arg_00d159e0_7[];
@@ -20803,7 +20802,7 @@ void FUN_00d159e0()
     Obj_00d159e0.FUN_009b08a0(Arg_00d159e0_0, Arg_00d159e0_1, 0, 0, 0, 0, 0, Arg_00d159e0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d15a40 (community match, verified in this file)
+// @f3 0x00d15a40
 extern char Arg_00d15a40_0[];
 extern char Arg_00d15a40_1[];
 struct Shim_00d15a40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20813,7 +20812,7 @@ void FUN_00d15a40()
     Obj_00d15a40.FUN_009b08a0(Arg_00d15a40_0, Arg_00d15a40_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d15ac0 (community match, verified in this file)
+// @f3 0x00d15ac0
 extern char Arg_00d15ac0_0[];
 extern char Arg_00d15ac0_1[];
 extern char Arg_00d15ac0_5[];
@@ -20826,7 +20825,7 @@ void FUN_00d15ac0()
     Obj_00d15ac0.FUN_009b08a0(Arg_00d15ac0_0, Arg_00d15ac0_1, 0, 0, 0, Arg_00d15ac0_5, 1, Arg_00d15ac0_7, 0xe, (int)Arg_00d15ac0_9, 0, 0);
 }
 
-// @f3 0x00d15a10 (community match, verified in this file)
+// @f3 0x00d15a10
 extern char Arg_00d15a10_0[];
 extern char Arg_00d15a10_1[];
 extern char Arg_00d15a10_7[];
@@ -20838,7 +20837,7 @@ void FUN_00d15a10()
     Obj_00d15a10.FUN_009b08a0(Arg_00d15a10_0, Arg_00d15a10_1, 0, 0, 0, 0, 0, Arg_00d15a10_7, 7, (int)Arg_00d15a10_9, 0, 0);
 }
 
-// @f3 0x00d15a80 (community match, verified in this file)
+// @f3 0x00d15a80
 extern char Arg_00d15a80_0[];
 extern char Arg_00d15a80_1[];
 extern char Arg_00d15a80_5[];
@@ -20851,7 +20850,7 @@ void FUN_00d15a80()
     Obj_00d15a80.FUN_009b08a0(Arg_00d15a80_0, Arg_00d15a80_1, 0, 0, 0, Arg_00d15a80_5, 1, Arg_00d15a80_7, 7, (int)Arg_00d15a80_9, 0, 0);
 }
 
-// @f3 0x00d15b00 (community match, verified in this file)
+// @f3 0x00d15b00
 extern char Arg_00d15b00_0[];
 extern char Arg_00d15b00_7[];
 struct Shim_00d15b00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20861,7 +20860,7 @@ void FUN_00d15b00()
     Obj_00d15b00.FUN_009b08a0(Arg_00d15b00_0, 0, 0, 0, 0, 0, 0, Arg_00d15b00_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d15b40 (community match, verified in this file)
+// @f3 0x00d15b40
 extern char Arg_00d15b40_0[];
 extern char Arg_00d15b40_1[];
 extern char Arg_00d15b40_5[];
@@ -20873,7 +20872,7 @@ void FUN_00d15b40()
     Obj_00d15b40.FUN_009b08a0(Arg_00d15b40_0, Arg_00d15b40_1, 0, 0, 0, Arg_00d15b40_5, 2, Arg_00d15b40_7, 0x11, 0, 0, 0);
 }
 
-// @f3 0x00d15b70 (community match, verified in this file)
+// @f3 0x00d15b70
 extern char Arg_00d15b70_0[];
 extern char Arg_00d15b70_1[];
 extern char Arg_00d15b70_7[];
@@ -20884,7 +20883,7 @@ void FUN_00d15b70()
     Obj_00d15b70.FUN_009b08a0(Arg_00d15b70_0, Arg_00d15b70_1, 0, 0, 0, 0, 0, Arg_00d15b70_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d15bf0 (community match, verified in this file)
+// @f3 0x00d15bf0
 extern char Arg_00d15bf0_0[];
 extern char Arg_00d15bf0_1[];
 extern char Arg_00d15bf0_7[];
@@ -20895,7 +20894,7 @@ void FUN_00d15bf0()
     Obj_00d15bf0.FUN_009b08a0(Arg_00d15bf0_0, Arg_00d15bf0_1, 0, 0, 0, 0, 0, Arg_00d15bf0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d15bb0 (community match, verified in this file)
+// @f3 0x00d15bb0
 extern char Arg_00d15bb0_0[];
 extern char Arg_00d15bb0_1[];
 extern char Arg_00d15bb0_5[];
@@ -20908,7 +20907,7 @@ void FUN_00d15bb0()
     Obj_00d15bb0.FUN_009b08a0(Arg_00d15bb0_0, Arg_00d15bb0_1, 0, 0, 0, Arg_00d15bb0_5, 1, Arg_00d15bb0_7, 0xe, (int)Arg_00d15bb0_9, 0, 0);
 }
 
-// @f3 0x00d15c20 (community match, verified in this file)
+// @f3 0x00d15c20
 extern char Arg_00d15c20_0[];
 extern char Arg_00d15c20_1[];
 struct Shim_00d15c20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20918,7 +20917,7 @@ void FUN_00d15c20()
     Obj_00d15c20.FUN_009b08a0(Arg_00d15c20_0, Arg_00d15c20_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d15c80 (community match, verified in this file)
+// @f3 0x00d15c80
 extern char Arg_00d15c80_0[];
 extern char Arg_00d15c80_1[];
 extern char Arg_00d15c80_7[];
@@ -20929,7 +20928,7 @@ void FUN_00d15c80()
     Obj_00d15c80.FUN_009b08a0(Arg_00d15c80_0, Arg_00d15c80_1, 0, 0, 0, 0, 0, Arg_00d15c80_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d15c50 (community match, verified in this file)
+// @f3 0x00d15c50
 extern char Arg_00d15c50_0[];
 extern char Arg_00d15c50_7[];
 extern char Arg_00d15c50_9[];
@@ -20940,7 +20939,7 @@ void FUN_00d15c50()
     Obj_00d15c50.FUN_009b08a0(Arg_00d15c50_0, 0, 0, 0, 0, 0, 0, Arg_00d15c50_7, 0xd, (int)Arg_00d15c50_9, 0, 0);
 }
 
-// @f3 0x00d15cb0 (community match, verified in this file)
+// @f3 0x00d15cb0
 extern char Arg_00d15cb0_0[];
 extern char Arg_00d15cb0_7[];
 extern char Arg_00d15cb0_9[];
@@ -20951,7 +20950,7 @@ void FUN_00d15cb0()
     Obj_00d15cb0.FUN_009b08a0(Arg_00d15cb0_0, 0, 0, 0, 0, 0, 0, Arg_00d15cb0_7, 2, (int)Arg_00d15cb0_9, 0, 0);
 }
 
-// @f3 0x00d15da0 (community match, verified in this file)
+// @f3 0x00d15da0
 extern char Arg_00d15da0_0[];
 extern char Arg_00d15da0_7[];
 extern char Arg_00d15da0_9[];
@@ -20962,7 +20961,7 @@ void FUN_00d15da0()
     Obj_00d15da0.FUN_009b08a0(Arg_00d15da0_0, 0, 0, 0, 0, 0, 0, Arg_00d15da0_7, 0xe, (int)Arg_00d15da0_9, 0, 0);
 }
 
-// @f3 0x00d15dd0 (community match, verified in this file)
+// @f3 0x00d15dd0
 extern char Arg_00d15dd0_0[];
 extern char Arg_00d15dd0_7[];
 struct Shim_00d15dd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20972,7 +20971,7 @@ void FUN_00d15dd0()
     Obj_00d15dd0.FUN_009b08a0(Arg_00d15dd0_0, 0, 0, 0, 0, 0, 0, Arg_00d15dd0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d15d10 (community match, verified in this file)
+// @f3 0x00d15d10
 extern char Arg_00d15d10_0[];
 extern char Arg_00d15d10_7[];
 struct Shim_00d15d10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20982,7 +20981,7 @@ void FUN_00d15d10()
     Obj_00d15d10.FUN_009b08a0(Arg_00d15d10_0, 0, 0, 0, 0, 0, 0, Arg_00d15d10_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d15d40 (community match, verified in this file)
+// @f3 0x00d15d40
 extern char Arg_00d15d40_0[];
 extern char Arg_00d15d40_1[];
 extern char Arg_00d15d40_7[];
@@ -20993,7 +20992,7 @@ void FUN_00d15d40()
     Obj_00d15d40.FUN_009b08a0(Arg_00d15d40_0, Arg_00d15d40_1, 0, 0, 0, 0, 0, Arg_00d15d40_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d15d70 (community match, verified in this file)
+// @f3 0x00d15d70
 extern char Arg_00d15d70_0[];
 extern char Arg_00d15d70_7[];
 extern char Arg_00d15d70_9[];
@@ -21004,7 +21003,7 @@ void FUN_00d15d70()
     Obj_00d15d70.FUN_009b08a0(Arg_00d15d70_0, 0, 0, 0, 0, 0, 0, Arg_00d15d70_7, 9, (int)Arg_00d15d70_9, 0, 0);
 }
 
-// @f3 0x00d15e00 (community match, verified in this file)
+// @f3 0x00d15e00
 extern char Arg_00d15e00_0[];
 extern char Arg_00d15e00_1[];
 extern char Arg_00d15e00_7[];
@@ -21016,7 +21015,7 @@ void FUN_00d15e00()
     Obj_00d15e00.FUN_009b08a0(Arg_00d15e00_0, Arg_00d15e00_1, 0, 0, 0, 0, 0, Arg_00d15e00_7, 0xc, (int)Arg_00d15e00_9, 0, 0);
 }
 
-// @f3 0x00d15e30 (community match, verified in this file)
+// @f3 0x00d15e30
 extern char Arg_00d15e30_0[];
 extern char Arg_00d15e30_1[];
 extern char Arg_00d15e30_7[];
@@ -21028,7 +21027,7 @@ void FUN_00d15e30()
     Obj_00d15e30.FUN_009b08a0(Arg_00d15e30_0, Arg_00d15e30_1, 0, 0, 0, 0, 0, Arg_00d15e30_7, 4, (int)Arg_00d15e30_9, 0, 0);
 }
 
-// @f3 0x00d15e60 (community match, verified in this file)
+// @f3 0x00d15e60
 extern char Arg_00d15e60_0[];
 extern char Arg_00d15e60_7[];
 struct Shim_00d15e60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21038,7 +21037,7 @@ void FUN_00d15e60()
     Obj_00d15e60.FUN_009b08a0(Arg_00d15e60_0, 0, 0, 0, 0, 0, 0, Arg_00d15e60_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d15e90 (community match, verified in this file)
+// @f3 0x00d15e90
 extern char Arg_00d15e90_0[];
 extern char Arg_00d15e90_7[];
 extern char Arg_00d15e90_9[];
@@ -21049,7 +21048,7 @@ void FUN_00d15e90()
     Obj_00d15e90.FUN_009b08a0(Arg_00d15e90_0, 0, 0, 0, 0, 0, 0, Arg_00d15e90_7, 5, (int)Arg_00d15e90_9, 0, 0);
 }
 
-// @f3 0x00d15ec0 (community match, verified in this file)
+// @f3 0x00d15ec0
 extern char Arg_00d15ec0_0[];
 extern char Arg_00d15ec0_1[];
 extern char Arg_00d15ec0_7[];
@@ -21060,7 +21059,7 @@ void FUN_00d15ec0()
     Obj_00d15ec0.FUN_009b08a0(Arg_00d15ec0_0, Arg_00d15ec0_1, 0, 0, 0, 0, 0, Arg_00d15ec0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d15f20 (community match, verified in this file)
+// @f3 0x00d15f20
 extern char Arg_00d15f20_0[];
 extern char Arg_00d15f20_1[];
 struct Shim_00d15f20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21070,7 +21069,7 @@ void FUN_00d15f20()
     Obj_00d15f20.FUN_009b08a0(Arg_00d15f20_0, Arg_00d15f20_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d15ef0 (community match, verified in this file)
+// @f3 0x00d15ef0
 extern char Arg_00d15ef0_0[];
 extern char Arg_00d15ef0_1[];
 extern char Arg_00d15ef0_7[];
@@ -21081,7 +21080,7 @@ void FUN_00d15ef0()
     Obj_00d15ef0.FUN_009b08a0(Arg_00d15ef0_0, Arg_00d15ef0_1, 0, 0, 0, 0, 0, Arg_00d15ef0_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d15f50 (community match, verified in this file)
+// @f3 0x00d15f50
 extern char Arg_00d15f50_0[];
 extern char Arg_00d15f50_1[];
 extern char Arg_00d15f50_7[];
@@ -21092,7 +21091,7 @@ void FUN_00d15f50()
     Obj_00d15f50.FUN_009b08a0(Arg_00d15f50_0, Arg_00d15f50_1, 0, 0, 0, 0, 0, Arg_00d15f50_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d15f80 (community match, verified in this file)
+// @f3 0x00d15f80
 extern char Arg_00d15f80_0[];
 extern char Arg_00d15f80_1[];
 extern char Arg_00d15f80_7[];
@@ -21103,7 +21102,7 @@ void FUN_00d15f80()
     Obj_00d15f80.FUN_009b08a0(Arg_00d15f80_0, Arg_00d15f80_1, 0, 0, 0, 0, 0, Arg_00d15f80_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d15fb0 (community match, verified in this file)
+// @f3 0x00d15fb0
 extern char Arg_00d15fb0_0[];
 extern char Arg_00d15fb0_7[];
 extern char Arg_00d15fb0_9[];
@@ -21114,7 +21113,7 @@ void FUN_00d15fb0()
     Obj_00d15fb0.FUN_009b08a0(Arg_00d15fb0_0, 0, 0, 0, 0, 0, 0, Arg_00d15fb0_7, 5, (int)Arg_00d15fb0_9, 0, 0);
 }
 
-// @f3 0x00d15fe0 (community match, verified in this file)
+// @f3 0x00d15fe0
 extern char Arg_00d15fe0_0[];
 extern char Arg_00d15fe0_1[];
 extern char Arg_00d15fe0_7[];
@@ -21125,7 +21124,7 @@ void FUN_00d15fe0()
     Obj_00d15fe0.FUN_009b08a0(Arg_00d15fe0_0, Arg_00d15fe0_1, 0, 0, 0, 0, 0, Arg_00d15fe0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d16020 (community match, verified in this file)
+// @f3 0x00d16020
 extern char Arg_00d16020_0[];
 extern char Arg_00d16020_1[];
 extern char Arg_00d16020_5[];
@@ -21137,7 +21136,7 @@ void FUN_00d16020()
     Obj_00d16020.FUN_009b08a0(Arg_00d16020_0, Arg_00d16020_1, 0, 0, 0, Arg_00d16020_5, 1, Arg_00d16020_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d16080 (community match, verified in this file)
+// @f3 0x00d16080
 extern char Arg_00d16080_0[];
 extern char Arg_00d16080_1[];
 extern char Arg_00d16080_7[];
@@ -21148,7 +21147,7 @@ void FUN_00d16080()
     Obj_00d16080.FUN_009b08a0(Arg_00d16080_0, Arg_00d16080_1, 0, 0, 0, 0, 0, Arg_00d16080_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d160b0 (community match, verified in this file)
+// @f3 0x00d160b0
 extern char Arg_00d160b0_0[];
 extern char Arg_00d160b0_7[];
 extern char Arg_00d160b0_9[];
@@ -21159,7 +21158,7 @@ void FUN_00d160b0()
     Obj_00d160b0.FUN_009b08a0(Arg_00d160b0_0, 0, 0, 0, 0, 0, 0, Arg_00d160b0_7, 2, (int)Arg_00d160b0_9, 0, 0);
 }
 
-// @f3 0x00d160e0 (community match, verified in this file)
+// @f3 0x00d160e0
 extern char Arg_00d160e0_0[];
 extern char Arg_00d160e0_1[];
 extern char Arg_00d160e0_7[];
@@ -21170,7 +21169,7 @@ void FUN_00d160e0()
     Obj_00d160e0.FUN_009b08a0(Arg_00d160e0_0, Arg_00d160e0_1, 0, 0, 0, 0, 0, Arg_00d160e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d16140 (community match, verified in this file)
+// @f3 0x00d16140
 extern char Arg_00d16140_0[];
 extern char Arg_00d16140_1[];
 extern char Arg_00d16140_7[];
@@ -21181,7 +21180,7 @@ void FUN_00d16140()
     Obj_00d16140.FUN_009b08a0(Arg_00d16140_0, Arg_00d16140_1, 0, 0, 0, 0, 0, Arg_00d16140_7, 0xd, 0, 0, 0);
 }
 
-// @f3 0x00d16110 (community match, verified in this file)
+// @f3 0x00d16110
 extern char Arg_00d16110_0[];
 extern char Arg_00d16110_1[];
 extern char Arg_00d16110_7[];
@@ -21193,7 +21192,7 @@ void FUN_00d16110()
     Obj_00d16110.FUN_009b08a0(Arg_00d16110_0, Arg_00d16110_1, 0, 0, 0, 0, 0, Arg_00d16110_7, 7, (int)Arg_00d16110_9, 0, 0);
 }
 
-// @f3 0x00d161a0 (community match, verified in this file)
+// @f3 0x00d161a0
 extern char Arg_00d161a0_0[];
 extern char Arg_00d161a0_1[];
 extern char Arg_00d161a0_5[];
@@ -21205,7 +21204,7 @@ void FUN_00d161a0()
     Obj_00d161a0.FUN_009b08a0(Arg_00d161a0_0, Arg_00d161a0_1, 0, 0, 0, Arg_00d161a0_5, 1, Arg_00d161a0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d16170 (community match, verified in this file)
+// @f3 0x00d16170
 extern char Arg_00d16170_0[];
 extern char Arg_00d16170_1[];
 extern char Arg_00d16170_7[];
@@ -21216,7 +21215,7 @@ void FUN_00d16170()
     Obj_00d16170.FUN_009b08a0(Arg_00d16170_0, Arg_00d16170_1, 0, 0, 0, 0, 0, Arg_00d16170_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d16200 (community match, verified in this file)
+// @f3 0x00d16200
 extern char Arg_00d16200_0[];
 extern char Arg_00d16200_1[];
 extern char Arg_00d16200_7[];
@@ -21227,7 +21226,7 @@ void FUN_00d16200()
     Obj_00d16200.FUN_009b08a0(Arg_00d16200_0, Arg_00d16200_1, 0, 0, 0, 0, 0, Arg_00d16200_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d161d0 (community match, verified in this file)
+// @f3 0x00d161d0
 extern char Arg_00d161d0_0[];
 extern char Arg_00d161d0_1[];
 struct Shim_00d161d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21237,7 +21236,7 @@ void FUN_00d161d0()
     Obj_00d161d0.FUN_009b08a0(Arg_00d161d0_0, Arg_00d161d0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d16290 (community match, verified in this file)
+// @f3 0x00d16290
 extern char Arg_00d16290_0[];
 extern char Arg_00d16290_1[];
 extern char Arg_00d16290_7[];
@@ -21249,7 +21248,7 @@ void FUN_00d16290()
     Obj_00d16290.FUN_009b08a0(Arg_00d16290_0, Arg_00d16290_1, 0, 0, 0, 0, 0, Arg_00d16290_7, 8, (int)Arg_00d16290_9, 0, 0);
 }
 
-// @f3 0x00d16230 (community match, verified in this file)
+// @f3 0x00d16230
 extern char Arg_00d16230_0[];
 extern char Arg_00d16230_1[];
 extern char Arg_00d16230_7[];
@@ -21260,7 +21259,7 @@ void FUN_00d16230()
     Obj_00d16230.FUN_009b08a0(Arg_00d16230_0, Arg_00d16230_1, 0, 0, 0, 0, 0, Arg_00d16230_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d162c0 (community match, verified in this file)
+// @f3 0x00d162c0
 extern char Arg_00d162c0_0[];
 extern char Arg_00d162c0_1[];
 extern char Arg_00d162c0_7[];
@@ -21271,7 +21270,7 @@ void FUN_00d162c0()
     Obj_00d162c0.FUN_009b08a0(Arg_00d162c0_0, Arg_00d162c0_1, 0, 0, 0, 0, 0, Arg_00d162c0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d162f0 (community match, verified in this file)
+// @f3 0x00d162f0
 extern char Arg_00d162f0_0[];
 extern char Arg_00d162f0_1[];
 struct Shim_00d162f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21281,7 +21280,7 @@ void FUN_00d162f0()
     Obj_00d162f0.FUN_009b08a0(Arg_00d162f0_0, Arg_00d162f0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d16350 (community match, verified in this file)
+// @f3 0x00d16350
 extern char Arg_00d16350_0[];
 extern char Arg_00d16350_1[];
 extern char Arg_00d16350_7[];
@@ -21292,7 +21291,7 @@ void FUN_00d16350()
     Obj_00d16350.FUN_009b08a0(Arg_00d16350_0, Arg_00d16350_1, 0, 0, 0, 0, 0, Arg_00d16350_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d16320 (community match, verified in this file)
+// @f3 0x00d16320
 extern char Arg_00d16320_0[];
 extern char Arg_00d16320_7[];
 struct Shim_00d16320 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21302,7 +21301,7 @@ void FUN_00d16320()
     Obj_00d16320.FUN_009b08a0(Arg_00d16320_0, 0, 0, 0, 0, 0, 0, Arg_00d16320_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d163e0 (community match, verified in this file)
+// @f3 0x00d163e0
 extern char Arg_00d163e0_0[];
 extern char Arg_00d163e0_7[];
 struct Shim_00d163e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21312,7 +21311,7 @@ void FUN_00d163e0()
     Obj_00d163e0.FUN_009b08a0(Arg_00d163e0_0, 0, 0, 0, 0, 0, 0, Arg_00d163e0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d163b0 (community match, verified in this file)
+// @f3 0x00d163b0
 extern char Arg_00d163b0_0[];
 extern char Arg_00d163b0_1[];
 extern char Arg_00d163b0_7[];
@@ -21323,7 +21322,7 @@ void FUN_00d163b0()
     Obj_00d163b0.FUN_009b08a0(Arg_00d163b0_0, Arg_00d163b0_1, 0, 0, 0, 0, 0, Arg_00d163b0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d16410 (community match, verified in this file)
+// @f3 0x00d16410
 extern char Arg_00d16410_0[];
 extern char Arg_00d16410_1[];
 extern char Arg_00d16410_7[];
@@ -21334,7 +21333,7 @@ void FUN_00d16410()
     Obj_00d16410.FUN_009b08a0(Arg_00d16410_0, Arg_00d16410_1, 0, 0, 0, 0, 0, Arg_00d16410_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d16440 (community match, verified in this file)
+// @f3 0x00d16440
 extern char Arg_00d16440_0[];
 extern char Arg_00d16440_7[];
 struct Shim_00d16440 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21344,7 +21343,7 @@ void FUN_00d16440()
     Obj_00d16440.FUN_009b08a0(Arg_00d16440_0, 0, 0, 0, 0, 0, 0, Arg_00d16440_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d16470 (community match, verified in this file)
+// @f3 0x00d16470
 extern char Arg_00d16470_0[];
 extern char Arg_00d16470_1[];
 extern char Arg_00d16470_7[];
@@ -21355,7 +21354,7 @@ void FUN_00d16470()
     Obj_00d16470.FUN_009b08a0(Arg_00d16470_0, Arg_00d16470_1, 0, 0, 0, 0, 0, Arg_00d16470_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d164a0 (community match, verified in this file)
+// @f3 0x00d164a0
 extern char Arg_00d164a0_0[];
 extern char Arg_00d164a0_7[];
 struct Shim_00d164a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21365,7 +21364,7 @@ void FUN_00d164a0()
     Obj_00d164a0.FUN_009b08a0(Arg_00d164a0_0, 0, 0, 0, 0, 0, 0, Arg_00d164a0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d164e0 (community match, verified in this file)
+// @f3 0x00d164e0
 extern char Arg_00d164e0_0[];
 extern char Arg_00d164e0_5[];
 extern char Arg_00d164e0_7[];
@@ -21376,7 +21375,7 @@ void FUN_00d164e0()
     Obj_00d164e0.FUN_009b08a0(Arg_00d164e0_0, 0, 0, 0, 0, Arg_00d164e0_5, 2, Arg_00d164e0_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d16510 (community match, verified in this file)
+// @f3 0x00d16510
 extern char Arg_00d16510_0[];
 extern char Arg_00d16510_7[];
 struct Shim_00d16510 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21386,7 +21385,7 @@ void FUN_00d16510()
     Obj_00d16510.FUN_009b08a0(Arg_00d16510_0, 0, 0, 0, 0, 0, 0, Arg_00d16510_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d16540 (community match, verified in this file)
+// @f3 0x00d16540
 extern char Arg_00d16540_0[];
 extern char Arg_00d16540_7[];
 struct Shim_00d16540 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21396,7 +21395,7 @@ void FUN_00d16540()
     Obj_00d16540.FUN_009b08a0(Arg_00d16540_0, 0, 0, 0, 0, 0, 0, Arg_00d16540_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d16570 (community match, verified in this file)
+// @f3 0x00d16570
 extern char Arg_00d16570_0[];
 extern char Arg_00d16570_7[];
 struct Shim_00d16570 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21406,7 +21405,7 @@ void FUN_00d16570()
     Obj_00d16570.FUN_009b08a0(Arg_00d16570_0, 0, 0, 0, 0, 0, 0, Arg_00d16570_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d165b0 (community match, verified in this file)
+// @f3 0x00d165b0
 extern char Arg_00d165b0_0[];
 extern char Arg_00d165b0_1[];
 extern char Arg_00d165b0_5[];
@@ -21419,7 +21418,7 @@ void FUN_00d165b0()
     Obj_00d165b0.FUN_009b08a0(Arg_00d165b0_0, Arg_00d165b0_1, 0, 0, 0, Arg_00d165b0_5, 1, Arg_00d165b0_7, 0x1e, (int)Arg_00d165b0_9, 0, 0);
 }
 
-// @f3 0x00d16610 (community match, verified in this file)
+// @f3 0x00d16610
 extern char Arg_00d16610_0[];
 extern char Arg_00d16610_1[];
 extern char Arg_00d16610_5[];
@@ -21431,7 +21430,7 @@ void FUN_00d16610()
     Obj_00d16610.FUN_009b08a0(Arg_00d16610_0, Arg_00d16610_1, 0, 0, 0, Arg_00d16610_5, 2, Arg_00d16610_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1c6d0 (community match, verified in this file)
+// @f3 0x00d1c6d0
 namespace f3_00d1c6d0 {
 struct Obj_0110b1e4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -21445,7 +21444,7 @@ void __cdecl FUN_00d1c6d0() {
     f3_00d1c6d0::DAT_0110b1e4.FUN_009b08a0(&f3_00d1c6d0::DAT_00e441e4, 0, 0, 0, 0, 0, 0, &f3_00d1c6d0::DAT_00fb8800, 25, 0, 0, 0);
 }
 
-// @f3 0x00d166b0 (community match, verified in this file)
+// @f3 0x00d166b0
 extern char Arg_00d166b0_0[];
 extern char Arg_00d166b0_7[];
 extern char Arg_00d166b0_9[];
@@ -21456,7 +21455,7 @@ void FUN_00d166b0()
     Obj_00d166b0.FUN_009b08a0(Arg_00d166b0_0, 0, 0, 0, 0, 0, 0, Arg_00d166b0_7, 6, (int)Arg_00d166b0_9, 0, 0);
 }
 
-// @f3 0x00d16680 (community match, verified in this file)
+// @f3 0x00d16680
 extern char Arg_00d16680_0[];
 extern char Arg_00d16680_1[];
 extern char Arg_00d16680_7[];
@@ -21467,7 +21466,7 @@ void FUN_00d16680()
     Obj_00d16680.FUN_009b08a0(Arg_00d16680_0, Arg_00d16680_1, 0, 0, 0, 0, 0, Arg_00d16680_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d16650 (community match, verified in this file)
+// @f3 0x00d16650
 extern char Arg_00d16650_0[];
 extern char Arg_00d16650_1[];
 extern char Arg_00d16650_5[];
@@ -21479,7 +21478,7 @@ void FUN_00d16650()
     Obj_00d16650.FUN_009b08a0(Arg_00d16650_0, Arg_00d16650_1, 0, 0, 0, Arg_00d16650_5, 2, Arg_00d16650_7, 0xc, 0, 0, 0);
 }
 
-// @f3 0x00d166e0 (community match, verified in this file)
+// @f3 0x00d166e0
 extern char Arg_00d166e0_0[];
 extern char Arg_00d166e0_1[];
 extern char Arg_00d166e0_7[];
@@ -21490,7 +21489,7 @@ void FUN_00d166e0()
     Obj_00d166e0.FUN_009b08a0(Arg_00d166e0_0, Arg_00d166e0_1, 0, 0, 0, 0, 0, Arg_00d166e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d16720 (community match, verified in this file)
+// @f3 0x00d16720
 extern char Arg_00d16720_0[];
 extern char Arg_00d16720_5[];
 extern char Arg_00d16720_7[];
@@ -21501,7 +21500,7 @@ void FUN_00d16720()
     Obj_00d16720.FUN_009b08a0(Arg_00d16720_0, 0, 0, 0, 0, Arg_00d16720_5, 1, Arg_00d16720_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d16750 (community match, verified in this file)
+// @f3 0x00d16750
 extern char Arg_00d16750_0[];
 extern char Arg_00d16750_7[];
 struct Shim_00d16750 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21511,7 +21510,7 @@ void FUN_00d16750()
     Obj_00d16750.FUN_009b08a0(Arg_00d16750_0, 0, 0, 0, 0, 0, 0, Arg_00d16750_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d16780 (community match, verified in this file)
+// @f3 0x00d16780
 extern char Arg_00d16780_0[];
 extern char Arg_00d16780_7[];
 struct Shim_00d16780 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21521,7 +21520,7 @@ void FUN_00d16780()
     Obj_00d16780.FUN_009b08a0(Arg_00d16780_0, 0, 0, 0, 0, 0, 0, Arg_00d16780_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d167b0 (community match, verified in this file)
+// @f3 0x00d167b0
 extern char Arg_00d167b0_0[];
 extern char Arg_00d167b0_1[];
 extern char Arg_00d167b0_5[];
@@ -21533,7 +21532,7 @@ void FUN_00d167b0()
     Obj_00d167b0.FUN_009b08a0(Arg_00d167b0_0, Arg_00d167b0_1, 0, 0, 0, Arg_00d167b0_5, 1, Arg_00d167b0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d16840 (community match, verified in this file)
+// @f3 0x00d16840
 extern char Arg_00d16840_0[];
 extern char Arg_00d16840_7[];
 struct Shim_00d16840 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21543,7 +21542,7 @@ void FUN_00d16840()
     Obj_00d16840.FUN_009b08a0(Arg_00d16840_0, 0, 0, 0, 0, 0, 0, Arg_00d16840_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d167e0 (community match, verified in this file)
+// @f3 0x00d167e0
 extern char Arg_00d167e0_0[];
 extern char Arg_00d167e0_7[];
 struct Shim_00d167e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21553,7 +21552,7 @@ void FUN_00d167e0()
     Obj_00d167e0.FUN_009b08a0(Arg_00d167e0_0, 0, 0, 0, 0, 0, 0, Arg_00d167e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d16870 (community match, verified in this file)
+// @f3 0x00d16870
 extern char Arg_00d16870_0[];
 extern char Arg_00d16870_7[];
 struct Shim_00d16870 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21563,7 +21562,7 @@ void FUN_00d16870()
     Obj_00d16870.FUN_009b08a0(Arg_00d16870_0, 0, 0, 0, 0, 0, 0, Arg_00d16870_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d168a0 (community match, verified in this file)
+// @f3 0x00d168a0
 extern char Arg_00d168a0_0[];
 extern char Arg_00d168a0_1[];
 extern char Arg_00d168a0_7[];
@@ -21574,7 +21573,7 @@ void FUN_00d168a0()
     Obj_00d168a0.FUN_009b08a0(Arg_00d168a0_0, Arg_00d168a0_1, 0, 0, 0, 0, 0, Arg_00d168a0_7, 0x14, 0, 0, 0);
 }
 
-// @f3 0x00d16920 (community match, verified in this file)
+// @f3 0x00d16920
 extern char Arg_00d16920_0[];
 extern char Arg_00d16920_7[];
 struct Shim_00d16920 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21584,7 +21583,7 @@ void FUN_00d16920()
     Obj_00d16920.FUN_009b08a0(Arg_00d16920_0, 0, 0, 0, 0, 0, 0, Arg_00d16920_7, 0x1a, 0, 0, 0);
 }
 
-// @f3 0x00d1db60 (community match, verified in this file)
+// @f3 0x00d1db60
 namespace f3_00d1db60 {
 struct Obj_0110c4d4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -21598,7 +21597,7 @@ void __cdecl FUN_00d1db60() {
     f3_00d1db60::DAT_0110c4d4.FUN_009b08a0(&f3_00d1db60::DAT_00e44e3c, 0, 0, 0, 0, 0, 0, &f3_00d1db60::DAT_00fb3328, 4, 0, 0, 0);
 }
 
-// @f3 0x00d169a0 (community match, verified in this file)
+// @f3 0x00d169a0
 extern char Arg_00d169a0_0[];
 extern char Arg_00d169a0_1[];
 extern char Arg_00d169a0_5[];
@@ -21610,7 +21609,7 @@ void FUN_00d169a0()
     Obj_00d169a0.FUN_009b08a0(Arg_00d169a0_0, Arg_00d169a0_1, 0, 0, 0, Arg_00d169a0_5, 2, Arg_00d169a0_7, 0x28, 0, 0, 0);
 }
 
-// @f3 0x00d16a00 (community match, verified in this file)
+// @f3 0x00d16a00
 extern char Arg_00d16a00_0[];
 extern char Arg_00d16a00_7[];
 struct Shim_00d16a00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21620,7 +21619,7 @@ void FUN_00d16a00()
     Obj_00d16a00.FUN_009b08a0(Arg_00d16a00_0, 0, 0, 0, 0, 0, 0, Arg_00d16a00_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d169d0 (community match, verified in this file)
+// @f3 0x00d169d0
 extern char Arg_00d169d0_0[];
 extern char Arg_00d169d0_1[];
 extern char Arg_00d169d0_7[];
@@ -21631,7 +21630,7 @@ void FUN_00d169d0()
     Obj_00d169d0.FUN_009b08a0(Arg_00d169d0_0, Arg_00d169d0_1, 0, 0, 0, 0, 0, Arg_00d169d0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d16a60 (community match, verified in this file)
+// @f3 0x00d16a60
 extern char Arg_00d16a60_0[];
 extern char Arg_00d16a60_1[];
 extern char Arg_00d16a60_7[];
@@ -21643,7 +21642,7 @@ void FUN_00d16a60()
     Obj_00d16a60.FUN_009b08a0(Arg_00d16a60_0, Arg_00d16a60_1, 0, 0, 0, 0, 0, Arg_00d16a60_7, 7, (int)Arg_00d16a60_9, 0, 0);
 }
 
-// @f3 0x00d16a30 (community match, verified in this file)
+// @f3 0x00d16a30
 extern char Arg_00d16a30_0[];
 extern char Arg_00d16a30_7[];
 struct Shim_00d16a30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21653,7 +21652,7 @@ void FUN_00d16a30()
     Obj_00d16a30.FUN_009b08a0(Arg_00d16a30_0, 0, 0, 0, 0, 0, 0, Arg_00d16a30_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d16a90 (community match, verified in this file)
+// @f3 0x00d16a90
 extern char Arg_00d16a90_0[];
 extern char Arg_00d16a90_1[];
 extern char Arg_00d16a90_7[];
@@ -21665,7 +21664,7 @@ void FUN_00d16a90()
     Obj_00d16a90.FUN_009b08a0(Arg_00d16a90_0, Arg_00d16a90_1, 0, 0, 0, 0, 0, Arg_00d16a90_7, 3, (int)Arg_00d16a90_9, 0, 0);
 }
 
-// @f3 0x00d16ae0 (community match, verified in this file)
+// @f3 0x00d16ae0
 extern char Arg_00d16ae0_0[];
 extern char Arg_00d16ae0_1[];
 extern char Arg_00d16ae0_5[];
@@ -21677,7 +21676,7 @@ void FUN_00d16ae0()
     Obj_00d16ae0.FUN_009b08a0(Arg_00d16ae0_0, Arg_00d16ae0_1, 0, 0, 0, Arg_00d16ae0_5, 2, Arg_00d16ae0_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d16b10 (community match, verified in this file)
+// @f3 0x00d16b10
 extern char Arg_00d16b10_0[];
 extern char Arg_00d16b10_1[];
 extern char Arg_00d16b10_7[];
@@ -21688,7 +21687,7 @@ void FUN_00d16b10()
     Obj_00d16b10.FUN_009b08a0(Arg_00d16b10_0, Arg_00d16b10_1, 0, 0, 0, 0, 0, Arg_00d16b10_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d16b40 (community match, verified in this file)
+// @f3 0x00d16b40
 extern char Arg_00d16b40_0[];
 extern char Arg_00d16b40_7[];
 struct Shim_00d16b40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21698,7 +21697,7 @@ void FUN_00d16b40()
     Obj_00d16b40.FUN_009b08a0(Arg_00d16b40_0, 0, 0, 0, 0, 0, 0, Arg_00d16b40_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d16b70 (community match, verified in this file)
+// @f3 0x00d16b70
 extern char Arg_00d16b70_0[];
 extern char Arg_00d16b70_1[];
 extern char Arg_00d16b70_7[];
@@ -21709,7 +21708,7 @@ void FUN_00d16b70()
     Obj_00d16b70.FUN_009b08a0(Arg_00d16b70_0, Arg_00d16b70_1, 0, 0, 0, 0, 0, Arg_00d16b70_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d16c00 (community match, verified in this file)
+// @f3 0x00d16c00
 extern char Arg_00d16c00_0[];
 extern char Arg_00d16c00_1[];
 extern char Arg_00d16c00_7[];
@@ -21720,7 +21719,7 @@ void FUN_00d16c00()
     Obj_00d16c00.FUN_009b08a0(Arg_00d16c00_0, Arg_00d16c00_1, 0, 0, 0, 0, 0, Arg_00d16c00_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d16c30 (community match, verified in this file)
+// @f3 0x00d16c30
 extern char Arg_00d16c30_0[];
 extern char Arg_00d16c30_1[];
 extern char Arg_00d16c30_7[];
@@ -21732,7 +21731,7 @@ void FUN_00d16c30()
     Obj_00d16c30.FUN_009b08a0(Arg_00d16c30_0, Arg_00d16c30_1, 0, 0, 0, 0, 0, Arg_00d16c30_7, 3, (int)Arg_00d16c30_9, 0, 0);
 }
 
-// @f3 0x00d16c60 (community match, verified in this file)
+// @f3 0x00d16c60
 extern char Arg_00d16c60_0[];
 extern char Arg_00d16c60_1[];
 extern char Arg_00d16c60_7[];
@@ -21743,7 +21742,7 @@ void FUN_00d16c60()
     Obj_00d16c60.FUN_009b08a0(Arg_00d16c60_0, Arg_00d16c60_1, 0, 0, 0, 0, 0, Arg_00d16c60_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d16c90 (community match, verified in this file)
+// @f3 0x00d16c90
 extern char Arg_00d16c90_0[];
 extern char Arg_00d16c90_1[];
 extern char Arg_00d16c90_7[];
@@ -21754,7 +21753,7 @@ void FUN_00d16c90()
     Obj_00d16c90.FUN_009b08a0(Arg_00d16c90_0, Arg_00d16c90_1, 0, 0, 0, 0, 0, Arg_00d16c90_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d16cd0 (community match, verified in this file)
+// @f3 0x00d16cd0
 extern char Arg_00d16cd0_0[];
 extern char Arg_00d16cd0_1[];
 extern char Arg_00d16cd0_5[];
@@ -21767,7 +21766,7 @@ void FUN_00d16cd0()
     Obj_00d16cd0.FUN_009b08a0(Arg_00d16cd0_0, Arg_00d16cd0_1, 0, 0, 0, Arg_00d16cd0_5, 1, Arg_00d16cd0_7, 7, (int)Arg_00d16cd0_9, 0, 0);
 }
 
-// @f3 0x00d16d50 (community match, verified in this file)
+// @f3 0x00d16d50
 extern char Arg_00d16d50_0[];
 extern char Arg_00d16d50_1[];
 extern char Arg_00d16d50_5[];
@@ -21779,7 +21778,7 @@ void FUN_00d16d50()
     Obj_00d16d50.FUN_009b08a0(Arg_00d16d50_0, Arg_00d16d50_1, 0, 0, 0, Arg_00d16d50_5, 1, Arg_00d16d50_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d16d10 (community match, verified in this file)
+// @f3 0x00d16d10
 extern char Arg_00d16d10_0[];
 extern char Arg_00d16d10_1[];
 extern char Arg_00d16d10_7[];
@@ -21790,7 +21789,7 @@ void FUN_00d16d10()
     Obj_00d16d10.FUN_009b08a0(Arg_00d16d10_0, Arg_00d16d10_1, 0, 0, 0, 0, 0, Arg_00d16d10_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d16d80 (community match, verified in this file)
+// @f3 0x00d16d80
 extern char Arg_00d16d80_0[];
 extern char Arg_00d16d80_1[];
 extern char Arg_00d16d80_7[];
@@ -21801,7 +21800,7 @@ void FUN_00d16d80()
     Obj_00d16d80.FUN_009b08a0(Arg_00d16d80_0, Arg_00d16d80_1, 0, 0, 0, 0, 0, Arg_00d16d80_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d16df0 (community match, verified in this file)
+// @f3 0x00d16df0
 extern char Arg_00d16df0_0[];
 extern char Arg_00d16df0_1[];
 extern char Arg_00d16df0_5[];
@@ -21813,7 +21812,7 @@ void FUN_00d16df0()
     Obj_00d16df0.FUN_009b08a0(Arg_00d16df0_0, Arg_00d16df0_1, 0, 0, 0, Arg_00d16df0_5, 2, Arg_00d16df0_7, 0x19, 0, 0, 0);
 }
 
-// @f3 0x00d16e20 (community match, verified in this file)
+// @f3 0x00d16e20
 extern char Arg_00d16e20_0[];
 extern char Arg_00d16e20_1[];
 extern char Arg_00d16e20_5[];
@@ -21826,7 +21825,7 @@ void FUN_00d16e20()
     Obj_00d16e20.FUN_009b08a0(Arg_00d16e20_0, Arg_00d16e20_1, 0, 0, 0, Arg_00d16e20_5, 1, Arg_00d16e20_7, 0x13, (int)Arg_00d16e20_9, 0, 0);
 }
 
-// @f3 0x00d16e60 (community match, verified in this file)
+// @f3 0x00d16e60
 extern char Arg_00d16e60_0[];
 extern char Arg_00d16e60_1[];
 extern char Arg_00d16e60_7[];
@@ -21837,7 +21836,7 @@ void FUN_00d16e60()
     Obj_00d16e60.FUN_009b08a0(Arg_00d16e60_0, Arg_00d16e60_1, 0, 0, 0, 0, 0, Arg_00d16e60_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d16ec0 (community match, verified in this file)
+// @f3 0x00d16ec0
 extern char Arg_00d16ec0_0[];
 extern char Arg_00d16ec0_1[];
 extern char Arg_00d16ec0_5[];
@@ -21849,7 +21848,7 @@ void FUN_00d16ec0()
     Obj_00d16ec0.FUN_009b08a0(Arg_00d16ec0_0, Arg_00d16ec0_1, 0, 0, 0, Arg_00d16ec0_5, 3, Arg_00d16ec0_7, 0x16, 0, 0, 0);
 }
 
-// @f3 0x00d16ef0 (community match, verified in this file)
+// @f3 0x00d16ef0
 extern char Arg_00d16ef0_0[];
 extern char Arg_00d16ef0_1[];
 extern char Arg_00d16ef0_7[];
@@ -21860,7 +21859,7 @@ void FUN_00d16ef0()
     Obj_00d16ef0.FUN_009b08a0(Arg_00d16ef0_0, Arg_00d16ef0_1, 0, 0, 0, 0, 0, Arg_00d16ef0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d16f20 (community match, verified in this file)
+// @f3 0x00d16f20
 extern char Arg_00d16f20_0[];
 extern char Arg_00d16f20_1[];
 extern char Arg_00d16f20_7[];
@@ -21871,7 +21870,7 @@ void FUN_00d16f20()
     Obj_00d16f20.FUN_009b08a0(Arg_00d16f20_0, Arg_00d16f20_1, 0, 0, 0, 0, 0, Arg_00d16f20_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d16f50 (community match, verified in this file)
+// @f3 0x00d16f50
 extern char Arg_00d16f50_0[];
 extern char Arg_00d16f50_1[];
 extern char Arg_00d16f50_7[];
@@ -21883,7 +21882,7 @@ void FUN_00d16f50()
     Obj_00d16f50.FUN_009b08a0(Arg_00d16f50_0, Arg_00d16f50_1, 0, 0, 0, 0, 0, Arg_00d16f50_7, 5, (int)Arg_00d16f50_9, 0, 0);
 }
 
-// @f3 0x00d16f80 (community match, verified in this file)
+// @f3 0x00d16f80
 extern char Arg_00d16f80_0[];
 extern char Arg_00d16f80_7[];
 struct Shim_00d16f80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21893,7 +21892,7 @@ void FUN_00d16f80()
     Obj_00d16f80.FUN_009b08a0(Arg_00d16f80_0, 0, 0, 0, 0, 0, 0, Arg_00d16f80_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d16fb0 (community match, verified in this file)
+// @f3 0x00d16fb0
 extern char Arg_00d16fb0_0[];
 extern char Arg_00d16fb0_7[];
 struct Shim_00d16fb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21903,7 +21902,7 @@ void FUN_00d16fb0()
     Obj_00d16fb0.FUN_009b08a0(Arg_00d16fb0_0, 0, 0, 0, 0, 0, 0, Arg_00d16fb0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d16fe0 (community match, verified in this file)
+// @f3 0x00d16fe0
 extern char Arg_00d16fe0_0[];
 extern char Arg_00d16fe0_7[];
 struct Shim_00d16fe0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21913,7 +21912,7 @@ void FUN_00d16fe0()
     Obj_00d16fe0.FUN_009b08a0(Arg_00d16fe0_0, 0, 0, 0, 0, 0, 0, Arg_00d16fe0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d17010 (community match, verified in this file)
+// @f3 0x00d17010
 extern char Arg_00d17010_0[];
 extern char Arg_00d17010_7[];
 struct Shim_00d17010 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21923,7 +21922,7 @@ void FUN_00d17010()
     Obj_00d17010.FUN_009b08a0(Arg_00d17010_0, 0, 0, 0, 0, 0, 0, Arg_00d17010_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d17070 (community match, verified in this file)
+// @f3 0x00d17070
 extern char Arg_00d17070_0[];
 extern char Arg_00d17070_5[];
 extern char Arg_00d17070_7[];
@@ -21934,7 +21933,7 @@ void FUN_00d17070()
     Obj_00d17070.FUN_009b08a0(Arg_00d17070_0, 0, 0, 0, 0, Arg_00d17070_5, 2, Arg_00d17070_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d170a0 (community match, verified in this file)
+// @f3 0x00d170a0
 extern char Arg_00d170a0_0[];
 extern char Arg_00d170a0_7[];
 struct Shim_00d170a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21944,7 +21943,7 @@ void FUN_00d170a0()
     Obj_00d170a0.FUN_009b08a0(Arg_00d170a0_0, 0, 0, 0, 0, 0, 0, Arg_00d170a0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d170d0 (community match, verified in this file)
+// @f3 0x00d170d0
 extern char Arg_00d170d0_0[];
 extern char Arg_00d170d0_7[];
 struct Shim_00d170d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21954,7 +21953,7 @@ void FUN_00d170d0()
     Obj_00d170d0.FUN_009b08a0(Arg_00d170d0_0, 0, 0, 0, 0, 0, 0, Arg_00d170d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17100 (community match, verified in this file)
+// @f3 0x00d17100
 extern char Arg_00d17100_0[];
 extern char Arg_00d17100_7[];
 struct Shim_00d17100 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21964,7 +21963,7 @@ void FUN_00d17100()
     Obj_00d17100.FUN_009b08a0(Arg_00d17100_0, 0, 0, 0, 0, 0, 0, Arg_00d17100_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17140 (community match, verified in this file)
+// @f3 0x00d17140
 extern char Arg_00d17140_0[];
 extern char Arg_00d17140_5[];
 extern char Arg_00d17140_7[];
@@ -21975,7 +21974,7 @@ void FUN_00d17140()
     Obj_00d17140.FUN_009b08a0(Arg_00d17140_0, 0, 0, 0, 0, Arg_00d17140_5, 1, Arg_00d17140_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d171a0 (community match, verified in this file)
+// @f3 0x00d171a0
 extern char Arg_00d171a0_0[];
 extern char Arg_00d171a0_1[];
 extern char Arg_00d171a0_7[];
@@ -21986,7 +21985,7 @@ void FUN_00d171a0()
     Obj_00d171a0.FUN_009b08a0(Arg_00d171a0_0, Arg_00d171a0_1, 0, 0, 0, 0, 0, Arg_00d171a0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17210 (community match, verified in this file)
+// @f3 0x00d17210
 extern char Arg_00d17210_0[];
 extern char Arg_00d17210_7[];
 struct Shim_00d17210 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21996,7 +21995,7 @@ void FUN_00d17210()
     Obj_00d17210.FUN_009b08a0(Arg_00d17210_0, 0, 0, 0, 0, 0, 0, Arg_00d17210_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d171e0 (community match, verified in this file)
+// @f3 0x00d171e0
 extern char Arg_00d171e0_0[];
 extern char Arg_00d171e0_5[];
 extern char Arg_00d171e0_7[];
@@ -22007,7 +22006,7 @@ void FUN_00d171e0()
     Obj_00d171e0.FUN_009b08a0(Arg_00d171e0_0, 0, 0, 0, 0, Arg_00d171e0_5, 2, Arg_00d171e0_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d17250 (community match, verified in this file)
+// @f3 0x00d17250
 extern char Arg_00d17250_0[];
 extern char Arg_00d17250_5[];
 extern char Arg_00d17250_7[];
@@ -22018,7 +22017,7 @@ void FUN_00d17250()
     Obj_00d17250.FUN_009b08a0(Arg_00d17250_0, 0, 0, 0, 0, Arg_00d17250_5, 1, Arg_00d17250_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d172a0 (community match, verified in this file)
+// @f3 0x00d172a0
 extern char Arg_00d172a0_0[];
 extern char Arg_00d172a0_5[];
 extern char Arg_00d172a0_7[];
@@ -22029,7 +22028,7 @@ void FUN_00d172a0()
     Obj_00d172a0.FUN_009b08a0(Arg_00d172a0_0, 0, 0, 0, 0, Arg_00d172a0_5, 3, Arg_00d172a0_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d172d0 (community match, verified in this file)
+// @f3 0x00d172d0
 extern char Arg_00d172d0_0[];
 extern char Arg_00d172d0_7[];
 struct Shim_00d172d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22039,7 +22038,7 @@ void FUN_00d172d0()
     Obj_00d172d0.FUN_009b08a0(Arg_00d172d0_0, 0, 0, 0, 0, 0, 0, Arg_00d172d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17300 (community match, verified in this file)
+// @f3 0x00d17300
 extern char Arg_00d17300_0[];
 extern char Arg_00d17300_7[];
 struct Shim_00d17300 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22049,7 +22048,7 @@ void FUN_00d17300()
     Obj_00d17300.FUN_009b08a0(Arg_00d17300_0, 0, 0, 0, 0, 0, 0, Arg_00d17300_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17330 (community match, verified in this file)
+// @f3 0x00d17330
 extern char Arg_00d17330_0[];
 extern char Arg_00d17330_7[];
 struct Shim_00d17330 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22059,7 +22058,7 @@ void FUN_00d17330()
     Obj_00d17330.FUN_009b08a0(Arg_00d17330_0, 0, 0, 0, 0, 0, 0, Arg_00d17330_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17360 (community match, verified in this file)
+// @f3 0x00d17360
 extern char Arg_00d17360_0[];
 extern char Arg_00d17360_7[];
 struct Shim_00d17360 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22069,7 +22068,7 @@ void FUN_00d17360()
     Obj_00d17360.FUN_009b08a0(Arg_00d17360_0, 0, 0, 0, 0, 0, 0, Arg_00d17360_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d17420 (community match, verified in this file)
+// @f3 0x00d17420
 extern char Arg_00d17420_0[];
 extern char Arg_00d17420_7[];
 struct Shim_00d17420 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22079,7 +22078,7 @@ void FUN_00d17420()
     Obj_00d17420.FUN_009b08a0(Arg_00d17420_0, 0, 0, 0, 0, 0, 0, Arg_00d17420_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d173c0 (community match, verified in this file)
+// @f3 0x00d173c0
 extern char Arg_00d173c0_0[];
 extern char Arg_00d173c0_7[];
 struct Shim_00d173c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22089,7 +22088,7 @@ void FUN_00d173c0()
     Obj_00d173c0.FUN_009b08a0(Arg_00d173c0_0, 0, 0, 0, 0, 0, 0, Arg_00d173c0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d174a0 (community match, verified in this file)
+// @f3 0x00d174a0
 extern char Arg_00d174a0_0[];
 extern char Arg_00d174a0_7[];
 struct Shim_00d174a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22099,7 +22098,7 @@ void FUN_00d174a0()
     Obj_00d174a0.FUN_009b08a0(Arg_00d174a0_0, 0, 0, 0, 0, 0, 0, Arg_00d174a0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17460 (community match, verified in this file)
+// @f3 0x00d17460
 extern char Arg_00d17460_0[];
 extern char Arg_00d17460_7[];
 struct Shim_00d17460 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22109,7 +22108,7 @@ void FUN_00d17460()
     Obj_00d17460.FUN_009b08a0(Arg_00d17460_0, 0, 0, 0, 0, 0, 0, Arg_00d17460_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17510 (community match, verified in this file)
+// @f3 0x00d17510
 extern char Arg_00d17510_0[];
 extern char Arg_00d17510_7[];
 struct Shim_00d17510 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22119,7 +22118,7 @@ void FUN_00d17510()
     Obj_00d17510.FUN_009b08a0(Arg_00d17510_0, 0, 0, 0, 0, 0, 0, Arg_00d17510_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17540 (community match, verified in this file)
+// @f3 0x00d17540
 extern char Arg_00d17540_0[];
 extern char Arg_00d17540_5[];
 extern char Arg_00d17540_7[];
@@ -22130,7 +22129,7 @@ void FUN_00d17540()
     Obj_00d17540.FUN_009b08a0(Arg_00d17540_0, 0, 0, 0, 0, Arg_00d17540_5, 1, Arg_00d17540_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17570 (community match, verified in this file)
+// @f3 0x00d17570
 extern char Arg_00d17570_0[];
 extern char Arg_00d17570_7[];
 struct Shim_00d17570 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22140,7 +22139,7 @@ void FUN_00d17570()
     Obj_00d17570.FUN_009b08a0(Arg_00d17570_0, 0, 0, 0, 0, 0, 0, Arg_00d17570_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d175a0 (community match, verified in this file)
+// @f3 0x00d175a0
 extern char Arg_00d175a0_0[];
 extern char Arg_00d175a0_7[];
 struct Shim_00d175a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22150,7 +22149,7 @@ void FUN_00d175a0()
     Obj_00d175a0.FUN_009b08a0(Arg_00d175a0_0, 0, 0, 0, 0, 0, 0, Arg_00d175a0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17600 (community match, verified in this file)
+// @f3 0x00d17600
 extern char Arg_00d17600_0[];
 extern char Arg_00d17600_1[];
 extern char Arg_00d17600_7[];
@@ -22161,7 +22160,7 @@ void FUN_00d17600()
     Obj_00d17600.FUN_009b08a0(Arg_00d17600_0, Arg_00d17600_1, 0, 0, 0, 0, 0, Arg_00d17600_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17630 (community match, verified in this file)
+// @f3 0x00d17630
 extern char Arg_00d17630_0[];
 extern char Arg_00d17630_7[];
 struct Shim_00d17630 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22171,7 +22170,7 @@ void FUN_00d17630()
     Obj_00d17630.FUN_009b08a0(Arg_00d17630_0, 0, 0, 0, 0, 0, 0, Arg_00d17630_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17660 (community match, verified in this file)
+// @f3 0x00d17660
 extern char Arg_00d17660_0[];
 extern char Arg_00d17660_7[];
 struct Shim_00d17660 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22181,7 +22180,7 @@ void FUN_00d17660()
     Obj_00d17660.FUN_009b08a0(Arg_00d17660_0, 0, 0, 0, 0, 0, 0, Arg_00d17660_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17690 (community match, verified in this file)
+// @f3 0x00d17690
 extern char Arg_00d17690_0[];
 extern char Arg_00d17690_7[];
 struct Shim_00d17690 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22191,7 +22190,7 @@ void FUN_00d17690()
     Obj_00d17690.FUN_009b08a0(Arg_00d17690_0, 0, 0, 0, 0, 0, 0, Arg_00d17690_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d176f0 (community match, verified in this file)
+// @f3 0x00d176f0
 extern char Arg_00d176f0_0[];
 extern char Arg_00d176f0_7[];
 struct Shim_00d176f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22201,7 +22200,7 @@ void FUN_00d176f0()
     Obj_00d176f0.FUN_009b08a0(Arg_00d176f0_0, 0, 0, 0, 0, 0, 0, Arg_00d176f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17720 (community match, verified in this file)
+// @f3 0x00d17720
 extern char Arg_00d17720_0[];
 extern char Arg_00d17720_7[];
 struct Shim_00d17720 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22211,7 +22210,7 @@ void FUN_00d17720()
     Obj_00d17720.FUN_009b08a0(Arg_00d17720_0, 0, 0, 0, 0, 0, 0, Arg_00d17720_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17750 (community match, verified in this file)
+// @f3 0x00d17750
 extern char Arg_00d17750_0[];
 extern char Arg_00d17750_7[];
 struct Shim_00d17750 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22221,7 +22220,7 @@ void FUN_00d17750()
     Obj_00d17750.FUN_009b08a0(Arg_00d17750_0, 0, 0, 0, 0, 0, 0, Arg_00d17750_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17780 (community match, verified in this file)
+// @f3 0x00d17780
 extern char Arg_00d17780_0[];
 extern char Arg_00d17780_1[];
 extern char Arg_00d17780_7[];
@@ -22232,7 +22231,7 @@ void FUN_00d17780()
     Obj_00d17780.FUN_009b08a0(Arg_00d17780_0, Arg_00d17780_1, 0, 0, 0, 0, 0, Arg_00d17780_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d177c0 (community match, verified in this file)
+// @f3 0x00d177c0
 extern char Arg_00d177c0_0[];
 extern char Arg_00d177c0_5[];
 extern char Arg_00d177c0_7[];
@@ -22243,7 +22242,7 @@ void FUN_00d177c0()
     Obj_00d177c0.FUN_009b08a0(Arg_00d177c0_0, 0, 0, 0, 0, Arg_00d177c0_5, 1, Arg_00d177c0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d177f0 (community match, verified in this file)
+// @f3 0x00d177f0
 extern char Arg_00d177f0_0[];
 extern char Arg_00d177f0_7[];
 struct Shim_00d177f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22253,7 +22252,7 @@ void FUN_00d177f0()
     Obj_00d177f0.FUN_009b08a0(Arg_00d177f0_0, 0, 0, 0, 0, 0, 0, Arg_00d177f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17820 (community match, verified in this file)
+// @f3 0x00d17820
 extern char Arg_00d17820_0[];
 extern char Arg_00d17820_1[];
 extern char Arg_00d17820_5[];
@@ -22265,7 +22264,7 @@ void FUN_00d17820()
     Obj_00d17820.FUN_009b08a0(Arg_00d17820_0, Arg_00d17820_1, 0, 0, 0, Arg_00d17820_5, 1, Arg_00d17820_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d17860 (community match, verified in this file)
+// @f3 0x00d17860
 extern char Arg_00d17860_0[];
 extern char Arg_00d17860_5[];
 extern char Arg_00d17860_7[];
@@ -22276,7 +22275,7 @@ void FUN_00d17860()
     Obj_00d17860.FUN_009b08a0(Arg_00d17860_0, 0, 0, 0, 0, Arg_00d17860_5, 1, Arg_00d17860_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d17890 (community match, verified in this file)
+// @f3 0x00d17890
 extern char Arg_00d17890_0[];
 extern char Arg_00d17890_7[];
 struct Shim_00d17890 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22286,7 +22285,7 @@ void FUN_00d17890()
     Obj_00d17890.FUN_009b08a0(Arg_00d17890_0, 0, 0, 0, 0, 0, 0, Arg_00d17890_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d178c0 (community match, verified in this file)
+// @f3 0x00d178c0
 extern char Arg_00d178c0_0[];
 extern char Arg_00d178c0_7[];
 struct Shim_00d178c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22296,7 +22295,7 @@ void FUN_00d178c0()
     Obj_00d178c0.FUN_009b08a0(Arg_00d178c0_0, 0, 0, 0, 0, 0, 0, Arg_00d178c0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17900 (community match, verified in this file)
+// @f3 0x00d17900
 extern char Arg_00d17900_0[];
 extern char Arg_00d17900_5[];
 extern char Arg_00d17900_7[];
@@ -22307,7 +22306,7 @@ void FUN_00d17900()
     Obj_00d17900.FUN_009b08a0(Arg_00d17900_0, 0, 0, 0, 0, Arg_00d17900_5, 1, Arg_00d17900_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d17930 (community match, verified in this file)
+// @f3 0x00d17930
 extern char Arg_00d17930_0[];
 extern char Arg_00d17930_1[];
 extern char Arg_00d17930_7[];
@@ -22318,7 +22317,7 @@ void FUN_00d17930()
     Obj_00d17930.FUN_009b08a0(Arg_00d17930_0, Arg_00d17930_1, 0, 0, 0, 0, 0, Arg_00d17930_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17960 (community match, verified in this file)
+// @f3 0x00d17960
 extern char Arg_00d17960_0[];
 extern char Arg_00d17960_7[];
 struct Shim_00d17960 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22328,7 +22327,7 @@ void FUN_00d17960()
     Obj_00d17960.FUN_009b08a0(Arg_00d17960_0, 0, 0, 0, 0, 0, 0, Arg_00d17960_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17990 (community match, verified in this file)
+// @f3 0x00d17990
 extern char Arg_00d17990_0[];
 extern char Arg_00d17990_7[];
 struct Shim_00d17990 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22338,7 +22337,7 @@ void FUN_00d17990()
     Obj_00d17990.FUN_009b08a0(Arg_00d17990_0, 0, 0, 0, 0, 0, 0, Arg_00d17990_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d179c0 (community match, verified in this file)
+// @f3 0x00d179c0
 extern char Arg_00d179c0_0[];
 extern char Arg_00d179c0_7[];
 struct Shim_00d179c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22348,7 +22347,7 @@ void FUN_00d179c0()
     Obj_00d179c0.FUN_009b08a0(Arg_00d179c0_0, 0, 0, 0, 0, 0, 0, Arg_00d179c0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d179f0 (community match, verified in this file)
+// @f3 0x00d179f0
 extern char Arg_00d179f0_0[];
 extern char Arg_00d179f0_7[];
 struct Shim_00d179f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22358,7 +22357,7 @@ void FUN_00d179f0()
     Obj_00d179f0.FUN_009b08a0(Arg_00d179f0_0, 0, 0, 0, 0, 0, 0, Arg_00d179f0_7, 0xc, 0, 0, 0);
 }
 
-// @f3 0x00d17a20 (community match, verified in this file)
+// @f3 0x00d17a20
 extern char Arg_00d17a20_0[];
 extern char Arg_00d17a20_7[];
 struct Shim_00d17a20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22368,7 +22367,7 @@ void FUN_00d17a20()
     Obj_00d17a20.FUN_009b08a0(Arg_00d17a20_0, 0, 0, 0, 0, 0, 0, Arg_00d17a20_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17a50 (community match, verified in this file)
+// @f3 0x00d17a50
 extern char Arg_00d17a50_0[];
 extern char Arg_00d17a50_7[];
 struct Shim_00d17a50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22378,7 +22377,7 @@ void FUN_00d17a50()
     Obj_00d17a50.FUN_009b08a0(Arg_00d17a50_0, 0, 0, 0, 0, 0, 0, Arg_00d17a50_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17a80 (community match, verified in this file)
+// @f3 0x00d17a80
 extern char Arg_00d17a80_0[];
 extern char Arg_00d17a80_7[];
 struct Shim_00d17a80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22388,7 +22387,7 @@ void FUN_00d17a80()
     Obj_00d17a80.FUN_009b08a0(Arg_00d17a80_0, 0, 0, 0, 0, 0, 0, Arg_00d17a80_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17ab0 (community match, verified in this file)
+// @f3 0x00d17ab0
 extern char Arg_00d17ab0_0[];
 extern char Arg_00d17ab0_7[];
 struct Shim_00d17ab0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22398,7 +22397,7 @@ void FUN_00d17ab0()
     Obj_00d17ab0.FUN_009b08a0(Arg_00d17ab0_0, 0, 0, 0, 0, 0, 0, Arg_00d17ab0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17ae0 (community match, verified in this file)
+// @f3 0x00d17ae0
 extern char Arg_00d17ae0_0[];
 extern char Arg_00d17ae0_7[];
 struct Shim_00d17ae0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22408,7 +22407,7 @@ void FUN_00d17ae0()
     Obj_00d17ae0.FUN_009b08a0(Arg_00d17ae0_0, 0, 0, 0, 0, 0, 0, Arg_00d17ae0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17b10 (community match, verified in this file)
+// @f3 0x00d17b10
 extern char Arg_00d17b10_0[];
 extern char Arg_00d17b10_7[];
 struct Shim_00d17b10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22418,7 +22417,7 @@ void FUN_00d17b10()
     Obj_00d17b10.FUN_009b08a0(Arg_00d17b10_0, 0, 0, 0, 0, 0, 0, Arg_00d17b10_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17b40 (community match, verified in this file)
+// @f3 0x00d17b40
 extern char Arg_00d17b40_0[];
 extern char Arg_00d17b40_7[];
 struct Shim_00d17b40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22428,7 +22427,7 @@ void FUN_00d17b40()
     Obj_00d17b40.FUN_009b08a0(Arg_00d17b40_0, 0, 0, 0, 0, 0, 0, Arg_00d17b40_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d17ba0 (community match, verified in this file)
+// @f3 0x00d17ba0
 extern char Arg_00d17ba0_0[];
 extern char Arg_00d17ba0_7[];
 struct Shim_00d17ba0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22438,7 +22437,7 @@ void FUN_00d17ba0()
     Obj_00d17ba0.FUN_009b08a0(Arg_00d17ba0_0, 0, 0, 0, 0, 0, 0, Arg_00d17ba0_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d17bd0 (community match, verified in this file)
+// @f3 0x00d17bd0
 extern char Arg_00d17bd0_0[];
 extern char Arg_00d17bd0_7[];
 struct Shim_00d17bd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22448,7 +22447,7 @@ void FUN_00d17bd0()
     Obj_00d17bd0.FUN_009b08a0(Arg_00d17bd0_0, 0, 0, 0, 0, 0, 0, Arg_00d17bd0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d17c00 (community match, verified in this file)
+// @f3 0x00d17c00
 extern char Arg_00d17c00_0[];
 extern char Arg_00d17c00_7[];
 struct Shim_00d17c00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22458,7 +22457,7 @@ void FUN_00d17c00()
     Obj_00d17c00.FUN_009b08a0(Arg_00d17c00_0, 0, 0, 0, 0, 0, 0, Arg_00d17c00_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d17c30 (community match, verified in this file)
+// @f3 0x00d17c30
 extern char Arg_00d17c30_0[];
 extern char Arg_00d17c30_7[];
 extern char Arg_00d17c30_9[];
@@ -22469,7 +22468,7 @@ void FUN_00d17c30()
     Obj_00d17c30.FUN_009b08a0(Arg_00d17c30_0, 0, 0, 0, 0, 0, 0, Arg_00d17c30_7, 0xd, (int)Arg_00d17c30_9, 0, 0);
 }
 
-// @f3 0x00d17c60 (community match, verified in this file)
+// @f3 0x00d17c60
 extern char Arg_00d17c60_0[];
 extern char Arg_00d17c60_1[];
 extern char Arg_00d17c60_7[];
@@ -22480,7 +22479,7 @@ void FUN_00d17c60()
     Obj_00d17c60.FUN_009b08a0(Arg_00d17c60_0, Arg_00d17c60_1, 0, 0, 0, 0, 0, Arg_00d17c60_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17c90 (community match, verified in this file)
+// @f3 0x00d17c90
 extern char Arg_00d17c90_0[];
 extern char Arg_00d17c90_7[];
 struct Shim_00d17c90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22490,7 +22489,7 @@ void FUN_00d17c90()
     Obj_00d17c90.FUN_009b08a0(Arg_00d17c90_0, 0, 0, 0, 0, 0, 0, Arg_00d17c90_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d17cc0 (community match, verified in this file)
+// @f3 0x00d17cc0
 extern char Arg_00d17cc0_0[];
 extern char Arg_00d17cc0_7[];
 struct Shim_00d17cc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22500,7 +22499,7 @@ void FUN_00d17cc0()
     Obj_00d17cc0.FUN_009b08a0(Arg_00d17cc0_0, 0, 0, 0, 0, 0, 0, Arg_00d17cc0_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d17d20 (community match, verified in this file)
+// @f3 0x00d17d20
 extern char Arg_00d17d20_0[];
 extern char Arg_00d17d20_7[];
 struct Shim_00d17d20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22510,7 +22509,7 @@ void FUN_00d17d20()
     Obj_00d17d20.FUN_009b08a0(Arg_00d17d20_0, 0, 0, 0, 0, 0, 0, Arg_00d17d20_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d17d50 (community match, verified in this file)
+// @f3 0x00d17d50
 extern char Arg_00d17d50_0[];
 extern char Arg_00d17d50_7[];
 struct Shim_00d17d50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22520,7 +22519,7 @@ void FUN_00d17d50()
     Obj_00d17d50.FUN_009b08a0(Arg_00d17d50_0, 0, 0, 0, 0, 0, 0, Arg_00d17d50_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17db0 (community match, verified in this file)
+// @f3 0x00d17db0
 extern char Arg_00d17db0_0[];
 extern char Arg_00d17db0_7[];
 struct Shim_00d17db0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22530,7 +22529,7 @@ void FUN_00d17db0()
     Obj_00d17db0.FUN_009b08a0(Arg_00d17db0_0, 0, 0, 0, 0, 0, 0, Arg_00d17db0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d17d80 (community match, verified in this file)
+// @f3 0x00d17d80
 extern char Arg_00d17d80_0[];
 extern char Arg_00d17d80_7[];
 struct Shim_00d17d80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22540,7 +22539,7 @@ void FUN_00d17d80()
     Obj_00d17d80.FUN_009b08a0(Arg_00d17d80_0, 0, 0, 0, 0, 0, 0, Arg_00d17d80_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d17de0 (community match, verified in this file)
+// @f3 0x00d17de0
 extern char Arg_00d17de0_0[];
 extern char Arg_00d17de0_1[];
 extern char Arg_00d17de0_5[];
@@ -22552,7 +22551,7 @@ void FUN_00d17de0()
     Obj_00d17de0.FUN_009b08a0(Arg_00d17de0_0, Arg_00d17de0_1, 0, 0, 0, Arg_00d17de0_5, 1, Arg_00d17de0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d17e40 (community match, verified in this file)
+// @f3 0x00d17e40
 extern char Arg_00d17e40_0[];
 struct Shim_00d17e40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d17e40 Obj_00d17e40;
@@ -22561,7 +22560,7 @@ void FUN_00d17e40()
     Obj_00d17e40.FUN_009b08a0(Arg_00d17e40_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d17eb0 (community match, verified in this file)
+// @f3 0x00d17eb0
 extern char Arg_00d17eb0_0[];
 extern char Arg_00d17eb0_1[];
 extern char Arg_00d17eb0_5[];
@@ -22572,7 +22571,7 @@ void FUN_00d17eb0()
     Obj_00d17eb0.FUN_009b08a0(Arg_00d17eb0_0, Arg_00d17eb0_1, 0, 0, 0, Arg_00d17eb0_5, 1, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d17e80 (community match, verified in this file)
+// @f3 0x00d17e80
 extern char Arg_00d17e80_0[];
 extern char Arg_00d17e80_1[];
 extern char Arg_00d17e80_5[];
@@ -22584,7 +22583,7 @@ void FUN_00d17e80()
     Obj_00d17e80.FUN_009b08a0(Arg_00d17e80_0, Arg_00d17e80_1, 0, 0, 4, Arg_00d17e80_5, 1, Arg_00d17e80_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d17ee0 (community match, verified in this file)
+// @f3 0x00d17ee0
 extern char Arg_00d17ee0_0[];
 struct Shim_00d17ee0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d17ee0 Obj_00d17ee0;
@@ -22593,7 +22592,7 @@ void FUN_00d17ee0()
     Obj_00d17ee0.FUN_009b08a0(Arg_00d17ee0_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d17f40 (community match, verified in this file)
+// @f3 0x00d17f40
 extern char Arg_00d17f40_0[];
 extern char Arg_00d17f40_1[];
 struct Shim_00d17f40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22603,7 +22602,7 @@ void FUN_00d17f40()
     Obj_00d17f40.FUN_009b08a0(Arg_00d17f40_0, Arg_00d17f40_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d17fa0 (community match, verified in this file)
+// @f3 0x00d17fa0
 extern char Arg_00d17fa0_0[];
 extern char Arg_00d17fa0_1[];
 extern char Arg_00d17fa0_7[];
@@ -22614,7 +22613,7 @@ void FUN_00d17fa0()
     Obj_00d17fa0.FUN_009b08a0(Arg_00d17fa0_0, Arg_00d17fa0_1, 0, 0, 0, 0, 0, Arg_00d17fa0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d17f70 (community match, verified in this file)
+// @f3 0x00d17f70
 extern char Arg_00d17f70_0[];
 extern char Arg_00d17f70_1[];
 extern char Arg_00d17f70_7[];
@@ -22625,7 +22624,7 @@ void FUN_00d17f70()
     Obj_00d17f70.FUN_009b08a0(Arg_00d17f70_0, Arg_00d17f70_1, 0, 0, 0, 0, 0, Arg_00d17f70_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d17fd0 (community match, verified in this file)
+// @f3 0x00d17fd0
 extern char Arg_00d17fd0_0[];
 extern char Arg_00d17fd0_1[];
 struct Shim_00d17fd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22635,7 +22634,7 @@ void FUN_00d17fd0()
     Obj_00d17fd0.FUN_009b08a0(Arg_00d17fd0_0, Arg_00d17fd0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d18420 (community match, verified in this file)
+// @f3 0x00d18420
 extern char Arg_00d18420_0[];
 extern char Arg_00d18420_1[];
 extern char Arg_00d18420_7[];
@@ -22646,7 +22645,7 @@ void FUN_00d18420()
     Obj_00d18420.FUN_009b08a0(Arg_00d18420_0, Arg_00d18420_1, 0, 0, 0, 0, 0, Arg_00d18420_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18450 (community match, verified in this file)
+// @f3 0x00d18450
 extern char Arg_00d18450_0[];
 extern char Arg_00d18450_1[];
 extern char Arg_00d18450_7[];
@@ -22657,7 +22656,7 @@ void FUN_00d18450()
     Obj_00d18450.FUN_009b08a0(Arg_00d18450_0, Arg_00d18450_1, 0, 0, 0, 0, 0, Arg_00d18450_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d184b0 (community match, verified in this file)
+// @f3 0x00d184b0
 extern char Arg_00d184b0_0[];
 extern char Arg_00d184b0_1[];
 struct Shim_00d184b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22667,7 +22666,7 @@ void FUN_00d184b0()
     Obj_00d184b0.FUN_009b08a0(Arg_00d184b0_0, Arg_00d184b0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d18550 (community match, verified in this file)
+// @f3 0x00d18550
 extern char Arg_00d18550_0[];
 extern char Arg_00d18550_1[];
 extern char Arg_00d18550_7[];
@@ -22679,7 +22678,7 @@ void FUN_00d18550()
     Obj_00d18550.FUN_009b08a0(Arg_00d18550_0, Arg_00d18550_1, 0, 0, 1, 0, 0, Arg_00d18550_7, 9, (int)Arg_00d18550_9, 0, 0);
 }
 
-// @f3 0x00d18510 (community match, verified in this file)
+// @f3 0x00d18510
 extern char Arg_00d18510_0[];
 extern char Arg_00d18510_1[];
 extern char Arg_00d18510_7[];
@@ -22690,7 +22689,7 @@ void FUN_00d18510()
     Obj_00d18510.FUN_009b08a0(Arg_00d18510_0, Arg_00d18510_1, 0, 0, 0, 0, 0, Arg_00d18510_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d185b0 (community match, verified in this file)
+// @f3 0x00d185b0
 extern char Arg_00d185b0_0[];
 extern char Arg_00d185b0_1[];
 extern char Arg_00d185b0_5[];
@@ -22702,7 +22701,7 @@ void FUN_00d185b0()
     Obj_00d185b0.FUN_009b08a0(Arg_00d185b0_0, Arg_00d185b0_1, 0, 0, 0, Arg_00d185b0_5, 1, Arg_00d185b0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d185e0 (community match, verified in this file)
+// @f3 0x00d185e0
 extern char Arg_00d185e0_0[];
 extern char Arg_00d185e0_1[];
 extern char Arg_00d185e0_7[];
@@ -22713,7 +22712,7 @@ void FUN_00d185e0()
     Obj_00d185e0.FUN_009b08a0(Arg_00d185e0_0, Arg_00d185e0_1, 0, 0, 0, 0, 0, Arg_00d185e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d18640 (community match, verified in this file)
+// @f3 0x00d18640
 extern char Arg_00d18640_0[];
 extern char Arg_00d18640_1[];
 extern char Arg_00d18640_7[];
@@ -22724,7 +22723,7 @@ void FUN_00d18640()
     Obj_00d18640.FUN_009b08a0(Arg_00d18640_0, Arg_00d18640_1, 0, 0, 0, 0, 0, Arg_00d18640_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d18670 (community match, verified in this file)
+// @f3 0x00d18670
 extern char Arg_00d18670_0[];
 extern char Arg_00d18670_1[];
 extern char Arg_00d18670_7[];
@@ -22735,7 +22734,7 @@ void FUN_00d18670()
     Obj_00d18670.FUN_009b08a0(Arg_00d18670_0, Arg_00d18670_1, 0, 0, 0, 0, 0, Arg_00d18670_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d186a0 (community match, verified in this file)
+// @f3 0x00d186a0
 extern char Arg_00d186a0_0[];
 extern char Arg_00d186a0_7[];
 struct Shim_00d186a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22745,7 +22744,7 @@ void FUN_00d186a0()
     Obj_00d186a0.FUN_009b08a0(Arg_00d186a0_0, 0, 0, 0, 0, 0, 0, Arg_00d186a0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d186d0 (community match, verified in this file)
+// @f3 0x00d186d0
 extern char Arg_00d186d0_0[];
 extern char Arg_00d186d0_1[];
 extern char Arg_00d186d0_7[];
@@ -22756,7 +22755,7 @@ void FUN_00d186d0()
     Obj_00d186d0.FUN_009b08a0(Arg_00d186d0_0, Arg_00d186d0_1, 0, 0, 0, 0, 0, Arg_00d186d0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d18700 (community match, verified in this file)
+// @f3 0x00d18700
 extern char Arg_00d18700_0[];
 extern char Arg_00d18700_1[];
 extern char Arg_00d18700_5[];
@@ -22769,7 +22768,7 @@ void FUN_00d18700()
     Obj_00d18700.FUN_009b08a0(Arg_00d18700_0, Arg_00d18700_1, 0, 0, 0, Arg_00d18700_5, 1, Arg_00d18700_7, 6, (int)Arg_00d18700_9, 0, 0);
 }
 
-// @f3 0x00d18770 (community match, verified in this file)
+// @f3 0x00d18770
 extern char Arg_00d18770_0[];
 extern char Arg_00d18770_7[];
 struct Shim_00d18770 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22779,7 +22778,7 @@ void FUN_00d18770()
     Obj_00d18770.FUN_009b08a0(Arg_00d18770_0, 0, 0, 0, 0, 0, 0, Arg_00d18770_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d18740 (community match, verified in this file)
+// @f3 0x00d18740
 extern char Arg_00d18740_0[];
 extern char Arg_00d18740_7[];
 struct Shim_00d18740 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22789,7 +22788,7 @@ void FUN_00d18740()
     Obj_00d18740.FUN_009b08a0(Arg_00d18740_0, 0, 0, 0, 0, 0, 0, Arg_00d18740_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d187a0 (community match, verified in this file)
+// @f3 0x00d187a0
 extern char Arg_00d187a0_0[];
 extern char Arg_00d187a0_1[];
 extern char Arg_00d187a0_7[];
@@ -22800,7 +22799,7 @@ void FUN_00d187a0()
     Obj_00d187a0.FUN_009b08a0(Arg_00d187a0_0, Arg_00d187a0_1, 0, 0, 0, 0, 0, Arg_00d187a0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d187d0 (community match, verified in this file)
+// @f3 0x00d187d0
 extern char Arg_00d187d0_0[];
 extern char Arg_00d187d0_1[];
 extern char Arg_00d187d0_7[];
@@ -22811,7 +22810,7 @@ void FUN_00d187d0()
     Obj_00d187d0.FUN_009b08a0(Arg_00d187d0_0, Arg_00d187d0_1, 0, 0, 0, 0, 0, Arg_00d187d0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d18810 (community match, verified in this file)
+// @f3 0x00d18810
 extern char Arg_00d18810_0[];
 extern char Arg_00d18810_1[];
 extern char Arg_00d18810_7[];
@@ -22823,7 +22822,7 @@ void FUN_00d18810()
     Obj_00d18810.FUN_009b08a0(Arg_00d18810_0, Arg_00d18810_1, 0, 0, 0, 0, 0, Arg_00d18810_7, 7, (int)Arg_00d18810_9, 0, 0);
 }
 
-// @f3 0x00d18840 (community match, verified in this file)
+// @f3 0x00d18840
 extern char Arg_00d18840_0[];
 extern char Arg_00d18840_1[];
 struct Shim_00d18840 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22833,7 +22832,7 @@ void FUN_00d18840()
     Obj_00d18840.FUN_009b08a0(Arg_00d18840_0, Arg_00d18840_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d18870 (community match, verified in this file)
+// @f3 0x00d18870
 extern char Arg_00d18870_0[];
 extern char Arg_00d18870_1[];
 struct Shim_00d18870 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22843,7 +22842,7 @@ void FUN_00d18870()
     Obj_00d18870.FUN_009b08a0(Arg_00d18870_0, Arg_00d18870_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d188a0 (community match, verified in this file)
+// @f3 0x00d188a0
 extern char Arg_00d188a0_0[];
 extern char Arg_00d188a0_1[];
 extern char Arg_00d188a0_7[];
@@ -22854,7 +22853,7 @@ void FUN_00d188a0()
     Obj_00d188a0.FUN_009b08a0(Arg_00d188a0_0, Arg_00d188a0_1, 0, 0, 0, 0, 0, Arg_00d188a0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d188d0 (community match, verified in this file)
+// @f3 0x00d188d0
 extern char Arg_00d188d0_0[];
 extern char Arg_00d188d0_1[];
 extern char Arg_00d188d0_7[];
@@ -22865,7 +22864,7 @@ void FUN_00d188d0()
     Obj_00d188d0.FUN_009b08a0(Arg_00d188d0_0, Arg_00d188d0_1, 0, 0, 0, 0, 0, Arg_00d188d0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d18900 (community match, verified in this file)
+// @f3 0x00d18900
 extern char Arg_00d18900_0[];
 extern char Arg_00d18900_1[];
 extern char Arg_00d18900_7[];
@@ -22876,7 +22875,7 @@ void FUN_00d18900()
     Obj_00d18900.FUN_009b08a0(Arg_00d18900_0, Arg_00d18900_1, 0, 0, 0, 0, 0, Arg_00d18900_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18960 (community match, verified in this file)
+// @f3 0x00d18960
 extern char Arg_00d18960_0[];
 extern char Arg_00d18960_1[];
 extern char Arg_00d18960_7[];
@@ -22887,7 +22886,7 @@ void FUN_00d18960()
     Obj_00d18960.FUN_009b08a0(Arg_00d18960_0, Arg_00d18960_1, 0, 0, 0, 0, 0, Arg_00d18960_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1b130 (community match, verified in this file)
+// @f3 0x00d1b130
 namespace f3_00d1b130 {
 struct Obj_01109da4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -22902,7 +22901,7 @@ void __cdecl FUN_00d1b130() {
     f3_00d1b130::DAT_01109da4.FUN_009b08a0(&f3_00d1b130::DAT_00e4317c, &f3_00d1b130::DAT_01109d14, 0, 0, 0, 0, 0, &f3_00d1b130::DAT_00fae6c8, 1, 0, 0, 0);
 }
 
-// @f3 0x00d18990 (community match, verified in this file)
+// @f3 0x00d18990
 extern char Arg_00d18990_0[];
 extern char Arg_00d18990_1[];
 extern char Arg_00d18990_7[];
@@ -22913,7 +22912,7 @@ void FUN_00d18990()
     Obj_00d18990.FUN_009b08a0(Arg_00d18990_0, Arg_00d18990_1, 0, 0, 0, 0, 0, Arg_00d18990_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d189c0 (community match, verified in this file)
+// @f3 0x00d189c0
 extern char Arg_00d189c0_0[];
 extern char Arg_00d189c0_1[];
 extern char Arg_00d189c0_7[];
@@ -22924,7 +22923,7 @@ void FUN_00d189c0()
     Obj_00d189c0.FUN_009b08a0(Arg_00d189c0_0, Arg_00d189c0_1, 0, 0, 1, 0, 0, Arg_00d189c0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d189f0 (community match, verified in this file)
+// @f3 0x00d189f0
 extern char Arg_00d189f0_0[];
 extern char Arg_00d189f0_7[];
 struct Shim_00d189f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22934,7 +22933,7 @@ void FUN_00d189f0()
     Obj_00d189f0.FUN_009b08a0(Arg_00d189f0_0, 0, 0, 0, 0, 0, 0, Arg_00d189f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18a50 (community match, verified in this file)
+// @f3 0x00d18a50
 extern char Arg_00d18a50_0[];
 extern char Arg_00d18a50_1[];
 extern char Arg_00d18a50_7[];
@@ -22945,7 +22944,7 @@ void FUN_00d18a50()
     Obj_00d18a50.FUN_009b08a0(Arg_00d18a50_0, Arg_00d18a50_1, 0, 0, 0, 0, 0, Arg_00d18a50_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18a80 (community match, verified in this file)
+// @f3 0x00d18a80
 extern char Arg_00d18a80_0[];
 extern char Arg_00d18a80_1[];
 struct Shim_00d18a80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22955,7 +22954,7 @@ void FUN_00d18a80()
     Obj_00d18a80.FUN_009b08a0(Arg_00d18a80_0, Arg_00d18a80_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d18ab0 (community match, verified in this file)
+// @f3 0x00d18ab0
 extern char Arg_00d18ab0_0[];
 extern char Arg_00d18ab0_1[];
 extern char Arg_00d18ab0_7[];
@@ -22966,7 +22965,7 @@ void FUN_00d18ab0()
     Obj_00d18ab0.FUN_009b08a0(Arg_00d18ab0_0, Arg_00d18ab0_1, 0, 0, 0, 0, 0, Arg_00d18ab0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d18ae0 (community match, verified in this file)
+// @f3 0x00d18ae0
 extern char Arg_00d18ae0_0[];
 struct Shim_00d18ae0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d18ae0 Obj_00d18ae0;
@@ -22975,7 +22974,7 @@ void FUN_00d18ae0()
     Obj_00d18ae0.FUN_009b08a0(Arg_00d18ae0_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d18b80 (community match, verified in this file)
+// @f3 0x00d18b80
 extern char Arg_00d18b80_0[];
 extern char Arg_00d18b80_5[];
 extern char Arg_00d18b80_7[];
@@ -22986,7 +22985,7 @@ void FUN_00d18b80()
     Obj_00d18b80.FUN_009b08a0(Arg_00d18b80_0, 0, 0, 0, 0, Arg_00d18b80_5, 2, Arg_00d18b80_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d18bb0 (community match, verified in this file)
+// @f3 0x00d18bb0
 extern char Arg_00d18bb0_0[];
 extern char Arg_00d18bb0_1[];
 extern char Arg_00d18bb0_7[];
@@ -22997,7 +22996,7 @@ void FUN_00d18bb0()
     Obj_00d18bb0.FUN_009b08a0(Arg_00d18bb0_0, Arg_00d18bb0_1, 0, 0, 0, 0, 0, Arg_00d18bb0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18be0 (community match, verified in this file)
+// @f3 0x00d18be0
 extern char Arg_00d18be0_0[];
 extern char Arg_00d18be0_7[];
 struct Shim_00d18be0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23007,7 +23006,7 @@ void FUN_00d18be0()
     Obj_00d18be0.FUN_009b08a0(Arg_00d18be0_0, 0, 0, 0, 0, 0, 0, Arg_00d18be0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d18c10 (community match, verified in this file)
+// @f3 0x00d18c10
 extern char Arg_00d18c10_0[];
 extern char Arg_00d18c10_1[];
 extern char Arg_00d18c10_7[];
@@ -23018,7 +23017,7 @@ void FUN_00d18c10()
     Obj_00d18c10.FUN_009b08a0(Arg_00d18c10_0, Arg_00d18c10_1, 0, 0, 0, 0, 0, Arg_00d18c10_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d18c40 (community match, verified in this file)
+// @f3 0x00d18c40
 extern char Arg_00d18c40_0[];
 extern char Arg_00d18c40_1[];
 struct Shim_00d18c40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23028,7 +23027,7 @@ void FUN_00d18c40()
     Obj_00d18c40.FUN_009b08a0(Arg_00d18c40_0, Arg_00d18c40_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d18c70 (community match, verified in this file)
+// @f3 0x00d18c70
 extern char Arg_00d18c70_0[];
 extern char Arg_00d18c70_1[];
 extern char Arg_00d18c70_7[];
@@ -23039,7 +23038,7 @@ void FUN_00d18c70()
     Obj_00d18c70.FUN_009b08a0(Arg_00d18c70_0, Arg_00d18c70_1, 0, 0, 0, 0, 0, Arg_00d18c70_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d18ca0 (community match, verified in this file)
+// @f3 0x00d18ca0
 extern char Arg_00d18ca0_0[];
 extern char Arg_00d18ca0_1[];
 extern char Arg_00d18ca0_7[];
@@ -23050,7 +23049,7 @@ void FUN_00d18ca0()
     Obj_00d18ca0.FUN_009b08a0(Arg_00d18ca0_0, Arg_00d18ca0_1, 0, 0, 0, 0, 0, Arg_00d18ca0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18e50 (community match, verified in this file)
+// @f3 0x00d18e50
 namespace f3_00d18e50 {
 struct Obj_01107bfc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -23066,7 +23065,7 @@ void __cdecl FUN_00d18e50() {
     f3_00d18e50::DAT_01107bfc.FUN_009b08a0(&f3_00d18e50::DAT_00e45724, &f3_00d18e50::DAT_0110792c, 0, 0, 0, 0, 0, &f3_00d18e50::DAT_00fa7e30, 5, &f3_00d18e50::DAT_00e4e1e8, 0, 0);
 }
 
-// @f3 0x00d18d00 (community match, verified in this file)
+// @f3 0x00d18d00
 extern char Arg_00d18d00_0[];
 extern char Arg_00d18d00_1[];
 extern char Arg_00d18d00_7[];
@@ -23077,7 +23076,7 @@ void FUN_00d18d00()
     Obj_00d18d00.FUN_009b08a0(Arg_00d18d00_0, Arg_00d18d00_1, 0, 0, 0, 0, 0, Arg_00d18d00_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18d30 (community match, verified in this file)
+// @f3 0x00d18d30
 extern char Arg_00d18d30_0[];
 extern char Arg_00d18d30_1[];
 extern char Arg_00d18d30_7[];
@@ -23088,7 +23087,7 @@ void FUN_00d18d30()
     Obj_00d18d30.FUN_009b08a0(Arg_00d18d30_0, Arg_00d18d30_1, 0, 0, 0, 0, 0, Arg_00d18d30_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d18d90 (community match, verified in this file)
+// @f3 0x00d18d90
 extern char Arg_00d18d90_0[];
 extern char Arg_00d18d90_1[];
 extern char Arg_00d18d90_7[];
@@ -23099,7 +23098,7 @@ void FUN_00d18d90()
     Obj_00d18d90.FUN_009b08a0(Arg_00d18d90_0, Arg_00d18d90_1, 0, 0, 0, 0, 0, Arg_00d18d90_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d18d60 (community match, verified in this file)
+// @f3 0x00d18d60
 extern char Arg_00d18d60_0[];
 extern char Arg_00d18d60_1[];
 extern char Arg_00d18d60_7[];
@@ -23110,7 +23109,7 @@ void FUN_00d18d60()
     Obj_00d18d60.FUN_009b08a0(Arg_00d18d60_0, Arg_00d18d60_1, 0, 0, 0, 0, 0, Arg_00d18d60_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d18dc0 (community match, verified in this file)
+// @f3 0x00d18dc0
 extern char Arg_00d18dc0_0[];
 extern char Arg_00d18dc0_1[];
 extern char Arg_00d18dc0_7[];
@@ -23121,7 +23120,7 @@ void FUN_00d18dc0()
     Obj_00d18dc0.FUN_009b08a0(Arg_00d18dc0_0, Arg_00d18dc0_1, 0, 0, 0, 0, 0, Arg_00d18dc0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d18e20 (community match, verified in this file)
+// @f3 0x00d18e20
 extern char Arg_00d18e20_0[];
 extern char Arg_00d18e20_1[];
 extern char Arg_00d18e20_7[];
@@ -23132,7 +23131,7 @@ void FUN_00d18e20()
     Obj_00d18e20.FUN_009b08a0(Arg_00d18e20_0, Arg_00d18e20_1, 0, 0, 0, 0, 0, Arg_00d18e20_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d18e80 (community match, verified in this file)
+// @f3 0x00d18e80
 extern char Arg_00d18e80_0[];
 extern char Arg_00d18e80_1[];
 extern char Arg_00d18e80_7[];
@@ -23144,7 +23143,7 @@ void FUN_00d18e80()
     Obj_00d18e80.FUN_009b08a0(Arg_00d18e80_0, Arg_00d18e80_1, 0, 0, 0, 0, 0, Arg_00d18e80_7, 6, (int)Arg_00d18e80_9, 0, 0);
 }
 
-// @f3 0x00d18ec0 (community match, verified in this file)
+// @f3 0x00d18ec0
 extern char Arg_00d18ec0_0[];
 extern char Arg_00d18ec0_1[];
 extern char Arg_00d18ec0_5[];
@@ -23157,7 +23156,7 @@ void FUN_00d18ec0()
     Obj_00d18ec0.FUN_009b08a0(Arg_00d18ec0_0, Arg_00d18ec0_1, 0, 0, 0, Arg_00d18ec0_5, 1, Arg_00d18ec0_7, 8, (int)Arg_00d18ec0_9, 0, 0);
 }
 
-// @f3 0x00d18f30 (community match, verified in this file)
+// @f3 0x00d18f30
 extern char Arg_00d18f30_0[];
 extern char Arg_00d18f30_1[];
 extern char Arg_00d18f30_7[];
@@ -23168,7 +23167,7 @@ void FUN_00d18f30()
     Obj_00d18f30.FUN_009b08a0(Arg_00d18f30_0, Arg_00d18f30_1, 0, 0, 0, 0, 0, Arg_00d18f30_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d18f00 (community match, verified in this file)
+// @f3 0x00d18f00
 extern char Arg_00d18f00_0[];
 extern char Arg_00d18f00_1[];
 extern char Arg_00d18f00_7[];
@@ -23179,7 +23178,7 @@ void FUN_00d18f00()
     Obj_00d18f00.FUN_009b08a0(Arg_00d18f00_0, Arg_00d18f00_1, 0, 0, 0, 0, 0, Arg_00d18f00_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d18f90 (community match, verified in this file)
+// @f3 0x00d18f90
 extern char Arg_00d18f90_0[];
 extern char Arg_00d18f90_1[];
 extern char Arg_00d18f90_7[];
@@ -23190,7 +23189,7 @@ void FUN_00d18f90()
     Obj_00d18f90.FUN_009b08a0(Arg_00d18f90_0, Arg_00d18f90_1, 0, 0, 0, 0, 0, Arg_00d18f90_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d18fc0 (community match, verified in this file)
+// @f3 0x00d18fc0
 extern char Arg_00d18fc0_0[];
 extern char Arg_00d18fc0_1[];
 extern char Arg_00d18fc0_7[];
@@ -23201,7 +23200,7 @@ void FUN_00d18fc0()
     Obj_00d18fc0.FUN_009b08a0(Arg_00d18fc0_0, Arg_00d18fc0_1, 0, 0, 0, 0, 0, Arg_00d18fc0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d18ff0 (community match, verified in this file)
+// @f3 0x00d18ff0
 extern char Arg_00d18ff0_0[];
 extern char Arg_00d18ff0_1[];
 extern char Arg_00d18ff0_7[];
@@ -23212,7 +23211,7 @@ void FUN_00d18ff0()
     Obj_00d18ff0.FUN_009b08a0(Arg_00d18ff0_0, Arg_00d18ff0_1, 0, 0, 0, 0, 0, Arg_00d18ff0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d19020 (community match, verified in this file)
+// @f3 0x00d19020
 extern char Arg_00d19020_0[];
 extern char Arg_00d19020_1[];
 extern char Arg_00d19020_7[];
@@ -23223,7 +23222,7 @@ void FUN_00d19020()
     Obj_00d19020.FUN_009b08a0(Arg_00d19020_0, Arg_00d19020_1, 0, 0, 0, 0, 0, Arg_00d19020_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d19050 (community match, verified in this file)
+// @f3 0x00d19050
 extern char Arg_00d19050_0[];
 extern char Arg_00d19050_1[];
 extern char Arg_00d19050_7[];
@@ -23234,7 +23233,7 @@ void FUN_00d19050()
     Obj_00d19050.FUN_009b08a0(Arg_00d19050_0, Arg_00d19050_1, 0, 0, 0, 0, 0, Arg_00d19050_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d19080 (community match, verified in this file)
+// @f3 0x00d19080
 extern char Arg_00d19080_0[];
 extern char Arg_00d19080_1[];
 extern char Arg_00d19080_7[];
@@ -23245,7 +23244,7 @@ void FUN_00d19080()
     Obj_00d19080.FUN_009b08a0(Arg_00d19080_0, Arg_00d19080_1, 0, 0, 0, 0, 0, Arg_00d19080_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d190b0 (community match, verified in this file)
+// @f3 0x00d190b0
 extern char Arg_00d190b0_0[];
 extern char Arg_00d190b0_1[];
 struct Shim_00d190b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23255,7 +23254,7 @@ void FUN_00d190b0()
     Obj_00d190b0.FUN_009b08a0(Arg_00d190b0_0, Arg_00d190b0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d190e0 (community match, verified in this file)
+// @f3 0x00d190e0
 extern char Arg_00d190e0_0[];
 extern char Arg_00d190e0_1[];
 extern char Arg_00d190e0_7[];
@@ -23266,7 +23265,7 @@ void FUN_00d190e0()
     Obj_00d190e0.FUN_009b08a0(Arg_00d190e0_0, Arg_00d190e0_1, 0, 0, 0, 0, 0, Arg_00d190e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d19110 (community match, verified in this file)
+// @f3 0x00d19110
 extern char Arg_00d19110_0[];
 extern char Arg_00d19110_7[];
 struct Shim_00d19110 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23276,7 +23275,7 @@ void FUN_00d19110()
     Obj_00d19110.FUN_009b08a0(Arg_00d19110_0, 0, 0, 0, 0, 0, 0, Arg_00d19110_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d19140 (community match, verified in this file)
+// @f3 0x00d19140
 extern char Arg_00d19140_0[];
 extern char Arg_00d19140_1[];
 extern char Arg_00d19140_7[];
@@ -23287,7 +23286,7 @@ void FUN_00d19140()
     Obj_00d19140.FUN_009b08a0(Arg_00d19140_0, Arg_00d19140_1, 0, 0, 0, 0, 0, Arg_00d19140_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d191a0 (community match, verified in this file)
+// @f3 0x00d191a0
 extern char Arg_00d191a0_0[];
 extern char Arg_00d191a0_1[];
 extern char Arg_00d191a0_7[];
@@ -23298,7 +23297,7 @@ void FUN_00d191a0()
     Obj_00d191a0.FUN_009b08a0(Arg_00d191a0_0, Arg_00d191a0_1, 0, 0, 0, 0, 0, Arg_00d191a0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d19170 (community match, verified in this file)
+// @f3 0x00d19170
 extern char Arg_00d19170_0[];
 extern char Arg_00d19170_1[];
 extern char Arg_00d19170_7[];
@@ -23309,7 +23308,7 @@ void FUN_00d19170()
     Obj_00d19170.FUN_009b08a0(Arg_00d19170_0, Arg_00d19170_1, 0, 0, 0, 0, 0, Arg_00d19170_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d191d0 (community match, verified in this file)
+// @f3 0x00d191d0
 extern char Arg_00d191d0_0[];
 extern char Arg_00d191d0_1[];
 extern char Arg_00d191d0_7[];
@@ -23320,7 +23319,7 @@ void FUN_00d191d0()
     Obj_00d191d0.FUN_009b08a0(Arg_00d191d0_0, Arg_00d191d0_1, 0, 0, 0, 0, 0, Arg_00d191d0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d19210 (community match, verified in this file)
+// @f3 0x00d19210
 extern char Arg_00d19210_0[];
 extern char Arg_00d19210_5[];
 extern char Arg_00d19210_7[];
@@ -23331,7 +23330,7 @@ void FUN_00d19210()
     Obj_00d19210.FUN_009b08a0(Arg_00d19210_0, 0, 0, 0, 0, Arg_00d19210_5, 1, Arg_00d19210_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d19270 (community match, verified in this file)
+// @f3 0x00d19270
 extern char Arg_00d19270_0[];
 extern char Arg_00d19270_7[];
 struct Shim_00d19270 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23341,7 +23340,7 @@ void FUN_00d19270()
     Obj_00d19270.FUN_009b08a0(Arg_00d19270_0, 0, 0, 0, 0, 0, 0, Arg_00d19270_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d192a0 (community match, verified in this file)
+// @f3 0x00d192a0
 extern char Arg_00d192a0_0[];
 extern char Arg_00d192a0_1[];
 extern char Arg_00d192a0_5[];
@@ -23353,7 +23352,7 @@ void FUN_00d192a0()
     Obj_00d192a0.FUN_009b08a0(Arg_00d192a0_0, Arg_00d192a0_1, 0, 0, 0, Arg_00d192a0_5, 1, Arg_00d192a0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d19310 (community match, verified in this file)
+// @f3 0x00d19310
 extern char Arg_00d19310_0[];
 extern char Arg_00d19310_7[];
 struct Shim_00d19310 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23363,7 +23362,7 @@ void FUN_00d19310()
     Obj_00d19310.FUN_009b08a0(Arg_00d19310_0, 0, 0, 0, 0, 0, 0, Arg_00d19310_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d192e0 (community match, verified in this file)
+// @f3 0x00d192e0
 extern char Arg_00d192e0_0[];
 extern char Arg_00d192e0_1[];
 extern char Arg_00d192e0_5[];
@@ -23375,7 +23374,7 @@ void FUN_00d192e0()
     Obj_00d192e0.FUN_009b08a0(Arg_00d192e0_0, Arg_00d192e0_1, 0, 0, 0, Arg_00d192e0_5, 4, Arg_00d192e0_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d19340 (community match, verified in this file)
+// @f3 0x00d19340
 extern char Arg_00d19340_0[];
 extern char Arg_00d19340_1[];
 extern char Arg_00d19340_7[];
@@ -23386,7 +23385,7 @@ void FUN_00d19340()
     Obj_00d19340.FUN_009b08a0(Arg_00d19340_0, Arg_00d19340_1, 0, 0, 0, 0, 0, Arg_00d19340_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d19370 (community match, verified in this file)
+// @f3 0x00d19370
 extern char Arg_00d19370_0[];
 extern char Arg_00d19370_5[];
 extern char Arg_00d19370_7[];
@@ -23397,7 +23396,7 @@ void FUN_00d19370()
     Obj_00d19370.FUN_009b08a0(Arg_00d19370_0, 0, 0, 0, 0, Arg_00d19370_5, 1, Arg_00d19370_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d193a0 (community match, verified in this file)
+// @f3 0x00d193a0
 extern char Arg_00d193a0_0[];
 extern char Arg_00d193a0_1[];
 extern char Arg_00d193a0_7[];
@@ -23408,7 +23407,7 @@ void FUN_00d193a0()
     Obj_00d193a0.FUN_009b08a0(Arg_00d193a0_0, Arg_00d193a0_1, 0, 0, 0, 0, 0, Arg_00d193a0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d19430 (community match, verified in this file)
+// @f3 0x00d19430
 extern char Arg_00d19430_0[];
 extern char Arg_00d19430_1[];
 extern char Arg_00d19430_7[];
@@ -23419,7 +23418,7 @@ void FUN_00d19430()
     Obj_00d19430.FUN_009b08a0(Arg_00d19430_0, Arg_00d19430_1, 0, 0, 0, 0, 0, Arg_00d19430_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d19460 (community match, verified in this file)
+// @f3 0x00d19460
 extern char Arg_00d19460_0[];
 extern char Arg_00d19460_1[];
 struct Shim_00d19460 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23429,7 +23428,7 @@ void FUN_00d19460()
     Obj_00d19460.FUN_009b08a0(Arg_00d19460_0, Arg_00d19460_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d194a0 (community match, verified in this file)
+// @f3 0x00d194a0
 extern char Arg_00d194a0_0[];
 extern char Arg_00d194a0_1[];
 extern char Arg_00d194a0_5[];
@@ -23441,7 +23440,7 @@ void FUN_00d194a0()
     Obj_00d194a0.FUN_009b08a0(Arg_00d194a0_0, Arg_00d194a0_1, 0, 0, 0, Arg_00d194a0_5, 1, Arg_00d194a0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d194d0 (community match, verified in this file)
+// @f3 0x00d194d0
 extern char Arg_00d194d0_0[];
 extern char Arg_00d194d0_7[];
 struct Shim_00d194d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23451,7 +23450,7 @@ void FUN_00d194d0()
     Obj_00d194d0.FUN_009b08a0(Arg_00d194d0_0, 0, 0, 0, 0, 0, 0, Arg_00d194d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d19560 (community match, verified in this file)
+// @f3 0x00d19560
 extern char Arg_00d19560_0[];
 extern char Arg_00d19560_1[];
 extern char Arg_00d19560_7[];
@@ -23462,7 +23461,7 @@ void FUN_00d19560()
     Obj_00d19560.FUN_009b08a0(Arg_00d19560_0, Arg_00d19560_1, 0, 0, 0, 0, 0, Arg_00d19560_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d19590 (community match, verified in this file)
+// @f3 0x00d19590
 extern char Arg_00d19590_0[];
 extern char Arg_00d19590_5[];
 extern char Arg_00d19590_7[];
@@ -23473,7 +23472,7 @@ void FUN_00d19590()
     Obj_00d19590.FUN_009b08a0(Arg_00d19590_0, 0, 0, 0, 0, Arg_00d19590_5, 1, Arg_00d19590_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d195c0 (community match, verified in this file)
+// @f3 0x00d195c0
 extern char Arg_00d195c0_0[];
 extern char Arg_00d195c0_1[];
 extern char Arg_00d195c0_5[];
@@ -23485,7 +23484,7 @@ void FUN_00d195c0()
     Obj_00d195c0.FUN_009b08a0(Arg_00d195c0_0, Arg_00d195c0_1, 0, 0, 0, Arg_00d195c0_5, 1, Arg_00d195c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d195f0 (community match, verified in this file)
+// @f3 0x00d195f0
 extern char Arg_00d195f0_0[];
 extern char Arg_00d195f0_7[];
 struct Shim_00d195f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23495,7 +23494,7 @@ void FUN_00d195f0()
     Obj_00d195f0.FUN_009b08a0(Arg_00d195f0_0, 0, 0, 0, 0, 0, 0, Arg_00d195f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d19620 (community match, verified in this file)
+// @f3 0x00d19620
 extern char Arg_00d19620_0[];
 extern char Arg_00d19620_1[];
 extern char Arg_00d19620_7[];
@@ -23506,7 +23505,7 @@ void FUN_00d19620()
     Obj_00d19620.FUN_009b08a0(Arg_00d19620_0, Arg_00d19620_1, 0, 0, 0, 0, 0, Arg_00d19620_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d19650 (community match, verified in this file)
+// @f3 0x00d19650
 extern char Arg_00d19650_0[];
 extern char Arg_00d19650_5[];
 extern char Arg_00d19650_7[];
@@ -23517,7 +23516,7 @@ void FUN_00d19650()
     Obj_00d19650.FUN_009b08a0(Arg_00d19650_0, 0, 0, 0, 0, Arg_00d19650_5, 1, Arg_00d19650_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d19680 (community match, verified in this file)
+// @f3 0x00d19680
 extern char Arg_00d19680_0[];
 extern char Arg_00d19680_1[];
 extern char Arg_00d19680_7[];
@@ -23528,7 +23527,7 @@ void FUN_00d19680()
     Obj_00d19680.FUN_009b08a0(Arg_00d19680_0, Arg_00d19680_1, 0, 0, 0, 0, 0, Arg_00d19680_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d196b0 (community match, verified in this file)
+// @f3 0x00d196b0
 extern char Arg_00d196b0_0[];
 extern char Arg_00d196b0_7[];
 struct Shim_00d196b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23538,7 +23537,7 @@ void FUN_00d196b0()
     Obj_00d196b0.FUN_009b08a0(Arg_00d196b0_0, 0, 0, 0, 0, 0, 0, Arg_00d196b0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d196e0 (community match, verified in this file)
+// @f3 0x00d196e0
 extern char Arg_00d196e0_0[];
 extern char Arg_00d196e0_1[];
 extern char Arg_00d196e0_7[];
@@ -23549,7 +23548,7 @@ void FUN_00d196e0()
     Obj_00d196e0.FUN_009b08a0(Arg_00d196e0_0, Arg_00d196e0_1, 0, 0, 0, 0, 0, Arg_00d196e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d19740 (community match, verified in this file)
+// @f3 0x00d19740
 extern char Arg_00d19740_0[];
 extern char Arg_00d19740_1[];
 struct Shim_00d19740 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23559,7 +23558,7 @@ void FUN_00d19740()
     Obj_00d19740.FUN_009b08a0(Arg_00d19740_0, Arg_00d19740_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19770 (community match, verified in this file)
+// @f3 0x00d19770
 extern char Arg_00d19770_0[];
 extern char Arg_00d19770_1[];
 extern char Arg_00d19770_7[];
@@ -23570,7 +23569,7 @@ void FUN_00d19770()
     Obj_00d19770.FUN_009b08a0(Arg_00d19770_0, Arg_00d19770_1, 0, 0, 0, 0, 0, Arg_00d19770_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d197d0 (community match, verified in this file)
+// @f3 0x00d197d0
 extern char Arg_00d197d0_0[];
 extern char Arg_00d197d0_7[];
 struct Shim_00d197d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23580,7 +23579,7 @@ void FUN_00d197d0()
     Obj_00d197d0.FUN_009b08a0(Arg_00d197d0_0, 0, 0, 0, 0, 0, 0, Arg_00d197d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d19800 (community match, verified in this file)
+// @f3 0x00d19800
 extern char Arg_00d19800_0[];
 extern char Arg_00d19800_1[];
 extern char Arg_00d19800_7[];
@@ -23591,7 +23590,7 @@ void FUN_00d19800()
     Obj_00d19800.FUN_009b08a0(Arg_00d19800_0, Arg_00d19800_1, 0, 0, 0, 0, 0, Arg_00d19800_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d19830 (community match, verified in this file)
+// @f3 0x00d19830
 extern char Arg_00d19830_0[];
 extern char Arg_00d19830_5[];
 extern char Arg_00d19830_7[];
@@ -23602,7 +23601,7 @@ void FUN_00d19830()
     Obj_00d19830.FUN_009b08a0(Arg_00d19830_0, 0, 0, 0, 0, Arg_00d19830_5, 1, Arg_00d19830_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d19860 (community match, verified in this file)
+// @f3 0x00d19860
 extern char Arg_00d19860_0[];
 extern char Arg_00d19860_1[];
 extern char Arg_00d19860_7[];
@@ -23613,7 +23612,7 @@ void FUN_00d19860()
     Obj_00d19860.FUN_009b08a0(Arg_00d19860_0, Arg_00d19860_1, 0, 0, 0, 0, 0, Arg_00d19860_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d19890 (community match, verified in this file)
+// @f3 0x00d19890
 extern char Arg_00d19890_0[];
 extern char Arg_00d19890_7[];
 struct Shim_00d19890 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23623,7 +23622,7 @@ void FUN_00d19890()
     Obj_00d19890.FUN_009b08a0(Arg_00d19890_0, 0, 0, 0, 0, 0, 0, Arg_00d19890_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d198c0 (community match, verified in this file)
+// @f3 0x00d198c0
 extern char Arg_00d198c0_0[];
 extern char Arg_00d198c0_1[];
 extern char Arg_00d198c0_7[];
@@ -23635,7 +23634,7 @@ void FUN_00d198c0()
     Obj_00d198c0.FUN_009b08a0(Arg_00d198c0_0, Arg_00d198c0_1, 0, 0, 0, 0, 0, Arg_00d198c0_7, 9, (int)Arg_00d198c0_9, 0, 0);
 }
 
-// @f3 0x00d198f0 (community match, verified in this file)
+// @f3 0x00d198f0
 extern char Arg_00d198f0_0[];
 extern char Arg_00d198f0_5[];
 extern char Arg_00d198f0_7[];
@@ -23646,7 +23645,7 @@ void FUN_00d198f0()
     Obj_00d198f0.FUN_009b08a0(Arg_00d198f0_0, 0, 0, 0, 0, Arg_00d198f0_5, 1, Arg_00d198f0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d19950 (community match, verified in this file)
+// @f3 0x00d19950
 extern char Arg_00d19950_0[];
 extern char Arg_00d19950_7[];
 struct Shim_00d19950 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23656,7 +23655,7 @@ void FUN_00d19950()
     Obj_00d19950.FUN_009b08a0(Arg_00d19950_0, 0, 0, 0, 0, 0, 0, Arg_00d19950_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d19980 (community match, verified in this file)
+// @f3 0x00d19980
 extern char Arg_00d19980_0[];
 extern char Arg_00d19980_1[];
 extern char Arg_00d19980_7[];
@@ -23667,7 +23666,7 @@ void FUN_00d19980()
     Obj_00d19980.FUN_009b08a0(Arg_00d19980_0, Arg_00d19980_1, 0, 0, 0, 0, 0, Arg_00d19980_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d199b0 (community match, verified in this file)
+// @f3 0x00d199b0
 extern char Arg_00d199b0_0[];
 extern char Arg_00d199b0_1[];
 extern char Arg_00d199b0_7[];
@@ -23678,7 +23677,7 @@ void FUN_00d199b0()
     Obj_00d199b0.FUN_009b08a0(Arg_00d199b0_0, Arg_00d199b0_1, 0, 0, 0, 0, 0, Arg_00d199b0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d199e0 (community match, verified in this file)
+// @f3 0x00d199e0
 extern char Arg_00d199e0_0[];
 extern char Arg_00d199e0_7[];
 struct Shim_00d199e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23688,7 +23687,7 @@ void FUN_00d199e0()
     Obj_00d199e0.FUN_009b08a0(Arg_00d199e0_0, 0, 0, 0, 0, 0, 0, Arg_00d199e0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d19a10 (community match, verified in this file)
+// @f3 0x00d19a10
 extern char Arg_00d19a10_0[];
 extern char Arg_00d19a10_7[];
 struct Shim_00d19a10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23698,7 +23697,7 @@ void FUN_00d19a10()
     Obj_00d19a10.FUN_009b08a0(Arg_00d19a10_0, 0, 0, 0, 0, 0, 0, Arg_00d19a10_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d19a40 (community match, verified in this file)
+// @f3 0x00d19a40
 extern char Arg_00d19a40_0[];
 extern char Arg_00d19a40_1[];
 extern char Arg_00d19a40_7[];
@@ -23709,7 +23708,7 @@ void FUN_00d19a40()
     Obj_00d19a40.FUN_009b08a0(Arg_00d19a40_0, Arg_00d19a40_1, 0, 0, 0, 0, 0, Arg_00d19a40_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d19ab0 (community match, verified in this file)
+// @f3 0x00d19ab0
 extern char Arg_00d19ab0_0[];
 extern char Arg_00d19ab0_1[];
 extern char Arg_00d19ab0_7[];
@@ -23720,7 +23719,7 @@ void FUN_00d19ab0()
     Obj_00d19ab0.FUN_009b08a0(Arg_00d19ab0_0, Arg_00d19ab0_1, 0, 0, 0, 0, 0, Arg_00d19ab0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d19af0 (community match, verified in this file)
+// @f3 0x00d19af0
 extern char Arg_00d19af0_0[];
 extern char Arg_00d19af0_1[];
 extern char Arg_00d19af0_5[];
@@ -23732,7 +23731,7 @@ void FUN_00d19af0()
     Obj_00d19af0.FUN_009b08a0(Arg_00d19af0_0, Arg_00d19af0_1, 0, 0, 0, Arg_00d19af0_5, 1, Arg_00d19af0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d19b20 (community match, verified in this file)
+// @f3 0x00d19b20
 extern char Arg_00d19b20_0[];
 extern char Arg_00d19b20_1[];
 extern char Arg_00d19b20_7[];
@@ -23743,7 +23742,7 @@ void FUN_00d19b20()
     Obj_00d19b20.FUN_009b08a0(Arg_00d19b20_0, Arg_00d19b20_1, 0, 0, 0, 0, 0, Arg_00d19b20_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d19b80 (community match, verified in this file)
+// @f3 0x00d19b80
 extern char Arg_00d19b80_0[];
 extern char Arg_00d19b80_1[];
 extern char Arg_00d19b80_7[];
@@ -23754,7 +23753,7 @@ void FUN_00d19b80()
     Obj_00d19b80.FUN_009b08a0(Arg_00d19b80_0, Arg_00d19b80_1, 0, 0, 0, 0, 0, Arg_00d19b80_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d19b50 (community match, verified in this file)
+// @f3 0x00d19b50
 extern char Arg_00d19b50_0[];
 extern char Arg_00d19b50_1[];
 extern char Arg_00d19b50_7[];
@@ -23765,7 +23764,7 @@ void FUN_00d19b50()
     Obj_00d19b50.FUN_009b08a0(Arg_00d19b50_0, Arg_00d19b50_1, 0, 0, 0, 0, 0, Arg_00d19b50_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d19bb0 (community match, verified in this file)
+// @f3 0x00d19bb0
 extern char Arg_00d19bb0_0[];
 extern char Arg_00d19bb0_7[];
 struct Shim_00d19bb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23775,7 +23774,7 @@ void FUN_00d19bb0()
     Obj_00d19bb0.FUN_009b08a0(Arg_00d19bb0_0, 0, 0, 0, 0, 0, 0, Arg_00d19bb0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d19c10 (community match, verified in this file)
+// @f3 0x00d19c10
 extern char Arg_00d19c10_0[];
 extern char Arg_00d19c10_7[];
 struct Shim_00d19c10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23785,7 +23784,7 @@ void FUN_00d19c10()
     Obj_00d19c10.FUN_009b08a0(Arg_00d19c10_0, 0, 0, 0, 0, 0, 0, Arg_00d19c10_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d19c40 (community match, verified in this file)
+// @f3 0x00d19c40
 extern char Arg_00d19c40_0[];
 extern char Arg_00d19c40_7[];
 struct Shim_00d19c40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23795,7 +23794,7 @@ void FUN_00d19c40()
     Obj_00d19c40.FUN_009b08a0(Arg_00d19c40_0, 0, 0, 0, 0, 0, 0, Arg_00d19c40_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d19ca0 (community match, verified in this file)
+// @f3 0x00d19ca0
 extern char Arg_00d19ca0_0[];
 extern char Arg_00d19ca0_1[];
 extern char Arg_00d19ca0_5[];
@@ -23808,7 +23807,7 @@ void FUN_00d19ca0()
     Obj_00d19ca0.FUN_009b08a0(Arg_00d19ca0_0, Arg_00d19ca0_1, 0, 0, 0, Arg_00d19ca0_5, 1, Arg_00d19ca0_7, 0x11, (int)Arg_00d19ca0_9, 0, 0);
 }
 
-// @f3 0x00d19ce0 (community match, verified in this file)
+// @f3 0x00d19ce0
 extern char Arg_00d19ce0_0[];
 extern char Arg_00d19ce0_1[];
 struct Shim_00d19ce0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23818,7 +23817,7 @@ void FUN_00d19ce0()
     Obj_00d19ce0.FUN_009b08a0(Arg_00d19ce0_0, Arg_00d19ce0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19d10 (community match, verified in this file)
+// @f3 0x00d19d10
 extern char Arg_00d19d10_0[];
 extern char Arg_00d19d10_1[];
 struct Shim_00d19d10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23828,7 +23827,7 @@ void FUN_00d19d10()
     Obj_00d19d10.FUN_009b08a0(Arg_00d19d10_0, Arg_00d19d10_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19d40 (community match, verified in this file)
+// @f3 0x00d19d40
 extern char Arg_00d19d40_0[];
 extern char Arg_00d19d40_1[];
 struct Shim_00d19d40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23838,7 +23837,7 @@ void FUN_00d19d40()
     Obj_00d19d40.FUN_009b08a0(Arg_00d19d40_0, Arg_00d19d40_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19d70 (community match, verified in this file)
+// @f3 0x00d19d70
 extern char Arg_00d19d70_0[];
 extern char Arg_00d19d70_1[];
 extern char Arg_00d19d70_5[];
@@ -23849,7 +23848,7 @@ void FUN_00d19d70()
     Obj_00d19d70.FUN_009b08a0(Arg_00d19d70_0, Arg_00d19d70_1, 0, 0, 0, Arg_00d19d70_5, 1, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19da0 (community match, verified in this file)
+// @f3 0x00d19da0
 extern char Arg_00d19da0_0[];
 extern char Arg_00d19da0_7[];
 struct Shim_00d19da0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23859,7 +23858,7 @@ void FUN_00d19da0()
     Obj_00d19da0.FUN_009b08a0(Arg_00d19da0_0, 0, 0, 0, 0, 0, 0, Arg_00d19da0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d19dd0 (community match, verified in this file)
+// @f3 0x00d19dd0
 extern char Arg_00d19dd0_0[];
 extern char Arg_00d19dd0_1[];
 extern char Arg_00d19dd0_7[];
@@ -23870,7 +23869,7 @@ void FUN_00d19dd0()
     Obj_00d19dd0.FUN_009b08a0(Arg_00d19dd0_0, Arg_00d19dd0_1, 0, 0, 0, 0, 0, Arg_00d19dd0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d19e10 (community match, verified in this file)
+// @f3 0x00d19e10
 extern char Arg_00d19e10_0[];
 extern char Arg_00d19e10_1[];
 extern char Arg_00d19e10_5[];
@@ -23882,7 +23881,7 @@ void FUN_00d19e10()
     Obj_00d19e10.FUN_009b08a0(Arg_00d19e10_0, Arg_00d19e10_1, 0, 0, 0, Arg_00d19e10_5, 1, Arg_00d19e10_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d19e40 (community match, verified in this file)
+// @f3 0x00d19e40
 extern char Arg_00d19e40_0[];
 extern char Arg_00d19e40_1[];
 struct Shim_00d19e40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23892,7 +23891,7 @@ void FUN_00d19e40()
     Obj_00d19e40.FUN_009b08a0(Arg_00d19e40_0, Arg_00d19e40_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19e70 (community match, verified in this file)
+// @f3 0x00d19e70
 extern char Arg_00d19e70_0[];
 extern char Arg_00d19e70_1[];
 struct Shim_00d19e70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23902,7 +23901,7 @@ void FUN_00d19e70()
     Obj_00d19e70.FUN_009b08a0(Arg_00d19e70_0, Arg_00d19e70_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19ea0 (community match, verified in this file)
+// @f3 0x00d19ea0
 extern char Arg_00d19ea0_0[];
 extern char Arg_00d19ea0_1[];
 struct Shim_00d19ea0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23912,7 +23911,7 @@ void FUN_00d19ea0()
     Obj_00d19ea0.FUN_009b08a0(Arg_00d19ea0_0, Arg_00d19ea0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19ed0 (community match, verified in this file)
+// @f3 0x00d19ed0
 extern char Arg_00d19ed0_0[];
 extern char Arg_00d19ed0_1[];
 struct Shim_00d19ed0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23922,7 +23921,7 @@ void FUN_00d19ed0()
     Obj_00d19ed0.FUN_009b08a0(Arg_00d19ed0_0, Arg_00d19ed0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19f00 (community match, verified in this file)
+// @f3 0x00d19f00
 extern char Arg_00d19f00_0[];
 extern char Arg_00d19f00_1[];
 struct Shim_00d19f00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23932,7 +23931,7 @@ void FUN_00d19f00()
     Obj_00d19f00.FUN_009b08a0(Arg_00d19f00_0, Arg_00d19f00_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19f30 (community match, verified in this file)
+// @f3 0x00d19f30
 extern char Arg_00d19f30_0[];
 extern char Arg_00d19f30_1[];
 struct Shim_00d19f30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23942,7 +23941,7 @@ void FUN_00d19f30()
     Obj_00d19f30.FUN_009b08a0(Arg_00d19f30_0, Arg_00d19f30_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19f60 (community match, verified in this file)
+// @f3 0x00d19f60
 extern char Arg_00d19f60_0[];
 extern char Arg_00d19f60_1[];
 struct Shim_00d19f60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23952,7 +23951,7 @@ void FUN_00d19f60()
     Obj_00d19f60.FUN_009b08a0(Arg_00d19f60_0, Arg_00d19f60_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d19fc0 (community match, verified in this file)
+// @f3 0x00d19fc0
 extern char Arg_00d19fc0_0[];
 extern char Arg_00d19fc0_1[];
 struct Shim_00d19fc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23962,7 +23961,7 @@ void FUN_00d19fc0()
     Obj_00d19fc0.FUN_009b08a0(Arg_00d19fc0_0, Arg_00d19fc0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1a020 (community match, verified in this file)
+// @f3 0x00d1a020
 extern char Arg_00d1a020_0[];
 extern char Arg_00d1a020_1[];
 extern char Arg_00d1a020_7[];
@@ -23973,7 +23972,7 @@ void FUN_00d1a020()
     Obj_00d1a020.FUN_009b08a0(Arg_00d1a020_0, Arg_00d1a020_1, 0, 0, 0, 0, 0, Arg_00d1a020_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a050 (community match, verified in this file)
+// @f3 0x00d1a050
 extern char Arg_00d1a050_0[];
 extern char Arg_00d1a050_1[];
 extern char Arg_00d1a050_7[];
@@ -23984,7 +23983,7 @@ void FUN_00d1a050()
     Obj_00d1a050.FUN_009b08a0(Arg_00d1a050_0, Arg_00d1a050_1, 0, 0, 0, 0, 0, Arg_00d1a050_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a080 (community match, verified in this file)
+// @f3 0x00d1a080
 extern char Arg_00d1a080_0[];
 extern char Arg_00d1a080_1[];
 extern char Arg_00d1a080_7[];
@@ -23995,7 +23994,7 @@ void FUN_00d1a080()
     Obj_00d1a080.FUN_009b08a0(Arg_00d1a080_0, Arg_00d1a080_1, 0, 0, 0, 0, 0, Arg_00d1a080_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a0b0 (community match, verified in this file)
+// @f3 0x00d1a0b0
 extern char Arg_00d1a0b0_0[];
 extern char Arg_00d1a0b0_7[];
 struct Shim_00d1a0b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24005,7 +24004,7 @@ void FUN_00d1a0b0()
     Obj_00d1a0b0.FUN_009b08a0(Arg_00d1a0b0_0, 0, 0, 0, 0, 0, 0, Arg_00d1a0b0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a0e0 (community match, verified in this file)
+// @f3 0x00d1a0e0
 extern char Arg_00d1a0e0_0[];
 extern char Arg_00d1a0e0_1[];
 extern char Arg_00d1a0e0_7[];
@@ -24016,7 +24015,7 @@ void FUN_00d1a0e0()
     Obj_00d1a0e0.FUN_009b08a0(Arg_00d1a0e0_0, Arg_00d1a0e0_1, 0, 0, 0, 0, 0, Arg_00d1a0e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a110 (community match, verified in this file)
+// @f3 0x00d1a110
 extern char Arg_00d1a110_0[];
 extern char Arg_00d1a110_1[];
 extern char Arg_00d1a110_7[];
@@ -24028,7 +24027,7 @@ void FUN_00d1a110()
     Obj_00d1a110.FUN_009b08a0(Arg_00d1a110_0, Arg_00d1a110_1, 0, 0, 0, 0, 0, Arg_00d1a110_7, 7, (int)Arg_00d1a110_9, 0, 0);
 }
 
-// @f3 0x00d1a1a0 (community match, verified in this file)
+// @f3 0x00d1a1a0
 extern char Arg_00d1a1a0_0[];
 extern char Arg_00d1a1a0_1[];
 extern char Arg_00d1a1a0_5[];
@@ -24041,7 +24040,7 @@ void FUN_00d1a1a0()
     Obj_00d1a1a0.FUN_009b08a0(Arg_00d1a1a0_0, Arg_00d1a1a0_1, 0, 0, 0, Arg_00d1a1a0_5, 4, Arg_00d1a1a0_7, 0x27, (int)Arg_00d1a1a0_9, 0, 0);
 }
 
-// @f3 0x00d1a1e0 (community match, verified in this file)
+// @f3 0x00d1a1e0
 extern char Arg_00d1a1e0_0[];
 extern char Arg_00d1a1e0_1[];
 extern char Arg_00d1a1e0_5[];
@@ -24053,7 +24052,7 @@ void FUN_00d1a1e0()
     Obj_00d1a1e0.FUN_009b08a0(Arg_00d1a1e0_0, Arg_00d1a1e0_1, 0, 0, 0, Arg_00d1a1e0_5, 1, Arg_00d1a1e0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1a210 (community match, verified in this file)
+// @f3 0x00d1a210
 extern char Arg_00d1a210_0[];
 extern char Arg_00d1a210_1[];
 extern char Arg_00d1a210_7[];
@@ -24064,7 +24063,7 @@ void FUN_00d1a210()
     Obj_00d1a210.FUN_009b08a0(Arg_00d1a210_0, Arg_00d1a210_1, 0, 0, 0, 0, 0, Arg_00d1a210_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a290 (community match, verified in this file)
+// @f3 0x00d1a290
 extern char Arg_00d1a290_0[];
 extern char Arg_00d1a290_7[];
 struct Shim_00d1a290 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24074,7 +24073,7 @@ void FUN_00d1a290()
     Obj_00d1a290.FUN_009b08a0(Arg_00d1a290_0, 0, 0, 0, 0, 0, 0, Arg_00d1a290_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1a2c0 (community match, verified in this file)
+// @f3 0x00d1a2c0
 extern char Arg_00d1a2c0_0[];
 extern char Arg_00d1a2c0_1[];
 extern char Arg_00d1a2c0_7[];
@@ -24085,7 +24084,7 @@ void FUN_00d1a2c0()
     Obj_00d1a2c0.FUN_009b08a0(Arg_00d1a2c0_0, Arg_00d1a2c0_1, 0, 0, 0, 0, 0, Arg_00d1a2c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a2f0 (community match, verified in this file)
+// @f3 0x00d1a2f0
 extern char Arg_00d1a2f0_0[];
 extern char Arg_00d1a2f0_7[];
 struct Shim_00d1a2f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24095,7 +24094,7 @@ void FUN_00d1a2f0()
     Obj_00d1a2f0.FUN_009b08a0(Arg_00d1a2f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1a2f0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a320 (community match, verified in this file)
+// @f3 0x00d1a320
 extern char Arg_00d1a320_0[];
 extern char Arg_00d1a320_1[];
 extern char Arg_00d1a320_7[];
@@ -24106,7 +24105,7 @@ void FUN_00d1a320()
     Obj_00d1a320.FUN_009b08a0(Arg_00d1a320_0, Arg_00d1a320_1, 0, 0, 0, 0, 0, Arg_00d1a320_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1a350 (community match, verified in this file)
+// @f3 0x00d1a350
 extern char Arg_00d1a350_0[];
 extern char Arg_00d1a350_7[];
 struct Shim_00d1a350 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24116,7 +24115,7 @@ void FUN_00d1a350()
     Obj_00d1a350.FUN_009b08a0(Arg_00d1a350_0, 0, 0, 0, 0, 0, 0, Arg_00d1a350_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a380 (community match, verified in this file)
+// @f3 0x00d1a380
 extern char Arg_00d1a380_0[];
 extern char Arg_00d1a380_7[];
 struct Shim_00d1a380 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24126,7 +24125,7 @@ void FUN_00d1a380()
     Obj_00d1a380.FUN_009b08a0(Arg_00d1a380_0, 0, 0, 0, 0, 0, 0, Arg_00d1a380_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a3e0 (community match, verified in this file)
+// @f3 0x00d1a3e0
 extern char Arg_00d1a3e0_0[];
 extern char Arg_00d1a3e0_1[];
 extern char Arg_00d1a3e0_7[];
@@ -24137,7 +24136,7 @@ void FUN_00d1a3e0()
     Obj_00d1a3e0.FUN_009b08a0(Arg_00d1a3e0_0, Arg_00d1a3e0_1, 0, 0, 0, 0, 0, Arg_00d1a3e0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1a3b0 (community match, verified in this file)
+// @f3 0x00d1a3b0
 extern char Arg_00d1a3b0_0[];
 extern char Arg_00d1a3b0_1[];
 extern char Arg_00d1a3b0_7[];
@@ -24148,7 +24147,7 @@ void FUN_00d1a3b0()
     Obj_00d1a3b0.FUN_009b08a0(Arg_00d1a3b0_0, Arg_00d1a3b0_1, 0, 0, 0, 0, 0, Arg_00d1a3b0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a410 (community match, verified in this file)
+// @f3 0x00d1a410
 extern char Arg_00d1a410_0[];
 extern char Arg_00d1a410_1[];
 extern char Arg_00d1a410_7[];
@@ -24159,7 +24158,7 @@ void FUN_00d1a410()
     Obj_00d1a410.FUN_009b08a0(Arg_00d1a410_0, Arg_00d1a410_1, 0, 0, 0, 0, 0, Arg_00d1a410_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1a470 (community match, verified in this file)
+// @f3 0x00d1a470
 extern char Arg_00d1a470_0[];
 extern char Arg_00d1a470_1[];
 extern char Arg_00d1a470_7[];
@@ -24170,7 +24169,7 @@ void FUN_00d1a470()
     Obj_00d1a470.FUN_009b08a0(Arg_00d1a470_0, Arg_00d1a470_1, 0, 0, 0, 0, 0, Arg_00d1a470_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d1a440 (community match, verified in this file)
+// @f3 0x00d1a440
 extern char Arg_00d1a440_0[];
 extern char Arg_00d1a440_1[];
 extern char Arg_00d1a440_7[];
@@ -24181,7 +24180,7 @@ void FUN_00d1a440()
     Obj_00d1a440.FUN_009b08a0(Arg_00d1a440_0, Arg_00d1a440_1, 0, 0, 0, 0, 0, Arg_00d1a440_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1a4a0 (community match, verified in this file)
+// @f3 0x00d1a4a0
 extern char Arg_00d1a4a0_0[];
 extern char Arg_00d1a4a0_1[];
 extern char Arg_00d1a4a0_7[];
@@ -24192,7 +24191,7 @@ void FUN_00d1a4a0()
     Obj_00d1a4a0.FUN_009b08a0(Arg_00d1a4a0_0, Arg_00d1a4a0_1, 0, 0, 0, 0, 0, Arg_00d1a4a0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1a4d0 (community match, verified in this file)
+// @f3 0x00d1a4d0
 extern char Arg_00d1a4d0_0[];
 extern char Arg_00d1a4d0_1[];
 extern char Arg_00d1a4d0_7[];
@@ -24203,7 +24202,7 @@ void FUN_00d1a4d0()
     Obj_00d1a4d0.FUN_009b08a0(Arg_00d1a4d0_0, Arg_00d1a4d0_1, 0, 0, 0, 0, 0, Arg_00d1a4d0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d1a500 (community match, verified in this file)
+// @f3 0x00d1a500
 extern char Arg_00d1a500_0[];
 extern char Arg_00d1a500_7[];
 extern char Arg_00d1a500_9[];
@@ -24214,7 +24213,7 @@ void FUN_00d1a500()
     Obj_00d1a500.FUN_009b08a0(Arg_00d1a500_0, 0, 0, 0, 0, 0, 0, Arg_00d1a500_7, 0x13, (int)Arg_00d1a500_9, 0, 0);
 }
 
-// @f3 0x00d1ec30 (community match, verified in this file)
+// @f3 0x00d1ec30
 namespace f3_00d1ec30 {
 struct Obj_0110d4c4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -24230,7 +24229,7 @@ void __cdecl FUN_00d1ec30() {
     f3_00d1ec30::DAT_0110d4c4.FUN_009b08a0(&f3_00d1ec30::DAT_00e45724, &f3_00d1ec30::DAT_0110d1f4, 0, 0, 0, 0, 0, &f3_00d1ec30::DAT_00fb4418, 5, &f3_00d1ec30::DAT_00e50b18, 0, 0);
 }
 
-// @f3 0x00d1a530 (community match, verified in this file)
+// @f3 0x00d1a530
 extern char Arg_00d1a530_0[];
 extern char Arg_00d1a530_1[];
 extern char Arg_00d1a530_7[];
@@ -24241,7 +24240,7 @@ void FUN_00d1a530()
     Obj_00d1a530.FUN_009b08a0(Arg_00d1a530_0, Arg_00d1a530_1, 0, 0, 1, 0, 0, Arg_00d1a530_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a5c0 (community match, verified in this file)
+// @f3 0x00d1a5c0
 extern char Arg_00d1a5c0_0[];
 extern char Arg_00d1a5c0_7[];
 struct Shim_00d1a5c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24251,7 +24250,7 @@ void FUN_00d1a5c0()
     Obj_00d1a5c0.FUN_009b08a0(Arg_00d1a5c0_0, 0, 0, 0, 0, 0, 0, Arg_00d1a5c0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a560 (community match, verified in this file)
+// @f3 0x00d1a560
 extern char Arg_00d1a560_0[];
 extern char Arg_00d1a560_7[];
 struct Shim_00d1a560 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24261,7 +24260,7 @@ void FUN_00d1a560()
     Obj_00d1a560.FUN_009b08a0(Arg_00d1a560_0, 0, 0, 0, 0, 0, 0, Arg_00d1a560_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a590 (community match, verified in this file)
+// @f3 0x00d1a590
 extern char Arg_00d1a590_0[];
 extern char Arg_00d1a590_1[];
 extern char Arg_00d1a590_7[];
@@ -24272,7 +24271,7 @@ void FUN_00d1a590()
     Obj_00d1a590.FUN_009b08a0(Arg_00d1a590_0, Arg_00d1a590_1, 0, 0, 1, 0, 0, Arg_00d1a590_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a5f0 (community match, verified in this file)
+// @f3 0x00d1a5f0
 extern char Arg_00d1a5f0_0[];
 extern char Arg_00d1a5f0_7[];
 struct Shim_00d1a5f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24282,7 +24281,7 @@ void FUN_00d1a5f0()
     Obj_00d1a5f0.FUN_009b08a0(Arg_00d1a5f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1a5f0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1a620 (community match, verified in this file)
+// @f3 0x00d1a620
 extern char Arg_00d1a620_0[];
 extern char Arg_00d1a620_1[];
 extern char Arg_00d1a620_7[];
@@ -24293,7 +24292,7 @@ void FUN_00d1a620()
     Obj_00d1a620.FUN_009b08a0(Arg_00d1a620_0, Arg_00d1a620_1, 0, 0, 0, 0, 0, Arg_00d1a620_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1a650 (community match, verified in this file)
+// @f3 0x00d1a650
 extern char Arg_00d1a650_0[];
 extern char Arg_00d1a650_1[];
 extern char Arg_00d1a650_7[];
@@ -24304,7 +24303,7 @@ void FUN_00d1a650()
     Obj_00d1a650.FUN_009b08a0(Arg_00d1a650_0, Arg_00d1a650_1, 0, 0, 1, 0, 0, Arg_00d1a650_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1c2c0 (community match, verified in this file)
+// @f3 0x00d1c2c0
 namespace f3_00d1c2c0 {
 struct Obj_0110ae84 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -24318,7 +24317,7 @@ void __cdecl FUN_00d1c2c0() {
     f3_00d1c2c0::DAT_0110ae84.FUN_009b08a0(&f3_00d1c2c0::DAT_00e43d90, 0, 0, 0, 0, 0, 0, &f3_00d1c2c0::DAT_00fb07c8, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1a680 (community match, verified in this file)
+// @f3 0x00d1a680
 extern char Arg_00d1a680_0[];
 extern char Arg_00d1a680_1[];
 extern char Arg_00d1a680_7[];
@@ -24329,7 +24328,7 @@ void FUN_00d1a680()
     Obj_00d1a680.FUN_009b08a0(Arg_00d1a680_0, Arg_00d1a680_1, 0, 0, 0, 0, 0, Arg_00d1a680_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a6b0 (community match, verified in this file)
+// @f3 0x00d1a6b0
 extern char Arg_00d1a6b0_0[];
 extern char Arg_00d1a6b0_1[];
 extern char Arg_00d1a6b0_7[];
@@ -24340,7 +24339,7 @@ void FUN_00d1a6b0()
     Obj_00d1a6b0.FUN_009b08a0(Arg_00d1a6b0_0, Arg_00d1a6b0_1, 0, 0, 0, 0, 0, Arg_00d1a6b0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a6e0 (community match, verified in this file)
+// @f3 0x00d1a6e0
 extern char Arg_00d1a6e0_0[];
 extern char Arg_00d1a6e0_7[];
 struct Shim_00d1a6e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24350,7 +24349,7 @@ void FUN_00d1a6e0()
     Obj_00d1a6e0.FUN_009b08a0(Arg_00d1a6e0_0, 0, 0, 0, 0, 0, 0, Arg_00d1a6e0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a710 (community match, verified in this file)
+// @f3 0x00d1a710
 extern char Arg_00d1a710_0[];
 extern char Arg_00d1a710_1[];
 extern char Arg_00d1a710_7[];
@@ -24361,7 +24360,7 @@ void FUN_00d1a710()
     Obj_00d1a710.FUN_009b08a0(Arg_00d1a710_0, Arg_00d1a710_1, 0, 0, 0, 0, 0, Arg_00d1a710_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a780 (community match, verified in this file)
+// @f3 0x00d1a780
 extern char Arg_00d1a780_0[];
 extern char Arg_00d1a780_7[];
 struct Shim_00d1a780 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24371,7 +24370,7 @@ void FUN_00d1a780()
     Obj_00d1a780.FUN_009b08a0(Arg_00d1a780_0, 0, 0, 0, 0, 0, 0, Arg_00d1a780_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1a7b0 (community match, verified in this file)
+// @f3 0x00d1a7b0
 extern char Arg_00d1a7b0_0[];
 extern char Arg_00d1a7b0_7[];
 struct Shim_00d1a7b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24381,7 +24380,7 @@ void FUN_00d1a7b0()
     Obj_00d1a7b0.FUN_009b08a0(Arg_00d1a7b0_0, 0, 0, 0, 0, 0, 0, Arg_00d1a7b0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a7e0 (community match, verified in this file)
+// @f3 0x00d1a7e0
 extern char Arg_00d1a7e0_0[];
 extern char Arg_00d1a7e0_7[];
 struct Shim_00d1a7e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24391,7 +24390,7 @@ void FUN_00d1a7e0()
     Obj_00d1a7e0.FUN_009b08a0(Arg_00d1a7e0_0, 0, 0, 0, 0, 0, 0, Arg_00d1a7e0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a840 (community match, verified in this file)
+// @f3 0x00d1a840
 extern char Arg_00d1a840_0[];
 extern char Arg_00d1a840_1[];
 extern char Arg_00d1a840_7[];
@@ -24402,7 +24401,7 @@ void FUN_00d1a840()
     Obj_00d1a840.FUN_009b08a0(Arg_00d1a840_0, Arg_00d1a840_1, 0, 0, 0, 0, 0, Arg_00d1a840_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a810 (community match, verified in this file)
+// @f3 0x00d1a810
 extern char Arg_00d1a810_0[];
 extern char Arg_00d1a810_1[];
 extern char Arg_00d1a810_7[];
@@ -24413,7 +24412,7 @@ void FUN_00d1a810()
     Obj_00d1a810.FUN_009b08a0(Arg_00d1a810_0, Arg_00d1a810_1, 0, 0, 0, 0, 0, Arg_00d1a810_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a870 (community match, verified in this file)
+// @f3 0x00d1a870
 extern char Arg_00d1a870_0[];
 extern char Arg_00d1a870_1[];
 extern char Arg_00d1a870_7[];
@@ -24424,7 +24423,7 @@ void FUN_00d1a870()
     Obj_00d1a870.FUN_009b08a0(Arg_00d1a870_0, Arg_00d1a870_1, 0, 0, 0, 0, 0, Arg_00d1a870_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a8a0 (community match, verified in this file)
+// @f3 0x00d1a8a0
 extern char Arg_00d1a8a0_0[];
 extern char Arg_00d1a8a0_7[];
 struct Shim_00d1a8a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24434,7 +24433,7 @@ void FUN_00d1a8a0()
     Obj_00d1a8a0.FUN_009b08a0(Arg_00d1a8a0_0, 0, 0, 0, 0, 0, 0, Arg_00d1a8a0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1a900 (community match, verified in this file)
+// @f3 0x00d1a900
 extern char Arg_00d1a900_0[];
 extern char Arg_00d1a900_7[];
 struct Shim_00d1a900 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24444,7 +24443,7 @@ void FUN_00d1a900()
     Obj_00d1a900.FUN_009b08a0(Arg_00d1a900_0, 0, 0, 0, 0, 0, 0, Arg_00d1a900_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d1a8d0 (community match, verified in this file)
+// @f3 0x00d1a8d0
 extern char Arg_00d1a8d0_0[];
 extern char Arg_00d1a8d0_1[];
 extern char Arg_00d1a8d0_7[];
@@ -24455,7 +24454,7 @@ void FUN_00d1a8d0()
     Obj_00d1a8d0.FUN_009b08a0(Arg_00d1a8d0_0, Arg_00d1a8d0_1, 0, 0, 0, 0, 0, Arg_00d1a8d0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1a990 (community match, verified in this file)
+// @f3 0x00d1a990
 extern char Arg_00d1a990_0[];
 extern char Arg_00d1a990_1[];
 extern char Arg_00d1a990_7[];
@@ -24466,7 +24465,7 @@ void FUN_00d1a990()
     Obj_00d1a990.FUN_009b08a0(Arg_00d1a990_0, Arg_00d1a990_1, 0, 0, 0, 0, 0, Arg_00d1a990_7, 0x19, 0, 0, 0);
 }
 
-// @f3 0x00d1a9c0 (community match, verified in this file)
+// @f3 0x00d1a9c0
 extern char Arg_00d1a9c0_0[];
 extern char Arg_00d1a9c0_1[];
 struct Shim_00d1a9c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24476,7 +24475,7 @@ void FUN_00d1a9c0()
     Obj_00d1a9c0.FUN_009b08a0(Arg_00d1a9c0_0, Arg_00d1a9c0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1a9f0 (community match, verified in this file)
+// @f3 0x00d1a9f0
 extern char Arg_00d1a9f0_0[];
 extern char Arg_00d1a9f0_1[];
 extern char Arg_00d1a9f0_7[];
@@ -24487,7 +24486,7 @@ void FUN_00d1a9f0()
     Obj_00d1a9f0.FUN_009b08a0(Arg_00d1a9f0_0, Arg_00d1a9f0_1, 0, 0, 0, 0, 0, Arg_00d1a9f0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1aa20 (community match, verified in this file)
+// @f3 0x00d1aa20
 extern char Arg_00d1aa20_0[];
 extern char Arg_00d1aa20_1[];
 struct Shim_00d1aa20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24497,7 +24496,7 @@ void FUN_00d1aa20()
     Obj_00d1aa20.FUN_009b08a0(Arg_00d1aa20_0, Arg_00d1aa20_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1aa50 (community match, verified in this file)
+// @f3 0x00d1aa50
 extern char Arg_00d1aa50_0[];
 extern char Arg_00d1aa50_7[];
 struct Shim_00d1aa50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24507,7 +24506,7 @@ void FUN_00d1aa50()
     Obj_00d1aa50.FUN_009b08a0(Arg_00d1aa50_0, 0, 0, 0, 0, 0, 0, Arg_00d1aa50_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1aa80 (community match, verified in this file)
+// @f3 0x00d1aa80
 extern char Arg_00d1aa80_0[];
 extern char Arg_00d1aa80_1[];
 extern char Arg_00d1aa80_7[];
@@ -24518,7 +24517,7 @@ void FUN_00d1aa80()
     Obj_00d1aa80.FUN_009b08a0(Arg_00d1aa80_0, Arg_00d1aa80_1, 0, 0, 0, 0, 0, Arg_00d1aa80_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1aab0 (community match, verified in this file)
+// @f3 0x00d1aab0
 extern char Arg_00d1aab0_0[];
 extern char Arg_00d1aab0_1[];
 struct Shim_00d1aab0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24528,7 +24527,7 @@ void FUN_00d1aab0()
     Obj_00d1aab0.FUN_009b08a0(Arg_00d1aab0_0, Arg_00d1aab0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1aae0 (community match, verified in this file)
+// @f3 0x00d1aae0
 extern char Arg_00d1aae0_0[];
 extern char Arg_00d1aae0_1[];
 struct Shim_00d1aae0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24538,7 +24537,7 @@ void FUN_00d1aae0()
     Obj_00d1aae0.FUN_009b08a0(Arg_00d1aae0_0, Arg_00d1aae0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1ab10 (community match, verified in this file)
+// @f3 0x00d1ab10
 extern char Arg_00d1ab10_0[];
 extern char Arg_00d1ab10_1[];
 extern char Arg_00d1ab10_7[];
@@ -24549,7 +24548,7 @@ void FUN_00d1ab10()
     Obj_00d1ab10.FUN_009b08a0(Arg_00d1ab10_0, Arg_00d1ab10_1, 0, 0, 0, 0, 0, Arg_00d1ab10_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1ab40 (community match, verified in this file)
+// @f3 0x00d1ab40
 extern char Arg_00d1ab40_0[];
 extern char Arg_00d1ab40_1[];
 extern char Arg_00d1ab40_7[];
@@ -24560,7 +24559,7 @@ void FUN_00d1ab40()
     Obj_00d1ab40.FUN_009b08a0(Arg_00d1ab40_0, Arg_00d1ab40_1, 0, 0, 0, 0, 0, Arg_00d1ab40_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1aba0 (community match, verified in this file)
+// @f3 0x00d1aba0
 extern char Arg_00d1aba0_0[];
 extern char Arg_00d1aba0_1[];
 extern char Arg_00d1aba0_7[];
@@ -24571,7 +24570,7 @@ void FUN_00d1aba0()
     Obj_00d1aba0.FUN_009b08a0(Arg_00d1aba0_0, Arg_00d1aba0_1, 0, 0, 0, 0, 0, Arg_00d1aba0_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d1ab70 (community match, verified in this file)
+// @f3 0x00d1ab70
 extern char Arg_00d1ab70_0[];
 extern char Arg_00d1ab70_1[];
 struct Shim_00d1ab70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24581,7 +24580,7 @@ void FUN_00d1ab70()
     Obj_00d1ab70.FUN_009b08a0(Arg_00d1ab70_0, Arg_00d1ab70_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1ac00 (community match, verified in this file)
+// @f3 0x00d1ac00
 extern char Arg_00d1ac00_0[];
 extern char Arg_00d1ac00_7[];
 struct Shim_00d1ac00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24591,7 +24590,7 @@ void FUN_00d1ac00()
     Obj_00d1ac00.FUN_009b08a0(Arg_00d1ac00_0, 0, 0, 0, 0, 0, 0, Arg_00d1ac00_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1abd0 (community match, verified in this file)
+// @f3 0x00d1abd0
 extern char Arg_00d1abd0_0[];
 extern char Arg_00d1abd0_7[];
 struct Shim_00d1abd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24601,7 +24600,7 @@ void FUN_00d1abd0()
     Obj_00d1abd0.FUN_009b08a0(Arg_00d1abd0_0, 0, 0, 0, 0, 0, 0, Arg_00d1abd0_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d1ac30 (community match, verified in this file)
+// @f3 0x00d1ac30
 extern char Arg_00d1ac30_0[];
 extern char Arg_00d1ac30_7[];
 struct Shim_00d1ac30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24611,7 +24610,7 @@ void FUN_00d1ac30()
     Obj_00d1ac30.FUN_009b08a0(Arg_00d1ac30_0, 0, 0, 0, 0, 0, 0, Arg_00d1ac30_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d1ac60 (community match, verified in this file)
+// @f3 0x00d1ac60
 extern char Arg_00d1ac60_0[];
 extern char Arg_00d1ac60_7[];
 struct Shim_00d1ac60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24621,7 +24620,7 @@ void FUN_00d1ac60()
     Obj_00d1ac60.FUN_009b08a0(Arg_00d1ac60_0, 0, 0, 0, 0, 0, 0, Arg_00d1ac60_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1ac90 (community match, verified in this file)
+// @f3 0x00d1ac90
 extern char Arg_00d1ac90_0[];
 extern char Arg_00d1ac90_1[];
 struct Shim_00d1ac90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24631,7 +24630,7 @@ void FUN_00d1ac90()
     Obj_00d1ac90.FUN_009b08a0(Arg_00d1ac90_0, Arg_00d1ac90_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1acc0 (community match, verified in this file)
+// @f3 0x00d1acc0
 extern char Arg_00d1acc0_0[];
 extern char Arg_00d1acc0_1[];
 extern char Arg_00d1acc0_7[];
@@ -24642,7 +24641,7 @@ void FUN_00d1acc0()
     Obj_00d1acc0.FUN_009b08a0(Arg_00d1acc0_0, Arg_00d1acc0_1, 0, 0, 0, 0, 0, Arg_00d1acc0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1ad20 (community match, verified in this file)
+// @f3 0x00d1ad20
 extern char Arg_00d1ad20_0[];
 extern char Arg_00d1ad20_1[];
 extern char Arg_00d1ad20_7[];
@@ -24653,7 +24652,7 @@ void FUN_00d1ad20()
     Obj_00d1ad20.FUN_009b08a0(Arg_00d1ad20_0, Arg_00d1ad20_1, 0, 0, 0, 0, 0, Arg_00d1ad20_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1acf0 (community match, verified in this file)
+// @f3 0x00d1acf0
 extern char Arg_00d1acf0_0[];
 extern char Arg_00d1acf0_7[];
 struct Shim_00d1acf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24663,7 +24662,7 @@ void FUN_00d1acf0()
     Obj_00d1acf0.FUN_009b08a0(Arg_00d1acf0_0, 0, 0, 0, 0, 0, 0, Arg_00d1acf0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1ad50 (community match, verified in this file)
+// @f3 0x00d1ad50
 extern char Arg_00d1ad50_0[];
 extern char Arg_00d1ad50_7[];
 struct Shim_00d1ad50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24673,7 +24672,7 @@ void FUN_00d1ad50()
     Obj_00d1ad50.FUN_009b08a0(Arg_00d1ad50_0, 0, 0, 0, 0, 0, 0, Arg_00d1ad50_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1adb0 (community match, verified in this file)
+// @f3 0x00d1adb0
 extern char Arg_00d1adb0_0[];
 extern char Arg_00d1adb0_1[];
 struct Shim_00d1adb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24683,7 +24682,7 @@ void FUN_00d1adb0()
     Obj_00d1adb0.FUN_009b08a0(Arg_00d1adb0_0, Arg_00d1adb0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1ade0 (community match, verified in this file)
+// @f3 0x00d1ade0
 extern char Arg_00d1ade0_0[];
 extern char Arg_00d1ade0_1[];
 extern char Arg_00d1ade0_7[];
@@ -24694,7 +24693,7 @@ void FUN_00d1ade0()
     Obj_00d1ade0.FUN_009b08a0(Arg_00d1ade0_0, Arg_00d1ade0_1, 0, 0, 0, 0, 0, Arg_00d1ade0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1ae10 (community match, verified in this file)
+// @f3 0x00d1ae10
 extern char Arg_00d1ae10_0[];
 extern char Arg_00d1ae10_7[];
 struct Shim_00d1ae10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24704,7 +24703,7 @@ void FUN_00d1ae10()
     Obj_00d1ae10.FUN_009b08a0(Arg_00d1ae10_0, 0, 0, 0, 0, 0, 0, Arg_00d1ae10_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1ae40 (community match, verified in this file)
+// @f3 0x00d1ae40
 extern char Arg_00d1ae40_0[];
 extern char Arg_00d1ae40_1[];
 extern char Arg_00d1ae40_7[];
@@ -24715,7 +24714,7 @@ void FUN_00d1ae40()
     Obj_00d1ae40.FUN_009b08a0(Arg_00d1ae40_0, Arg_00d1ae40_1, 0, 0, 0, 0, 0, Arg_00d1ae40_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1ae70 (community match, verified in this file)
+// @f3 0x00d1ae70
 extern char Arg_00d1ae70_0[];
 extern char Arg_00d1ae70_1[];
 extern char Arg_00d1ae70_7[];
@@ -24726,7 +24725,7 @@ void FUN_00d1ae70()
     Obj_00d1ae70.FUN_009b08a0(Arg_00d1ae70_0, Arg_00d1ae70_1, 0, 0, 0, 0, 0, Arg_00d1ae70_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1aea0 (community match, verified in this file)
+// @f3 0x00d1aea0
 extern char Arg_00d1aea0_0[];
 extern char Arg_00d1aea0_1[];
 struct Shim_00d1aea0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24736,7 +24735,7 @@ void FUN_00d1aea0()
     Obj_00d1aea0.FUN_009b08a0(Arg_00d1aea0_0, Arg_00d1aea0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1af00 (community match, verified in this file)
+// @f3 0x00d1af00
 extern char Arg_00d1af00_0[];
 extern char Arg_00d1af00_1[];
 extern char Arg_00d1af00_7[];
@@ -24747,7 +24746,7 @@ void FUN_00d1af00()
     Obj_00d1af00.FUN_009b08a0(Arg_00d1af00_0, Arg_00d1af00_1, 0, 0, 0, 0, 0, Arg_00d1af00_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1af30 (community match, verified in this file)
+// @f3 0x00d1af30
 extern char Arg_00d1af30_0[];
 extern char Arg_00d1af30_1[];
 extern char Arg_00d1af30_7[];
@@ -24758,7 +24757,7 @@ void FUN_00d1af30()
     Obj_00d1af30.FUN_009b08a0(Arg_00d1af30_0, Arg_00d1af30_1, 0, 0, 1, 0, 0, Arg_00d1af30_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1af60 (community match, verified in this file)
+// @f3 0x00d1af60
 extern char Arg_00d1af60_0[];
 extern char Arg_00d1af60_1[];
 extern char Arg_00d1af60_7[];
@@ -24769,7 +24768,7 @@ void FUN_00d1af60()
     Obj_00d1af60.FUN_009b08a0(Arg_00d1af60_0, Arg_00d1af60_1, 0, 0, 0, 0, 0, Arg_00d1af60_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1afc0 (community match, verified in this file)
+// @f3 0x00d1afc0
 extern char Arg_00d1afc0_0[];
 extern char Arg_00d1afc0_7[];
 struct Shim_00d1afc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24779,7 +24778,7 @@ void FUN_00d1afc0()
     Obj_00d1afc0.FUN_009b08a0(Arg_00d1afc0_0, 0, 0, 0, 0, 0, 0, Arg_00d1afc0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1b030 (community match, verified in this file)
+// @f3 0x00d1b030
 extern char Arg_00d1b030_0[];
 extern char Arg_00d1b030_7[];
 struct Shim_00d1b030 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24789,7 +24788,7 @@ void FUN_00d1b030()
     Obj_00d1b030.FUN_009b08a0(Arg_00d1b030_0, 0, 0, 0, 0, 0, 0, Arg_00d1b030_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1b0a0 (community match, verified in this file)
+// @f3 0x00d1b0a0
 extern char Arg_00d1b0a0_0[];
 extern char Arg_00d1b0a0_1[];
 extern char Arg_00d1b0a0_5[];
@@ -24801,7 +24800,7 @@ void FUN_00d1b0a0()
     Obj_00d1b0a0.FUN_009b08a0(Arg_00d1b0a0_0, Arg_00d1b0a0_1, 0, 0, 0, Arg_00d1b0a0_5, 1, Arg_00d1b0a0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1b060 (community match, verified in this file)
+// @f3 0x00d1b060
 extern char Arg_00d1b060_0[];
 extern char Arg_00d1b060_7[];
 struct Shim_00d1b060 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24811,7 +24810,7 @@ void FUN_00d1b060()
     Obj_00d1b060.FUN_009b08a0(Arg_00d1b060_0, 0, 0, 0, 0, 0, 0, Arg_00d1b060_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1b0d0 (community match, verified in this file)
+// @f3 0x00d1b0d0
 extern char Arg_00d1b0d0_0[];
 extern char Arg_00d1b0d0_7[];
 struct Shim_00d1b0d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24821,7 +24820,7 @@ void FUN_00d1b0d0()
     Obj_00d1b0d0.FUN_009b08a0(Arg_00d1b0d0_0, 0, 0, 0, 0, 0, 0, Arg_00d1b0d0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1b100 (community match, verified in this file)
+// @f3 0x00d1b100
 extern char Arg_00d1b100_0[];
 extern char Arg_00d1b100_1[];
 extern char Arg_00d1b100_7[];
@@ -24832,7 +24831,7 @@ void FUN_00d1b100()
     Obj_00d1b100.FUN_009b08a0(Arg_00d1b100_0, Arg_00d1b100_1, 0, 0, 0, 0, 0, Arg_00d1b100_7, 0xc, 0, 0, 0);
 }
 
-// @f3 0x00d1b160 (community match, verified in this file)
+// @f3 0x00d1b160
 extern char Arg_00d1b160_0[];
 extern char Arg_00d1b160_7[];
 struct Shim_00d1b160 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24842,7 +24841,7 @@ void FUN_00d1b160()
     Obj_00d1b160.FUN_009b08a0(Arg_00d1b160_0, 0, 0, 0, 0, 0, 0, Arg_00d1b160_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d1b190 (community match, verified in this file)
+// @f3 0x00d1b190
 extern char Arg_00d1b190_0[];
 extern char Arg_00d1b190_7[];
 struct Shim_00d1b190 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24852,7 +24851,7 @@ void FUN_00d1b190()
     Obj_00d1b190.FUN_009b08a0(Arg_00d1b190_0, 0, 0, 0, 0, 0, 0, Arg_00d1b190_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1b1c0 (community match, verified in this file)
+// @f3 0x00d1b1c0
 extern char Arg_00d1b1c0_0[];
 extern char Arg_00d1b1c0_1[];
 extern char Arg_00d1b1c0_7[];
@@ -24863,7 +24862,7 @@ void FUN_00d1b1c0()
     Obj_00d1b1c0.FUN_009b08a0(Arg_00d1b1c0_0, Arg_00d1b1c0_1, 0, 0, 0, 0, 0, Arg_00d1b1c0_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d1b1f0 (community match, verified in this file)
+// @f3 0x00d1b1f0
 extern char Arg_00d1b1f0_0[];
 extern char Arg_00d1b1f0_7[];
 struct Shim_00d1b1f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24873,7 +24872,7 @@ void FUN_00d1b1f0()
     Obj_00d1b1f0.FUN_009b08a0(Arg_00d1b1f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1b1f0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1b280 (community match, verified in this file)
+// @f3 0x00d1b280
 extern char Arg_00d1b280_0[];
 extern char Arg_00d1b280_7[];
 struct Shim_00d1b280 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24883,7 +24882,7 @@ void FUN_00d1b280()
     Obj_00d1b280.FUN_009b08a0(Arg_00d1b280_0, 0, 0, 0, 0, 0, 0, Arg_00d1b280_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1b220 (community match, verified in this file)
+// @f3 0x00d1b220
 extern char Arg_00d1b220_0[];
 extern char Arg_00d1b220_7[];
 struct Shim_00d1b220 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24893,7 +24892,7 @@ void FUN_00d1b220()
     Obj_00d1b220.FUN_009b08a0(Arg_00d1b220_0, 0, 0, 0, 0, 0, 0, Arg_00d1b220_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1b2e0 (community match, verified in this file)
+// @f3 0x00d1b2e0
 extern char Arg_00d1b2e0_0[];
 extern char Arg_00d1b2e0_7[];
 struct Shim_00d1b2e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24903,7 +24902,7 @@ void FUN_00d1b2e0()
     Obj_00d1b2e0.FUN_009b08a0(Arg_00d1b2e0_0, 0, 0, 0, 0, 0, 0, Arg_00d1b2e0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1b340 (community match, verified in this file)
+// @f3 0x00d1b340
 extern char Arg_00d1b340_0[];
 extern char Arg_00d1b340_1[];
 extern char Arg_00d1b340_7[];
@@ -24914,7 +24913,7 @@ void FUN_00d1b340()
     Obj_00d1b340.FUN_009b08a0(Arg_00d1b340_0, Arg_00d1b340_1, 0, 0, 0, 0, 0, Arg_00d1b340_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1f7c0 (community match, verified in this file)
+// @f3 0x00d1f7c0
 namespace f3_00d1f7c0 {
 struct Obj_0110e004 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -24928,7 +24927,7 @@ void __cdecl FUN_00d1f7c0() {
     f3_00d1f7c0::DAT_0110e004.FUN_009b08a0(&f3_00d1f7c0::DAT_00e45e24, 0, 0, 0, 0, 0, 0, &f3_00d1f7c0::DAT_00fb5490, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1b2b0 (community match, verified in this file)
+// @f3 0x00d1b2b0
 extern char Arg_00d1b2b0_0[];
 extern char Arg_00d1b2b0_7[];
 struct Shim_00d1b2b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24938,7 +24937,7 @@ void FUN_00d1b2b0()
     Obj_00d1b2b0.FUN_009b08a0(Arg_00d1b2b0_0, 0, 0, 0, 0, 0, 0, Arg_00d1b2b0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1b400 (community match, verified in this file)
+// @f3 0x00d1b400
 extern char Arg_00d1b400_0[];
 extern char Arg_00d1b400_7[];
 extern char Arg_00d1b400_9[];
@@ -24949,7 +24948,7 @@ void FUN_00d1b400()
     Obj_00d1b400.FUN_009b08a0(Arg_00d1b400_0, 0, 0, 0, 0, 0, 0, Arg_00d1b400_7, 0xc, (int)Arg_00d1b400_9, 0, 0);
 }
 
-// @f3 0x00d1b3a0 (community match, verified in this file)
+// @f3 0x00d1b3a0
 extern char Arg_00d1b3a0_0[];
 extern char Arg_00d1b3a0_7[];
 struct Shim_00d1b3a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24959,7 +24958,7 @@ void FUN_00d1b3a0()
     Obj_00d1b3a0.FUN_009b08a0(Arg_00d1b3a0_0, 0, 0, 0, 0, 0, 0, Arg_00d1b3a0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1b430 (community match, verified in this file)
+// @f3 0x00d1b430
 extern char Arg_00d1b430_0[];
 struct Shim_00d1b430 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1b430 Obj_00d1b430;
@@ -24968,7 +24967,7 @@ void FUN_00d1b430()
     Obj_00d1b430.FUN_009b08a0(Arg_00d1b430_0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1b3d0 (community match, verified in this file)
+// @f3 0x00d1b3d0
 extern char Arg_00d1b3d0_0[];
 extern char Arg_00d1b3d0_7[];
 struct Shim_00d1b3d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24978,7 +24977,7 @@ void FUN_00d1b3d0()
     Obj_00d1b3d0.FUN_009b08a0(Arg_00d1b3d0_0, 0, 0, 0, 0, 0, 0, Arg_00d1b3d0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1b460 (community match, verified in this file)
+// @f3 0x00d1b460
 extern char Arg_00d1b460_0[];
 extern char Arg_00d1b460_1[];
 extern char Arg_00d1b460_7[];
@@ -24989,7 +24988,7 @@ void FUN_00d1b460()
     Obj_00d1b460.FUN_009b08a0(Arg_00d1b460_0, Arg_00d1b460_1, 0, 0, 0, 0, 0, Arg_00d1b460_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1b4a0 (community match, verified in this file)
+// @f3 0x00d1b4a0
 extern char Arg_00d1b4a0_0[];
 extern char Arg_00d1b4a0_1[];
 extern char Arg_00d1b4a0_5[];
@@ -25001,7 +25000,7 @@ void FUN_00d1b4a0()
     Obj_00d1b4a0.FUN_009b08a0(Arg_00d1b4a0_0, Arg_00d1b4a0_1, 0, 0, 0, Arg_00d1b4a0_5, 1, Arg_00d1b4a0_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d1b500 (community match, verified in this file)
+// @f3 0x00d1b500
 extern char Arg_00d1b500_0[];
 extern char Arg_00d1b500_1[];
 extern char Arg_00d1b500_7[];
@@ -25012,7 +25011,7 @@ void FUN_00d1b500()
     Obj_00d1b500.FUN_009b08a0(Arg_00d1b500_0, Arg_00d1b500_1, 0, 0, 0, 0, 0, Arg_00d1b500_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1b4d0 (community match, verified in this file)
+// @f3 0x00d1b4d0
 extern char Arg_00d1b4d0_0[];
 extern char Arg_00d1b4d0_1[];
 extern char Arg_00d1b4d0_7[];
@@ -25023,7 +25022,7 @@ void FUN_00d1b4d0()
     Obj_00d1b4d0.FUN_009b08a0(Arg_00d1b4d0_0, Arg_00d1b4d0_1, 0, 0, 0, 0, 0, Arg_00d1b4d0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1b540 (community match, verified in this file)
+// @f3 0x00d1b540
 extern char Arg_00d1b540_0[];
 extern char Arg_00d1b540_1[];
 extern char Arg_00d1b540_5[];
@@ -25035,7 +25034,7 @@ void FUN_00d1b540()
     Obj_00d1b540.FUN_009b08a0(Arg_00d1b540_0, Arg_00d1b540_1, 0, 0, 0, Arg_00d1b540_5, 1, Arg_00d1b540_7, 0xc, 0, 0, 0);
 }
 
-// @f3 0x00d1b5a0 (community match, verified in this file)
+// @f3 0x00d1b5a0
 extern char Arg_00d1b5a0_0[];
 extern char Arg_00d1b5a0_7[];
 struct Shim_00d1b5a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25045,7 +25044,7 @@ void FUN_00d1b5a0()
     Obj_00d1b5a0.FUN_009b08a0(Arg_00d1b5a0_0, 0, 0, 0, 0, 0, 0, Arg_00d1b5a0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1b5d0 (community match, verified in this file)
+// @f3 0x00d1b5d0
 extern char Arg_00d1b5d0_0[];
 extern char Arg_00d1b5d0_5[];
 extern char Arg_00d1b5d0_7[];
@@ -25057,7 +25056,7 @@ void FUN_00d1b5d0()
     Obj_00d1b5d0.FUN_009b08a0(Arg_00d1b5d0_0, 0, 0, 0, 0, Arg_00d1b5d0_5, 1, Arg_00d1b5d0_7, 0xe, (int)Arg_00d1b5d0_9, 0, 0);
 }
 
-// @f3 0x00d1b600 (community match, verified in this file)
+// @f3 0x00d1b600
 extern char Arg_00d1b600_0[];
 extern char Arg_00d1b600_1[];
 extern char Arg_00d1b600_7[];
@@ -25068,7 +25067,7 @@ void FUN_00d1b600()
     Obj_00d1b600.FUN_009b08a0(Arg_00d1b600_0, Arg_00d1b600_1, 0, 0, 0, 0, 0, Arg_00d1b600_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1b660 (community match, verified in this file)
+// @f3 0x00d1b660
 extern char Arg_00d1b660_0[];
 extern char Arg_00d1b660_1[];
 extern char Arg_00d1b660_7[];
@@ -25079,7 +25078,7 @@ void FUN_00d1b660()
     Obj_00d1b660.FUN_009b08a0(Arg_00d1b660_0, Arg_00d1b660_1, 0, 0, 0, 0, 0, Arg_00d1b660_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1b630 (community match, verified in this file)
+// @f3 0x00d1b630
 extern char Arg_00d1b630_0[];
 extern char Arg_00d1b630_1[];
 extern char Arg_00d1b630_7[];
@@ -25090,7 +25089,7 @@ void FUN_00d1b630()
     Obj_00d1b630.FUN_009b08a0(Arg_00d1b630_0, Arg_00d1b630_1, 0, 0, 0, 0, 0, Arg_00d1b630_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1b690 (community match, verified in this file)
+// @f3 0x00d1b690
 extern char Arg_00d1b690_0[];
 extern char Arg_00d1b690_7[];
 struct Shim_00d1b690 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25100,7 +25099,7 @@ void FUN_00d1b690()
     Obj_00d1b690.FUN_009b08a0(Arg_00d1b690_0, 0, 0, 0, 0, 0, 0, Arg_00d1b690_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1b6c0 (community match, verified in this file)
+// @f3 0x00d1b6c0
 extern char Arg_00d1b6c0_0[];
 extern char Arg_00d1b6c0_5[];
 extern char Arg_00d1b6c0_7[];
@@ -25111,7 +25110,7 @@ void FUN_00d1b6c0()
     Obj_00d1b6c0.FUN_009b08a0(Arg_00d1b6c0_0, 0, 0, 0, 0, Arg_00d1b6c0_5, 1, Arg_00d1b6c0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1b6f0 (community match, verified in this file)
+// @f3 0x00d1b6f0
 extern char Arg_00d1b6f0_0[];
 extern char Arg_00d1b6f0_1[];
 struct Shim_00d1b6f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25121,7 +25120,7 @@ void FUN_00d1b6f0()
     Obj_00d1b6f0.FUN_009b08a0(Arg_00d1b6f0_0, Arg_00d1b6f0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1b760 (community match, verified in this file)
+// @f3 0x00d1b760
 extern char Arg_00d1b760_0[];
 extern char Arg_00d1b760_5[];
 extern char Arg_00d1b760_7[];
@@ -25132,7 +25131,7 @@ void FUN_00d1b760()
     Obj_00d1b760.FUN_009b08a0(Arg_00d1b760_0, 0, 0, 0, 0, Arg_00d1b760_5, 2, Arg_00d1b760_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1b730 (community match, verified in this file)
+// @f3 0x00d1b730
 extern char Arg_00d1b730_0[];
 extern char Arg_00d1b730_7[];
 struct Shim_00d1b730 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25142,7 +25141,7 @@ void FUN_00d1b730()
     Obj_00d1b730.FUN_009b08a0(Arg_00d1b730_0, 0, 0, 0, 0, 0, 0, Arg_00d1b730_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1b790 (community match, verified in this file)
+// @f3 0x00d1b790
 extern char Arg_00d1b790_0[];
 extern char Arg_00d1b790_1[];
 extern char Arg_00d1b790_7[];
@@ -25153,7 +25152,7 @@ void FUN_00d1b790()
     Obj_00d1b790.FUN_009b08a0(Arg_00d1b790_0, Arg_00d1b790_1, 0, 0, 0, 0, 0, Arg_00d1b790_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1b7c0 (community match, verified in this file)
+// @f3 0x00d1b7c0
 extern char Arg_00d1b7c0_0[];
 extern char Arg_00d1b7c0_1[];
 extern char Arg_00d1b7c0_7[];
@@ -25165,7 +25164,7 @@ void FUN_00d1b7c0()
     Obj_00d1b7c0.FUN_009b08a0(Arg_00d1b7c0_0, Arg_00d1b7c0_1, 0, 0, 0, 0, 0, Arg_00d1b7c0_7, 7, (int)Arg_00d1b7c0_9, 0, 0);
 }
 
-// @f3 0x00d1b7f0 (community match, verified in this file)
+// @f3 0x00d1b7f0
 extern char Arg_00d1b7f0_0[];
 extern char Arg_00d1b7f0_1[];
 struct Shim_00d1b7f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25175,7 +25174,7 @@ void FUN_00d1b7f0()
     Obj_00d1b7f0.FUN_009b08a0(Arg_00d1b7f0_0, Arg_00d1b7f0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1b830 (community match, verified in this file)
+// @f3 0x00d1b830
 extern char Arg_00d1b830_0[];
 extern char Arg_00d1b830_1[];
 extern char Arg_00d1b830_5[];
@@ -25188,7 +25187,7 @@ void FUN_00d1b830()
     Obj_00d1b830.FUN_009b08a0(Arg_00d1b830_0, Arg_00d1b830_1, 0, 0, 0, Arg_00d1b830_5, 1, Arg_00d1b830_7, 7, (int)Arg_00d1b830_9, 0, 0);
 }
 
-// @f3 0x00d1b870 (community match, verified in this file)
+// @f3 0x00d1b870
 extern char Arg_00d1b870_0[];
 extern char Arg_00d1b870_1[];
 extern char Arg_00d1b870_5[];
@@ -25201,7 +25200,7 @@ void FUN_00d1b870()
     Obj_00d1b870.FUN_009b08a0(Arg_00d1b870_0, Arg_00d1b870_1, 0, 0, 0, Arg_00d1b870_5, 1, Arg_00d1b870_7, 0xe, (int)Arg_00d1b870_9, 0, 0);
 }
 
-// @f3 0x00d1b8b0 (community match, verified in this file)
+// @f3 0x00d1b8b0
 extern char Arg_00d1b8b0_0[];
 extern char Arg_00d1b8b0_7[];
 struct Shim_00d1b8b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25211,7 +25210,7 @@ void FUN_00d1b8b0()
     Obj_00d1b8b0.FUN_009b08a0(Arg_00d1b8b0_0, 0, 0, 0, 0, 0, 0, Arg_00d1b8b0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1b8f0 (community match, verified in this file)
+// @f3 0x00d1b8f0
 extern char Arg_00d1b8f0_0[];
 extern char Arg_00d1b8f0_1[];
 extern char Arg_00d1b8f0_5[];
@@ -25224,7 +25223,7 @@ void FUN_00d1b8f0()
     Obj_00d1b8f0.FUN_009b08a0(Arg_00d1b8f0_0, Arg_00d1b8f0_1, 0, 0, 0, Arg_00d1b8f0_5, 2, Arg_00d1b8f0_7, 0x17, (int)Arg_00d1b8f0_9, 0, 0);
 }
 
-// @f3 0x00d1b930 (community match, verified in this file)
+// @f3 0x00d1b930
 extern char Arg_00d1b930_0[];
 extern char Arg_00d1b930_1[];
 extern char Arg_00d1b930_7[];
@@ -25235,7 +25234,7 @@ void FUN_00d1b930()
     Obj_00d1b930.FUN_009b08a0(Arg_00d1b930_0, Arg_00d1b930_1, 0, 0, 0, 0, 0, Arg_00d1b930_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1b970 (community match, verified in this file)
+// @f3 0x00d1b970
 extern char Arg_00d1b970_0[];
 extern char Arg_00d1b970_1[];
 extern char Arg_00d1b970_5[];
@@ -25247,7 +25246,7 @@ void FUN_00d1b970()
     Obj_00d1b970.FUN_009b08a0(Arg_00d1b970_0, Arg_00d1b970_1, 0, 0, 0, Arg_00d1b970_5, 1, Arg_00d1b970_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d1b9a0 (community match, verified in this file)
+// @f3 0x00d1b9a0
 extern char Arg_00d1b9a0_0[];
 extern char Arg_00d1b9a0_1[];
 extern char Arg_00d1b9a0_7[];
@@ -25258,7 +25257,7 @@ void FUN_00d1b9a0()
     Obj_00d1b9a0.FUN_009b08a0(Arg_00d1b9a0_0, Arg_00d1b9a0_1, 0, 0, 0, 0, 0, Arg_00d1b9a0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1b9d0 (community match, verified in this file)
+// @f3 0x00d1b9d0
 extern char Arg_00d1b9d0_0[];
 extern char Arg_00d1b9d0_1[];
 struct Shim_00d1b9d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25268,7 +25267,7 @@ void FUN_00d1b9d0()
     Obj_00d1b9d0.FUN_009b08a0(Arg_00d1b9d0_0, Arg_00d1b9d0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1ba00 (community match, verified in this file)
+// @f3 0x00d1ba00
 extern char Arg_00d1ba00_0[];
 extern char Arg_00d1ba00_7[];
 extern char Arg_00d1ba00_9[];
@@ -25279,7 +25278,7 @@ void FUN_00d1ba00()
     Obj_00d1ba00.FUN_009b08a0(Arg_00d1ba00_0, 0, 0, 0, 0, 0, 0, Arg_00d1ba00_7, 0xd, (int)Arg_00d1ba00_9, 0, 0);
 }
 
-// @f3 0x00d1ba30 (community match, verified in this file)
+// @f3 0x00d1ba30
 extern char Arg_00d1ba30_0[];
 extern char Arg_00d1ba30_1[];
 extern char Arg_00d1ba30_7[];
@@ -25290,7 +25289,7 @@ void FUN_00d1ba30()
     Obj_00d1ba30.FUN_009b08a0(Arg_00d1ba30_0, Arg_00d1ba30_1, 0, 0, 0, 0, 0, Arg_00d1ba30_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1ba60 (community match, verified in this file)
+// @f3 0x00d1ba60
 extern char Arg_00d1ba60_0[];
 extern char Arg_00d1ba60_7[];
 struct Shim_00d1ba60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25300,7 +25299,7 @@ void FUN_00d1ba60()
     Obj_00d1ba60.FUN_009b08a0(Arg_00d1ba60_0, 0, 0, 0, 0, 0, 0, Arg_00d1ba60_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1ba90 (community match, verified in this file)
+// @f3 0x00d1ba90
 extern char Arg_00d1ba90_0[];
 extern char Arg_00d1ba90_1[];
 extern char Arg_00d1ba90_7[];
@@ -25311,7 +25310,7 @@ void FUN_00d1ba90()
     Obj_00d1ba90.FUN_009b08a0(Arg_00d1ba90_0, Arg_00d1ba90_1, 0, 0, 0, 0, 0, Arg_00d1ba90_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1bac0 (community match, verified in this file)
+// @f3 0x00d1bac0
 extern char Arg_00d1bac0_0[];
 extern char Arg_00d1bac0_7[];
 extern char Arg_00d1bac0_9[];
@@ -25322,7 +25321,7 @@ void FUN_00d1bac0()
     Obj_00d1bac0.FUN_009b08a0(Arg_00d1bac0_0, 0, 0, 0, 0, 0, 0, Arg_00d1bac0_7, 9, (int)Arg_00d1bac0_9, 0, 0);
 }
 
-// @f3 0x00d1baf0 (community match, verified in this file)
+// @f3 0x00d1baf0
 extern char Arg_00d1baf0_0[];
 extern char Arg_00d1baf0_7[];
 struct Shim_00d1baf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25332,7 +25331,7 @@ void FUN_00d1baf0()
     Obj_00d1baf0.FUN_009b08a0(Arg_00d1baf0_0, 0, 0, 0, 0, 0, 0, Arg_00d1baf0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1bb20 (community match, verified in this file)
+// @f3 0x00d1bb20
 extern char Arg_00d1bb20_0[];
 extern char Arg_00d1bb20_7[];
 struct Shim_00d1bb20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25342,7 +25341,7 @@ void FUN_00d1bb20()
     Obj_00d1bb20.FUN_009b08a0(Arg_00d1bb20_0, 0, 0, 0, 0, 0, 0, Arg_00d1bb20_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d1cee0 (community match, verified in this file)
+// @f3 0x00d1cee0
 namespace f3_00d1cee0 {
 struct Obj_0110b904 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -25356,7 +25355,7 @@ void __cdecl FUN_00d1cee0() {
     f3_00d1cee0::DAT_0110b904.FUN_009b08a0(&f3_00d1cee0::DAT_00e449d0, 0, 0, 0, 0, 0, 0, &f3_00d1cee0::DAT_00fb2150, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1bb50 (community match, verified in this file)
+// @f3 0x00d1bb50
 extern char Arg_00d1bb50_0[];
 extern char Arg_00d1bb50_7[];
 struct Shim_00d1bb50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25366,7 +25365,7 @@ void FUN_00d1bb50()
     Obj_00d1bb50.FUN_009b08a0(Arg_00d1bb50_0, 0, 0, 0, 0, 0, 0, Arg_00d1bb50_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1bb80 (community match, verified in this file)
+// @f3 0x00d1bb80
 extern char Arg_00d1bb80_0[];
 extern char Arg_00d1bb80_1[];
 extern char Arg_00d1bb80_7[];
@@ -25377,7 +25376,7 @@ void FUN_00d1bb80()
     Obj_00d1bb80.FUN_009b08a0(Arg_00d1bb80_0, Arg_00d1bb80_1, 0, 0, 0, 0, 0, Arg_00d1bb80_7, 0xc, 0, 0, 0);
 }
 
-// @f3 0x00d1bc10 (community match, verified in this file)
+// @f3 0x00d1bc10
 extern char Arg_00d1bc10_0[];
 extern char Arg_00d1bc10_7[];
 struct Shim_00d1bc10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25387,7 +25386,7 @@ void FUN_00d1bc10()
     Obj_00d1bc10.FUN_009b08a0(Arg_00d1bc10_0, 0, 0, 0, 0, 0, 0, Arg_00d1bc10_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1bbe0 (community match, verified in this file)
+// @f3 0x00d1bbe0
 extern char Arg_00d1bbe0_0[];
 extern char Arg_00d1bbe0_1[];
 extern char Arg_00d1bbe0_7[];
@@ -25399,7 +25398,7 @@ void FUN_00d1bbe0()
     Obj_00d1bbe0.FUN_009b08a0(Arg_00d1bbe0_0, Arg_00d1bbe0_1, 0, 0, 0, 0, 0, Arg_00d1bbe0_7, 4, (int)Arg_00d1bbe0_9, 0, 0);
 }
 
-// @f3 0x00d1bc40 (community match, verified in this file)
+// @f3 0x00d1bc40
 extern char Arg_00d1bc40_0[];
 extern char Arg_00d1bc40_7[];
 extern char Arg_00d1bc40_9[];
@@ -25410,7 +25409,7 @@ void FUN_00d1bc40()
     Obj_00d1bc40.FUN_009b08a0(Arg_00d1bc40_0, 0, 0, 0, 0, 0, 0, Arg_00d1bc40_7, 5, (int)Arg_00d1bc40_9, 0, 0);
 }
 
-// @f3 0x00d1bc70 (community match, verified in this file)
+// @f3 0x00d1bc70
 extern char Arg_00d1bc70_0[];
 extern char Arg_00d1bc70_1[];
 extern char Arg_00d1bc70_7[];
@@ -25421,7 +25420,7 @@ void FUN_00d1bc70()
     Obj_00d1bc70.FUN_009b08a0(Arg_00d1bc70_0, Arg_00d1bc70_1, 0, 0, 0, 0, 0, Arg_00d1bc70_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1bca0 (community match, verified in this file)
+// @f3 0x00d1bca0
 extern char Arg_00d1bca0_0[];
 extern char Arg_00d1bca0_1[];
 extern char Arg_00d1bca0_7[];
@@ -25432,7 +25431,7 @@ void FUN_00d1bca0()
     Obj_00d1bca0.FUN_009b08a0(Arg_00d1bca0_0, Arg_00d1bca0_1, 0, 0, 0, 0, 0, Arg_00d1bca0_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d1bcd0 (community match, verified in this file)
+// @f3 0x00d1bcd0
 extern char Arg_00d1bcd0_0[];
 extern char Arg_00d1bcd0_1[];
 extern char Arg_00d1bcd0_7[];
@@ -25443,7 +25442,7 @@ void FUN_00d1bcd0()
     Obj_00d1bcd0.FUN_009b08a0(Arg_00d1bcd0_0, Arg_00d1bcd0_1, 0, 0, 0, 0, 0, Arg_00d1bcd0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1bd00 (community match, verified in this file)
+// @f3 0x00d1bd00
 extern char Arg_00d1bd00_0[];
 extern char Arg_00d1bd00_1[];
 extern char Arg_00d1bd00_7[];
@@ -25454,7 +25453,7 @@ void FUN_00d1bd00()
     Obj_00d1bd00.FUN_009b08a0(Arg_00d1bd00_0, Arg_00d1bd00_1, 0, 0, 0, 0, 0, Arg_00d1bd00_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1bd30 (community match, verified in this file)
+// @f3 0x00d1bd30
 extern char Arg_00d1bd30_0[];
 extern char Arg_00d1bd30_7[];
 extern char Arg_00d1bd30_9[];
@@ -25465,7 +25464,7 @@ void FUN_00d1bd30()
     Obj_00d1bd30.FUN_009b08a0(Arg_00d1bd30_0, 0, 0, 0, 0, 0, 0, Arg_00d1bd30_7, 5, (int)Arg_00d1bd30_9, 0, 0);
 }
 
-// @f3 0x00d1bd70 (community match, verified in this file)
+// @f3 0x00d1bd70
 extern char Arg_00d1bd70_0[];
 extern char Arg_00d1bd70_1[];
 extern char Arg_00d1bd70_5[];
@@ -25477,7 +25476,7 @@ void FUN_00d1bd70()
     Obj_00d1bd70.FUN_009b08a0(Arg_00d1bd70_0, Arg_00d1bd70_1, 0, 0, 0, Arg_00d1bd70_5, 1, Arg_00d1bd70_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d1bda0 (community match, verified in this file)
+// @f3 0x00d1bda0
 extern char Arg_00d1bda0_0[];
 extern char Arg_00d1bda0_1[];
 extern char Arg_00d1bda0_7[];
@@ -25488,7 +25487,7 @@ void FUN_00d1bda0()
     Obj_00d1bda0.FUN_009b08a0(Arg_00d1bda0_0, Arg_00d1bda0_1, 0, 0, 0, 0, 0, Arg_00d1bda0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1bdd0 (community match, verified in this file)
+// @f3 0x00d1bdd0
 extern char Arg_00d1bdd0_0[];
 extern char Arg_00d1bdd0_1[];
 extern char Arg_00d1bdd0_7[];
@@ -25500,7 +25499,7 @@ void FUN_00d1bdd0()
     Obj_00d1bdd0.FUN_009b08a0(Arg_00d1bdd0_0, Arg_00d1bdd0_1, 0, 0, 0, 0, 0, Arg_00d1bdd0_7, 8, (int)Arg_00d1bdd0_9, 0, 0);
 }
 
-// @f3 0x00d1be00 (community match, verified in this file)
+// @f3 0x00d1be00
 extern char Arg_00d1be00_0[];
 extern char Arg_00d1be00_1[];
 extern char Arg_00d1be00_7[];
@@ -25511,7 +25510,7 @@ void FUN_00d1be00()
     Obj_00d1be00.FUN_009b08a0(Arg_00d1be00_0, Arg_00d1be00_1, 0, 0, 0, 0, 0, Arg_00d1be00_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1be30 (community match, verified in this file)
+// @f3 0x00d1be30
 extern char Arg_00d1be30_0[];
 extern char Arg_00d1be30_7[];
 extern char Arg_00d1be30_9[];
@@ -25522,7 +25521,7 @@ void FUN_00d1be30()
     Obj_00d1be30.FUN_009b08a0(Arg_00d1be30_0, 0, 0, 0, 0, 0, 0, Arg_00d1be30_7, 2, (int)Arg_00d1be30_9, 0, 0);
 }
 
-// @f3 0x00d1bef0 (community match, verified in this file)
+// @f3 0x00d1bef0
 extern char Arg_00d1bef0_0[];
 extern char Arg_00d1bef0_1[];
 extern char Arg_00d1bef0_7[];
@@ -25533,7 +25532,7 @@ void FUN_00d1bef0()
     Obj_00d1bef0.FUN_009b08a0(Arg_00d1bef0_0, Arg_00d1bef0_1, 0, 0, 0, 0, 0, Arg_00d1bef0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1bf80 (community match, verified in this file)
+// @f3 0x00d1bf80
 extern char Arg_00d1bf80_0[];
 extern char Arg_00d1bf80_1[];
 struct Shim_00d1bf80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25543,7 +25542,7 @@ void FUN_00d1bf80()
     Obj_00d1bf80.FUN_009b08a0(Arg_00d1bf80_0, Arg_00d1bf80_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1bfb0 (community match, verified in this file)
+// @f3 0x00d1bfb0
 extern char Arg_00d1bfb0_0[];
 extern char Arg_00d1bfb0_1[];
 extern char Arg_00d1bfb0_7[];
@@ -25554,7 +25553,7 @@ void FUN_00d1bfb0()
     Obj_00d1bfb0.FUN_009b08a0(Arg_00d1bfb0_0, Arg_00d1bfb0_1, 0, 0, 0, 0, 0, Arg_00d1bfb0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1bfe0 (community match, verified in this file)
+// @f3 0x00d1bfe0
 extern char Arg_00d1bfe0_0[];
 extern char Arg_00d1bfe0_1[];
 extern char Arg_00d1bfe0_7[];
@@ -25565,7 +25564,7 @@ void FUN_00d1bfe0()
     Obj_00d1bfe0.FUN_009b08a0(Arg_00d1bfe0_0, Arg_00d1bfe0_1, 0, 0, 0, 0, 0, Arg_00d1bfe0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1c010 (community match, verified in this file)
+// @f3 0x00d1c010
 extern char Arg_00d1c010_0[];
 extern char Arg_00d1c010_1[];
 extern char Arg_00d1c010_7[];
@@ -25576,7 +25575,7 @@ void FUN_00d1c010()
     Obj_00d1c010.FUN_009b08a0(Arg_00d1c010_0, Arg_00d1c010_1, 0, 0, 0, 0, 0, Arg_00d1c010_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1c040 (community match, verified in this file)
+// @f3 0x00d1c040
 extern char Arg_00d1c040_0[];
 extern char Arg_00d1c040_1[];
 extern char Arg_00d1c040_7[];
@@ -25587,7 +25586,7 @@ void FUN_00d1c040()
     Obj_00d1c040.FUN_009b08a0(Arg_00d1c040_0, Arg_00d1c040_1, 0, 0, 0, 0, 0, Arg_00d1c040_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1c070 (community match, verified in this file)
+// @f3 0x00d1c070
 extern char Arg_00d1c070_0[];
 extern char Arg_00d1c070_1[];
 extern char Arg_00d1c070_7[];
@@ -25599,7 +25598,7 @@ void FUN_00d1c070()
     Obj_00d1c070.FUN_009b08a0(Arg_00d1c070_0, Arg_00d1c070_1, 0, 0, 0, 0, 0, Arg_00d1c070_7, 8, (int)Arg_00d1c070_9, 0, 0);
 }
 
-// @f3 0x00d1c0a0 (community match, verified in this file)
+// @f3 0x00d1c0a0
 extern char Arg_00d1c0a0_0[];
 extern char Arg_00d1c0a0_1[];
 struct Shim_00d1c0a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25609,7 +25608,7 @@ void FUN_00d1c0a0()
     Obj_00d1c0a0.FUN_009b08a0(Arg_00d1c0a0_0, Arg_00d1c0a0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1c100 (community match, verified in this file)
+// @f3 0x00d1c100
 extern char Arg_00d1c100_0[];
 extern char Arg_00d1c100_1[];
 extern char Arg_00d1c100_7[];
@@ -25620,7 +25619,7 @@ void FUN_00d1c100()
     Obj_00d1c100.FUN_009b08a0(Arg_00d1c100_0, Arg_00d1c100_1, 0, 0, 0, 0, 0, Arg_00d1c100_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1c130 (community match, verified in this file)
+// @f3 0x00d1c130
 extern char Arg_00d1c130_0[];
 extern char Arg_00d1c130_7[];
 struct Shim_00d1c130 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25630,7 +25629,7 @@ void FUN_00d1c130()
     Obj_00d1c130.FUN_009b08a0(Arg_00d1c130_0, 0, 0, 0, 0, 0, 0, Arg_00d1c130_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1c190 (community match, verified in this file)
+// @f3 0x00d1c190
 extern char Arg_00d1c190_0[];
 extern char Arg_00d1c190_7[];
 struct Shim_00d1c190 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25640,7 +25639,7 @@ void FUN_00d1c190()
     Obj_00d1c190.FUN_009b08a0(Arg_00d1c190_0, 0, 0, 0, 0, 0, 0, Arg_00d1c190_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1c1f0 (community match, verified in this file)
+// @f3 0x00d1c1f0
 extern char Arg_00d1c1f0_0[];
 extern char Arg_00d1c1f0_7[];
 struct Shim_00d1c1f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25650,7 +25649,7 @@ void FUN_00d1c1f0()
     Obj_00d1c1f0.FUN_009b08a0(Arg_00d1c1f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1c1f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1c0d0 (community match, verified in this file)
+// @f3 0x00d1c0d0
 extern char Arg_00d1c0d0_0[];
 extern char Arg_00d1c0d0_7[];
 struct Shim_00d1c0d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25660,7 +25659,7 @@ void FUN_00d1c0d0()
     Obj_00d1c0d0.FUN_009b08a0(Arg_00d1c0d0_0, 0, 0, 0, 0, 0, 0, Arg_00d1c0d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1c220 (community match, verified in this file)
+// @f3 0x00d1c220
 extern char Arg_00d1c220_0[];
 extern char Arg_00d1c220_1[];
 extern char Arg_00d1c220_7[];
@@ -25671,7 +25670,7 @@ void FUN_00d1c220()
     Obj_00d1c220.FUN_009b08a0(Arg_00d1c220_0, Arg_00d1c220_1, 0, 0, 0, 0, 0, Arg_00d1c220_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1c250 (community match, verified in this file)
+// @f3 0x00d1c250
 extern char Arg_00d1c250_0[];
 extern char Arg_00d1c250_7[];
 struct Shim_00d1c250 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25681,7 +25680,7 @@ void FUN_00d1c250()
     Obj_00d1c250.FUN_009b08a0(Arg_00d1c250_0, 0, 0, 0, 0, 0, 0, Arg_00d1c250_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1c290 (community match, verified in this file)
+// @f3 0x00d1c290
 extern char Arg_00d1c290_0[];
 extern char Arg_00d1c290_5[];
 extern char Arg_00d1c290_7[];
@@ -25692,7 +25691,7 @@ void FUN_00d1c290()
     Obj_00d1c290.FUN_009b08a0(Arg_00d1c290_0, 0, 0, 0, 0, Arg_00d1c290_5, 2, Arg_00d1c290_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d1c2f0 (community match, verified in this file)
+// @f3 0x00d1c2f0
 extern char Arg_00d1c2f0_0[];
 extern char Arg_00d1c2f0_7[];
 struct Shim_00d1c2f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25702,7 +25701,7 @@ void FUN_00d1c2f0()
     Obj_00d1c2f0.FUN_009b08a0(Arg_00d1c2f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1c2f0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1c360 (community match, verified in this file)
+// @f3 0x00d1c360
 extern char Arg_00d1c360_0[];
 extern char Arg_00d1c360_1[];
 extern char Arg_00d1c360_5[];
@@ -25715,7 +25714,7 @@ void FUN_00d1c360()
     Obj_00d1c360.FUN_009b08a0(Arg_00d1c360_0, Arg_00d1c360_1, 0, 0, 0, Arg_00d1c360_5, 1, Arg_00d1c360_7, 0x1e, (int)Arg_00d1c360_9, 0, 0);
 }
 
-// @f3 0x00d1c320 (community match, verified in this file)
+// @f3 0x00d1c320
 extern char Arg_00d1c320_0[];
 extern char Arg_00d1c320_7[];
 struct Shim_00d1c320 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25725,7 +25724,7 @@ void FUN_00d1c320()
     Obj_00d1c320.FUN_009b08a0(Arg_00d1c320_0, 0, 0, 0, 0, 0, 0, Arg_00d1c320_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1c400 (community match, verified in this file)
+// @f3 0x00d1c400
 extern char Arg_00d1c400_0[];
 extern char Arg_00d1c400_1[];
 extern char Arg_00d1c400_5[];
@@ -25737,7 +25736,7 @@ void FUN_00d1c400()
     Obj_00d1c400.FUN_009b08a0(Arg_00d1c400_0, Arg_00d1c400_1, 0, 0, 0, Arg_00d1c400_5, 2, Arg_00d1c400_7, 0xc, 0, 0, 0);
 }
 
-// @f3 0x00d1c3c0 (community match, verified in this file)
+// @f3 0x00d1c3c0
 extern char Arg_00d1c3c0_0[];
 extern char Arg_00d1c3c0_1[];
 extern char Arg_00d1c3c0_5[];
@@ -25749,7 +25748,7 @@ void FUN_00d1c3c0()
     Obj_00d1c3c0.FUN_009b08a0(Arg_00d1c3c0_0, Arg_00d1c3c0_1, 0, 0, 0, Arg_00d1c3c0_5, 2, Arg_00d1c3c0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1c460 (community match, verified in this file)
+// @f3 0x00d1c460
 extern char Arg_00d1c460_0[];
 extern char Arg_00d1c460_1[];
 extern char Arg_00d1c460_7[];
@@ -25760,7 +25759,7 @@ void FUN_00d1c460()
     Obj_00d1c460.FUN_009b08a0(Arg_00d1c460_0, Arg_00d1c460_1, 0, 0, 0, 0, 0, Arg_00d1c460_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d1c430 (community match, verified in this file)
+// @f3 0x00d1c430
 extern char Arg_00d1c430_0[];
 extern char Arg_00d1c430_1[];
 extern char Arg_00d1c430_7[];
@@ -25771,7 +25770,7 @@ void FUN_00d1c430()
     Obj_00d1c430.FUN_009b08a0(Arg_00d1c430_0, Arg_00d1c430_1, 0, 0, 0, 0, 0, Arg_00d1c430_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d1c4c0 (community match, verified in this file)
+// @f3 0x00d1c4c0
 extern char Arg_00d1c4c0_0[];
 extern char Arg_00d1c4c0_7[];
 struct Shim_00d1c4c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25781,7 +25780,7 @@ void FUN_00d1c4c0()
     Obj_00d1c4c0.FUN_009b08a0(Arg_00d1c4c0_0, 0, 0, 0, 0, 0, 0, Arg_00d1c4c0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1c4f0 (community match, verified in this file)
+// @f3 0x00d1c4f0
 extern char Arg_00d1c4f0_0[];
 extern char Arg_00d1c4f0_1[];
 extern char Arg_00d1c4f0_7[];
@@ -25792,7 +25791,7 @@ void FUN_00d1c4f0()
     Obj_00d1c4f0.FUN_009b08a0(Arg_00d1c4f0_0, Arg_00d1c4f0_1, 0, 0, 0, 0, 0, Arg_00d1c4f0_7, 0x14, 0, 0, 0);
 }
 
-// @f3 0x00d1c590 (community match, verified in this file)
+// @f3 0x00d1c590
 extern char Arg_00d1c590_0[];
 extern char Arg_00d1c590_7[];
 extern char Arg_00d1c590_9[];
@@ -25803,7 +25802,7 @@ void FUN_00d1c590()
     Obj_00d1c590.FUN_009b08a0(Arg_00d1c590_0, 0, 0, 0, 0, 0, 0, Arg_00d1c590_7, 6, (int)Arg_00d1c590_9, 0, 0);
 }
 
-// @f3 0x00d1c520 (community match, verified in this file)
+// @f3 0x00d1c520
 extern char Arg_00d1c520_0[];
 extern char Arg_00d1c520_7[];
 struct Shim_00d1c520 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25813,7 +25812,7 @@ void FUN_00d1c520()
     Obj_00d1c520.FUN_009b08a0(Arg_00d1c520_0, 0, 0, 0, 0, 0, 0, Arg_00d1c520_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1c5f0 (community match, verified in this file)
+// @f3 0x00d1c5f0
 extern char Arg_00d1c5f0_0[];
 extern char Arg_00d1c5f0_7[];
 struct Shim_00d1c5f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25823,7 +25822,7 @@ void FUN_00d1c5f0()
     Obj_00d1c5f0.FUN_009b08a0(Arg_00d1c5f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1c5f0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1c5c0 (community match, verified in this file)
+// @f3 0x00d1c5c0
 extern char Arg_00d1c5c0_0[];
 extern char Arg_00d1c5c0_1[];
 extern char Arg_00d1c5c0_7[];
@@ -25834,7 +25833,7 @@ void FUN_00d1c5c0()
     Obj_00d1c5c0.FUN_009b08a0(Arg_00d1c5c0_0, Arg_00d1c5c0_1, 0, 0, 0, 0, 0, Arg_00d1c5c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1c620 (community match, verified in this file)
+// @f3 0x00d1c620
 extern char Arg_00d1c620_0[];
 extern char Arg_00d1c620_7[];
 struct Shim_00d1c620 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25844,7 +25843,7 @@ void FUN_00d1c620()
     Obj_00d1c620.FUN_009b08a0(Arg_00d1c620_0, 0, 0, 0, 0, 0, 0, Arg_00d1c620_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1c750 (community match, verified in this file)
+// @f3 0x00d1c750
 extern char Arg_00d1c750_0[];
 extern char Arg_00d1c750_1[];
 extern char Arg_00d1c750_5[];
@@ -25856,7 +25855,7 @@ void FUN_00d1c750()
     Obj_00d1c750.FUN_009b08a0(Arg_00d1c750_0, Arg_00d1c750_1, 0, 0, 0, Arg_00d1c750_5, 2, Arg_00d1c750_7, 0x26, 0, 0, 0);
 }
 
-// @f3 0x00d1c7b0 (community match, verified in this file)
+// @f3 0x00d1c7b0
 extern char Arg_00d1c7b0_0[];
 extern char Arg_00d1c7b0_7[];
 struct Shim_00d1c7b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25866,7 +25865,7 @@ void FUN_00d1c7b0()
     Obj_00d1c7b0.FUN_009b08a0(Arg_00d1c7b0_0, 0, 0, 0, 0, 0, 0, Arg_00d1c7b0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1c780 (community match, verified in this file)
+// @f3 0x00d1c780
 extern char Arg_00d1c780_0[];
 extern char Arg_00d1c780_1[];
 extern char Arg_00d1c780_7[];
@@ -25877,7 +25876,7 @@ void FUN_00d1c780()
     Obj_00d1c780.FUN_009b08a0(Arg_00d1c780_0, Arg_00d1c780_1, 0, 0, 0, 0, 0, Arg_00d1c780_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1c7e0 (community match, verified in this file)
+// @f3 0x00d1c7e0
 extern char Arg_00d1c7e0_0[];
 extern char Arg_00d1c7e0_7[];
 struct Shim_00d1c7e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25887,7 +25886,7 @@ void FUN_00d1c7e0()
     Obj_00d1c7e0.FUN_009b08a0(Arg_00d1c7e0_0, 0, 0, 0, 0, 0, 0, Arg_00d1c7e0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1c810 (community match, verified in this file)
+// @f3 0x00d1c810
 extern char Arg_00d1c810_0[];
 extern char Arg_00d1c810_1[];
 extern char Arg_00d1c810_7[];
@@ -25899,7 +25898,7 @@ void FUN_00d1c810()
     Obj_00d1c810.FUN_009b08a0(Arg_00d1c810_0, Arg_00d1c810_1, 0, 0, 0, 0, 0, Arg_00d1c810_7, 7, (int)Arg_00d1c810_9, 0, 0);
 }
 
-// @f3 0x00d1c840 (community match, verified in this file)
+// @f3 0x00d1c840
 extern char Arg_00d1c840_0[];
 extern char Arg_00d1c840_1[];
 extern char Arg_00d1c840_7[];
@@ -25911,7 +25910,7 @@ void FUN_00d1c840()
     Obj_00d1c840.FUN_009b08a0(Arg_00d1c840_0, Arg_00d1c840_1, 0, 0, 0, 0, 0, Arg_00d1c840_7, 4, (int)Arg_00d1c840_9, 0, 0);
 }
 
-// @f3 0x00d1c890 (community match, verified in this file)
+// @f3 0x00d1c890
 extern char Arg_00d1c890_0[];
 extern char Arg_00d1c890_1[];
 extern char Arg_00d1c890_5[];
@@ -25923,7 +25922,7 @@ void FUN_00d1c890()
     Obj_00d1c890.FUN_009b08a0(Arg_00d1c890_0, Arg_00d1c890_1, 0, 0, 0, Arg_00d1c890_5, 2, Arg_00d1c890_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d1c8c0 (community match, verified in this file)
+// @f3 0x00d1c8c0
 extern char Arg_00d1c8c0_0[];
 extern char Arg_00d1c8c0_1[];
 extern char Arg_00d1c8c0_7[];
@@ -25934,7 +25933,7 @@ void FUN_00d1c8c0()
     Obj_00d1c8c0.FUN_009b08a0(Arg_00d1c8c0_0, Arg_00d1c8c0_1, 0, 0, 0, 0, 0, Arg_00d1c8c0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d1c8f0 (community match, verified in this file)
+// @f3 0x00d1c8f0
 extern char Arg_00d1c8f0_0[];
 extern char Arg_00d1c8f0_7[];
 struct Shim_00d1c8f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25944,7 +25943,7 @@ void FUN_00d1c8f0()
     Obj_00d1c8f0.FUN_009b08a0(Arg_00d1c8f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1c8f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1c920 (community match, verified in this file)
+// @f3 0x00d1c920
 extern char Arg_00d1c920_0[];
 extern char Arg_00d1c920_1[];
 extern char Arg_00d1c920_7[];
@@ -25955,7 +25954,7 @@ void FUN_00d1c920()
     Obj_00d1c920.FUN_009b08a0(Arg_00d1c920_0, Arg_00d1c920_1, 0, 0, 0, 0, 0, Arg_00d1c920_7, 0xf, 0, 0, 0);
 }
 
-// @f3 0x00d1c950 (community match, verified in this file)
+// @f3 0x00d1c950
 extern char Arg_00d1c950_0[];
 extern char Arg_00d1c950_1[];
 extern char Arg_00d1c950_7[];
@@ -25966,7 +25965,7 @@ void FUN_00d1c950()
     Obj_00d1c950.FUN_009b08a0(Arg_00d1c950_0, Arg_00d1c950_1, 0, 0, 0, 0, 0, Arg_00d1c950_7, 0xd, 0, 0, 0);
 }
 
-// @f3 0x00d1c980 (community match, verified in this file)
+// @f3 0x00d1c980
 extern char Arg_00d1c980_0[];
 extern char Arg_00d1c980_1[];
 extern char Arg_00d1c980_5[];
@@ -25978,7 +25977,7 @@ void FUN_00d1c980()
     Obj_00d1c980.FUN_009b08a0(Arg_00d1c980_0, Arg_00d1c980_1, 0, 0, 0, Arg_00d1c980_5, 1, Arg_00d1c980_7, 0x1d, 0, 0, 0);
 }
 
-// @f3 0x00d1c9b0 (community match, verified in this file)
+// @f3 0x00d1c9b0
 extern char Arg_00d1c9b0_0[];
 extern char Arg_00d1c9b0_1[];
 extern char Arg_00d1c9b0_7[];
@@ -25989,7 +25988,7 @@ void FUN_00d1c9b0()
     Obj_00d1c9b0.FUN_009b08a0(Arg_00d1c9b0_0, Arg_00d1c9b0_1, 0, 0, 0, 0, 0, Arg_00d1c9b0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1c9e0 (community match, verified in this file)
+// @f3 0x00d1c9e0
 extern char Arg_00d1c9e0_0[];
 extern char Arg_00d1c9e0_1[];
 extern char Arg_00d1c9e0_7[];
@@ -26001,7 +26000,7 @@ void FUN_00d1c9e0()
     Obj_00d1c9e0.FUN_009b08a0(Arg_00d1c9e0_0, Arg_00d1c9e0_1, 0, 0, 0, 0, 0, Arg_00d1c9e0_7, 3, (int)Arg_00d1c9e0_9, 0, 0);
 }
 
-// @f3 0x00d1ca10 (community match, verified in this file)
+// @f3 0x00d1ca10
 extern char Arg_00d1ca10_0[];
 extern char Arg_00d1ca10_1[];
 extern char Arg_00d1ca10_7[];
@@ -26012,7 +26011,7 @@ void FUN_00d1ca10()
     Obj_00d1ca10.FUN_009b08a0(Arg_00d1ca10_0, Arg_00d1ca10_1, 0, 0, 0, 0, 0, Arg_00d1ca10_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1ca40 (community match, verified in this file)
+// @f3 0x00d1ca40
 extern char Arg_00d1ca40_0[];
 extern char Arg_00d1ca40_1[];
 extern char Arg_00d1ca40_7[];
@@ -26023,7 +26022,7 @@ void FUN_00d1ca40()
     Obj_00d1ca40.FUN_009b08a0(Arg_00d1ca40_0, Arg_00d1ca40_1, 0, 0, 0, 0, 0, Arg_00d1ca40_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1cab0 (community match, verified in this file)
+// @f3 0x00d1cab0
 extern char Arg_00d1cab0_0[];
 extern char Arg_00d1cab0_1[];
 extern char Arg_00d1cab0_5[];
@@ -26036,7 +26035,7 @@ void FUN_00d1cab0()
     Obj_00d1cab0.FUN_009b08a0(Arg_00d1cab0_0, Arg_00d1cab0_1, 0, 0, 0, Arg_00d1cab0_5, 1, Arg_00d1cab0_7, 7, (int)Arg_00d1cab0_9, 0, 0);
 }
 
-// @f3 0x00d1caf0 (community match, verified in this file)
+// @f3 0x00d1caf0
 extern char Arg_00d1caf0_0[];
 extern char Arg_00d1caf0_1[];
 extern char Arg_00d1caf0_7[];
@@ -26047,7 +26046,7 @@ void FUN_00d1caf0()
     Obj_00d1caf0.FUN_009b08a0(Arg_00d1caf0_0, Arg_00d1caf0_1, 0, 0, 0, 0, 0, Arg_00d1caf0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1cb30 (community match, verified in this file)
+// @f3 0x00d1cb30
 extern char Arg_00d1cb30_0[];
 extern char Arg_00d1cb30_1[];
 extern char Arg_00d1cb30_5[];
@@ -26059,7 +26058,7 @@ void FUN_00d1cb30()
     Obj_00d1cb30.FUN_009b08a0(Arg_00d1cb30_0, Arg_00d1cb30_1, 0, 0, 0, Arg_00d1cb30_5, 1, Arg_00d1cb30_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1cb90 (community match, verified in this file)
+// @f3 0x00d1cb90
 extern char Arg_00d1cb90_0[];
 extern char Arg_00d1cb90_1[];
 extern char Arg_00d1cb90_7[];
@@ -26070,7 +26069,7 @@ void FUN_00d1cb90()
     Obj_00d1cb90.FUN_009b08a0(Arg_00d1cb90_0, Arg_00d1cb90_1, 0, 0, 0, 0, 0, Arg_00d1cb90_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1cb60 (community match, verified in this file)
+// @f3 0x00d1cb60
 extern char Arg_00d1cb60_0[];
 extern char Arg_00d1cb60_1[];
 extern char Arg_00d1cb60_7[];
@@ -26081,7 +26080,7 @@ void FUN_00d1cb60()
     Obj_00d1cb60.FUN_009b08a0(Arg_00d1cb60_0, Arg_00d1cb60_1, 0, 0, 0, 0, 0, Arg_00d1cb60_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d1cbd0 (community match, verified in this file)
+// @f3 0x00d1cbd0
 extern char Arg_00d1cbd0_0[];
 extern char Arg_00d1cbd0_1[];
 extern char Arg_00d1cbd0_5[];
@@ -26093,7 +26092,7 @@ void FUN_00d1cbd0()
     Obj_00d1cbd0.FUN_009b08a0(Arg_00d1cbd0_0, Arg_00d1cbd0_1, 0, 0, 0, Arg_00d1cbd0_5, 2, Arg_00d1cbd0_7, 0x19, 0, 0, 0);
 }
 
-// @f3 0x00d1cc00 (community match, verified in this file)
+// @f3 0x00d1cc00
 extern char Arg_00d1cc00_0[];
 extern char Arg_00d1cc00_1[];
 extern char Arg_00d1cc00_5[];
@@ -26106,7 +26105,7 @@ void FUN_00d1cc00()
     Obj_00d1cc00.FUN_009b08a0(Arg_00d1cc00_0, Arg_00d1cc00_1, 0, 0, 0, Arg_00d1cc00_5, 1, Arg_00d1cc00_7, 0x13, (int)Arg_00d1cc00_9, 0, 0);
 }
 
-// @f3 0x00d1cc40 (community match, verified in this file)
+// @f3 0x00d1cc40
 extern char Arg_00d1cc40_0[];
 extern char Arg_00d1cc40_1[];
 extern char Arg_00d1cc40_7[];
@@ -26117,7 +26116,7 @@ void FUN_00d1cc40()
     Obj_00d1cc40.FUN_009b08a0(Arg_00d1cc40_0, Arg_00d1cc40_1, 0, 0, 0, 0, 0, Arg_00d1cc40_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1cca0 (community match, verified in this file)
+// @f3 0x00d1cca0
 extern char Arg_00d1cca0_0[];
 extern char Arg_00d1cca0_1[];
 extern char Arg_00d1cca0_5[];
@@ -26129,7 +26128,7 @@ void FUN_00d1cca0()
     Obj_00d1cca0.FUN_009b08a0(Arg_00d1cca0_0, Arg_00d1cca0_1, 0, 0, 0, Arg_00d1cca0_5, 3, Arg_00d1cca0_7, 0x16, 0, 0, 0);
 }
 
-// @f3 0x00d1cd00 (community match, verified in this file)
+// @f3 0x00d1cd00
 extern char Arg_00d1cd00_0[];
 extern char Arg_00d1cd00_1[];
 extern char Arg_00d1cd00_7[];
@@ -26140,7 +26139,7 @@ void FUN_00d1cd00()
     Obj_00d1cd00.FUN_009b08a0(Arg_00d1cd00_0, Arg_00d1cd00_1, 0, 0, 0, 0, 0, Arg_00d1cd00_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1ccd0 (community match, verified in this file)
+// @f3 0x00d1ccd0
 extern char Arg_00d1ccd0_0[];
 extern char Arg_00d1ccd0_1[];
 extern char Arg_00d1ccd0_7[];
@@ -26151,7 +26150,7 @@ void FUN_00d1ccd0()
     Obj_00d1ccd0.FUN_009b08a0(Arg_00d1ccd0_0, Arg_00d1ccd0_1, 0, 0, 0, 0, 0, Arg_00d1ccd0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1cd30 (community match, verified in this file)
+// @f3 0x00d1cd30
 extern char Arg_00d1cd30_0[];
 extern char Arg_00d1cd30_1[];
 extern char Arg_00d1cd30_7[];
@@ -26163,7 +26162,7 @@ void FUN_00d1cd30()
     Obj_00d1cd30.FUN_009b08a0(Arg_00d1cd30_0, Arg_00d1cd30_1, 0, 0, 0, 0, 0, Arg_00d1cd30_7, 5, (int)Arg_00d1cd30_9, 0, 0);
 }
 
-// @f3 0x00d1cd60 (community match, verified in this file)
+// @f3 0x00d1cd60
 extern char Arg_00d1cd60_0[];
 extern char Arg_00d1cd60_7[];
 struct Shim_00d1cd60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26173,7 +26172,7 @@ void FUN_00d1cd60()
     Obj_00d1cd60.FUN_009b08a0(Arg_00d1cd60_0, 0, 0, 0, 0, 0, 0, Arg_00d1cd60_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1cd90 (community match, verified in this file)
+// @f3 0x00d1cd90
 extern char Arg_00d1cd90_0[];
 extern char Arg_00d1cd90_7[];
 struct Shim_00d1cd90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26183,7 +26182,7 @@ void FUN_00d1cd90()
     Obj_00d1cd90.FUN_009b08a0(Arg_00d1cd90_0, 0, 0, 0, 0, 0, 0, Arg_00d1cd90_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1ce20 (community match, verified in this file)
+// @f3 0x00d1ce20
 extern char Arg_00d1ce20_0[];
 extern char Arg_00d1ce20_7[];
 struct Shim_00d1ce20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26193,7 +26192,7 @@ void FUN_00d1ce20()
     Obj_00d1ce20.FUN_009b08a0(Arg_00d1ce20_0, 0, 0, 0, 0, 0, 0, Arg_00d1ce20_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1cdf0 (community match, verified in this file)
+// @f3 0x00d1cdf0
 extern char Arg_00d1cdf0_0[];
 extern char Arg_00d1cdf0_7[];
 struct Shim_00d1cdf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26203,7 +26202,7 @@ void FUN_00d1cdf0()
     Obj_00d1cdf0.FUN_009b08a0(Arg_00d1cdf0_0, 0, 0, 0, 0, 0, 0, Arg_00d1cdf0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1cdc0 (community match, verified in this file)
+// @f3 0x00d1cdc0
 extern char Arg_00d1cdc0_0[];
 extern char Arg_00d1cdc0_7[];
 struct Shim_00d1cdc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26213,7 +26212,7 @@ void FUN_00d1cdc0()
     Obj_00d1cdc0.FUN_009b08a0(Arg_00d1cdc0_0, 0, 0, 0, 0, 0, 0, Arg_00d1cdc0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1ce50 (community match, verified in this file)
+// @f3 0x00d1ce50
 extern char Arg_00d1ce50_0[];
 extern char Arg_00d1ce50_5[];
 extern char Arg_00d1ce50_7[];
@@ -26224,7 +26223,7 @@ void FUN_00d1ce50()
     Obj_00d1ce50.FUN_009b08a0(Arg_00d1ce50_0, 0, 0, 0, 0, Arg_00d1ce50_5, 2, Arg_00d1ce50_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1ce80 (community match, verified in this file)
+// @f3 0x00d1ce80
 extern char Arg_00d1ce80_0[];
 extern char Arg_00d1ce80_7[];
 struct Shim_00d1ce80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26234,7 +26233,7 @@ void FUN_00d1ce80()
     Obj_00d1ce80.FUN_009b08a0(Arg_00d1ce80_0, 0, 0, 0, 0, 0, 0, Arg_00d1ce80_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1ceb0 (community match, verified in this file)
+// @f3 0x00d1ceb0
 extern char Arg_00d1ceb0_0[];
 extern char Arg_00d1ceb0_7[];
 struct Shim_00d1ceb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26244,7 +26243,7 @@ void FUN_00d1ceb0()
     Obj_00d1ceb0.FUN_009b08a0(Arg_00d1ceb0_0, 0, 0, 0, 0, 0, 0, Arg_00d1ceb0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1cf20 (community match, verified in this file)
+// @f3 0x00d1cf20
 extern char Arg_00d1cf20_0[];
 extern char Arg_00d1cf20_5[];
 extern char Arg_00d1cf20_7[];
@@ -26255,7 +26254,7 @@ void FUN_00d1cf20()
     Obj_00d1cf20.FUN_009b08a0(Arg_00d1cf20_0, 0, 0, 0, 0, Arg_00d1cf20_5, 1, Arg_00d1cf20_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d1cf50 (community match, verified in this file)
+// @f3 0x00d1cf50
 extern char Arg_00d1cf50_0[];
 struct Shim_00d1cf50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1cf50 Obj_00d1cf50;
@@ -26264,7 +26263,7 @@ void FUN_00d1cf50()
     Obj_00d1cf50.FUN_009b08a0(Arg_00d1cf50_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1cf80 (community match, verified in this file)
+// @f3 0x00d1cf80
 extern char Arg_00d1cf80_0[];
 extern char Arg_00d1cf80_1[];
 extern char Arg_00d1cf80_7[];
@@ -26275,7 +26274,7 @@ void FUN_00d1cf80()
     Obj_00d1cf80.FUN_009b08a0(Arg_00d1cf80_0, Arg_00d1cf80_1, 0, 0, 0, 0, 0, Arg_00d1cf80_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1cfc0 (community match, verified in this file)
+// @f3 0x00d1cfc0
 extern char Arg_00d1cfc0_0[];
 extern char Arg_00d1cfc0_5[];
 extern char Arg_00d1cfc0_7[];
@@ -26286,7 +26285,7 @@ void FUN_00d1cfc0()
     Obj_00d1cfc0.FUN_009b08a0(Arg_00d1cfc0_0, 0, 0, 0, 0, Arg_00d1cfc0_5, 2, Arg_00d1cfc0_7, 0xa, 0, 0, 0);
 }
 
-// @f3 0x00d1cff0 (community match, verified in this file)
+// @f3 0x00d1cff0
 extern char Arg_00d1cff0_0[];
 extern char Arg_00d1cff0_7[];
 struct Shim_00d1cff0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26296,7 +26295,7 @@ void FUN_00d1cff0()
     Obj_00d1cff0.FUN_009b08a0(Arg_00d1cff0_0, 0, 0, 0, 0, 0, 0, Arg_00d1cff0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d030 (community match, verified in this file)
+// @f3 0x00d1d030
 extern char Arg_00d1d030_0[];
 extern char Arg_00d1d030_5[];
 extern char Arg_00d1d030_7[];
@@ -26307,7 +26306,7 @@ void FUN_00d1d030()
     Obj_00d1d030.FUN_009b08a0(Arg_00d1d030_0, 0, 0, 0, 0, Arg_00d1d030_5, 1, Arg_00d1d030_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1d080 (community match, verified in this file)
+// @f3 0x00d1d080
 extern char Arg_00d1d080_0[];
 extern char Arg_00d1d080_5[];
 extern char Arg_00d1d080_7[];
@@ -26318,7 +26317,7 @@ void FUN_00d1d080()
     Obj_00d1d080.FUN_009b08a0(Arg_00d1d080_0, 0, 0, 0, 0, Arg_00d1d080_5, 4, Arg_00d1d080_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d1d0b0 (community match, verified in this file)
+// @f3 0x00d1d0b0
 extern char Arg_00d1d0b0_0[];
 extern char Arg_00d1d0b0_7[];
 struct Shim_00d1d0b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26328,7 +26327,7 @@ void FUN_00d1d0b0()
     Obj_00d1d0b0.FUN_009b08a0(Arg_00d1d0b0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d0b0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d0e0 (community match, verified in this file)
+// @f3 0x00d1d0e0
 extern char Arg_00d1d0e0_0[];
 extern char Arg_00d1d0e0_7[];
 struct Shim_00d1d0e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26338,7 +26337,7 @@ void FUN_00d1d0e0()
     Obj_00d1d0e0.FUN_009b08a0(Arg_00d1d0e0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d0e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d110 (community match, verified in this file)
+// @f3 0x00d1d110
 extern char Arg_00d1d110_0[];
 extern char Arg_00d1d110_7[];
 struct Shim_00d1d110 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26348,7 +26347,7 @@ void FUN_00d1d110()
     Obj_00d1d110.FUN_009b08a0(Arg_00d1d110_0, 0, 0, 0, 0, 0, 0, Arg_00d1d110_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d140 (community match, verified in this file)
+// @f3 0x00d1d140
 extern char Arg_00d1d140_0[];
 extern char Arg_00d1d140_7[];
 struct Shim_00d1d140 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26358,7 +26357,7 @@ void FUN_00d1d140()
     Obj_00d1d140.FUN_009b08a0(Arg_00d1d140_0, 0, 0, 0, 0, 0, 0, Arg_00d1d140_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1d170 (community match, verified in this file)
+// @f3 0x00d1d170
 extern char Arg_00d1d170_0[];
 extern char Arg_00d1d170_7[];
 struct Shim_00d1d170 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26368,7 +26367,7 @@ void FUN_00d1d170()
     Obj_00d1d170.FUN_009b08a0(Arg_00d1d170_0, 0, 0, 0, 0, 0, 0, Arg_00d1d170_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d1a0 (community match, verified in this file)
+// @f3 0x00d1d1a0
 extern char Arg_00d1d1a0_0[];
 extern char Arg_00d1d1a0_7[];
 struct Shim_00d1d1a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26378,7 +26377,7 @@ void FUN_00d1d1a0()
     Obj_00d1d1a0.FUN_009b08a0(Arg_00d1d1a0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d1a0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d1d0 (community match, verified in this file)
+// @f3 0x00d1d1d0
 extern char Arg_00d1d1d0_0[];
 extern char Arg_00d1d1d0_5[];
 extern char Arg_00d1d1d0_7[];
@@ -26389,7 +26388,7 @@ void FUN_00d1d1d0()
     Obj_00d1d1d0.FUN_009b08a0(Arg_00d1d1d0_0, 0, 0, 0, 0, Arg_00d1d1d0_5, 1, Arg_00d1d1d0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1d200 (community match, verified in this file)
+// @f3 0x00d1d200
 extern char Arg_00d1d200_0[];
 extern char Arg_00d1d200_7[];
 struct Shim_00d1d200 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26399,7 +26398,7 @@ void FUN_00d1d200()
     Obj_00d1d200.FUN_009b08a0(Arg_00d1d200_0, 0, 0, 0, 0, 0, 0, Arg_00d1d200_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d1d240 (community match, verified in this file)
+// @f3 0x00d1d240
 extern char Arg_00d1d240_0[];
 extern char Arg_00d1d240_7[];
 struct Shim_00d1d240 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26409,7 +26408,7 @@ void FUN_00d1d240()
     Obj_00d1d240.FUN_009b08a0(Arg_00d1d240_0, 0, 0, 0, 0, 0, 0, Arg_00d1d240_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d280 (community match, verified in this file)
+// @f3 0x00d1d280
 extern char Arg_00d1d280_0[];
 extern char Arg_00d1d280_7[];
 struct Shim_00d1d280 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26419,7 +26418,7 @@ void FUN_00d1d280()
     Obj_00d1d280.FUN_009b08a0(Arg_00d1d280_0, 0, 0, 0, 0, 0, 0, Arg_00d1d280_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d2f0 (community match, verified in this file)
+// @f3 0x00d1d2f0
 extern char Arg_00d1d2f0_0[];
 extern char Arg_00d1d2f0_7[];
 struct Shim_00d1d2f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26429,7 +26428,7 @@ void FUN_00d1d2f0()
     Obj_00d1d2f0.FUN_009b08a0(Arg_00d1d2f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d2f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d320 (community match, verified in this file)
+// @f3 0x00d1d320
 extern char Arg_00d1d320_0[];
 extern char Arg_00d1d320_5[];
 extern char Arg_00d1d320_7[];
@@ -26440,7 +26439,7 @@ void FUN_00d1d320()
     Obj_00d1d320.FUN_009b08a0(Arg_00d1d320_0, 0, 0, 0, 0, Arg_00d1d320_5, 1, Arg_00d1d320_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d350 (community match, verified in this file)
+// @f3 0x00d1d350
 extern char Arg_00d1d350_0[];
 extern char Arg_00d1d350_7[];
 struct Shim_00d1d350 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26450,7 +26449,7 @@ void FUN_00d1d350()
     Obj_00d1d350.FUN_009b08a0(Arg_00d1d350_0, 0, 0, 0, 0, 0, 0, Arg_00d1d350_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d380 (community match, verified in this file)
+// @f3 0x00d1d380
 extern char Arg_00d1d380_0[];
 extern char Arg_00d1d380_7[];
 struct Shim_00d1d380 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26460,7 +26459,7 @@ void FUN_00d1d380()
     Obj_00d1d380.FUN_009b08a0(Arg_00d1d380_0, 0, 0, 0, 0, 0, 0, Arg_00d1d380_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d3b0 (community match, verified in this file)
+// @f3 0x00d1d3b0
 extern char Arg_00d1d3b0_0[];
 extern char Arg_00d1d3b0_7[];
 struct Shim_00d1d3b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26470,7 +26469,7 @@ void FUN_00d1d3b0()
     Obj_00d1d3b0.FUN_009b08a0(Arg_00d1d3b0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d3b0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d3e0 (community match, verified in this file)
+// @f3 0x00d1d3e0
 extern char Arg_00d1d3e0_0[];
 extern char Arg_00d1d3e0_1[];
 extern char Arg_00d1d3e0_7[];
@@ -26481,7 +26480,7 @@ void FUN_00d1d3e0()
     Obj_00d1d3e0.FUN_009b08a0(Arg_00d1d3e0_0, Arg_00d1d3e0_1, 0, 0, 0, 0, 0, Arg_00d1d3e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d410 (community match, verified in this file)
+// @f3 0x00d1d410
 extern char Arg_00d1d410_0[];
 extern char Arg_00d1d410_7[];
 struct Shim_00d1d410 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26491,7 +26490,7 @@ void FUN_00d1d410()
     Obj_00d1d410.FUN_009b08a0(Arg_00d1d410_0, 0, 0, 0, 0, 0, 0, Arg_00d1d410_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d440 (community match, verified in this file)
+// @f3 0x00d1d440
 extern char Arg_00d1d440_0[];
 extern char Arg_00d1d440_7[];
 struct Shim_00d1d440 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26501,7 +26500,7 @@ void FUN_00d1d440()
     Obj_00d1d440.FUN_009b08a0(Arg_00d1d440_0, 0, 0, 0, 0, 0, 0, Arg_00d1d440_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d4a0 (community match, verified in this file)
+// @f3 0x00d1d4a0
 extern char Arg_00d1d4a0_0[];
 extern char Arg_00d1d4a0_7[];
 struct Shim_00d1d4a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26511,7 +26510,7 @@ void FUN_00d1d4a0()
     Obj_00d1d4a0.FUN_009b08a0(Arg_00d1d4a0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d4a0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1d470 (community match, verified in this file)
+// @f3 0x00d1d470
 extern char Arg_00d1d470_0[];
 extern char Arg_00d1d470_7[];
 struct Shim_00d1d470 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26521,7 +26520,7 @@ void FUN_00d1d470()
     Obj_00d1d470.FUN_009b08a0(Arg_00d1d470_0, 0, 0, 0, 0, 0, 0, Arg_00d1d470_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d4d0 (community match, verified in this file)
+// @f3 0x00d1d4d0
 extern char Arg_00d1d4d0_0[];
 extern char Arg_00d1d4d0_7[];
 struct Shim_00d1d4d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26531,7 +26530,7 @@ void FUN_00d1d4d0()
     Obj_00d1d4d0.FUN_009b08a0(Arg_00d1d4d0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d4d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d500 (community match, verified in this file)
+// @f3 0x00d1d500
 extern char Arg_00d1d500_0[];
 extern char Arg_00d1d500_7[];
 struct Shim_00d1d500 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26541,7 +26540,7 @@ void FUN_00d1d500()
     Obj_00d1d500.FUN_009b08a0(Arg_00d1d500_0, 0, 0, 0, 0, 0, 0, Arg_00d1d500_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d530 (community match, verified in this file)
+// @f3 0x00d1d530
 extern char Arg_00d1d530_0[];
 extern char Arg_00d1d530_7[];
 struct Shim_00d1d530 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26551,7 +26550,7 @@ void FUN_00d1d530()
     Obj_00d1d530.FUN_009b08a0(Arg_00d1d530_0, 0, 0, 0, 0, 0, 0, Arg_00d1d530_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d5a0 (community match, verified in this file)
+// @f3 0x00d1d5a0
 extern char Arg_00d1d5a0_0[];
 extern char Arg_00d1d5a0_5[];
 extern char Arg_00d1d5a0_7[];
@@ -26562,7 +26561,7 @@ void FUN_00d1d5a0()
     Obj_00d1d5a0.FUN_009b08a0(Arg_00d1d5a0_0, 0, 0, 0, 0, Arg_00d1d5a0_5, 1, Arg_00d1d5a0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1d5d0 (community match, verified in this file)
+// @f3 0x00d1d5d0
 extern char Arg_00d1d5d0_0[];
 extern char Arg_00d1d5d0_7[];
 struct Shim_00d1d5d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26572,7 +26571,7 @@ void FUN_00d1d5d0()
     Obj_00d1d5d0.FUN_009b08a0(Arg_00d1d5d0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d5d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d600 (community match, verified in this file)
+// @f3 0x00d1d600
 extern char Arg_00d1d600_0[];
 extern char Arg_00d1d600_1[];
 extern char Arg_00d1d600_5[];
@@ -26584,7 +26583,7 @@ void FUN_00d1d600()
     Obj_00d1d600.FUN_009b08a0(Arg_00d1d600_0, Arg_00d1d600_1, 0, 0, 0, Arg_00d1d600_5, 1, Arg_00d1d600_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d1d640 (community match, verified in this file)
+// @f3 0x00d1d640
 extern char Arg_00d1d640_0[];
 extern char Arg_00d1d640_5[];
 extern char Arg_00d1d640_7[];
@@ -26595,7 +26594,7 @@ void FUN_00d1d640()
     Obj_00d1d640.FUN_009b08a0(Arg_00d1d640_0, 0, 0, 0, 0, Arg_00d1d640_5, 1, Arg_00d1d640_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1d670 (community match, verified in this file)
+// @f3 0x00d1d670
 extern char Arg_00d1d670_0[];
 extern char Arg_00d1d670_7[];
 struct Shim_00d1d670 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26605,7 +26604,7 @@ void FUN_00d1d670()
     Obj_00d1d670.FUN_009b08a0(Arg_00d1d670_0, 0, 0, 0, 0, 0, 0, Arg_00d1d670_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d6a0 (community match, verified in this file)
+// @f3 0x00d1d6a0
 extern char Arg_00d1d6a0_0[];
 extern char Arg_00d1d6a0_7[];
 struct Shim_00d1d6a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26615,7 +26614,7 @@ void FUN_00d1d6a0()
     Obj_00d1d6a0.FUN_009b08a0(Arg_00d1d6a0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d6a0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d710 (community match, verified in this file)
+// @f3 0x00d1d710
 extern char Arg_00d1d710_0[];
 extern char Arg_00d1d710_1[];
 extern char Arg_00d1d710_7[];
@@ -26626,7 +26625,7 @@ void FUN_00d1d710()
     Obj_00d1d710.FUN_009b08a0(Arg_00d1d710_0, Arg_00d1d710_1, 0, 0, 0, 0, 0, Arg_00d1d710_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d6e0 (community match, verified in this file)
+// @f3 0x00d1d6e0
 extern char Arg_00d1d6e0_0[];
 extern char Arg_00d1d6e0_5[];
 extern char Arg_00d1d6e0_7[];
@@ -26637,7 +26636,7 @@ void FUN_00d1d6e0()
     Obj_00d1d6e0.FUN_009b08a0(Arg_00d1d6e0_0, 0, 0, 0, 0, Arg_00d1d6e0_5, 1, Arg_00d1d6e0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1d740 (community match, verified in this file)
+// @f3 0x00d1d740
 extern char Arg_00d1d740_0[];
 extern char Arg_00d1d740_7[];
 struct Shim_00d1d740 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26647,7 +26646,7 @@ void FUN_00d1d740()
     Obj_00d1d740.FUN_009b08a0(Arg_00d1d740_0, 0, 0, 0, 0, 0, 0, Arg_00d1d740_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d770 (community match, verified in this file)
+// @f3 0x00d1d770
 extern char Arg_00d1d770_0[];
 extern char Arg_00d1d770_7[];
 struct Shim_00d1d770 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26657,7 +26656,7 @@ void FUN_00d1d770()
     Obj_00d1d770.FUN_009b08a0(Arg_00d1d770_0, 0, 0, 0, 0, 0, 0, Arg_00d1d770_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1d7a0 (community match, verified in this file)
+// @f3 0x00d1d7a0
 extern char Arg_00d1d7a0_0[];
 extern char Arg_00d1d7a0_7[];
 struct Shim_00d1d7a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26667,7 +26666,7 @@ void FUN_00d1d7a0()
     Obj_00d1d7a0.FUN_009b08a0(Arg_00d1d7a0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d7a0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1d7d0 (community match, verified in this file)
+// @f3 0x00d1d7d0
 extern char Arg_00d1d7d0_0[];
 extern char Arg_00d1d7d0_7[];
 struct Shim_00d1d7d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26677,7 +26676,7 @@ void FUN_00d1d7d0()
     Obj_00d1d7d0.FUN_009b08a0(Arg_00d1d7d0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d7d0_7, 0xc, 0, 0, 0);
 }
 
-// @f3 0x00d1d830 (community match, verified in this file)
+// @f3 0x00d1d830
 extern char Arg_00d1d830_0[];
 extern char Arg_00d1d830_7[];
 struct Shim_00d1d830 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26687,7 +26686,7 @@ void FUN_00d1d830()
     Obj_00d1d830.FUN_009b08a0(Arg_00d1d830_0, 0, 0, 0, 0, 0, 0, Arg_00d1d830_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d860 (community match, verified in this file)
+// @f3 0x00d1d860
 extern char Arg_00d1d860_0[];
 extern char Arg_00d1d860_7[];
 struct Shim_00d1d860 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26697,7 +26696,7 @@ void FUN_00d1d860()
     Obj_00d1d860.FUN_009b08a0(Arg_00d1d860_0, 0, 0, 0, 0, 0, 0, Arg_00d1d860_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d8c0 (community match, verified in this file)
+// @f3 0x00d1d8c0
 extern char Arg_00d1d8c0_0[];
 extern char Arg_00d1d8c0_7[];
 struct Shim_00d1d8c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26707,7 +26706,7 @@ void FUN_00d1d8c0()
     Obj_00d1d8c0.FUN_009b08a0(Arg_00d1d8c0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d8c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d8f0 (community match, verified in this file)
+// @f3 0x00d1d8f0
 extern char Arg_00d1d8f0_0[];
 extern char Arg_00d1d8f0_7[];
 struct Shim_00d1d8f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26717,7 +26716,7 @@ void FUN_00d1d8f0()
     Obj_00d1d8f0.FUN_009b08a0(Arg_00d1d8f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d8f0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1d920 (community match, verified in this file)
+// @f3 0x00d1d920
 extern char Arg_00d1d920_0[];
 extern char Arg_00d1d920_7[];
 struct Shim_00d1d920 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26727,7 +26726,7 @@ void FUN_00d1d920()
     Obj_00d1d920.FUN_009b08a0(Arg_00d1d920_0, 0, 0, 0, 0, 0, 0, Arg_00d1d920_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1d950 (community match, verified in this file)
+// @f3 0x00d1d950
 extern char Arg_00d1d950_0[];
 extern char Arg_00d1d950_7[];
 struct Shim_00d1d950 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26737,7 +26736,7 @@ void FUN_00d1d950()
     Obj_00d1d950.FUN_009b08a0(Arg_00d1d950_0, 0, 0, 0, 0, 0, 0, Arg_00d1d950_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d1d980 (community match, verified in this file)
+// @f3 0x00d1d980
 extern char Arg_00d1d980_0[];
 extern char Arg_00d1d980_7[];
 struct Shim_00d1d980 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26747,7 +26746,7 @@ void FUN_00d1d980()
     Obj_00d1d980.FUN_009b08a0(Arg_00d1d980_0, 0, 0, 0, 0, 0, 0, Arg_00d1d980_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d1d9b0 (community match, verified in this file)
+// @f3 0x00d1d9b0
 extern char Arg_00d1d9b0_0[];
 extern char Arg_00d1d9b0_7[];
 struct Shim_00d1d9b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26757,7 +26756,7 @@ void FUN_00d1d9b0()
     Obj_00d1d9b0.FUN_009b08a0(Arg_00d1d9b0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d9b0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d1d9e0 (community match, verified in this file)
+// @f3 0x00d1d9e0
 extern char Arg_00d1d9e0_0[];
 extern char Arg_00d1d9e0_7[];
 struct Shim_00d1d9e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26767,7 +26766,7 @@ void FUN_00d1d9e0()
     Obj_00d1d9e0.FUN_009b08a0(Arg_00d1d9e0_0, 0, 0, 0, 0, 0, 0, Arg_00d1d9e0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1da40 (community match, verified in this file)
+// @f3 0x00d1da40
 extern char Arg_00d1da40_0[];
 extern char Arg_00d1da40_1[];
 extern char Arg_00d1da40_7[];
@@ -26778,7 +26777,7 @@ void FUN_00d1da40()
     Obj_00d1da40.FUN_009b08a0(Arg_00d1da40_0, Arg_00d1da40_1, 0, 0, 0, 0, 0, Arg_00d1da40_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1da70 (community match, verified in this file)
+// @f3 0x00d1da70
 extern char Arg_00d1da70_0[];
 extern char Arg_00d1da70_7[];
 struct Shim_00d1da70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26788,7 +26787,7 @@ void FUN_00d1da70()
     Obj_00d1da70.FUN_009b08a0(Arg_00d1da70_0, 0, 0, 0, 0, 0, 0, Arg_00d1da70_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1daa0 (community match, verified in this file)
+// @f3 0x00d1daa0
 extern char Arg_00d1daa0_0[];
 extern char Arg_00d1daa0_7[];
 struct Shim_00d1daa0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26798,7 +26797,7 @@ void FUN_00d1daa0()
     Obj_00d1daa0.FUN_009b08a0(Arg_00d1daa0_0, 0, 0, 0, 0, 0, 0, Arg_00d1daa0_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d1dad0 (community match, verified in this file)
+// @f3 0x00d1dad0
 extern char Arg_00d1dad0_0[];
 extern char Arg_00d1dad0_7[];
 struct Shim_00d1dad0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26808,7 +26807,7 @@ void FUN_00d1dad0()
     Obj_00d1dad0.FUN_009b08a0(Arg_00d1dad0_0, 0, 0, 0, 0, 0, 0, Arg_00d1dad0_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d1db00 (community match, verified in this file)
+// @f3 0x00d1db00
 extern char Arg_00d1db00_0[];
 extern char Arg_00d1db00_7[];
 struct Shim_00d1db00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26818,7 +26817,7 @@ void FUN_00d1db00()
     Obj_00d1db00.FUN_009b08a0(Arg_00d1db00_0, 0, 0, 0, 0, 0, 0, Arg_00d1db00_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1db30 (community match, verified in this file)
+// @f3 0x00d1db30
 extern char Arg_00d1db30_0[];
 extern char Arg_00d1db30_7[];
 struct Shim_00d1db30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26828,7 +26827,7 @@ void FUN_00d1db30()
     Obj_00d1db30.FUN_009b08a0(Arg_00d1db30_0, 0, 0, 0, 0, 0, 0, Arg_00d1db30_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1db90 (community match, verified in this file)
+// @f3 0x00d1db90
 extern char Arg_00d1db90_0[];
 extern char Arg_00d1db90_7[];
 struct Shim_00d1db90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26838,7 +26837,7 @@ void FUN_00d1db90()
     Obj_00d1db90.FUN_009b08a0(Arg_00d1db90_0, 0, 0, 0, 0, 0, 0, Arg_00d1db90_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d1dbc0 (community match, verified in this file)
+// @f3 0x00d1dbc0
 extern char Arg_00d1dbc0_0[];
 extern char Arg_00d1dbc0_1[];
 extern char Arg_00d1dbc0_5[];
@@ -26850,7 +26849,7 @@ void FUN_00d1dbc0()
     Obj_00d1dbc0.FUN_009b08a0(Arg_00d1dbc0_0, Arg_00d1dbc0_1, 0, 0, 0, Arg_00d1dbc0_5, 1, Arg_00d1dbc0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1dbf0 (community match, verified in this file)
+// @f3 0x00d1dbf0
 extern char Arg_00d1dbf0_0[];
 extern char Arg_00d1dbf0_1[];
 extern char Arg_00d1dbf0_7[];
@@ -26861,7 +26860,7 @@ void FUN_00d1dbf0()
     Obj_00d1dbf0.FUN_009b08a0(Arg_00d1dbf0_0, Arg_00d1dbf0_1, 0, 0, 0, 0, 0, Arg_00d1dbf0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1dc20 (community match, verified in this file)
+// @f3 0x00d1dc20
 extern char Arg_00d1dc20_0[];
 struct Shim_00d1dc20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1dc20 Obj_00d1dc20;
@@ -26870,7 +26869,7 @@ void FUN_00d1dc20()
     Obj_00d1dc20.FUN_009b08a0(Arg_00d1dc20_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1dc60 (community match, verified in this file)
+// @f3 0x00d1dc60
 extern char Arg_00d1dc60_0[];
 extern char Arg_00d1dc60_1[];
 extern char Arg_00d1dc60_5[];
@@ -26882,7 +26881,7 @@ void FUN_00d1dc60()
     Obj_00d1dc60.FUN_009b08a0(Arg_00d1dc60_0, Arg_00d1dc60_1, 0, 0, 4, Arg_00d1dc60_5, 1, Arg_00d1dc60_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1dc90 (community match, verified in this file)
+// @f3 0x00d1dc90
 extern char Arg_00d1dc90_0[];
 extern char Arg_00d1dc90_1[];
 extern char Arg_00d1dc90_5[];
@@ -26893,7 +26892,7 @@ void FUN_00d1dc90()
     Obj_00d1dc90.FUN_009b08a0(Arg_00d1dc90_0, Arg_00d1dc90_1, 0, 0, 0, Arg_00d1dc90_5, 1, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1dd20 (community match, verified in this file)
+// @f3 0x00d1dd20
 extern char Arg_00d1dd20_0[];
 extern char Arg_00d1dd20_1[];
 struct Shim_00d1dd20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26903,7 +26902,7 @@ void FUN_00d1dd20()
     Obj_00d1dd20.FUN_009b08a0(Arg_00d1dd20_0, Arg_00d1dd20_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1dcc0 (community match, verified in this file)
+// @f3 0x00d1dcc0
 extern char Arg_00d1dcc0_0[];
 struct Shim_00d1dcc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1dcc0 Obj_00d1dcc0;
@@ -26912,7 +26911,7 @@ void FUN_00d1dcc0()
     Obj_00d1dcc0.FUN_009b08a0(Arg_00d1dcc0_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1dd50 (community match, verified in this file)
+// @f3 0x00d1dd50
 extern char Arg_00d1dd50_0[];
 extern char Arg_00d1dd50_1[];
 extern char Arg_00d1dd50_7[];
@@ -26923,7 +26922,7 @@ void FUN_00d1dd50()
     Obj_00d1dd50.FUN_009b08a0(Arg_00d1dd50_0, Arg_00d1dd50_1, 0, 0, 0, 0, 0, Arg_00d1dd50_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1ddb0 (community match, verified in this file)
+// @f3 0x00d1ddb0
 extern char Arg_00d1ddb0_0[];
 extern char Arg_00d1ddb0_1[];
 struct Shim_00d1ddb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26933,7 +26932,7 @@ void FUN_00d1ddb0()
     Obj_00d1ddb0.FUN_009b08a0(Arg_00d1ddb0_0, Arg_00d1ddb0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1dde0 (community match, verified in this file)
+// @f3 0x00d1dde0
 extern char Arg_00d1dde0_0[];
 extern char Arg_00d1dde0_1[];
 extern char Arg_00d1dde0_7[];
@@ -26944,7 +26943,7 @@ void FUN_00d1dde0()
     Obj_00d1dde0.FUN_009b08a0(Arg_00d1dde0_0, Arg_00d1dde0_1, 0, 0, 0, 0, 0, Arg_00d1dde0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1de10 (community match, verified in this file)
+// @f3 0x00d1de10
 extern char Arg_00d1de10_0[];
 struct Shim_00d1de10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1de10 Obj_00d1de10;
@@ -26953,7 +26952,7 @@ void FUN_00d1de10()
     Obj_00d1de10.FUN_009b08a0(Arg_00d1de10_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1de40 (community match, verified in this file)
+// @f3 0x00d1de40
 extern char Arg_00d1de40_0[];
 extern char Arg_00d1de40_1[];
 extern char Arg_00d1de40_7[];
@@ -26964,7 +26963,7 @@ void FUN_00d1de40()
     Obj_00d1de40.FUN_009b08a0(Arg_00d1de40_0, Arg_00d1de40_1, 0, 0, 0, 0, 0, Arg_00d1de40_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1de70 (community match, verified in this file)
+// @f3 0x00d1de70
 extern char Arg_00d1de70_0[];
 extern char Arg_00d1de70_1[];
 extern char Arg_00d1de70_7[];
@@ -26975,7 +26974,7 @@ void FUN_00d1de70()
     Obj_00d1de70.FUN_009b08a0(Arg_00d1de70_0, Arg_00d1de70_1, 0, 0, 1, 0, 0, Arg_00d1de70_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1dea0 (community match, verified in this file)
+// @f3 0x00d1dea0
 extern char Arg_00d1dea0_0[];
 extern char Arg_00d1dea0_1[];
 extern char Arg_00d1dea0_7[];
@@ -26986,7 +26985,7 @@ void FUN_00d1dea0()
     Obj_00d1dea0.FUN_009b08a0(Arg_00d1dea0_0, Arg_00d1dea0_1, 0, 0, 0, 0, 0, Arg_00d1dea0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1def0 (community match, verified in this file)
+// @f3 0x00d1def0
 extern char Arg_00d1def0_0[];
 extern char Arg_00d1def0_7[];
 struct Shim_00d1def0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -26996,7 +26995,7 @@ void FUN_00d1def0()
     Obj_00d1def0.FUN_009b08a0(Arg_00d1def0_0, 0, 0, 0, 0, 0, 0, Arg_00d1def0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1df30 (community match, verified in this file)
+// @f3 0x00d1df30
 extern char Arg_00d1df30_0[];
 extern char Arg_00d1df30_1[];
 extern char Arg_00d1df30_7[];
@@ -27008,7 +27007,7 @@ void FUN_00d1df30()
     Obj_00d1df30.FUN_009b08a0(Arg_00d1df30_0, Arg_00d1df30_1, 0, 0, 0, 0, 0, Arg_00d1df30_7, 0xa, (int)Arg_00d1df30_9, 0, 0);
 }
 
-// @f3 0x00d1df60 (community match, verified in this file)
+// @f3 0x00d1df60
 extern char Arg_00d1df60_0[];
 extern char Arg_00d1df60_1[];
 extern char Arg_00d1df60_7[];
@@ -27019,7 +27018,7 @@ void FUN_00d1df60()
     Obj_00d1df60.FUN_009b08a0(Arg_00d1df60_0, Arg_00d1df60_1, 0, 0, 0, 0, 0, Arg_00d1df60_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1dfe0 (community match, verified in this file)
+// @f3 0x00d1dfe0
 extern char Arg_00d1dfe0_0[];
 extern char Arg_00d1dfe0_1[];
 struct Shim_00d1dfe0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27029,7 +27028,7 @@ void FUN_00d1dfe0()
     Obj_00d1dfe0.FUN_009b08a0(Arg_00d1dfe0_0, Arg_00d1dfe0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1e010 (community match, verified in this file)
+// @f3 0x00d1e010
 extern char Arg_00d1e010_0[];
 extern char Arg_00d1e010_7[];
 struct Shim_00d1e010 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27039,7 +27038,7 @@ void FUN_00d1e010()
     Obj_00d1e010.FUN_009b08a0(Arg_00d1e010_0, 0, 0, 0, 0, 0, 0, Arg_00d1e010_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1e040 (community match, verified in this file)
+// @f3 0x00d1e040
 extern char Arg_00d1e040_0[];
 extern char Arg_00d1e040_1[];
 extern char Arg_00d1e040_7[];
@@ -27050,7 +27049,7 @@ void FUN_00d1e040()
     Obj_00d1e040.FUN_009b08a0(Arg_00d1e040_0, Arg_00d1e040_1, 0, 0, 0, 0, 0, Arg_00d1e040_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1e0b0 (community match, verified in this file)
+// @f3 0x00d1e0b0
 extern char Arg_00d1e0b0_0[];
 extern char Arg_00d1e0b0_7[];
 extern char Arg_00d1e0b0_9[];
@@ -27061,7 +27060,7 @@ void FUN_00d1e0b0()
     Obj_00d1e0b0.FUN_009b08a0(Arg_00d1e0b0_0, 0, 0, 0, 0, 0, 0, Arg_00d1e0b0_7, 0xf, (int)Arg_00d1e0b0_9, 0, 0);
 }
 
-// @f3 0x00d1e070 (community match, verified in this file)
+// @f3 0x00d1e070
 extern char Arg_00d1e070_0[];
 extern char Arg_00d1e070_7[];
 struct Shim_00d1e070 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27071,7 +27070,7 @@ void FUN_00d1e070()
     Obj_00d1e070.FUN_009b08a0(Arg_00d1e070_0, 0, 0, 0, 0, 0, 0, Arg_00d1e070_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1e0f0 (community match, verified in this file)
+// @f3 0x00d1e0f0
 extern char Arg_00d1e0f0_0[];
 extern char Arg_00d1e0f0_1[];
 extern char Arg_00d1e0f0_5[];
@@ -27084,7 +27083,7 @@ void FUN_00d1e0f0()
     Obj_00d1e0f0.FUN_009b08a0(Arg_00d1e0f0_0, Arg_00d1e0f0_1, 0, 0, 0, Arg_00d1e0f0_5, 2, Arg_00d1e0f0_7, 7, (int)Arg_00d1e0f0_9, 0, 0);
 }
 
-// @f3 0x00d1e130 (community match, verified in this file)
+// @f3 0x00d1e130
 extern char Arg_00d1e130_0[];
 extern char Arg_00d1e130_7[];
 struct Shim_00d1e130 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27094,7 +27093,7 @@ void FUN_00d1e130()
     Obj_00d1e130.FUN_009b08a0(Arg_00d1e130_0, 0, 0, 0, 0, 0, 0, Arg_00d1e130_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1e170 (community match, verified in this file)
+// @f3 0x00d1e170
 extern char Arg_00d1e170_0[];
 extern char Arg_00d1e170_1[];
 extern char Arg_00d1e170_7[];
@@ -27106,7 +27105,7 @@ void FUN_00d1e170()
     Obj_00d1e170.FUN_009b08a0(Arg_00d1e170_0, Arg_00d1e170_1, 0, 0, 0, 0, 0, Arg_00d1e170_7, 5, (int)Arg_00d1e170_9, 0, 0);
 }
 
-// @f3 0x00d1e1a0 (community match, verified in this file)
+// @f3 0x00d1e1a0
 extern char Arg_00d1e1a0_0[];
 extern char Arg_00d1e1a0_1[];
 extern char Arg_00d1e1a0_7[];
@@ -27117,7 +27116,7 @@ void FUN_00d1e1a0()
     Obj_00d1e1a0.FUN_009b08a0(Arg_00d1e1a0_0, Arg_00d1e1a0_1, 0, 0, 0, 0, 0, Arg_00d1e1a0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1e200 (community match, verified in this file)
+// @f3 0x00d1e200
 extern char Arg_00d1e200_0[];
 extern char Arg_00d1e200_1[];
 extern char Arg_00d1e200_7[];
@@ -27128,7 +27127,7 @@ void FUN_00d1e200()
     Obj_00d1e200.FUN_009b08a0(Arg_00d1e200_0, Arg_00d1e200_1, 0, 0, 0, 0, 0, Arg_00d1e200_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e1d0 (community match, verified in this file)
+// @f3 0x00d1e1d0
 extern char Arg_00d1e1d0_0[];
 extern char Arg_00d1e1d0_1[];
 extern char Arg_00d1e1d0_7[];
@@ -27139,7 +27138,7 @@ void FUN_00d1e1d0()
     Obj_00d1e1d0.FUN_009b08a0(Arg_00d1e1d0_0, Arg_00d1e1d0_1, 0, 0, 0, 0, 0, Arg_00d1e1d0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1e230 (community match, verified in this file)
+// @f3 0x00d1e230
 extern char Arg_00d1e230_0[];
 extern char Arg_00d1e230_1[];
 extern char Arg_00d1e230_7[];
@@ -27150,7 +27149,7 @@ void FUN_00d1e230()
     Obj_00d1e230.FUN_009b08a0(Arg_00d1e230_0, Arg_00d1e230_1, 0, 0, 0, 0, 0, Arg_00d1e230_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1e260 (community match, verified in this file)
+// @f3 0x00d1e260
 extern char Arg_00d1e260_0[];
 extern char Arg_00d1e260_1[];
 extern char Arg_00d1e260_7[];
@@ -27161,7 +27160,7 @@ void FUN_00d1e260()
     Obj_00d1e260.FUN_009b08a0(Arg_00d1e260_0, Arg_00d1e260_1, 0, 0, 0, 0, 0, Arg_00d1e260_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1e290 (community match, verified in this file)
+// @f3 0x00d1e290
 extern char Arg_00d1e290_0[];
 extern char Arg_00d1e290_1[];
 struct Shim_00d1e290 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27171,7 +27170,7 @@ void FUN_00d1e290()
     Obj_00d1e290.FUN_009b08a0(Arg_00d1e290_0, Arg_00d1e290_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1e2c0 (community match, verified in this file)
+// @f3 0x00d1e2c0
 extern char Arg_00d1e2c0_0[];
 extern char Arg_00d1e2c0_1[];
 extern char Arg_00d1e2c0_7[];
@@ -27182,7 +27181,7 @@ void FUN_00d1e2c0()
     Obj_00d1e2c0.FUN_009b08a0(Arg_00d1e2c0_0, Arg_00d1e2c0_1, 0, 0, 0, 0, 0, Arg_00d1e2c0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1e2f0 (community match, verified in this file)
+// @f3 0x00d1e2f0
 extern char Arg_00d1e2f0_0[];
 extern char Arg_00d1e2f0_1[];
 extern char Arg_00d1e2f0_7[];
@@ -27193,7 +27192,7 @@ void FUN_00d1e2f0()
     Obj_00d1e2f0.FUN_009b08a0(Arg_00d1e2f0_0, Arg_00d1e2f0_1, 0, 0, 0, 0, 0, Arg_00d1e2f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e330 (community match, verified in this file)
+// @f3 0x00d1e330
 extern char Arg_00d1e330_0[];
 extern char Arg_00d1e330_1[];
 extern char Arg_00d1e330_7[];
@@ -27205,7 +27204,7 @@ void FUN_00d1e330()
     Obj_00d1e330.FUN_009b08a0(Arg_00d1e330_0, Arg_00d1e330_1, 0, 0, 1, 0, 0, Arg_00d1e330_7, 9, (int)Arg_00d1e330_9, 0, 0);
 }
 
-// @f3 0x00d1e390 (community match, verified in this file)
+// @f3 0x00d1e390
 extern char Arg_00d1e390_0[];
 extern char Arg_00d1e390_1[];
 extern char Arg_00d1e390_5[];
@@ -27217,7 +27216,7 @@ void FUN_00d1e390()
     Obj_00d1e390.FUN_009b08a0(Arg_00d1e390_0, Arg_00d1e390_1, 0, 0, 0, Arg_00d1e390_5, 1, Arg_00d1e390_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1e360 (community match, verified in this file)
+// @f3 0x00d1e360
 extern char Arg_00d1e360_0[];
 extern char Arg_00d1e360_1[];
 extern char Arg_00d1e360_7[];
@@ -27228,7 +27227,7 @@ void FUN_00d1e360()
     Obj_00d1e360.FUN_009b08a0(Arg_00d1e360_0, Arg_00d1e360_1, 0, 0, 1, 0, 0, Arg_00d1e360_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e3c0 (community match, verified in this file)
+// @f3 0x00d1e3c0
 extern char Arg_00d1e3c0_0[];
 extern char Arg_00d1e3c0_1[];
 extern char Arg_00d1e3c0_7[];
@@ -27239,7 +27238,7 @@ void FUN_00d1e3c0()
     Obj_00d1e3c0.FUN_009b08a0(Arg_00d1e3c0_0, Arg_00d1e3c0_1, 0, 0, 0, 0, 0, Arg_00d1e3c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1e3f0 (community match, verified in this file)
+// @f3 0x00d1e3f0
 extern char Arg_00d1e3f0_0[];
 extern char Arg_00d1e3f0_1[];
 extern char Arg_00d1e3f0_5[];
@@ -27251,7 +27250,7 @@ void FUN_00d1e3f0()
     Obj_00d1e3f0.FUN_009b08a0(Arg_00d1e3f0_0, Arg_00d1e3f0_1, 0, 0, 0, Arg_00d1e3f0_5, 1, Arg_00d1e3f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e420 (community match, verified in this file)
+// @f3 0x00d1e420
 extern char Arg_00d1e420_0[];
 extern char Arg_00d1e420_1[];
 extern char Arg_00d1e420_7[];
@@ -27262,7 +27261,7 @@ void FUN_00d1e420()
     Obj_00d1e420.FUN_009b08a0(Arg_00d1e420_0, Arg_00d1e420_1, 0, 0, 0, 0, 0, Arg_00d1e420_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1e450 (community match, verified in this file)
+// @f3 0x00d1e450
 extern char Arg_00d1e450_0[];
 extern char Arg_00d1e450_1[];
 extern char Arg_00d1e450_7[];
@@ -27273,7 +27272,7 @@ void FUN_00d1e450()
     Obj_00d1e450.FUN_009b08a0(Arg_00d1e450_0, Arg_00d1e450_1, 0, 0, 0, 0, 0, Arg_00d1e450_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1e480 (community match, verified in this file)
+// @f3 0x00d1e480
 extern char Arg_00d1e480_0[];
 extern char Arg_00d1e480_7[];
 struct Shim_00d1e480 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27283,7 +27282,7 @@ void FUN_00d1e480()
     Obj_00d1e480.FUN_009b08a0(Arg_00d1e480_0, 0, 0, 0, 0, 0, 0, Arg_00d1e480_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1e4b0 (community match, verified in this file)
+// @f3 0x00d1e4b0
 extern char Arg_00d1e4b0_0[];
 extern char Arg_00d1e4b0_1[];
 extern char Arg_00d1e4b0_7[];
@@ -27294,7 +27293,7 @@ void FUN_00d1e4b0()
     Obj_00d1e4b0.FUN_009b08a0(Arg_00d1e4b0_0, Arg_00d1e4b0_1, 0, 0, 0, 0, 0, Arg_00d1e4b0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1e4e0 (community match, verified in this file)
+// @f3 0x00d1e4e0
 extern char Arg_00d1e4e0_0[];
 extern char Arg_00d1e4e0_1[];
 extern char Arg_00d1e4e0_5[];
@@ -27307,7 +27306,7 @@ void FUN_00d1e4e0()
     Obj_00d1e4e0.FUN_009b08a0(Arg_00d1e4e0_0, Arg_00d1e4e0_1, 0, 0, 0, Arg_00d1e4e0_5, 1, Arg_00d1e4e0_7, 6, (int)Arg_00d1e4e0_9, 0, 0);
 }
 
-// @f3 0x00d1e520 (community match, verified in this file)
+// @f3 0x00d1e520
 extern char Arg_00d1e520_0[];
 extern char Arg_00d1e520_7[];
 struct Shim_00d1e520 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27317,7 +27316,7 @@ void FUN_00d1e520()
     Obj_00d1e520.FUN_009b08a0(Arg_00d1e520_0, 0, 0, 0, 0, 0, 0, Arg_00d1e520_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1e5f0 (community match, verified in this file)
+// @f3 0x00d1e5f0
 extern char Arg_00d1e5f0_0[];
 extern char Arg_00d1e5f0_1[];
 extern char Arg_00d1e5f0_7[];
@@ -27329,7 +27328,7 @@ void FUN_00d1e5f0()
     Obj_00d1e5f0.FUN_009b08a0(Arg_00d1e5f0_0, Arg_00d1e5f0_1, 0, 0, 0, 0, 0, Arg_00d1e5f0_7, 7, (int)Arg_00d1e5f0_9, 0, 0);
 }
 
-// @f3 0x00d1e580 (community match, verified in this file)
+// @f3 0x00d1e580
 extern char Arg_00d1e580_0[];
 extern char Arg_00d1e580_1[];
 extern char Arg_00d1e580_7[];
@@ -27340,7 +27339,7 @@ void FUN_00d1e580()
     Obj_00d1e580.FUN_009b08a0(Arg_00d1e580_0, Arg_00d1e580_1, 0, 0, 0, 0, 0, Arg_00d1e580_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1e650 (community match, verified in this file)
+// @f3 0x00d1e650
 extern char Arg_00d1e650_0[];
 extern char Arg_00d1e650_1[];
 struct Shim_00d1e650 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27350,7 +27349,7 @@ void FUN_00d1e650()
     Obj_00d1e650.FUN_009b08a0(Arg_00d1e650_0, Arg_00d1e650_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1e6b0 (community match, verified in this file)
+// @f3 0x00d1e6b0
 extern char Arg_00d1e6b0_0[];
 extern char Arg_00d1e6b0_1[];
 extern char Arg_00d1e6b0_7[];
@@ -27361,7 +27360,7 @@ void FUN_00d1e6b0()
     Obj_00d1e6b0.FUN_009b08a0(Arg_00d1e6b0_0, Arg_00d1e6b0_1, 0, 0, 0, 0, 0, Arg_00d1e6b0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1e680 (community match, verified in this file)
+// @f3 0x00d1e680
 extern char Arg_00d1e680_0[];
 extern char Arg_00d1e680_1[];
 extern char Arg_00d1e680_7[];
@@ -27372,7 +27371,7 @@ void FUN_00d1e680()
     Obj_00d1e680.FUN_009b08a0(Arg_00d1e680_0, Arg_00d1e680_1, 0, 0, 0, 0, 0, Arg_00d1e680_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1e6e0 (community match, verified in this file)
+// @f3 0x00d1e6e0
 extern char Arg_00d1e6e0_0[];
 extern char Arg_00d1e6e0_1[];
 extern char Arg_00d1e6e0_7[];
@@ -27383,7 +27382,7 @@ void FUN_00d1e6e0()
     Obj_00d1e6e0.FUN_009b08a0(Arg_00d1e6e0_0, Arg_00d1e6e0_1, 0, 0, 0, 0, 0, Arg_00d1e6e0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e710 (community match, verified in this file)
+// @f3 0x00d1e710
 extern char Arg_00d1e710_0[];
 extern char Arg_00d1e710_1[];
 extern char Arg_00d1e710_7[];
@@ -27394,7 +27393,7 @@ void FUN_00d1e710()
     Obj_00d1e710.FUN_009b08a0(Arg_00d1e710_0, Arg_00d1e710_1, 0, 0, 0, 0, 0, Arg_00d1e710_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e740 (community match, verified in this file)
+// @f3 0x00d1e740
 extern char Arg_00d1e740_0[];
 extern char Arg_00d1e740_1[];
 extern char Arg_00d1e740_7[];
@@ -27405,7 +27404,7 @@ void FUN_00d1e740()
     Obj_00d1e740.FUN_009b08a0(Arg_00d1e740_0, Arg_00d1e740_1, 0, 0, 0, 0, 0, Arg_00d1e740_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e800 (community match, verified in this file)
+// @f3 0x00d1e800
 extern char Arg_00d1e800_0[];
 extern char Arg_00d1e800_1[];
 extern char Arg_00d1e800_7[];
@@ -27416,7 +27415,7 @@ void FUN_00d1e800()
     Obj_00d1e800.FUN_009b08a0(Arg_00d1e800_0, Arg_00d1e800_1, 0, 0, 0, 0, 0, Arg_00d1e800_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e7d0 (community match, verified in this file)
+// @f3 0x00d1e7d0
 extern char Arg_00d1e7d0_0[];
 extern char Arg_00d1e7d0_7[];
 struct Shim_00d1e7d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27426,7 +27425,7 @@ void FUN_00d1e7d0()
     Obj_00d1e7d0.FUN_009b08a0(Arg_00d1e7d0_0, 0, 0, 0, 0, 0, 0, Arg_00d1e7d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e860 (community match, verified in this file)
+// @f3 0x00d1e860
 extern char Arg_00d1e860_0[];
 extern char Arg_00d1e860_1[];
 struct Shim_00d1e860 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27436,7 +27435,7 @@ void FUN_00d1e860()
     Obj_00d1e860.FUN_009b08a0(Arg_00d1e860_0, Arg_00d1e860_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1e830 (community match, verified in this file)
+// @f3 0x00d1e830
 extern char Arg_00d1e830_0[];
 extern char Arg_00d1e830_1[];
 extern char Arg_00d1e830_7[];
@@ -27447,7 +27446,7 @@ void FUN_00d1e830()
     Obj_00d1e830.FUN_009b08a0(Arg_00d1e830_0, Arg_00d1e830_1, 0, 0, 0, 0, 0, Arg_00d1e830_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e890 (community match, verified in this file)
+// @f3 0x00d1e890
 extern char Arg_00d1e890_0[];
 extern char Arg_00d1e890_1[];
 extern char Arg_00d1e890_7[];
@@ -27458,7 +27457,7 @@ void FUN_00d1e890()
     Obj_00d1e890.FUN_009b08a0(Arg_00d1e890_0, Arg_00d1e890_1, 0, 0, 0, 0, 0, Arg_00d1e890_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1e8c0 (community match, verified in this file)
+// @f3 0x00d1e8c0
 extern char Arg_00d1e8c0_0[];
 struct Shim_00d1e8c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1e8c0 Obj_00d1e8c0;
@@ -27467,7 +27466,7 @@ void FUN_00d1e8c0()
     Obj_00d1e8c0.FUN_009b08a0(Arg_00d1e8c0_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1e8f0 (community match, verified in this file)
+// @f3 0x00d1e8f0
 extern char Arg_00d1e8f0_0[];
 extern char Arg_00d1e8f0_7[];
 struct Shim_00d1e8f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27477,7 +27476,7 @@ void FUN_00d1e8f0()
     Obj_00d1e8f0.FUN_009b08a0(Arg_00d1e8f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1e8f0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1e920 (community match, verified in this file)
+// @f3 0x00d1e920
 extern char Arg_00d1e920_0[];
 extern char Arg_00d1e920_5[];
 struct Shim_00d1e920 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27487,7 +27486,7 @@ void FUN_00d1e920()
     Obj_00d1e920.FUN_009b08a0(Arg_00d1e920_0, 0, 0, 0, 0, Arg_00d1e920_5, 3, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1e990 (community match, verified in this file)
+// @f3 0x00d1e990
 extern char Arg_00d1e990_0[];
 extern char Arg_00d1e990_1[];
 extern char Arg_00d1e990_7[];
@@ -27498,7 +27497,7 @@ void FUN_00d1e990()
     Obj_00d1e990.FUN_009b08a0(Arg_00d1e990_0, Arg_00d1e990_1, 0, 0, 0, 0, 0, Arg_00d1e990_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1e960 (community match, verified in this file)
+// @f3 0x00d1e960
 extern char Arg_00d1e960_0[];
 extern char Arg_00d1e960_5[];
 extern char Arg_00d1e960_7[];
@@ -27509,7 +27508,7 @@ void FUN_00d1e960()
     Obj_00d1e960.FUN_009b08a0(Arg_00d1e960_0, 0, 0, 0, 0, Arg_00d1e960_5, 2, Arg_00d1e960_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1e9c0 (community match, verified in this file)
+// @f3 0x00d1e9c0
 extern char Arg_00d1e9c0_0[];
 extern char Arg_00d1e9c0_7[];
 struct Shim_00d1e9c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27519,7 +27518,7 @@ void FUN_00d1e9c0()
     Obj_00d1e9c0.FUN_009b08a0(Arg_00d1e9c0_0, 0, 0, 0, 0, 0, 0, Arg_00d1e9c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1e9f0 (community match, verified in this file)
+// @f3 0x00d1e9f0
 extern char Arg_00d1e9f0_0[];
 extern char Arg_00d1e9f0_1[];
 extern char Arg_00d1e9f0_7[];
@@ -27530,7 +27529,7 @@ void FUN_00d1e9f0()
     Obj_00d1e9f0.FUN_009b08a0(Arg_00d1e9f0_0, Arg_00d1e9f0_1, 0, 0, 0, 0, 0, Arg_00d1e9f0_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1ea20 (community match, verified in this file)
+// @f3 0x00d1ea20
 extern char Arg_00d1ea20_0[];
 extern char Arg_00d1ea20_1[];
 struct Shim_00d1ea20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27540,7 +27539,7 @@ void FUN_00d1ea20()
     Obj_00d1ea20.FUN_009b08a0(Arg_00d1ea20_0, Arg_00d1ea20_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1ea50 (community match, verified in this file)
+// @f3 0x00d1ea50
 extern char Arg_00d1ea50_0[];
 extern char Arg_00d1ea50_1[];
 extern char Arg_00d1ea50_7[];
@@ -27551,7 +27550,7 @@ void FUN_00d1ea50()
     Obj_00d1ea50.FUN_009b08a0(Arg_00d1ea50_0, Arg_00d1ea50_1, 0, 0, 0, 0, 0, Arg_00d1ea50_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1ea80 (community match, verified in this file)
+// @f3 0x00d1ea80
 extern char Arg_00d1ea80_0[];
 extern char Arg_00d1ea80_1[];
 extern char Arg_00d1ea80_7[];
@@ -27562,7 +27561,7 @@ void FUN_00d1ea80()
     Obj_00d1ea80.FUN_009b08a0(Arg_00d1ea80_0, Arg_00d1ea80_1, 0, 0, 0, 0, 0, Arg_00d1ea80_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1eab0 (community match, verified in this file)
+// @f3 0x00d1eab0
 extern char Arg_00d1eab0_0[];
 extern char Arg_00d1eab0_1[];
 extern char Arg_00d1eab0_7[];
@@ -27573,7 +27572,7 @@ void FUN_00d1eab0()
     Obj_00d1eab0.FUN_009b08a0(Arg_00d1eab0_0, Arg_00d1eab0_1, 0, 0, 0, 0, 0, Arg_00d1eab0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1eae0 (community match, verified in this file)
+// @f3 0x00d1eae0
 extern char Arg_00d1eae0_0[];
 extern char Arg_00d1eae0_1[];
 extern char Arg_00d1eae0_7[];
@@ -27584,7 +27583,7 @@ void FUN_00d1eae0()
     Obj_00d1eae0.FUN_009b08a0(Arg_00d1eae0_0, Arg_00d1eae0_1, 0, 0, 0, 0, 0, Arg_00d1eae0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1eb10 (community match, verified in this file)
+// @f3 0x00d1eb10
 extern char Arg_00d1eb10_0[];
 extern char Arg_00d1eb10_1[];
 extern char Arg_00d1eb10_7[];
@@ -27595,7 +27594,7 @@ void FUN_00d1eb10()
     Obj_00d1eb10.FUN_009b08a0(Arg_00d1eb10_0, Arg_00d1eb10_1, 0, 0, 0, 0, 0, Arg_00d1eb10_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1eb40 (community match, verified in this file)
+// @f3 0x00d1eb40
 extern char Arg_00d1eb40_0[];
 extern char Arg_00d1eb40_1[];
 extern char Arg_00d1eb40_7[];
@@ -27606,7 +27605,7 @@ void FUN_00d1eb40()
     Obj_00d1eb40.FUN_009b08a0(Arg_00d1eb40_0, Arg_00d1eb40_1, 0, 0, 0, 0, 0, Arg_00d1eb40_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1eb70 (community match, verified in this file)
+// @f3 0x00d1eb70
 extern char Arg_00d1eb70_0[];
 extern char Arg_00d1eb70_1[];
 extern char Arg_00d1eb70_7[];
@@ -27617,7 +27616,7 @@ void FUN_00d1eb70()
     Obj_00d1eb70.FUN_009b08a0(Arg_00d1eb70_0, Arg_00d1eb70_1, 0, 0, 0, 0, 0, Arg_00d1eb70_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1eba0 (community match, verified in this file)
+// @f3 0x00d1eba0
 extern char Arg_00d1eba0_0[];
 extern char Arg_00d1eba0_1[];
 extern char Arg_00d1eba0_7[];
@@ -27628,7 +27627,7 @@ void FUN_00d1eba0()
     Obj_00d1eba0.FUN_009b08a0(Arg_00d1eba0_0, Arg_00d1eba0_1, 0, 0, 0, 0, 0, Arg_00d1eba0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1ebd0 (community match, verified in this file)
+// @f3 0x00d1ebd0
 extern char Arg_00d1ebd0_0[];
 extern char Arg_00d1ebd0_1[];
 extern char Arg_00d1ebd0_7[];
@@ -27639,7 +27638,7 @@ void FUN_00d1ebd0()
     Obj_00d1ebd0.FUN_009b08a0(Arg_00d1ebd0_0, Arg_00d1ebd0_1, 0, 0, 0, 0, 0, Arg_00d1ebd0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1ec00 (community match, verified in this file)
+// @f3 0x00d1ec00
 extern char Arg_00d1ec00_0[];
 extern char Arg_00d1ec00_1[];
 extern char Arg_00d1ec00_7[];
@@ -27650,7 +27649,7 @@ void FUN_00d1ec00()
     Obj_00d1ec00.FUN_009b08a0(Arg_00d1ec00_0, Arg_00d1ec00_1, 0, 0, 0, 0, 0, Arg_00d1ec00_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1ed40 (community match, verified in this file)
+// @f3 0x00d1ed40
 extern char Arg_00d1ed40_0[];
 extern char Arg_00d1ed40_1[];
 extern char Arg_00d1ed40_7[];
@@ -27661,7 +27660,7 @@ void FUN_00d1ed40()
     Obj_00d1ed40.FUN_009b08a0(Arg_00d1ed40_0, Arg_00d1ed40_1, 0, 0, 0, 0, 0, Arg_00d1ed40_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1ece0 (community match, verified in this file)
+// @f3 0x00d1ece0
 extern char Arg_00d1ece0_0[];
 extern char Arg_00d1ece0_1[];
 extern char Arg_00d1ece0_7[];
@@ -27672,7 +27671,7 @@ void FUN_00d1ece0()
     Obj_00d1ece0.FUN_009b08a0(Arg_00d1ece0_0, Arg_00d1ece0_1, 0, 0, 0, 0, 0, Arg_00d1ece0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1edd0 (community match, verified in this file)
+// @f3 0x00d1edd0
 extern char Arg_00d1edd0_0[];
 extern char Arg_00d1edd0_1[];
 extern char Arg_00d1edd0_7[];
@@ -27683,7 +27682,7 @@ void FUN_00d1edd0()
     Obj_00d1edd0.FUN_009b08a0(Arg_00d1edd0_0, Arg_00d1edd0_1, 0, 0, 0, 0, 0, Arg_00d1edd0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1ed70 (community match, verified in this file)
+// @f3 0x00d1ed70
 extern char Arg_00d1ed70_0[];
 extern char Arg_00d1ed70_1[];
 extern char Arg_00d1ed70_7[];
@@ -27694,7 +27693,7 @@ void FUN_00d1ed70()
     Obj_00d1ed70.FUN_009b08a0(Arg_00d1ed70_0, Arg_00d1ed70_1, 0, 0, 0, 0, 0, Arg_00d1ed70_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1ee00 (community match, verified in this file)
+// @f3 0x00d1ee00
 extern char Arg_00d1ee00_0[];
 extern char Arg_00d1ee00_1[];
 extern char Arg_00d1ee00_7[];
@@ -27705,7 +27704,7 @@ void FUN_00d1ee00()
     Obj_00d1ee00.FUN_009b08a0(Arg_00d1ee00_0, Arg_00d1ee00_1, 0, 0, 0, 0, 0, Arg_00d1ee00_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1ee60 (community match, verified in this file)
+// @f3 0x00d1ee60
 extern char Arg_00d1ee60_0[];
 extern char Arg_00d1ee60_1[];
 extern char Arg_00d1ee60_7[];
@@ -27716,7 +27715,7 @@ void FUN_00d1ee60()
     Obj_00d1ee60.FUN_009b08a0(Arg_00d1ee60_0, Arg_00d1ee60_1, 0, 0, 0, 0, 0, Arg_00d1ee60_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1eef0 (community match, verified in this file)
+// @f3 0x00d1eef0
 extern char Arg_00d1eef0_0[];
 extern char Arg_00d1eef0_7[];
 struct Shim_00d1eef0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27726,7 +27725,7 @@ void FUN_00d1eef0()
     Obj_00d1eef0.FUN_009b08a0(Arg_00d1eef0_0, 0, 0, 0, 0, 0, 0, Arg_00d1eef0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1ef80 (community match, verified in this file)
+// @f3 0x00d1ef80
 extern char Arg_00d1ef80_0[];
 extern char Arg_00d1ef80_1[];
 extern char Arg_00d1ef80_7[];
@@ -27737,7 +27736,7 @@ void FUN_00d1ef80()
     Obj_00d1ef80.FUN_009b08a0(Arg_00d1ef80_0, Arg_00d1ef80_1, 0, 0, 0, 0, 0, Arg_00d1ef80_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1eff0 (community match, verified in this file)
+// @f3 0x00d1eff0
 extern char Arg_00d1eff0_0[];
 extern char Arg_00d1eff0_5[];
 extern char Arg_00d1eff0_7[];
@@ -27748,7 +27747,7 @@ void FUN_00d1eff0()
     Obj_00d1eff0.FUN_009b08a0(Arg_00d1eff0_0, 0, 0, 0, 0, Arg_00d1eff0_5, 1, Arg_00d1eff0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1f020 (community match, verified in this file)
+// @f3 0x00d1f020
 extern char Arg_00d1f020_0[];
 extern char Arg_00d1f020_7[];
 struct Shim_00d1f020 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27758,7 +27757,7 @@ void FUN_00d1f020()
     Obj_00d1f020.FUN_009b08a0(Arg_00d1f020_0, 0, 0, 0, 0, 0, 0, Arg_00d1f020_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f050 (community match, verified in this file)
+// @f3 0x00d1f050
 extern char Arg_00d1f050_0[];
 extern char Arg_00d1f050_7[];
 struct Shim_00d1f050 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27768,7 +27767,7 @@ void FUN_00d1f050()
     Obj_00d1f050.FUN_009b08a0(Arg_00d1f050_0, 0, 0, 0, 0, 0, 0, Arg_00d1f050_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1f080 (community match, verified in this file)
+// @f3 0x00d1f080
 extern char Arg_00d1f080_0[];
 extern char Arg_00d1f080_1[];
 extern char Arg_00d1f080_5[];
@@ -27780,7 +27779,7 @@ void FUN_00d1f080()
     Obj_00d1f080.FUN_009b08a0(Arg_00d1f080_0, Arg_00d1f080_1, 0, 0, 0, Arg_00d1f080_5, 1, Arg_00d1f080_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f0c0 (community match, verified in this file)
+// @f3 0x00d1f0c0
 extern char Arg_00d1f0c0_0[];
 extern char Arg_00d1f0c0_1[];
 extern char Arg_00d1f0c0_5[];
@@ -27792,7 +27791,7 @@ void FUN_00d1f0c0()
     Obj_00d1f0c0.FUN_009b08a0(Arg_00d1f0c0_0, Arg_00d1f0c0_1, 0, 0, 0, Arg_00d1f0c0_5, 4, Arg_00d1f0c0_7, 9, 0, 0, 0);
 }
 
-// @f3 0x00d1f0f0 (community match, verified in this file)
+// @f3 0x00d1f0f0
 extern char Arg_00d1f0f0_0[];
 extern char Arg_00d1f0f0_7[];
 struct Shim_00d1f0f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27802,7 +27801,7 @@ void FUN_00d1f0f0()
     Obj_00d1f0f0.FUN_009b08a0(Arg_00d1f0f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1f0f0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1f120 (community match, verified in this file)
+// @f3 0x00d1f120
 extern char Arg_00d1f120_0[];
 extern char Arg_00d1f120_1[];
 extern char Arg_00d1f120_7[];
@@ -27813,7 +27812,7 @@ void FUN_00d1f120()
     Obj_00d1f120.FUN_009b08a0(Arg_00d1f120_0, Arg_00d1f120_1, 0, 0, 0, 0, 0, Arg_00d1f120_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f150 (community match, verified in this file)
+// @f3 0x00d1f150
 extern char Arg_00d1f150_0[];
 extern char Arg_00d1f150_5[];
 extern char Arg_00d1f150_7[];
@@ -27824,7 +27823,7 @@ void FUN_00d1f150()
     Obj_00d1f150.FUN_009b08a0(Arg_00d1f150_0, 0, 0, 0, 0, Arg_00d1f150_5, 1, Arg_00d1f150_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1f180 (community match, verified in this file)
+// @f3 0x00d1f180
 extern char Arg_00d1f180_0[];
 extern char Arg_00d1f180_1[];
 extern char Arg_00d1f180_7[];
@@ -27835,7 +27834,7 @@ void FUN_00d1f180()
     Obj_00d1f180.FUN_009b08a0(Arg_00d1f180_0, Arg_00d1f180_1, 0, 0, 0, 0, 0, Arg_00d1f180_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f1b0 (community match, verified in this file)
+// @f3 0x00d1f1b0
 extern char Arg_00d1f1b0_0[];
 extern char Arg_00d1f1b0_5[];
 extern char Arg_00d1f1b0_7[];
@@ -27846,7 +27845,7 @@ void FUN_00d1f1b0()
     Obj_00d1f1b0.FUN_009b08a0(Arg_00d1f1b0_0, 0, 0, 0, 0, Arg_00d1f1b0_5, 1, Arg_00d1f1b0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1f1e0 (community match, verified in this file)
+// @f3 0x00d1f1e0
 extern char Arg_00d1f1e0_0[];
 extern char Arg_00d1f1e0_1[];
 extern char Arg_00d1f1e0_7[];
@@ -27857,7 +27856,7 @@ void FUN_00d1f1e0()
     Obj_00d1f1e0.FUN_009b08a0(Arg_00d1f1e0_0, Arg_00d1f1e0_1, 0, 0, 0, 0, 0, Arg_00d1f1e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f210 (community match, verified in this file)
+// @f3 0x00d1f210
 extern char Arg_00d1f210_0[];
 extern char Arg_00d1f210_1[];
 extern char Arg_00d1f210_7[];
@@ -27868,7 +27867,7 @@ void FUN_00d1f210()
     Obj_00d1f210.FUN_009b08a0(Arg_00d1f210_0, Arg_00d1f210_1, 0, 0, 0, 0, 0, Arg_00d1f210_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1f240 (community match, verified in this file)
+// @f3 0x00d1f240
 extern char Arg_00d1f240_0[];
 extern char Arg_00d1f240_1[];
 struct Shim_00d1f240 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27878,7 +27877,7 @@ void FUN_00d1f240()
     Obj_00d1f240.FUN_009b08a0(Arg_00d1f240_0, Arg_00d1f240_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1f280 (community match, verified in this file)
+// @f3 0x00d1f280
 extern char Arg_00d1f280_0[];
 extern char Arg_00d1f280_1[];
 extern char Arg_00d1f280_5[];
@@ -27890,7 +27889,7 @@ void FUN_00d1f280()
     Obj_00d1f280.FUN_009b08a0(Arg_00d1f280_0, Arg_00d1f280_1, 0, 0, 0, Arg_00d1f280_5, 1, Arg_00d1f280_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1f2e0 (community match, verified in this file)
+// @f3 0x00d1f2e0
 extern char Arg_00d1f2e0_0[];
 extern char Arg_00d1f2e0_1[];
 extern char Arg_00d1f2e0_7[];
@@ -27901,7 +27900,7 @@ void FUN_00d1f2e0()
     Obj_00d1f2e0.FUN_009b08a0(Arg_00d1f2e0_0, Arg_00d1f2e0_1, 0, 0, 0, 0, 0, Arg_00d1f2e0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f310 (community match, verified in this file)
+// @f3 0x00d1f310
 extern char Arg_00d1f310_0[];
 extern char Arg_00d1f310_5[];
 extern char Arg_00d1f310_7[];
@@ -27912,7 +27911,7 @@ void FUN_00d1f310()
     Obj_00d1f310.FUN_009b08a0(Arg_00d1f310_0, 0, 0, 0, 0, Arg_00d1f310_5, 1, Arg_00d1f310_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1f340 (community match, verified in this file)
+// @f3 0x00d1f340
 extern char Arg_00d1f340_0[];
 extern char Arg_00d1f340_1[];
 extern char Arg_00d1f340_7[];
@@ -27923,7 +27922,7 @@ void FUN_00d1f340()
     Obj_00d1f340.FUN_009b08a0(Arg_00d1f340_0, Arg_00d1f340_1, 0, 0, 0, 0, 0, Arg_00d1f340_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f370 (community match, verified in this file)
+// @f3 0x00d1f370
 extern char Arg_00d1f370_0[];
 extern char Arg_00d1f370_5[];
 extern char Arg_00d1f370_7[];
@@ -27934,7 +27933,7 @@ void FUN_00d1f370()
     Obj_00d1f370.FUN_009b08a0(Arg_00d1f370_0, 0, 0, 0, 0, Arg_00d1f370_5, 1, Arg_00d1f370_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1f3a0 (community match, verified in this file)
+// @f3 0x00d1f3a0
 extern char Arg_00d1f3a0_0[];
 extern char Arg_00d1f3a0_1[];
 extern char Arg_00d1f3a0_5[];
@@ -27946,7 +27945,7 @@ void FUN_00d1f3a0()
     Obj_00d1f3a0.FUN_009b08a0(Arg_00d1f3a0_0, Arg_00d1f3a0_1, 0, 0, 0, Arg_00d1f3a0_5, 1, Arg_00d1f3a0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f3d0 (community match, verified in this file)
+// @f3 0x00d1f3d0
 extern char Arg_00d1f3d0_0[];
 extern char Arg_00d1f3d0_7[];
 struct Shim_00d1f3d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27956,7 +27955,7 @@ void FUN_00d1f3d0()
     Obj_00d1f3d0.FUN_009b08a0(Arg_00d1f3d0_0, 0, 0, 0, 0, 0, 0, Arg_00d1f3d0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1f400 (community match, verified in this file)
+// @f3 0x00d1f400
 extern char Arg_00d1f400_0[];
 extern char Arg_00d1f400_1[];
 extern char Arg_00d1f400_7[];
@@ -27967,7 +27966,7 @@ void FUN_00d1f400()
     Obj_00d1f400.FUN_009b08a0(Arg_00d1f400_0, Arg_00d1f400_1, 0, 0, 0, 0, 0, Arg_00d1f400_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f430 (community match, verified in this file)
+// @f3 0x00d1f430
 extern char Arg_00d1f430_0[];
 extern char Arg_00d1f430_5[];
 extern char Arg_00d1f430_7[];
@@ -27978,7 +27977,7 @@ void FUN_00d1f430()
     Obj_00d1f430.FUN_009b08a0(Arg_00d1f430_0, 0, 0, 0, 0, Arg_00d1f430_5, 1, Arg_00d1f430_7, 7, 0, 0, 0);
 }
 
-// @f3 0x00d1f460 (community match, verified in this file)
+// @f3 0x00d1f460
 extern char Arg_00d1f460_0[];
 extern char Arg_00d1f460_1[];
 extern char Arg_00d1f460_7[];
@@ -27989,7 +27988,7 @@ void FUN_00d1f460()
     Obj_00d1f460.FUN_009b08a0(Arg_00d1f460_0, Arg_00d1f460_1, 0, 0, 0, 0, 0, Arg_00d1f460_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1f4c0 (community match, verified in this file)
+// @f3 0x00d1f4c0
 extern char Arg_00d1f4c0_0[];
 extern char Arg_00d1f4c0_1[];
 extern char Arg_00d1f4c0_7[];
@@ -28000,7 +27999,7 @@ void FUN_00d1f4c0()
     Obj_00d1f4c0.FUN_009b08a0(Arg_00d1f4c0_0, Arg_00d1f4c0_1, 0, 0, 0, 0, 0, Arg_00d1f4c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f4f0 (community match, verified in this file)
+// @f3 0x00d1f4f0
 extern char Arg_00d1f4f0_0[];
 extern char Arg_00d1f4f0_1[];
 extern char Arg_00d1f4f0_7[];
@@ -28011,7 +28010,7 @@ void FUN_00d1f4f0()
     Obj_00d1f4f0.FUN_009b08a0(Arg_00d1f4f0_0, Arg_00d1f4f0_1, 0, 0, 0, 0, 0, Arg_00d1f4f0_7, 8, 0, 0, 0);
 }
 
-// @f3 0x00d1f520 (community match, verified in this file)
+// @f3 0x00d1f520
 extern char Arg_00d1f520_0[];
 extern char Arg_00d1f520_1[];
 struct Shim_00d1f520 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28021,7 +28020,7 @@ void FUN_00d1f520()
     Obj_00d1f520.FUN_009b08a0(Arg_00d1f520_0, Arg_00d1f520_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1f550 (community match, verified in this file)
+// @f3 0x00d1f550
 extern char Arg_00d1f550_0[];
 extern char Arg_00d1f550_1[];
 extern char Arg_00d1f550_7[];
@@ -28032,7 +28031,7 @@ void FUN_00d1f550()
     Obj_00d1f550.FUN_009b08a0(Arg_00d1f550_0, Arg_00d1f550_1, 0, 0, 0, 0, 0, Arg_00d1f550_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1f580 (community match, verified in this file)
+// @f3 0x00d1f580
 extern char Arg_00d1f580_0[];
 extern char Arg_00d1f580_1[];
 extern char Arg_00d1f580_7[];
@@ -28043,7 +28042,7 @@ void FUN_00d1f580()
     Obj_00d1f580.FUN_009b08a0(Arg_00d1f580_0, Arg_00d1f580_1, 0, 0, 0, 0, 0, Arg_00d1f580_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f5b0 (community match, verified in this file)
+// @f3 0x00d1f5b0
 extern char Arg_00d1f5b0_0[];
 extern char Arg_00d1f5b0_7[];
 struct Shim_00d1f5b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28053,7 +28052,7 @@ void FUN_00d1f5b0()
     Obj_00d1f5b0.FUN_009b08a0(Arg_00d1f5b0_0, 0, 0, 0, 0, 0, 0, Arg_00d1f5b0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1f5e0 (community match, verified in this file)
+// @f3 0x00d1f5e0
 extern char Arg_00d1f5e0_0[];
 extern char Arg_00d1f5e0_1[];
 extern char Arg_00d1f5e0_7[];
@@ -28064,7 +28063,7 @@ void FUN_00d1f5e0()
     Obj_00d1f5e0.FUN_009b08a0(Arg_00d1f5e0_0, Arg_00d1f5e0_1, 0, 0, 0, 0, 0, Arg_00d1f5e0_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1f640 (community match, verified in this file)
+// @f3 0x00d1f640
 extern char Arg_00d1f640_0[];
 extern char Arg_00d1f640_1[];
 extern char Arg_00d1f640_7[];
@@ -28075,7 +28074,7 @@ void FUN_00d1f640()
     Obj_00d1f640.FUN_009b08a0(Arg_00d1f640_0, Arg_00d1f640_1, 0, 0, 0, 0, 0, Arg_00d1f640_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f670 (community match, verified in this file)
+// @f3 0x00d1f670
 extern char Arg_00d1f670_0[];
 extern char Arg_00d1f670_7[];
 struct Shim_00d1f670 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28085,7 +28084,7 @@ void FUN_00d1f670()
     Obj_00d1f670.FUN_009b08a0(Arg_00d1f670_0, 0, 0, 0, 0, 0, 0, Arg_00d1f670_7, 6, 0, 0, 0);
 }
 
-// @f3 0x00d1f6a0 (community match, verified in this file)
+// @f3 0x00d1f6a0
 extern char Arg_00d1f6a0_0[];
 extern char Arg_00d1f6a0_1[];
 extern char Arg_00d1f6a0_7[];
@@ -28097,7 +28096,7 @@ void FUN_00d1f6a0()
     Obj_00d1f6a0.FUN_009b08a0(Arg_00d1f6a0_0, Arg_00d1f6a0_1, 0, 0, 0, 0, 0, Arg_00d1f6a0_7, 9, (int)Arg_00d1f6a0_9, 0, 0);
 }
 
-// @f3 0x00d1f6d0 (community match, verified in this file)
+// @f3 0x00d1f6d0
 extern char Arg_00d1f6d0_0[];
 extern char Arg_00d1f6d0_5[];
 extern char Arg_00d1f6d0_7[];
@@ -28108,7 +28107,7 @@ void FUN_00d1f6d0()
     Obj_00d1f6d0.FUN_009b08a0(Arg_00d1f6d0_0, 0, 0, 0, 0, Arg_00d1f6d0_5, 1, Arg_00d1f6d0_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1f700 (community match, verified in this file)
+// @f3 0x00d1f700
 extern char Arg_00d1f700_0[];
 extern char Arg_00d1f700_1[];
 extern char Arg_00d1f700_7[];
@@ -28119,7 +28118,7 @@ void FUN_00d1f700()
     Obj_00d1f700.FUN_009b08a0(Arg_00d1f700_0, Arg_00d1f700_1, 0, 0, 0, 0, 0, Arg_00d1f700_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f760 (community match, verified in this file)
+// @f3 0x00d1f760
 extern char Arg_00d1f760_0[];
 extern char Arg_00d1f760_1[];
 extern char Arg_00d1f760_7[];
@@ -28130,7 +28129,7 @@ void FUN_00d1f760()
     Obj_00d1f760.FUN_009b08a0(Arg_00d1f760_0, Arg_00d1f760_1, 0, 0, 0, 0, 0, Arg_00d1f760_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1f790 (community match, verified in this file)
+// @f3 0x00d1f790
 extern char Arg_00d1f790_0[];
 extern char Arg_00d1f790_1[];
 extern char Arg_00d1f790_7[];
@@ -28141,7 +28140,7 @@ void FUN_00d1f790()
     Obj_00d1f790.FUN_009b08a0(Arg_00d1f790_0, Arg_00d1f790_1, 0, 0, 0, 0, 0, Arg_00d1f790_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1f7f0 (community match, verified in this file)
+// @f3 0x00d1f7f0
 extern char Arg_00d1f7f0_0[];
 extern char Arg_00d1f7f0_7[];
 struct Shim_00d1f7f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28151,7 +28150,7 @@ void FUN_00d1f7f0()
     Obj_00d1f7f0.FUN_009b08a0(Arg_00d1f7f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1f7f0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1f820 (community match, verified in this file)
+// @f3 0x00d1f820
 extern char Arg_00d1f820_0[];
 extern char Arg_00d1f820_1[];
 extern char Arg_00d1f820_7[];
@@ -28162,7 +28161,7 @@ void FUN_00d1f820()
     Obj_00d1f820.FUN_009b08a0(Arg_00d1f820_0, Arg_00d1f820_1, 0, 0, 0, 0, 0, Arg_00d1f820_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1f860 (community match, verified in this file)
+// @f3 0x00d1f860
 extern char Arg_00d1f860_0[];
 extern char Arg_00d1f860_1[];
 extern char Arg_00d1f860_5[];
@@ -28174,7 +28173,7 @@ void FUN_00d1f860()
     Obj_00d1f860.FUN_009b08a0(Arg_00d1f860_0, Arg_00d1f860_1, 0, 0, 0, Arg_00d1f860_5, 1, Arg_00d1f860_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f890 (community match, verified in this file)
+// @f3 0x00d1f890
 extern char Arg_00d1f890_0[];
 extern char Arg_00d1f890_1[];
 extern char Arg_00d1f890_7[];
@@ -28185,7 +28184,7 @@ void FUN_00d1f890()
     Obj_00d1f890.FUN_009b08a0(Arg_00d1f890_0, Arg_00d1f890_1, 0, 0, 0, 0, 0, Arg_00d1f890_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1f8d0 (community match, verified in this file)
+// @f3 0x00d1f8d0
 extern char Arg_00d1f8d0_0[];
 extern char Arg_00d1f8d0_1[];
 extern char Arg_00d1f8d0_5[];
@@ -28197,7 +28196,7 @@ void FUN_00d1f8d0()
     Obj_00d1f8d0.FUN_009b08a0(Arg_00d1f8d0_0, Arg_00d1f8d0_1, 0, 0, 0, Arg_00d1f8d0_5, 1, Arg_00d1f8d0_7, 5, 0, 0, 0);
 }
 
-// @f3 0x00d1f900 (community match, verified in this file)
+// @f3 0x00d1f900
 extern char Arg_00d1f900_0[];
 extern char Arg_00d1f900_1[];
 extern char Arg_00d1f900_7[];
@@ -28208,7 +28207,7 @@ void FUN_00d1f900()
     Obj_00d1f900.FUN_009b08a0(Arg_00d1f900_0, Arg_00d1f900_1, 0, 0, 0, 0, 0, Arg_00d1f900_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1f930 (community match, verified in this file)
+// @f3 0x00d1f930
 extern char Arg_00d1f930_0[];
 extern char Arg_00d1f930_1[];
 extern char Arg_00d1f930_7[];
@@ -28219,7 +28218,7 @@ void FUN_00d1f930()
     Obj_00d1f930.FUN_009b08a0(Arg_00d1f930_0, Arg_00d1f930_1, 0, 0, 0, 0, 0, Arg_00d1f930_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1f960 (community match, verified in this file)
+// @f3 0x00d1f960
 extern char Arg_00d1f960_0[];
 extern char Arg_00d1f960_1[];
 extern char Arg_00d1f960_7[];
@@ -28230,7 +28229,7 @@ void FUN_00d1f960()
     Obj_00d1f960.FUN_009b08a0(Arg_00d1f960_0, Arg_00d1f960_1, 0, 0, 0, 0, 0, Arg_00d1f960_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1f9c0 (community match, verified in this file)
+// @f3 0x00d1f9c0
 extern char Arg_00d1f9c0_0[];
 extern char Arg_00d1f9c0_1[];
 extern char Arg_00d1f9c0_7[];
@@ -28241,7 +28240,7 @@ void FUN_00d1f9c0()
     Obj_00d1f9c0.FUN_009b08a0(Arg_00d1f9c0_0, Arg_00d1f9c0_1, 0, 0, 0, 0, 0, Arg_00d1f9c0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1f990 (community match, verified in this file)
+// @f3 0x00d1f990
 extern char Arg_00d1f990_0[];
 extern char Arg_00d1f990_7[];
 struct Shim_00d1f990 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28251,7 +28250,7 @@ void FUN_00d1f990()
     Obj_00d1f990.FUN_009b08a0(Arg_00d1f990_0, 0, 0, 0, 0, 0, 0, Arg_00d1f990_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1f9f0 (community match, verified in this file)
+// @f3 0x00d1f9f0
 extern char Arg_00d1f9f0_0[];
 extern char Arg_00d1f9f0_7[];
 struct Shim_00d1f9f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28261,7 +28260,7 @@ void FUN_00d1f9f0()
     Obj_00d1f9f0.FUN_009b08a0(Arg_00d1f9f0_0, 0, 0, 0, 0, 0, 0, Arg_00d1f9f0_7, 3, 0, 0, 0);
 }
 
-// @f3 0x00d1fa20 (community match, verified in this file)
+// @f3 0x00d1fa20
 extern char Arg_00d1fa20_0[];
 extern char Arg_00d1fa20_7[];
 struct Shim_00d1fa20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28271,7 +28270,7 @@ void FUN_00d1fa20()
     Obj_00d1fa20.FUN_009b08a0(Arg_00d1fa20_0, 0, 0, 0, 0, 0, 0, Arg_00d1fa20_7, 4, 0, 0, 0);
 }
 
-// @f3 0x00d1fa50 (community match, verified in this file)
+// @f3 0x00d1fa50
 extern char Arg_00d1fa50_0[];
 extern char Arg_00d1fa50_7[];
 struct Shim_00d1fa50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28281,7 +28280,7 @@ void FUN_00d1fa50()
     Obj_00d1fa50.FUN_009b08a0(Arg_00d1fa50_0, 0, 0, 0, 0, 0, 0, Arg_00d1fa50_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1fa80 (community match, verified in this file)
+// @f3 0x00d1fa80
 extern char Arg_00d1fa80_0[];
 extern char Arg_00d1fa80_1[];
 extern char Arg_00d1fa80_5[];
@@ -28294,7 +28293,7 @@ void FUN_00d1fa80()
     Obj_00d1fa80.FUN_009b08a0(Arg_00d1fa80_0, Arg_00d1fa80_1, 0, 0, 0, Arg_00d1fa80_5, 1, Arg_00d1fa80_7, 0x11, (int)Arg_00d1fa80_9, 0, 0);
 }
 
-// @f3 0x00d1fac0 (community match, verified in this file)
+// @f3 0x00d1fac0
 extern char Arg_00d1fac0_0[];
 extern char Arg_00d1fac0_1[];
 struct Shim_00d1fac0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28304,7 +28303,7 @@ void FUN_00d1fac0()
     Obj_00d1fac0.FUN_009b08a0(Arg_00d1fac0_0, Arg_00d1fac0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1faf0 (community match, verified in this file)
+// @f3 0x00d1faf0
 extern char Arg_00d1faf0_0[];
 extern char Arg_00d1faf0_1[];
 struct Shim_00d1faf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28314,7 +28313,7 @@ void FUN_00d1faf0()
     Obj_00d1faf0.FUN_009b08a0(Arg_00d1faf0_0, Arg_00d1faf0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1fb20 (community match, verified in this file)
+// @f3 0x00d1fb20
 extern char Arg_00d1fb20_0[];
 extern char Arg_00d1fb20_1[];
 struct Shim_00d1fb20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28324,7 +28323,7 @@ void FUN_00d1fb20()
     Obj_00d1fb20.FUN_009b08a0(Arg_00d1fb20_0, Arg_00d1fb20_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1fb50 (community match, verified in this file)
+// @f3 0x00d1fb50
 extern char Arg_00d1fb50_0[];
 extern char Arg_00d1fb50_1[];
 extern char Arg_00d1fb50_5[];
@@ -28335,7 +28334,7 @@ void FUN_00d1fb50()
     Obj_00d1fb50.FUN_009b08a0(Arg_00d1fb50_0, Arg_00d1fb50_1, 0, 0, 0, Arg_00d1fb50_5, 1, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1fb80 (community match, verified in this file)
+// @f3 0x00d1fb80
 extern char Arg_00d1fb80_0[];
 extern char Arg_00d1fb80_7[];
 struct Shim_00d1fb80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28345,7 +28344,7 @@ void FUN_00d1fb80()
     Obj_00d1fb80.FUN_009b08a0(Arg_00d1fb80_0, 0, 0, 0, 0, 0, 0, Arg_00d1fb80_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1fbf0 (community match, verified in this file)
+// @f3 0x00d1fbf0
 extern char Arg_00d1fbf0_0[];
 extern char Arg_00d1fbf0_1[];
 extern char Arg_00d1fbf0_5[];
@@ -28357,7 +28356,7 @@ void FUN_00d1fbf0()
     Obj_00d1fbf0.FUN_009b08a0(Arg_00d1fbf0_0, Arg_00d1fbf0_1, 0, 0, 0, Arg_00d1fbf0_5, 1, Arg_00d1fbf0_7, 0xb, 0, 0, 0);
 }
 
-// @f3 0x00d1fc20 (community match, verified in this file)
+// @f3 0x00d1fc20
 extern char Arg_00d1fc20_0[];
 extern char Arg_00d1fc20_1[];
 struct Shim_00d1fc20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28367,7 +28366,7 @@ void FUN_00d1fc20()
     Obj_00d1fc20.FUN_009b08a0(Arg_00d1fc20_0, Arg_00d1fc20_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1fc50 (community match, verified in this file)
+// @f3 0x00d1fc50
 extern char Arg_00d1fc50_0[];
 extern char Arg_00d1fc50_1[];
 struct Shim_00d1fc50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28377,7 +28376,7 @@ void FUN_00d1fc50()
     Obj_00d1fc50.FUN_009b08a0(Arg_00d1fc50_0, Arg_00d1fc50_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1fc80 (community match, verified in this file)
+// @f3 0x00d1fc80
 extern char Arg_00d1fc80_0[];
 extern char Arg_00d1fc80_1[];
 struct Shim_00d1fc80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28387,7 +28386,7 @@ void FUN_00d1fc80()
     Obj_00d1fc80.FUN_009b08a0(Arg_00d1fc80_0, Arg_00d1fc80_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1fcb0 (community match, verified in this file)
+// @f3 0x00d1fcb0
 extern char Arg_00d1fcb0_0[];
 extern char Arg_00d1fcb0_1[];
 struct Shim_00d1fcb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28397,7 +28396,7 @@ void FUN_00d1fcb0()
     Obj_00d1fcb0.FUN_009b08a0(Arg_00d1fcb0_0, Arg_00d1fcb0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1fce0 (community match, verified in this file)
+// @f3 0x00d1fce0
 extern char Arg_00d1fce0_0[];
 extern char Arg_00d1fce0_1[];
 struct Shim_00d1fce0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28407,7 +28406,7 @@ void FUN_00d1fce0()
     Obj_00d1fce0.FUN_009b08a0(Arg_00d1fce0_0, Arg_00d1fce0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1fd10 (community match, verified in this file)
+// @f3 0x00d1fd10
 extern char Arg_00d1fd10_0[];
 extern char Arg_00d1fd10_1[];
 struct Shim_00d1fd10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28417,7 +28416,7 @@ void FUN_00d1fd10()
     Obj_00d1fd10.FUN_009b08a0(Arg_00d1fd10_0, Arg_00d1fd10_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1fda0 (community match, verified in this file)
+// @f3 0x00d1fda0
 extern char Arg_00d1fda0_0[];
 extern char Arg_00d1fda0_1[];
 struct Shim_00d1fda0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28427,7 +28426,7 @@ void FUN_00d1fda0()
     Obj_00d1fda0.FUN_009b08a0(Arg_00d1fda0_0, Arg_00d1fda0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f3 0x00d1fdd0 (community match, verified in this file)
+// @f3 0x00d1fdd0
 extern char Arg_00d1fdd0_0[];
 extern char Arg_00d1fdd0_1[];
 extern char Arg_00d1fdd0_7[];
@@ -28438,7 +28437,7 @@ void FUN_00d1fdd0()
     Obj_00d1fdd0.FUN_009b08a0(Arg_00d1fdd0_0, Arg_00d1fdd0_1, 0, 0, 0, 0, 0, Arg_00d1fdd0_7, 2, 0, 0, 0);
 }
 
-// @f3 0x00d1fe00 (community match, verified in this file)
+// @f3 0x00d1fe00
 extern char Arg_00d1fe00_0[];
 extern char Arg_00d1fe00_1[];
 extern char Arg_00d1fe00_7[];
@@ -28449,7 +28448,7 @@ void FUN_00d1fe00()
     Obj_00d1fe00.FUN_009b08a0(Arg_00d1fe00_0, Arg_00d1fe00_1, 0, 0, 0, 0, 0, Arg_00d1fe00_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1fe60 (community match, verified in this file)
+// @f3 0x00d1fe60
 extern char Arg_00d1fe60_0[];
 extern char Arg_00d1fe60_1[];
 extern char Arg_00d1fe60_7[];
@@ -28460,7 +28459,7 @@ void FUN_00d1fe60()
     Obj_00d1fe60.FUN_009b08a0(Arg_00d1fe60_0, Arg_00d1fe60_1, 0, 0, 0, 0, 0, Arg_00d1fe60_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1fe90 (community match, verified in this file)
+// @f3 0x00d1fe90
 extern char Arg_00d1fe90_0[];
 extern char Arg_00d1fe90_7[];
 struct Shim_00d1fe90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28470,7 +28469,7 @@ void FUN_00d1fe90()
     Obj_00d1fe90.FUN_009b08a0(Arg_00d1fe90_0, 0, 0, 0, 0, 0, 0, Arg_00d1fe90_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1fec0 (community match, verified in this file)
+// @f3 0x00d1fec0
 extern char Arg_00d1fec0_0[];
 extern char Arg_00d1fec0_1[];
 extern char Arg_00d1fec0_7[];
@@ -28481,7 +28480,7 @@ void FUN_00d1fec0()
     Obj_00d1fec0.FUN_009b08a0(Arg_00d1fec0_0, Arg_00d1fec0_1, 0, 0, 0, 0, 0, Arg_00d1fec0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1fef0 (community match, verified in this file)
+// @f3 0x00d1fef0
 extern char Arg_00d1fef0_0[];
 extern char Arg_00d1fef0_1[];
 extern char Arg_00d1fef0_7[];
@@ -28493,7 +28492,7 @@ void FUN_00d1fef0()
     Obj_00d1fef0.FUN_009b08a0(Arg_00d1fef0_0, Arg_00d1fef0_1, 0, 0, 0, 0, 0, Arg_00d1fef0_7, 7, (int)Arg_00d1fef0_9, 0, 0);
 }
 
-// @f3 0x00d1ff20 (community match, verified in this file)
+// @f3 0x00d1ff20
 extern char Arg_00d1ff20_0[];
 extern char Arg_00d1ff20_1[];
 extern char Arg_00d1ff20_5[];
@@ -28505,7 +28504,7 @@ void FUN_00d1ff20()
     Obj_00d1ff20.FUN_009b08a0(Arg_00d1ff20_0, Arg_00d1ff20_1, 0, 0, 0, Arg_00d1ff20_5, 2, Arg_00d1ff20_7, 0x43, 0, 0, 0);
 }
 
-// @f3 0x00d1ff80 (community match, verified in this file)
+// @f3 0x00d1ff80
 extern char Arg_00d1ff80_0[];
 extern char Arg_00d1ff80_1[];
 extern char Arg_00d1ff80_5[];
@@ -28518,7 +28517,7 @@ void FUN_00d1ff80()
     Obj_00d1ff80.FUN_009b08a0(Arg_00d1ff80_0, Arg_00d1ff80_1, 0, 0, 0, Arg_00d1ff80_5, 4, Arg_00d1ff80_7, 0x27, (int)Arg_00d1ff80_9, 0, 0);
 }
 
-// @f3 0x00d1fff0 (community match, verified in this file)
+// @f3 0x00d1fff0
 extern char Arg_00d1fff0_0[];
 extern char Arg_00d1fff0_1[];
 extern char Arg_00d1fff0_7[];
@@ -28529,7 +28528,7 @@ void FUN_00d1fff0()
     Obj_00d1fff0.FUN_009b08a0(Arg_00d1fff0_0, Arg_00d1fff0_1, 0, 0, 0, 0, 0, Arg_00d1fff0_7, 1, 0, 0, 0);
 }
 
-// @f3 0x00d13b10 (community match, verified in this file)
+// @f3 0x00d13b10
 namespace f3m_00d13b10 {
 // thiscall constructor (0x009b08a0, hkClass) run on a global by its dynamic initializer
 struct Ctor009b08a0 {
@@ -28546,7 +28545,7 @@ void __cdecl FUN_00d13b10()
     f3m_00d13b10::DAT_01102d84.FUN_009b08a0(f3m_00d13b10::DAT_00e45d94, 0, 0, 0, 0, f3m_00d13b10::DAT_00e4bb04, 1, f3m_00d13b10::DAT_00f9c798, 4, 0, 0, 0);
 }
 
-// @f3 0x00d13b70 (community match, verified in this file)
+// @f3 0x00d13b70
 namespace f3m_00d13b70 {
 // thiscall constructor (0x009b08a0, hkClass) run on a global by its dynamic initializer
 struct Ctor009b08a0 {
@@ -28562,7 +28561,7 @@ void __cdecl FUN_00d13b70()
     f3m_00d13b70::DAT_01102de4.FUN_009b08a0(f3m_00d13b70::DAT_00e45dc8, 0, 0, 0, 0, 0, 0, f3m_00d13b70::DAT_00f9c810, 3, 0, 0, 0);
 }
 
-// @f3 0x00d174d0 (community match, verified in this file)
+// @f3 0x00d174d0
 namespace f3m_00d174d0 {
 // thiscall constructor (0x009b08a0, hkClass) run on a global by its dynamic initializer
 struct Ctor009b08a0 {
@@ -28578,7 +28577,7 @@ void __cdecl FUN_00d174d0()
     f3m_00d174d0::DAT_0110639c.FUN_009b08a0(f3m_00d174d0::DAT_00e44b40, 0, 0, 0, 0, 0, 0, f3m_00d174d0::DAT_00fa5e88, 1, 0, 0, 0);
 }
 
-// @f3 0x00d1b370 (community match, verified in this file)
+// @f3 0x00d1b370
 namespace f3m_00d1b370 {
 // thiscall constructor (0x009b08a0, hkClass) run on a global by its dynamic initializer
 struct Ctor009b08a0 {
@@ -28594,7 +28593,7 @@ void __cdecl FUN_00d1b370()
     f3m_00d1b370::DAT_01109fe4.FUN_009b08a0(f3m_00d1b370::DAT_00e433c8, 0, 0, 0, 0, 0, 0, f3m_00d1b370::DAT_00faeb98, 2, 0, 0, 0);
 }
 
-// @f3 0x00d095b0 (community match, verified in this file)
+// @f3 0x00d095b0
 namespace f3m_00d095b0 {
 struct ClassReg
 {
@@ -28608,7 +28607,7 @@ void __cdecl FUN_00d095b0()
 }
 }
 
-// @f3 0x00d095e0 (community match, verified in this file)
+// @f3 0x00d095e0
 namespace f3m_00d095e0 {
 struct ClassReg
 {
@@ -28622,7 +28621,7 @@ void __cdecl FUN_00d095e0()
 }
 }
 
-// @f3 0x00d0ac20 (community match, verified in this file)
+// @f3 0x00d0ac20
 namespace f3m_00d0ac20 {
 struct ClassReg
 {
@@ -28636,7 +28635,7 @@ void __cdecl FUN_00d0ac20()
 }
 }
 
-// @f3 0x00d0df60 (community match, verified in this file)
+// @f3 0x00d0df60
 namespace f3m_00d0df60 {
 struct ClassReg
 {
@@ -28650,7 +28649,7 @@ void __cdecl FUN_00d0df60()
 }
 }
 
-// @f3 0x00d0e280 (community match, verified in this file)
+// @f3 0x00d0e280
 namespace f3m_00d0e280 {
 struct ClassReg
 {
@@ -28664,7 +28663,7 @@ void __cdecl FUN_00d0e280()
 }
 }
 
-// @f3 0x00d0e2b0 (community match, verified in this file)
+// @f3 0x00d0e2b0
 namespace f3m_00d0e2b0 {
 struct ClassReg
 {
@@ -28678,7 +28677,7 @@ void __cdecl FUN_00d0e2b0()
 }
 }
 
-// @f3 0x00d18b10 (community match, verified in this file)
+// @f3 0x00d18b10
 namespace f3m_00d18b10 {
 struct ClassReg
 {
@@ -28692,7 +28691,7 @@ void __cdecl FUN_00d18b10()
 }
 }
 
-// @f3 0x00d18b40 (community match, verified in this file)
+// @f3 0x00d18b40
 namespace f3m_00d18b40 {
 struct ClassReg
 {
@@ -28706,7 +28705,7 @@ void __cdecl FUN_00d18b40()
 }
 }
 
-// @f3 0x00d0df90 (community match, verified in this file)
+// @f3 0x00d0df90
 namespace f3m_00d0df90 {
 struct ClassReg
 {
@@ -28721,7 +28720,7 @@ void __cdecl FUN_00d0df90()
 }
 }
 
-// @f3 0x00d0ac50 (community match, verified in this file)
+// @f3 0x00d0ac50
 namespace f3m_00d0ac50 {
 struct ClassReg
 {

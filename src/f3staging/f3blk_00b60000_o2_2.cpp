@@ -3,13 +3,12 @@
 #include <windows.h>
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_00b60000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00b60000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00b6cc10 (community match, verified in this file)
+// @f3 0x00b6cc10
 namespace f3m_00b6cc10 {
 
 
@@ -130,7 +129,7 @@ void FUN_00b6cc10()
 }
 }   // namespace f3m_00b6cc10
 
-// @f3 0x00b6d010 (community match, verified in this file)
+// @f3 0x00b6d010
 namespace f3m_00b6d010 {
 
 
@@ -240,7 +239,7 @@ void FUN_00b6d010()
 }
 }   // namespace f3m_00b6d010
 
-// @f3 0x00b6b8c0 (community match, verified in this file)
+// @f3 0x00b6b8c0
 namespace f3m_00b6b8c0 {
 
 template <class T> class F3Task210Pointer
@@ -562,7 +561,7 @@ void __cdecl FUN_00b6b8c0()
 }
 }   // namespace f3m_00b6b8c0
 
-// @f3 0x00b6af40 (community match, verified in this file)
+// @f3 0x00b6af40
 namespace f3m_00b6af40 {
 
 namespace fo3_b6af40 {
@@ -894,7 +893,7 @@ void __cdecl FUN_00b6af40()
 }
 }   // namespace f3m_00b6af40
 
-// @f3 0x00b693a0 (community match, verified in this file)
+// @f3 0x00b693a0
 namespace f3m_00b693a0 {
 
 namespace fo3_b693a0 {

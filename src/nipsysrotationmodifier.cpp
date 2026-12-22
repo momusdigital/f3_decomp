@@ -165,7 +165,7 @@ struct NiPoint3Proxy
 };
 
 // Appends the rotation modifier's property names and values to a string array, growing it as needed via SetSize and SetAt.
-// @f3 0x00ac1210 (community match, verified in this file)
+// @f3 0x00ac1210
 extern const char* DAT_0116ec28;
 extern const char DAT_00e8c968[];
 extern const char DAT_00e8c944[];

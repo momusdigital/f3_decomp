@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/common/serialize/version/hkversionutil_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/common/serialize/version/hkversionutil.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/serialize/version/hkversionutil_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/serialize/version/hkversionutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/version/hkversionutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionutil.cpp)
 struct Object
 {
     void FUN_00e03160();
@@ -286,7 +283,7 @@ struct ListenerInput
     ListenerInput(CopyListener* q) : p(q)
     {}
 };
-// @f3 0x0093fdc0 (community match, verified in this file)
+// @f3 0x0093fdc0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 extern int DAT_01061524;

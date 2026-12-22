@@ -1,9 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/actions/dashpot/hkpdashpotaction_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/utilities/actions/dashpot/hkpdashpotaction.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/utilities/actions/dashpot/hkpdashpotaction_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/actions/dashpot/hkpdashpotaction.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/dashpot/hkpdashpotaction.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/actions/dashpot/hkpdashpotaction.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/dashpot/hkpdashpotaction.cpp)
 #include "havok/hkpDashpotAction.h"
 #include <xmmintrin.h>
 // FUN_00d4d9d0 - hkpDashpotAction clone-style factory (Havok)
@@ -206,7 +204,7 @@ struct S00d4da60_DashpotAction
     void __thiscall hkpDashpotAction_applyAction(S00d4da60_StepRef stepInfo);
 };
 
-// @f3 0x009da680 (community match, verified in this file)
+// @f3 0x009da680
 extern "C" unsigned __int64 __rdtsc(void);
 extern unsigned long DAT_0116913c;
 extern char DAT_00e80290[];

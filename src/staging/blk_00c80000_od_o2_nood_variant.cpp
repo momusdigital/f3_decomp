@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00c80000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00c80000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00c80000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00c80000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c80000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 
 #include <xmmintrin.h>
@@ -431,7 +428,7 @@ class MemoryManager
 };
 extern MemoryManager g_memoryManager;
 
-// @f3 0x009152c0 (community match, verified in this file)
+// @f3 0x009152c0
 extern "C" char* __cdecl FUN_00847b50(const char*);
 extern "C" char* __cdecl FUN_00847d80(const char*, unsigned);
 struct ExactBaseCall : BaseCall { void FUN_00838420(StrArr*); };
@@ -1490,7 +1487,7 @@ __forceinline unsigned char DynamicValue(const int& m)
 {
     return FUN_00c8cce0(const_cast<int*>(&m));
 }
-// @f3 0x008fa8d0 (community match, verified in this file)
+// @f3 0x008fa8d0
 #include <math.h>
 struct __declspec(align(16)) hkVector4f
 {
@@ -2080,7 +2077,7 @@ union KeyVectorStorage
     PlainKey keys[2];
     hkVector4 vector;
 };
-// @f3 0x009158c0 (community match, verified in this file)
+// @f3 0x009158c0
 struct KnockDownNode;
 union KeyVectorStorage;
 struct NiInterpControllerTriple;

@@ -1,11 +1,10 @@
 #include <windows.h>
-// src/f3staging/f3blk_008c0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_008c0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x008d2ea0 (community match, verified in this file)
+// @f3 0x008d2ea0
 extern const char str_00e31f50[],str_00e31f48[],str_00e31f34[],str_00e31f18[];
 namespace f3m_008d2ea0 {
 namespace nested_reflected_float_copy {
@@ -35,7 +34,7 @@ void FUN_008d2f50(const hkVariant& source,const hkVariant& destination) {
 }
 }   // namespace f3m_008d2ea0
 
-// @f3 0x008d3290 (community match, verified in this file)
+// @f3 0x008d3290
 namespace f3m_008d3290 {
 struct __declspec(align(16)) QhkVec4 {
     float x, y, z, w;

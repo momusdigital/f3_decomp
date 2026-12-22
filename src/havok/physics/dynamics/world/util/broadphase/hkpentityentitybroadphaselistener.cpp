@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/util/broadphase/hkpentityentitybroadphaselistener.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/broadphase/hkpentityentitybroadphaselistener.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/util/broadphase/hkpentityentitybroadphaselistener.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/broadphase/hkpentityentitybroadphaselistener.cpp)
 
 struct D10800Block256
 {
@@ -263,7 +262,7 @@ struct D10800Listener
 };
 
 // Resolves both handles to collidables, looks up a quality index from the dispatcher grid, and if nonzero stores its data in input and calls FUN_00cc0f40.
-// @f3 0x00990600 (community match, verified in this file)
+// @f3 0x00990600
 struct D10800InputReal
 {
     D10800Dispatcher* m_pCollisionDispatcher;

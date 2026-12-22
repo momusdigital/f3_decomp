@@ -3,13 +3,12 @@
 #include <math.h>
 #include <math.h>
 #include <intrin.h>
-// src/f3staging/f3blk_008e0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_008e0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x008f25c0 (community match, verified in this file)
+// @f3 0x008f25c0
 struct Holder {
     int* unk00;
     int unk04;
@@ -32,7 +31,7 @@ void FUN_008f25c0(int a, Holder* p) {
     FUN_008f2350(x, p);
 }
 
-// @f3 0x008f6f60 (community match, verified in this file)
+// @f3 0x008f6f60
 struct Heap337 {};
 struct Owner337 {
     unsigned int unk00;
@@ -57,7 +56,7 @@ void* __stdcall FUN_008f6f60(Owner337* owner, unsigned int size) {
     return header + 1;
 }
 
-// @f3 0x008e9e90 (community match, verified in this file)
+// @f3 0x008e9e90
 struct Channel376 { void hkpWorldObject_addProperty(unsigned int value, __int64 amount); };
 struct Handler376 {
     unsigned int unk00;
@@ -345,7 +344,7 @@ void Owner376::FUN_008e9e90(unsigned int value, volatile int amount) {
     }
 }
 
-// @f3 0x008f6d90 (community match, verified in this file)
+// @f3 0x008f6d90
 struct FreeBlock443 { FreeBlock443* next; };
 struct Fallback443 {
     virtual void slot00();
@@ -387,7 +386,7 @@ void Heap443::FUN_008f6d90(FreeBlock443* block, int bytes, unsigned int tag) {
     }
 }
 
-// @f3 0x008f6fc0 (community match, verified in this file)
+// @f3 0x008f6fc0
 namespace f3m_008f6fc0 {
 struct AlignedHeader337 {
     unsigned int magic;
@@ -415,7 +414,7 @@ void* HeapAlloc337::FUN_008f6fc0(unsigned int uiAlign, unsigned int uiSize, unsi
 }
 }   // namespace f3m_008f6fc0
 
-// @f3 0x008fd390 (community match, verified in this file)
+// @f3 0x008fd390
 extern unsigned long DAT_010f3170;
 namespace f3m_008fd390 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -721,7 +720,7 @@ void Owner::FUN_008fd390(Stream* stream)
 }
 }   // namespace f3m_008fd390
 
-// @f3 0x008f88e0 (community match, verified in this file)
+// @f3 0x008f88e0
 namespace f3m_008f88e0 {
 struct Stream_8f88e0 {
     void Reset_82b560();
@@ -793,7 +792,7 @@ void FUN_008f88e0_Owner::FUN_008f88e0(Stream_8f88e0* stream)
 }
 }   // namespace f3m_008f88e0
 
-// @f3 0x008fd5b0 (community match, verified in this file)
+// @f3 0x008fd5b0
 namespace f3m_008fd5b0 {
 struct Heap {
     void* FUN_0086b930(unsigned int bytes);
@@ -837,7 +836,7 @@ List* Owner_8fd5b0::FUN_008fd5b0(bool& created)
     return unk0C;
 }
 
-// @f3 0x008f6800 (community match, verified in this file)
+// @f3 0x008f6800
 namespace f3m_008f6800 {
 namespace f3m_008f6800 {
 struct Block { Block* next; };
@@ -875,7 +874,7 @@ void* CachedBlockAllocator::FUN_008f6800(int index, int align)
 }
 }   // namespace f3m_008f6800
 
-// @f3 0x008f8bb0 (community match, verified in this file)
+// @f3 0x008f8bb0
 #include <stdio.h>
 extern const char* DAT_010f31bc;
 namespace f3m_008f8bb0 {
@@ -927,7 +926,7 @@ void FUN_008f8bb0_cls::FUN_008f8bb0(StrArr* out)
 }
 }   // namespace f3m_008f8bb0
 
-// @f3 0x008fdca0 (community match, verified in this file)
+// @f3 0x008fdca0
 namespace f3m_008fdca0 {
 struct RenderHolder {
     int   unk00;
@@ -1092,7 +1091,7 @@ complete:
 }
 }   // namespace f3m_008fdca0
 
-// @f3 0x008fdbe0 (community match, verified in this file)
+// @f3 0x008fdbe0
 extern _RTL_CRITICAL_SECTION DAT_010f3194;
 extern int g_iCDC40LevelACount;
 extern int DAT_012681b0;
@@ -1192,7 +1191,7 @@ bhkTransformShape* ShapeHolder::FUN_008fdbe0(int a)
 }
 }   // namespace f3m_008fdbe0
 
-// @f3 0x008fdd50 (community match, verified in this file)
+// @f3 0x008fdd50
 #include <stdlib.h>
 namespace f3m_008fdd50 {
 
@@ -1281,7 +1280,7 @@ void ThisClassX::FUN_008fdd50(NiStreamX& kStream) {
 }
 }   // namespace f3m_008fdd50
 
-// @f3 0x008f9110 (community match, verified in this file)
+// @f3 0x008f9110
 class MemoryManagerAlloc
 {
   public:
@@ -1334,7 +1333,7 @@ Child008f9110* Obj008f9110::FUN_008f9110(bool* pbCreated)
     return child0C;
 }
 
-// @f3 0x008f7d50 (community match, verified in this file)
+// @f3 0x008f7d50
 extern "C" void* g_010f3184;
 namespace f3m_008f7d50 {
 struct StrArr {
@@ -1396,7 +1395,7 @@ void Base380::FUN_008f7d50(StrArr* apStrings)
 }
 }   // namespace f3m_008f7d50
 
-// @f3 0x008ff460 (community match, verified in this file)
+// @f3 0x008ff460
 extern int DAT_010f2c30;
 namespace f3m_008ff460 {
 struct Value8ff460 {
@@ -1438,7 +1437,7 @@ bool Owner8ff460::FUN_008ff460(int value)
 }
 }   // namespace f3m_008ff460
 
-// @f3 0x008f3510 (community match, verified in this file)
+// @f3 0x008f3510
 #include <string.h>
 
 class NiFixedString {
@@ -1618,7 +1617,7 @@ bool __cdecl FUN_008f3510(SceneObject* object)
 
 }
 
-// @f3 0x008f33c0 (community match, verified in this file)
+// @f3 0x008f33c0
 extern int DAT_010f2edc;
 namespace f3m_008f33c0 {
 typedef unsigned int size_t;
@@ -1670,7 +1669,7 @@ void* FUN_008f33c0()
 }
 }   // namespace f3m_008f33c0
 
-// @f3 0x008f8530 (community match, verified in this file)
+// @f3 0x008f8530
 namespace f3m_008f8530 {
 struct FUN_009786b0_Obj {
     void hkMotionState_initMotionState(float* value, unsigned int amount);
@@ -1807,7 +1806,7 @@ FUN_008f8530_Obj* FUN_008f8530_Obj::FUN_008f8530(float* value, unsigned int amou
 }
 }   // namespace f3m_008f8530
 
-// @f3 0x008f9eb0 (community match, verified in this file)
+// @f3 0x008f9eb0
 extern unsigned long DAT_010f3170;
 namespace f3m_008f9eb0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -1871,7 +1870,7 @@ bool C8CCC0Base::FUN_008f9eb0(const C8CCC0Base& other) const
 using namespace f3m_008f9eb0;
 }   // namespace f3m_008f9eb0
 
-// @f3 0x008e3200 (community match, verified in this file)
+// @f3 0x008e3200
 namespace f3m_008e3200 {
 namespace f3_0284 {
 struct U16Array
@@ -1975,7 +1974,7 @@ void FUN_00c7a790_Data::FUN_008e3200(const FUN_00c7a790_Data& src)
 }
 }   // namespace f3m_008e3200
 
-// @f3 0x008e5c40 (community match, verified in this file)
+// @f3 0x008e5c40
 extern float DAT_00f79760,DAT_00f75448;
 namespace f3m_008e5c40 {
 namespace Z8e5c40 {
@@ -2375,7 +2374,7 @@ void Owner::FUN_008e5c40(bool enabled) {
 }
 }   // namespace f3m_008e5c40
 
-// @f3 0x008f9be0 (community match, verified in this file)
+// @f3 0x008f9be0
 namespace f3m_008f9be0 {
 struct QColl { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18; unsigned int m_filter; };
 struct QWO { int unk00, unk04, unk08, unk0c; QColl m_coll; };
@@ -2462,7 +2461,7 @@ void FUN_008f9be0_Class::FUN_008f9be0(char flag)
 }
 }   // namespace f3m_008f9be0
 
-// @f3 0x008e7760 (community match, verified in this file)
+// @f3 0x008e7760
 __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long) throw();
 
 struct Q78Heap {
@@ -2630,7 +2629,7 @@ FUN_008e7760::~FUN_008e7760() {
     delete unk248;
 }
 
-// @f3 0x008fec30 (community match, verified in this file)
+// @f3 0x008fec30
 extern unsigned long DAT_010f3170;
 namespace f3m_008fec30 {
 namespace n8fec30 {
@@ -2646,7 +2645,7 @@ void __cdecl FUN_008fec30(Obj* p)
 }
 }   // namespace f3m_008fec30
 
-// @f3 0x008f8620 (community match, verified in this file)
+// @f3 0x008f8620
 namespace f3m_008f8620 {
 struct Sub8f8620 { char pad[0xc0]; void FUN_008f8720(Sub8f8620* src); };
 struct Obj8f8620 {
@@ -2668,7 +2667,7 @@ void Obj8f8620::FUN_008f8620(Obj8f8620* dst)
 }
 }   // namespace f3m_008f8620
 
-// @f3 0x008fc020 (community match, verified in this file)
+// @f3 0x008fc020
 namespace f3m_008fc020 {
 struct Inner {
     int unk00;
@@ -2693,7 +2692,7 @@ int Accessor008fc020::FUN_008fc020() {
 }
 }   // namespace f3m_008fc020
 
-// @f3 0x008f9c90 (community match, verified in this file)
+// @f3 0x008f9c90
 namespace n8f9c90 {
 struct Result { void* object; int unk04; };
 struct Lookup { Result* FUN_00477900(Result* out, int* key); };
@@ -2722,7 +2721,7 @@ void* Owner8f9c90::FUN_008f9c90(int* key)
     return result;
 }
 
-// @f3 0x008ff270 (community match, verified in this file)
+// @f3 0x008ff270
 namespace f3m_008ff270 {
 struct Member8ff270 { void FUN_005e3010(); };
 struct Obj8ff270 {
@@ -2738,7 +2737,7 @@ void Obj8ff270::FUN_008ff270()
 }
 }   // namespace f3m_008ff270
 
-// @f3 0x008f9880 (community match, verified in this file)
+// @f3 0x008f9880
 extern int DAT_010f31d0;
 namespace f3m_008f9880 {
 struct Buffer008f9880 {
@@ -2766,7 +2765,7 @@ void __stdcall FUN_008f9880(Buffer008f9880* buffer) {
 }
 }   // namespace f3m_008f9880
 
-// @f3 0x008e96a0 (community match, verified in this file)
+// @f3 0x008e96a0
 namespace f3m_008e96a0 {
 namespace n8e96a0 {
 struct Entry { void* key; int a, b, c; };
@@ -2796,7 +2795,7 @@ bool Obj8e96a0::FUN_008e96a0(void* k)
 }
 }   // namespace f3m_008e96a0
 
-// @f3 0x008e9020 (community match, verified in this file)
+// @f3 0x008e9020
 extern int DAT_00dcdbac, DAT_00e3348c, DAT_00e33574;
 extern int DAT_010f3174, DAT_011692b0, DAT_010f3204;
 namespace f3m_008e9020 {
@@ -2828,7 +2827,7 @@ FUN_008e9020::FUN_008e9020(unsigned int a) {
 }
 }   // namespace f3m_008e9020
 
-// @f3 0x008fa290 (community match, verified in this file)
+// @f3 0x008fa290
 extern unsigned int DAT_010f31f8, DAT_010f3340;
 extern const char DAT_00e1c304[], DAT_00e3443c[];
 namespace f3m_008fa290 {
@@ -2860,7 +2859,7 @@ FUN_008fa290::FUN_008fa290(void* context) : FUN_008fbad0() {
 }
 }   // namespace f3m_008fa290
 
-// @f3 0x008e95c0 (community match, verified in this file)
+// @f3 0x008e95c0
 namespace f3m_008e95c0 {
 namespace f3m_008e95c0 {
 
@@ -2886,7 +2885,7 @@ void* Owner::FUN_008e95c0() {
 }
 }   // namespace f3m_008e95c0
 
-// @f3 0x008f9b20 (community match, verified in this file)
+// @f3 0x008f9b20
 namespace f3m_008f9b20 {
 namespace task0853 {
 class Obj
@@ -2969,7 +2968,7 @@ bool Obj::FUN_008f9b20(Obj* a)
 }
 }   // namespace f3m_008f9b20
 
-// @f3 0x008f8120 (community match, verified in this file)
+// @f3 0x008f8120
 extern int DAT_010f31ac;
 namespace f3m_008f8120 {
 namespace task0856 {
@@ -2990,7 +2989,7 @@ FUN_008f8120::~FUN_008f8120() {
 }
 }   // namespace f3m_008f8120
 
-// @f3 0x008f8c80 (community match, verified in this file)
+// @f3 0x008f8c80
 extern int DAT_010f31c4;
 namespace f3m_008f8c80 {
 namespace Task0860 {
@@ -3008,7 +3007,7 @@ FUN_008f8c80::~FUN_008f8c80(){FUN_008f7ef0(); --DAT_010f31c4;}
 }
 }   // namespace f3m_008f8c80
 
-// @f3 0x008e9250 (community match, verified in this file)
+// @f3 0x008e9250
 namespace f3m_008e9250 {
 struct In_8e9250 { void FUN_00931b80(); };
 struct O_8e9250 { char pad[0x42c]; In_8e9250* p; void FUN_008e9250(); };
@@ -3016,14 +3015,14 @@ struct O_8e9250 { char pad[0x42c]; In_8e9250* p; void FUN_008e9250(); };
 void O_8e9250::FUN_008e9250() { if (p) p->FUN_00931b80(); }
 }   // namespace f3m_008e9250
 
-// @f3 0x008f67e0 (community match, verified in this file)
+// @f3 0x008f67e0
 namespace f3m_008f67e0 {
 struct O_8f67e0 { virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3(); virtual void Del(int f); int u04, u08, u0c, u10; int refs; void FUN_008f67e0(); };
 // pdb: hkMemorySystem::FrameInfo::FrameInfo | hkMemorySystem.obj | fnv360_0822_retail, callee_sim, low, conflict (skyrim: bhkThreadMemoryRouter::SetMainInit)
 void O_8f67e0::FUN_008f67e0() { if (--refs == 0) Del(1); }
 }   // namespace f3m_008f67e0
 
-// @f3 0x008f87c0 (community match, verified in this file)
+// @f3 0x008f87c0
 extern int DAT_010f31b8;
 namespace f3m_008f87c0 {
 namespace task0859 {
@@ -3046,7 +3045,7 @@ FUN_008f87c0::~FUN_008f87c0() {
 }
 }   // namespace f3m_008f87c0
 
-// @f3 0x008fe2d0 (community match, verified in this file)
+// @f3 0x008fe2d0
 namespace n8fe2d0 {
 struct Heap { void* FUN_0086b930(unsigned int size); };
 extern Heap DAT_01090a78;
@@ -3083,7 +3082,7 @@ n8fe2d0::Item* Obj8fe2d0::FUN_008fe2d0(bool* created)
     return item;
 }
 
-// @f3 0x008e95a0 (community match, verified in this file)
+// @f3 0x008e95a0
 namespace f3m_008e95a0 {
 struct In_8e95a0 { int u0, u4, u8; int v; };
 struct O_8e95a0 { char pad[0x49c]; In_8e95a0* p; int FUN_008e95a0(); };
@@ -3091,7 +3090,7 @@ struct O_8e95a0 { char pad[0x49c]; In_8e95a0* p; int FUN_008e95a0(); };
 int O_8e95a0::FUN_008e95a0() { if (p) return p->v; return 0; }
 }   // namespace f3m_008e95a0
 
-// @f3 0x008f98d0 (community match, verified in this file)
+// @f3 0x008f98d0
 extern int DAT_010f31d8;
 namespace f3m_008f98d0 {
 namespace task0862 {
@@ -3112,7 +3111,7 @@ FUN_008f98d0::~FUN_008f98d0() {
 }
 }   // namespace f3m_008f98d0
 
-// @f3 0x008fc040 (community match, verified in this file)
+// @f3 0x008fc040
 namespace f3m_008fc040 {
 namespace Get353{
 struct Data{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,value;unsigned int Get(){unsigned int result=0;if(this)result=value;return result;}};
@@ -3121,14 +3120,14 @@ unsigned int Owner::FUN_008fc040(){return GetData()->Get();}
 }
 }   // namespace f3m_008fc040
 
-// @f3 0x008ea1d0 (community match, verified in this file)
+// @f3 0x008ea1d0
 namespace f3m_008ea1d0 {
 struct O_8ea1d0 { char pad[0x388]; float a; char pad2[0x48]; float b; void FUN_008ea1d0(); };
 // pdb: bhkCharacterController::UpdateFalling | bhkCharacterController.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: bhkCharProxyControllerCinfo::GetKeepDistanceImpl)
 void O_8ea1d0::FUN_008ea1d0() { b = a + b; }
 }   // namespace f3m_008ea1d0
 
-// @f3 0x008ec9f0 (community match, verified in this file)
+// @f3 0x008ec9f0
 extern unsigned long DAT_010f3170;
 namespace f3m_008ec9f0 {
 __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long) throw();
@@ -3156,7 +3155,7 @@ struct FUN_008ec9f0 {
 FUN_008ec9f0::~FUN_008ec9f0() {}
 }   // namespace f3m_008ec9f0
 
-// @f3 0x008e95e0 (community match, verified in this file)
+// @f3 0x008e95e0
 namespace f3m_008e95e0 {
 struct In_8e95e0 { char pad[0xc0]; int v; };
 struct O_8e95e0 { char pad[0x4c8]; In_8e95e0* p; int FUN_008e95e0(); };
@@ -3164,14 +3163,14 @@ struct O_8e95e0 { char pad[0x4c8]; In_8e95e0* p; int FUN_008e95e0(); };
 int O_8e95e0::FUN_008e95e0() { if (p) return p->v; return 0; }
 }   // namespace f3m_008e95e0
 
-// @f3 0x008fec50 (community match, verified in this file)
+// @f3 0x008fec50
 extern double DAT_00db88e8;
 namespace f3m_008fec50 {
 float __cdecl FUN_004e6160();
 float __cdecl FUN_008fec50() { return (float)(FUN_004e6160() * DAT_00db88e8); }
 }   // namespace f3m_008fec50
 
-// @f3 0x008e31a0 (community match, verified in this file)
+// @f3 0x008e31a0
 namespace f3m_008e31a0 {
 namespace task0882 {
 struct Array { virtual void slot00(); virtual void* Alloc(unsigned int); void** m_pBuffer; unsigned int m_uiLogicalSize,m_iReservedSize; void FUN_008dd050(unsigned int,unsigned int); unsigned int FUN_008e31a0(); };
@@ -3205,7 +3204,7 @@ unsigned int Array::FUN_008e31a0() {
 }
 }   // namespace f3m_008e31a0
 
-// @f3 0x008e8880 (community match, verified in this file)
+// @f3 0x008e8880
 namespace f3m_008e8880 {
 namespace n8e8880 {
 struct Obj {
@@ -3222,7 +3221,7 @@ n8e8880::Obj* FUN_008e8880(int a, int b, float c)
 }
 }   // namespace f3m_008e8880
 
-// @f3 0x008e30e0 (community match, verified in this file)
+// @f3 0x008e30e0
 namespace f3m_008e30e0 {
 struct Heap_8e30e0 { void FUN_0086ba60(void* p); };
 struct O_8e30e0 { char pad[8]; unsigned short w8; };
@@ -3231,7 +3230,7 @@ struct O_8e30e0 { char pad[8]; unsigned short w8; };
 void __stdcall FUN_008e30e0(O_8e30e0* p) { p->w8 = 0; ((Heap_8e30e0*)&DAT_01090a78)->FUN_0086ba60(p); }
 }   // namespace f3m_008e30e0
 
-// @f3 0x008f82c0 (community match, verified in this file)
+// @f3 0x008f82c0
 struct StrArr
 {
     char _pad[8];
@@ -3265,7 +3264,7 @@ void __stdcall FUN_008f82c0(StrArr* pStrArr)
     pStrArr->FUN_005b3880(uiIndex, pStr);
 }
 
-// @f3 0x008fd0b0 (community match, verified in this file)
+// @f3 0x008fd0b0
 namespace f3m_008fd0b0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 namespace n8fd0b0 {
@@ -3304,7 +3303,7 @@ void FUN_008fd0b0_c::FUN_008fd0b0()
 }
 }   // namespace f3m_008fd0b0
 
-// @f3 0x008e8d40 (community match, verified in this file)
+// @f3 0x008e8d40
 namespace f3m_008e8d40 {
 namespace n8e8d40 {
 void __cdecl FUN_0089ec10(void* p, unsigned int size);
@@ -3324,7 +3323,7 @@ void* FUN_008e8d40_c::FUN_008e8d40(unsigned int flags)
 }
 }   // namespace f3m_008e8d40
 
-// @f3 0x008f2430 (community match, verified in this file)
+// @f3 0x008f2430
 extern void (__stdcall* DAT_00e3396c)(void*);
 namespace task0951 {
 struct Memory { void FUN_0086ba60(void*); };
@@ -3349,7 +3348,7 @@ SsArr* __fastcall FUN_008f2430(SsArr* p,int,unsigned flags) {
 }
 }
 
-// @f3 0x008e3150 (community match, verified in this file)
+// @f3 0x008e3150
 namespace f3m_008e3150 {
 namespace task0950 { struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; }
 extern void (__stdcall *DAT_00e32ba4)(void*);
@@ -3375,7 +3374,7 @@ Array950* __fastcall FUN_008e3150(Array950* p, int, unsigned int flags)
 
 }   // namespace f3m_008e3150
 
-// @f3 0x008e3100 (community match, verified in this file)
+// @f3 0x008e3100
 namespace task0952 {
 extern int DAT_00e32c70;
 extern void (__stdcall *DAT_00e32c78)(void*);
@@ -3395,7 +3394,7 @@ SsArr* __fastcall FUN_008e3100(SsArr* p, int, unsigned flags) {
 }
 }
 
-// @f3 0x008fd8d0 (community match, verified in this file)
+// @f3 0x008fd8d0
 namespace n8fd8d0 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -3420,7 +3419,7 @@ void FUN_008fd8d0_c::FUN_008fd8d0(bool release)
     }
 }
 
-// @f3 0x008fc680 (community match, verified in this file)
+// @f3 0x008fc680
 namespace f3m_008fc680 {
 namespace Task0955 {
 struct Binary {
@@ -3597,14 +3596,14 @@ void Object::FUN_008fc680(Stream& stream,int) {
 }
 }   // namespace f3m_008fc680
 
-// @f3 0x008e8900 (community match, verified in this file)
+// @f3 0x008e8900
 namespace f3m_008e8900 {
 struct O_8e8900 { char pad[0x270]; int a; char pad2[0xdc]; int b; void FUN_008e8900(); };
 // pdb: bhkCharacterController::UpdateState | bhkCharacterController.obj | fnv360_0721_beta, call_gap_sim, medium
 void O_8e8900::FUN_008e8900() { if (b != 0xb) { a = b; b = 0xb; } }
 }   // namespace f3m_008e8900
 
-// @f3 0x008f3130 (community match, verified in this file)
+// @f3 0x008f3130
 extern int DAT_00e3399c,DAT_010f2edc;
 namespace f3m_008f3130 {
 namespace Task0966 {
@@ -3629,7 +3628,7 @@ FUN_008f3130::FUN_008f3130() {
 }
 }   // namespace f3m_008f3130
 
-// @f3 0x008e90f0 (community match, verified in this file)
+// @f3 0x008e90f0
 namespace f3m_008e90f0 {
 namespace n8e90f0 {
 struct RefObj {
@@ -3662,7 +3661,7 @@ void FUN_008e90f0_c::FUN_008e90f0(n8e90f0::RefObj* p)
 }
 }   // namespace f3m_008e90f0
 
-// @f3 0x008e8f70 (community match, verified in this file)
+// @f3 0x008e8f70
 namespace f3m_008e8f70 {
 struct FUN_008e8f70_c {
     char pad[0x410];
@@ -3680,7 +3679,7 @@ void FUN_008e8f70_c::FUN_008e8f70()
 }
 }   // namespace f3m_008e8f70
 
-// @f3 0x008e30b0 (community match, verified in this file)
+// @f3 0x008e30b0
 namespace f3m_008e30b0 {
 struct FUN_008e30b0 {
  virtual void Slot0();
@@ -3703,7 +3702,7 @@ FUN_008e30b0::~FUN_008e30b0() { Clear(true); }
 
 }   // namespace f3m_008e30b0
 
-// @f3 0x008e9260 (community match, verified in this file)
+// @f3 0x008e9260
 extern double DAT_00dbe7c0;
 namespace f3m_008e9260 {
 struct O_8e9260 { char pad[0x350]; int state; char pad2[0x78]; float f; void bhkCharacterController_Jump(float x); };
@@ -3711,7 +3710,7 @@ struct O_8e9260 { char pad[0x350]; int state; char pad2[0x78]; float f; void bhk
 void O_8e9260::bhkCharacterController_Jump(float x) { state = 1; f = (float)(x * DAT_00dbe7c0); }
 }   // namespace f3m_008e9260
 
-// @f3 0x008e3080 (community match, verified in this file)
+// @f3 0x008e3080
 namespace f3m_008e3080 {
 extern void (__stdcall* DAT_00e32c78)(void*);
 namespace task1019 {
@@ -3731,7 +3730,7 @@ FUN_008e3080::~FUN_008e3080() {
 }
 }   // namespace f3m_008e3080
 
-// @f3 0x008fc0c0 (community match, verified in this file)
+// @f3 0x008fc0c0
 namespace f3m_008fc0c0 {
 namespace task1058 {
 struct Shape;
@@ -3751,7 +3750,7 @@ void Shape::FUN_008fc0c0(bool b) {
 }
 }   // namespace f3m_008fc0c0
 
-// @f3 0x008ec690 (community match, verified in this file)
+// @f3 0x008ec690
 namespace f3m_008ec690 {
 namespace task1091 {
 struct Primary{virtual void* FUN_008ec690(unsigned int);
@@ -3925,19 +3924,19 @@ Derived::Derived() {}
 }
 }   // namespace f3m_008ec690
 
-// @f3 0x008e97e0 (community match, verified in this file)
+// @f3 0x008e97e0
 namespace f3m_008e97e0 {
 namespace f3m_008e97e0 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct P { char pad[4]; unsigned short w; }; struct T { void FUN_008f6d90(P* p, unsigned int a, unsigned int b); }; }
 void __cdecl FUN_008e97e0(f3m_008e97e0::P* p) { f3m_008e97e0::T* t = (f3m_008e97e0::T*)f3m_008e97e0::DAT_00d9b080(f3m_008e97e0::DAT_010f3170); t->FUN_008f6d90(p, p->w, 0x34); }
 }   // namespace f3m_008e97e0
 
-// @f3 0x008f90f0 (community match, verified in this file)
+// @f3 0x008f90f0
 namespace f3m_008f90f0 {
 namespace f3m_008f90f0 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct P { char pad[4]; unsigned short w; }; struct T { void FUN_008f6d90(P* p, unsigned int a, unsigned int b); }; }
 void __cdecl FUN_008f90f0(f3m_008f90f0::P* p) { f3m_008f90f0::T* t = (f3m_008f90f0::T*)f3m_008f90f0::DAT_00d9b080(f3m_008f90f0::DAT_010f3170); t->FUN_008f6d90(p, p->w, 0x29); }
 }   // namespace f3m_008f90f0
 
-// @f3 0x008e8b30 (community match, verified in this file)
+// @f3 0x008e8b30
 namespace f3m_008e8b30 {
 namespace n8e8b30 {
 struct Vec4 {
@@ -3961,7 +3960,7 @@ void Obj8e8b30::FUN_008e8b30(int i, const n8e8b30::Vec4& v)
 }
 }   // namespace f3m_008e8b30
 
-// @f3 0x008f8470 (community match, verified in this file)
+// @f3 0x008f8470
 namespace f3m_008f8470 {
 struct V4_008f8470 { float x, y, z, w; };
 struct O_008f8470 { char pad[0xd0]; V4_008f8470 v; void FUN_008f8470(const V4_008f8470* s); };
@@ -3970,7 +3969,7 @@ struct O_008f8470 { char pad[0xd0]; V4_008f8470 v; void FUN_008f8470(const V4_00
 void O_008f8470::FUN_008f8470(const V4_008f8470* s) { v.x = s->x; v.y = s->y; v.z = s->z; v.w = s->w; }
 }   // namespace f3m_008f8470
 
-// @f3 0x008f84a0 (community match, verified in this file)
+// @f3 0x008f84a0
 namespace f3m_008f84a0 {
 struct V4_008f84a0 { float x, y, z, w; };
 struct O_008f84a0 { char pad[0xe0]; V4_008f84a0 v; void FUN_008f84a0(const V4_008f84a0* s); };
@@ -3979,7 +3978,7 @@ struct O_008f84a0 { char pad[0xe0]; V4_008f84a0 v; void FUN_008f84a0(const V4_00
 void O_008f84a0::FUN_008f84a0(const V4_008f84a0* s) { v.x = s->x; v.y = s->y; v.z = s->z; v.w = s->w; }
 }   // namespace f3m_008f84a0
 
-// @f3 0x008f7ff0 (community match, verified in this file)
+// @f3 0x008f7ff0
 namespace f3m_008f7ff0 {
 namespace task1171 {
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -3990,7 +3989,7 @@ FUN_008f7ff0::~FUN_008f7ff0() {DAT_01090a78.FUN_0086ba60(data);data=0;}
 }
 }   // namespace f3m_008f7ff0
 
-// @f3 0x008fda60 (community match, verified in this file)
+// @f3 0x008fda60
 namespace f3m_008fda60 {
 struct Matrix {float data[16];Matrix& FUN_008fda60(const Matrix&);};
 // pdb: bhkTransform::operator= | bhkShapePhantom.obj | fnv360_0822_retail, call_dedup, low, conflict (skyrim: hkpConvexPenetrationUtil::init)
@@ -4016,7 +4015,7 @@ return *this;
 }
 }   // namespace f3m_008fda60
 
-// @f3 0x008f8b40 (community match, verified in this file)
+// @f3 0x008f8b40
 namespace f3m_008f8b40 {
 namespace task1232 {
 struct Obj {
@@ -4093,7 +4092,7 @@ bool Obj::FUN_008f8b40(Obj* a)
 }
 }   // namespace f3m_008f8b40
 
-// @f3 0x008f6f20 (community match, verified in this file)
+// @f3 0x008f6f20
 namespace f3m_008f6f20 {
 extern void* (__stdcall* const DAT_00d9b080)(unsigned int);
 extern int (__stdcall* const DAT_00d9b084)(unsigned int, void*);
@@ -4111,7 +4110,7 @@ void __cdecl FUN_008f6f20(Pool_8f6f20* pool) {
 }
 }   // namespace f3m_008f6f20
 
-// @f3 0x008fc3f0 (community match, verified in this file)
+// @f3 0x008fc3f0
 namespace f3m_008fc3f0 {
 namespace f3m_008fc3f0 {
 
@@ -4141,7 +4140,7 @@ void FUN_009ba5f0_shell::FUN_008fc3f0(RefObj* obj, int unused) {
 }
 }   // namespace f3m_008fc3f0
 
-// @f3 0x008f25a0 (community match, verified in this file)
+// @f3 0x008f25a0
 namespace f3m_008f25a0 {
 struct FUN_008f25a0_Object {
     void* unk00;
@@ -4164,7 +4163,7 @@ void* FUN_008f25a0_Object::FUN_008f25a0()
 }
 }   // namespace f3m_008f25a0
 
-// @f3 0x008f76e0 (community match, verified in this file)
+// @f3 0x008f76e0
 namespace f3m_008f76e0 {
 struct VObj;
 
@@ -4246,7 +4245,7 @@ bool VObj::FUN_008f76e0(int a, int b)
 }
 }   // namespace f3m_008f76e0
 
-// @f3 0x008e96f0 (community match, verified in this file)
+// @f3 0x008e96f0
 namespace f3m_008e96f0 {
 void __cdecl FUN_008e96f0(void* p) {
     if (p) {
@@ -4261,7 +4260,7 @@ void __cdecl FUN_008e96f0(void* p) {
 }
 }   // namespace f3m_008e96f0
 
-// @f3 0x008e8d70 (community match, verified in this file)
+// @f3 0x008e8d70
 extern int DAT_010f31d8;
 extern int DAT_010f324c;
 extern int DAT_010f3294;
@@ -4335,7 +4334,7 @@ bhkAvoidBox::bhkAvoidBox(unsigned int value)
 }
 }   // namespace f3m_008e8d70
 
-// @f3 0x008f7040 (community match, verified in this file)
+// @f3 0x008f7040
 namespace f3m_008f7040 {
 extern void (__cdecl* DAT_00f7b4d0)(void*);
 class FUN_008f6d00 { public: virtual ~FUN_008f6d00(); };
@@ -4349,7 +4348,7 @@ FUN_008f7040::~FUN_008f7040()
 }
 }   // namespace f3m_008f7040
 
-// @f3 0x008fa6c0 (community match, verified in this file)
+// @f3 0x008fa6c0
 extern int DAT_00e34374;
 extern __declspec(thread) int DAT_0117c298;
 namespace f3m_008fa6c0 {
@@ -4391,7 +4390,7 @@ return obj;
 }
 }   // namespace f3m_008fa6c0
 
-// @f3 0x008e8b80 (community match, verified in this file)
+// @f3 0x008e8b80
 extern float FUN_00de6e60;
 namespace f3m_008e8b80 {
 namespace f3m_008e8b80 {
@@ -4420,7 +4419,7 @@ Params::Params() {
 }
 }   // namespace f3m_008e8b80
 
-// @f3 0x008e4590 (community match, verified in this file)
+// @f3 0x008e4590
 extern unsigned long DAT_010f3170;
 namespace f3m_008e4590 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -4454,7 +4453,7 @@ Holder::~Holder() {
 }
 }   // namespace f3m_008e4590
 
-// @f3 0x008e9d30 (community match, verified in this file)
+// @f3 0x008e9d30
 namespace f3m_008e9d30 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace Destroy319{struct Atomic319{virtual void v0();virtual void Destroy();long refs;};struct Ref319{Atomic319*object;~Ref319(){Atomic319*p=object;if(p&&!InterlockedDecrement(&p->refs))p->Destroy();}};struct Havok319{virtual ~Havok319();unsigned short memory;short refs;unsigned int Count()const{return refs;}void Release(){if(memory){--refs;if((unsigned short)Count()==0)delete this;}}};struct Owner319{
@@ -4504,7 +4503,7 @@ Owner319::~Owner319(){Havok319*current=havok;if(current){current->Release();havo
 }
 }   // namespace f3m_008e9d30
 
-// @f3 0x008e4560 (community match, verified in this file)
+// @f3 0x008e4560
 namespace f3m_008e4560 {
 namespace mapping_data_default_ctor {
 struct Skeleton;struct SimpleMapping;struct ChainMapping;
@@ -4523,7 +4522,7 @@ MappingData::MappingData() { skeletonA=0;skeletonB=0;keepUnmappedLocal=true; }
 }
 }   // namespace f3m_008e4560
 
-// @f3 0x008e6b50 (community match, verified in this file)
+// @f3 0x008e6b50
 namespace f3m_008e6b50 {
 namespace f3m_008e6b50 {
 
@@ -4561,7 +4560,7 @@ Obj::~Obj() {
 }
 }   // namespace f3m_008e6b50
 
-// @f3 0x008f8920 (community match, verified in this file)
+// @f3 0x008f8920
 namespace f3m_008f8920 {
 struct Dst_8f8920 { int u0, a4; };
 struct Rec_8f8920 { int u0, u4, v8; };
@@ -4627,7 +4626,7 @@ void O_8f8920::FUN_008f8920(Arg_8f8920* x) {
 }
 }   // namespace f3m_008f8920
 
-// @f3 0x008fbbb0 (community match, verified in this file)
+// @f3 0x008fbbb0
 #include <intrin.h>
 namespace f3m_008fbbb0 {
 
@@ -4670,7 +4669,7 @@ void Owner8fbbb0::FUN_008fbbb0(Node8fbbb0* next)
 }
 }   // namespace f3m_008fbbb0
 
-// @f3 0x008e8fa0 (community match, verified in this file)
+// @f3 0x008e8fa0
 namespace f3m_008e8fa0 {
 namespace task1288 {
 struct RgbaColor { float r,g,b,a; };
@@ -4942,7 +4941,7 @@ void Manager::FUN_008e8fa0(RgbaColor& color) { RgbaColor& t=tint; t.r+=color.r; 
 }
 }   // namespace f3m_008e8fa0
 
-// @f3 0x008f9940 (community match, verified in this file)
+// @f3 0x008f9940
 namespace f3m_008f9940 {
 struct In_8f9940 { int v0; char pad[0x14]; char b18; char pad2[3]; int v1c; };
 struct Mid_8f9940 { char pad[0x10]; In_8f9940 in; };
@@ -4969,7 +4968,7 @@ void O_8f9940::FUN_008f9940(Out_8f9940* o) {
 }
 }   // namespace f3m_008f9940
 
-// @f3 0x008f89b0 (community match, verified in this file)
+// @f3 0x008f89b0
 namespace f3m_008f89b0 {
 struct C8fData { int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;void* value;};
 struct C8fOwner {int unk00;int unk04;C8fData* data; bool FUN_008c1550(C8fOwner*);void* Value() {return this && data ? data->value : 0;} bool FUN_008f89b0(C8fOwner*);};
@@ -4978,7 +4977,7 @@ struct C8fOwner {int unk00;int unk04;C8fData* data; bool FUN_008c1550(C8fOwner*)
 bool C8fOwner::FUN_008f89b0(C8fOwner* other) { bool result=FUN_008c1550(other); if(result) { void* a=Value(); void* b=other->Value(); result &= a==b; } return result; }
 }   // namespace f3m_008f89b0
 
-// @f3 0x008f84d0 (community match, verified in this file)
+// @f3 0x008f84d0
 namespace f3m_008f84d0 {
 struct VectorB8f84d0 { float x,y,z,w; void add(float s, const VectorB8f84d0& v) { x+=v.x*s; y+=v.y*s; z+=v.z*s; w+=v.w*s; } };
 struct OwnerB8f84d0 {
@@ -5039,14 +5038,14 @@ float scale; VectorB8f84d0 value; void FUN_008f84d0(VectorB8f84d0* v); };
 void OwnerB8f84d0::FUN_008f84d0(VectorB8f84d0* v) { value.add(scale,*v); }
 }   // namespace f3m_008f84d0
 
-// @f3 0x008f3a70 (community match, verified in this file)
+// @f3 0x008f3a70
 namespace f3m_008f3a70 {
 // pdb: bhkBlendCollisionObject::SetStoredWorld | bhkBlendCollisionObject.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apObject, apWorld
 namespace Task8f3a {struct Body{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int value;};struct Interface{void**methods;};struct Node;struct Object{void**methods;};struct Node{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;Object** children;unsigned short unkA4;unsigned short count;};Interface* __cdecl FUN_00424fe0(Object*);typedef Body*(__thiscall* GetBody)(Interface*);typedef Node*(__thiscall* GetNode)(Object*);void __cdecl FUN_008f3a70(Object*obj,int value){if(obj){Interface* face=FUN_00424fe0(obj);if(face){Body* body=((GetBody)face->methods[15])(face);if(body)body->value=value;}Node* node=((GetNode)obj->methods[3])(obj);if(node)for(unsigned i=0;i<node->count;++i)FUN_008f3a70(node->children[i],value);}}}
 }   // namespace f3m_008f3a70
 
-// @f3 0x008f8720 (community match, verified in this file)
+// @f3 0x008f8720
 namespace f3m_008f8720 {
 namespace f3m_008f8720 {
 struct Sub_8720 {
@@ -5085,7 +5084,7 @@ Cls_8720& Cls_8720::FUN_008f8720(const Cls_8720& o)
 }
 }   // namespace f3m_008f8720
 
-// @f3 0x008fda10 (community match, verified in this file)
+// @f3 0x008fda10
 namespace f3m_008fda10 {
 struct Dst_8fda10 { char pad[0x30]; float x, y, z, w; };
 struct O_8fda10 {
@@ -5103,7 +5102,7 @@ Dst_8fda10* O_8fda10::FUN_008fda10(Dst_8fda10* d) {
 }
 }   // namespace f3m_008fda10
 
-// @f3 0x008fe950 (community match, verified in this file)
+// @f3 0x008fe950
 struct Value8fe {float x,y,z,w;Value8fe& operator=(const Value8fe& other){x=other.x;y=other.y;z=other.z;w=other.w;return *this;}};
 extern Value8fe DAT_00f7b120;
 struct Inner8fe {int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; Value8fe value;};
@@ -5112,7 +5111,7 @@ struct Owner8fe {int unk00;int unk04;Inner8fe* inner;Value8fe* FUN_008fe950(Valu
 // pdb params: arRot
 Value8fe* Owner8fe::FUN_008fe950(Value8fe* out){const Value8fe* value;if(this && inner)value=&inner->value;else value=&DAT_00f7b120;*out=*value;return out;}
 
-// @f3 0x008f6d30 (community match, verified in this file)
+// @f3 0x008f6d30
 namespace f3m_008f6d30 {
 namespace workerB8f6d30 {
 struct Block {Block* next;};
@@ -5128,7 +5127,7 @@ void* Heap::FUN_008f6d30(int size,unsigned int tag){if(size<=0x2000){int i;if(si
 }
 }   // namespace f3m_008f6d30
 
-// @f3 0x008ea150 (community match, verified in this file)
+// @f3 0x008ea150
 namespace f3m_008ea150 {
 namespace getter8e {
 struct Type {int unk00;Type* parent;};extern Type DAT_010f3350;extern float DAT_00f7a690;
@@ -5145,7 +5144,7 @@ float Owner::bhkCharacterController_GetRadius(){return Get();}
 }
 }   // namespace f3m_008ea150
 
-// @f3 0x008fd2f0 (community match, verified in this file)
+// @f3 0x008fd2f0
 namespace f3m_008fd2f0 {
 struct Receiver8fd; struct Table8fd { void* unk000; void* unk004; void* unk008; void* unk00c; void* unk010; void* unk014; void* unk018; void* unk01c; void* unk020; void* unk024; void* unk028; void* unk02c; void* unk030; void* unk034; void* unk038; void* unk03c; void* unk040; void* unk044; void* unk048; void* unk04c; void* unk050; void* unk054; void* unk058; void* unk05c; void* unk060; void* unk064; void* unk068; void* unk06c; void* unk070; void* unk074; void* unk078; void* unk07c; void* unk080; void* unk084; void* unk088; void* unk08c; void* unk090; void* unk094; void* unk098; void* unk09c; void* unk0a0; void* unk0a4; void* unk0a8; void* unk0ac; void* unk0b0; void* unk0b4; void* unk0b8; void* unk0bc; void* unk0c0; void* unk0c4; Receiver8fd* (__thiscall* get)(Receiver8fd*); void* unk0cc; void* unk0d0; void* unk0d4; void* unk0d8; void* unk0dc; bool (__thiscall* check)(Receiver8fd*,int,unsigned int); }; struct Receiver8fd { Table8fd* table; };
 struct Count8fd; struct CountTable8fd { void* unk00; unsigned int (__thiscall* count)(Count8fd*); }; struct Count8fd { CountTable8fd* table; unsigned int Count(){return table->count(this);} };
@@ -5155,7 +5154,7 @@ struct Owner8fd { int unk00; int unk04; Data8fd* data; int unk0c; unsigned int f
 bool Owner8fd::FUN_008fd2f0(int a,unsigned int mask){bool result=false;unsigned int count=Count();for(unsigned int i=0;i<count;++i){if(result)break;Receiver8fd* object=Get(i);Receiver8fd* next=object->table->get(object);if(next)result=next->table->check(next,a,mask);}if(!result) result=(flags & mask)!=0; return result;}
 }   // namespace f3m_008fd2f0
 
-// @f3 0x008fe4f0 (community match, verified in this file)
+// @f3 0x008fe4f0
 extern float DAT_00e35180[];
 namespace f3m_008fe4f0 {
 struct Z1350 {unsigned char index;void FUN_0090aba0(float*);};
@@ -5327,7 +5326,7 @@ __forceinline float Obj1350::Value(){
 float Obj1350::FUN_008fe4f0(){float value=Value();return value;}
 }   // namespace f3m_008fe4f0
 
-// @f3 0x008fc060 (community match, verified in this file)
+// @f3 0x008fc060
 namespace f3m_008fc060 {
 namespace bind060 {struct Ref;struct Tracker {
 int unk00;
@@ -5368,7 +5367,7 @@ int unk80;
 int count;};struct Link {int unk00;int unk04;Tracker* tracker;};struct Manager;struct Table {void* unk00;void* unk04;void* unk08;void* unk0c;void (__thiscall *remove)(Manager*,Ref*);};struct Manager {Table* table;};struct Ref {int unk00;int unk04;Manager* manager;int unk0c;int unk10;Link* link;};struct Owner {int unk00;int unk04;Ref* current;Ref* Get(){return this?current:0;}void FUN_008f7c30(Ref*);void FUN_008fc060(Ref*);};void Owner::FUN_008fc060(Ref* incoming){Ref* old=Get();if(incoming!=old){if(old){Manager* manager=old->manager;if(manager){Tracker* tracker=old->link->tracker;if(tracker)++tracker->count;manager->table->remove(manager,old);if(tracker)--tracker->count;}}FUN_008f7c30(incoming);}}}
 }   // namespace f3m_008fc060
 
-// @f3 0x008fbb40 (community match, verified in this file)
+// @f3 0x008fbb40
 namespace f3m_008fbb40 {
 struct OwnerBB {
     virtual void v00();
@@ -5438,7 +5437,7 @@ bool OwnerBB::FUN_008fbb40(OwnerBB* other) {
 }
 }   // namespace f3m_008fbb40
 
-// @f3 0x008f6ee0 (community match, verified in this file)
+// @f3 0x008f6ee0
 namespace f3m_008f6ee0 {
 namespace previous_frame_release {
 struct Frame {unsigned int unk00,unk04;char* begin;char* end;};
@@ -5448,7 +5447,7 @@ void Owner::FUN_008f6ee0(unsigned int unused){char* begin=current.begin;Frame* p
 }
 }   // namespace f3m_008f6ee0
 
-// @f3 0x008fe480 (community match, verified in this file)
+// @f3 0x008fe480
 namespace f3m_008fe480 {
 struct Owner {
  char pad[0x70];
@@ -5462,7 +5461,7 @@ void Owner::FUN_008fe480(const float* src) {
 }
 }   // namespace f3m_008fe480
 
-// @f3 0x008f24c0 (community match, verified in this file)
+// @f3 0x008f24c0
 extern unsigned long DAT_010f3170;
 extern void* DAT_010f3400;
 namespace f3m_008f24c0 {
@@ -5523,7 +5522,7 @@ void FUN_008f24c0()
 }
 }   // namespace f3m_008f24c0
 
-// @f3 0x008e9730 (community match, verified in this file)
+// @f3 0x008e9730
 extern unsigned int DAT_00de6e68;
 namespace f3m_008e9730 {
 namespace f3m_008e9730 {
@@ -5571,7 +5570,7 @@ Cls9730* Cls9730::FUN_008e9730(unsigned int flags)
 }
 }   // namespace f3m_008e9730
 
-// @f3 0x008f7070 (community match, verified in this file)
+// @f3 0x008f7070
 namespace f3m_008f7070 {
 namespace Append407{struct Node{unsigned int unk00,unk04,unk08;Node*next;};struct Header{float a,b,c,d,e;unsigned int first,second,third;};struct Payload{
 unsigned int unk00;
@@ -5590,7 +5589,7 @@ unsigned int unk2c;
 };struct Record{Header header;Payload payload;Node*last;unsigned int unk54,unk58,unk5c;void Set(const Header&h){header.a=h.a;header.b=h.b;header.c=h.c;header.d=h.d;header.e=h.e;header.first=h.first;header.second=h.second;header.third=h.third;}};struct Array{Record*data;unsigned int count,capacityFlags;Record*Append();};void __cdecl FUN_00901f10(Array*,unsigned int);__forceinline Record*Array::Append(){if(count==(capacityFlags&0x3fffffff))FUN_00901f10(this,96);return &data[count++];}void __cdecl FUN_009712f0(Payload*,int,Node*);struct Owner{unsigned int unk00,unk04,unk08,unk0c;Array array;void hkpAllRayHitCollector_addRayHit(Node*,const Header*);};void Owner::hkpAllRayHitCollector_addRayHit(Node*node,const Header*header){Record*record=array.Append();record->Set(*header);FUN_009712f0(&record->payload,8,node);Node*last=node;while(last->next)last=last->next;record->last=last;}}
 }   // namespace f3m_008f7070
 
-// @f3 0x008f86a0 (community match, verified in this file)
+// @f3 0x008f86a0
 namespace f3m_008f86a0 {
 // pdb: hkMotionState::operator= | hkpMotion.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: __that
@@ -5618,7 +5617,7 @@ values[19]=source.values[19];
 }
 }   // namespace f3m_008f86a0
 
-// @f3 0x008e8a00 (community match, verified in this file)
+// @f3 0x008e8a00
 namespace f3m_008e8a00 {
 struct Vector337 {
     float unk00;
@@ -5654,7 +5653,7 @@ void __thiscall Vector337::FUN_008e8a00(Vector337* source) {
 }
 }   // namespace f3m_008e8a00
 
-// @f3 0x008fd970 (community match, verified in this file)
+// @f3 0x008fd970
 namespace f3m_008fd970 {
 struct FUN_008fd970_Obj {
     float unk00;
@@ -5704,7 +5703,7 @@ void FUN_008fd970_Obj::FUN_008fd970(float* dest) {
 }
 }   // namespace f3m_008fd970
 
-// @f3 0x008e4660 (community match, verified in this file)
+// @f3 0x008e4660
 namespace f3m_008e4660 {
 struct NativeArray12 {
     void* data; int count; unsigned int capacity;
@@ -5724,7 +5723,7 @@ ArrayOwner::ArrayOwner() {
 }
 }   // namespace f3m_008e4660
 
-// @f3 0x008e9460 (community match, verified in this file)
+// @f3 0x008e9460
 namespace f3m_008e9460 {
 struct Float4 {
     float x,y,z,w;
@@ -5737,7 +5736,7 @@ struct MatrixRecord {
 MatrixRecord::MatrixRecord(const MatrixRecord& source):first(source.first),second(source.second),third(source.third),metadata(source.metadata) {}
 }   // namespace f3m_008e9460
 
-// @f3 0x008f7cb0 (community match, verified in this file)
+// @f3 0x008f7cb0
 namespace f3m_008f7cb0 {
 namespace Task1579 {
 struct RefObj {virtual ~RefObj();short size,refs;void Release(){if(size){if(--refs==0)delete this;}}};
@@ -5749,7 +5748,7 @@ FUN_008f7cb0::~FUN_008f7cb0(){if(p)p->Release();}
 
 }   // namespace f3m_008f7cb0
 
-// @f3 0x008e47d0 (community match, verified in this file)
+// @f3 0x008e47d0
 namespace f3m_008e47d0 {
 namespace f3m_008e47d0 {
 using namespace f3m_008f9eb0::f3m_008f9eb0;
@@ -5767,7 +5766,7 @@ FUN_008e47d0::~FUN_008e47d0() {}
 }
 }   // namespace f3m_008e47d0
 
-// @f3 0x008fea20 (community match, verified in this file)
+// @f3 0x008fea20
 struct Vec4_8fea20 { float x, y, z, w; };
 extern Vec4_8fea20 DAT_01092a50;
 struct C_8fea20 { int unk00; int unk04; void* unk08; Vec4_8fea20* FUN_008fea20(Vec4_8fea20* out); };
@@ -5780,7 +5779,7 @@ Vec4_8fea20* C_8fea20::FUN_008fea20(Vec4_8fea20* out)
     return out;
 }
 
-// @f3 0x008fb1d0 (community match, verified in this file)
+// @f3 0x008fb1d0
 namespace f3m_008fb1d0 {
 struct AttachInfo1783 {void* data;};
 struct Info8fb { int m_00, m_04, m_08, m_0c; int m_10; };
@@ -5821,7 +5820,7 @@ void __stdcall FUN_008fb1d0(void* a, AttachInfo1783 b, Node8fb* root, bool d) {
 }
 }   // namespace f3m_008fb1d0
 
-// @f3 0x008fc4a0 (community match, verified in this file)
+// @f3 0x008fc4a0
 extern unsigned long DAT_010f3170;
 namespace f3m_008fc4a0 {
 namespace w8fc4a0 {
@@ -5901,7 +5900,7 @@ void Owner::FUN_008fc4a0(void* source)
 }
 }   // namespace f3m_008fc4a0
 
-// @f3 0x008ea810 (community match, verified in this file)
+// @f3 0x008ea810
 namespace f3m_008ea810 {
 namespace w8ea810 {
 struct Info { int unk00, unk04, unk08, unk0C; unsigned int info10; };
@@ -5995,7 +5994,7 @@ void Controller::FUN_008ea810(Contact* c)
 }
 }   // namespace f3m_008ea810
 
-// @f3 0x008f7a20 (community match, verified in this file)
+// @f3 0x008f7a20
 extern const char* DAT_010f317c;
 extern const char* DAT_00f79fb0[];
 namespace f3m_008f7a20 {
@@ -6045,7 +6044,7 @@ void FUN_008f7a20_cls::FUN_008f7a20(StrArr* out)
 }
 }   // namespace f3m_008f7a20
 
-// @f3 0x008fdff0 (community match, verified in this file)
+// @f3 0x008fdff0
 struct __declspec(align(16)) Block37 { float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23,m30,m31,m32,m33; void FUN_008fda60(const Block37*); };
 struct Out37 { int unk00,value04,unk08,unk0c; Block37 block; };
 struct Inner37 { int unk00,unk04,unk08,unk0c,unk10,value14,unk18,unk1c,unk20,unk24,unk28,unk2c; Block37 block; };
@@ -6067,7 +6066,7 @@ void Owner37::FUN_008fdff0(Out37* output) {
     output->block.FUN_008fda60(&local);
 }
 
-// @f3 0x008e9280 (community match, verified in this file)
+// @f3 0x008e9280
 extern "C" void _ReadWriteBarrier();
 
 namespace f3m_008e9280 {
@@ -6365,7 +6364,7 @@ void Owner::FUN_008e9280(const Vector3& input, float time)
 
 }
 
-// @f3 0x008f2010 (community match, verified in this file)
+// @f3 0x008f2010
 namespace f3m_008f2010 {
 
 struct __declspec(align(16)) QVec4 {
@@ -6603,7 +6602,7 @@ void FUN_008f2010(QObj* obj, float scale)
 
 }
 
-// @f3 0x008ea1f0 (community match, verified in this file)
+// @f3 0x008ea1f0
 struct f3Vec3 { float x, y, z; };
 struct f3Mat3;
 
@@ -6913,7 +6912,7 @@ void f3Owner::FUN_008ea1f0(f3Vec4* out)
     out->w = pos->w - local.w;
 }
 
-// @f3 0x008f15c0 (community match, verified in this file)
+// @f3 0x008f15c0
 extern float DAT_010f2ed4;
 extern float DAT_010f2ed8;
 extern float DAT_00f79c90;
@@ -7098,7 +7097,7 @@ void C74570_This::FUN_008f15c0(float dt)
 }
 }   // namespace f3m_008f15c0
 
-// @f3 0x008e9fc0 (community match, verified in this file)
+// @f3 0x008e9fc0
 namespace f3m_008e9fc0 {
 
 struct Vec {
@@ -7145,7 +7144,7 @@ void __thiscall ThisClass::FUN_008e9fc0(int index, float f) {
 }
 }   // namespace f3m_008e9fc0
 
-// @f3 0x008ef910 (community match, verified in this file)
+// @f3 0x008ef910
 extern float DAT_0104da48;
 extern const float DAT_0104da4c;
 namespace f3m_008ef910 {
@@ -7399,7 +7398,7 @@ void bhkCharacterController_StandIn::FUN_008ef910(float a_fTime)
 }
 }   // namespace f3m_008ef910
 
-// @f3 0x008f1290 (community match, verified in this file)
+// @f3 0x008f1290
 extern unsigned long DAT_010f3170;
 extern float DAT_00f79adc;
 namespace f3m_008f1290 {
@@ -7759,7 +7758,7 @@ Controller::Controller(const Info* info):Context(info->state,info->manager),List
 }
 }   // namespace f3m_008f1290
 
-// @f3 0x008e9380 (community match, verified in this file)
+// @f3 0x008e9380
 namespace f3m_008e9380 {
 struct __declspec(align(16)) Q4 { float x, y, z, w; };
 extern float DAT_01092a50;
@@ -7830,7 +7829,7 @@ void FUN_008e9380_cls::FUN_008e9380()
 }
 }   // namespace f3m_008e9380
 
-// @f3 0x008f92e0 (community match, verified in this file)
+// @f3 0x008f92e0
 extern void* DAT_010f31c8;
 extern const char DAT_00e34358[], DAT_00e3434c[], DAT_00e3433c[], DAT_00e34330[];
 namespace f3m_008f92e0 {
@@ -7884,7 +7883,7 @@ void Owner::FUN_008f92e0(Output* output)
 
 }   // namespace f3m_008f92e0
 
-// @f3 0x008ea4f0 (community match, verified in this file)
+// @f3 0x008ea4f0
 namespace f3m_008ea4f0 {
 // bhkPickData ray query (FNV S00c6e680 twin): the ray input, its output, the filter info and the closest-hit collector.
 struct Vec4
@@ -8125,7 +8124,7 @@ char PickOwner::FUN_008ea4f0(int index, Vec4* position)
 }
 }   // namespace f3m_008ea4f0
 
-// @f3 0x008ea020 (community match, verified in this file)
+// @f3 0x008ea020
 namespace f3m_008ea020 {
 
 struct Type {
@@ -8240,7 +8239,7 @@ void StandinClass::FUN_008ea020(float fRadius)
 }
 }   // namespace f3m_008ea020
 
-// @f3 0x008ea300 (community match, verified in this file)
+// @f3 0x008ea300
 #include <math.h>
 namespace f3m_008ea300 {
 struct __declspec(align(16)) Vec { float x,y,z,w; void init(); };
@@ -8546,7 +8545,7 @@ void Owner::FUN_008ea300(Vec* v) {
 
 }   // namespace f3m_008ea300
 
-// @f3 0x008f96c0 (community match, verified in this file)
+// @f3 0x008f96c0
 extern long (__stdcall *const DAT_00d9b06c)(volatile long*,long,long);
 namespace codex_8f96c0 {
 struct __declspec(align(16)) Vec4 { float x,y,z,w; };
@@ -8586,7 +8585,7 @@ void Owner::FUN_008f96c0() {
 }
 }
 
-// @f3 0x008fa550 (community match, verified in this file)
+// @f3 0x008fa550
 namespace f3m_008fa550 {
 
 struct __declspec(align(16)) QMat4_8fa
@@ -8756,7 +8755,7 @@ void __cdecl FUN_008fa550(QObj_8fa* a0, QObj_8fa* a1)
 
 }   // namespace f3m_008fa550
 
-// @f3 0x008f9580 (community match, verified in this file)
+// @f3 0x008f9580
 namespace f3m_008f9580 {
 namespace Bounds658 {
 struct Vector { float x, y, z, w; };
@@ -8820,7 +8819,7 @@ void Owner::FUN_008f9580() {
 
 }   // namespace f3m_008f9580
 
-// @f3 0x008fece0 (community match, verified in this file)
+// @f3 0x008fece0
 namespace f3m_008fece0 {
 
 struct __declspec(align(16)) Vec4_8fece0
@@ -8949,7 +8948,7 @@ This_8fece0& This_8fece0::FUN_008fece0(Src_8fece0* src)
 }
 }   // namespace f3m_008fece0
 
-// @f3 0x008fe150 (community match, verified in this file)
+// @f3 0x008fe150
 #include <new>
 namespace Scene659 {
 extern const double DAT_00db88e8;
@@ -9023,7 +9022,7 @@ void Owner::bhkTransformShape_BuildDisplayGeometry(Receiver* receiver) {
 }
 }
 
-// @f3 0x008ea9c0 (community match, verified in this file)
+// @f3 0x008ea9c0
 #include <math.h>
 namespace f3m_008ea9c0 {
 extern "C" void _ReadBarrier();
@@ -9440,7 +9439,7 @@ bool Owner::FUN_008ea9c0(Query* q){
 }
 }   // namespace f3m_008ea9c0
 
-// @f3 0x008fea60 (community match, verified in this file)
+// @f3 0x008fea60
 namespace n8fea60 {
 struct V4 {
     float x;
@@ -9558,7 +9557,7 @@ n8fea60::V4 __thiscall C8fea60::FUN_008fea60()
     return result;
 }
 
-// @f3 0x008ea6d0 (community match, verified in this file)
+// @f3 0x008ea6d0
 namespace f3m_008ea6d0 {
 
 namespace Transform647 {
@@ -9889,7 +9888,7 @@ void Owner::FUN_008ea6d0() {
 }
 }   // namespace f3m_008ea6d0
 
-// @f3 0x008f7c70 (community match, verified in this file)
+// @f3 0x008f7c70
 namespace f3m_008f7c70 {
 class RefCountedObj {
 public:
@@ -9923,7 +9922,7 @@ void C8f7c70::FUN_008f7c70(bool param)
 }
 }   // namespace f3m_008f7c70
 
-// @f3 0x008ed480 (community match, verified in this file)
+// @f3 0x008ed480
 namespace task2126 {
 
 struct __declspec(align(16)) V4 { float x, y, z, w; };
@@ -10631,7 +10630,7 @@ void Mover8::bhkCharacterController_ChangeSize(float step)
 
 }
 
-// @f3 0x008e46c0 (community match, verified in this file)
+// @f3 0x008e46c0
 namespace f3m_008e46c0 {
 struct Obj54_8e46c0 {
     int unk00;
@@ -10647,7 +10646,7 @@ Obj54_8e46c0::~Obj54_8e46c0() {
 }
 }   // namespace f3m_008e46c0
 
-// @f3 0x008f1880 (community match, verified in this file)
+// @f3 0x008f1880
 extern int DAT_010f3350, DAT_010f2ee0, DAT_010f33b4;
 namespace f3m_008f1880 {
 struct Obj;
@@ -10761,7 +10760,7 @@ bool FUN_008f1880(Item* ref, void* a, Result* b, bool flag)
 }
 }   // namespace f3m_008f1880
 
-// @f3 0x008e8f40 (community match, verified in this file)
+// @f3 0x008e8f40
 namespace f3m_008e8f40 {
 // Reports whether the attached component is in one of three live states.
 
@@ -10785,7 +10784,7 @@ bool __fastcall FUN_008e8f40(F3Owner_8e8f40* pThis, int iUnused)
 }
 }   // namespace f3m_008e8f40
 
-// @f3 0x008e9600 (community match, verified in this file)
+// @f3 0x008e9600
 namespace f3m_008e9600 {
 struct RefCounted008e9600 {
     virtual void Slot00();
@@ -10821,7 +10820,7 @@ Ptr008e9600& Ptr008e9600::FUN_008e9600(RefCounted008e9600* const& rhs) {
 }
 }   // namespace f3m_008e9600
 
-// @f3 0x008fbff0 (community match, verified in this file)
+// @f3 0x008fbff0
 namespace f3m_008fbff0 {
 struct Other8fbff0 {
     void FUN_009316e0();
@@ -10853,7 +10852,7 @@ void Class8fbff0::FUN_008fbff0(Other8fbff0* arg)
 }
 }   // namespace f3m_008fbff0
 
-// @f3 0x008f6a10 (community match, verified in this file)
+// @f3 0x008f6a10
 namespace f3m_008f6a10 {
 namespace Buffer8f6a10 {
 struct Buffer {
@@ -10872,7 +10871,7 @@ void Buffer::FUN_008f6a10(unsigned pointer,unsigned length) {
 
 }   // namespace f3m_008f6a10
 
-// @f3 0x008e8920 (community match, verified in this file)
+// @f3 0x008e8920
 #include <math.h>
 namespace f3m_008e8920 {
 namespace Maximum8e8920 {
@@ -11126,7 +11125,7 @@ if(absValue(input)>absValue(value)){value=input;associated=other;}
 }
 }   // namespace f3m_008e8920
 
-// @f3 0x008f2480 (community match, verified in this file)
+// @f3 0x008f2480
 namespace f3m_008f2480 {
 namespace Query8f2480 {
 struct __declspec(align(16)) Query {
@@ -11146,7 +11145,7 @@ int __cdecl FUN_008f2480(void* first,void* second,void* third) {
 }
 }   // namespace f3m_008f2480
 
-// @f3 0x008ed050 (community match, verified in this file)
+// @f3 0x008ed050
 namespace f3m_008ed050 {
 namespace Delta8ed050 {
 struct __declspec(align(16)) Vec4 {float x,y,z,w;};extern double DAT_00db88e8;
@@ -11407,7 +11406,7 @@ return result;
 }
 }   // namespace f3m_008ed050
 
-// @f3 0x008ed680 (community match, verified in this file)
+// @f3 0x008ed680
 namespace f3m_008ed680 {
 namespace Apply8ed680 {
 struct Vec3 {unsigned x,y,z;};extern Vec3 DAT_0108ec68;
@@ -11618,7 +11617,7 @@ void Object::FUN_008ed680(Input* input,bool useVector){bool special=state.FUN_00
 }
 }   // namespace f3m_008ed680
 
-// @f3 0x008ed0a0 (community match, verified in this file)
+// @f3 0x008ed0a0
 namespace f3m_008ed0a0 {
 extern int DAT_01092a50;
 
@@ -11692,7 +11691,7 @@ void Obj8ed0a0::FUN_008ed0a0(int a) {
 }
 }
 
-// @f3 0x008f9990 (community match, verified in this file)
+// @f3 0x008f9990
 namespace f3m_008f9990 {
 namespace Update8f9990 {
 struct Shape;struct Link {int unk00,unk04;Shape* shape;};struct Result {int unk00,unk04;Link* link;};
@@ -11705,7 +11704,7 @@ void Object::FUN_008f9990(int mode,void* value){bool valid;State* state=get(&val
 }
 }   // namespace f3m_008f9990
 
-// @f3 0x008f94a0 (community match, verified in this file)
+// @f3 0x008f94a0
 namespace f3m_008f94a0 {
 namespace Make8f94a0 {
 void* FUN_0089eb90(unsigned);extern char DAT_00dfcd64;
@@ -11718,47 +11717,28 @@ Product* Object::FUN_008f94a0(int value){Product* p=new Product;FUN_008da090(p,v
 }
 }   // namespace f3m_008f94a0
 
-// @f3 0x008e9ed0 (community match, verified in this file)
+// @f3 0x008e9ed0
 namespace f3m_008e9ed0 {
-// Model of FUN_008E9ED0 (35 bytes) - claim clm_ccfa84e203194911939e ✓✓ The pack declares this callees signature twice, which pins everything I need: line 2598 'struct Lookup { Result* FUN_00477900(Result* out, int* key); }'
-// with a sibling body at line 2609 'return lookup08->FUN_00477900(&holder, key)->object;' ✓✗→✓✓ (line 1375/1389 show the same routine in another stand-in ✓ ) so the first parameter is an OUTPUT address and the second a key ✗
-//   mov ecx,[esp+arg_4] ; sub esp,8 ; xor eax,eax ; test ecx,ecx ; jz short +27h   
-//     - ECX receives the SECOND stack parameter and is only ever used as a call receiver ✓✗→✓✓ so this is a free cdecl function (plain 'retn', caller-cleaned; the 'add esp,8' below releases only its own frame ✗✗→? ) whose
-//     second argument is an object pointer. The null test short-circuits everything: EAX was pre-cleared to zero and that becomes the return value ✓✗→✓✓ a null receiver yields zero without touching memory ✗✗→? 
-//   mov eax,[esp+8+arg_0] ; push eax ; lea edx,[esp+0Ch+var_8] ; push edx ; call sub_477900   
-//     - two arguments with the KEY first in source order (pushed last ✓ ) and the address of a stack local second ✗✗→✓✓ exactly matching the preludes declared '(Result* out, int* key)' shape ✓ and ECX still holds the
-//     receiver from the prologue ✓✗→? so the callee is a member routine on that object, not a free function ✓ 
-//   mov eax,[esp+8+var_8]   
-//     - after the call, the LOCAL IS READ BACK and becomes the return value ✓✗→✓✓ an out parameter written through the pointer ✗✗→? note this read happens ONLY on the non-null path (the jump target skips it ✓ ) 
-//   add esp,8 ; retn   
-//     - frame released; nothing cleaned by the callee so the two parameters belong to a cdecl caller ✗✗→✓✓ and the eight-byte local area explains 'sub esp,8' ✗✗→? 
 
-struct ResultHolders { unsigned long object00; unsigned long field04; };   // v2: TWO dwords - their build reserves EIGHT bytes of local area (a sub-esp-eight in the prologue and a read-back at [esp] after one push)    // while my single-dword version let this compiler fold the reservation away entirely, losing that prologue line and shifting every ESP displacement - ten of twelve differing lines ✓
-                                                     //     The second dword is never read here; the SIZE of the out object is what their frame arithmetic proves ✗✗→✓✓ a field name inferred from geometry, marked as such ✓ 
-struct LookupFree { struct ResultHolders* FUN_00477900(struct ResultHolders* out, int* key); };   // signature copied from prelude line 2598 'struct Lookup { Result* FUN_00477900(Result* out, int* key); }' ✓✗→✓✓ declared
-                                                     //     WITHOUT a body so the call stays out of line ✗✗→✓✓ (an inline definition would expand into my function instead of emitting their call - measured trap on another
-                                                     //     entry this session ✓ ) 
+struct ResultHolders { unsigned long object00; unsigned long field04; };
+struct LookupFree { struct ResultHolders* FUN_00477900(struct ResultHolders* out, int* key); };
 
 // pdb: bhkCharacterController::FindBSReference | bhkCharacterController.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiKey, apPhantom
-int FUN_008e9ed0(int* key, struct LookupFree* lookup) {   // cdecl with TWO parameters; the second arrives at [esp+arg_4] and is moved into ECX as a call receiver ✓✗→✓✓ nothing is cleaned by the callee ('retn' ✗✗→? ) 
-    int value = 0;                                     // ORIG: 'xor eax,eax' in the prologue - the zero this function returns when there is no receiver ✓✗→✓✓ and it must be established BEFORE the branch because their
-                                                     //     build jumps straight to the epilogue with EAX already set ✗✗→? 
-    if (lookup != 0) {                                 // ORIG: 'test ecx,ecx ; je +27h' skipping both the call AND the read-back ✓✗→✓✓ one shared epilogue for both paths ✗✗→? 
-        struct ResultHolders out;                      // ORIG: a stack local whose address is taken ('lea edx,[esp+0Ch+var_8]') and which is read back afterwards ✓✗→✓✓ the eight-byte frame reservation fits it plus
-                                                     //     eight bytes here, matching their reservation ✓✗→✓✓ left uninitialised because their build never writes it before the call - an initialiser would add a store they do not emit ✓ 
-        lookup->FUN_00477900(&out, key);               // ORIG: 'push eax(key) ; push edx(&out) ; call' with ECX = the receiver ✓✗→✓✓ parameter order (out, key) exactly as prelude line 2598 declares and as the sibling body
-                                                     //     at line 2609 spells it ✗✗→? 
-        value = (int)out.object00;                     // ORIG: 'mov eax,[esp+8+var_8]' - reading the out parameter back into the return register ✓✗→✓✓ only on this path ✗✗→? 
+int FUN_008e9ed0(int* key, struct LookupFree* lookup) {
+    int value = 0;
+    if (lookup != 0) {
+        struct ResultHolders out;
+        lookup->FUN_00477900(&out, key);
+        value = (int)out.object00;
     }                                                 
 
-    return value;                                      // ORIG: 'add esp,8 ; retn' with EAX holding either that read-back or the prologue zero ✓✗→✓✓ (their two paths share one epilogue, so writing a single return at the
-                                                     //     end is faithful here rather than an early-return shortcut ✗✗→? ) 
-}                                                      // closes the function - no namespace wrapper, which previously changed a mangled name and broke symbol lookup ✓ 
+    return value;
+}
 
 }   // namespace f3m_008e9ed0
 
-// @f3 0x008f21f0 (community match, verified in this file)
+// @f3 0x008f21f0
 namespace f3m_008f21f0 {
 namespace Walk276 {
 struct Object;struct Children {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c;Object** data;unsigned short capacity,count;};
@@ -11771,7 +11751,7 @@ void FUN_008f21f0(Object* object,Output* out){if(object){Extra* e=FUN_00424fe0(o
 }
 }   // namespace f3m_008f21f0
 
-// @f3 0x008feaa0 (community match, verified in this file)
+// @f3 0x008feaa0
 namespace f3m_008feaa0 {
 namespace Transform8feaa0 {
 struct Matrix {float a,b,c,d,e,f,g,h,i,j,k,l;Matrix():a(0),b(0),c(0),d(0),e(0),f(0),g(0),h(0),i(0),j(0),k(0),l(0){a=f=k=1;}};
@@ -11788,7 +11768,7 @@ Transform Object::FUN_008feaa0(){Transform result(this);return result;}
 
 }   // namespace f3m_008feaa0
 
-// @f3 0x008e8c80 (community match, verified in this file)
+// @f3 0x008e8c80
 namespace f3m_008e8c80 {
 namespace f3m_008e8c80 {
 
@@ -11854,7 +11834,7 @@ void Owner_8e8c80::FUN_008e8c80(int arg)
 }
 }   // namespace f3m_008e8c80
 
-// @f3 0x008e9780 (community match, verified in this file)
+// @f3 0x008e9780
 namespace f3m_008e9780 {
 
 
@@ -11907,7 +11887,7 @@ void* __stdcall FUN_008e9780(struct Manager8E9* manager) {
 
 }   // namespace f3m_008e9780
 
-// @f3 0x008f7b50 (community match, verified in this file)
+// @f3 0x008f7b50
 namespace ns_008f7b50 {
 
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -11958,7 +11938,7 @@ void Owner::FUN_008f7b50(Target* target)
 
 }
 
-// @f3 0x008e94c0 (community match, verified in this file)
+// @f3 0x008e94c0
 #include <math.h>
 
 namespace ns_008e94c0 {
@@ -12044,7 +12024,7 @@ void Owner::FUN_008e94c0(const Vec3* pos, const Target* target)
 
 }
 
-// @f3 0x008e2af0 (community match, verified in this file)
+// @f3 0x008e2af0
 namespace f3m_008e2af0 {
 struct Flagged_8e2af0
 {
@@ -12244,7 +12224,7 @@ void Owner_8e2af0::FUN_008e2af0(bool a, bool b, bool c)
 }
 }   // namespace f3m_008e2af0
 
-// @f3 0x008f2280 (community match, verified in this file)
+// @f3 0x008f2280
 namespace f3m_008f2280 {
 namespace ns_008f2280 {
 
@@ -12382,7 +12362,7 @@ restart:
 }
 }   // namespace f3m_008f2280
 
-// @f3 0x008ecfc0 (community match, verified in this file)
+// @f3 0x008ecfc0
 namespace f3m_008ecfc0 {
 namespace Small539 {
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -12395,7 +12375,7 @@ void Owner::FUN_008ecfc0(){while(head.next||head.item){Item* item=head.item;if(i
 }
 }   // namespace f3m_008ecfc0
 
-// @f3 0x008febc0 (community match, verified in this file)
+// @f3 0x008febc0
 namespace ns_8febc0 {
 __declspec(align(16)) struct hkVector4
 {
@@ -12473,7 +12453,7 @@ void Owner::FUN_008febc0(hkAabb& out)
 }
 }
 
-// @f3 0x008e34c0 (community match, verified in this file)
+// @f3 0x008e34c0
 extern void* DAT_010f31e4;                           
 extern void* DAT_010f3220;                           
 extern void* DAT_0108f200;                           
@@ -12544,7 +12524,7 @@ void FUN_008e34c0(void* first, void* second, void* third) {
 
 }   // namespace f3m_008e34c0
 
-// @f3 0x008e98a0 (community match, verified in this file)
+// @f3 0x008e98a0
 namespace f3m_008e98a0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace f3m_008e98a0 {
@@ -12572,7 +12552,7 @@ Object* Owner::FUN_008e98a0(){
 }
 }   // namespace f3m_008e98a0
 
-// @f3 0x008ed3e0 (community match, verified in this file)
+// @f3 0x008ed3e0
 extern double DAT_00db7de8;
 namespace f3m_008ed3e0 {
 namespace f3m_008ed3e0 {
@@ -12596,7 +12576,7 @@ void Mover::bhkCharacterController_SetSize(float input){
 
 }   // namespace f3m_008ed3e0
 
-// @f3 0x008f2150 (community match, verified in this file)
+// @f3 0x008f2150
 namespace f3m_008f2150 {
 namespace f3m_008f2150 {
 using namespace f3m_008f1880;
@@ -12619,7 +12599,7 @@ void FUN_008f2150(Item* item,unsigned value){
 }
 }   // namespace f3m_008f2150
 
-// @f3 0x008f7730 (community match, verified in this file)
+// @f3 0x008f7730
 namespace f3m_008f7730 {
 
 struct Heap8f77 { void* FUN_0086b930(unsigned int bytes); };
@@ -12730,7 +12710,7 @@ void* __cdecl operator new[](unsigned int size)
     return f3m_008f7730::DAT_01090a78.FUN_0086b930(size);
 }
 
-// @f3 0x008f1b30 (community match, verified in this file)
+// @f3 0x008f1b30
 namespace f3m_008f1b30 {
 namespace f3ns_008f1b30 {
 struct Sub { int unk00; };
@@ -12775,7 +12755,7 @@ unsigned FUN_008f1b30(Holder* input) {
 }
 }   // namespace f3m_008f1b30
 
-// @f3 0x008e9800 (community match, verified in this file)
+// @f3 0x008e9800
 namespace f3m_008e9800 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace Reset355 {
@@ -12788,7 +12768,7 @@ FUN_008e9800::FUN_008e9800(){ptr=0;a=Vec(0.0f,0.0f,0.0f);b=Vec(0.0f,0.0f,0.0f);c
 }
 }   // namespace f3m_008e9800
 
-// @f3 0x008ec480 (community match, verified in this file)
+// @f3 0x008ec480
 extern float DAT_010f2e8c;
 namespace f3m_008ec480 {
 namespace f3m_008ec480 {
@@ -12822,7 +12802,7 @@ bool __cdecl FUN_008ec480(Object* object)
 }
 }   // namespace f3m_008ec480
 
-// @f3 0x008fe330 (community match, verified in this file)
+// @f3 0x008fe330
 extern const char* DAT_010f3214;
 extern double DAT_00db88e8;
 namespace f3m_008fe330 {
@@ -12925,7 +12905,7 @@ void Owner::FUN_008fe330(StrArr* out)
 
 }
 
-// @f3 0x008fbce0 (community match, verified in this file)
+// @f3 0x008fbce0
 namespace ns_008fbce0 {
 
 struct ErrorReporter8fbce0 {
@@ -12999,7 +12979,7 @@ void Constraint8fbce0::FUN_008fbce0(Stream8fbce0* stream)
 
 } // namespace ns_008fbce0
 
-// @f3 0x008fc1b0 (community match, verified in this file)
+// @f3 0x008fc1b0
 #include <intrin.h>
 namespace f3m_008fc1b0 {
 
@@ -13065,7 +13045,7 @@ bool Object::FUN_008fc1b0()
 } // namespace ns_008fc1b0
 }   // namespace f3m_008fc1b0
 
-// @f3 0x008e8970 (community match, verified in this file)
+// @f3 0x008e8970
 namespace f3m_008e8970 {
 namespace S008e8970_ns {
 
@@ -13127,7 +13107,7 @@ float Owner::FUN_008e8970(float value, float delta)
 }
 }   // namespace f3m_008e8970
 
-// @f3 0x008ff4c0 (community match, verified in this file)
+// @f3 0x008ff4c0
 namespace f3m_008ff4c0 {
 namespace S008ff4c0_ns {
 struct Flags
@@ -13245,7 +13225,7 @@ bool Phantom::FUN_008ff4c0(int layer)
 }
 }   // namespace f3m_008ff4c0
 
-// @f3 0x008ee870 (community match, verified in this file)
+// @f3 0x008ee870
 extern const float DAT_00dcf18c;
 namespace f3m_008ee870 {
 namespace ns_8ee870 {
@@ -13898,7 +13878,7 @@ void Owner::bhkCharacterController_SetWorld(Anim* anim)
 }
 }   // namespace f3m_008ee870
 
-// @f3 0x008e9dd0 (community match, verified in this file)
+// @f3 0x008e9dd0
 extern unsigned long DAT_010f3170;
 namespace f3m_008e9dd0 {
 namespace State1007 {
@@ -14012,7 +13992,7 @@ FUN_008e9900* Owner::FUN_008e9dd0(unsigned char* created) {
 }
 }   // namespace f3m_008e9dd0
 
-// @f3 0x008fe910 (community match, verified in this file)
+// @f3 0x008fe910
 namespace f3m_008fe910 {
 struct C_8fe910 { int unk00; int unk04; void* unk08; Vec4_8fea20* FUN_008fe910(Vec4_8fea20* out); };
 // pdb: bhkRigidBody::GetPosition | bhkRigidBody.obj | fnv360_0721_beta, objrun, medium
@@ -14032,7 +14012,7 @@ Vec4_8fea20* C_8fe910::FUN_008fe910(Vec4_8fea20* out)
 }
 }   // namespace f3m_008fe910
 
-// @f3 0x008ec6a0 (community match, verified in this file)
+// @f3 0x008ec6a0
 extern unsigned long DAT_010f3170;
 namespace f3m_008ec6a0 {
 namespace f3m_008ec6a0 {
@@ -14091,7 +14071,7 @@ void Owner::FUN_008ec6a0(bool releaseHeld) {
 }
 }   // namespace f3m_008ec6a0
 
-// @f3 0x008e1960 (community match, verified in this file)
+// @f3 0x008e1960
 #include <math.h>
 namespace f3m_008e1960 {
 extern "C" void _ReadWriteBarrier();
@@ -14356,7 +14336,7 @@ bool B0Owner::FUN_008e1960(B0Skel* sk, int a, int idx)
 }
 }   // namespace f3m_008e1960
 
-// @f3 0x008ec4e0 (community match, verified in this file)
+// @f3 0x008ec4e0
 #include <intrin.h>
 extern unsigned f3_tlsIndex;
 namespace f3m_008ec4e0 {
@@ -14479,7 +14459,7 @@ f3_C::~f3_C() {
 }
 }   // namespace f3m_008ec4e0
 
-// @f3 0x008eb980 (community match, verified in this file)
+// @f3 0x008eb980
 #include <math.h>
 namespace f3m_008eb980 {
 // 0x008eb980  FUN_008eb980
@@ -14694,7 +14674,7 @@ void C8EB980::FUN_008eb980(int unused, B8EB980* b, HkVector4* v)
 }
 }   // namespace f3m_008eb980
 
-// @f3 0x008fba10 (community match, verified in this file)
+// @f3 0x008fba10
 namespace f3m_008fba10 {
 namespace f3m_008fba10 {
 struct Y8fba10;
@@ -14822,7 +14802,7 @@ done:
 }
 }   // namespace f3m_008fba10
 
-// @f3 0x008ec700 (community match, verified in this file)
+// @f3 0x008ec700
 namespace f3m_008ec700 {
 
 
@@ -14934,7 +14914,7 @@ void* FUN_008ec700(const float* a, const float* b, float radius, float rise)
 
 }   // namespace f3m_008ec700
 
-// @f3 0x008f67f0 (community match, verified in this file)
+// @f3 0x008f67f0
 namespace f3m_008f67f0 {
 struct S_008f67f0 {
     char pad[20];
@@ -14948,7 +14928,7 @@ void S_008f67f0::FUN_008f67f0()
 }
 }   // namespace f3m_008f67f0
 
-// @f3 0x008fb8f0 (community match, verified in this file)
+// @f3 0x008fb8f0
 #include <intrin.h>
 namespace f3m_008fb8f0 {
 
@@ -15029,7 +15009,7 @@ bool C_008fb8f0::FUN_008fb8f0()
 }
 }   // namespace f3m_008fb8f0
 
-// @f3 0x008e9f00 (community match, verified in this file)
+// @f3 0x008e9f00
 namespace f3m_008e9f00 {
 
 extern const char DAT_00e329b8[];
@@ -15422,7 +15402,7 @@ Item* Owner::FUN_008e9f00() {
 
 }
 
-// @f3 0x008e4d50 (community match, verified in this file)
+// @f3 0x008e4d50
 #include <intrin.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_008e4d50 {
@@ -15697,7 +15677,7 @@ bool Owner::FUN_008e4d50(const char* arg) {
 }
 }   // namespace f3m_008e4d50
 
-// @f3 0x008e7130 (community match, verified in this file)
+// @f3 0x008e7130
 #include <string.h>
 namespace Sol8e7130 {
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
@@ -16079,7 +16059,7 @@ void Owner::FUN_008e7130() {
 }
 }
 
-// @f3 0x008fb0b0 (community match, verified in this file)
+// @f3 0x008fb0b0
 namespace f3m_008fb0b0 {
 struct State { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c; unsigned flags; };
 struct Link { int unk00, unk04; State* state; };
@@ -16150,7 +16130,7 @@ void Owner::FUN_008fb0b0()
 }
 }
 
-// @f3 0x008ed120 (community match, verified in this file)
+// @f3 0x008ed120
 #include <math.h>
 namespace f3m_008ed120 {
 
@@ -16654,7 +16634,7 @@ void Owner::FUN_008ed120(Display* parent)
 
 }
 
-// @f3 0x008efb10 (community match, verified in this file)
+// @f3 0x008efb10
 namespace F3NativeBodySettings {
 extern __declspec(thread) int tlsHeapTag;
 struct HeapTag {
@@ -17264,7 +17244,7 @@ void Actor::bhkCharacterController_Init(Input* input)
 }
 }
 
-// @f3 0x008e5190 (community match, verified in this file)
+// @f3 0x008e5190
 namespace f3m_008e5190 {
 // 0x008e5190 (904 bytes), __thiscall with 4 stack arguments. The code is /O2 (aligned frame, ids in registers).
 // Shape: assign the fixed name, resolve three bone ids, create the pooled pose controller, then for every cached
@@ -17551,7 +17531,7 @@ void Actor::FUN_008e5190(const char* name, short pelvis, short head, short arm)
 
 }   // namespace f3m_008e5190
 
-// @f3 0x008e1dd0 (community match, verified in this file)
+// @f3 0x008e1dd0
 #include <math.h>
 
 namespace n8e1dd0
@@ -18147,7 +18127,7 @@ void Owner::bhkRagdollController_GetSGPoseLocalSpace()
 
 }
 
-// @f3 0x008eadd0 (community match, verified in this file)
+// @f3 0x008eadd0
 #include <math.h>
 namespace f3m_008eadd0 {
 
@@ -18656,7 +18636,7 @@ bool ParentC::FUN_008eadd0(hkpRootCdPoint* contact)
 }
 }   // namespace f3m_008eadd0
 
-// @f3 0x008efe30 (community match, verified in this file)
+// @f3 0x008efe30
 // 0x008efe30: character controller move routine (x87 build of the physics library), from the earlier drafts.
 // Worked under /MT /O2 /GS /EHsc /Gy (the pack lists /Od; the target is /O2 code: aligned ebp frame).
 #include <math.h>
@@ -20015,7 +19995,7 @@ int Controller::bhkCharacterController_Move(MovementInput* in)
 
 }
 
-// @f3 0x008ee9e0 (community match, verified in this file)
+// @f3 0x008ee9e0
 namespace Task3122 {
 // FUN_008ee9e0: builds the character controller's collision shapes (capsules / list shape) and the optional
 // AABB phantom and sphere phantom. Started from the FNV-twin reconstruction (ShapeOwner::FUN_00c72410).
@@ -20463,7 +20443,7 @@ void ShapeOwner::FUN_008ee9e0(ShapeInput* input)
 
 }
 
-// @f3 0x008ebc30 (community match, verified in this file)
+// @f3 0x008ebc30
 namespace f3m_008ebc30 {
 
 
@@ -20894,11 +20874,11 @@ void C8EB980::FUN_008ebc30(int unused, Entity* entity, Input* input)
 
 }   // namespace f3m_008ebc30
 
-// @f3 0x008e0300 (community match, verified in this file)
+// @f3 0x008e0300
 namespace f3m_008e0300 {
 // FUN_008e0300: look-at update of one bone of the head/neck controller (x87 Havok maths).
 // Optimised code: exact under /MT /O2 /GS /EHsc /Gy, not under the listed /Od set (flag proof).
-// Builds on the stored draft best1.cpp (another contributor, board draft chk_37270bd8c2494b279406). Kept from
+// Builds on the stored draft best1.cpp (another contributor). Kept from
 // it: the game-side layouts (Setup, BoneParams, Controller), the statement order of FUN_008e0300 and the body
 // of the angle limiter FUN_008dc360. Replaced: all of its hand-made vector, quaternion, transform and pose
 // helpers (about 70, in per-site copies tuned with parentheses, scalar copies and double factors) by ONE
@@ -21334,7 +21314,7 @@ bool Controller::FUN_008e0300(int which,Transform& world) {
 }
 }   // namespace f3m_008e0300
 
-// @f3 0x008ff5a0 (community match, verified in this file)
+// @f3 0x008ff5a0
 #include <math.h>
 namespace f3m_008ff5a0 {
 // 0x008ff5a0 (1308 bytes), __thiscall, 4 stack arguments (nextPosition, nextOrientation, invDeltaTime, blend).
@@ -21478,7 +21458,7 @@ SetAngularVelocity(newAng);
 }
 }   // namespace f3m_008ff5a0
 
-// @f3 0x008f9b90 (community match, verified in this file)
+// @f3 0x008f9b90
 namespace f3m_008f9b90 {
 struct PackedInner { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; unsigned value; };
 struct PackedMid {int unk00,unk04,unk08,unk0C;PackedInner inner;};
@@ -21494,7 +21474,7 @@ void FUN_008f9b90(unsigned);};
 void PackedOwner::FUN_008f9b90(unsigned high){unsigned v=Get()&0xffff; v|=high<<16; Set(v); methods->update(this);}
 }   // namespace f3m_008f9b90
 
-// @f3 0x008e3320 (community match, verified in this file)
+// @f3 0x008e3320
 namespace f3m_008e3320 {
 void __cdecl FUN_0095ee30(void* p);
 
@@ -21567,7 +21547,7 @@ FUN_008e3320::~FUN_008e3320()
 }
 }   // namespace f3m_008e3320
 
-// @f3 0x008e2480 (community match, verified in this file)
+// @f3 0x008e2480
 extern double DAT_00db88e8;
 #include <math.h>
 namespace f3m_008e2480 {
@@ -22171,7 +22151,7 @@ void bhkRagdollController::FUN_008e2480()
 }
 }   // namespace f3m_008e2480
 
-// @f3 0x008e2bb0 (community match, verified in this file)
+// @f3 0x008e2bb0
 #include <math.h>
 extern const char str_00e32bf0[];
 extern const char str_00e32c34[];
@@ -22486,7 +22466,7 @@ done:
 }
 }   // namespace f3m_008e2bb0
 
-// @f3 0x008ed6f0 (community match, verified in this file)
+// @f3 0x008ed6f0
 namespace f3m_008ed6f0 {
 
 
@@ -23480,7 +23460,7 @@ void ParentC::FUN_008ed6f0(hkArray<hkpRootCdPoint>& contacts, hkpSimplexSolverIn
 
 }   // namespace f3m_008ed6f0
 
-// @f3 0x008fa8b0 (community match, verified in this file)
+// @f3 0x008fa8b0
 namespace f3m_008fa8b0 {
 namespace fn_008fa8b0 {
 struct ConstraintBase {
@@ -23503,7 +23483,7 @@ FUN_008fa8b0::FUN_008fa8b0() : ConstraintBase() {
 }
 }   // namespace f3m_008fa8b0
 
-// @f3 0x008e4500 (community match, verified in this file)
+// @f3 0x008e4500
 extern unsigned long DAT_010f3170;
 namespace f3m_008e4500 {
 namespace f3m_008e4500 {
@@ -23525,7 +23505,7 @@ void Array::FUN_008e4500() {
 }
 }   // namespace f3m_008e4500
 
-// @f3 0x008e44c0 (community match, verified in this file)
+// @f3 0x008e44c0
 extern unsigned long DAT_010f3170;
 namespace f3m_008e44c0 {
 namespace f3m_008e44c0 {
@@ -23547,7 +23527,7 @@ void Array::FUN_008e44c0() {
 }
 }   // namespace f3m_008e44c0
 
-// @f3 0x008fa890 (community match, verified in this file)
+// @f3 0x008fa890
 namespace f3m_008fa890 {
 namespace f3m_008fa890 {
 void __cdecl FUN_0089ec10(void*, unsigned);
@@ -23564,7 +23544,7 @@ Obj* Obj::FUN_008fa890(unsigned flags) {
 }
 }   // namespace f3m_008fa890
 
-// @f3 0x008f2400 (community match, verified in this file)
+// @f3 0x008f2400
 extern int DAT_00e33964;
 namespace f3m_008f2400 {
 namespace f3m_008f2400 {
@@ -23588,7 +23568,7 @@ void SimpleArray::FUN_008f2400() {
 }
 }   // namespace f3m_008f2400
 
-// @f3 0x008e4530 (community match, verified in this file)
+// @f3 0x008e4530
 extern unsigned long DAT_010f3170;
 namespace f3m_008e4530 {
 namespace f3m_008e4530 {
@@ -23619,7 +23599,7 @@ void Obj::FUN_008e4530() {
 }
 }   // namespace f3m_008e4530
 
-// @f3 0x008f2350 (community match, verified in this file)
+// @f3 0x008f2350
 namespace f3m_008f2350 {
 namespace fn_008f2350 {
 struct ConstraintData {
@@ -23655,7 +23635,7 @@ void __cdecl FUN_008f2350(RigidBody* body, BodyArray* outBodies) {
 }
 }   // namespace f3m_008f2350
 
-// @f3 0x008e9900 (community match, verified in this file)
+// @f3 0x008e9900
 namespace n8e9900 {
 struct RefObj {
     virtual void Delete(int flags);
@@ -23825,7 +23805,7 @@ FUN_008e9900::FUN_008e9900(bool flag) {
     }
 }
 
-// @f3 0x008e3ab0 (community match, verified in this file)
+// @f3 0x008e3ab0
 #include <math.h>
 namespace f3m_008e3ab0 {
 

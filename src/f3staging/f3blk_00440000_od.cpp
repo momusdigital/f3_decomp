@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00440000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00440000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0044c110 (community match, verified in this file)
+// @f3 0x0044c110
 #include <malloc.h>
 #include <stdlib.h>
 namespace f3m_0044c110 {
@@ -321,7 +320,7 @@ void FUN_0044c110(BGSDestructibleObjectForm* obj,TESFile* file) {
 }
 }   // namespace f3m_0044c110
 
-// @f3 0x0044d3b0 (community match, verified in this file)
+// @f3 0x0044d3b0
 #include <intrin.h>
 namespace f3m_0044d3b0 {
 
@@ -369,7 +368,7 @@ void CThing::FUN_0044d3b0()
 }
 }   // namespace f3m_0044d3b0
 
-// @f3 0x00458210 (community match, verified in this file)
+// @f3 0x00458210
 namespace f3m_00458210 {
 extern "C" void* __cdecl _alloca(unsigned int);
 
@@ -446,7 +445,7 @@ void __cdecl FUN_00458210(TESModel458* model, TESFile458* file)
 }
 }   // namespace f3m_00458210
 
-// @f3 0x00458510 (community match, verified in this file)
+// @f3 0x00458510
 #include <stdlib.h>
 #include <string.h>
 
@@ -552,7 +551,7 @@ void f3m_00458510::FileEntryListCollection::FUN_00458510(TESModelList* owner, TE
     }
 }
 
-// @f3 0x00454d10 (community match, verified in this file)
+// @f3 0x00454d10
 namespace f3m_00454d10 {
 
 namespace f3m_00454d10 {

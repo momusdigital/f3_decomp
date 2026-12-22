@@ -1,13 +1,10 @@
 #include "f3_common.h"
-// src/havok/common/visualize/hkvisualdebugger_decl_variant_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/common/visualize/hkvisualdebugger_decl_variant.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/visualize/hkvisualdebugger_decl_variant_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/visualize/hkvisualdebugger_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00cd0ec0: the skeleton of src/havok/common/visualize/hkvisualdebugger.cpp
+// src/havok/common/visualize/hkvisualdebugger_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // with declarations corrected to what the original code does (unit: extern hkErrorCD0D* DAT_01268360; -> ; unit: struct FUN_00cb1600 : hkOstreamCD0D { FUN_00cb1600(char* -> ). Move the function to its real unit once
 // that unit declares it this way.
-// src/havok/common/visualize/hkvisualdebugger.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkvisualdebugger.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/hkvisualdebugger.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkvisualdebugger.cpp)
 struct FUN_00cd12b0_cls
 {
     int m_iWordAt00;
@@ -306,7 +303,7 @@ struct VisualDebugger523 : DebuggerReference523
     void RemovePair(int);
     void FUN_00cd0ec0(float timeStep);
 };
-// @f3 0x00953150 (community match, verified in this file)
+// @f3 0x00953150
 namespace Task1679 {
 TickCount FUN_009ee520();TickCount FUN_009ee530();double FUN_009ee500(TickCount,TickCount);
 extern DebugReport* DAT_010f3364;

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/bsshaderbloodsplatterproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/bsshaderbloodsplatterproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/bsshaderbloodsplatterproperty.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/bsshaderbloodsplatterproperty.cpp)
 
 struct S_00b81420_Property
 {
@@ -39,7 +38,7 @@ struct S_00b81420_Node : S_00b81420_AVObject
 };
 
 // If obj is geometry, sets property 3's m_iValue when its type is 0x17; otherwise recurses into each child of obj's node.
-// @f3 0x00b03bb0 (community match, verified in this file)
+// @f3 0x00b03bb0
 // pdb: BSShaderBloodSplatterProperty::SetFadeSourceRecurse | BSShaderBloodSplatterProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apObject, apfAlphaSource
 void FUN_00b81420(S_00b81420_AVObject* obj, int value)

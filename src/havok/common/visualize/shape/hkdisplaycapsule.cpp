@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/visualize/shape/hkdisplaycapsule.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaycapsule.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/shape/hkdisplaycapsule.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaycapsule.cpp)
 
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -982,7 +981,7 @@ template <typename T> static __forceinline T hkMax2(T a, T b)
 }
 
 // Iteratively reduces the active plane set by testing velocity against planes and resolving intersections until a stable result is written to the ray-cast output.
-// @f3 0x009a5680 (community match, verified in this file)
+// @f3 0x009a5680
 struct SimplexInfo;
 extern void* g_simplexAnchor_009a5680;
 // Havok 5.5.0 hkSimplexSolverExamineActivePlanes (hkpConstraintSolver.lib, hkpSimplexSolver.obj; game 0x009a5680).

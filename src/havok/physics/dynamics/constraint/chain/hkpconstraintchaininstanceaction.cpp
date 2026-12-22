@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/chain/hkpconstraintchaininstanceaction.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/chain/hkpconstraintchaininstanceaction.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/chain/hkpconstraintchaininstanceaction.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/chain/hkpconstraintchaininstanceaction.cpp)
 
 #include "havok/hkpConstraintChainInstanceAction.h"
 
@@ -59,7 +58,7 @@ struct hkpConstraintChainInstance
     void* unk34;
     FnvEntityArray entities;
 };
-// @f3 0x00a4e2c0 (community match, verified in this file)
+// @f3 0x00a4e2c0
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
 struct FnvAllocStd_f4

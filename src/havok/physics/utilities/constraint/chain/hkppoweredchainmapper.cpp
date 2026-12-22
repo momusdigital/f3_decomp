@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/constraint/chain/hkppoweredchainmapper.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/constraint/chain/hkppoweredchainmapper.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/constraint/chain/hkppoweredchainmapper.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/constraint/chain/hkppoweredchainmapper.cpp)
 
 #include "havok/hkpPoweredChainMapper.h"
 
@@ -97,7 +96,7 @@ class hkSetE3A5
 };
 
 // Iterates the refs of a range and appends the slot value from each owner's table row to out when non-zero.
-// @f3 0x00a6fa50 (community match, verified in this file)
+// @f3 0x00a6fa50
 extern "C" void __cdecl FUN_00901f10(void*, int);
 
 // pdb: hkpPoweredChainMapper::getMotors | hkpPoweredChainMapper.obj | fnv360_0822_retail, objopen_prop, low
@@ -346,7 +345,7 @@ struct FnFlags
     unsigned char includeChains;
 };
 // Builds an FnMapper by resolving constraint chains for node pairs, populating link offsets, targets, and optionally collecting unlinked ids.
-// @f3 0x00a6fae0 (community match, verified in this file)
+// @f3 0x00a6fae0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_010f3170;
 

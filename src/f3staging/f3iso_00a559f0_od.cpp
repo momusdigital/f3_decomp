@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a559f0 (community match, verified in this file)
+// @f3 0x00a559f0
 namespace f3m_00a559f0 {
 namespace weld_a559f0 {
 struct __declspec(align(16)) Vec4

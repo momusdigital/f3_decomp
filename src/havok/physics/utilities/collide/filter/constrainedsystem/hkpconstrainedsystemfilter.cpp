@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/collide/filter/constrainedsystem/hkpconstrainedsystemfilter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/collide/filter/constrainedsystem/hkpconstrainedsystemfilter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/collide/filter/constrainedsystem/hkpconstrainedsystemfilter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/collide/filter/constrainedsystem/hkpconstrainedsystemfilter.cpp)
 
 #include "havok/hkpConstrainedSystemFilter.h"
 
@@ -100,7 +99,7 @@ class hkpConstraintCollisionFilterE46B
 };
 
 // Returns false if the collidable filter rejects the pair or a non-type-11 constraint links the two rigid bodies; true otherwise.
-// @f3 0x00a74320 (community match, verified in this file)
+// @f3 0x00a74320
 class Task1447ConstraintData
 {
   public:
@@ -337,7 +336,7 @@ hkBoolE46D hkListE46D::FUN_00e46da0(const void* a, const void* b, const void* c,
 int __cdecl CallA(void*, void*);
 void __cdecl CallB(void*);
 // If the owner at +0xc has type other than 11, calls CallA with the +0x10 offsets of the pointers at +0x14 and +0x18, and passes a nonzero result to CallB.
-// @f3 0x00a74560 (community match, verified in this file)
+// @f3 0x00a74560
 struct OwnerT
 {
     virtual void v00();

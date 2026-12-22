@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00640000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00640000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x006477e0 (community match, verified in this file)
+// @f3 0x006477e0
 namespace f3m_006477e0 {
 struct Tile6 {
     void FUN_00bee190(void* trait, float value, int update);
@@ -38,7 +37,7 @@ void __cdecl FUN_006477e0(float value)
 }
 }   // namespace f3m_006477e0
 
-// @f3 0x00654e20 (community match, verified in this file)
+// @f3 0x00654e20
 namespace f3m_00654e20 {
 namespace Task1394 {
 struct LevelGamepadTile

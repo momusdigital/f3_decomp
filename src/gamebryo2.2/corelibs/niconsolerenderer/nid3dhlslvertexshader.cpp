@@ -435,7 +435,7 @@ struct ArrayShader : VS_00e972e0_Shader
 };
 
 // Resolves the constant by name, then uploads matrix, float, integer, or boolean data to shader registers, optionally using the supplied entry order.
-// @f3 0x00899490 (community match, verified in this file)
+// @f3 0x00899490
 void VS_00e972e0_Entry::FUN_00e81c60(VS_00e972e0_Str& other){
  char* value=other.m_kHandle;
  if(m_kSecondaryString.m_kHandle!=value){

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/types/physics/motionstate/hkmotionstate.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/types/physics/motionstate/hkmotionstate.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/types/physics/motionstate/hkmotionstate.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/types/physics/motionstate/hkmotionstate.cpp)
 
 #include "havok/hkMotionState.h"
 
@@ -83,7 +82,7 @@ class FUN_00c9ea40_cls : public FUN_00c9ea90
 };
 
 // Calls the base constructor, initializes a temporary from b, passes it with b + 0x30 to FUN_00cf2410, and points m_motionPtr at m_swept.
-// @f3 0x0090de70 (community match, verified in this file)
+// @f3 0x0090de70
 struct TmpStub
 {
     void __thiscall FUN_00924360(int);

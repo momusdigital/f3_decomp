@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/imagespaceeffectwaterdisplacement.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceeffectwaterdisplacement.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/imagespaceeffectwaterdisplacement.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceeffectwaterdisplacement.cpp)
 
 struct NiPoint2
 {
@@ -387,7 +386,7 @@ static HolderForAccum* GetNode(HolderForAccum* p)
     return d ? (HolderForAccum*)((char*)d + 0x6c) : 0;
 }
 
-// @f3 0x00b0a310 (community match, verified in this file)
+// @f3 0x00b0a310
 struct EffectPoint
 {
     float x;

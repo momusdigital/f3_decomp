@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/convexagent/capsulecapsule/hkpcapsulecapsuleagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/capsulecapsule/hkpcapsulecapsuleagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/convexagent/capsulecapsule/hkpcapsulecapsuleagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/capsulecapsule/hkpcapsulecapsuleagent.cpp)
 
 struct Callback
 {
@@ -64,7 +63,7 @@ struct Registry {
 };
 
 // Fills a HandlerSet with four handler functions and zeroed flags, then registers it with the registry using 5 and 5.
-// @f3 0x009c5720 (community match, verified in this file)
+// @f3 0x009c5720
 // pdb: hkpCapsuleCapsuleAgent::registerAgent | hkpCapsuleCapsuleAgent.obj | fnv360_0721_beta, objrun, medium
 // pdb params: dispatcher
 void RegisterHandlers(Registry* registry) {
@@ -708,7 +707,7 @@ static __forceinline void TimerMark(const char* name, volatile unsigned int& t)
 extern "C" hkResult __cdecl FUN_00cd6260(const CapsulePointVector* capsA, float capsARadius, const CapsulePointVector* capsB, float capsBRadius, float collisionTolerance, hkContactPoint& cpoint);
 
 // Transforms two capsule endpoint pairs into world space, queries their contact point, and adds it to the collector on success.
-// @f3 0x009c50d0 (community match, verified in this file)
+// @f3 0x009c50d0
 struct __declspec(align(16)) CapsuleVec4 {
     float x, y, z, w;
     __forceinline CapsuleVec4() {}

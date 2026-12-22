@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp)
 
 typedef void NiRTTI;
 
@@ -337,7 +336,7 @@ struct SpawnedObject
 };
 
 // Allocates a 0x64-byte SpawnedObject, runs InitBase, sets its vtable and initializes its fields, returning the object or null on allocation failure.
-// @f3 0x008c5220 (community match, verified in this file)
+// @f3 0x008c5220
 
 // pdb: NiPathController::CreateObject | NiPathController.obj | fnv360_0822_retail, objopen_prop + bridge(caller_sim|objopen_prop) + skyrim(caller_sim), high
 SpawnedObject* __cdecl NiPathController_CreateObject() throw()

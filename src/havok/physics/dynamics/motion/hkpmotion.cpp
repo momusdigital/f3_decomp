@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/motion/hkpmotion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/hkpmotion.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/motion/hkpmotion.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/hkpmotion.cpp)
 
 #include "havok/hkpMotion.h"
 
@@ -290,7 +289,7 @@ struct MotionMassView : hkpMotionC864F
 };
 
 // Reads the inverse-mass component from m_kInertiaAndMassInv, returns 0.0f if it is zero, otherwise returns its reciprocal as the mass.
-// @f3 0x008f8410 (community match, verified in this file)
+// @f3 0x008f8410
 // pdb: hkpMotion::getMass | hkpMotion.obj | fnv360_0822_retail, call_seq + bridge(call_dedup|call_seq) + skyrim(call_seq), high
 float MotionMassView::hkpMotion_getMass()
 {

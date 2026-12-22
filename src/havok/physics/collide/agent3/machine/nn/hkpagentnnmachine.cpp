@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/machine/nn/hkpagentnnmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/nn/hkpagentnnmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/machine/nn/hkpagentnnmachine.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/nn/hkpagentnnmachine.cpp)
 
 struct LinkEntry
 {
@@ -35,7 +34,7 @@ struct LinkNode
 };
 
 // Searches the smaller node's entry list for an entry whose key equals the other node and returns its value, else 0.
-// @f3 0x00998710 (community match, verified in this file)
+// @f3 0x00998710
 // pdb: hkAgentNnMachine_FindAgent | hkpAgentNnMachine.obj | fnv360_0822_retail, call_seq, high
 // pdb params: collA, collB
 // pdb: hkAgentNnMachine_FindAgent | hkpAgentNnMachine.obj | fnv360_0822_retail, call_seq, high (was: FindEntryValue)
@@ -131,7 +130,7 @@ struct FnvCtx
     int unk14;
 };
 
-// @f3 0x00998970 (community match, verified in this file)
+// @f3 0x00998970
 // pdb: hkAgentNnMachine_GetAgentType | hkpAgentNnMachine.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: cdBodyA, cdBodyB, input, agentTypeOut, isFlippedOut
 // pdb: hkAgentNnMachine_GetAgentType | hkpAgentNnMachine.obj | fnv360_0822_retail, call_gap_sim, high (was: GetNodePairValue)
@@ -478,7 +477,7 @@ struct FUN_00cfdc90_Obj
 typedef void(__cdecl* FUN_00cfdc90_Fn)(FUN_00cfdc90_Obj* self, void* p, float a, float b, void* ctx);
 
 // Looks up a per-slot callback from ctx and invokes it with obj, a payload pointer, x and y; for types 4 and 12 it also updates obj->unk18 from x/y.
-// @f3 0x00998650 (community match, verified in this file)
+// @f3 0x00998650
 // pdb: hkAgentNnMachine_WarpTimeInAgent | hkpAgentNnMachine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: entry, oldTime, newTime, input
 void __cdecl DispatchSlotCallback(FUN_00cfdc90_Obj* obj, float x, float y, void* ctx)
@@ -799,7 +798,7 @@ struct hkpLinkedCollidableCFEA
 
 void __cdecl FUN_00cfe020(void* track, hkpAgentNnEntryCFEA* entry);
 
-// @f3 0x00999390 (community match, verified in this file)
+// @f3 0x00999390
 // pdb: hkAgentNnMachine_DestroyAgent | hkpAgentNnMachine.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: track, entry, dispatcher, constraintOwner
 void __cdecl FUN_00cfea30(void* track, hkpAgentNnEntryCFEA* entry, hkpCollisionDispatcherCFEA* dispatch, void* constraintOwner)
@@ -935,7 +934,7 @@ struct hkpAgentNnTrackCFF2
 void __cdecl CloneRecord(hkpAgentNnTrackCFF2* track, hkpAgentNnEntryCFF2* entry);
 
 // Clones records from the end of appendee into track while track's last sector is not full, then inserts appendee's remaining sectors into track's sector array.
-// @f3 0x009994c0 (community match, verified in this file)
+// @f3 0x009994c0
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;
@@ -1157,7 +1156,7 @@ struct S_cfe020_Pool
 };
 
 // Pops an S_cfe020_Entry from the pool's stack, copies it to dest, updates the owner slot pointers, and releases the block when the pool empties.
-// @f3 0x00998ba0 (community match, verified in this file)
+// @f3 0x00998ba0
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;
@@ -1445,7 +1444,7 @@ struct PairTemporary
 };
 
 // Computes swept transforms for both bodies, copies shapes and keys into temp bodies, and sets out fields from in and temp.
-// @f3 0x009987b0 (community match, verified in this file)
+// @f3 0x009987b0
 struct Task1440Input
 {
     ValueWrapper<const PairBody*> bodyA, bodyB;

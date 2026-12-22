@@ -1,8 +1,7 @@
 // staging/blk_00cc0000_o2.cpp: CacheOwner_cls, Owner, Obj, hkVector4CDA and more (184 functions)
 #include <math.h>
 #include "f3_common.h"
-// src/staging/blk_00cc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00cc0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 

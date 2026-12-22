@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00bc0000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00bc0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00bcb0e0 (community match, verified in this file)
+// @f3 0x00bcb0e0
 #include <intrin.h>
 
 namespace ArchiveLookupB0E0 {
@@ -167,7 +166,7 @@ bool __cdecl FUN_00bcb0e0(void* request)
 
 }
 
-// @f3 0x00bc7610 (community match, verified in this file)
+// @f3 0x00bc7610
 namespace f3m_00bc7610 {
 struct FUN_00bc7610_Owner
 {
@@ -212,7 +211,7 @@ float FUN_00bc7610_Owner::FUN_00bc7610()
 }
 }   // namespace f3m_00bc7610
 
-// @f3 0x00bd1850 (community match, verified in this file)
+// @f3 0x00bd1850
 void* operator new(unsigned int,void* p) { return p; }
 #include <string.h>
 extern "C" unsigned long __readfsdword(unsigned long);

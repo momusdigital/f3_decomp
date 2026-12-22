@@ -1,13 +1,12 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp)
 
 struct FUN_00cad480_Class {
     void __thiscall FUN_00cad480(void* arg);
 };
 
 // Iterates the proxy list at this+0x80 in reverse and calls each proxy's third virtual method with this and arg.
-// @f3 0x0091ec60 (community match, verified in this file)
+// @f3 0x0091ec60
 struct FUN_00cad480_Proxy
 {
     virtual void v00();
@@ -71,7 +70,7 @@ struct S_00cad440 {
 };
 
 // Iterates the listener array backwards from unk84 and calls Notify(this, a, b) on each listener.
-// @f3 0x0091ec20 (community match, verified in this file)
+// @f3 0x0091ec20
 struct ReverseNotifyListener {
     virtual void Reserved();
     virtual void Notify(void* first, void* second);
@@ -165,7 +164,7 @@ struct FNVOwner {
     void hkpEntity_addEntityListener(int value);
 };
 // Ensures the buffers exist, stores value into the first empty element slot or appends it, growing the array when full.
-// @f3 0x0090b880 (community match, verified in this file)
+// @f3 0x0090b880
 #include <windows.h>
 extern DWORD DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);
@@ -307,7 +306,7 @@ struct FUN_00cacf10_cls {
     int FUN_00cacf10(void* arg);
 };
 
-// @f3 0x0091e630 (community match, verified in this file)
+// @f3 0x0091e630
 struct ArgminLocal {
     volatile float best;
     volatile int idx;
@@ -420,7 +419,7 @@ struct BhkProxy {
 };
 
 // Notifies arg1, then removes matching elements and the id entry from the proxy's arrays, compacting both.
-// @f3 0x0091ed00 (community match, verified in this file)
+// @f3 0x0091ed00
 struct BhkElem40 {
     float f00;
     float f04;
@@ -922,7 +921,7 @@ struct FUN_00cadb00 : HkReferencedObject289, HkEntityListener289, HkPhantomListe
 };
 
 // Removes this listener from every entity and phantom, clears both arrays, then calls FUN_00cd2a50 and FUN_00c905b0 on m_pOwningWorld.
-// @f3 0x0091f0b0 (community match, verified in this file)
+// @f3 0x0091f0b0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 
@@ -1628,7 +1627,7 @@ __forceinline void S_00cad500_Normalize3(S_00cad500_V4& v, float zero, float thr
 }
 
 // Copies fields from a, normalizes m_40, zeroes m_20, runs FUN_00c9c670/RemoveListener over the m_8c and m_98 entries, then registers 0x1300 on m_30 unless present.
-// @f3 0x0091df10 (community match, verified in this file)
+// @f3 0x0091df10
 struct S_00cad500_RefStub
 {
     void FUN_009316e0();
@@ -1790,7 +1789,7 @@ struct hkpCharacterProxy {
     void FUN_00cac9a0(hkpCharacterProxyCinfo& info) const;
 };
 
-// @f3 0x0091ddf0 (community match, verified in this file)
+// @f3 0x0091ddf0
 static void CopyVec(hkVector4& dst, const hkVector4& src)
 {
     float* d = reinterpret_cast<float*>(&dst);

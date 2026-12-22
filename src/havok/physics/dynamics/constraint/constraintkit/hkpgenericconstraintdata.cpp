@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/constraintkit/hkpgenericconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/constraintkit/hkpgenericconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/constraintkit/hkpgenericconstraintdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/constraintkit/hkpgenericconstraintdata.cpp)
 
 #include "havok/hkpGenericConstraintData.h"
 
@@ -103,7 +102,7 @@ struct FUN_00d50bd0_owner
     void FUN_00d50bd0(SolverItem* item, int index);
 };
 
-// @f3 0x009de670 (community match, verified in this file)
+// @f3 0x009de670
 struct OwnerM50B {
     char pad[0x18];
     unsigned int constraintData;
@@ -183,7 +182,7 @@ struct FUN_00d503c0_src
 void __cdecl FUN_00dcf280(FUN_00d503c0_m* m, void* obj, void* out);
 
 // Copies two vectors from src, sets a third to each unit axis in turn calling FUN_00dcf280 each time, then adds 3 to src->unkB8.
-// @f3 0x009ddb70 (community match, verified in this file)
+// @f3 0x009ddb70
 // pdb: hkpGenericConstraintData::constrainAllLinearW | hkpGenericConstraintData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: currentCommand, currentData, scheme, vars, in, out
 void __stdcall FUN_00d503c0(int a, int b, int c, FUN_00d503c0_src* src, void* obj, void* out)
@@ -433,7 +432,7 @@ struct d51390_item
 extern "C" void __cdecl DAT_00dcefb0(d51390_item* item, d51390_ctx* ctx, void* a6);
 
 // Advances the stream, builds an item from a pool record and the cursor value with a destination offset by pool->unkB8, calls DAT_00dcefb0, and increments unkB8.
-// @f3 0x009def70 (community match, verified in this file)
+// @f3 0x009def70
 // pdb: hkpGenericConstraintData::setAngularFrictionW | hkpGenericConstraintData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: currentCommand, currentData, scheme, vars, in, out
 void __stdcall FUN_00d51390(int** stream, float** cursor, int a3, d51390_pool* pool, d51390_ctx* ctx, void* a6)
@@ -552,7 +551,7 @@ struct hkAngInfo
 
 extern "C" void FUN_00d6cb30(hkAngInfo* info, int p1, int p2);
 
-// @f3 0x009de6a0 (community match, verified in this file)
+// @f3 0x009de6a0
 struct Vector457 {
     float x, y, z, w;
     __forceinline void operator=(const Vector457& other) {
@@ -672,7 +671,7 @@ struct SixIntegerData
 void __cdecl FUN_00dcfff0(const hkpConstraintMotor* motor, const SolverElementTemp* input, SixIntegerData* output);
 
 // Advances the command and data pointers, computes a dot product for a motor constraint, and updates the solver state if a motor is present.
-// @f3 0x009dee30 (community match, verified in this file)
+// @f3 0x009dee30
 inline void Subtract1747(hkVector4& out,const hkVector4& a,const hkVector4& b){out.x=a.x-b.x;out.y=a.y-b.y;out.z=a.z-b.z;}
 void __cdecl FUN_00a507b0(const hkVector4*,const hkVector4*,SixteenWordFloatRecord*,void*,SolverElementTemp*);
 void __cdecl FUN_00a50540(const hkpConstraintMotor*,const SolverElementTemp*,SixIntegerData*);
@@ -827,7 +826,7 @@ static __forceinline __m128 dot3(__m128 p, __m128 q)
 }
 
 // Computes and unwraps an angle from runtime vectors, stores it back, and if a motor exists calls FUN_00dcfff0 and FUN_00d6ce70; then increments m_iFirstInteger.
-// @f3 0x009df0b0 (community match, verified in this file)
+// @f3 0x009df0b0
 struct F3MotorResults9df0b0 { float a; float b; };
 struct F3QueryIn9df0b0
 {

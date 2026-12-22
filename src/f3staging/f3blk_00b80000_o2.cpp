@@ -1,11 +1,10 @@
 #include <windows.h>
-// src/f3staging/f3blk_00b80000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00b80000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00b9d300 (community match, verified in this file)
+// @f3 0x00b9d300
 #include <string.h>
 struct DeflateState;
 struct DeflateStream {
@@ -189,7 +188,7 @@ int __cdecl deflate(DeflateStream* strm,int flush)
     return s->pending!=0?0:1;
 }
 
-// @f3 0x00b9d230 (community match, verified in this file)
+// @f3 0x00b9d230
 struct Resource412 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     unsigned int unk20, unk24, unk28;
@@ -219,7 +218,7 @@ int __cdecl FUN_00b9d230(Owner412* owner) {
     return 0;
 }
 
-// @f3 0x00b9e650 (community match, verified in this file)
+// @f3 0x00b9e650
 extern int FUN_00ea44f8;
 namespace f3m_00b9e650 {
 
@@ -336,7 +335,7 @@ int deflateInit2_(F650Obj* obj, int a2, int a3, int a4, int a5, int a6, char* a7
 }
 }   // namespace f3m_00b9e650
 
-// @f3 0x00b9f7b0 (community match, verified in this file)
+// @f3 0x00b9f7b0
 namespace f3m_00b9f7b0 {
 
 struct F7CtData {
@@ -437,7 +436,7 @@ void caller_of_FUN_00b9f7b0() {
 }
 }   // namespace f3m_00b9f7b0
 
-// @f3 0x00b9ed90 (community match, verified in this file)
+// @f3 0x00b9ed90
 extern unsigned short DAT_00ea4538[];
 extern unsigned short DAT_00ea4578[];
 extern unsigned short DAT_00ea45b8[];
@@ -527,7 +526,7 @@ int __cdecl FUN_00b9ed90(int type, unsigned short *lens, unsigned codes,
 }
 }   // namespace f3m_00b9ed90
 
-// @f3 0x00b86a90 (community match, verified in this file)
+// @f3 0x00b86a90
 struct StageReturn {
     int unk00;
     int unk04;
@@ -680,7 +679,7 @@ void StandIn_00b86a90::FUN_00b86a90(int)
     }
 }
 
-// @f3 0x00b9fac0 (community match, verified in this file)
+// @f3 0x00b9fac0
 #include <stddef.h>
 namespace f3m_00b9fac0 {
 // Adapted from zlib 1.2.1 trees.c and deflate.h (Jean-loup Gailly and Mark Adler).
@@ -979,7 +978,7 @@ void SendAllTrees(deflate_state* s, int lcodes, int dcodes, int blcodes)
 }
 }   // namespace f3m_00b9fac0
 
-// @f3 0x00b9e8d0 (community match, verified in this file)
+// @f3 0x00b9e8d0
 namespace f3m_00b9e8d0 {
 /* zlib inflate_fast: decode literals/lengths/distances from a bit buffer. */
 
@@ -1249,7 +1248,7 @@ void __cdecl FUN_00b9e8d0(z_stream *strm, unsigned start)
 }
 }   // namespace f3m_00b9e8d0
 
-// @f3 0x00b8d170 (community match, verified in this file)
+// @f3 0x00b8d170
 struct PassStage_b8d170 {
     unsigned int unk00;
     unsigned int unk04;
@@ -2089,7 +2088,7 @@ PassEntry_b8d170* PassShader_b8d170::FUN_00b8d170(int kind, PassContext_b8d170* 
     return pass;
 }
 
-// @f3 0x00b9dbf0 (community match, verified in this file)
+// @f3 0x00b9dbf0
 namespace f3m_00b9dbf0 {
 void __cdecl FUN_00ba0ec0(DeflateState*, char*, unsigned long, int);
 
@@ -2204,7 +2203,7 @@ int __cdecl FUN_00b9dbf0(DeflateState* s, int flush)
 }
 }   // namespace f3m_00b9dbf0
 
-// @f3 0x00b9d850 (community match, verified in this file)
+// @f3 0x00b9d850
 namespace f3m_00b9d850 {
 /* zlib.h -- interface of the 'zlib' general purpose compression library
   version 1.2.1, November 17th, 2003
@@ -2410,7 +2409,7 @@ IPos volatile input_match_0140;
 unsigned EmitLongestMatch0140() { return longest_match(input_state_0140,input_match_0140); }
 }   // namespace f3m_00b9d850
 
-// @f3 0x00b9f270 (community match, verified in this file)
+// @f3 0x00b9f270
 namespace f3m_00b9f270 {
 // Altered adaptation of zlib 1.2.1 adler32.c: macros expanded for Fallout 3 contribution.
 // Original adler32.c copyright (C) 1995-2003 Mark Adler.
@@ -2488,7 +2487,7 @@ unsigned long __cdecl FUN_00b9f270(unsigned long adler, const unsigned char* buf
 }
 }   // namespace f3m_00b9f270
 
-// @f3 0x00b82f60 (community match, verified in this file)
+// @f3 0x00b82f60
 namespace f3_00b82f60 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -2873,7 +2872,7 @@ void FUN_00b78980_shell::FUN_00b82f60()
 }
 }  // namespace f3_00b82f60
 
-// @f3 0x00b83700 (community match, verified in this file)
+// @f3 0x00b83700
 namespace fo3_b83700 {
 struct RefObject
 {
@@ -3078,7 +3077,7 @@ void FUN_00b83700()
 }
 }
 
-// @f3 0x00b84ba0 (community match, verified in this file)
+// @f3 0x00b84ba0
 namespace task0232 {
 struct Callee_00b8a790 { int FUN_00b23bc0(int flag, float x, float y, float z, float w); };
 class NiCamera
@@ -3234,7 +3233,7 @@ bool Shader66::FUN_00b84ba0(int unused)
 
 }
 
-// @f3 0x00b9daa0 (community match, verified in this file)
+// @f3 0x00b9daa0
 namespace f3m_00b9daa0 {
 static void fill_window(DeflateState* s)
 {
@@ -3287,7 +3286,7 @@ static void fill_window(DeflateState* s)
 }
 }   // namespace f3m_00b9daa0
 
-// @f3 0x00b83b60 (community match, verified in this file)
+// @f3 0x00b83b60
 namespace f3_0230 {
 struct ShaderMap0230 {
     virtual void unused();
@@ -3429,7 +3428,7 @@ void __cdecl FUN_00b83b60()
 }
 }  // namespace fnv_00c01c20
 
-// @f3 0x00b85180 (community match, verified in this file)
+// @f3 0x00b85180
 namespace f3m_00b85180 {
 namespace fo3_b85180 {
 class ImageSpaceEffectParam
@@ -3512,7 +3511,7 @@ FUN_00b85180::~FUN_00b85180()
 }
 }   // namespace f3m_00b85180
 
-// @f3 0x00b9e140 (community match, verified in this file)
+// @f3 0x00b9e140
 // Adapted from published zlib 1.2.1 deflate.c for f3decomp.
 // Altered C++ version: macros expanded, K&R declarations modernized, helper symbols bound.
 // Original authors Jean-loup Gailly and Mark Adler; https://github.com/madler/zlib/tree/v1.2.1
@@ -3883,7 +3882,7 @@ block_state deflate_slow(deflate_state* s, int flush)
     return flush == 4 ? finish_done : block_done;
 }
 
-// @f3 0x00b9ddd0 (community match, verified in this file)
+// @f3 0x00b9ddd0
 namespace f3m_00b9ddd0 {
 // Adapted from zlib 1.2.1 deflate_fast, Copyright 1995-2003 Jean-loup Gailly.
 // Uses the claim pack's zlib state, tables and complete static helper bodies.
@@ -3959,7 +3958,7 @@ block_state deflate_fast(deflate_state* s, int flush)
 }
 }   // namespace f3m_00b9ddd0
 
-// @f3 0x00b9ffd0 (community match, verified in this file)
+// @f3 0x00b9ffd0
 // zlib1.2.1 send_all_trees, Copyright 1995-2003 Jean-loup Gailly.
 namespace f3m_00b9fac0 {
 // pdb: send_all_trees | trees.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: compress_block)
@@ -4025,7 +4024,7 @@ static void FUN_00b9ffd0(deflate_state* s, int lcodes, int dcodes, int blcodes)
 void EmitHeader0572(deflate_state* s,int literals,int distances,int lengths) { FUN_00b9ffd0(s,literals,distances,lengths); }
 }
 
-// @f3 0x00b86390 (community match, verified in this file)
+// @f3 0x00b86390
 namespace f3_0571 {
 typedef f3_00b82f60::NiRefObject NiRefObject;
 struct RenderColor
@@ -4757,7 +4756,7 @@ void RenderSecondary::FUN_00b86390(RenderGeometry* geometry, int unused, RenderS
 }
 }  // namespace fnv_00c03d80
 
-// @f3 0x00b88770 (community match, verified in this file)
+// @f3 0x00b88770
 namespace f3_00b88770 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -6300,7 +6299,7 @@ void PassManager::FUN_00b88770()
 }
 }
 
-// @f3 0x00b82b20 (community match, verified in this file)
+// @f3 0x00b82b20
 namespace fo3_b82b20 {
 struct GraphicsResource
 {
@@ -6517,7 +6516,7 @@ void __cdecl FUN_00b82b20()
 
 }
 
-// @f3 0x00b83ea0 (community match, verified in this file)
+// @f3 0x00b83ea0
 #include <windows.h>
 namespace fo3_b83ea0 {
 
@@ -6722,7 +6721,7 @@ void FUN_00b83ea0()
 }
 }
 
-// @f3 0x00b9f3b0 (community match, verified in this file)
+// @f3 0x00b9f3b0
 extern const unsigned long DAT_00ea4638[8][256];
 namespace f3m_00b9f3b0 {
 namespace crc1408 {
@@ -6754,7 +6753,7 @@ void Emit(){outputCrc=FUN_00b9f3b0(inputCrc,inputBuffer,inputLength);}
 }
 }   // namespace f3m_00b9f3b0
 
-// @f3 0x00b9e8c0 (community match, verified in this file)
+// @f3 0x00b9e8c0
 namespace f3m_00b9e8c0 {
 extern "C" void __cdecl FUN_00c064b8(unsigned int size);
 // pdb: zcfree | zutil.obj | tesv_win, objrun_open, low
@@ -6763,7 +6762,7 @@ void __cdecl FUN_00b9e8c0(void* ctx, unsigned int size) {
 }
 }   // namespace f3m_00b9e8c0
 
-// @f3 0x00b9e8a0 (community match, verified in this file)
+// @f3 0x00b9e8a0
 namespace f3m_00b9e8a0 {
 extern "C" void* __cdecl FUN_00c063f5(unsigned int bytes);
 // pdb: zcalloc | zutil.obj | tesv_win, caller_sim, low
@@ -6772,7 +6771,7 @@ void* __cdecl FUN_00b9e8a0(void* ctx, unsigned int count, unsigned int size) {
 }
 }   // namespace f3m_00b9e8a0
 
-// @f3 0x00b9f650 (community match, verified in this file)
+// @f3 0x00b9f650
 namespace f3m_00b9f650 {
 // pdb: crc32 | crc32.obj | fnv360_0822_retail, call_gap, low
 // pdb params: crc, buf, len
@@ -6783,7 +6782,7 @@ unsigned int __cdecl FUN_00b9f650(unsigned int crc,const unsigned char* buf,unsi
 }
 }   // namespace f3m_00b9f650
 
-// @f3 0x00b9bd50 (community match, verified in this file)
+// @f3 0x00b9bd50
 namespace f3m_00b9bd50 {
 int __cdecl inflateInit2_(z_streamp strm,int windowBits,const char* version,int stream_size);
 // pdb: inflateInit_ | inflate.obj | fnv360_0822_retail, call_gap, low
@@ -6794,7 +6793,7 @@ int __cdecl FUN_00b9bd50(z_streamp strm,const char* version,int stream_size)
 }
 }   // namespace f3m_00b9bd50
 
-// @f3 0x00b9e870 (community match, verified in this file)
+// @f3 0x00b9e870
 namespace f3m_00b9e870 {
 struct F650Obj;
 int __cdecl deflateInit2_(F650Obj* obj,int a2,int a3,int a4,int a5,int a6,char* a7,int a8);
@@ -6806,7 +6805,7 @@ int __cdecl FUN_00b9e870(z_streamp strm,int level,char* version,int stream_size)
 }
 }   // namespace f3m_00b9e870
 
-// @f3 0x00b9f670 (community match, verified in this file)
+// @f3 0x00b9f670
 namespace f3m_00b9f670 {
 // pdb: init_block | trees.obj | tesv_win, call_seq, medium
 static void FUN_00b9f670(int unused0, int unused1, unsigned char* s)
@@ -6847,7 +6846,7 @@ void caller_of_FUN_00b9f670()
 }
 }   // namespace f3m_00b9f670
 
-// @f3 0x00b9e5c0 (community match, verified in this file)
+// @f3 0x00b9e5c0
 namespace f3m_00b9e5c0 {
 unsigned int __cdecl FUN_00b9f270(unsigned int,const unsigned char*,unsigned int);
 unsigned int __cdecl FUN_00b9f650(unsigned int,const unsigned char*,unsigned int);
@@ -6877,7 +6876,7 @@ int __cdecl deflateReset(DeflateStream* strm)
 }
 }   // namespace f3m_00b9e5c0
 
-// @f3 0x00b85090 (community match, verified in this file)
+// @f3 0x00b85090
 extern void* DAT_00ea3378[];
 extern void* DAT_00ea3374[];
 namespace f3m_00b85090 {
@@ -6917,7 +6916,7 @@ FUN_00b85090::FUN_00b85090()
 }
 }   // namespace f3m_00b85090
 
-// @f3 0x00b9f9d0 (community match, verified in this file)
+// @f3 0x00b9f9d0
 namespace f3m_00b9f9d0 {
 namespace f3m_00b9f9d0 {
 typedef unsigned char Byte;
@@ -7042,7 +7041,7 @@ void caller_of_FUN_00b9f9d0()
 }
 }   // namespace f3m_00b9f9d0
 
-// @f3 0x00b9bd70 (community match, verified in this file)
+// @f3 0x00b9bd70
 #include <string.h>
 namespace f3m_00b9bd70 {
 
@@ -7144,7 +7143,7 @@ void caller_of_FUN_00b9bd70()
 }
 }   // namespace f3m_00b9bd70
 
-// @f3 0x00b87e10 (community match, verified in this file)
+// @f3 0x00b87e10
 namespace f3m_00b87e10 {
 
 struct C1 { void FUN_00b223d0(int size); };
@@ -7167,7 +7166,7 @@ void Obj00b87e10::FUN_00b87e10(int a) {
 }
 }   // namespace f3m_00b87e10
 
-// @f3 0x00b9bc10 (community match, verified in this file)
+// @f3 0x00b9bc10
 namespace f3m_00b9bc10 {
 
 // pdb: inflateReset | inflate.obj | fnv360_0822_retail, call_seq + skyrim(call_seq), high
@@ -7199,7 +7198,7 @@ int __cdecl inflateReset(void* arg0) {
 }
 }   // namespace f3m_00b9bc10
 
-// @f3 0x00b85a10 (community match, verified in this file)
+// @f3 0x00b85a10
 struct FeatureState {
     unsigned int unk00;
     unsigned int unk04;
@@ -7237,7 +7236,7 @@ void __cdecl FUN_00b85a10(unsigned int index)
     } while (--remaining);
 }
 
-// @f3 0x00b9d7d0 (community match, verified in this file)
+// @f3 0x00b9d7d0
 namespace f3m_00b9d7d0 {
 struct DeflateStateEx : DeflateState
 {
@@ -7277,7 +7276,7 @@ void __cdecl caller_of_FUN_00b9d7d0()
 
 }   // namespace f3m_00b9d7d0
 
-// @f3 0x00b9d710 (community match, verified in this file)
+// @f3 0x00b9d710
 namespace f3m_00b9d710 {
 namespace f3m_00b9d710 {
 struct Inner_b9d710 {
@@ -7322,7 +7321,7 @@ int __cdecl deflateEnd(f3m_00b9d710::State_b9d710* s)
 }
 }   // namespace f3m_00b9d710
 
-// @f3 0x00b9bc60 (community match, verified in this file)
+// @f3 0x00b9bc60
 namespace f3m_00b9bc60 {
 namespace c4_00b9bc60 {
 
@@ -7447,7 +7446,7 @@ int __cdecl inflateInit2_(z_stream* strm, int windowBits, const char* version, i
 }
 }   // namespace f3m_00b9bc60
 
-// @f3 0x00b84e60 (community match, verified in this file)
+// @f3 0x00b84e60
 namespace f3m_00b84e60 {
 namespace f3m_00b84e60 {
 struct NiTexture4e60;
@@ -7510,7 +7509,7 @@ void Effect4e60::FUN_00b84e60(void* unused)
 }
 }   // namespace f3m_00b84e60
 
-// @f3 0x00b84fc0 (community match, verified in this file)
+// @f3 0x00b84fc0
 namespace f3m_00b84fc0 {
 namespace Resize402 {
 extern "C" void* __cdecl FUN_0089e810(unsigned int);
@@ -7543,7 +7542,7 @@ void Array::FUN_00b84fc0(unsigned int desired) {
 }
 }   // namespace f3m_00b84fc0
 
-// @f3 0x00b9f6e0 (community match, verified in this file)
+// @f3 0x00b9f6e0
 namespace f3m_00b9f6e0 {
 namespace ns_b9f6e0 {
 struct ct_data
@@ -8313,7 +8312,7 @@ void caller_of_FUN_00b9f6e0()
 }
 }   // namespace f3m_00b9f6e0
 
-// @f3 0x00b8e5a0 (community match, verified in this file)
+// @f3 0x00b8e5a0
 namespace f3m_00b8e5a0 {
 namespace f3m_00b8e5a0 {
 struct Obj {

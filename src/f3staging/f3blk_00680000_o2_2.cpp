@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00680000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00680000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x006891d0 (community match, verified in this file)
+// @f3 0x006891d0
 namespace f3m_006891d0 {
 // pdb: SurgeryMenu::GetIndexFromActorValue | SurgeryMenu.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aeLimb
@@ -22,7 +21,7 @@ int __stdcall FUN_006891d0(int type) {
 }
 }   // namespace f3m_006891d0
 
-// @f3 0x00684fb0 (community match, verified in this file)
+// @f3 0x00684fb0
 namespace f3m_00684fb0 {
 struct FUN_0059acd0 {
     int unk00;

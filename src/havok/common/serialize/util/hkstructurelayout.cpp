@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/util/hkstructurelayout.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkstructurelayout.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/util/hkstructurelayout.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkstructurelayout.cpp)
 
 struct FUN_00dc1680
 {
@@ -84,7 +83,7 @@ struct SizeNode
 };
 
 // Returns a value for the node based on its type, recursing for types 19 and 25, then clamps it to a minimum derived from node->unk10 flags.
-// @f3 0x009b2710 (community match, verified in this file)
+// @f3 0x009b2710
 struct SizeNodeListY
 {
     int FUN_009b0630();
@@ -201,7 +200,7 @@ extern Log_cls* DAT_01268360;
 int computeMemberSize(Lay_cls* a1, unsigned char* a2, int a3);
 
 // Returns the byte size of a structure member based on its type code, recursing for type 18 and logging an error for unknown types.
-// @f3 0x009b2550 (community match, verified in this file)
+// @f3 0x009b2550
 // pdb: computeMemberSize | hkStructureLayout.obj | fnv360_0822_retail, ustr, high
 // pdb: computeMemberSize | hkStructureLayout.obj | fnv360_0822_retail, ustr, high (was: GetMemberSize)
 int computeMemberSize(Lay_cls* pLayout, unsigned char* pMemberData, int iType)
@@ -294,7 +293,7 @@ class FUN_00dc1bb0_Class
 };
 
 // Calls FindSlot on the object with param1 and, if the result exceeds object->unk08, calls retargetClassInplace with this, object and param3.
-// @f3 0x009b2a50 (community match, verified in this file)
+// @f3 0x009b2a50
 extern "C" void __cdecl FUN_009b2810(unsigned int value1, void* value2, void* value3);
 
 // pdb: hkStructureLayout::computeMemberOffsetsInplace | hkStructureLayout.obj | fnv360_0822_retail, call_gap_sim + bridge(call_gap|call_seq) + skyrim(call_seq), high
@@ -441,7 +440,7 @@ struct Array
     }
 };
 // Recursively visits child node lists, then computes and stores member offsets and total size for each node list based on layout options.
-// @f3 0x009b2810 (community match, verified in this file)
+// @f3 0x009b2810
 struct NL215;
 struct NE215
 {

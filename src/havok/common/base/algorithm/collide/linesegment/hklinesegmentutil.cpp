@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/algorithm/collide/linesegment/hklinesegmentutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/algorithm/collide/linesegment/hklinesegmentutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/algorithm/collide/linesegment/hklinesegmentutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/algorithm/collide/linesegment/hklinesegmentutil.cpp)
 
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -141,7 +140,7 @@ struct VectorPairResult
 };
 
 // Computes the closest points on two line segments defined by A/dA and B/dB, storing them and the squared distance in result.
-// @f3 0x0096f780 (community match, verified in this file)
+// @f3 0x0096f780
 #include <math.h>
 
 typedef float hkReal;

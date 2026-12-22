@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/charactercontrol/statemachine/hkpcharacterstatemanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/statemachine/hkpcharacterstatemanager.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/charactercontrol/statemachine/hkpcharacterstatemanager.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/statemachine/hkpcharacterstatemanager.cpp)
 
 struct hkReferencedObject
 {
@@ -17,7 +16,7 @@ struct FUN_00cbc4a0
     ~FUN_00cbc4a0();
 };
 
-// @f3 0x0098bbd0 (community match, verified in this file)
+// @f3 0x0098bbd0
 class hkBaseObject
 {
   public:

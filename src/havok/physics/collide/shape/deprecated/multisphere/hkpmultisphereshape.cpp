@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/deprecated/multisphere/hkpmultisphereshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/multisphere/hkpmultisphereshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/deprecated/multisphere/hkpmultisphereshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/multisphere/hkpmultisphereshape.cpp)
 
 #include "havok/hkpMultiSphereShape.h"
 
@@ -75,7 +74,7 @@ struct FUN_00d2a920
 };
 
 // Copies m_iSphereCount hkVector4 entries from m_kSpheres into dst using 128-bit moves and returns dst.
-// @f3 0x00935bd0 (community match, verified in this file)
+// @f3 0x00935bd0
 struct FUN_00922cb0_Obj { void FUN_00922cb0(); };
 struct FUN_00922710_Obj { void FUN_00922710(unsigned int lo, unsigned int hi); };
 struct CopySpheresPair { unsigned int lo; unsigned int hi; };
@@ -144,7 +143,7 @@ static int FUN_00d2a610(hkVector4* spheres, RayCtx* keyB, RayCtx* keyA, void* r,
 }
 
 // Performs a raycast against m_kSpheres using in and p3, storing whether a hit was found in *ok and returning ok.
-// @f3 0x009ae000 (community match, verified in this file)
+// @f3 0x009ae000
 static __declspec(noinline) int My_Helper(hkVector4* spheres, RayCtx* keyB, RayCtx* keyA, void* r, RayCtx* in, void* extra)
 {
     s00d2ab90_addr[4] = (void*)&spheres;
@@ -198,7 +197,7 @@ static inline __m128 Sph_sum3(__m128 t)
 }
 
 // Finds all spheres in an array that the segment intersects, storing their indices and normalized hit parameters, and returns the count.
-// @f3 0x009add70 (community match, verified in this file)
+// @f3 0x009add70
 #include <math.h>
 
 extern const char str_00e7e0bc[];
@@ -379,7 +378,7 @@ class hkpRayHitCollector
     virtual void CollectRayHit(const hkpCdBody& cdBody, const ShapeRayCastOutput& hitInfo) = 0;
 };
 
-// Pack unit supplies static noinline overloads for both helpers:
+// Pack unit supplies static overloads for both helpers:
 // a960 Sph_Seg form puts the hitKeys (int*) param in EAX;
 // a610 Out-first form puts the out param in EDI.
 
@@ -389,7 +388,7 @@ struct DummyMultiSphere : hkpMultiSphereShape
 };
 
 // Ray-casts against the multi-sphere shape, transforms each hit normal into world space, and reports hits to the collector.
-// @f3 0x009ae050 (community match, verified in this file)
+// @f3 0x009ae050
 extern int g_extern();
 
 static __declspec(noinline) int FUN_009add70(const ShapeRayCastQuery* query, const hkVector4* spheres, int count, float* fractions, int* hitIndices)

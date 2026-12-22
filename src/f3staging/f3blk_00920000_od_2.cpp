@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00920000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00920000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x009360c0 (community match, verified in this file)
+// @f3 0x009360c0
 extern const char key0[], key1[], key2[], key3[], key4[];
 namespace f3m_009360c0 {
 struct Obj { int a; Obj* parent; };
@@ -32,7 +31,7 @@ void FUN_009360c0(void* dst, Obj* src) {
 }
 }   // namespace f3m_009360c0
 
-// @f3 0x00934030 (community match, verified in this file)
+// @f3 0x00934030
 namespace f3m_00934030 {
 struct Node { int FUN_0093d900(); };
 struct __declspec(align(8)) Key {
@@ -72,7 +71,7 @@ void FUN_00934030(void *a, void *b)
 }
 }   // namespace f3m_00934030
 
-// @f3 0x00925970 (community match, verified in this file)
+// @f3 0x00925970
 namespace f3m_00925970 {
 typedef float hkReal;
 

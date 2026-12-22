@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00a20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a20000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -1210,7 +1209,7 @@ extern void  __cdecl FUN_00a28ab0(FNVAnim* obj, unsigned int count, unsigned int
 extern FNVQuat* __cdecl FUN_00a6dd50(FNVQuat* out, FNVQuat* a, FNVQuat* b, FNVQuat* c);
 
 // For count >= 2, calls FUN_00a28ab0 then fills each key's q1 with FUN_00a6dd50 results from neighbouring q0 values, clamping the ends.
-// @f3 0x008a3270 (community match, verified in this file)
+// @f3 0x008a3270
 // pdb: NiBezRotKey::FillDerivedVals | NiBezRotKey.obj | fnv360_0822_retail, objrun_prop + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 void __cdecl NiBezRotKey_FillDerivedVals(FNVAnim* pAnim, unsigned int count, unsigned int flag)
 {

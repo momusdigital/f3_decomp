@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/imagespaceeffect.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceeffect.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/imagespaceeffect.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceeffect.cpp)
 
 struct ImageSpaceEffect;
 struct ImageSpaceEffectParam;
@@ -241,7 +240,7 @@ struct S_00ba3f20_Obj
     void SetEffectParams(unsigned int i);
     void ProcessItems(int a1, int a2, int a3, int a4);
 };
-// @f3 0x00b22b10 (community match, verified in this file)
+// @f3 0x00b22b10
 // pdb: ImageSpaceEffect::Render | ImageSpaceEffect.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: apGeometry, apRenderer, apParam, abEndFrame
 void S_00ba3f20_Obj::ProcessItems(int aiArg1, int aiArg2, int aiArg3, int aiArg4)

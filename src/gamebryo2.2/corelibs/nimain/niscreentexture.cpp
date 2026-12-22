@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/niscreentexture.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niscreentexture.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/niscreentexture.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niscreentexture.cpp)
 
 extern const void* g_011f5ee0;
 
@@ -506,7 +505,7 @@ struct SpawnedObject
     void FUN_00a5d3a0();
 };
 
-// @f3 0x00860d40 (community match, verified in this file)
+// @f3 0x00860d40
 // pdb: NiScreenTexture::CreateObject | NiScreenTexture.obj | fnv360_0822_retail, objrun, medium
 SpawnedObject* __cdecl FUN_00a958b0()
 {

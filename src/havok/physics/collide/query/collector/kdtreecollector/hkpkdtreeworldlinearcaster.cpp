@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/query/collector/kdtreecollector/hkpkdtreeworldlinearcaster.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/kdtreecollector/hkpkdtreeworldlinearcaster.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/query/collector/kdtreecollector/hkpkdtreeworldlinearcaster.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/kdtreecollector/hkpkdtreeworldlinearcaster.cpp)
 
 struct ThresholdRecord
 {
@@ -17,7 +16,7 @@ struct ThresholdHolder
     unsigned char* WriteThresholdFlag(unsigned char* output);
 };
 // Writes 1 to output when record->value is below 1.0f, otherwise 0, and returns output.
-// @f3 0x005740c0 (community match, verified in this file)
+// @f3 0x005740c0
 // pdb: hkContactPoint::operator= | CameraCaster.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: __that
 unsigned char* ThresholdHolder::WriteThresholdFlag(unsigned char* output) {

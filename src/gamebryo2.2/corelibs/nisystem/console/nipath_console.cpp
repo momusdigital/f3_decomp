@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern "C" int __cdecl FUN_00eccbdc(int, int);
 

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/constraint/chain/hkpconstraintchainutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/constraint/chain/hkpconstraintchainutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/constraint/chain/hkpconstraintchainutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/constraint/chain/hkpconstraintchainutil.cpp)
 
 struct SearchObject
 {
@@ -72,7 +71,7 @@ static char* XfSelectRec(char* rec)
     return 0;
 }
 
-// @f3 0x00a90f60 (community match, verified in this file)
+// @f3 0x00a90f60
 struct FUN_008d2970_cls
 {
     void FUN_008d2970(const __m128* m, const __m128* v);
@@ -195,7 +194,7 @@ struct ListB
 };
 
 // Returns 1 if FUN_00e5ad40 is nonzero or no key matches; else matches a1's m_14/m_18 to a2's list ends, calls a3 helpers, updates a2 and returns 0.
-// @f3 0x00a91590 (community match, verified in this file)
+// @f3 0x00a91590
 struct S_00a91590_Vec;
 struct S_00a91590_Pair;
 

@@ -1,13 +1,12 @@
 #include "f3_common.h"
-// src/havok/common/serialize/util/hknativepackfileutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hknativepackfileutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/util/hknativepackfileutils.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hknativepackfileutils.cpp)
 
 struct FUN_00dc0ed0_class
 {
     void FUN_00dc0ed0(int a, int b);
 };
 
-// @f3 0x00594950 (community match, verified in this file)
+// @f3 0x00594950
 void __cdecl FUN_00594470(int first, int second, FUN_00dc0ed0_class* object, int repeated);
 void FUN_00dc0ed0_class::FUN_00dc0ed0(int first, volatile int second) {
     FUN_00594470(first, second, this, second);
@@ -430,7 +429,7 @@ FUN_00dc0f80::FUN_00dc0f80()
 {}
 }  // namespace fnv_00dc0f80
 
-// @f3 0x00a80110 (community match, verified in this file)
+// @f3 0x00a80110
 namespace f3m_00a80110 {
 
 struct ValA8 { int u0, u4; void (__cdecl *cb)(void*); };

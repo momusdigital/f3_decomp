@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/contact/hkpsimplecontactconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/contact/hkpsimplecontactconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/contact/hkpsimplecontactconstraintdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/contact/hkpsimplecontactconstraintdata.cpp)
 
 extern "C" void __cdecl FUN_00d21a60(void* atom, unsigned short index, unsigned int arg);
 // hkpSimpleContactConstraintAtom: m_sizeOfAllAtoms at +0x02 (New Vegas Xbox 360 PDB).
@@ -64,7 +63,7 @@ struct S_00d92690
 };
 S_00d92690* hkpSimpleContactConstraintAtomUtil_allocateAtom(int cap, int a, int b, int maxCap);
 
-// @f3 0x00a26b70 (community match, verified in this file)
+// @f3 0x00a26b70
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct HeapD926F3
@@ -152,7 +151,7 @@ struct FUN_00d92f20
 };
 
 // Initialises the object's vtable and fields, allocates a buffer sized from first[0xd1] and second[0xd1], and zeroes the packet result header fields.
-// @f3 0x00a268d0 (community match, verified in this file)
+// @f3 0x00a268d0
 extern unsigned char DAT_00e7d7c8;
 // pdb: hkpSimpleContactConstraintData::hkpSimpleContactConstraintData | hkpSimpleContactConstraintData.obj | fnv360_0822_retail, call_seq, high
 // pdb params: constraint, bodyA, bodyB
@@ -222,7 +221,7 @@ struct FUN_00d93140_cls
     unsigned int hkpDynamicsCpIdMgr_newId(unsigned char value);
 };
 
-// @f3 0x00a26970 (community match, verified in this file)
+// @f3 0x00a26970
 void __cdecl FUN_00901f10(void* array, int sizeOfElement);
 
 // pdb: hkpDynamicsCpIdMgr::newId | hkpSimpleContactConstraintData.obj | fnv360_0822_retail, call_seq, high

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpworldviewerbase.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpworldviewerbase.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpworldviewerbase.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpworldviewerbase.cpp)
 
 // @fnv 0x00ddcdd0
 // pdb: hkpMeshWeldingUtility::modifyCombinedEdgesBitcode | hkpMeshWeldingUtility.obj | tesv_win, hash, low
@@ -108,7 +107,7 @@ class FUN_00ddccb0_cls : public BDDCCB0ReferencedObject, public BDDCCB0Process, 
     BDDCCB0PhysicsContext* m_pkContext;
 };
 
-// @f3 0x00a648d0 (community match, verified in this file)
+// @f3 0x00a648d0
 // pdb: hkpWorldViewerBase::hkpWorldViewerBase | hkpWorldViewerBase.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: contexts
 FUN_00ddccb0_cls::FUN_00ddccb0_cls(const BDDCCB0Array<BDDCCB0ProcessContext*>& kContexts) throw()
@@ -147,7 +146,7 @@ struct Flag
 };
 
 // Compares unk08 of two Item objects and returns a Flag holding whether the first is less than the second.
-// @f3 0x00a58ad0 (community match, verified in this file)
+// @f3 0x00a58ad0
 // pdb: weightedNeighbourLess | hkGeomConvexHullBuilder.obj | tesv_win, hash, low
 Flag __cdecl FUN_00ddcda0(Item* left, Item* right) {
     bool result;

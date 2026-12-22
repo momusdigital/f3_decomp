@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_004e0000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_004e0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x004fed60 (community match, verified in this file)
+// @f3 0x004fed60
 extern float FUN_00dbea4c;
 #include <malloc.h>
 #include <stdlib.h>
@@ -432,7 +431,7 @@ bool Obj::FUN_004fed60(Input* file) {
 }
 }   // namespace f3m_004fed60
 
-// @f3 0x004ec240 (community match, verified in this file)
+// @f3 0x004ec240
 #include <math.h>
 extern float FUN_00dcdb90;
 namespace f3m_004ec240 {
@@ -657,7 +656,7 @@ bool Obj::FUN_004ec240(V* point,bool a,bool b,Entry* out,int* index,bool mode) {
 }
 }   // namespace f3m_004ec240
 
-// @f3 0x004ffdb0 (community match, verified in this file)
+// @f3 0x004ffdb0
 #include <string.h>
 #include <intrin.h>
 

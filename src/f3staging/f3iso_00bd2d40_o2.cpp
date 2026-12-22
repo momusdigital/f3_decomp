@@ -6,7 +6,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00bd2d40 (community match, verified in this file)
+// @f3 0x00bd2d40
 class NiPoint3
 {
 public:

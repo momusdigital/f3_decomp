@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/collectioncollection3/hkpcollectioncollectionagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/collectioncollection3/hkpcollectioncollectionagent3.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/collectioncollection3/hkpcollectioncollectionagent3.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/collectioncollection3/hkpcollectioncollectionagent3.cpp)
 
 extern "C" void __cdecl InitAndReturnTail(void*, void*, void*);
 extern "C" void __cdecl FUN_00d34db0(void*, void*, void*);
@@ -77,7 +76,7 @@ void FUN_00d36270(D36270Data*);
 struct D362Script {
     void AddEntry(D36270Data*, int row, int column);
 };
-// @f3 0x009d1070 (community match, verified in this file)
+// @f3 0x009d1070
 // pdb: hkpCollectionCollectionAgent3::registerAgent3 | hkpCollectionCollectionAgent3.obj | tesv_win, caller_sim, low
 void FUN_00d362c0(D362Script* script)
 {
@@ -123,7 +122,7 @@ void __cdecl FUN_00d34d30(void* a, void* b, void* c, void* d)
 extern "C" void __cdecl FUN_00da4900(void*, void*);
 
 // Fills a Local struct with a3 through a7 and the m10() results of the objects at a3 and a4, then calls FUN_00da4900 with a2 and the struct.
-// @f3 0x009ce320 (community match, verified in this file)
+// @f3 0x009ce320
 struct Obj6 {
     virtual void* m00();
     virtual void* m04();

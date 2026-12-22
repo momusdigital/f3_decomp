@@ -1,8 +1,7 @@
 // staging/blk_00e40000_o2.cpp: KnotVector, ThunkDerived, FourComponentVector, Quat4 and more (49 functions)
 #include "f3_common.h"
 #include "fnv_asm_helpers.h"
-// src/staging/blk_00e40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e40000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -12,7 +11,7 @@ struct FUN_00e4e400_class {
     FUN_00e4e400_class* __thiscall FUN_00e4e400();
 };
 
-// @f3 0x00424f00 (community match, verified in this file)
+// @f3 0x00424f00
 struct A8AE50Stream
 {
     virtual void unk00();
@@ -208,7 +207,7 @@ struct FUN_00e43f30_cls {
     FUN_00e43f30_cls();
 };
 
-// @f3 0x004f4180 (community match, verified in this file)
+// @f3 0x004f4180
 FUN_00e43f30_cls::FUN_00e43f30_cls() {
     *(unsigned int*)&m_14 = 0x80000000u;
     *(unsigned int*)&m_0c = 0;
@@ -427,7 +426,7 @@ struct S_00e4af60_class {
 
 extern int DAT_010ec1fc;
 
-// @f3 0x00a0a240 (community match, verified in this file)
+// @f3 0x00a0a240
 struct S_00e4af60_inner {
     void FUN_00922cb0();
 };
@@ -537,7 +536,7 @@ struct FUN_00e53180_cls {
     FUN_00e53180_cls(const float* pSrc);
 };
 
-// @f3 0x005686c0 (community match, verified in this file)
+// @f3 0x005686c0
 // pdb: hkpCdPointCollector::`scalar deleting destructor' | CameraCaster.obj | fnv360_1110_retail, objrun, medium
 FUN_00e53180_cls::FUN_00e53180_cls(const float* pSrc)
 {
@@ -562,7 +561,7 @@ struct FUN_00e531a0_struct {
 };
 
 // Adds the four float components of other into this object's components and returns this.
-// @f3 0x00432b70 (community match, verified in this file)
+// @f3 0x00432b70
 FUN_00e531a0_struct* FUN_00e531a0_struct::FUN_00e531a0(const FUN_00e531a0_struct* other) {
     m_00 = other->m_00 + m_00;
     m_04 = other->m_04 + m_04;
@@ -582,7 +581,7 @@ struct FUN_00e531d0_cls {
 };
 
 // Subtracts the four floats pointed to by pOther from m_00..m_0c and returns this.
-// @f3 0x00432ba0 (community match, verified in this file)
+// @f3 0x00432ba0
 FUN_00e531d0_cls* FUN_00e531d0_cls::FUN_00e531d0(const float* other) {
     m_00 -= other[0];
     m_04 -= other[1];
@@ -600,7 +599,7 @@ struct FUN_00e53200_cls {
 };
 
 // Multiplies the four float members m_00, m_04, m_08 and m_0c by s.
-// @f3 0x006b1f50 (community match, verified in this file)
+// @f3 0x006b1f50
 // pdb: NiPoint3::operator*= | MultiBoundMarkerData.obj | fnv360_0822_debug, call_gap, low, conflict (skyrim: TESHavokUtilities::AddVelocity)
 // pdb params: fScalar
 FUN_00e53200_cls::FUN_00e53200_cls(float afScale)
@@ -643,7 +642,7 @@ float* __cdecl FUN_00e533a0(float* pOut, float fValue, SpawnedObject* pObj)
 }
 
 // Returns a FourComponentVector whose components are each passed through FUN_00ec6940.
-// @f3 0x007e02b0 (community match, verified in this file)
+// @f3 0x007e02b0
 namespace f3m_007e02b0 {
 struct NP3_7e02b0 { float x, y, z; };
 struct V2_7e02b0 { float a, b; };
@@ -1781,7 +1780,7 @@ struct MotorObject {
     MotorObject* FUN_00e444c0();
 };
 // Zeroes value40, value44, vector20 and vector30, sets vtable to DAT_010e6834, calls FUN_00d2b260(0, 0) and returns this.
-// @f3 0x00a73270 (community match, verified in this file)
+// @f3 0x00a73270
 static __forceinline void SetZero4(__m128* v)
 {
     float* f = reinterpret_cast<float*>(v);
@@ -1806,7 +1805,7 @@ MotorObject* MotorObject::FUN_00e444c0()
 
 
 // Calls FUN_00e46f20, sets vtable to DAT_010ec004, sets type to 4 when flag.finishing is true, and returns this.
-// @f3 0x00bce490 (community match, verified in this file)
+// @f3 0x00bce490
 namespace f3m_00bce490 {
 namespace f3m_00bce490 {
 struct Holder00bce490 {
@@ -2110,7 +2109,7 @@ struct ChainArray {
 
 void __cdecl ResizeAudioStream(void* pAllocator, void* pArray, int auiNewSize);
 
-// @f3 0x00a914e0 (community match, verified in this file)
+// @f3 0x00a914e0
 void __cdecl FUN_00901f10(void* array, int sizeOfElement);
 // pdb: hkpConstraintChainUtil::getAdjointEntities | hkpConstraintChainUtil.obj | fnv360_0822_retail, call_gap, high
 // pdb params: allConstraints, entity, entitiesOut, constraintsOut
@@ -2539,7 +2538,7 @@ struct FUN_00cf3ea0 : Se5b160_RefObj {
 };
 typedef FUN_00cf3ea0 Se5b160_Instance;
 
-// @f3 0x00a90d40 (community match, verified in this file)
+// @f3 0x00a90d40
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 
@@ -2737,7 +2736,7 @@ struct E5B130Object {
 };
 
 // Calls FUN_00d85ba0 with finishFlags, then iterates the three item pointers and calls FUN_00c90510 on each non-null item.
-// @f3 0x00615e50 (community match, verified in this file)
+// @f3 0x00615e50
 // Candidate for 0x00615e50.
 // The matching body (member FUN_00615e50) is the byte-exact function.
 // Also provide a definition for the stale overload declaration
@@ -3100,10 +3099,10 @@ struct QueryMachine {
         --absolute; --dest;
         for(;dest>=groups;--dest,--absolute) {
             PlaneGroup* g=dest; PlaneVector PlaneGroup::* yfield=&PlaneGroup::y; PlaneVector PlaneGroup::* zfield=&PlaneGroup::z;
-             absolute->x.setAbs4(g->x); 
-            absolute->y.setAbs4((g->*yfield)); 
-            absolute->z.assign(_mm_and_ps(DAT_01017d10,(g->*zfield).quad())); 
-            absolute->w.setZero4(); 
+             absolute->x.setAbs4(g->x);
+            absolute->y.setAbs4((g->*yfield));
+            absolute->z.assign(_mm_and_ps(DAT_01017d10,(g->*zfield).quad()));
+            absolute->w.setZero4();
 
         const PlaneVector& offset = code->origin;
 

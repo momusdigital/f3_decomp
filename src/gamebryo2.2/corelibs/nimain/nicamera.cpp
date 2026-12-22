@@ -289,7 +289,7 @@ struct FUN_00a71920_shell
     void FUN_00a71920(StrArr* strings);
 };
 
-// @f3 0x0083bd00 (community match, verified in this file)
+// @f3 0x0083bd00
 // pdb: NiCamera::GetViewerStrings | NiCamera.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void FUN_00a71920_shell::FUN_00a71920(StrArr* strings)

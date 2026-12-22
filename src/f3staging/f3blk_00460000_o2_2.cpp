@@ -3,13 +3,12 @@
 #include <windows.h>
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_00460000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00460000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x004699b0 (community match, verified in this file)
+// @f3 0x004699b0
 namespace f3m_004699b0 {
 
 class RefCountedV {
@@ -45,7 +44,7 @@ RefHolderV::RefHolderV(RefCountedV* object, int value8, int value0)
 }
 }   // namespace f3m_004699b0
 
-// @f3 0x0046da70 (community match, verified in this file)
+// @f3 0x0046da70
 namespace f3m_0046da70 {
 
 class NiRefObject {
@@ -90,7 +89,7 @@ BGSPrimitive::~BGSPrimitive()
 }
 }   // namespace f3m_0046da70
 
-// @f3 0x0046dbe0 (community match, verified in this file)
+// @f3 0x0046dbe0
 namespace f3m_0046dbe0 {
 
 
@@ -145,7 +144,7 @@ BGSPrimitiveBox::BGSPrimitiveBox()
 }
 }   // namespace f3m_0046dbe0
 
-// @f3 0x0046c8c0 (community match, verified in this file)
+// @f3 0x0046c8c0
 #include <windows.h>
 extern char* g_nullStringHandleAL;
 namespace f3m_0046c8c0 {
@@ -264,7 +263,7 @@ void PlaneOwnerAL46::FUN_0046c8c0()
 }
 }   // namespace f3m_0046c8c0
 
-// @f3 0x00469140 (community match, verified in this file)
+// @f3 0x00469140
 namespace f3m_00469140 {
 class Culler_469140 {
 public:
@@ -345,7 +344,7 @@ BSCullingProcess::~BSCullingProcess()
 }
 }   // namespace f3m_00469140
 
-// @f3 0x0046c770 (community match, verified in this file)
+// @f3 0x0046c770
 namespace f3m_0046c770 {
 namespace f3m_0046c770 {
 struct RefObj
@@ -402,7 +401,7 @@ Obj46c770::Obj46c770() : unk14(0.0f)
 }
 }   // namespace f3m_0046c770
 
-// @f3 0x00470960 (community match, verified in this file)
+// @f3 0x00470960
 #include <string.h>
 extern const char* DAT_00f4c434[5];
 extern const char DAT_00dbfbfc[];
@@ -482,7 +481,7 @@ int FUN_00470960(Obj470960* p1, Rec470960* p2)
 }
 }   // namespace f3m_00470960
 
-// @f3 0x00475020 (community match, verified in this file)
+// @f3 0x00475020
 extern void* DAT_01090a78;
 namespace f3m_00475020 {
 
@@ -519,7 +518,7 @@ void Ref47::FUN_00475020() {
 }
 }   // namespace f3m_00475020
 
-// @f3 0x00461690 (community match, verified in this file)
+// @f3 0x00461690
 extern int DAT_00f5aca8[];
 extern int DAT_00f5acac[];
 namespace f3m_00461690 {
@@ -646,7 +645,7 @@ int Owner_00461690::Animation_PlayGroup(int p1, int p2, int p3, int p4)
 }
 }   // namespace f3m_00461690
 
-// @f3 0x004792a0 (community match, verified in this file)
+// @f3 0x004792a0
 namespace f3m_004792a0 {
 
 extern const char* DAT_00e207a8;
@@ -766,7 +765,7 @@ void FixedStrings_KillSDM() {
 }
 }   // namespace f3m_004792a0
 
-// @f3 0x00469a50 (community match, verified in this file)
+// @f3 0x00469a50
 #include <windows.h>
 namespace f3m_00469a50 {
 struct F3RefCounted {
@@ -791,7 +790,7 @@ FUN_00469a50::~FUN_00469a50() {
 }
 }   // namespace f3m_00469a50
 
-// @f3 0x00462020 (community match, verified in this file)
+// @f3 0x00462020
 namespace f3m_00462020 {
 
 namespace F3NativeAnimUpdate {
@@ -2491,7 +2490,7 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
 }
 }   // namespace f3m_00462020
 
-// @f3 0x0046df60 (community match, verified in this file)
+// @f3 0x0046df60
 namespace f3m_0046df60 {
 // ---------------------------------------------------------------------------
 // stand-ins for the unnamed code and data this function uses
@@ -2931,7 +2930,7 @@ void MyThis::FUN_0046df60()
 }
 }   // namespace f3m_0046df60
 
-// @f3 0x00472750 (community match, verified in this file)
+// @f3 0x00472750
 namespace f3m_00472750 {
 
 

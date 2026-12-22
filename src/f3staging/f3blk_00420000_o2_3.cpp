@@ -1,12 +1,11 @@
 #include <windows.h>
 #include <string.h>
-// src/f3staging/f3blk_00420000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00420000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00433170 (community match, verified in this file)
+// @f3 0x00433170
 namespace f3m_00433170 {
 struct Item1117 {
     int unk00;
@@ -39,7 +38,7 @@ bool __fastcall TES_IsCellLoaded(void* context, void* unused, Item1117* item, bo
 }
 }   // namespace f3m_00433170
 
-// @f3 0x00434d90 (community match, verified in this file)
+// @f3 0x00434d90
 namespace f3m_00434d90 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 namespace f3m_00434d90 {

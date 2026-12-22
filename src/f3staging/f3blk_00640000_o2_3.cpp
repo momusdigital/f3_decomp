@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00640000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00640000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x006453a0 (community match, verified in this file)
+// @f3 0x006453a0
 namespace f3m_006453a0 {
 struct Tile6453A0 {void FUN_00bee190(unsigned,float,int);};
 // pdb: HUDMainMenu::SetBrightness | HUDMainMenu.obj | fnv360_0721_beta, objrun, medium
@@ -12,7 +11,7 @@ struct Tile6453A0 {void FUN_00bee190(unsigned,float,int);};
 void FUN_006453a0(Tile6453A0* tile,unsigned mode){switch(mode){case 2:tile->FUN_00bee190(0xff5,255.0f,1);break;case 1:case 3:tile->FUN_00bee190(0xff5,175.0f,1);break;case 4:tile->FUN_00bee190(0xff5,44.0f,1);case 5:tile->FUN_00bee190(0xff5,100.0f,1);break;default:tile->FUN_00bee190(0xff5,255.0f,1);}}
 }   // namespace f3m_006453a0
 
-// @f3 0x00657580 (community match, verified in this file)
+// @f3 0x00657580
 namespace f3m_00657580 {
 namespace f3m_00657580 {
 

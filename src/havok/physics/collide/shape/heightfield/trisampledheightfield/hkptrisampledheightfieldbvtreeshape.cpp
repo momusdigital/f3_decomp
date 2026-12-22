@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldbvtreeshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldbvtreeshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldbvtreeshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldbvtreeshape.cpp)
 
 #include "havok/hkpTriSampledHeightFieldBvTreeShape.h"
 
@@ -47,7 +46,7 @@ class FUN_00d268f0_Shape
 };
 
 // Calls ComputeAabbFromTransform(a, b, c, &buffer), then calls CollectHits with that buffer and d.
-// @f3 0x009a82c0 (community match, verified in this file)
+// @f3 0x009a82c0
 struct Task1475Bounds {float minX,minY,minZ,minW,maxX,maxY,maxZ,maxW;};
 struct Task1475ShapeView {
  virtual void slot00();
@@ -214,7 +213,7 @@ struct TriSampledHeightFieldBvTreeShapeq : public hkpTriSampledHeightFieldBvTree
 };
 
 // Appends shape keys for grid cells overlapping aabbIn to hits; with bounds checking, drops them if all sampled heights are above or below the AABB.
-// @f3 0x009a88c0 (community match, verified in this file)
+// @f3 0x009a88c0
 namespace hk9a88c0
 {
 typedef float  hkReal;

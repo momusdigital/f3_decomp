@@ -72,7 +72,7 @@ typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : -1];
 
 int __cdecl TruncateFloatToInt(float);
 
-// @f3 0x00501250 (community match, verified in this file)
+// @f3 0x00501250
 int __cdecl FUN_00c01895(double value);
 int __cdecl FUN_00c018aa(double value);
 

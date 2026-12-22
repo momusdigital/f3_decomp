@@ -395,7 +395,7 @@ struct FUN_00ba8e50_cls : FUN_00ba8e50_base
 };
 
 // Initializes the object: calls InitBase, sets the vtable pointer, and zeroes or defaults the member fields, returning this.
-// @f3 0x00b2afb0 (community match, verified in this file)
+// @f3 0x00b2afb0
 extern int DAT_00e9ef88;
 // pdb: BSShaderProperty::BSShaderProperty | BSShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 FUN_00ba8e50_cls* FUN_00ba8e50_cls::FUN_00ba8e50()
@@ -630,7 +630,7 @@ struct ShaderPropertyRecord
     void WriteToSettingArray(SettingArray* output);
 };
 // Serializes shader flags, alpha, fade, depth, specular, shader type, material, and flag list entries into a SettingArray via text and numeric tokens.
-// @f3 0x00b2b9f0 (community match, verified in this file)
+// @f3 0x00b2b9f0
 struct BaseWriter
 {
     void FUN_008608e0(SettingArray*);

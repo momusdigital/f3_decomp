@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00c00000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c00000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -328,7 +327,7 @@ void __thiscall FUN_00c036e0_class::FUN_00c036e0(int a)
     *(int*)((char*)this + 0x58) = a;
 }
 
-// @f3 0x00b88310 (community match, verified in this file)
+// @f3 0x00b88310
 // pdb: EnableStages | Lighting30Shader_Preset.obj | fnv360_0822_debug, callee_sim, low
 // pdb params: b0, b1, b2, b3, b4, b5, b6, b7
 int PackBits(char a, char b, char c, char d, char e, char f, char g, char h)
@@ -677,7 +676,7 @@ struct FUN_00c04310_class
     void __thiscall ReleaseStagePasses(int);
 };
 
-// @f3 0x00b86920 (community match, verified in this file)
+// @f3 0x00b86920
 void __thiscall FUN_00c04310_class::ReleaseStagePasses(int)
 {
     StageReturnPtr stageReturn;
@@ -1016,7 +1015,7 @@ struct Holder
 char* __cdecl FUN_00a7d490(char const* name, unsigned short value);
 
 // Appends the pLocalBound string and the instance count string to the given string array, growing it as needed.
-// @f3 0x00b8e780 (community match, verified in this file)
+// @f3 0x00b8e780
 // pdb: TallGrassTriStrips::GetViewerStrings | TallGrassTriStrips.obj | fnv360_0822_retail, ustr_rel, medium
 // pdb params: apStrings
 void Holder::AppendBoundInfo(StrArr* strings)
@@ -2654,7 +2653,7 @@ struct FUN_00c05880_cls
     FUN_00c05880_cls* FUN_00c05880();
 };
 
-// @f3 0x00408db0 (community match, verified in this file)
+// @f3 0x00408db0
 struct FUN_00405930_base
 {
     void FUN_00405930();
@@ -9400,7 +9399,7 @@ struct Owner
     NiD3DShaderConstantMap* vertex;
     void InitShaderConstantMaps();
 };
-// @f3 0x00b88430 (community match, verified in this file)
+// @f3 0x00b88430
 extern StatePtr DAT_01176c60[112];
 extern unsigned DAT_011767c8[112], DAT_01176608[112];
 extern ConstantEntryStandin* DAT_01176e20[17];
@@ -11277,7 +11276,7 @@ struct C0CD80Shader
 };
 
 // For certain technique values, stores the renderer's primary and secondary objects, and a tertiary one from a manager item, into the global shader's passes.
-// @f3 0x00b8e1b0 (community match, verified in this file)
+// @f3 0x00b8e1b0
 extern int DAT_01091980;
 extern int DAT_0116f300;
 extern unsigned int DAT_0116efd4;
@@ -11383,7 +11382,7 @@ struct BloodUpdater : ShaderUpdater
 };
 
 // Dispatches on kind to update shader entry table values from geom, calling helper methods like SetupTextureStages or SetNodeResultValue.
-// @f3 0x00b8e340 (community match, verified in this file)
+// @f3 0x00b8e340
 void BloodUpdater::FUN_00c0cf10(unsigned int kind, SplatterGeom* geom)
 {
     ShaderEntryTable* table = (ShaderEntryTable*)DAT_0126f74c;

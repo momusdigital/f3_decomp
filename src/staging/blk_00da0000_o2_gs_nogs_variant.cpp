@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00da0000_o2_gs_nogs_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/staging/blk_00da0000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00da0000_o2_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00da0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00da0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 void* __cdecl InitAndReturnTail(void* a, void* b, void* c);
 extern int DAT_010c6bec;
@@ -488,7 +485,7 @@ struct StackTracer
     DebugFunctions* functions;
     void FUN_00da2990(unsigned int* addresses, int count, void(__cdecl* output)(const char*, void*), void* context);
 };
-// @f3 0x009af7a0 (community match, verified in this file)
+// @f3 0x009af7a0
 extern char DAT_00e7e230[];
 
 extern char DAT_00e7e208[];

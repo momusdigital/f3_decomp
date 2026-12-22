@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern "C" unsigned int __cdecl Crc32ShiftRight8(unsigned int);
 struct StateObject

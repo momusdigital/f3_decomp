@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/internal/collide/mopp/machine/hkpmoppearlyexitobbvirtualmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppearlyexitobbvirtualmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/mopp/machine/hkpmoppearlyexitobbvirtualmachine.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppearlyexitobbvirtualmachine.cpp)
 
 class hkBool {
 public:
@@ -22,7 +21,7 @@ struct S_00e647e0 {
     void FUN_00e63f10(S_00e647e0_Local* l, S_00e647e0_Shape* shape);
     hkBool SetupAndProcessShape(S_00e647e0_Input* input, const void* b, const void* c, const void* d);
 };
-// @f3 0x00a9ad60 (community match, verified in this file)
+// @f3 0x00a9ad60
 struct S_00e647e0_Shape;
 struct S_00e647e0_Stubs {
     void FUN_00a9a9a0(const void* a, const void* b, const void* c, S_00e647e0_Local* out);

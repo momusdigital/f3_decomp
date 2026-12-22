@@ -1,9 +1,8 @@
-// src/f3staging/f3blk_00920000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00920000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x00924630 (community match, verified in this file)
+// @f3 0x00924630
 #include <math.h>
 namespace f3m_00924630 {
 
@@ -63,7 +62,7 @@ void F3M_00924630::FUN_00924630(const float* v)
 }
 }   // namespace f3m_00924630
 
-// @f3 0x0092a8f0 (community match, verified in this file)
+// @f3 0x0092a8f0
 namespace f3m_0092a8f0 {
 namespace c_0092a8f0 {
 struct __declspec(align(16)) Vec4 {
@@ -99,7 +98,7 @@ Derived::Derived(void* info) : Base(info)
 }
 }   // namespace f3m_0092a8f0
 
-// @f3 0x0092ded0 (community match, verified in this file)
+// @f3 0x0092ded0
 #include <math.h>
 extern float DAT_00e3723c;
 namespace f3m_0092ded0 {
@@ -297,7 +296,7 @@ void Action::hkpMouseSpringAction_applyAction(const Step& step){
 }
 }   // namespace f3m_0092ded0
 
-// @f3 0x00936710 (community match, verified in this file)
+// @f3 0x00936710
 namespace f3m_00936710 {
 // getTypeValueFromEnumName (static, hkCompat_hk400b1_hk400b2.cpp) written from the Havok 5.5.0 SDK (hkCompat.lib,
 // hkCompat_hk400b1_hk400b2.obj, hybrid debug records lines 258-263: one call chain on line 260, HK_ASSERT on line 261
@@ -372,7 +371,7 @@ void setBallSocketAtomData(hkClassAccessor& ballSocket)
 }
 }   // namespace f3m_00936710
 
-// @f3 0x00929670 (community match, verified in this file)
+// @f3 0x00929670
 namespace f3m_00929670 {
 // FUN_00929670 = Havok 5.5.0 hkpWorldOperationUtil::setRigidBodyMotionType (hkpDynamics.lib, hkpWorldOperationUtil.obj).
 // Written from the SDK headers and the library objects' debug records (the .cpp is not shipped); reduced from

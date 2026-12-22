@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpweldingviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpweldingviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpweldingviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpweldingviewer.cpp)
 
 struct FUN_00dd9380_class
 {
@@ -172,7 +171,7 @@ class FUN_00d62720 : public D62720Base, public D62720Listener
 };
 
 // Destructor that unregisters this listener from every island in the world, if a world is set.
-// @f3 0x009f6040 (community match, verified in this file)
+// @f3 0x009f6040
 #include <windows.h>
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern DWORD DAT_010f3170;
@@ -218,7 +217,7 @@ struct Viewer
 extern "C" void* __cdecl FUN_00c85750();
 
 // Allocates a 0x2c-byte Viewer from the manager's pool, sets its size field, constructs it with arg, and returns a pointer offset by 8 or null.
-// @f3 0x009ef7e0 (community match, verified in this file)
+// @f3 0x009ef7e0
 #include <windows.h>
 
 extern DWORD DAT_010f3170;

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/internal/collide/mopp/builder/mediator/cachedshape/hkpmoppcachedshapemediator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/mediator/cachedshape/hkpmoppcachedshapemediator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/mopp/builder/mediator/cachedshape/hkpmoppcachedshapemediator.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/mediator/cachedshape/hkpmoppcachedshapemediator.cpp)
 
 // @fnv 0x00dd55d0
 // pdb: hkpMoppCachedShapeMediator::getPrimitiveProperties | hkpMoppCachedShapeMediator.obj | fnv360_0822_retail, vtable, high
@@ -213,7 +212,7 @@ class FUN_00dd5cd0_cls
 };
 
 // Iterates count items from m_pMgr starting at m, calling ComputeAxisRanges on each item whose v14() is nonzero, advancing m via v0c.
-// @f3 0x00a55900 (community match, verified in this file)
+// @f3 0x00a55900
 struct Item463 { unsigned int unk00,unk04,unk08; int kind; };
 // pdb: hkpMoppCachedShapeMediator::setSplittingPlaneDirections | hkpMoppCachedShapeMediator.obj | fnv360_0822_retail, vtable, high
 // pdb params: directions, numDirections

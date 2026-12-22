@@ -126,7 +126,7 @@ char* __cdecl FUN_00a7d490(char const* name, unsigned short value);
 char* __cdecl FUN_00a7d550(char const* name, float value);
 
 // Appends formatted spawn-setting name/value strings to the StrArr, growing it when full.
-// @f3 0x00ac44a0 (community match, verified in this file)
+// @f3 0x00ac44a0
 // pdb: NiPSysSpawnModifier::GetViewerStrings | NiPSysSpawnModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)

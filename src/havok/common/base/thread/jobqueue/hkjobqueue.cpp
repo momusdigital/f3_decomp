@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/thread/jobqueue/hkjobqueue.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/thread/jobqueue/hkjobqueue.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/thread/jobqueue/hkjobqueue.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/thread/jobqueue/hkjobqueue.cpp)
 
 void FUN_00d043c0(void*, int);
 
@@ -597,7 +596,7 @@ struct hkQueue128
 };
 
 // Grows the underlying element array to at least n slots, copying existing nodes and resetting the ring indices.
-// @f3 0x00a222a0 (community match, verified in this file)
+// @f3 0x00a222a0
 extern void* DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(void* allocator);
 struct S_00d056a0_Heap

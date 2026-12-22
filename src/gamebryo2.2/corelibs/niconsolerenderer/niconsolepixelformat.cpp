@@ -3,7 +3,7 @@
 #include "niconsolepixelformat_pc_types.h"
 
 // Maps a NiPixelFormat to a D3DFORMAT: returns the renderer hint if set, otherwise selects a format from the pixel format, bit depth and channel masks.
-// @f3 0x00881ef0 (community match, verified in this file)
+// @f3 0x00881ef0
 struct PixelBitReader { unsigned char FUN_00842010(NiPixelFormat::Component) const; };
 // pdb: NiXenonPixelFormat::DetermineD3DFormat | NiXenonPixelFormat.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: NiDX9PixelFormat::DetermineD3DFormat)
 // pdb params: kDesc

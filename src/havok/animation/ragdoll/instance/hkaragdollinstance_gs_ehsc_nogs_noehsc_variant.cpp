@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/animation/ragdoll/instance/hkaragdollinstance_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/ragdoll/instance/hkaragdollinstance_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/instance/hkaragdollinstance.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/instance/hkaragdollinstance.cpp)
 #include "havok/hkaRagdollInstance.h"
 struct ArrayAllocator
 {
@@ -295,7 +292,7 @@ static void FUN_00ce0ff0(SubObj* object, Pose32* pose)
     _mm_store_ps(reinterpret_cast<float*>(pose), result.value);
 }
 
-// @f3 0x00960bd0 (community match, verified in this file)
+// @f3 0x00960bd0
 #include <math.h>
 
 struct AxisVec

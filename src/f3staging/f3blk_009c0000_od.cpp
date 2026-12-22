@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_009c0000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_009c0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x009de740 (community match, verified in this file)
+// @f3 0x009de740
 extern int g_tab[];
 namespace f3m_009de740 {
 struct __declspec(align(16)) V4 { float x, y, z, w; };
@@ -30,7 +29,7 @@ void __stdcall FUN_009de740(unsigned int** a0, int u1, int u2, V4* apStream, int
 }
 }   // namespace f3m_009de740
 
-// @f3 0x009d29b0 (community match, verified in this file)
+// @f3 0x009d29b0
 namespace f3m_009d29b0 {
 struct __declspec(align(16)) Vec_x { float x,y,z,w;
     __forceinline void setAdd(const Vec_x& a,float bx,float by,float bz,float bw) {
@@ -91,7 +90,7 @@ void hkpMultiSphereAgent_staticGetPenetrations(const Body_x& a,const Body_x& b,c
 }
 }   // namespace f3m_009d29b0
 
-// @f3 0x009d1840 (community match, verified in this file)
+// @f3 0x009d1840
 #include <intrin.h>
 extern unsigned DAT_0116913c;
 namespace f3m_009d1840 {
@@ -301,7 +300,7 @@ void __cdecl FUN_009d1840(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const 
 }
 }   // namespace f3m_009d1840
 
-// @f3 0x009c6780 (community match, verified in this file)
+// @f3 0x009c6780
 #include <math.h>
 namespace f3m_009c6780 {
 
@@ -689,7 +688,7 @@ void __cdecl hkpSphereBoxAgent_staticGetClosestPoints(const N9c6780::hkpCdBody& 
 }
 }   // namespace f3m_009c6780
 
-// @f3 0x009db1a0 (community match, verified in this file)
+// @f3 0x009db1a0
 #include <math.h>
 extern double DAT_00db38b0;
 namespace f3m_009db1a0 {
@@ -745,7 +744,7 @@ void Obj::FUN_009db1a0(float angle)
 }
 }   // namespace f3m_009db1a0
 
-// @f3 0x009d26b0 (community match, verified in this file)
+// @f3 0x009d26b0
 namespace f3m_009d29b0 {
 inline void Add867(Vec_x& out,const Vec_x& a,const float& bx,const float& by,const float& bz,const float& bw) {
 out.x=bx+a.x;
@@ -785,7 +784,7 @@ void hkpMultiSphereAgent_staticLinearCast(const Body_x& a,const Body_x& b,const 
 }
 }
 
-// @f3 0x009c5c30 (community match, verified in this file)
+// @f3 0x009c5c30
 #include <intrin.h>
 #include <math.h>
 
@@ -906,7 +905,7 @@ void hkpSphereBoxAgent_staticGetPenetrations(S009c5c30_A* a, S009c5c30_B* b, uns
 
 }
 
-// @f3 0x009ca130 (community match, verified in this file)
+// @f3 0x009ca130
 #include <intrin.h>
 namespace f3m_009ca130 {
 // 0x009ca130: hkBoxBoxAgent3::process(const hkpAgent3ProcessInput& input, hkpAgentEntry* entry, hkpAgentData*
@@ -1204,7 +1203,7 @@ void* __cdecl hkBoxBoxAgent3_process(const f3m_009ca130::hkpAgent3ProcessInput& 
 }
 }   // namespace f3m_009ca130
 
-// @f3 0x009ca610 (community match, verified in this file)
+// @f3 0x009ca610
 #include <intrin.h>
 namespace f3m_009ca610 {
 // 0x009ca610: hkpBoxBoxAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
@@ -1508,7 +1507,7 @@ void hkpBoxBoxAgent::hkpBoxBoxAgent_processCollision(const hkpCdBody& bodyA, con
 }  // namespace f3m_009ca610
 }   // namespace f3m_009ca610
 
-// @f3 0x009c2530 (community match, verified in this file)
+// @f3 0x009c2530
 extern unsigned DAT_0116913c;
 namespace f3m_009c2530 {
 namespace S009c2530_ns {
@@ -1783,7 +1782,7 @@ storeId:
 }
 }   // namespace f3m_009c2530
 
-// @f3 0x009c4bb0 (community match, verified in this file)
+// @f3 0x009c4bb0
 namespace f3m_009c4bb0 {
 namespace S009c4bb0_ns {
 
@@ -1926,7 +1925,7 @@ void S009c4bb0_caller()
 }
 }   // namespace f3m_009c4bb0
 
-// @f3 0x009d5360 (community match, verified in this file)
+// @f3 0x009d5360
 // 0x009d5360: hkpStorageExtendedMeshShape::addTrianglesSubpart(const hkpExtendedMeshShape::TrianglesSubpart& partIn) of
 // Havok 5.5.0 (hkpCollide, hkpStorageExtendedMeshShape.cpp; compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-): adds a
 // triangles subpart whose data the shape stores itself. It appends a fresh subpart, creates a MeshSubpartStorage,
@@ -3241,7 +3240,7 @@ void hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape_addTrianglesSubpar
 
 }  // namespace f3m_009d5360
 
-// @f3 0x009ceea0 (community match, verified in this file)
+// @f3 0x009ceea0
 #include <math.h>
 namespace S9ceea0_ {
 typedef float  hkReal;

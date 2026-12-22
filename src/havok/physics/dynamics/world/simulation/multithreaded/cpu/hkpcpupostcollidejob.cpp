@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpupostcollidejob.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpupostcollidejob.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpupostcollidejob.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpupostcollidejob.cpp)
 
 extern "C" unsigned __int64 __rdtsc(void);
 #include <xmmintrin.h>
@@ -92,7 +91,7 @@ struct TlsObject
 };
 
 // Accumulates shape data into a shared Accum under a lock, logs timing events, and optionally calls a target class method.
-// @f3 0x00a22490 (community match, verified in this file)
+// @f3 0x00a22490
 int __stdcall FUN_00a21830(Worker*, Caller*, Caller*, Worker**, int);
 // pdb: hkCpuPostCollideJob | hkpCpuPostCollideJob.obj | fnv360_0822_retail, ustr, high
 // pdb params: tl, jobQueue, nextJobOut

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/action/hkpunaryaction.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/action/hkpunaryaction.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/action/hkpunaryaction.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/action/hkpunaryaction.cpp)
 
 #include "havok/hkpUnaryAction.h"
 
@@ -46,7 +45,7 @@ struct FUN_00d2b2b0_class
 };
 
 // Resets the vtable, releases the world reference if present, then destroys the lock and resets the vtable again.
-// @f3 0x004d8840 (community match, verified in this file)
+// @f3 0x004d8840
 struct FUN_004d8740_elem
 {
     void FUN_004d8740();

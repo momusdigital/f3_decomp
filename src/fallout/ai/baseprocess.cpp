@@ -430,7 +430,7 @@ struct FUN_008d04d0_s
 {
     void FUN_008d04d0();
 };
-// @f3 0x0050a730 (community match, verified in this file)
+// @f3 0x0050a730
 struct GlobalObject_0045cfe0
 {
     ~GlobalObject_0045cfe0();

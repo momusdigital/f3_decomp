@@ -1,7 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nitransformcontroller_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/gamebryo2.2/corelibs/nianimation/nitransformcontroller.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/gamebryo2.2/corelibs/nianimation/nitransformcontroller_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "nitransformcontroller_nimemobject_decl.h"
 #include "nitransformcontroller_types_NiCloningProcess.h"

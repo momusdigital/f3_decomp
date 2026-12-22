@@ -1,8 +1,7 @@
 // staging/blk_00ba0000_o2.cpp: GeomList_S, Owner, BSFogProperty, FnvOdbObject and more (226 functions)
 #include "f3_common.h"
 #include <windows.h>
-// src/staging/blk_00ba0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ba0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -1675,7 +1674,7 @@ struct FnvOdbObject
 };
 
 // Calls v4(arg3), then for each flagged entry calls SetEffectParams, v7(arg3) and the entry's v1 with arg1, arg2, m_ppOther[i] and arg4, then v5().
-// @f3 0x00b22bc0 (community match, verified in this file)
+// @f3 0x00b22bc0
 // Reads the by-value FnvOdbValue argument through a volatile view of its stack
 // slot, so the compiler re-loads it for every call instead of hoisting it.
 __forceinline FnvOdbValue ReadValue(const volatile int& i)
@@ -6605,7 +6604,7 @@ struct FUN_00bb3170_cls
 };
 
 // Allocates an Obj_b9933 with GetArg(), attaches it with arg, and returns the new object.
-// @f3 0x00b36080 (community match, verified in this file)
+// @f3 0x00b36080
 struct NativePass2549 : BaseObj_b9933 {
 int field004;
 int field008;
@@ -6885,7 +6884,7 @@ struct ImageProvider
     }
     ImageBuffer* __thiscall FUN_00bb3280(ImageSource* source);
 };
-// @f3 0x00b36120 (community match, verified in this file)
+// @f3 0x00b36120
 // pdb: SpeedTreeBranchShaderProperty::CreateRendererSpecificProperty | SpeedTreeBranchShaderProperty.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: apGeometry
 ImageBuffer* __thiscall ImageProvider::FUN_00bb3280(ImageSource* source)
@@ -10125,7 +10124,7 @@ struct FactorySelector
     unsigned int kind;
     void* FUN_00baf120();
 };
-// @f3 0x00b31310 (community match, verified in this file)
+// @f3 0x00b31310
 void* __cdecl FUN_0089eb90(unsigned int size);
 void __cdecl FUN_0089ec20(void* p);
 namespace nb31310 {
@@ -11692,7 +11691,7 @@ class B30B0Shader
     B30B0Pass* CreateDefaultPass();
 };
 // Allocates a B30B0DefaultPass with the shader's state and returns it as a B30B0Pass pointer.
-// @f3 0x00b35fc0 (community match, verified in this file)
+// @f3 0x00b35fc0
 class F3DefaultPass81 : public B30B0Pass
 {
 public:
@@ -12601,7 +12600,7 @@ struct WorkerSource
 };
 
 // Gets a worker object, runs per-type setup on it (range, 21/22/4/13/19/7 variants), sets its shader from DAT_011ae5a8[type], and passes it to target.
-// @f3 0x00b31fc0 (community match, verified in this file)
+// @f3 0x00b31fc0
 namespace task1588 {
 struct NativeObject
 {
@@ -13031,7 +13030,7 @@ struct FUN_00baeee0_shell
 };
 
 // Appends formatted entries for SOType, blend texture, blend value, base texture and, when soType is 3, the blend color to the string array.
-// @f3 0x00b310d0 (community match, verified in this file)
+// @f3 0x00b310d0
 struct BaseSettingsFO3 { void FUN_00b2b9f0(StrArr*); };
 extern const char* const DAT_01176338;
 
@@ -13312,7 +13311,7 @@ class FUN_00bbe650_Class
 };
 
 // Reads DAT_011f91e4 and, unless it is 0x1e0, 0x1e1, 0xe or 0xf, calls virtual slots 79 and 80 with that value and args[3], then slot 67.
-// @f3 0x00b40cd0 (community match, verified in this file)
+// @f3 0x00b40cd0
 void __thiscall FUN_00bbe650_Class::FUN_00bbe650(int* args)
 {
     int a = args[3];
@@ -13994,7 +13993,7 @@ static __forceinline void DecRefCount(RefCounted* p)
 }
 
 // Calls Slot3c(i) on pObject's owner for each item whose FUN_00a59d30(3) result has m_1c 0x11 and equals pWanted, then decrements DAT_012003f0.
-// @f3 0x00b28530 (community match, verified in this file)
+// @f3 0x00b28530
 extern "C" RefCounted* _DAT_012003f4;
 
 // pdb: ParticleShader::Stop | ParticleShader.obj | fnv360_0822_retail, call_seq, medium
@@ -17128,7 +17127,7 @@ struct BA01A0Owner
 };
 
 // If the item's target type is 1 to 12, calls its AddWatcher with this; then calls kList.FUN_00b9efa0 with key, or FUN_00b9fcc0 with the item when key is null.
-// @f3 0x00b221a0 (community match, verified in this file)
+// @f3 0x00b221a0
 struct Target593 {void FUN_00af43d0(BA01A0Owner*) throw();};
 struct List593 : List_b9fcc0 {
     RefPtr_b9fcc0 FUN_00ab43e0(void*&);
@@ -19655,7 +19654,7 @@ struct P368Shader
 };
 
 // Selects and builds the P368PassArray for a given pass index, updating lights, distance, and blend state based on shader flags and context.
-// @f3 0x00b368e0 (community match, verified in this file)
+// @f3 0x00b368e0
 bool FUN_00530bb0();
 
 extern const float DAT_0116f248;

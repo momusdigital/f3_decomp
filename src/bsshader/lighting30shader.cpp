@@ -1054,7 +1054,7 @@ inline void AssignMap(NiPointer<NiD3DShaderConstantMap>& dst, const NiPointer<Ni
                 reinterpret_cast<long*>(&reinterpret_cast<NiRefObject*>(dst.m_pObject)->m_uiRefCount));
     }
 }
-// @f3 0x00b3fec0 (community match, verified in this file)
+// @f3 0x00b3fec0
 namespace v_00b3fec0 {
 struct StateView
 {

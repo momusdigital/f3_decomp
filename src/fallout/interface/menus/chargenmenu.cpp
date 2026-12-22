@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/fallout/interface/menus/chargenmenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/chargenmenu.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/fallout/interface/menus/chargenmenu.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/chargenmenu.cpp)
 
 struct CharGenMenu
 {
@@ -40,7 +39,7 @@ struct PC7d
     TESClass* GetClass();
 };
 extern PC7d* g_thePlayer;
-// @f3 0x00635990 (community match, verified in this file)
+// @f3 0x00635990
 extern int DAT_01075fdc;
 extern int DAT_01075f70;
 // pdb: CharGenMenu::TagSkillsFunc | CharGenMenu.obj | fnv360_0822_retail, caller_sim, medium

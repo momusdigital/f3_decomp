@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00de0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00de0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -321,7 +320,7 @@ struct FUN_00de8550_t
     int m_iWordAt04;
     void* m_8;
 };
-// @f3 0x00619570 (community match, verified in this file)
+// @f3 0x00619570
 struct FUN_00620d30_cls
 {
     bool bEnabled;
@@ -1731,7 +1730,7 @@ class FUN_00de8780_cls
 };
 
 // Checks all 16 floats for NaN or infinity via exponent bits and writes 0 to pResult if any is found, otherwise 1.
-// @f3 0x0096c3c0 (community match, verified in this file)
+// @f3 0x0096c3c0
 unsigned char* FUN_00de8780_cls::HasNoNaNOrInf(unsigned char* pResult)
 {
     for (int i = 0; i < 12; ++i)
@@ -1857,7 +1856,7 @@ struct DF25D0Owner
 
 void __cdecl FUN_00cb3c80(void* pkItem, DF25D0Owner* pkOwner);
 
-// @f3 0x00a7ccf0 (community match, verified in this file)
+// @f3 0x00a7ccf0
 // pdb: addConstraintToCriticalLockedIsland | hkpPhysicsCommandMachine.obj | tesv_win, call_seq, medium
 static void __cdecl SetOwnerStateFlags(void* pkItem, DF25D0Owner* pkOwner, unsigned char m_ucEntryType)
 {
@@ -1921,7 +1920,7 @@ struct FUN_00df7a60_class
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(volatile long* value, long increment);
 
-// @f3 0x004553b0 (community match, verified in this file)
+// @f3 0x004553b0
 struct C004552a0
 {
     void __thiscall TESForm_RemoveFromDataStructures();
@@ -4694,7 +4693,7 @@ struct Header
     unsigned flags, unk0c, size;
     float scale, a, b;
 };
-// @f3 0x00a7cbc0 (community match, verified in this file)
+// @f3 0x00a7cbc0
 void FUN_00a7bcf0(int, FourFloatVector*, Matrix64*, void*, void*, void*, void*, void*, int);
 // pdb: hkPoweredChainBuildJacobian | hkpPoweredChainSolverUtil.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: params, in, out
@@ -6289,7 +6288,7 @@ DFB0B0_Entry* DFB0B0_Owner::GetNearestEntry()
 }
 
 // Calls FUN_00c905b0 on m_pSub if set, clears m_pSub, then calls FUN_00cb0c00 on p.
-// @f3 0x007985d0 (community match, verified in this file)
+// @f3 0x007985d0
 namespace f3m_007985d0 {
 namespace c_007985d0 {
 
@@ -7386,7 +7385,7 @@ int F3Twin_00a6abc0::F3_FUN_00a6abc0()
     return m_9c;
 }
 
-// @f3 0x00a66dc0 (community match, verified in this file)
+// @f3 0x00a66dc0
 extern int DAT_010f3170;
 extern int DAT_010f323c;
 extern int DAT_00d9b080;
@@ -7450,7 +7449,7 @@ void FUN_00a66dc0(void* a1, int a2, void* a3)
 }
 }   // namespace f3m_00a66dc0
 
-// @f3 0x00a66d50 (community match, verified in this file)
+// @f3 0x00a66d50
 namespace f3m_00a66d50 {
 namespace collector_a66d50 {
 struct __declspec(align(16)) Vector4 {

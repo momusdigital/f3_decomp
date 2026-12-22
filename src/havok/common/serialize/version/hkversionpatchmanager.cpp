@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/version/hkversionpatchmanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionpatchmanager.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/version/hkversionpatchmanager.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionpatchmanager.cpp)
 
 extern "C" void* __cdecl FUN_00cb1410(unsigned int);
 
@@ -38,7 +37,7 @@ struct DepthLimit
     void FUN_00cb1870(void* apAllocator, void* apItem, int aiFlag);
 };
 
-// @f3 0x009407f0 (community match, verified in this file)
+// @f3 0x009407f0
 struct FUN_00db7e70_Node
 {
     int unk00;

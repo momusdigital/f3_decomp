@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/filter/list/hkpcollisionfilterlist.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/filter/list/hkpcollisionfilterlist.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/filter/list/hkpcollisionfilterlist.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/filter/list/hkpcollisionfilterlist.cpp)
 
 #include "havok/hkpCollisionFilterList.h"
 
@@ -440,7 +439,7 @@ struct FUN_00e49e50 : FilterE49
     virtual ~FUN_00e49e50() throw();
 };
 // Initializes type to 3, copies the source filter array into filters, and adds a reference to each filter element.
-// @f3 0x00a77840 (community match, verified in this file)
+// @f3 0x00a77840
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 namespace na77840 {
@@ -551,7 +550,7 @@ struct FilterArrayE4
     }
 };
 
-// @f3 0x00a779f0 (community match, verified in this file)
+// @f3 0x00a779f0
 namespace f3m_00a779f0 {
 struct S00a779f0_Ref
 {

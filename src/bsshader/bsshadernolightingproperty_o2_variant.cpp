@@ -1,9 +1,7 @@
 #include "f3_common.h"
-// src/bsshader/bsshadernolightingproperty_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/bsshader/bsshadernolightingproperty.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/bsshader/bsshadernolightingproperty_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/bsshader/bsshadernolightingproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/bsshadernolightingproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/bsshadernolightingproperty.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/bsshadernolightingproperty.cpp)
 
 struct S_00b6fa40_Link
 {
@@ -82,7 +80,7 @@ static inline int IsLighting(S_00b6fa40_Prop* p)
     return p->unk1c == 0x15;
 }
 
-// @f3 0x00af2870 (community match, verified in this file)
+// @f3 0x00af2870
 struct S_00826590_Obj : S_00b6fa40_Obj
 {
     S_00b6fa40_Prop* FUN_00826590(int mode);

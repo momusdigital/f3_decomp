@@ -1,5 +1,4 @@
-// src/havok/common/base/math/util/hkmathutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/util/hkmathutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/math/util/hkmathutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/util/hkmathutil.cpp)
 
 #include <xmmintrin.h>
 extern float DAT_01011d78;
@@ -89,7 +88,7 @@ struct S_c7a410_Obj
 };
 
 // Iterates indexed items, dispatches on node type, and reads per-item data from arr at 0x10 plus 0x30-byte strides.
-// @f3 0x008dcb80 (community match, verified in this file)
+// @f3 0x008dcb80
 #include <xmmintrin.h>
 
 struct TNode;

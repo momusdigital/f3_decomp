@@ -14,7 +14,7 @@
 #include "processlists_private/processlists_dead_animation_actorbase.h"
 #include "processlists_private/processlists_decls.h"
 
-// @f3 0x008d6240 (community match, verified in this file)
+// @f3 0x008d6240
 extern void __cdecl FUN_008d4c10();
 // pdb: bhkWorld::StopBatchingRemovals | bhkWorld.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: bhkWorld::ProcessBatchAdds)
 // pdb params: abAllowPartial

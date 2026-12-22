@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/visualize/shape/hkdisplayplane.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplayplane.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/shape/hkdisplayplane.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplayplane.cpp)
 
 struct __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -244,7 +243,7 @@ struct S_00de5110_Pyramid
 };
 
 // Allocates a Geometry, sets 5 vertices with the apex at index 4, and adds 4 triangles connecting the base to the apex.
-// @f3 0x00a6b7c0 (community match, verified in this file)
+// @f3 0x00a6b7c0
 #include <windows.h>
 
 

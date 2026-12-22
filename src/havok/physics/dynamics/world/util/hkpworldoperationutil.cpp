@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp)
 
 // hkpAgentNnTrack: m_bytesUsedInLastSector, then the sectors array (size at +0x08).
 struct hkpAgentNnTrackCB74
@@ -110,7 +109,7 @@ struct FUN_00cb3ca0_object
 void __cdecl FUN_00d27ac0(FUN_00cb3ca0_object* object, int* value);
 void __cdecl FUN_00d00960(FUN_00cb3ca0_object* object, int* value);
 
-// @f3 0x00926420 (community match, verified in this file)
+// @f3 0x00926420
 // pdb: hkpWorldOperationUtil::addConstraintImmediately | hkpWorldOperationUtil.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_seq), high
 int* __cdecl hkpWorldOperationUtil_addConstraintImmediately(FUN_00cb3ca0_object* object, int* value, int shouldNotify)
 {
@@ -219,7 +218,7 @@ void NotifyTargets(S_00cb3da0_Ctx* ctx, void* p);
 void hkpWorldConstraintUtil_removeConstraint(void* p);
 
 // If ctx->unk144 is nonzero, calls NotifyTargets with ctx and p, then always calls hkpWorldConstraintUtil_removeConstraint on p.
-// @f3 0x00926480 (community match, verified in this file)
+// @f3 0x00926480
 void FUN_00cb3da0(S_00cb3da0_Ctx* context, void* record)
 {
     if (context->unk118)
@@ -361,7 +360,7 @@ struct CB3DD0World
 void __cdecl NotifyTargets(CB3DD0World* world, CB3DD0Entity* entity);
 void __cdecl hkpWorldConstraintUtil_removeConstraint(CB3DD0Entity* entity);
 
-// @f3 0x009264b0 (community match, verified in this file)
+// @f3 0x009264b0
 // pdb: hkpWorldOperationUtil::removeConstraintImmediately | hkpWorldOperationUtil.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(call_seq), high
 void __cdecl hkpWorldOperationUtil_removeConstraintImmediately(CB3DD0World* world, CB3DD0Entity* entity, int fireCallbacks)
 {
@@ -455,7 +454,7 @@ struct Obj
 __declspec(nothrow) void __cdecl hkpWorldOperationUtil_removeIsland(Obj* o, Agent* a);
 
 // Clears o->m_8, calls the agent's RemoveItem, and if the agent's m_20 is not 0xffff, m_4c is 0 and ctx->m_c8 is set, calls hkpWorldOperationUtil_removeIsland and v0(1).
-// @f3 0x00927460 (community match, verified in this file)
+// @f3 0x00927460
 struct AgentF3
 {
     virtual void v0(int);
@@ -729,7 +728,7 @@ struct Object
 };
 extern void __cdecl PropagateStateToChildren(Object*, int*);
 // If object->enabled is set, walks object->items backwards and calls PropagateStateToChildren for each item whose byte at offset 0x25 has bits 0-1 set.
-// @f3 0x00929630 (community match, verified in this file)
+// @f3 0x00929630
 // pdb: hkpWorldOperationUtil::splitSimulationIslands | hkpWorldOperationUtil.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(call_seq), high
 void hkpWorldOperationUtil_splitSimulationIslands(Object* object) {
     if (*reinterpret_cast<const unsigned char*>(&object->unkB8)) {
@@ -767,7 +766,7 @@ struct Stats
 };
 
 // If the holder has a box, updates maxv and the three sums from s, adds s[1..3] into the box fields, and raises maxv to the box's a.
-// @f3 0x00929b70 (community match, verified in this file)
+// @f3 0x00929b70
 // pdb: hkpConstraintOwner::addConstraintInfo | hkpWorldOperationUtil.obj | fnv360_0822_retail, caller, high
 // pdb params: constraint, delta
 // pdb: hkpConstraintOwner::addConstraintInfo | hkpWorldOperationUtil.obj | fnv360_0822_retail, caller, high (was: AccumulateStats)
@@ -1260,7 +1259,7 @@ struct S_00cb3f90_Obj
 };
 
 // Returns false if b is null, true if a is null, otherwise compares a's inner unkD4 against b's inner unkD4.
-// @f3 0x00926640 (community match, verified in this file)
+// @f3 0x00926640
 // pdb: worldOperationUtil_less_hkSimulationIslandPtr | hkpWorldOperationUtil.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 S_00cb3f90_Bool worldOperationUtil_less_hkSimulationIslandPtr(S_00cb3f90_Obj* pObjA, S_00cb3f90_Obj* pObjB)
 {
@@ -1535,7 +1534,7 @@ struct FUN_00cb5570_arg
 
 void __cdecl FUN_00cb4c60(ObjA* a1, int a2, int a3);
 
-// @f3 0x00928630 (community match, verified in this file)
+// @f3 0x00928630
 // pdb: hkpWorldOperationUtil::mergeIslands | hkpWorldOperationUtil.obj | fnv360_0822_retail, call_seq + bridge(caller|call_dedup) + skyrim(call_gap), high
 void __cdecl hkpWorldOperationUtil_mergeIslands(ObjA* apObjA, ObjB* apOwner, ObjB* apOther)
 {
@@ -2339,7 +2338,7 @@ struct hkpConstraintOwnerCB74
 };
 
 // Subtracts the delta's m_04, m_08 and m_0c from m_0c, m_10 and m_14, and from the node's m_14, m_16 and m_18, when the constraint has its internal record.
-// @f3 0x00929b20 (community match, verified in this file)
+// @f3 0x00929b20
 // pdb: hkpConstraintOwner::subConstraintInfo | hkpWorldOperationUtil.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(call_gap_sim), high
 void hkpConstraintOwnerCB74::hkpConstraintOwner_subConstraintInfo(hkpConstraintInstanceCB74* apHolder, FUN_00cb7480_delta* apDelta)
 {
@@ -3121,7 +3120,7 @@ struct Cb5750_Owner
 };
 
 // If unk94 is set, defers the call; otherwise expands the shape's bounding volume into an AABB, queries unk58 with it, and passes results to unk64.
-// @f3 0x00927d80 (community match, verified in this file)
+// @f3 0x00927d80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 struct F3_Deferred
@@ -4565,7 +4564,7 @@ __forceinline int RemapOne(Cb4890_LocalBuffer<int>& used, int* mapped, Cb4890_Ch
     return count;
 }
 // Marks entries used by list elements whose decoded m_ea and m_ec are both at most 5, renumbers the rest via RemapOne, then calls RemapAndAccumulate unless k > n.
-// @f3 0x009274b0 (community match, verified in this file)
+// @f3 0x009274b0
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_010f3170;
 namespace f3m_009274b0 {
@@ -5037,7 +5036,7 @@ static inline bool S00cb5100_lt(unsigned char a, unsigned char b)
 }
 
 // Moves b from w's data34 list to arr28, resets its entries, then merges it with another body via FUN_00cb4c60 if merge allows, else may swap it to the front.
-// @f3 0x00926c70 (community match, verified in this file)
+// @f3 0x00926c70
 // The fixed boundary symbol uses stand-ins shared with a different, longer routine.
 // Keep those declarations intact and name the native layouts used by this implementation.
 struct IslandEntity926c70
@@ -5676,7 +5675,7 @@ template <class T> __forceinline T greater4120(T a, T b)
 }
 
 // Iterates entries, marks active groups when motion frames are 5 or fewer, and accumulates per-group size counts.
-// @f3 0x00926a50 (community match, verified in this file)
+// @f3 0x00926a50
 // pdb: findInactiveGroupsAndEstimateSolverSize | hkpWorldOperationUtil.obj | fnv360_0822_retail, objrun_open, low
 static void UpdateGroupActivity(const Groups4120& map, const View4120<Entry4120*>& entries,
                                                      int unusedGroups, View4120<int>& active, View4120<int>& sizes,
@@ -6743,7 +6742,7 @@ static __forceinline void tallyAll(Cb4890_RemapTable* remap_, Cb4890_ElemArray* 
     }
 }
 // Tallies element weights per remap index, then greedily packs them into output slots bounded by owner->unk0b4 and calls RemapAndAccumulate.
-// @f3 0x00927640 (community match, verified in this file)
+// @f3 0x00927640
 namespace ns_00927640 {
 
 struct MW_World
@@ -7231,7 +7230,7 @@ void __cdecl hkpWorldOperationUtil_internalActivateIsland(S55Owner* owner, S55It
 extern "C" void __cdecl hkpWorldOperationUtil_mergeIslands(S55Owner* owner, ObjB* first, ObjB* second);
 
 // Sorts owner->m_40, then drains it by popping items, compacting their m_38 arrays, and applying state changes via hkpWorldOperationUtil_internalActivateIsland, FUN_00cb5310, or hkpWorldOperationUtil_mergeIslands.
-// @f3 0x00927c80 (community match, verified in this file)
+// @f3 0x00927c80
 namespace f3m_00927c80 {
 void __cdecl FUN_00990430(void** items, int low, int high, int (*less)(void*, void*));
 int FUN_00926640(void*, void*);
@@ -7425,7 +7424,7 @@ struct TaskCtx
 };
 
 // Sets b's parent to a, then calls FUN_00d07420 with b on a node of a: node20 if b's type is 5, else one found or allocated in list28/list34 or list28's first.
-// @f3 0x009266b0 (community match, verified in this file)
+// @f3 0x009266b0
 void __cdecl GrowTaskNodeList(void* list, int elemSize);
 
 struct TaskThreadMemory

@@ -1,9 +1,7 @@
-// src/havok/physics/dynamics/world/util/hkpworldoperationutil_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/dynamics/world/util/hkpworldoperationutil_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp)
 struct FUN_00cb7460_class
 {
     int __thiscall hkpAgentNnTrack_getSectorSize(int value);
@@ -6095,7 +6093,7 @@ __forceinline void SplitIsland_Vec48::SplitIsland_appendNodeUnchecked(SplitIslan
     new (destination) int((int)value);
     ++cnt;
 }
-// @f3 0x009287f0 (community match, verified in this file)
+// @f3 0x009287f0
 // Fallout 3 0x009287f0: Havok 5.5.0 hkpWorldOperationUtil::splitSimulationIsland( currentIsland, world, newIslandsOut,
 // oldEntitiesOut ) (hkpDynamics.lib, hkpWorldOperationUtil.obj) plus the two island lock calls of the game's build around
 // the agent move. Namespace hk550 holds declarations cut from the Havok 5.5.0 SDK headers (preprocessed text): every

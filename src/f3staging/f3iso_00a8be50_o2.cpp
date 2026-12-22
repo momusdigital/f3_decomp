@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a8be50 (community match, verified in this file)
+// @f3 0x00a8be50
 extern const unsigned int* DAT_010661dc[];
 namespace f3m_00a8be50 {
 static void FUN_00a8be00(int digit,int stride,int* pixels) {

@@ -1,11 +1,10 @@
 #include <windows.h>
-// src/f3staging/f3blk_00a40000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a40000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a564b0 (community match, verified in this file)
+// @f3 0x00a564b0
 namespace f3m_00a564b0 {
 struct hkBool
 {
@@ -74,7 +73,7 @@ hkBool __cdecl FUN_00a564b0(const Vec4& a, const Vec4& b, const Vec4& c, float t
 }
 }   // namespace f3m_00a564b0
 
-// @f3 0x00a50370 (community match, verified in this file)
+// @f3 0x00a50370
 #include <math.h>
 namespace f3m_00a50370 {
 
@@ -224,7 +223,7 @@ void __cdecl FUN_00a50370(const cru_a50370::Vec4& twistAinWorld, const cru_a5037
 }
 }   // namespace f3m_00a50370
 
-// @f3 0x00a54420 (community match, verified in this file)
+// @f3 0x00a54420
 extern double DAT_00dfc230;
 namespace f3m_00a54420 {
 // hkpMoppLongRayVirtualMachine::queryLongRay (Havok 5.5): store the query context, then start the ray query on the
@@ -343,7 +342,7 @@ void f3o_a54420::LongRayVirtualMachine::FUN_00a54420(const void* collection, con
 }
 }   // namespace f3m_00a54420
 
-// @f3 0x00a5b5d0 (community match, verified in this file)
+// @f3 0x00a5b5d0
 #include <math.h>
 namespace f3m_00a5b5d0 {
 // FLAGS: /MT /O2 /GS- /EHs-c- /Gy
@@ -418,7 +417,7 @@ void __cdecl FUN_00a5b5d0(f3m_00a5b5d0::VecArray* points, float tolerance)
 }
 }   // namespace f3m_00a5b5d0
 
-// @f3 0x00a55e90 (community match, verified in this file)
+// @f3 0x00a55e90
 #include <windows.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_00a55e90 {
@@ -602,7 +601,7 @@ weld_a55e90::hkBool __cdecl hkpMeshWeldingUtility_calcBitcodeForTriangleEdge(con
 }
 }   // namespace f3m_00a55e90
 
-// @f3 0x00a57ba0 (community match, verified in this file)
+// @f3 0x00a57ba0
 #include <windows.h>
 extern unsigned long DAT_010f3170;
 extern unsigned long DAT_0116913c;
@@ -863,7 +862,7 @@ int __cdecl FUN_00a57ba0(const f3m_00a57ba0::Vec4Array& planesIn,f3m_00a57ba0::V
 }
 }   // namespace f3m_00a57ba0
 
-// @f3 0x00a51540 (community match, verified in this file)
+// @f3 0x00a51540
 namespace f3m_00a51540 {
 // FUN_00a51540 = Havok 5.5.0 hkBallSocketChainBuildJacobian (hkpConstraintSolver.lib, hkpChainBuildJacobian.obj).
 // Written from the Havok 5.5.0 SDK headers and the library objects' debug records;
@@ -1407,7 +1406,7 @@ void __cdecl FUN_00a51540( int numConstraints, hkReal tau, hkReal damping, hkRea
 }
 }   // namespace f3m_00a51540
 
-// @f3 0x00a5bbb0 (community match, verified in this file)
+// @f3 0x00a5bbb0
 // FUN_00a5bbb0 = Havok 5.5.0 hkpGeomConvexHullBuilder::postFilterVertices (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records
 // (lines 858-1055); cut to one file with hktrim.py.
@@ -2098,7 +2097,7 @@ void __cdecl FUN_00a5bbb0( hkpGeomHull& hull, int startVertex, int endVertex, co
 }
 }
 
-// @f3 0x00a5c3d0 (community match, verified in this file)
+// @f3 0x00a5c3d0
 // FUN_00a5c3d0 = Havok 5.5.0 hkpGeomConvexHullBuilder::buildPlaneEquations (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records,
 // cut to one file with hktrim.py. Called helpers of the same object are written out
@@ -2941,7 +2940,7 @@ hkBool hkpGeomConvexHullBuilder::PlaneAndPoints::findPair( hkpGeomEdge* edgeBase
 }
 }
 
-// @f3 0x00a5a490 (community match, verified in this file)
+// @f3 0x00a5a490
 // FUN_00a5a490 = Havok 5.5.0 hkpGeomConvexHullBuilder::generateHullFromPlanarPoints (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records,
 // cut to one file with hktrim.py. The one same-object callee, getPseudoAngle (line 229),
@@ -3585,7 +3584,7 @@ void __cdecl FUN_00a5a490( const hkVector4& planeEqn, const hkVector4* verticesi
 }
 }
 
-// @f3 0x00a5e880 (community match, verified in this file)
+// @f3 0x00a5e880
 // FUN_00a5e880 = Havok 5.5.0 hkpGeomConvexHullBuilder::mergeHulls (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records,
 // cut to one file with hktrim.py. Called helpers of the same object are written
@@ -4644,7 +4643,7 @@ hkReal hkpGeomConvexHullBuilder::getAngleBetweenVertexAndPlane( const hkpGeomCon
 }
 }
 
-// @f3 0x00a419b0 (community match, verified in this file)
+// @f3 0x00a419b0
 namespace f3m_00a419b0 {
 // FUN_00a419b0 = Havok 5.5.0 hk4dGskCollidePointsWithPlane (hkpInternal.lib, hkpContinuousGsk.obj; C linkage in the
 // library: _hk4dGskCollidePointsWithPlane). Written from the SDK headers, the library objects' debug records (line
@@ -4980,7 +4979,7 @@ void FUN_00a419b0( const hkp4dGskVertexCollidePointsInput& input, const hkp4dGsk
 } // namespace f3m_00a419b0
 }   // namespace f3m_00a419b0
 
-// @f3 0x00a5fae0 (community match, verified in this file)
+// @f3 0x00a5fae0
 // FUN_00a5fae0 = Havok 5.5.0 hkpGeomConvexHullBuilder::generateConvexHull (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the SDK headers and the library objects' debug records (the .cpp and the hkpGeomConvexHull* headers
 // are not shipped); reduced from sdk.cpp with hktrim.py. Inline bodies are SDK text. See note.txt.

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp)
 
 extern "C" void __cdecl _NiFreeAlias(void*);
 
@@ -607,7 +606,7 @@ struct FUN_00a55190_owner
 };
 
 // Frees every small and large entry, nulls the entry arrays, resets their counts and capacities, and clears current.
-// @f3 0x008cee00 (community match, verified in this file)
+// @f3 0x008cee00
 struct HeapFreeF3 { void FUN_0086ba60(void*); };
 extern HeapFreeF3 DAT_01090a78;
 template <class T> struct ArrayViewF3

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/vehicle/hkpvehicleviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/vehicle/hkpvehicleviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/vehicle/hkpvehicleviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/vehicle/hkpvehicleviewer.cpp)
 
 struct D625A0Allocator;
 
@@ -571,7 +570,7 @@ class VehicleViewerD635
 };
 
 // Looks up a class by name and pkObj's class by vtable; if both exist and FUN_00d46d80 is true, calls FUN_00c90510 on pkObj and appends it to m_ppVehicles.
-// @f3 0x009efb60 (community match, verified in this file)
+// @f3 0x009efb60
 // The class name looked up in the built-in type registry is the string
 // "hkpVehicleInstance". The symbol file names that blob g_01268b24, so it is
 // referenced through that name: the pack's d_010d17d0 binds to a different

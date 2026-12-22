@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/bsfadenodeculler.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/bsfadenodeculler.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/bsfadenodeculler.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/bsfadenodeculler.cpp)
 
 class GlobalObjectO2_00a7b610
 {

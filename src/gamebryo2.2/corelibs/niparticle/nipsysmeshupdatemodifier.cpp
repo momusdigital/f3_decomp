@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsysmeshupdatemodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysmeshupdatemodifier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nipsysmeshupdatemodifier.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysmeshupdatemodifier.cpp)
 
 class CloningProcess;
 class NiPSysModifier
@@ -1079,7 +1078,7 @@ struct MeshPSysData
 };
 
 // For each active vertex, copies position and scale to its mesh, optionally sets rotation, then calls UpdateDownwardPass.
-// @f3 0x00ac0240 (community match, verified in this file)
+// @f3 0x00ac0240
 // pdb: NiPSysMeshUpdateModifier::Update | NiPSysMeshUpdateModifier.obj | fnv360_0721_beta, objrun + bridge(vtable|objopen_prop) + skyrim(caller_sim), high
 void __stdcall NiPSysMeshUpdateModifier_Update(float fTime, MeshPSysData* pkData)
 {

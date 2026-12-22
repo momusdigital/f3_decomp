@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/deprecated/mesh/hkpmeshshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/mesh/hkpmeshshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/deprecated/mesh/hkpmeshshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/mesh/hkpmeshshape.cpp)
 
 #include "havok/hkpMeshShape.h"
 
@@ -111,7 +110,7 @@ class hkpMeshShapeDCC : public hkpShapeCollection
     hkUint32 hkpMeshShape_getNextKey(hkUint32 oldKey) const throw();
 };
 
-// @f3 0x00a45530 (community match, verified in this file)
+// @f3 0x00a45530
 // pdb: hkpMeshShape::getNextKey | hkpMeshShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb params: initialKey
 // pdb: hkpMeshShape::getNextKey | hkpMeshShape.obj | fnv360_0822_retail, bridge_fnvpc, high (was: GetNextNonDegenerateTriangleKey)
@@ -347,7 +346,7 @@ class Msh_dccf60_Mesh
 };
 
 // Extracts a triangle's vertex data from subpart index arrays, scales it, and constructs a Msh_dccf60_Tri in the provided buffer.
-// @f3 0x00a45a70 (community match, verified in this file)
+// @f3 0x00a45a70
 struct __declspec(align(16)) Msh_dccf60_VF3
 {
     float x, y, z, w;
@@ -738,7 +737,7 @@ static __declspec(noinline) void ExpandAabbWithVertex(MeshAabb& b, const hkTrans
     b.m_kMaximumCorner.m_vComponents = _mm_max_ps(b.m_kMaximumCorner.m_vComponents, world.m_vComponents);
 }
 // Computes the world-space AABB of all subpart triangles, then expands it by margin plus m_fSphereRadius.
-// @f3 0x00a457b0 (community match, verified in this file)
+// @f3 0x00a457b0
 // pdb: hkpMeshShape::getAabbImpl | hkpMeshShape.obj | tesv_win, objrun_sim, low
 void MeshShapeHelper::FUN_00dccdd0(const hkTransform& transform, hkReal tolerance, MeshAabb& out) const
 {

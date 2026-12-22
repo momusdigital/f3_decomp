@@ -2,7 +2,7 @@
 #include "f3_common.h"
 #include "bsaudio_decls.h"
 
-// @f3 0x0042fda0 (community match, verified in this file)
+// @f3 0x0042fda0
 namespace f3m_0042fda0 {
 struct Stand;
 struct Receiver {

@@ -2,13 +2,12 @@
 #include <windows.h>
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_00400000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00400000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x004060b0 (community match, verified in this file)
+// @f3 0x004060b0
 namespace f3m_004060b0 {
 
 
@@ -33,7 +32,7 @@ void FUN_004060b0_Holder::FUN_004060b0()
 }
 }   // namespace f3m_004060b0
 
-// @f3 0x0041dd00 (community match, verified in this file)
+// @f3 0x0041dd00
 namespace f3m_0041dd00 {
 class TESObjectREFR;
 class BSExtraData {
@@ -57,7 +56,7 @@ ExtraEnableStateParent::ExtraEnableStateParent() : BSExtraData(0x37), parent(0),
 }
 }   // namespace f3m_0041dd00
 
-// @f3 0x00412380 (community match, verified in this file)
+// @f3 0x00412380
 namespace f3m_00412380 {
 
 struct AeHeap
@@ -139,7 +138,7 @@ void ExtraDataList::FUN_00412380(BSOcclusionPlane* pkPlane)
 }
 }   // namespace f3m_00412380
 
-// @f3 0x00411080 (community match, verified in this file)
+// @f3 0x00411080
 namespace f3m_00411080 {
 
 
@@ -271,7 +270,7 @@ void ExtraDataList::FUN_00411080(TESRegionList* list)
 }
 }   // namespace f3m_00411080
 
-// @f3 0x0040b330 (community match, verified in this file)
+// @f3 0x0040b330
 namespace f3m_0040b330 {
 
 
@@ -387,7 +386,7 @@ void ExtraDataList::FUN_0040b330(float value)
 }
 }   // namespace f3m_0040b330
 
-// @f3 0x0040a620 (community match, verified in this file)
+// @f3 0x0040a620
 namespace f3m_0040a620 {
 struct Obj {
     int unk00;
@@ -411,7 +410,7 @@ bool __stdcall FUN_0040a620(Obj* p)
 }
 }   // namespace f3m_0040a620
 
-// @f3 0x004098a0 (community match, verified in this file)
+// @f3 0x004098a0
 namespace f3m_004098a0 {
 namespace f3m_004098a0 {
 struct QRef {

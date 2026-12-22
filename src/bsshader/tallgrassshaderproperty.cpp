@@ -288,7 +288,7 @@ GeometryCacheEntry* __cdecl TallGrassShaderProperty_GetCachedGeometry(IntegerDat
 void* __cdecl _memmove(void*, const void*, unsigned int);
 
 // Looks up a cached grass group for the cell, creating and attaching a new one to the node when none has remaining capacity, and returns its remaining count.
-// @f3 0x00ae0e70 (community match, verified in this file)
+// @f3 0x00ae0e70
 struct NiTStringPointerMap_00e93020;
 NiTStringPointerMap_00e93020* __cdecl GetArrayHolder();
 // pdb: TallGrassShaderProperty::GetGrassGroup | TallGrassShaderProperty.obj | fnv360_0822_retail, call_gap_sim, medium

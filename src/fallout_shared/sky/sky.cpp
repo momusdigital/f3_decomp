@@ -81,7 +81,7 @@ struct FUN_0063bb40_stand
     int FUN_0063bb40(int a, int b);
 };
 // Returns the int stored at tbl[a][b].
-// @f3 0x00a49650 (community match, verified in this file)
+// @f3 0x00a49650
 namespace EntryStorageA49650 {
 struct Entry {
     int value;

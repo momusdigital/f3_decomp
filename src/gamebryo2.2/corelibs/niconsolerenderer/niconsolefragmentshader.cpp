@@ -1,6 +1,6 @@
 #include "f3_common.h"
 #include "niconsolefragmentshader_decls.h"
-// @f3 0x008839d0 (community match, verified in this file)
+// @f3 0x008839d0
 extern unsigned int DAT_0106e5a4;
 extern unsigned int DAT_0106e5a0;
 struct S00409A80 { void __thiscall FUN_00409a80(const char*); };
@@ -199,7 +199,7 @@ struct FUN_00e8d3a0_cls
 };
 
 // Calls Query on m_10 for id 0xb, then returns flag masked with 0xFF when Query succeeds, else 0.
-// @f3 0x008863c0 (community match, verified in this file)
+// @f3 0x008863c0
 struct SubQuery
 {
     bool __thiscall FUN_0088e740(unsigned int id, unsigned int* value, unsigned char* flag);
@@ -945,7 +945,7 @@ static __forceinline BinaryDataRecord* LookupStream(Geometry* geometry, unsigned
 }
 
 // Resolves a descriptor's property or stream selector into data, dimension, and format, then applies them to the descriptor's state.
-// @f3 0x00886b00 (community match, verified in this file)
+// @f3 0x00886b00
 namespace task1920 {
 void __cdecl FUN_00886420(void*,unsigned int,bool,unsigned int);
 struct BinaryDataRecord

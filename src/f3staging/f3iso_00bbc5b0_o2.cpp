@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00bbc5b0 (community match, verified in this file)
+// @f3 0x00bbc5b0
 #include <vector>
 #include <algorithm>
 namespace speedtree_lod {

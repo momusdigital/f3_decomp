@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp)
 
 struct FUN_00d65970_stub
 {
@@ -82,7 +81,7 @@ struct S_00c6d840
     S_00c6d840_Pair FindEntry(int key, int unused);
 };
 
-// @f3 0x00477900 (community match, verified in this file)
+// @f3 0x00477900
 // pdb: bhkWorldObject::GetProperty | bhkWorldObject.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: BSPointerHandleManagerInterface<class Projectile,class HandleManager>::GetHandle)
 // pdb params: apObj, aiKey
 S_00c6d840_Pair S_00c6d840::FindEntry(int key)
@@ -371,7 +370,7 @@ struct D66180Entity
 };
 
 // Scans the entity's property array for key 0x1134 and returns that property's pointer, or a pointer to unk10 if not found.
-// @f3 0x009f3010 (community match, verified in this file)
+// @f3 0x009f3010
 struct FUN_00477900_stub
 {
     D66180PropertyValue FUN_00477900(unsigned int key);
@@ -502,7 +501,7 @@ struct FUN_00d64650_cls
     void FUN_00d64650(SpawnOwner* a1);
 };
 
-// @f3 0x009f1190 (community match, verified in this file)
+// @f3 0x009f1190
 extern "C" void* DAT_010f3170;
 extern "C" void* (__stdcall* DAT_00d9b080)(void*);
 struct PoolD64650 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44; void* free48; int count4c; void* FUN_008f6800(int sizeClass, int type); };
@@ -570,7 +569,7 @@ struct D65610Self : D65610Prim, D65610Sec
 };
 
 // Calls v10 on the stored object with the entity's offset 0xf0 pointer, the result of GetProperty1134(e), and DAT_01268fe0.
-// @f3 0x009f2580 (community match, verified in this file)
+// @f3 0x009f2580
 extern int DAT_01269cd8;
 // pdb: hkpShapeDisplayViewer::inactiveEntityMovedCallback | hkpShapeDisplayViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: entity
@@ -1247,7 +1246,7 @@ class S00d653f0_Obj
 };
 
 // Calls a1->v04 with each item's SweepTransform result and property pointer, using m_68 (or a2->FUN_00c91020() if m_68 is not positive), between v18 and v19.
-// @f3 0x009f2350 (community match, verified in this file)
+// @f3 0x009f2350
 // The pack's Item carries three more dwords than this image's item, and the
 // float->vec sweep sub-object sits at 0xd0 here. ItemFix restates the image layout.
 struct CpuObject
@@ -1506,7 +1505,7 @@ void* __cdecl GetProperty1134(D66180Entity* e);
 // Module local helper: it is called from exactly one place, so the compiler
 // hands it the sound in EAX and keeps the two other arguments on the stack.
 // Resolves a display result for pParam, notifies the voice host, adjusts the audio buffer, and removes the matching item from the item list.
-// @f3 0x009f25b0 (community match, verified in this file)
+// @f3 0x009f25b0
 namespace Native933 {
 struct Count {
     int value;
@@ -1708,7 +1707,7 @@ struct S_00d65970_Obj : S_00d65970_Base0, S_00d65970_B28, S_00d65970_B2c
 };
 
 // Creates a node from arg, appends it to the nodes array, and calls vfn1 on all items in arg's element arrays.
-// @f3 0x009f2870 (community match, verified in this file)
+// @f3 0x009f2870
 struct Slot7RegistrationView
 {
     void FUN_00903ae0(S_00d65970_B28* listener);

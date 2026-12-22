@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/motor/velocity/hkpvelocityconstraintmotor.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/motor/velocity/hkpvelocityconstraintmotor.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/motor/velocity/hkpvelocityconstraintmotor.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/motor/velocity/hkpvelocityconstraintmotor.cpp)
 
 #include "havok/hkpVelocityConstraintMotor.h"
 
@@ -86,7 +85,7 @@ class hkpVelocityConstraintMotor_d861 : public hkpLimitedForceConstraintMotor_d8
 };
 
 // Allocates a chunk from the thread memory holder and constructs a copy of this hkpVelocityConstraintMotor_d861 in it.
-// @f3 0x00a09700 (community match, verified in this file)
+// @f3 0x00a09700
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

@@ -1,5 +1,4 @@
-// src/havok/common/base/math/types/hkmathtypes.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/types/hkmathtypes.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/math/types/hkmathtypes.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/types/hkmathtypes.cpp)
 
 // @fnv 0x00cbfe20
 // pdb: hkMath::hkFloorToInt | hkMathTypes.obj | fnv360_0822_retail, objrun, medium

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/system/hkbasesystem.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/hkbasesystem.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/system/hkbasesystem.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/hkbasesystem.cpp)
 
 extern "C" unsigned char DAT_01268414;
 
@@ -111,7 +110,7 @@ inline void* hkAlloc(int n)
     return p;
 }
 
-// @f3 0x0092eef0 (community match, verified in this file)
+// @f3 0x0092eef0
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long);
 extern unsigned long DAT_010f3170;
 struct Buffer92 { char* data; int count; int capacity; };

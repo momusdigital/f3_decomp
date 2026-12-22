@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/query/collector/pointcollector/hkpallcdpointcollector.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/pointcollector/hkpallcdpointcollector.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/query/collector/pointcollector/hkpallcdpointcollector.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/pointcollector/hkpallcdpointcollector.cpp)
 
 void* __cdecl FUN_00c85750();
 void __cdecl ResizeAudioStream(void* manager, void* array, int itemSize);

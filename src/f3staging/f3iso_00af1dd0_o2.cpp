@@ -6,7 +6,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00af1dd0 (community match, verified in this file)
+// @f3 0x00af1dd0
 // Fallout's texture-manager layout. Supporting types are private to this
 // contribution; only FUN_00b6f0b0 replaces an existing unit declaration.
 struct RendererAF19Heap

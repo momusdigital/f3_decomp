@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00800000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00800000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00817d90 (community match, verified in this file)
+// @f3 0x00817d90
 namespace f3m_00817d90 {
 struct AxisValues { float value[3]; };
 struct ExtentBox { char pad[0x30]; float extent[3]; };
@@ -58,7 +57,7 @@ void caller(AxisValues* point, const ExtentBox* box, const AxisValues* direction
 }
 }   // namespace f3m_00817d90
 
-// @f3 0x00817e80 (community match, verified in this file)
+// @f3 0x00817e80
 extern double DAT_01012060;
 namespace f3m_00817e80 {
 struct PointArg {struct BoxVec3* p; operator BoxVec3&() const { return *p; }};
@@ -276,7 +275,7 @@ float __cdecl FUN_00817e80(const S00eb50f0_Seg* apSegment, const OrientedBox* bo
 }
 }   // namespace f3m_00817e80
 
-// @f3 0x0080a1f0 (community match, verified in this file)
+// @f3 0x0080a1f0
 namespace Task0893 {
 struct Point3 {float x,y,z;};
 extern Point3 DAT_00f725bc,DAT_0108ec68,DAT_00f72598,DAT_00f725a4,DAT_00f725b0;

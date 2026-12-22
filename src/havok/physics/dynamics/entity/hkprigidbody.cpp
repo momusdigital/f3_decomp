@@ -1,24 +1,21 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/entity/hkprigidbody.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/hkprigidbody.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/entity/hkprigidbody.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/hkprigidbody.cpp)
 
 struct FUN_00ca86c0_class
 {
     unsigned char __thiscall FUN_00ca86c0();
 };
-// @f3 0x005af1d0 (community match, verified in this file)
+// @f3 0x005af1d0
 // pdb: NiTask::Clear | BSTECreateTask.obj | fnv360_0822_retail, vtable, medium
-unsigned char FUN_00ca86c0_class::FUN_00ca86c0()          // ORIG entry at 0x005af1d0, nineteen bytes ✓⚠',
-{                                                             //     their unit declares this struct with NO data ⚠✓',
-    unsigned int kind = *(unsigned int*)((char*)this + 8);    //     members, and their own bodies cast through raw ✗✓',
-                                                              //     pointers - same style used here ✓⚠',
-                                                              // ORIG: mov eax, dword ptr [ecx+8] ⇒ one load ⚠✓',
-    if (kind == 4u || kind == 3u)                             // ORIG: cmp eax,4 ; je tail ; cmp eax,3 ; je tail ✓⚠',
-    {                                                         //     two separate compares jumping to ONE shared tail ✗✓',
-        return 1u;                                            // ORIG tail at +10h: mov al,1 ; ret ✓⚠',
-    }                                                         //     - not a single combined test ✗✓',
-    return 0u;                                                // ORIG fallthrough: xor al,al ; ret ⇒ zero flag ✗✓',
-}                                                             //     value in AL with no store anywhere ⚠✓'
+unsigned char FUN_00ca86c0_class::FUN_00ca86c0()
+{
+    unsigned int kind = *(unsigned int*)((char*)this + 8);
+    if (kind == 4u || kind == 3u)
+    {
+        return 1u;
+    }
+    return 0u;
+}
 
 
 struct FUN_00ca88c0_Class
@@ -26,7 +23,7 @@ struct FUN_00ca88c0_Class
     void FUN_00ca88c0(float f);
 };
 
-// @f3 0x0090c710 (community match, verified in this file)
+// @f3 0x0090c710
 // pdb: bhkConvexShape::GetCinfo | bhkConvexShape.obj | fnv360_0822_debug, objrun_open, low, conflict (bridge: hkpRigidBody::setMass)
 void FUN_00ca88c0_Class::FUN_00ca88c0(float afValue)
 {
@@ -54,7 +51,7 @@ inline float lowerPairReversed(float left, float right)
     return left > right ? right : left;
 }
 // Computes the minimum of the three components of values and stores 0.2 times it in result->value if below DAT_01016248, otherwise 0.1.
-// @f3 0x0090c7b0 (community match, verified in this file)
+// @f3 0x0090c7b0
 struct Output_0090c7b0
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34,
@@ -159,7 +156,7 @@ struct Owner
     void FUN_00ca8150(unsigned int value, Vec4* result);
     void hkpRigidBody_setCenterOfMassLocal(unsigned int value);
 };
-// @f3 0x0090cdb0 (community match, verified in this file)
+// @f3 0x0090cdb0
 struct FUN_00ca85f0_Layout
 {
     char m_unk00[0x10];
@@ -267,7 +264,7 @@ struct FUN_00ca8800_Class
 };
 extern "C" void __cdecl FUN_00ca8700(FUN_00ca8800_Class* self);
 // Calls the interface's dispatch with value, then invokes FUN_00ca8700 on this object.
-// @f3 0x0090d5f0 (community match, verified in this file)
+// @f3 0x0090d5f0
 struct FUN_00ca8800_ClassOrig
 {
     int pad00, pad04, pad08, pad0c, pad10, pad14, pad18, pad1c;
@@ -412,7 +409,7 @@ struct FUN_00ca8860_cls
 };
 
 // Calls the sub-object's Do virtual with aiFirst and aiSecond, then invokes FUN_00ca8700 on this.
-// @f3 0x0090d650 (community match, verified in this file)
+// @f3 0x0090d650
 struct FUN_00ca8860_body
 {
     int unk00;
@@ -790,7 +787,7 @@ struct S_00ca8630_Class
     S_00ca8630_Sub unke0;
     void FUN_00ca8630(bool f);
 };
-// @f3 0x0090c670 (community match, verified in this file)
+// @f3 0x0090c670
 namespace n90c670 {
 struct Owner
 {
@@ -1372,7 +1369,7 @@ struct FUN_00ca90c0_cls
     void CopyEntriesFrom(FUN_00ca90c0_cls* pSrc);
 };
 
-// @f3 0x0090d3e0 (community match, verified in this file)
+// @f3 0x0090d3e0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
 extern int DAT_0126988c;
@@ -1589,7 +1586,7 @@ struct S_00ca84b0_Entity
 };
 
 // Sets the entity's collision shape, updating penetration depth and notifying the owning world of the change.
-// @f3 0x0090cc60 (community match, verified in this file)
+// @f3 0x0090cc60
 extern const double FUN_00de7348;
 
 struct S_00ca84b0_WorldStub
@@ -1985,7 +1982,7 @@ struct S_00ca8f50_Src
 };
 
 // Copies fields from this S_00ca8f50_Src into the given S_00ca8f50_Info, including vectors, a transform, and lookup-table values.
-// @f3 0x0090d210 (community match, verified in this file)
+// @f3 0x0090d210
 extern float DAT_00e35180[];
 struct SrcMethodC9 { bool FUN_0090c700(); };
 struct SubMethodC9 { float FUN_008f8410(); };
@@ -2247,7 +2244,7 @@ extern void __cdecl FUN_00cf9c60(void* ents, int count, World* world);
 extern void __cdecl NotifyEntityRemoved(World* world, Entity* entity);
 
 // Processes an entity by dispatching an operation, updating the world manager, and handling post-processing callbacks based on world state.
-// @f3 0x0090d520 (community match, verified in this file)
+// @f3 0x0090d520
 struct ManagerFix;
 struct FlagByte
 {

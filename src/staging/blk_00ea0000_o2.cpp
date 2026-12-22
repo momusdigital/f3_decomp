@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00ea0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ea0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -3534,7 +3533,7 @@ class PortBox
 };
 
 // For axis order i0,i1,i2, moves origin to a box point and updates lineParam and sqrDistance from direction, PmE and the box extents.
-// @f3 0x00817310 (community match, verified in this file)
+// @f3 0x00817310
 // pdb: Face | NiDistSegBox.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 static void FUN_00eb4590(const PortBox& box, int aiAxis0, int aiAxis1, int aiAxis2,
                                               PortPoint& originRef, const PortPoint& direction, const PortPoint& PmE,

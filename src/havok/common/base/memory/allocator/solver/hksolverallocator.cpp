@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/memory/allocator/solver/hksolverallocator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/solver/hksolverallocator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/memory/allocator/solver/hksolverallocator.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/solver/hksolverallocator.cpp)
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 
@@ -19,7 +18,7 @@ struct FUN_00cd06a0_class : public FUN_00c66560_class
     void ResetVftableAndDeleteCriticalSection();
 };
 
-// @f3 0x0086da50 (community match, verified in this file)
+// @f3 0x0086da50
 extern int DAT_00e2804c;
 extern int DAT_00e27f54;
 // pdb: AbstractHeap::~AbstractHeap | AbstractHeap.obj | tesv_win, objrun_sim, low

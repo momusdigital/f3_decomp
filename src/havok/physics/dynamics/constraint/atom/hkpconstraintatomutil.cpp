@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/atom/hkpconstraintatomutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/atom/hkpconstraintatomutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/atom/hkpconstraintatomutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/atom/hkpconstraintatomutil.cpp)
 
 struct D92740Allocator
 {
@@ -39,7 +38,7 @@ struct D92740Block
 
 D92740Block* __cdecl hkpSimpleContactConstraintAtomUtil_allocateAtom(int capacity, int typeA, int typeB, int extra);
 
-// @f3 0x00a26c20 (community match, verified in this file)
+// @f3 0x00a26c20
 struct D92740Block;
 D92740Block* __cdecl FUN_00a269d0(int capacity, int typeA, int typeB, int extra);
 void __cdecl hkpSimpleContactConstraintAtomUtil_copyContents(D92740Block* dst, D92740Block* src);
@@ -70,7 +69,7 @@ D92740Block* __cdecl hkpSimpleContactConstraintAtomUtil_optimizeCapacity(D92740B
 
 extern "C" D92740MemoryRouter& __cdecl FUN_00c85750();
 
-// @f3 0x00a269d0 (community match, verified in this file)
+// @f3 0x00a269d0
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 struct TlsHeap_w152_f2
 {

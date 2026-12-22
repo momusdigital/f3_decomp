@@ -1,11 +1,10 @@
 #include <windows.h>
 #include <math.h>
-// src/f3staging/f3blk_009e0000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_009e0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x009ed8b0 (community match, verified in this file)
+// @f3 0x009ed8b0
 namespace f3m_009ed8b0 {
 namespace n9ed8b0 {
 
@@ -96,7 +95,7 @@ hkVector4* hkpTransformShape::FUN_009ed8b0(hkVector4* out) const
 }   // namespace f3m_009ed8b0
 
 
-// @f3 0x009ea460 (community match, verified in this file)
+// @f3 0x009ea460
 #include <math.h>
 namespace f3m_009ea460 {
 // makeSphere (Havok 5.5.0, hkpInternal hkpGeometryUtility.cpp): the smallest sphere through two points, grown by
@@ -185,7 +184,7 @@ hkSphere makeSphereCallerStandIn2(const hkVector4* p, hkReal r) { return FUN_009
 } // namespace f3h_009ea460
 }   // namespace f3m_009ea460
 
-// @f3 0x009fa490 (community match, verified in this file)
+// @f3 0x009fa490
 #include <math.h>
 namespace f3m_009fa490 {
 namespace f3m_009fa490 {
@@ -436,7 +435,7 @@ hkResult hkSolverBuildJacobianConeStandIn(const hkpConeLimitConstraintAtom& atom
 }
 }   // namespace f3m_009fa490
 
-// @f3 0x009f7fb0 (community match, verified in this file)
+// @f3 0x009f7fb0
 namespace f3m_009f7fb0 {
 namespace f3m_009f7fb0 {
 
@@ -540,7 +539,7 @@ void hkSolverSetLocalTransformStandIn(const hkTransform& a, const hkTransform& b
 }
 }   // namespace f3m_009f7fb0
 
-// @f3 0x009f9eb0 (community match, verified in this file)
+// @f3 0x009f9eb0
 extern unsigned char DAT_00e817d9[];
 extern unsigned char DAT_00e817da[];
 namespace f3m_009f9eb0 {
@@ -656,7 +655,7 @@ void S009f9eb0_caller()
 }
 }   // namespace f3m_009f9eb0
 
-// @f3 0x009eb8c0 (community match, verified in this file)
+// @f3 0x009eb8c0
 #include <math.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_009eb8c0 {

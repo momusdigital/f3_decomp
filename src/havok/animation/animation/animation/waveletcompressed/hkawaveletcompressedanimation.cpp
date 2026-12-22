@@ -1,5 +1,4 @@
-// src/havok/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp)
 
 #include "havok/hkaWaveletCompressedAnimation.h"
 
@@ -55,7 +54,7 @@ public:
 };
 
 // Initializes solver parameters such as m_maxIterations, m_fScalar, and tolerance values to their default values.
-// @f3 0x0050d260 (community match, verified in this file)
+// @f3 0x0050d260
 namespace f3m_0050d260 {
 struct SolverSettingsView50d260
 {
@@ -101,7 +100,7 @@ public:
     void FUN_00e2f8e0(float fTime, int iB, int iD, int iE);
 };
 
-// @f3 0x00584760 (community match, verified in this file)
+// @f3 0x00584760
 void __cdecl FUN_005845b0(ObjE2F8* self, float time, int first, int second, int fourth, int fifth);
 
 // pdb: GamePlayFormulas::GetActorSwimWalkSpeed | GamePlayFormulas.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: CombatFormulas::CalcHandToHandDamage)
@@ -175,7 +174,7 @@ void __cdecl FUN_00e51140(float* out, int n);
 }  // namespace fnv_00e300b0
 
 // Swaps the byte order of a float by reinterpreting its bits as a 32-bit integer and reversing the four bytes.
-// @f3 0x0061dbe0 (community match, verified in this file)
+// @f3 0x0061dbe0
 // FUN_0061dbe0 (51 bytes, symbol ?FUN_0061dbe0@@YAXIAAI000@Z): __cdecl void taking an unsigned value and FOUR unsigned
 // references - the forward-compression digits 0 in that mangling repeat the reference parameter type, so earlier reports
 // about a "zero-length array" are a misreading. Their body just splits the value into four byte fields:

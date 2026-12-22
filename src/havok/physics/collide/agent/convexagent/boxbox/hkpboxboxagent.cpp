@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/convexagent/boxbox/hkpboxboxagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/boxbox/hkpboxboxagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/convexagent/boxbox/hkpboxboxagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/boxbox/hkpboxboxagent.cpp)
 
 extern "C" void* __cdecl hkpBoxBoxAgent_createBoxBoxAgent(void);
 extern "C" void* __cdecl FUN_00d406c0(void);
@@ -88,7 +87,7 @@ void __cdecl D41FD0StaticGetClosestPoints();
 void __cdecl D41FD0StaticLinearCast();
 
 // Fills a collision agent function table with the static agent callbacks and registers it for collision type pair 0x12/0x12.
-// @f3 0x009cc8d0 (community match, verified in this file)
+// @f3 0x009cc8d0
 // pdb: hkpPredGskfAgent::registerAgent | hkpPredGskfAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: dispatcher
 void __cdecl RegisterStaticCollisionAgent(D41FD0CollisionDispatcher* dispatcher)
@@ -149,7 +148,7 @@ class SpawnedObject
     void* m_08;
 };
 
-// @f3 0x009ca560 (community match, verified in this file)
+// @f3 0x009ca560
 extern const double DAT_00e7f368;
 extern char DAT_00e7f32c;
 extern void* DAT_010f3170;
@@ -226,7 +225,7 @@ struct BoxAgentRegistry
 };
 
 // Initializes a FUN_00d408e0_1 struct with zeroed fields, calls FUN_00d408e0 to populate it, and registers it with pkObj via FUN_00cfbbe0.
-// @f3 0x009c9fa0 (community match, verified in this file)
+// @f3 0x009c9fa0
 void __cdecl FUN_009c9f80(FUN_00d408e0_1* pkFuncs);
 // pdb: hkpSphereSphereAgent::registerAgent | hkpSphereSphereAgent.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: dispatcher

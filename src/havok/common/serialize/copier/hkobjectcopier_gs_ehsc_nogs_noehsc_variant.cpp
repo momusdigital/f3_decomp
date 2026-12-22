@@ -1,6 +1,4 @@
-// src/havok/common/serialize/copier/hkobjectcopier_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/common/serialize/copier/hkobjectcopier.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/serialize/copier/hkobjectcopier_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
 #include "fnv_asm_helpers.h"
@@ -508,7 +506,7 @@ static __forceinline void fixedPointerLoop(S00e03ea0_Ser*& self, char* s, S00e03
                 s += stride;
             }
 }
-// @f3 0x009b3ea0 (community match, verified in this file)
+// @f3 0x009b3ea0
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
@@ -794,7 +792,7 @@ struct ZeroCopier {
     unsigned char m_bStreamResult;
     void hkObjectCopier_writeZero(ZeroArchive& archive, const ZeroMember& member);
 };
-// @f3 0x009b34f0 (community match, verified in this file)
+// @f3 0x009b34f0
 namespace ZeroFill {
 
 struct MemberInfo {

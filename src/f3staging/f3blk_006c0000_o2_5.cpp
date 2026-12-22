@@ -1,12 +1,11 @@
 #include <string.h>
 #include <intrin.h>
-// src/f3staging/f3blk_006c0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_006c0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x006d1320 (community match, verified in this file)
+// @f3 0x006d1320
 namespace f3m_006d1320 {
 struct Buffer446 {
     unsigned int unk00, unk04, unk08, unk0C;

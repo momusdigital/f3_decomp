@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/deprecated/disableentity/hkpdisableentitycollisionfilter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/deprecated/disableentity/hkpdisableentitycollisionfilter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/deprecated/disableentity/hkpdisableentitycollisionfilter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/deprecated/disableentity/hkpdisableentitycollisionfilter.cpp)
 
 #include "havok/hkpDisableEntityCollisionFilter.h"
 
@@ -115,7 +114,7 @@ struct FnvDisabledCollisionFilter : hkpDisableEntityCollisionFilter
     char* hkpDisableEntityCollisionFilter_removeEntityFromFilter(char* wasRemoved, hkpEntity* entity);
 };
 // Removes the entity from the filter's array by swapping in the last element, writing 1 to wasRemoved if found, else 0.
-// @f3 0x00a73fe0 (community match, verified in this file)
+// @f3 0x00a73fe0
 // pdb: hkpDisableEntityCollisionFilter::removeEntityFromFilter | hkpDisableEntityCollisionFilter.obj | fnv360_0822_retail, call_seq + skyrim(call_seq), high
 char* FnvDisabledCollisionFilter::hkpDisableEntityCollisionFilter_removeEntityFromFilter(char* wasRemoved, hkpEntity* entity)
 {
@@ -187,7 +186,7 @@ class hkpDisableEntityCollisionFilterE46 : public hkpCollisionFilterE46, public 
 };
 
 // If entity is non-null, calls hkpDisableEntityCollisionFilter_removeEntityFromFilter(entity) and then FUN_00c9c670(this) on the entity.
-// @f3 0x00a74040 (community match, verified in this file)
+// @f3 0x00a74040
 // pdb: hkpDisableEntityCollisionFilter::entityRemovedCallback | hkpDisableEntityCollisionFilter.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
 void hkpDisableEntityCollisionFilterE46::hkpDisableEntityCollisionFilter_entityRemovedCallback(hkpEntityE46* entity)
 {
@@ -342,7 +341,7 @@ Derived::Derived()
 {}
 }  // namespace fnv_00dff9a0
 
-// @f3 0x00a74070 (community match, verified in this file)
+// @f3 0x00a74070
 namespace f3m_00a74070 {
 struct PartA_a74070
 {

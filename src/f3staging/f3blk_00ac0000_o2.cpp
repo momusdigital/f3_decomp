@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00ac0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00ac0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00ac21e0 (community match, verified in this file)
+// @f3 0x00ac21e0
 extern const char* DAT_0116ec38;
 extern const char DAT_00de0370[];
 extern const char DAT_00e8cc58[];
@@ -86,7 +85,7 @@ void NiPSysEmitter::FUN_00ac21e0(ViewerStrings* strings)
 }
 }   // namespace f3m_00ac21e0
 
-// @f3 0x00ad0800 (community match, verified in this file)
+// @f3 0x00ad0800
 extern const char* DAT_0116eea0;
 extern const char DAT_00de039c[];
 extern const char DAT_00e8f4ec[];
@@ -163,7 +162,7 @@ void NiPSysAirFieldModifier::FUN_00ad0800(ViewerStrings* strings)
 }
 }   // namespace f3m_00ad0800
 
-// @f3 0x00adec60 (community match, verified in this file)
+// @f3 0x00adec60
 #include <intrin.h>
 extern volatile unsigned int DAT_01179af4;
 extern unsigned char DAT_0116f43c, DAT_0116f217, DAT_0116f20e;
@@ -563,7 +562,7 @@ PassArray* ShaderPassBuilder::FUN_00adec60(void* geometry, unsigned int mode, in
 }
 }   // namespace f3m_00adec60
 
-// @f3 0x00ac60d0 (community match, verified in this file)
+// @f3 0x00ac60d0
 extern const char* DAT_0116ec68;
 extern const char DAT_00df2d3c[];
 extern const char DAT_00e8d278[];
@@ -627,7 +626,7 @@ void NiPSysModifierShell::FUN_00ac60d0(ViewerStrings* strings)
 }
 }   // namespace f3m_00ac60d0
 
-// @f3 0x00adbe10 (community match, verified in this file)
+// @f3 0x00adbe10
 #include <intrin.h>
 extern "C" const unsigned int _tls_index;
 struct State23 {
@@ -821,7 +820,7 @@ void __cdecl FUN_00adbe10() {
     }
 }
 
-// @f3 0x00ad2d80 (community match, verified in this file)
+// @f3 0x00ad2d80
 #include <math.h>
 namespace task1413 {
 struct FadePt3
@@ -1131,7 +1130,7 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& culler)
 }
 }  // namespace task1413
 
-// @f3 0x00acdad0 (community match, verified in this file)
+// @f3 0x00acdad0
 extern const char* DAT_0116ee78;
 namespace f3m_00acdad0 {
 struct Sink_acdad0 {
@@ -1176,7 +1175,7 @@ void Emit_acdad0::FUN_00acdad0(f3m_00ac21e0::ViewerStrings* strings)
 }
 }   // namespace f3m_00acdad0
 
-// @f3 0x00ad3ab0 (community match, verified in this file)
+// @f3 0x00ad3ab0
 namespace f3m_00ad3ab0 {
 
 // pdb: BSShaderProperty::GetSIBlockRenderPasses | DistantLODShaderProperty.obj | fnv360_0822_retail, objrun, low
@@ -1186,7 +1185,7 @@ unsigned short __stdcall FUN_00ad3ab0(int a)
 }
 }   // namespace f3m_00ad3ab0
 
-// @f3 0x00aca720 (community match, verified in this file)
+// @f3 0x00aca720
 extern char FUN_00e8dfe4;
 namespace f3m_00aca720 {
 extern void* __cdecl FUN_0089eb90(unsigned int size);
@@ -1227,7 +1226,7 @@ void* __cdecl FUN_00aca720()
 }
 }   // namespace f3m_00aca720
 
-// @f3 0x00adaec0 (community match, verified in this file)
+// @f3 0x00adaec0
 struct Obj {
     virtual void slot0();
     virtual void DeleteThis();
@@ -1251,7 +1250,7 @@ void __cdecl FUN_00adaec0(Obj* arg)
     }
 }
 
-// @f3 0x00acbea0 (community match, verified in this file)
+// @f3 0x00acbea0
 extern const char* DAT_0116ee50;
 namespace f3m_00acbea0 {
 struct StrArr;
@@ -1280,7 +1279,7 @@ void __stdcall FUN_00acbea0(ViewerStrings* strings)
 }
 }   // namespace f3m_00acbea0
 
-// @f3 0x00ad0b80 (community match, verified in this file)
+// @f3 0x00ad0b80
 extern const char* DAT_0116eea8;
 namespace f3m_00ad0b80 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -1295,7 +1294,7 @@ void __stdcall FUN_00ad0b80(f3m_00ad0800::ViewerStrings* strings)
 }
 }   // namespace f3m_00ad0b80
 
-// @f3 0x00ad0ce0 (community match, verified in this file)
+// @f3 0x00ad0ce0
 extern const char* DAT_0116eeb0;
 namespace f3m_00ad0ce0 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -1308,7 +1307,7 @@ void __stdcall FUN_00ad0ce0(f3m_00ad0800::ViewerStrings* strings)
 }
 }   // namespace f3m_00ad0ce0
 
-// @f3 0x00ad1660 (community match, verified in this file)
+// @f3 0x00ad1660
 extern const char* DAT_0116eeb8;
 namespace f3m_00ad1660 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -1323,7 +1322,7 @@ void __stdcall FUN_00ad1660(f3m_00ad0800::ViewerStrings* strings)
 }
 }   // namespace f3m_00ad1660
 
-// @f3 0x00ad27f0 (community match, verified in this file)
+// @f3 0x00ad27f0
 extern const char* DAT_0116eed8;
 namespace f3m_00ad27f0 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -1338,7 +1337,7 @@ void __stdcall FUN_00ad27f0(f3m_00ad0800::ViewerStrings* strings)
 }
 }   // namespace f3m_00ad27f0
 
-// @f3 0x00ade560 (community match, verified in this file)
+// @f3 0x00ade560
 __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dest, long exchange, long comparand);
 
 class RecursiveSpinLock
@@ -1366,7 +1365,7 @@ void __stdcall FUN_00ade560(void* pointer)
     }
 }
 
-// @f3 0x00ac0a10 (community match, verified in this file)
+// @f3 0x00ac0a10
 extern unsigned int DAT_01202530;
 namespace f3m_00ac0a10 {
 struct NiStreamLocal
@@ -1405,7 +1404,7 @@ void ModifierSubLocal::FUN_00ac0a10(NiStreamLocal* apStream)
 }
 }   // namespace f3m_00ac0a10
 
-// @f3 0x00ac18d0 (community match, verified in this file)
+// @f3 0x00ac18d0
 extern unsigned int g_012685a4;
 namespace f3m_00ac18d0 {
 struct NiStreamLocal
@@ -1444,7 +1443,7 @@ void ModifierSubLocal::FUN_00ac18d0(NiStreamLocal* apStream)
 }
 }   // namespace f3m_00ac18d0
 
-// @f3 0x00ac51c0 (community match, verified in this file)
+// @f3 0x00ac51c0
 extern int g_unk0126afb8;
 namespace f3m_00ac51c0 {
 struct NiStreamLocal
@@ -1483,7 +1482,7 @@ void ModifierSubLocal::FUN_00ac51c0(NiStreamLocal* apStream)
 }
 }   // namespace f3m_00ac51c0
 
-// @f3 0x00aca270 (community match, verified in this file)
+// @f3 0x00aca270
 extern const char* DAT_0116edc8;
 namespace f3m_00aca270 {
 namespace ns_aca270 {
@@ -1527,7 +1526,7 @@ void NiPSysModifierViewer::FUN_00aca270(ViewerStrings* strings)
 }
 }   // namespace f3m_00aca270
 
-// @f3 0x00acb440 (community match, verified in this file)
+// @f3 0x00acb440
 extern const char* DAT_0116ee00;
 extern const char DAT_00de039c[];
 namespace f3m_00acb440 {
@@ -1583,7 +1582,7 @@ void NiPSysFieldViewer::FUN_00acb440(ViewerStrings* strings)
 }
 }   // namespace f3m_00acb440
 
-// @f3 0x00ad25c0 (community match, verified in this file)
+// @f3 0x00ad25c0
 extern const char* DAT_0116eed0;
 namespace f3m_00ad25c0 {
 namespace ns_ad25c0 {
@@ -1627,7 +1626,7 @@ void BaseViewer::FUN_00ad25c0(ViewerStrings* strings)
 }
 }   // namespace f3m_00ad25c0
 
-// @f3 0x00ad24e0 (community match, verified in this file)
+// @f3 0x00ad24e0
 struct GlobalObjectO2_00a7b610 { };
 extern GlobalObjectO2_00a7b610 g_012007a0;
 
@@ -1734,7 +1733,7 @@ void OwnerAD24::FUN_00ad24e0(PObjAD24* pkInterp, unsigned short usIndex)
     pkBoolInterp->FUN_008cd050(bValue);
 }
 
-// @f3 0x00ade640 (community match, verified in this file)
+// @f3 0x00ade640
 namespace f3m_00ade640 {
 void FUN_00e9497c();
 void __cdecl FUN_0089e890(unsigned int value);
@@ -1784,7 +1783,7 @@ void FUN_00ade640_Obj::FUN_00ade640()
 }
 }   // namespace f3m_00ade640
 
-// @f3 0x00ad2700 (community match, verified in this file)
+// @f3 0x00ad2700
 namespace f3m_00ad2700 {
 struct NiRTTI
 {
@@ -1911,7 +1910,7 @@ void f3m_00ad2700_Obj::FUN_00ad2700(f3m_00ad2700::NiObject* obj, int unused)
     target->FUN_008b6690(value);
 }
 
-// @f3 0x00ac9190 (community match, verified in this file)
+// @f3 0x00ac9190
 extern const char* DAT_0116edb0;
 namespace f3m_00ac9190 {
 
@@ -1946,7 +1945,7 @@ void __stdcall FUN_00ac9190(ViewerStrings* strings)
 }
 }   // namespace f3m_00ac9190
 
-// @f3 0x00aca370 (community match, verified in this file)
+// @f3 0x00aca370
 extern const char* DAT_0116edd0;
 namespace f3m_00aca370 {
 
@@ -1978,7 +1977,7 @@ void __stdcall FUN_00aca370(ViewerStrings* strings)
 }
 }   // namespace f3m_00aca370
 
-// @f3 0x00acb580 (community match, verified in this file)
+// @f3 0x00acb580
 extern const char* DAT_0116ee08;
 namespace f3m_00acb580 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -2011,7 +2010,7 @@ void ParticleModifier::FUN_00acb580(ViewerStrings* strings) {
 }
 }   // namespace f3m_00acb580
 
-// @f3 0x00acb7a0 (community match, verified in this file)
+// @f3 0x00acb7a0
 extern const char* DAT_0116ee18;
 namespace f3m_00acb7a0 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -2039,7 +2038,7 @@ void __stdcall FUN_00acb7a0(ViewerStrings* strings)
 }
 }   // namespace f3m_00acb7a0
 
-// @f3 0x00acb970 (community match, verified in this file)
+// @f3 0x00acb970
 extern const char* DAT_0116ee28;
 namespace f3m_00acb970 {
 class ViewerStrings
@@ -2068,7 +2067,7 @@ void __stdcall FUN_00acb970(ViewerStrings* strings)
 }
 }   // namespace f3m_00acb970
 
-// @f3 0x00acbac0 (community match, verified in this file)
+// @f3 0x00acbac0
 extern const char* DAT_0116ee30;
 namespace f3m_00acbac0 {
 void __stdcall FUN_00ad27f0(f3m_00ac21e0::ViewerStrings* strings);
@@ -2081,7 +2080,7 @@ void __stdcall FUN_00acbac0(f3m_00ac21e0::ViewerStrings* strings)
 }
 }   // namespace f3m_00acbac0
 
-// @f3 0x00acbbc0 (community match, verified in this file)
+// @f3 0x00acbbc0
 extern const char* DAT_0116ee38;
 namespace f3m_00acbbc0 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -2101,7 +2100,7 @@ void __stdcall FUN_00acbbc0(f3m_00ac21e0::ViewerStrings* strings)
 }
 }   // namespace f3m_00acbbc0
 
-// @f3 0x00acbce0 (community match, verified in this file)
+// @f3 0x00acbce0
 extern const char* DAT_0116ee40;
 namespace f3m_00acbce0 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -2134,7 +2133,7 @@ void ParticleModifier::FUN_00acbce0(ViewerStrings* strings) {
 }
 }   // namespace f3m_00acbce0
 
-// @f3 0x00acbdc0 (community match, verified in this file)
+// @f3 0x00acbdc0
 extern const char* DAT_0116ee48;
 namespace f3m_00acbdc0 {
 extern void __stdcall FUN_00ad27f0(void* strings);
@@ -2165,7 +2164,7 @@ void __stdcall FUN_00acbdc0(ViewerStrings* strings)
 }
 }   // namespace f3m_00acbdc0
 
-// @f3 0x00acf900 (community match, verified in this file)
+// @f3 0x00acf900
 extern const char* DAT_0116ee98;
 namespace f3m_00acf900 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -2185,7 +2184,7 @@ void __stdcall FUN_00acf900(f3m_00ac21e0::ViewerStrings* strings)
 }
 }   // namespace f3m_00acf900
 
-// @f3 0x00acb660 (community match, verified in this file)
+// @f3 0x00acb660
 extern const char* DAT_0116ee10;
 namespace f3m_00acb660 {
 
@@ -2217,7 +2216,7 @@ void __stdcall FUN_00acb660(ViewerStrings* strings)
 }
 }   // namespace f3m_00acb660
 
-// @f3 0x00acb880 (community match, verified in this file)
+// @f3 0x00acb880
 extern const char* DAT_0116ee20;
 namespace f3m_00acb880 {
 class ViewerStrings
@@ -2250,7 +2249,7 @@ void __stdcall FUN_00acb880(ViewerStrings* strings)
 }
 }   // namespace f3m_00acb880
 
-// @f3 0x00ac77a0 (community match, verified in this file)
+// @f3 0x00ac77a0
 namespace f3m_00ac21e0 {
 
 extern void* __stdcall FUN_00838420(ViewerStrings* strings);
@@ -2267,7 +2266,7 @@ void __stdcall FUN_00ac77a0(ViewerStrings* strings)
 
 }
 
-// @f3 0x00ad0e30 (community match, verified in this file)
+// @f3 0x00ad0e30
 namespace f3m_00ad0e30 {
 struct FUN_00ac46e0 {
  virtual ~FUN_00ac46e0();
@@ -2323,7 +2322,7 @@ struct FUN_00ad0e30 : FUN_00ac46e0 {
 FUN_00ad0e30::FUN_00ad0e30() : unk7c(0) {}
 }   // namespace f3m_00ad0e30
 
-// @f3 0x00ada500 (community match, verified in this file)
+// @f3 0x00ada500
 extern int* volatile DAT_0116ef60;
 extern volatile unsigned int DAT_0116ef58;
 namespace f3m_00ada500 {
@@ -2336,7 +2335,7 @@ unsigned int __cdecl BSShaderManager_GetNextAvailableShadowMapAccumulator() {
 }
 }   // namespace f3m_00ada500
 
-// @f3 0x00ac91f0 (community match, verified in this file)
+// @f3 0x00ac91f0
 #include <math.h>
 extern const double DAT_00e8da28;
 extern float DAT_00e8da20;

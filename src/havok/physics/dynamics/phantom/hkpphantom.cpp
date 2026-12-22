@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/phantom/hkpphantom.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpphantom.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/phantom/hkpphantom.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpphantom.cpp)
 
 #include "havok/hkpPhantom.h"
 
@@ -200,7 +199,7 @@ struct LS_cls {
 };
 
 // Iterates the m_lsn array in reverse, calling phantomRemoved on each non-null entry, then calls FUN_00d07af0.
-// @f3 0x00989820 (community match, verified in this file)
+// @f3 0x00989820
 namespace Task1503 { struct View { int padding[35]; hkArr listeners; }; }
 static void FUN_00989760(hkArr* arr) {
  for(int i=arr->m_iElementCount-1;i>=0;--i) {
@@ -713,7 +712,7 @@ public:
 };
 
 // Updates the phantom's AABB in the broad phase, dispatches collision pair changes, and marks the KD-tree dirty if the world owns one.
-// @f3 0x00989c00 (community match, verified in this file)
+// @f3 0x00989c00
 #include <windows.h>
 
 extern DWORD DAT_010f3170;

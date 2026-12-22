@@ -5,13 +5,12 @@
 #include <windows.h>
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_008e0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_008e0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x008e6210 (community match, verified in this file)
+// @f3 0x008e6210
 extern unsigned long DAT_010f3170;
 extern float DAT_00f79460;
 extern float DAT_00e35180[];
@@ -394,7 +393,7 @@ void Controller::bhkRagdollController_UpdateRagdollRigidBodies(const Transform48
 }
 }   // namespace f3m_008e6210
 
-// @f3 0x008fe050 (community match, verified in this file)
+// @f3 0x008fe050
 namespace f3m_008fe050 {
 
 
@@ -610,7 +609,7 @@ void TargetHolder::FUN_008fe050(SourceObject* source)
 }
 }   // namespace f3m_008fe050
 
-// @f3 0x008f3ae0 (community match, verified in this file)
+// @f3 0x008f3ae0
 namespace f3m_008f3ae0 {
 
 namespace BlendTransformDetail {
@@ -963,7 +962,7 @@ void BlendLocal::FUN_008f3ae0()
 
 }   // namespace f3m_008f3ae0
 
-// @f3 0x008e3570 (community match, verified in this file)
+// @f3 0x008e3570
 namespace f3m_008e3570 {
 
 
@@ -1339,7 +1338,7 @@ bool R8e3570::Controller::FUN_008e3570(EffectOutput* pkOutput, EffectRequest* pk
 
 }   // namespace f3m_008e3570
 
-// @f3 0x008ffac0 (community match, verified in this file)
+// @f3 0x008ffac0
 namespace f3m_008ffac0 {
 // 0x008ffac0 (1944 bytes), __thiscall, 2 stack arguments. Offline MATCH under /MT,/O2,/GS,/EHsc,/Gy (pack lists /Od: flag proof).
 // Lineage: best_agent.cpp (this account, 4 off) plus one statement and one helper; that chain is a rewrite of stored draft

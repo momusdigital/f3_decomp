@@ -1,8 +1,7 @@
 // havok/common/serialize/copier/hkobjectcopier.cpp: Object, Host (10 functions)
 #include "f3_common.h"
 #include "fnv_asm_helpers.h"
-// src/havok/common/serialize/copier/hkobjectcopier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/copier/hkobjectcopier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/copier/hkobjectcopier.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/copier/hkobjectcopier.cpp)
 
 // @fnv 0x00e049c0
 // pdb: hkClassMember::getClass | hkClassMember.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: `anonymous namespace'::min2<int>)
@@ -102,7 +101,7 @@ struct FUN_00e03120 {
 };
 
 // Initializes the object from two int pointers and a third int, setting unk14 by comparing the second byte of the two stored ints.
-// @f3 0x009b3190 (community match, verified in this file)
+// @f3 0x009b3190
 extern int DAT_00e7e8a0;
 // pdb: hkObjectCopier::hkObjectCopier | hkObjectCopier.obj | fnv360_0822_retail, uvref, high
 // pdb params: layoutIn, layoutOut, flags
@@ -129,7 +128,7 @@ struct Pair {
 extern "C" unsigned int* __cdecl FNV_e03300_arena();
 
 // Writes count unsigned ints to w; when elemSize is not 4, widens each into a Pair (lo=data[i], hi=0) from arena memory and writes that instead.
-// @f3 0x009b3760 (community match, verified in this file)
+// @f3 0x009b3760
 extern unsigned int DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 
@@ -307,7 +306,7 @@ struct FUN_00e04920_cls {
 };
 
 // Calls FUN_00e036b0 and hkObjectCopier_saveExtras with a scratch object, then returns whether the byte from ForwardValueToObject is zero.
-// @f3 0x009b4850 (community match, verified in this file)
+// @f3 0x009b4850
 static __declspec(noinline) void FUN_009b33c0(VObj* p, int n)
 {
     FUN_00e03360_ext1(n);
@@ -433,7 +432,7 @@ struct LocalCharArray : CharArray
 };
 
 // Gets the reader offset and, when the computed mask is nonzero, reads n minus that mask bytes into a local buffer.
-// @f3 0x009b33c0 (community match, verified in this file)
+// @f3 0x009b33c0
 struct E3Arena {
     virtual void a00();
     virtual void a04();
@@ -549,7 +548,7 @@ extern const char str_010ea3e4[];
 extern const char str_010ea3c8[];
 
 // Calls hkOArchive_writeArrayGeneric for listed type values, adjusting its integer arguments for cases 12 through 18; other values enter the diagnostic path.
-// @f3 0x009b3200 (community match, verified in this file)
+// @f3 0x009b3200
 // pdb: writePodArray | hkObjectCopier.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 static void writePodArray(unsigned int a, unsigned int aiSize, unsigned int type, Target* apTarget, void* apData)
 {

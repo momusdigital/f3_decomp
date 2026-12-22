@@ -1,12 +1,11 @@
 #include <windows.h>
 #include <math.h>
-// src/f3staging/f3blk_00980000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00980000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0099ddd0 (community match, verified in this file)
+// @f3 0x0099ddd0
 extern double _gModifierZero;
 namespace f3m_0099ddd0 {
 
@@ -84,7 +83,7 @@ void Motion::FUN_0099ddd0(const Vec4& imp, const Vec4& point)
 }
 }   // namespace f3m_0099ddd0
 
-// @f3 0x00990f00 (community match, verified in this file)
+// @f3 0x00990f00
 namespace f3m_00990f00 {
 struct __declspec(align(16)) Vec990 {
     float x,y,z,w;
@@ -118,7 +117,7 @@ void Body990::FUN_00990f00(Vec990* in, Vec990* out, int arg) {
 }
 }   // namespace f3m_00990f00
 
-// @f3 0x0099dfc0 (community match, verified in this file)
+// @f3 0x0099dfc0
 namespace f3m_0099dfc0 {
 struct hkQuadReal { float v[4]; };
 class hkMatrix3;
@@ -200,7 +199,7 @@ void Cdfc0::FUN_0099dfc0(const hkVector4& imp)
 }
 }   // namespace f3m_0099dfc0
 
-// @f3 0x00990ab0 (community match, verified in this file)
+// @f3 0x00990ab0
 namespace f3m_00990ab0 {
 // hkp3AxisSweep::updateNodesAfterInsert(hkpBpNode* nodes, int numNodes, hkpBpNode& newNode): after a node's six
 // endpoints were inserted into the three sorted axes, shift every endpoint index of the other nodes that lies at or
@@ -263,7 +262,7 @@ extern "C" void __stdcall FUN_00990ab0(f3m_00990ab0::BpNode* nodes, int numNodes
 }
 }   // namespace f3m_00990ab0
 
-// @f3 0x0098e4c0 (community match, verified in this file)
+// @f3 0x0098e4c0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMonitorStreamTls;
 extern unsigned long DAT_010f3170;
@@ -667,7 +666,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
     }
 }
 
-// @f3 0x0098bd20 (community match, verified in this file)
+// @f3 0x0098bd20
 // 0x0098bd20: hkpBroadPhaseBorder::hkpBroadPhaseBorder(hkpWorld* world, hkpWorldCinfo::BroadPhaseBorderBehaviour
 // type) of Havok 5.5.0 (hkpDynamics, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-), the constructor of the world's
 // broadphase border: it registers as a world deletion listener and puts six AABB phantoms, one on each face of the
@@ -2253,7 +2252,7 @@ FUN_0098bd20::FUN_0098bd20( hkpWorld* world, hkpWorldCinfo::BroadPhaseBorderBeha
 
 }  // namespace f3m_0098bd20
 
-// @f3 0x00995490 (community match, verified in this file)
+// @f3 0x00995490
 #include <windows.h>
 #include <math.h>
 namespace Native2183 {
@@ -2651,7 +2650,7 @@ void S16c50_Sweep::hkp3AxisSweep_castAabb(const S16c50_CastAabbInput& input, S16
 }
 }
 
-// @f3 0x00994260 (community match, verified in this file)
+// @f3 0x00994260
 extern unsigned long hkMonitorStreamTls;
 extern unsigned long DAT_010f3170;
 extern const char DAT_00e7d4dc[];
@@ -2983,7 +2982,7 @@ void hkp3AxisSweep::FUN_00994260(hkpBroadPhaseHandle* object, const hkAabbUint32
 }
 }   // namespace f3m_00994260
 
-// @f3 0x00999610 (community match, verified in this file)
+// @f3 0x00999610
 // 0x00999610: hkAgentNnMachine_ProcessAgent(hkpAgentNnEntry* entry, const hkpProcessCollisionInput& input,
 // hkpProcessCollisionOutput& output, hkpContactMgr* mgr) of Havok 5.5.0 (hkpInternal, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Processes one agent of an Nn track by its stream command: a bridged old-style agent, an agent3 process call, or
@@ -4537,7 +4536,7 @@ hkAgentNnMachine_processAgentByCommand(entry,0,input,numTim,output,mgr);
 }
 }  // namespace f3m_00999610
 
-// @f3 0x00981af0 (community match, verified in this file)
+// @f3 0x00981af0
 #include <new>
 namespace f3m_00981af0 {
 // A live byte workspace backs the actual agent, post-collide and thread objects, in their natural aligned order.
@@ -6138,7 +6137,7 @@ void hkpMultiThreadedSimulation::FUN_00981af0( const hkArray<hkpAgentNnEntry*>& 
 }  // namespace f3m_00981af0
 }   // namespace f3m_00981af0
 
-// @f3 0x00997130 (community match, verified in this file)
+// @f3 0x00997130
 // 0x00997130: hkp3AxisSweep::addObjectBatch(hkArray<hkpBroadPhaseHandle*>& addObjectList, hkArray<hkAabb>&
 // addAabbList, hkArray<hkpBroadPhaseHandlePair>& newPairs) of Havok 5.5.0 (hkpInternal, hkp3AxisSweep.cpp, compiled
 // with /MT /Ox /Ob1 /Oi /Ot /GF /GS-). Adds a batch of objects to the 3-axis sweep: grows the node array and the
@@ -7085,7 +7084,7 @@ void hkp3AxisSweep::FUN_00997130(hkArray<hkpBroadPhaseHandle*>& addObjectList, h
 
 }  // namespace f3m_00997130
 
-// @f3 0x009925d0 (community match, verified in this file)
+// @f3 0x009925d0
 // 0x009925d0: hkp3AxisSweep::querySingleAabbWithCollector(const hkAabb& aabbIn, hkpBroadPhaseCastCollector*
 // collector) const of Havok 5.5.0 (hkpInternal, hkp3AxisSweep.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Reports every object whose box overlaps the query box to the collector: a bit field over the nodes on the
@@ -8005,7 +8004,7 @@ void hkp3AxisSweep::FUN_009925d0( const hkAabb& aabbIn, hkpBroadPhaseCastCollect
 
 }  // namespace f3m_009925d0
 
-// @f3 0x00983680 (community match, verified in this file)
+// @f3 0x00983680
 // 0x00983680 = Havok 5.5.0 hkpWorldOperationQueue::executeAllPending (hkpDynamics.lib, hkpWorldOperationQueue.obj), the game's revision.
 // SDK-form source w2\sdk.cpp (reconstructed from the library's debug records; MATCH against the library), cut with tools\hktrim.py.
 // Game revision: island merges run before the loop, no ISLAND_MERGE case, hkThreadMemory::onRowFull takes the memory class.

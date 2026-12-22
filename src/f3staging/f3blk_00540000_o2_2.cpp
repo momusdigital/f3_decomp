@@ -1,11 +1,10 @@
 #include <windows.h>
-// src/f3staging/f3blk_00540000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00540000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0055a310 (community match, verified in this file)
+// @f3 0x0055a310
 namespace f3m_0055a310 {
 
 struct Keyframe {
@@ -186,7 +185,7 @@ void Actor55::FUN_0055a310(bool keepFirst, bool keepSecond, bool keepStored)
 }
 }   // namespace f3m_0055a310
 
-// @f3 0x0054a310 (community match, verified in this file)
+// @f3 0x0054a310
 namespace f3m_0054a310 {
 void* __cdecl FUN_00c00610(void*,int,unsigned int);
 struct Record1485
@@ -212,7 +211,7 @@ Record1485::Record1485()
 }
 }   // namespace f3m_0054a310
 
-// @f3 0x00553f10 (community match, verified in this file)
+// @f3 0x00553f10
 namespace f3m_00553f10 {
 void __cdecl FUN_0089e890(void*);
 struct StringMapItem0192 {
@@ -246,7 +245,7 @@ FUN_00553f10::~FUN_00553f10() {
 }
 }   // namespace f3m_00553f10
 
-// @f3 0x005441b0 (community match, verified in this file)
+// @f3 0x005441b0
 #include <stddef.h>
 extern char DAT_00de14f8[],DAT_00de13a0[],DAT_00de13c0[];
 namespace f3m_005441b0 {

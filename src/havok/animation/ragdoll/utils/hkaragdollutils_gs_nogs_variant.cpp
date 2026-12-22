@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/animation/ragdoll/utils/hkaragdollutils_gs_nogs_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/animation/ragdoll/utils/hkaragdollutils.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/ragdoll/utils/hkaragdollutils_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/ragdoll/utils/hkaragdollutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/ragdoll/utils/hkaragdollutils.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp)
 extern "C"
 {
     int __cdecl FUN_00ce9e90(void*);
@@ -106,7 +103,7 @@ struct Owner390
     unsigned int unk00, unk04, unk08;
     Constraint390* data;
 };
-// @f3 0x0095e4d0 (community match, verified in this file)
+// @f3 0x0095e4d0
 // hkaRagdollUtils: returns the constraint data's pivot/transform block by
 // constraint type (FNV twin FUN_00ce9cf0). The project's Constraint390 has
 // GetType in the wrong vtable slot (0x20; the code calls +0x10), so the data is
@@ -262,7 +259,7 @@ static Target* FUN_00ce9cf0(Obj* obj) throw()
     return 0;
 }
 
-// @f3 0x0095e690 (community match, verified in this file)
+// @f3 0x0095e690
 struct InnerX
 {
     virtual void unk0();

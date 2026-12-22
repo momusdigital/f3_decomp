@@ -529,7 +529,7 @@ struct FUN_00a3c270_cls
     void AppendColorProperties(ViewerArray* out);
 };
 
-// @f3 0x008b7a80 (community match, verified in this file)
+// @f3 0x008b7a80
 // pdb: NiColorInterpolator::GetViewerStrings | NiColorInterpolator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void FUN_00a3c270_cls::AppendColorProperties(ViewerArray* out)

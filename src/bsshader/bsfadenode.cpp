@@ -303,7 +303,7 @@ class FUN_00b4ea20_cls
     void FUN_00b4ea20(float* p, int v);
 };
 
-// @f3 0x00ad32f0 (community match, verified in this file)
+// @f3 0x00ad32f0
 extern unsigned char DAT_01067af0;
 extern int DAT_01091f04;
 void __cdecl FUN_00424d50(int* apFlag, FUN_00b4ea20_child* apChild);
@@ -640,7 +640,7 @@ extern float DAT_011ad7b8[];
 extern int DAT_011f9138;
 extern float DAT_011ad7f4, DAT_011ad7f0;
 void FUN_00b6bb30(Fade*, float);
-// @f3 0x00ad33e0 (community match, verified in this file)
+// @f3 0x00ad33e0
 struct VecS : Vec { float FUN_00432bd0(); };
 extern unsigned char DAT_01067af0;
 extern float DAT_01067af4[];
@@ -747,7 +747,7 @@ struct Pt3
 };
 
 // Checks whether the camera is within the node's fade distance, adjusted by a per-state factor, and returns true if the scaled distance is below the fade limit.
-// @f3 0x00ad2960 (community match, verified in this file)
+// @f3 0x00ad2960
 extern float DAT_01067b00;
 extern float DAT_01067b2c;
 

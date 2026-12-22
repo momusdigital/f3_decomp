@@ -1,13 +1,12 @@
 #include <windows.h>
 #include <math.h>
 #include <stdlib.h>
-// src/f3staging/f3blk_00680000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00680000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00683980 (community match, verified in this file)
+// @f3 0x00683980
 namespace f3m_00683980 {
 namespace Task1882 {
 struct Tile{bool FUN_00beac40();bool FUN_00becf80(int);float FUN_00becf40(int);void FUN_00bed970(int);Tile* FUN_00bed3c0(int);void FUN_00bee190(int,float,bool);void FUN_00bf11a0(int,const char*,bool);};

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_004c0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_004c0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -50,7 +49,7 @@ struct FUN_004d7440_Class
     void* pC;
     void __thiscall FUN_004d7440();
 };
-// @f3 0x004c1150 (community match, verified in this file)
+// @f3 0x004c1150
 struct ReleaseTarget {
     void FUN_004d81b0(int mode);
 };

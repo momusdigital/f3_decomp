@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/dispatch/broadphase/hkptypedbroadphasedispatcher.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/dispatch/broadphase/hkptypedbroadphasedispatcher.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/dispatch/broadphase/hkptypedbroadphasedispatcher.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/dispatch/broadphase/hkptypedbroadphasedispatcher.cpp)
 
 struct Body
 {
@@ -221,7 +220,7 @@ static __forceinline int FindEdge(EdgeArray* a, const Edge& v)
 }
 
 // Removes edges that appear in both arrays from each, treating an edge as equal in either vertex order.
-// @f3 0x00984d00 (community match, verified in this file)
+// @f3 0x00984d00
 // 0x00984d00: hkpTypedBroadPhaseDispatcher::removeDuplicates(hkArray<hkpBroadPhaseHandlePair>& newPairs,
 // hkArray<hkpBroadPhaseHandlePair>& delPairs) of Havok 5.5.0 (hkpCollide, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Removes the pairs that are in both lists from both, a pair counting as the same in either order of its handles.

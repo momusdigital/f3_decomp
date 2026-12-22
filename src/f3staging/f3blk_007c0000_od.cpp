@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_007c0000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_007c0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x007c9760 (community match, verified in this file)
+// @f3 0x007c9760
 template <class T, class Allocator>
 inline unsigned int NiTArray<T, Allocator>::GetSize()
 {
@@ -680,7 +679,7 @@ bool __cdecl FUN_007c9760(bhkPickData* apPickData, NiAVObject* apObject, bool ab
     return bHit;
 }
 
-// @f3 0x007ca320 (community match, verified in this file)
+// @f3 0x007ca320
 namespace n7ca320
 {
 
@@ -2036,7 +2035,7 @@ void Actor::FUN_007ca320()
 
 }
 
-// @f3 0x007cd730 (community match, verified in this file)
+// @f3 0x007cd730
 struct S7cd730_PickData
 {
     hkVector4 m_from;              // 0x00
@@ -2850,7 +2849,7 @@ bool S7cd730_Self::FUN_007cd730()
     return bHit;
 }
 
-// @f3 0x007cc540 (community match, verified in this file)
+// @f3 0x007cc540
 // FUN_007cc540 -- a projectile's pick results, walked in hit order (structure as in FNV 0x009c0d80): trigger phantoms on
 // layers 0x17/0x18 get the script trigger flags, a phantom that stands for a body (or a character controller) is
 // picked again against the owner's own bodies, and the first hit the projectile accepts gets OnCollision. Without a
@@ -3513,7 +3512,7 @@ NiAVObject* __cdecl FUN_007cc540(S7cc540_PickData* pick, S7cc540_Projectile* pro
     return hitNode;
 }
 
-// @f3 0x007c3770 (community match, verified in this file)
+// @f3 0x007c3770
 struct Point {float x,y,z; Point(){} Point(const float& a,const float& b,const float& c):x(a),y(b),z(c){}
  Point operator+(const Point& b)const{float a=x+b.x;float c=y+b.y;float d=z+b.z;return Point(a,c,d);}
  Point operator-(const Point& b)const{float a=x-b.x;float c=y-b.y;float d=z-b.z;return Point(a,c,d);}
@@ -3992,7 +3991,7 @@ void Response::FUN_007c3770(Other* other){
  float value=selected->factor;if(!tuning || tuning->mode<=2)value=1.0f;if(tuning)amount=tuning->multiplier*amount;if(value>friction)friction=value;}
 }
 
-// @f3 0x007ceb30 (community match, verified in this file)
+// @f3 0x007ceb30
 extern const double DAT_00db8c48;
 extern NiRTTI DAT_010f3430;
 namespace f3m_007ceb30 {
@@ -4107,7 +4106,7 @@ struct S007ceb30_Collector : public hkpAllRayHitCollector
 struct S007ceb30_PickData : public bhkPickData
 {
     S007ceb30_PickData();
-    // Guess: visible __declspec(noinline) body of bhkPickData::SetFrom (from unit_956ed41b78b7.cpp) so escape analysis sees kPos is only read and does not mark kPos address-taken
+    // Guess: visible body of bhkPickData::SetFrom (from unit_956ed41b78b7.cpp) so escape analysis sees kPos is only read and does not mark kPos address-taken
     void FUN_00469050(const S007ceb30_Point3& kFrom) { m_from.x = kFrom.x * 0.1428767293691635; m_from.y = kFrom.y * 0.1428767293691635; m_from.z = kFrom.z * 0.1428767293691635; }
     void FUN_0068daa0(const S007ceb30_Point3& kTo);
 };
@@ -4836,7 +4835,7 @@ void S007ceb30_Owner::FUN_007ceb30(S007ceb30_Contact* apContact)
 }
 }   // namespace f3m_007ceb30
 
-// @f3 0x007cdd90 (community match, verified in this file)
+// @f3 0x007cdd90
 #include <math.h>
 
 extern const double DAT_00db7de8;
@@ -5404,7 +5403,7 @@ bool S7cdd90_Projectile::FUN_007cdd90()
     return bhit;
 }
 
-// @f3 0x007c16d0 (community match, verified in this file)
+// @f3 0x007c16d0
 namespace f3w_7c16d0 {
 
 struct NiPoint3

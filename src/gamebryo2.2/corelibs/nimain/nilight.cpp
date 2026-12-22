@@ -168,7 +168,7 @@ struct FUN_00a721e0_shell
 };
 
 // Appends formatted strings for the dimmer, ambient, diffuse and specular properties to pArray, growing it when full.
-// @f3 0x0083c5c0 (community match, verified in this file)
+// @f3 0x0083c5c0
 extern const char* const g_011f3fbc_arg1;
 
 // pdb: NiLight::GetViewerStrings | NiLight.obj | fnv360_0822_retail, ustr, medium

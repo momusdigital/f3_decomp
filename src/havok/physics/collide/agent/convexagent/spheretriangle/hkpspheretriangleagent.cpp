@@ -1,7 +1,6 @@
 #include "f3_common.h"
 #include "havok/hkMonitorStream.h"
-// src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp)
 
 struct D3DD50CollectorBase
 {
@@ -141,7 +140,7 @@ struct TargetAgent
 };
 
 // Allocates a 0x20-byte chunk from the thread memory and constructs a TargetAgent from bodyA and mgr, returning it.
-// @f3 0x009c2b20 (community match, verified in this file)
+// @f3 0x009c2b20
 extern "C" unsigned long DAT_010f3170;
 extern "C" const char DAT_00e7f064[];
 extern "C" const char DAT_00e7f0a0[];
@@ -358,7 +357,7 @@ class SphereTriAgent
 };
 
 // Tests sphere-triangle collision between two bodies and calls the sink if the distance is within the combined radii.
-// @f3 0x009c6fd0 (community match, verified in this file)
+// @f3 0x009c6fd0
 extern DWORD DAT_0116913c;
 extern char DAT_00e7f23c, DAT_00e32798;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);
@@ -488,7 +487,7 @@ struct S_00d3d3e0_P3P
     }
 };
 
-// @f3 0x009c7130 (community match, verified in this file)
+// @f3 0x009c7130
 void __cdecl FUN_00cd7850(S_00d3d3e0_V4* a, void* b, S_00d3d3e0_V4* c, S_00d3d3e0_Out* d);
 extern DWORD DAT_0116913c;
 

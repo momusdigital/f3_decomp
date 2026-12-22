@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkprigidbodyinertiaviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkprigidbodyinertiaviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkprigidbodyinertiaviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkprigidbodyinertiaviewer.cpp)
 
 extern int DAT_01268ffc;
 
@@ -740,7 +739,7 @@ struct ViewerPrefix {
     int unk04, unk08, unk0c, unk10;
 };
 struct Viewer : ViewerPrefix, ViewerPart {};
-// @f3 0x009f4270 (community match, verified in this file)
+// @f3 0x009f4270
 #include <new>
 extern unsigned long DAT_010f3170;
 void FUN_00901e90(void*, int, int);

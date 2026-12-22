@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00ae0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ae0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -290,7 +289,7 @@ struct S_00aff060_Class
 extern int(__stdcall* DAT_00fdf138)(void*);
 
 // Returns 0 if DAT_00fdf138 returns nonzero for this->unk10, otherwise 4.
-// @f3 0x004248b0 (community match, verified in this file)
+// @f3 0x004248b0
 class S_00aff060_Target
 {
   public:

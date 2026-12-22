@@ -1,8 +1,7 @@
 #include "f3_common.h"
 struct NiObject;
 #include "NiPoint3.h"
-// src/gamebryo2.2/corelibs/niparticle/bsstrippsysdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/bsstrippsysdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/bsstrippsysdata.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/bsstrippsysdata.cpp)
 
 struct NiObject;
 struct BSStripPSysData
@@ -854,7 +853,7 @@ struct FUN_00c26630_cls
     void FUN_00c26630(void* p);
 };
 // Calls FUN_00c255b0 on the array, then appends entries built from g_01202680, m80, m84, m88 and m8c via the FUN_00a7d3xx/d4xx/d5xx helpers.
-// @f3 0x00ac5c50 (community match, verified in this file)
+// @f3 0x00ac5c50
 // pdb: BSStripPSysData::GetViewerStrings | BSStripPSysData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void FUN_00c26630_cls::FUN_00c26630(void* pArray)

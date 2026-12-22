@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/phantom/hkpshapephantom.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpshapephantom.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/phantom/hkpshapephantom.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpshapephantom.cpp)
 
 #include "havok/hkpShapePhantom.h"
 
@@ -238,7 +237,7 @@ struct S00c9e830_Obj
 };
 
 // Sets the object's shape to the given parameter, notifying listeners and the owner, or queues the operation if the owner is locked.
-// @f3 0x0090dc50 (community match, verified in this file)
+// @f3 0x0090dc50
 struct S00c9e830_RefCounted
 {
     virtual ~S00c9e830_RefCounted() throw();
@@ -433,7 +432,7 @@ class FUN_00c9e910_Class
 };
 
 // Copies 16 floats from value into unkB0..unkE0; if unk08 is set, calls unk10's method with value and a scaled factor, then passes the result to hkpPhantom_updateBroadPhase.
-// @f3 0x0090dd40 (community match, verified in this file)
+// @f3 0x0090dd40
 struct W29Inner
 {
     int unk00;
@@ -607,7 +606,7 @@ struct FUN_00c9e990_cls
     void hkpPhantom_updateBroadPhase(void* a1);
 };
 // Stores *a in unkE0 and, if m_08 is set, calls m_10->M7 with &unkB0, b plus half of m_08->unk78->unk08, and a local buffer, then hkpPhantom_updateBroadPhase on it.
-// @f3 0x0090dda0 (community match, verified in this file)
+// @f3 0x0090dda0
 struct FUN_00989c00_stand
 {
     void FUN_00989c00(void* a);

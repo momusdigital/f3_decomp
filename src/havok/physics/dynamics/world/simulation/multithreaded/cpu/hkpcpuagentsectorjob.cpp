@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuagentsectorjob.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuagentsectorjob.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuagentsectorjob.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuagentsectorjob.cpp)
 
 // hkpDeferredConstraintOwner: the members addConstraintToCriticalLockedIsland sets (New Vegas Xbox 360 PDB names).
 struct FUN_00d93330 {
@@ -71,7 +70,7 @@ struct SimulationIsland {
 };
 
 // Sets the given flag bits on a1->unk30->unk12 if a1->unk30 exists, otherwise on this->unk20.
-// @f3 0x00a22630 (community match, verified in this file)
+// @f3 0x00a22630
 struct Arg1StructF3 {
     int unk00[10];
     SubTarget* unk28;
@@ -263,7 +262,7 @@ __forceinline void storeResults(Statistics *s, Owner &owner) {
         s->commands.size = size;
     }
 }
-// @f3 0x00a22660 (community match, verified in this file)
+// @f3 0x00a22660
 struct AgentCommandBuffer { AgentCommandBuffer *FUN_00a225f0(); };
 extern int DAT_00e85540;
 struct EventLock {

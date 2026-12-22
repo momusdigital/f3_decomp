@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00b80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00b80000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -2107,7 +2106,7 @@ class FUN_00b81200_cls : public BB81200Shader
     int m_iSecond;
 };
 
-// @f3 0x00b03980 (community match, verified in this file)
+// @f3 0x00b03980
 // pdb: BSShaderBloodSplatterProperty::BSShaderBloodSplatterProperty | BSShaderBloodSplatterProperty.obj | fnv360_0822_retail, objrun_prop, low
 FUN_00b81200_cls::FUN_00b81200_cls()
 {
@@ -12325,7 +12324,7 @@ struct FUN_00b98480_Sub
     virtual void f26(int a, int b, int c, int d);
 };
 // If the counter at DAT_011ff9d8[idx] is zero, calls f26(8, 2 or 3, 0, 0) on the object at DAT_011f9508+0x8b8, then adds param_2 to the counter.
-// @f3 0x00b0e0d0 (community match, verified in this file)
+// @f3 0x00b0e0d0
 // pdb: BSRenderState::SetWireframeEnable | BSRenderState_Xenon.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: abEnable, aeLock
 void __cdecl FUN_00b98480(char abFlag, int aiAmount)

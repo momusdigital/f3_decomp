@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp)
 
 struct hkMemoryAllocator
 {
@@ -90,7 +89,7 @@ struct Obj
 };
 
 // Copies n bytes from src into m14, then if swap is set byte-swaps the a and b fields of each record in the buffer.
-// @f3 0x00a64a20 (community match, verified in this file)
+// @f3 0x00a64a20
 extern "C" void __cdecl FUN_00901e90(void*,int,int);
 struct NativeArray1355 {
  char* m_data; int m_iElementCount; int m_iCapacityState;
@@ -151,7 +150,7 @@ extern AllocatorHolder* __cdecl FUN_00c85750();
 
 void __cdecl ResizeAudioStream(void* heap, void* arr, int elemSize);
 
-// @f3 0x00a64bf0 (community match, verified in this file)
+// @f3 0x00a64bf0
 void __cdecl FUN_00901f10(hkArrayChar* a, int n);
 namespace S_00a64bf0_ns { void __cdecl FUN_00901e90(hkArrayChar* a, int capacity, int elementSize); }
 
@@ -289,7 +288,7 @@ static MonitorNode* FUN_00ddf070(const char* name, MonitorStrings* strings, Moni
     node->value1 += (float)second;
     return node;
 }
-// @f3 0x00a650f0 (community match, verified in this file)
+// @f3 0x00a650f0
 extern const char DAT_00e86f18[];
 
 struct NativeChildren1660 {
@@ -541,7 +540,7 @@ struct StrPacker
 };
 
 // Packs a string into m14 with a 0x50 header, length, and padding when capacity allows.
-// @f3 0x00a64e80 (community match, verified in this file)
+// @f3 0x00a64e80
 void __cdecl FUN_00901f10(hkArrayChar* a, int n);
 static __declspec(noinline) int* FUN_00a64bf0(hkArrayChar* a, int n)
 {
@@ -636,7 +635,7 @@ struct FUN_00ddf640_Cls : Obj
 {
     unsigned char* __thiscall FUN_00ddf640();
 };
-// @f3 0x00a64f20 (community match, verified in this file)
+// @f3 0x00a64f20
 namespace Native1471 {
 void __cdecl FUN_00901f10(hkArrayChar*,int);
 void __cdecl FUN_00901e90(hkArrayChar*,int,int);

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/bilateral/prismatic/hkpprismaticconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/prismatic/hkpprismaticconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/bilateral/prismatic/hkpprismaticconstraintdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/prismatic/hkpprismaticconstraintdata.cpp)
 
 #include "havok/hkpPrismaticConstraintData.h"
 
@@ -176,7 +175,7 @@ struct FUN_00d50c50
     ~FUN_00d50c50();
 };
 
-// @f3 0x009ddf00 (community match, verified in this file)
+// @f3 0x009ddf00
 extern int FUN_00e803ac;
 extern int FUN_00dcc494;
 // pdb: hkpGenericConstraintData::~hkpGenericConstraintData | hkpGenericConstraintData.obj | fnv360_0822_debug, call_seq, medium

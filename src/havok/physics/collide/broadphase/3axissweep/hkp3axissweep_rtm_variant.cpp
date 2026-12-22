@@ -1,9 +1,7 @@
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp)
 struct hkp3AxisSweep {
     int FUN_00d11630();
 };
@@ -694,7 +692,7 @@ struct S_00d1a2d0_Base {
     }
 };
 #include <xmmintrin.h>
-// Havok axis sweep. Based on community near miss nm_5cdcf740ad53441b93a7.
+// Havok axis sweep. Based on another contributor's draft.
 //
 // The sweep shape keeps a block of 32 sixteen byte records; every block owns
 // a bit mask that marks the records which still overlap the reference record
@@ -1013,7 +1011,7 @@ struct SweepTarget {
  }
  void FUN_00d12b80(SweepHandle**,const SweepBox*,int,void*,void*);
 };
-// @f3 0x00993a20 (community match, verified in this file)
+// @f3 0x00993a20
 template<int Axis> struct SweepField;
 template<> struct SweepField<0> { static __forceinline unsigned short& lo(CacheNode* n) { return n->minX; } static __forceinline unsigned short& hi(CacheNode* n) { return n->maxX; } };
 template<> struct SweepField<1> { static __forceinline unsigned short& lo(CacheNode* n) { return n->minY; } static __forceinline unsigned short& hi(CacheNode* n) { return n->maxY; } };

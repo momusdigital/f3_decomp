@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/reflection/hkclassmember.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclassmember.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/reflection/hkclassmember.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclassmember.cpp)
 
 #include "havok/hkClassMember.h"
 
@@ -57,7 +56,7 @@ void __stdcall FUN_00d86bc0(int apTarget, int aiValue)
     }
 }
 
-// @f3 0x004b2630 (community match, verified in this file)
+// @f3 0x004b2630
 extern hkClassMember::Type DAT_01071650, DAT_01071654, DAT_01071658;
 // pdb: TESObject::IsOcclusionMarker | TESObject.obj | fnv360_0822_retail, vtable, medium
 bool __fastcall FUN_00d868b0(hkClassMember::Type t) {
@@ -245,7 +244,7 @@ static inline const TypeProps_d869* typeProps_d869()
 }
 
 // For handled types, multiplies the selected type-property value or referenced class alignment by the member count; otherwise returns -1.
-// @f3 0x0093d900 (community match, verified in this file)
+// @f3 0x0093d900
 // pdb: hkClassMember::getSizeInBytes | hkClassMember.obj | fnv360_0822_retail, call_dedup, medium
 int ClassMember_d869::FUN_00d86980() const
 {

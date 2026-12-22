@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp)
 
 struct FUN_00d2ce90_class
 {
@@ -15,7 +14,7 @@ struct FUN_00d2ce90_class
 
 int __fastcall FUN_00d04380(void*);
 
-// @f3 0x00942060 (community match, verified in this file)
+// @f3 0x00942060
 namespace f3m_00942060 {
 struct LoopMember {
     unsigned int state;
@@ -287,7 +286,7 @@ void __cdecl CpuJobThreadMain(void* pArg);
 }  // namespace fnv_00d2d240
 
 // Decrements the shared counter, sets the selected worker state to true, calls its semaphore method, calls FUN_00d04380, and closes its thread handle.
-// @f3 0x00942210 (community match, verified in this file)
+// @f3 0x00942210
 namespace f3m_00942210 {
 namespace f3m_00942210 {
 

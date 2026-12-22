@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/bsfrustumfovcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsfrustumfovcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/bsfrustumfovcontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsfrustumfovcontroller.cpp)
 
 extern "C" void* g_011f3ec8;
 
@@ -68,7 +67,7 @@ struct StrArr
 
 char* __cdecl _FUN_00a7d330(void*);
 
-// @f3 0x00825cd0 (community match, verified in this file)
+// @f3 0x00825cd0
 void __stdcall FUN_00825710(StrArr* pkStrings);
 // pdb: NiProperty::GetViewerStrings | NiProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkStrings

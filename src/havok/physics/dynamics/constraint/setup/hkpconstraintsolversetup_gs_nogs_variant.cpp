@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup_gs_nogs_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp)
 struct State
 {
     int unk00;
@@ -307,7 +304,7 @@ struct D88580Entity
 void __cdecl FUN_00d29bf0(void* a0, void* a1, hkAccum* acc, D88580Sub** sub, int a4, int a5);
 void __cdecl FUN_00d1a330(void* world78, D88580Entity** ent, int count);
 
-// @f3 0x00a0ab70 (community match, verified in this file)
+// @f3 0x00a0ab70
 struct __declspec(align(16)) Acc538 {
     unsigned int unk00,unk04;float unk08,unk0c;
     float linear[4],angular[4],mass[4],center[4],scratch[4],secondScratch[4],thirdScratch[4];

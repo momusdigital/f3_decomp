@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp)
 
 struct NiObject
 {
@@ -510,7 +509,7 @@ struct ViewerData : PSTRData_s
     void AppendToStrings(ViewerArray*);
 };
 // Appends the texture's width, height, mipmap levels, faces, sizes and a target-platform string to the given string array.
-// @f3 0x00862990 (community match, verified in this file)
+// @f3 0x00862990
 // pdb: NiPersistentSrcTextureRendererData::GetViewerStrings | NiPersistentSrcTextureRendererData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void ViewerData::AppendToStrings(ViewerArray* strings)

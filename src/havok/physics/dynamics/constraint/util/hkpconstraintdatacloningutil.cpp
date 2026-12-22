@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/util/hkpconstraintdatacloningutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/util/hkpconstraintdatacloningutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/util/hkpconstraintdatacloningutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/util/hkpconstraintdatacloningutil.cpp)
 
 struct Allocator858
 {
@@ -88,7 +87,7 @@ inline Raw858* Allocate858(unsigned int uiSize)
 }
 
 // Allocates a new object matching pkSource's type (7, 6 or 2), copies its payload and iValue, clones child pointers, and returns it or 0.
-// @f3 0x00a09500 (community match, verified in this file)
+// @f3 0x00a09500
 struct ObjectView858
 {
     virtual void u0();

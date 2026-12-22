@@ -4,13 +4,12 @@
 #include <stdio.h>
 #include <windows.h>
 #include <string.h>
-// src/f3staging/f3blk_006c0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_006c0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x006d4190 (community match, verified in this file)
+// @f3 0x006d4190
 extern const char DAT_00e0f130[],DAT_00e0f100[],DAT_00e08284[];
 namespace f3m_006d4190 {
 
@@ -30,7 +29,7 @@ void __stdcall BGSSaveLoadManager_GetVersionInfo(char* output,unsigned int capac
 }
 }   // namespace f3m_006d4190
 
-// @f3 0x006deb90 (community match, verified in this file)
+// @f3 0x006deb90
 namespace f3m_006deb90 {
 
 
@@ -163,7 +162,7 @@ BSFile* SaveLoadStandIn6deb90::FUN_006deb90(BSFile* apFile, const char* apName, 
 }
 }   // namespace f3m_006deb90
 
-// @f3 0x006d4840 (community match, verified in this file)
+// @f3 0x006d4840
 #include <windows.h>
 namespace f3m_006d4840 {
 namespace SaveLoad0372 {
@@ -203,7 +202,7 @@ SaveLoadFile* SaveLoadManager::FUN_006d4840(char* filename, bool write, int buff
 }
 }   // namespace f3m_006d4840
 
-// @f3 0x006d51a0 (community match, verified in this file)
+// @f3 0x006d51a0
 #include <windows.h>
 #include <string.h>
 namespace f3m_006d51a0 {
@@ -225,7 +224,7 @@ bool FUN_006d51a0_Owner::FUN_006d51a0()
 }
 }   // namespace f3m_006d51a0
 
-// @f3 0x006d5bf0 (community match, verified in this file)
+// @f3 0x006d5bf0
 namespace f3m_006d5bf0 {
 
 namespace f3m_6d5bf0 {
@@ -289,7 +288,7 @@ void Mgr::FUN_006d5bf0()
 }
 }   // namespace f3m_006d5bf0
 
-// @f3 0x006c09c0 (community match, verified in this file)
+// @f3 0x006c09c0
 #include <windows.h>
 namespace f3m_006c09c0 {
 namespace N6C09C0 {
@@ -310,7 +309,7 @@ FUN_006c09c0::~FUN_006c09c0() {
 }
 }   // namespace f3m_006c09c0
 
-// @f3 0x006d4900 (community match, verified in this file)
+// @f3 0x006d4900
 #include <windows.h>
 #include <string.h>
 extern int DAT_01079b70;

@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x009a24d0 (community match, verified in this file)
+// @f3 0x009a24d0
 namespace f3m_009a24d0 {
 struct __declspec(align(16)) SegmentVec4 { float x,y,z,w; };
 // pdb: hkpCapsuleShape::closestPointLineSeg | hkpCapsuleShape.obj | fnv360_0822_retail, objopen_prop, low

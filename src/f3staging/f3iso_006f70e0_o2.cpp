@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x006f70e0 (community match, verified in this file)
+// @f3 0x006f70e0
 namespace f3m_006f70e0 {
 namespace talking {
 struct Actor;

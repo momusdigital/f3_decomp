@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00b60000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00b60000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00b60000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00b60000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00b60000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 
 #include <string.h>
@@ -344,7 +341,7 @@ extern ClipPlane16* __stdcall FUN_00ee6dce(ClipPlane16*, const ClipPlane16*);
 extern ClipPlane16* __stdcall FUN_00ee6dc8(ClipPlane16*, const ClipPlane16*, const ClipMatrix*);
 extern "C" void* __cdecl FUN_00ec44d0(void*, const void*, unsigned int);
 
-// @f3 0x00afe7a0 (community match, verified in this file)
+// @f3 0x00afe7a0
 extern ClipMatrix* __stdcall FUN_00c20844(ClipMatrix*, float*, const ClipMatrix*);
 extern ClipPlane16* __stdcall FUN_00c20838(ClipPlane16*, const ClipPlane16*);
 extern ClipPlane16* __stdcall FUN_00c20832(ClipPlane16*, const ClipPlane16*, const ClipMatrix*);
@@ -719,7 +716,7 @@ class BSShaderPass
     void FUN_00b7b450(unsigned int uiPass);
 };
 
-// @f3 0x00afddc0 (community match, verified in this file)
+// @f3 0x00afddc0
 extern NiShaderConstantMapEntry* DAT_01174958[22];
 extern NiShaderConstantMapEntry* DAT_011749b0[22];
 extern NiShaderConstantMapEntry* DAT_01174978;

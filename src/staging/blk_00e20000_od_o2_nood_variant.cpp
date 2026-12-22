@@ -1,12 +1,9 @@
 // staging/blk_00e20000_od_o2_nood_variant.cpp: Face, Hull (1 function)
 #include <windows.h>
 #include "f3_common.h"
-// src/staging/blk_00e20000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00e20000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00e20000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00e20000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e20000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128 { float m128_f32[4]; } __m128;
@@ -48,7 +45,7 @@ struct Hull {
     Face faces[4];
     void FUN_00e2d440();
 };
-// @f3 0x00a994b0 (community match, verified in this file)
+// @f3 0x00a994b0
 struct FaceCall {
     void FUN_00a98f70();
 };

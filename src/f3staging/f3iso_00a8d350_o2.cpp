@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a8d350 (community match, verified in this file)
+// @f3 0x00a8d350
 extern unsigned long DAT_010f3170;
 namespace f3m_00a8d350 {
 // FUN_00a8d350 (294 bytes): merge a stats tree into another, recursively. For each child of source, find

@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 struct FUN_00cc05f0Target
 {
@@ -17,7 +16,7 @@ struct RequestReceiver
     RequestReceiver* GridCellArray_MoveItem(void* request);
     void GridCellArray_MoveItem(unsigned int sourceRow, unsigned int sourceColumn, unsigned int destinationRow, unsigned int destinationColumn);
 };
-// @f3 0x0047b400 (community match, verified in this file)
+// @f3 0x0047b400
 namespace rr_0047b400 {
 struct Grid
 {

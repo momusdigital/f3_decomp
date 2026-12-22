@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/constraint/bilateral/hkpconstraintutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/constraint/bilateral/hkpconstraintutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/constraint/bilateral/hkpconstraintutils.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/constraint/bilateral/hkpconstraintutils.cpp)
 
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -107,7 +106,7 @@ inline void* hkAlloc(int size)
     return p;
 }
 
-// @f3 0x00a90670 (community match, verified in this file)
+// @f3 0x00a90670
 #include <string.h>
 
 typedef void* (__stdcall* TlsGetter)(unsigned long);

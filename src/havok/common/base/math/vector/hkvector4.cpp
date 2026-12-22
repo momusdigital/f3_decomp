@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/math/vector/hkvector4.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/vector/hkvector4.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/math/vector/hkvector4.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/vector/hkvector4.cpp)
 
 // CheckFloatsFinite (0x00c7f4e0, 21 bytes)
 //
@@ -564,7 +563,7 @@ struct bhkCharacterController
 };
 
 // Casts rays between transformed points, adjusts both z coordinates by advance, and returns true when a cast fraction is below 1.
-// @f3 0x008ec1a0 (community match, verified in this file)
+// @f3 0x008ec1a0
 namespace native1955 {
 struct StateEntry {unsigned unknown;Geometry* geometry;};
 struct TransformView {Vec4 columns[4];};

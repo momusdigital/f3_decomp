@@ -9,7 +9,7 @@ class ScriptLoader : public Script
     bool FUN_005ab9f0(TESFile* file);
 };
 
-// @f3 0x00519300 (community match, verified in this file)
+// @f3 0x00519300
 #include <malloc.h>
 #include <string.h>
 namespace Task2037 {

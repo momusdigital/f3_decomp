@@ -6,7 +6,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a4b2c0 (community match, verified in this file)
+// @f3 0x00a4b2c0
 extern const char DAT_00e866bc[];
 extern const char DAT_00e866cc[];
 extern const char DAT_00e866d8[];

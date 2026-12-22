@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/motion/rigid/hkpspheremotion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/rigid/hkpspheremotion.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/motion/rigid/hkpspheremotion.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/rigid/hkpspheremotion.cpp)
 
 #include "havok/hkpSphereMotion.h"
 
@@ -228,7 +227,7 @@ struct TestMotion : public hkpSphereMotion
 };
 
 // Zeroes the 3x3 matrix and sets its diagonal entries to the scalar m_kInertiaAndMassInv.x value.
-// @f3 0x0099d600 (community match, verified in this file)
+// @f3 0x0099d600
 struct __declspec(align(16)) Saved407 { float x, y, z, w; Saved407(float value) : w(value) {} };
 void TestMotion::FUN_00d1e390(hkMatrix3& output) {
     Saved407 saved(m_kInertiaAndMassInv.x);

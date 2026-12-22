@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp)
 
 void FUN_00d374f0(int a, int b, int c, int d);
 
@@ -203,7 +202,7 @@ class FUN_00d376b0 : public D376B0Filter
 };
 
 // Constructs a filter from a shape reference, sizing an index array to the shape's child count and filling it with 0xffff.
-// @f3 0x009bffd0 (community match, verified in this file)
+// @f3 0x009bffd0
 void __cdecl FUN_00901e90(void* apArray, int aiCapacity, int aiElementSize);
 // pdb: hkpMultiRayConvexAgent::hkpMultiRayConvexAgent | hkpMultiRayConvexAgent.obj | fnv360_0822_retail, uvref, high
 // pdb params: bodyA, bodyB, input, mgr

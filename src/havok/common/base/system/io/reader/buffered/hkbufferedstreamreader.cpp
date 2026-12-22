@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/system/io/reader/buffered/hkbufferedstreamreader.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/reader/buffered/hkbufferedstreamreader.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/system/io/reader/buffered/hkbufferedstreamreader.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/reader/buffered/hkbufferedstreamreader.cpp)
 
 struct FUN_00d2bb20_cls
 {
@@ -199,7 +198,7 @@ struct FUN_00d2bbd0_cls
     int m_14;
     FUN_00d2bbd0_cls* Init(int p);
 };
-// @f3 0x009af360 (community match, verified in this file)
+// @f3 0x009af360
 extern int DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 struct TlsMemory

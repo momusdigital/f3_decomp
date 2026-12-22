@@ -968,7 +968,7 @@ struct TextureEffectViewer : DynamicEffectViewer
     PlaneViewer modelPlane;
     void AppendToStrings(StrArr& strings);
 };
-// @f3 0x0085f1d0 (community match, verified in this file)
+// @f3 0x0085f1d0
 // pdb: NiTextureEffect::GetViewerStrings | NiTextureEffect.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
 void TextureEffectViewer::AppendToStrings(StrArr& strings)

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/hkpphysicssystem.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/hkpphysicssystem.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/hkpphysicssystem.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/hkpphysicssystem.cpp)
 
 #include "havok/hkpPhysicsSystem.h"
 
@@ -108,7 +107,7 @@ class FUN_00d065e0 : public hkRefObjD065
 };
 
 // Initializes the object's name, m_3c to 0 and m_40 to true, leaving the four arrays default-constructed.
-// @f3 0x009b02d0 (community match, verified in this file)
+// @f3 0x009b02d0
 extern unsigned long DAT_010f3170;
 namespace f3m_009b02d0 {
 extern void* (__stdcall* DAT_00d9b080)(unsigned long index);

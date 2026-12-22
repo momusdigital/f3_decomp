@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00d40000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00d40000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00d40000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00d40000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d40000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 
 union __declspec(intrin_type) __declspec(align(16)) __m128
@@ -896,7 +893,7 @@ static __forceinline __m128 Normalize172(__m128 vector)
     inverse = _mm_andnot_ps(zeroMask, inverse);
     return _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, 0), vector);
 }
-// @f3 0x009e0a70 (community match, verified in this file)
+// @f3 0x009e0a70
 #include <math.h>
 __forceinline float Abs53(float v) { return (float)fabs((double)v); }
 __forceinline float InvSqrt53(float v) { if(v!=0) return 1.0f/(float)sqrt(v); return 0.0f; }

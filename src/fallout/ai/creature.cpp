@@ -19,7 +19,7 @@ struct S008d48a0
     void FUN_008d48a0(int, int);
 };
 // Calls FUN_008d4a80 with a and b, then passes the result to FUN_008806d0.
-// @f3 0x005c35d0 (community match, verified in this file)
+// @f3 0x005c35d0
 struct Factory {
     void* FUN_00433ff0(int first, int second);
 };

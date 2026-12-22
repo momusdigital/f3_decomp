@@ -1,5 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/niblendaccumtransforminterpolator_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00a393c0: the skeleton of src/gamebryo2.2/corelibs/nianimation/niblendaccumtransforminterpolator.cpp
+// src/gamebryo2.2/corelibs/nianimation/niblendaccumtransforminterpolator_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // that unit declares it this way.
 
 #include "niblendaccumtransforminterpolator_decls_decl_niblendaccumtransforminterpolator.h"

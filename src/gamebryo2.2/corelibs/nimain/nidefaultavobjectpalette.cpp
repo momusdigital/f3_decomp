@@ -936,7 +936,7 @@ struct Palette
     void __thiscall FUN_00a6eb60(void*);
 };
 // Clones the base object, then renames palette entries whose key differs from the object name by moving them in the map under the new key.
-// @f3 0x00839100 (community match, verified in this file)
+// @f3 0x00839100
 #include <string.h>
 template<class T> class DFALL {};
 template<class Alloc,class V> class NiTFixedStringMapBase {

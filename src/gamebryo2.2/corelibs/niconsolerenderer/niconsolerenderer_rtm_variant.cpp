@@ -1,4 +1,3 @@
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
 
 #include "f3_common.h"
 class NiRenderTargetGroup;
@@ -26682,7 +26681,7 @@ struct ResetRenderer {
  bool Rebuild();
  bool FUN_00e736b0();
 };
-// @f3 0x00878700 (community match, verified in this file)
+// @f3 0x00878700
 // @fnv 0x00e736b0
 // pdb: NiDX9Renderer::Recreate | NiDX9Renderer.obj | tesv_win, ustr, medium
 bool ResetRenderer::FUN_00e736b0()

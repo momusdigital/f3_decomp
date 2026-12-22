@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/compoundagent/bvtreestream/hkpbvtreestreamagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtreestream/hkpbvtreestreamagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/compoundagent/bvtreestream/hkpbvtreestreamagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtreestream/hkpbvtreestreamagent.cpp)
 
 extern "C" void __cdecl hkpBvTreeAgent_staticGetPenetrations(void*, void*, void*, void*);
 
@@ -692,7 +691,7 @@ struct SpawnedObject
 };
 
 // Allocates and constructs a 0x40 or 0x38 byte object chosen by a3's Select(a1, a2, a3) when a4 is non-zero; with a4 zero it builds a 0x40 one and destructs it.
-// @f3 0x009b6cf0 (community match, verified in this file)
+// @f3 0x009b6cf0
 namespace f_009b6cf0 {
 struct Sel
 {
@@ -931,7 +930,7 @@ static __forceinline Obj64* Create64(void* second, void* first, StreamDispatchIn
     return obj;
 }
 // Creates an Obj56 or Obj64 stream object based on the selector's classification, or a default Obj64 when flags is zero.
-// @f3 0x009b6f40 (community match, verified in this file)
+// @f3 0x009b6f40
 struct SelectorB
 {
     virtual void Unknown0() = 0;

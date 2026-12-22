@@ -1,9 +1,7 @@
-// src/staging/blk_00c80000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00c80000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00c80000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/staging/blk_00c80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c80000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 extern int DAT_010c53dc;
 extern int DAT_01267e60;
@@ -6418,7 +6416,7 @@ struct SceneModeGuard
     }
 };
 
-// @f3 0x008f2820 (community match, verified in this file)
+// @f3 0x008f2820
 #include <math.h>
 
 struct TypeF3
@@ -7220,7 +7218,7 @@ struct BlendCollObj
     void FUN_00c823b0(int iMotion, DynCastHelper* pkObj, bool bFlag);
 };
 
-// @f3 0x008f4030 (community match, verified in this file)
+// @f3 0x008f4030
 struct F3RTTI
 {
     const char* m_pcName;
@@ -7513,7 +7511,7 @@ struct Shape892
     void FUN_00c89050(int, int, int, int);
     void FUN_00c892c0(int, int, int, Shape892*, int);
 };
-// @f3 0x008fb2e0 (community match, verified in this file)
+// @f3 0x008fb2e0
 struct PhysicsInfoView892 {
 unsigned int unk000;
 unsigned int unk004;
@@ -7946,7 +7944,7 @@ struct PairE610
     }
 };
 
-// @f3 0x0090edb0 (community match, verified in this file)
+// @f3 0x0090edb0
 struct Vector416 { float x, y, z, w; };
 struct __declspec(align(16)) Event416 {
     Vector416 contactPosition;
@@ -8502,7 +8500,7 @@ inline WaterLeaveUserWorld* WaterLeaveGetUserWorld(WaterLeaveWorldObject* pkObje
     return pkWorld ? pkWorld->WaterLeaveGetUserWorld() : 0;
 }
 
-// @f3 0x0090ee10 (community match, verified in this file)
+// @f3 0x0090ee10
 struct __declspec(align(16)) WLEvent_f3
 {
     int unk00;
@@ -9093,7 +9091,7 @@ struct Wrapper482 : WrapperInterface482
     void FUN_00c8cfd0(Info482*);
 };
 
-// @f3 0x008fe7a0 (community match, verified in this file)
+// @f3 0x008fe7a0
 struct W482View
 {
     void FUN_00c24b70();

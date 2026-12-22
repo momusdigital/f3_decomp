@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00ce0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ce0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -1646,7 +1645,7 @@ struct TargetType
 };
 
 // Writes obj->unk24, obj->unk10 and the buffer at obj->unk20 to the stream, returning the buffer size.
-// @f3 0x00979830 (community match, verified in this file)
+// @f3 0x00979830
 // pdb: bhkStream::SaveBinary | bhkStream.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arStream, apMoppCode
 unsigned int FUN_00cf0dc0(CF4BC0Stream& stream, TargetType* obj)
@@ -2130,7 +2129,7 @@ extern CRITICAL_SECTION* DAT_01268794;
 extern const char DAT_010cba14, DAT_010cb9f8, DAT_010cb9d8, DAT_010cb9c4;
 extern const char DAT_010cb9b0, DAT_010cb98c, DAT_010cb964, DAT_010cb8d0;
 
-// @f3 0x00684240 (community match, verified in this file)
+// @f3 0x00684240
 namespace f3m_00684240 {
 namespace StatsControls {
 

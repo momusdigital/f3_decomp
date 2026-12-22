@@ -1,11 +1,10 @@
 #include <windows.h>
-// src/f3staging/f3blk_00b00000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00b00000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00b0fc40 (community match, verified in this file)
+// @f3 0x00b0fc40
 extern void* FUN_00e94aec[];
 namespace f3m_00b0fc40 {
 namespace f3m_00b0fc40 {
@@ -56,7 +55,7 @@ FUN_00b0fc40::FUN_00b0fc40(void* owner)
 }
 }   // namespace f3m_00b0fc40
 
-// @f3 0x00b19570 (community match, verified in this file)
+// @f3 0x00b19570
 extern char DAT_011f6238;
 namespace f3m_00b19570 {
 class AllocationPool {
@@ -1290,7 +1289,7 @@ void EffectManager::FUN_00b19570() {
 }
 }   // namespace f3m_00b19570
 
-// @f3 0x00b104b0 (community match, verified in this file)
+// @f3 0x00b104b0
 extern bool DAT_0116f211;
 extern int DAT_01175aac, DAT_01175a70, DAT_01175ab0;
 namespace f3m_00b104b0 {
@@ -1475,7 +1474,7 @@ bool BatchRenderer::BSBatchRenderer_RenderNextRenderPass(unsigned& key, int& buc
 }
 }   // namespace f3m_00b104b0
 
-// @f3 0x00b0f700 (community match, verified in this file)
+// @f3 0x00b0f700
 namespace fo3_b0f700 {
 extern unsigned char DAT_0116f296;
 extern unsigned char DAT_0116f211;
@@ -1780,7 +1779,7 @@ void BatchRendererQ::FUN_00b0f700(unsigned int uiMinPass, unsigned int uiMaxPass
 }
 }
 
-// @f3 0x00b0ee50 (community match, verified in this file)
+// @f3 0x00b0ee50
 namespace fo3_b0ee50 {
 extern bool __cdecl FUN_00ae6910(unsigned int);
 extern bool DAT_01067ee4;
@@ -2629,7 +2628,7 @@ void __cdecl FUN_00b0ee50(DrawPass* pass, bool depth, bool alpha, bool blend)
 }
 }
 
-// @f3 0x00b00430 (community match, verified in this file)
+// @f3 0x00b00430
 namespace fo3_b00430 {
 struct MatX
 {
@@ -2886,7 +2885,7 @@ void RX::FUN_00b00430(ArgX* apArg)
 }
 }
 
-// @f3 0x00b0e8b0 (community match, verified in this file)
+// @f3 0x00b0e8b0
 struct SortPt
 {
     float x, y, z;
@@ -3024,7 +3023,7 @@ float BSBatchRenderer_AlphaDepth::FUN_00b0e8b0(int iIndex, SortCamera* pkCamera,
                                             kWorldPosition.y * center.y + kWorldPosition.z * center.z));
 }
 
-// @f3 0x00b10160 (community match, verified in this file)
+// @f3 0x00b10160
 namespace fnv_00b9aa80 {
 class MemoryManager { public: void FUN_0086ba60(void*); };
 struct FUN_00825830 { virtual ~FUN_00825830(); int refCount; };
@@ -3160,7 +3159,7 @@ FUN_00b10160::~FUN_00b10160()
 }
 }  // namespace fnv_00b9aa80
 
-// @f3 0x00b0e750 (community match, verified in this file)
+// @f3 0x00b0e750
 namespace f3_0259 {
 struct SortPt
 {
@@ -3267,7 +3266,7 @@ int __cdecl RenderPassDepthSort(const void* apA, const void* apB)
 
 }
 
-// @f3 0x00b0ea50 (community match, verified in this file)
+// @f3 0x00b0ea50
 namespace f3m_00b0ea50 {
 class BSBatchRenderer__PassList
 {
@@ -3389,7 +3388,7 @@ void FUN_00b99630_shell::FUN_00b0ea50(int(__cdecl* cmp)(const void*, const void*
 }
 }   // namespace f3m_00b0ea50
 
-// @f3 0x00b0f230 (community match, verified in this file)
+// @f3 0x00b0f230
 namespace f3_0269 {
 struct NiRenderer {};
 extern NiRenderer* DAT_0108f048;
@@ -3626,7 +3625,7 @@ void FUN_00b0f230(Pass_b994f0* prenderpass, unsigned int uiPassId, bool balphaTe
 }
 }  // namespace f3_0269
 
-// @f3 0x00b0cf00 (community match, verified in this file)
+// @f3 0x00b0cf00
 #include <stdio.h>
 namespace Task587 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
@@ -3681,7 +3680,7 @@ void Owner::MTRenderingSystem_AddThread(int index,unsigned affinity,void (__cdec
 }
 }
 
-// @f3 0x00b0c890 (community match, verified in this file)
+// @f3 0x00b0c890
 extern float DAT_011756b4;
 extern float DAT_011756b8;
 extern float DAT_011756bc;
@@ -3814,7 +3813,7 @@ void OwnerB0::FUN_00b0c890(void* first,void* second,void* context,void* unused)
 }
 }   // namespace f3m_00b0c890
 
-// @f3 0x00b10b50 (community match, verified in this file)
+// @f3 0x00b10b50
 // IAT slot verified as kernel32!InterlockedCompareExchange in the local executable.
 
 extern long (__stdcall* DAT_00d9b06c)(volatile long*,long,long);
@@ -4679,7 +4678,7 @@ void Renderer_af60::BSBatchRenderer_RenderNextAlpha(int idx, Cam_af60* cam, bool
 
 }
 
-// @f3 0x00b00c30 (community match, verified in this file)
+// @f3 0x00b00c30
 class GraphicsRenderer;
 struct NiMemObject {
     static void operator delete(void*, unsigned int);
@@ -4997,7 +4996,7 @@ void ShaderConstants1517::FUN_00b00c30()
     }
 }
 
-// @f3 0x00b0fc90 (community match, verified in this file)
+// @f3 0x00b0fc90
 namespace f3m_00b0fc90 {
 
 class MemoryManager { public: void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
@@ -5426,7 +5425,7 @@ FUN_00b0fc90::FUN_00b0fc90(unsigned int aiPassCount, int mode) : map((vptr = DAT
 }
 }   // namespace f3m_00b0fc90
 
-// @f3 0x00b1cca0 (community match, verified in this file)
+// @f3 0x00b1cca0
 extern __declspec(thread) unsigned int g_tlsAllocTag;
 namespace f3m_00b1cca0 {
 class NiTexture; class BSRenderedTexture;
@@ -5628,7 +5627,7 @@ void ImageSpaceOwner::FUN_00b1cca0(ISEffectShader* apShader, void* apArg2, NiTex
 }
 }   // namespace f3m_00b1cca0
 
-// @f3 0x00b0f0d0 (community match, verified in this file)
+// @f3 0x00b0f0d0
 namespace PassSetupFast
 
 {
@@ -5865,7 +5864,7 @@ void __cdecl BSBatchRenderer_BeginPass(unsigned int pass,PassSetupFast::Shader* 
 
 }
 
-// @f3 0x00b10860 (community match, verified in this file)
+// @f3 0x00b10860
 class BSBatchRenderer__PassList {
 public:
     virtual void Slot0();
@@ -6104,7 +6103,7 @@ void Owner::FUN_00b10860(const Plane& plane, bool newMode, const Transform* tran
 
 } // namespace RenderPlanes
 
-// @f3 0x00b102a0 (community match, verified in this file)
+// @f3 0x00b102a0
 namespace f3m_00b102a0 {
 namespace task1564 {
 struct NiProperty99
@@ -6291,7 +6290,7 @@ void S00b99c90_Shell::FUN_00b102a0(RenderPass99* pkPass, unsigned int uiPassEnum
 
 }   // namespace f3m_00b102a0
 
-// @f3 0x00b0fa90 (community match, verified in this file)
+// @f3 0x00b0fa90
 namespace f3m_00b0fa90 {
 struct SimpleArray {
   void** m_ppVirtualMethodTable;
@@ -6333,7 +6332,7 @@ void FUN_00b0fc40::BSBatchRenderer_GeometryGroup_ClearPasses() {
 }
 }   // namespace f3m_00b0fa90
 
-// @f3 0x00b0f430 (community match, verified in this file)
+// @f3 0x00b0f430
 struct Heap {
     void* FUN_0086b930(unsigned);
     void FUN_0086ba60(void*);
@@ -6373,7 +6372,7 @@ void Container::FUN_00b0f430()
     }
 }
 
-// @f3 0x00b1f340 (community match, verified in this file)
+// @f3 0x00b1f340
 namespace f3m_00b1f340 {
 struct BufferMethods {
     void* unk00;
@@ -6407,7 +6406,7 @@ void* Buffer::FUN_00b1f340(unsigned int flags)
 }
 }   // namespace f3m_00b1f340
 
-// @f3 0x00b0f5d0 (community match, verified in this file)
+// @f3 0x00b0f5d0
 namespace f3m_00b0f5d0 {
 struct FUN_00b0f5d0_Node
 {
@@ -6458,7 +6457,7 @@ void FUN_00b0f5d0_List::FUN_00b0f5d0(void* const& value)
 }
 }   // namespace f3m_00b0f5d0
 
-// @f3 0x00b09cb0 (community match, verified in this file)
+// @f3 0x00b09cb0
 namespace f3m_00b09cb0 {
 class MemoryManager { public: void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern void (__stdcall *DAT_00e967b0)(void*);
@@ -6487,7 +6486,7 @@ void* Foo::FUN_00b09cb0(unsigned char flag)
 }
 }   // namespace f3m_00b09cb0
 
-// @f3 0x00b0ebc0 (community match, verified in this file)
+// @f3 0x00b0ebc0
 namespace f3m_00b0ebc0 {
 struct OwnerB0EB;
 
@@ -6758,7 +6757,7 @@ void __cdecl FUN_00b0ebc0(DescriptionB0EB* description,bool applyFirst,bool appl
 }
 }   // namespace f3m_00b0ebc0
 
-// @f3 0x00b1f310 (community match, verified in this file)
+// @f3 0x00b1f310
 extern const char DAT_00e9e794[];
 namespace f3m_00b1f310 {
 extern void (__stdcall *DAT_00e9e79c)(void*);
@@ -6785,7 +6784,7 @@ void U::FUN_00b1f310()
 }
 }   // namespace f3m_00b1f310
 
-// @f3 0x00b1ce20 (community match, verified in this file)
+// @f3 0x00b1ce20
 extern __declspec(thread) unsigned int g_tlsAllocTag;
 namespace f3m_00b1ce20 {
 struct ObjectB1ce20 {
@@ -6845,7 +6844,7 @@ void ObjectB1ce20::FUN_00b1ce20(unsigned x) {
 }
 }   // namespace f3m_00b1ce20
 
-// @f3 0x00b1d860 (community match, verified in this file)
+// @f3 0x00b1d860
 extern __declspec(thread) unsigned int g_tlsAllocTag;
 namespace f3m_00b1d860 {
 struct AllocationTagGuardB1d860 {
@@ -6867,7 +6866,7 @@ void CallerB1d860::FUN_00b1d860(unsigned index,int b,int c,int d,int e,int f) {
 }
 }   // namespace f3m_00b1d860
 
-// @f3 0x00b1d900 (community match, verified in this file)
+// @f3 0x00b1d900
 extern __declspec(thread) unsigned int g_tlsAllocTag;
 namespace f3m_00b1d900 {
 struct AllocationTagGuardB1d900 {
@@ -6889,7 +6888,7 @@ void CallerB1d900::FUN_00b1d900(unsigned index,int b,int c,int d,int e,int f) {
 }
 }   // namespace f3m_00b1d900
 
-// @f3 0x00b0f640 (community match, verified in this file)
+// @f3 0x00b0f640
 namespace f3m_00b0f640 {
 namespace f3m_00b0f640 {
 typedef void* MapIterator;
@@ -6977,7 +6976,7 @@ void f3m_00b0f640_Owner::FUN_00b0f640(int unused)
 }
 }   // namespace f3m_00b0f640
 
-// @f3 0x00b0eb60 (community match, verified in this file)
+// @f3 0x00b0eb60
 extern Heap DAT_01090a78;
 namespace f3m_00b0eb60 {
 namespace ListB0eb60 {
@@ -7010,49 +7009,32 @@ void Owner::FUN_00b0eb60(Owner* arg) {
 }
 }   // namespace f3m_00b0eb60
 
-// @f3 0x00b0f580 (community match, verified in this file)
+// @f3 0x00b0f580
 namespace f3m_00b0f580 {
-// Model of FUN_00b0f580 (80 bytes) - fresh claim, give_ups=0 ✓✓ thiscall with one stack parameter ('retn 4'), returning nothing. The pack declares only 5 thread-locals and the body touches none ✓✓
-//   push esi ; mov esi,ecx ; mov eax,[esi+0Ch] ; test eax,eax ; jnz 0xB0F594       - 'this' to ESI; the cached free-node pointer at +0x0C decides where the node comes from ✓✓ 
-//      (empty case) lea ecx,[esi+10h] ; call sub_423640                            - ECX is the ADDRESS of +0x10, so that helper is a member of an object embedded at this+0x10 - and it RETURNS
-//                                                                                     the node in EAX (their build jumps to the shared tail using whatever EAX holds; nothing is re-read from
-//                                                                                     +0x0C on this path) ✓✓ so the source assigns from the call ✓✓ 
-//      (reuse case) mov ecx,[eax] ; mov [esi+0Ch],ecx                              - pop the free chain: freeNode := node->next, with EAX keeping the popped node ✓✓ 
-//   0xB0F599: mov edx,[esp+4+arg_0] ; mov ecx,[edx] ; mov [eax+8],ecx              - node+8 := the pointer stored inside the parameter object at its +0 (two dereferences) ✓✓ 
-//   mov dword ptr [eax], 0                                                         - node->next = 0, written with an IMMEDIATE here (their build did not cache a zero register in this
-//                                                                                     function, unlike 0x422a30) ✓✓ so a plain literal is right ✓✓ 
-//   mov edx,[esi+8] ; mov [eax+4],edx                                              - node+4 := the current tail at this+0x08 (a back link) ✓✓ 
-//   mov ecx,[esi+8] ; test ecx,ecx                                                - the tail is read a SECOND time rather than reused from EDX ✓✓ (stores through EAX may alias, so VC8 reloads;
-//                                                                                     repeating the member access in source reproduces it) ✓✓ 
-//      jz 0xB0F5C2 → else branch: add dword ptr [esi+10h],1 ; mov [esi+4],eax ; mov [esi+8],eax    - empty list: set BOTH head (+0x04) and tail, and the counter at +0x10 is incremented
-//                                                                                     inside each branch (it appears twice in the machine code, so the source duplicated it rather than sharing one
-//                                                                                     statement after the if) ✓✓ 
-//      taken branch: mov [ecx],eax ; add dword ptr [esi+10h],1 ; mov [esi+8],eax    - old tail's next := node, then count++, then tail := node ✓✓ 
-//   pop esi ; retn 4 in both shapes                                                ✓✓ 
 
 namespace f3m_00b0f580 {
 
-struct NodeB0F;                                     // forward declaration for the chain type ✓✓
+struct NodeB0F;
 
-struct CounterB0F {                                 // embedded at this+0x10: its own address is the receiver of FUN_00423640, and its first field is the +0x10 counter ✓✓
-    unsigned long count;                            // +0x00 relative (this+0x10): ORIG 'add dword ptr [esi+10h],1' in both branches ✓✓ 
-    struct NodeB0F* FUN_00423640();                 // ORIG: lea ecx,[esi+10h] ; call sub_423640 - a member of this embedded object returning the freshly obtained node in EAX ✓✓ 
+struct CounterB0F {
+    unsigned long count;
+    struct NodeB0F* FUN_00423640();
 };
 
-struct NodeB0F {                                    // an intrusive list node ✓✓
-    struct NodeB0F* next;                           // +0x00: ORIG 'mov dword ptr [eax], 0' and 'mov [ecx],eax' ✓✓ 
-    struct NodeB0F* back;                           // +0x04: ORIG 'mov edx,[esi+8] ; mov [eax+4],edx' - the previous tail ✓✓ 
-    void* payload;                                  // +0x08: ORIG reads it out of the parameter object's own first dword ✓✓ 
+struct NodeB0F {
+    struct NodeB0F* next;
+    struct NodeB0F* back;
+    void* payload;
 };
 
-struct ListB0F {                                    // 'this' (ESI) ✓✓
+struct ListB0F {
     char pad04[0x04];
-    struct NodeB0F* head;                           // +0x04: set only when the list was empty ✓✓ 
-    struct NodeB0F* tail;                           // +0x08: read twice, then updated in both branches ✓✓ 
-    struct NodeB0F* freeNode;                       // +0x0C: a cached node to reuse, popped from its own chain ✓✓ 
-    struct CounterB0F counter;                      // +0x10 ✓✓ 
+    struct NodeB0F* head;
+    struct NodeB0F* tail;
+    struct NodeB0F* freeNode;
+    struct CounterB0F counter;
 
-    void FUN_00b0f580(void** parameter);            // thiscall with one stack parameter (retn 4) ✓✓ the parameter is dereferenced once to obtain the payload pointer ✓✓
+    void FUN_00b0f580(void** parameter);
 };
 
 // pdb: BSTPersistentList<NiTPointerAllocator<unsigned int>,BSShaderProperty::RenderPass *>::AddTail | BSBatchRenderer.obj | fnv360_0822_retail, call_seq, medium
@@ -7060,32 +7042,32 @@ struct ListB0F {                                    // 'this' (ESI) ✓✓
 void ListB0F::FUN_00b0f580(void** parameter) {
     struct NodeB0F* node;
 
-    if (this->freeNode == 0)                        // ORIG: mov eax,[esi+0Ch] ; test eax,eax ; jnz reuse ✓✓ 
-        node = this->counter.FUN_00423640();        // ORIG: lea ecx,[esi+10h] ; call sub_423640 - the embedded counter object is the receiver, and its result becomes the node ✓✓ 
+    if (this->freeNode == 0)
+        node = this->counter.FUN_00423640();
     else {
-        node = this->freeNode;                      // ORIG: EAX already holds it ✓✓ 
-        this->freeNode = node->next;                // ORIG: mov ecx,[eax] ; mov [esi+0Ch],ecx - pop the free chain ✓✓ 
+        node = this->freeNode;
+        this->freeNode = node->next;
     }
 
-    node->payload = *parameter;                     // ORIG: mov edx,[esp+4+arg_0] ; mov ecx,[edx] ; mov [eax+8],ecx - one dereference into the parameter object ✓✓ 
-    node->next = 0;                                 // ORIG: mov dword ptr [eax], 0 - an immediate zero ✓✓ 
-    node->back = this->tail;                        // ORIG: mov edx,[esi+8] ; mov [eax+4],edx ✓✓ 
+    node->payload = *parameter;
+    node->next = 0;
+    node->back = this->tail;
 
-    if (this->tail != 0) {                          // ORIG re-reads [esi+8] here instead of reusing EDX ✓✓ 
-        this->tail->next = node;                    // ORIG: mov [ecx],eax ✓✓ 
-        this->counter.count += 1;                   // ORIG: add dword ptr [esi+10h],1 - duplicated inside each branch ✓✓ 
-        this->tail = node;                          // ORIG: mov [esi+8],eax ✓✓ 
+    if (this->tail != 0) {
+        this->tail->next = node;
+        this->counter.count += 1;
+        this->tail = node;
     } else {
-        this->counter.count += 1;                   // ORIG 0xB0F5C2: add dword ptr [esi+10h],1 first here too ✓✓ 
-        this->head = node;                          // ORIG: mov [esi+4],eax - the only place the head is written ✓✓ 
-        this->tail = node;                          // ORIG: mov [esi+8],eax ✓✓ 
+        this->counter.count += 1;
+        this->head = node;
+        this->tail = node;
     }
 }
 
 }
 }   // namespace f3m_00b0f580
 
-// @f3 0x00b0fad0 (community match, verified in this file)
+// @f3 0x00b0fad0
 namespace f3m_00b0fad0 {
 namespace ActionB0fad0 {
 struct State { void FUN_00ae8980(); };
@@ -7153,7 +7135,7 @@ void Object::BSBatchRenderer_GeometryGroup_Render(void* value) {
 }
 }   // namespace f3m_00b0fad0
 
-// @f3 0x00b0fa10 (community match, verified in this file)
+// @f3 0x00b0fa10
 extern const char DAT_00e94aec[];
 namespace f3m_00b0fa10 {
 namespace DestroyB0fa10 {
@@ -7178,7 +7160,7 @@ FUN_00b0fa10::~FUN_00b0fa10(){if(target){delete target;target=0;}}
 
 }   // namespace f3m_00b0fa10
 
-// @f3 0x00b10420 (community match, verified in this file)
+// @f3 0x00b10420
 namespace f3m_00b10420 {
 namespace Query299 {
 struct Leaf {int unk00;char unk04,unk05,unk06,value;};struct Value {int unk00,unk04;Leaf* leaf;};struct Cell {int unk00;Value* value;int unk08,unk0c,unk10;};struct Row {Cell cells[5];int tail;};struct Map {void FUN_00bea7b0(void*,int*);};
@@ -7189,7 +7171,7 @@ bool Object::BSBatchRenderer_PrepareNextRenderPass(void** key,int* column,char* 
 
 }   // namespace f3m_00b10420
 
-// @f3 0x00b0e710 (community match, verified in this file)
+// @f3 0x00b0e710
 namespace f3m_00b0e710 {
 struct Class00b0e710 {
     char unk00[8];
@@ -7213,7 +7195,7 @@ bool Class00b0e710::FUN_00b0e710(int row, int* outIndex)
 }
 }   // namespace f3m_00b0e710
 
-// @f3 0x00b0e190 (community match, verified in this file)
+// @f3 0x00b0e190
 namespace f3m_00b0e190 {
 struct RenderState
 {
@@ -7251,7 +7233,7 @@ void __cdecl FUN_00b0e190(bool enable, int delta)
 }
 }
 
-// @f3 0x00b107a0 (community match, verified in this file)
+// @f3 0x00b107a0
 namespace f3m_00b107a0 {
 namespace Group399 {
 extern "C" void* __cdecl FUN_0089eb90(unsigned int);
@@ -7357,7 +7339,7 @@ void Group::FUN_00b107a0(Item* item,bool front) {
 
 }   // namespace f3m_00b107a0
 
-// @f3 0x00b0f370 (community match, verified in this file)
+// @f3 0x00b0f370
 namespace f3m_00b0f370 {
 namespace Pass419 {
 struct Item {void* geometry;unsigned short pass;};
@@ -7393,7 +7375,7 @@ void BSBatchRenderer_RenderPersistentPassList(List* list,int context) {
 }
 }   // namespace f3m_00b0f370
 
-// @f3 0x00b0f470 (community match, verified in this file)
+// @f3 0x00b0f470
 extern Heap DAT_01090a78;
 namespace f3m_00b0f470 {
 namespace Insert423 {
@@ -7437,7 +7419,7 @@ void Node::FUN_00b0f470(unsigned value,int (__cdecl* compare)(unsigned short,uns
 
 }   // namespace f3m_00b0f470
 
-// @f3 0x00b10ab0 (community match, verified in this file)
+// @f3 0x00b10ab0
 namespace f3m_00b10ab0 {
 static int Max(int a, int b) { return a < b ? b : a; }
 struct MemPool { void FUN_0086ba60(void* p); };

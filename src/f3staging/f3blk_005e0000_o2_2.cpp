@@ -1,12 +1,11 @@
 #include <string.h>
 #include <windows.h>
-// src/f3staging/f3blk_005e0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_005e0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x005f1350 (community match, verified in this file)
+// @f3 0x005f1350
 #include <new>
 namespace f3m_005f1350 {
 extern int DAT_00e02090;struct Element5f13 {int* unk00;int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; void FUN_005fc3f0();Element5f13(){FUN_005fc3f0();unk00=&DAT_00e02090;}~Element5f13();};
@@ -15,7 +14,7 @@ extern int DAT_00e02090;struct Element5f13 {int* unk00;int unk04; int unk08; int
 void __stdcall FUN_005f1350(Element5f13* buffer,unsigned count){for(unsigned i=0;i<count;++i)new(buffer+i) Element5f13;}
 }   // namespace f3m_005f1350
 
-// @f3 0x005ecfe0 (community match, verified in this file)
+// @f3 0x005ecfe0
 #include <new>
 namespace f3m_005ecfe0 {
 
@@ -72,7 +71,7 @@ int Owner::FUN_005ecfe0(void* a1, void* a2) {
 }
 }   // namespace f3m_005ecfe0
 
-// @f3 0x005e0120 (community match, verified in this file)
+// @f3 0x005e0120
 namespace f3m_005e0120 {
 // FUN_005e0120: BSScrapArray<NavMeshObstacleEdge*>::~BSScrapArray()
 namespace f3m_005e0120 {
@@ -120,7 +119,7 @@ template class FUN_005e0120<NavMeshObstacleEdge*>;
 }
 }   // namespace f3m_005e0120
 
-// @f3 0x005ec000 (community match, verified in this file)
+// @f3 0x005ec000
 #include <new>
 namespace f3m_005ec000 {
 
@@ -165,7 +164,7 @@ int Cls5ec::FUN_005ec000(int a, int b) {
 }
 }   // namespace f3m_005ec000
 
-// @f3 0x005ff110 (community match, verified in this file)
+// @f3 0x005ff110
 namespace f3m_005ff110 {
 class MemoryManager { public: void Deallocate(void* p); };
 extern MemoryManager g_memoryManager;
@@ -251,7 +250,7 @@ CellOwner::~CellOwner()
 }
 }   // namespace f3m_005ff110
 
-// @f3 0x005fbea0 (community match, verified in this file)
+// @f3 0x005fbea0
 extern float DAT_00e02188;
 namespace f3m_005fbea0 {
 namespace f3m_005fbea0 {

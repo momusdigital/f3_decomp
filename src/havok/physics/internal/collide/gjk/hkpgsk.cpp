@@ -1,8 +1,7 @@
 #include "f3_common.h"
 #include "havok/hkMonitorStream.h"
 // SSE_DECLARATIONS_DEFER_TO_SDK
-// src/havok/physics/internal/collide/gjk/hkpgsk.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/hkpgsk.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/gjk/hkpgsk.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/hkpgsk.cpp)
 
 struct Entry
 {
@@ -1253,7 +1252,7 @@ class S00daac40_FUN_00daac40_cls
 };
 
 // Records a GJK ray-cast profile tick, runs FUN_00da9b30 with an identity matrix, and sets out true when hit and local.m_v08.z is non-zero.
-// @f3 0x00a32c80 (community match, verified in this file)
+// @f3 0x00a32c80
 struct F3MirrorTarget
 {
     void FUN_00a30fb0(bool* hit, int p2, int zero, S00daac40_Mat3* m, int p3, S00daac40_RayParams* p);

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp)
 
 struct FUN_00df0810_Channel
 {
@@ -282,7 +281,7 @@ struct InputStruct
     hkAabb* aabbs;
 };
 
-// @f3 0x00a7af40 (community match, verified in this file)
+// @f3 0x00a7af40
 extern "C" void __cdecl FUN_00a98580(void* dst, const void* matrix, const void* src);
 
 // pdb: hkPoweredChain_SolveConstraintMatrix_ComputeVectorG | hkpPoweredChainSolverUtil.obj | fnv360_0822_retail, objrun_prop, low

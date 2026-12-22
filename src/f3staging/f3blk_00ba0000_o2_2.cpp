@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00ba0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00ba0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00bbdff0 (community match, verified in this file)
+// @f3 0x00bbdff0
 #include <string>
 #include <stdexcept>
 namespace f3m_00bbdff0 {
@@ -83,7 +82,7 @@ void CLodParameters::FUN_00bbdff0(CTreeFileAccess& reader)
 }
 }   // namespace f3m_00bbdff0
 
-// @f3 0x00bb0fe0 (community match, verified in this file)
+// @f3 0x00bb0fe0
 #include <vector>
 namespace f3m_00bb0fe0 {
 
@@ -101,7 +100,7 @@ void f3m_00bb0fe0::List::FUN_00bb0fe0()
 }
 }   // namespace f3m_00bb0fe0
 
-// @f3 0x00ba1140 (community match, verified in this file)
+// @f3 0x00ba1140
 namespace f3m_00ba1140 {
 namespace f3m_00ba1140 {
 struct Matrix { float m[4][4]; };
@@ -122,7 +121,7 @@ f3m_00ba1140::Vec3 f3m_00ba1140::Vec3::FUN_00ba1140(const Matrix& t) const
 }
 }   // namespace f3m_00ba1140
 
-// @f3 0x00ba8140 (community match, verified in this file)
+// @f3 0x00ba8140
 #include <vector>
 namespace f3m_00ba8140 {
 
@@ -142,7 +141,7 @@ void f3m_00ba8140::IntList::FUN_00ba8140(const int& value)
 }
 }   // namespace f3m_00ba8140
 
-// @f3 0x00bb21b0 (community match, verified in this file)
+// @f3 0x00bb21b0
 #include <vector>
 #include <string.h>
 namespace f3m_00bb21b0 {
@@ -244,7 +243,7 @@ void StripOwner::FUN_00bb21b0(bool parity)
 }
 }   // namespace f3m_00bb21b0
 
-// @f3 0x00bb9dd0 (community match, verified in this file)
+// @f3 0x00bb9dd0
 #include <vector>
 #include <memory>
 namespace f3m_00bb9dd0 {
@@ -323,7 +322,7 @@ void Vec::FUN_00bb9dd0(iterator _Where, size_type _Count, const Elem& _Val)
 }
 }   // namespace f3m_00bb9dd0
 
-// @f3 0x00bb8f50 (community match, verified in this file)
+// @f3 0x00bb8f50
 #include <vector>
 #include <string>
 #include <memory>
@@ -353,7 +352,7 @@ Elem* __cdecl FUN_00bb8f50(Elem* _First, Elem* _Last, Elem* _Dest, std::allocato
 }
 }   // namespace f3m_00bb8f50
 
-// @f3 0x00bb5880 (community match, verified in this file)
+// @f3 0x00bb5880
 #include <vector>
 #include <stdexcept>
 namespace f3m_00bb5880 {

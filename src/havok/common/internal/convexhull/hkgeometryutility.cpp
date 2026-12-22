@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/internal/convexhull/hkgeometryutility.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/internal/convexhull/hkgeometryutility.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp)
 
 struct FUN_00d5a5e0_ctxA
 {
@@ -140,7 +139,7 @@ struct D5C110Geometry
 void __cdecl ProcessArg(const void* shape, D5C110VertexArray& vertices);
 void __cdecl InitAndSetB(const D5C110StridedVertices& vertices, D5C110Geometry& out);
 
-// @f3 0x009ec880 (community match, verified in this file)
+// @f3 0x009ec880
 struct D5C110AllocStub
 {
     void FUN_008f6d90(void* pMem, int numBytes, int tag);
@@ -232,7 +231,7 @@ extern "C" __m128 _mm_setr_ps(float, float, float, float);
 extern float DAT_01011d78;
 
 // Checks whether the maximum absolute value of pVec[0..2] differs from 1.0 by less than fTol.
-// @f3 0x009e9300 (community match, verified in this file)
+// @f3 0x009e9300
 #include <math.h>
 
 // pdb: isMultOfXYorZ | hkGeometryUtility.obj | tesv_win, call_gap, low
@@ -290,7 +289,7 @@ struct __declspec(align(16)) S00d5c060_Result
 };
 
 // Allocates a buffer, copies vertex coordinates from src->m_pData into it, and passes it to FUN_00d5beb0 to produce a result.
-// @f3 0x009eb6d0 (community match, verified in this file)
+// @f3 0x009eb6d0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct HeapD5C0F3
@@ -729,7 +728,7 @@ inline float obbRoot(float f)
     return (float)sqrt((double)f);
 }
 // Finds the OBB step size along direction that minimizes the OBB volume using golden-section search, returning -1.0f on failure.
-// @f3 0x009e9ee0 (community match, verified in this file)
+// @f3 0x009e9ee0
 #include <math.h>
 // 0x009e9ee0: line search along a search direction for the pair of box axes that
 // gives the smallest bounding volume (bracket the minimum, then golden-section).
@@ -1387,7 +1386,7 @@ float FUN_00d5b640(const float* data, int count, int stride, const Axis* axes, f
 }
 
 // Iteratively adjusts the axes to reduce the measured volume using a finite-difference direction and golden-section search.
-// @f3 0x009ea230 (community match, verified in this file)
+// @f3 0x009ea230
 namespace n9ea230 {
 struct __declspec(align(16)) V
 {

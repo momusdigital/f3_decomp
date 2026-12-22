@@ -1,11 +1,9 @@
-// src/staging/blk_00ca0000_o2_iso_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00ca0000_o2.cpp that match byte for byte only
-// with VC9 SP1 and /MT /O2 /GS /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/staging/blk_00ca0000_o2_iso_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
 // SSE_DECLARATIONS_DEFER_TO_SDK
 #include <windows.h>
-// src/staging/blk_00ca0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ca0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 void __cdecl _delete(void* p, int);
 extern "C" void NiFreeAlias(void*);
@@ -3399,7 +3397,7 @@ struct hkMemoryRouterC5E0
     hkMemoryAllocatorC5E0* m_pStreamAllocator;
 };
 // FUN_00cb0aa0: allocator-backed string dup. Takes the source string in the
-// caller's edi (private convention derived for this static noinline helper):
+// caller's edi (private convention derived for this static helper):
 // length via hkString_strLen (+1 for the NUL), block allocated through the task
 // memory router's allocator, contents filled by FUN_00cb1090.
 struct FNVTaskMemoryRouter;
@@ -5301,7 +5299,7 @@ inline bhkWorld* GetOwningWorld(const hkpCollidable* c)
 {
     return GetOwningWorld(GetWorldObject(c)->getWorld());
 }
-// @f3 0x0090ef70 (community match, verified in this file)
+// @f3 0x0090ef70
 struct CallbackX
 {
     virtual void v00();

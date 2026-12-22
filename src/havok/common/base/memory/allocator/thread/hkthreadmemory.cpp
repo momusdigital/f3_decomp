@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/memory/allocator/thread/hkthreadmemory.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/thread/hkthreadmemory.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/memory/allocator/thread/hkthreadmemory.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/thread/hkthreadmemory.cpp)
 
 struct FUN_00d2c3a0_class
 {
@@ -10,7 +9,7 @@ struct FUN_00d2c3a0_class
     void FUN_00d2c3a0(void* a);
 };
 
-// @f3 0x006f48a0 (community match, verified in this file)
+// @f3 0x006f48a0
 void FUN_00d2c3a0_class::FUN_00d2c3a0(void* a)
 {
     unsigned char* p = this ? (unsigned char*)this->m8 : 0;
@@ -114,7 +113,7 @@ struct D2C520ThreadMemory
     void FUN_00d2c520(int rowIndex);
 };
 
-// @f3 0x008f6960 (community match, verified in this file)
+// @f3 0x008f6960
 struct TMAllocW130
 {
     virtual void unk00();
@@ -198,7 +197,7 @@ struct FUN_00d2c7a0_class
 };
 
 // Iterates the 17 slots backwards and calls FUN_00d2c520 on each index whose slot holds an object.
-// @f3 0x008f6d00 (community match, verified in this file)
+// @f3 0x008f6d00
 struct SlotOrig
 {
     void* object;
@@ -275,7 +274,7 @@ struct Owner219
     void FUN_00d2c450(int index, Node219* out, void* p);
 };
 // Uses blockSizes[index] to release out directly when batchThreshold is zero; otherwise trims cache batches and pushes out onto its head.
-// @f3 0x008f6890 (community match, verified in this file)
+// @f3 0x008f6890
 struct AllocSlots219
 {
     virtual void s0();
@@ -334,7 +333,7 @@ struct BlockEntry
 
 }  // namespace fnv_00d2c760
 
-// @f3 0x008f6a50 (community match, verified in this file)
+// @f3 0x008f6a50
 extern const void* DAT_00e33ea8;
 namespace f3m_008f6a50 {
 namespace n8f6a50 {

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/dynamics/savecontactpoints/hkpsavecontactpointsendianutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/dynamics/savecontactpoints/hkpsavecontactpointsendianutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/dynamics/savecontactpoints/hkpsavecontactpointsendianutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/dynamics/savecontactpoints/hkpsavecontactpointsendianutil.cpp)
 
 struct S_00e062a0_Block
 {
@@ -123,7 +122,7 @@ static inline void S_00e062a0_Swap32(char* pc)
     S_00e062a0_Swap(pc[1], pcEnd[-1]);
 }
 
-// @f3 0x00a85b20 (community match, verified in this file)
+// @f3 0x00a85b20
 // pdb: hkpSaveContactPointsEndianUtil::swapEndianTypeInCollisionEntry | hkpSaveContactPointsEndianUtil.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: input, serializedEntry
 // pdb: hkpSaveContactPointsEndianUtil::swapEndianTypeInCollisionEntry | hkpSaveContactPointsEndianUtil.obj | fnv360_0822_retail, call_gap_sim, high (was: SwapMeshRecords)

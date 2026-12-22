@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x008e91c0 (community match, verified in this file)
+// @f3 0x008e91c0
 #include <xmmintrin.h>
 namespace Proxy1659 {
 struct FUN_00c92c70_Class {

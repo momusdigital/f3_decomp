@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00a80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a80000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -716,7 +715,7 @@ struct FUN_00a8f810_class {
     void FUN_00a8f810();
 };
 
-// @f3 0x0085b870 (community match, verified in this file)
+// @f3 0x0085b870
 void FUN_00a8f810_class::FUN_00a8f810()
 {
     *(const void**)this = &DAT_0109f73c;
@@ -1457,7 +1456,7 @@ struct BlockColorDecoder {
 };
 
 // Reads two 16-bit words into four RGB colors (two endpoints plus two interpolated), then writes 16 pixels selected by 2-bit indices from the cursor.
-// @f3 0x00856730 (community match, verified in this file)
+// @f3 0x00856730
 // pdb: NiTextureCodec::DecodeColorBlock | NiTextureCodec.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: pucDest
 void BlockColorDecoder::DecodeBlockColors(unsigned char* output)
@@ -2663,7 +2662,7 @@ struct CustomBlockDecoder {
 };
 
 // Reads two 16-bit colors, builds a 16-entry RGBA palette with interpolated entries, then expands 16 two-bit indices from the cursor into dst.
-// @f3 0x00856910 (community match, verified in this file)
+// @f3 0x00856910
 static __forceinline unsigned short ReadWord565(unsigned char*& cursor)
 {
     unsigned short value=cursor[1];

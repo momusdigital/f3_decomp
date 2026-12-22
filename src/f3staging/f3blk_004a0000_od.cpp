@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_004a0000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_004a0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x004a6440 (community match, verified in this file)
+// @f3 0x004a6440
 namespace f3m_004a6440 {
 extern "C" void* __cdecl _alloca(unsigned int);
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
@@ -393,7 +392,7 @@ bool Obj::FUN_004a6440(Rd* r)
 }
 }   // namespace f3m_004a6440
 
-// @f3 0x004a3530 (community match, verified in this file)
+// @f3 0x004a3530
 #include <intrin.h>
 extern unsigned int DAT_010701ac;
 namespace f3m_004a3530 {

@@ -2,13 +2,12 @@
 #include <windows.h>
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_00780000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00780000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00794c40 (community match, verified in this file)
+// @f3 0x00794c40
 namespace f3m_00794c40 {
 
 
@@ -113,7 +112,7 @@ void __thiscall FUN_00794c40_Obj::FUN_00794c40(int value)
 }
 }   // namespace f3m_00794c40
 
-// @f3 0x0078c970 (community match, verified in this file)
+// @f3 0x0078c970
 namespace f3m_0078c970 {
 
 
@@ -325,7 +324,7 @@ void ActorList::FUN_0078c970()
 }
 }   // namespace f3m_0078c970
 
-// @f3 0x00796730 (community match, verified in this file)
+// @f3 0x00796730
 namespace f3m_00796730 {
 namespace task796730 {
 struct Entry { int unk00,unk04; void FUN_007bb870(int,int); };
@@ -341,7 +340,7 @@ FUN_00796730::FUN_00796730(int x):Base(x) {
 }
 }   // namespace f3m_00796730
 
-// @f3 0x00796180 (community match, verified in this file)
+// @f3 0x00796180
 namespace f3m_00796180 {
 namespace combat_action_ctor {
 struct ActionDescriptor { unsigned int value,unk04,unk08; };
@@ -359,7 +358,7 @@ CombatAction::CombatAction(unsigned int type) { actionType=type;descriptor=DAT_0
 }
 }   // namespace f3m_00796180
 
-// @f3 0x00796c00 (community match, verified in this file)
+// @f3 0x00796c00
 namespace f3m_00796c00 {
 namespace task1359 {
 struct StateMap {
@@ -390,7 +389,7 @@ FUN_00796c00::FUN_00796c00(int action) : FUN_00796180(action)
 }
 }   // namespace f3m_00796c00
 
-// @f3 0x0078b930 (community match, verified in this file)
+// @f3 0x0078b930
 namespace f3m_0078b930 {
 namespace f3m_0078b930 {
 struct RangeTable78b930 {
@@ -427,7 +426,7 @@ int RangeTable78b930::FUN_0078b930(unsigned int index)
 }
 }   // namespace f3m_0078b930
 
-// @f3 0x00791300 (community match, verified in this file)
+// @f3 0x00791300
 #include <float.h>
 namespace f3m_00791300 {
 namespace F791300 {
@@ -482,7 +481,7 @@ bool Owner::FUN_00791300(void* target, void* value)
 }
 }   // namespace f3m_00791300
 
-// @f3 0x00785750 (community match, verified in this file)
+// @f3 0x00785750
 namespace f3m_00785750 {
 
 

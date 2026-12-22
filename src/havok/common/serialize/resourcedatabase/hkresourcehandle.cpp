@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/resourcedatabase/hkresourcehandle.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/resourcedatabase/hkresourcehandle.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/resourcedatabase/hkresourcehandle.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/resourcedatabase/hkresourcehandle.cpp)
 
 #include "havok/hkResourceHandle.h"
 
@@ -41,7 +40,7 @@ void FUN_00e2df30_class::FUN_00e2df30(D481D0ReferencedObject* obj, D481D0Class c
 }  // namespace fnv_00e2df30
 
 extern int DAT_010eb288;
-// @f3 0x00600920 (community match, verified in this file)
+// @f3 0x00600920
 namespace f3m_00600920 {
 struct Helper { void FUN_005fc430(int*); char pad[0x28]; };
 struct X { int m_p; Helper h; int unk2c; int unk30; int unk34; int unk38; X* FUN_00600920(int*, int*); };
@@ -135,7 +134,7 @@ int FUN_00e2df50_Obj::hkOffsetOnlyStreamWriter_tell()
 }
 
 int __cdecl FUN_00cb0fa0(const void* filter, const void* tagged);
-// @f3 0x0058ca80 (community match, verified in this file)
+// @f3 0x0058ca80
 namespace f3m_0058ca80 {
 
 struct Sub_0058b6e0
@@ -489,7 +488,7 @@ extern "C" __declspec(noinline) void __fastcall FUN_00cb0c00(void* self)
     Deallocate(self);
 }
 
-// @f3 0x00b4fd80 (community match, verified in this file)
+// @f3 0x00b4fd80
 // pdb: ParallaxShader::RecreateRendererData | ParallaxShader.obj | fnv360_0822_retail, objrun_open, medium
 void S00e2e3f0_Obj::FUN_00e2e3f0()
 {
@@ -595,7 +594,7 @@ struct FUN_00e2e9e0_class
 extern int DAT_010eb288;
 
 // Initializes the object handle, class pointer, reference count, target, and flags, then returns this.
-// @f3 0x00422160 (community match, verified in this file)
+// @f3 0x00422160
 extern char DAT_00db5760;
 struct Target1203 {void* FUN_0041fd10();};
 struct Reset1203 { void** vtable; Reset1203(void** slot):vtable(slot){} ~Reset1203(){*vtable=&DAT_00db5760;} };

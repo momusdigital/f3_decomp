@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/instance/hkaragdollinstance.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/instance/hkaragdollinstance.cpp)
 
 #include "havok/hkaRagdollInstance.h"
 
@@ -328,7 +327,7 @@ struct RagdollInstance_ce24
 };
 
 // Initializes a RagdollInstance_ce24 with the given rigid bodies, constraints, and skeleton, and returns the instance.
-// @f3 0x00962300 (community match, verified in this file)
+// @f3 0x00962300
 extern int DAT_00e7c38c;
 void __cdecl FUN_00901e90(void* arr, int newcap, int elemSize);
 
@@ -494,7 +493,7 @@ struct FUN_00ce2510
 };
 
 // Sets the vtable and reference count, calls FUN_00ce22c0, and assigns m_kBoneMap from the provided array.
-// @f3 0x009623a0 (community match, verified in this file)
+// @f3 0x009623a0
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall *DAT_00d9b080)(unsigned long);
 struct Codex9623Memory

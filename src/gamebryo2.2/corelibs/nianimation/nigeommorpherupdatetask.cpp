@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nigeommorpherupdatetask.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nigeommorpherupdatetask.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nigeommorpherupdatetask.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nigeommorpherupdatetask.cpp)
 
 extern "C"
 {
@@ -440,7 +439,7 @@ class NiStreamLinkIDSet
     void FUN_00a56e60(unsigned int ItemUpdateArray);
 };
 
-// @f3 0x0085cf80 (community match, verified in this file)
+// @f3 0x0085cf80
 struct NiGeomMorpherUpdateTask;
 struct NiColorKey_K;
 struct FUN_00a5e3a0_Helper;

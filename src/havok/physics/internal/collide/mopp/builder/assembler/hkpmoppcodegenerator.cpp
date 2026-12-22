@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppcodegenerator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/assembler/hkpmoppcodegenerator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppcodegenerator.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/assembler/hkpmoppcodegenerator.cpp)
 
 extern "C"
 {
@@ -58,7 +57,7 @@ struct E06490Stack
     void hkpMoppCodeGenerator_resize();
 };
 
-// @f3 0x00a85cb0 (community match, verified in this file)
+// @f3 0x00a85cb0
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* FUN_00d9b080)(unsigned long);
 
@@ -251,7 +250,7 @@ struct CpuAllocatorHolder
 CpuAllocatorHolder* __cdecl FUN_00c85750();
 }  // namespace fnv_00e066c0
 
-// @f3 0x00a85c40 (community match, verified in this file)
+// @f3 0x00a85c40
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 namespace f3m_00a85c40 {

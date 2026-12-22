@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_gs_nogs_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp)
 struct hkp3AxisSweep {
     int FUN_00d11630();
 };
@@ -1308,7 +1305,7 @@ struct FUN_00d1a2d0 : S_00d1a2d0_Base {
 };
 #include <xmmintrin.h>
 extern "C" void _ReadWriteBarrier();
-// Havok axis sweep. Based on community near miss nm_5cdcf740ad53441b93a7.
+// Havok axis sweep. Based on another contributor's draft.
 //
 // The sweep shape keeps a block of 32 sixteen byte records; every block owns
 // a bit mask that marks the records which still overlap the reference record
@@ -1661,7 +1658,7 @@ struct SweepSpace {
     void FUN_00d16300(const SweepScan& scan, SweepRayCast* rays, int rayStride) const;
 };
 
-// @f3 0x009949b0 (community match, verified in this file)
+// @f3 0x009949b0
 #include <string.h>
 struct __declspec(align(16)) ScalarRayVector {
     union { float v[4]; unsigned words[4]; };

@@ -350,7 +350,7 @@ static inline NiPoint3 NegatePoint(const NiPoint3& p)
 }
 
 // Initialises the screen-elements data: allocates polygon, indexer, vertex, normal, colour and texture arrays from the given capacities and clears the counts.
-// @f3 0x00852a30 (community match, verified in this file)
+// @f3 0x00852a30
 // pdb: NiScreenElementsData::NiScreenElementsData | NiScreenElementsData.obj | fnv360_0822_retail, call_gap, high
 // pdb params: bWantNormals, bWantColors, usNumTextureSets, iMaxPQuantity, iPGrowBy, iMaxVQuantity, iVGrowBy, iMaxTQuantity, iTGrowBy
 FUN_00a881e0::FUN_00a881e0(bool bWantNormals, bool bWantColors, unsigned short usNumTextureSets, int iMaxPQuantity,

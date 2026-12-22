@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp)
 
 struct State
 {
@@ -139,7 +138,7 @@ struct D88470Obj
 };
 
 // Accumulates amountA per element type and amountB*4 into totals, then returns true if the sums stay within obj's limitSum, limitA and limitB.
-// @f3 0x00a0aad0 (community match, verified in this file)
+// @f3 0x00a0aad0
 struct TotalsElementView
 {
     int unk00;
@@ -615,7 +614,7 @@ inline void S88_buildJacobianFromAtoms(S88_Atom* atoms, int atomsSize, const S88
     }
 }
 
-// @f3 0x00a0ac60 (community match, verified in this file)
+// @f3 0x00a0ac60
 struct Native_S88_Allocator_a0ac60;
 struct Native_S88_Router_a0ac60
 {
@@ -1099,7 +1098,7 @@ struct S883_TaskHeader
 };
 
 // Lays out accumulator, schema and solver-element-temporary regions in buffer, sets taskHeader pointers and sizes, and initialises the first accumulator as fixed.
-// @f3 0x00a0a680 (community match, verified in this file)
+// @f3 0x00a0a680
 struct __declspec(align(16)) Vector537 {
     float x,y,z,w;
     __forceinline void Zero(){x=y=z=w=0.0f;}
@@ -1674,7 +1673,7 @@ static __forceinline int S88b50_integrate2(const void* solverInfo, const hkStepI
 }
 
 // Allocates solver buffers, builds velocity accumulators and Jacobian schemas, solves the constraint system, and integrates the island bodies.
-// @f3 0x00a0b010 (community match, verified in this file)
+// @f3 0x00a0b010
 struct hkVector4N {
     union { __m128 m_vComponents; struct {float x,y,z,w;}; };
     hkVector4N() {}

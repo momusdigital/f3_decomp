@@ -153,7 +153,7 @@ struct S006997b0
     S0069afb0* p;
     int FUN_006997b0(unsigned short, int);
 };
-// @f3 0x005fd4e0 (community match, verified in this file)
+// @f3 0x005fd4e0
 extern "C" int DAT_00dc4dc0;
 
 struct S_5fcac0

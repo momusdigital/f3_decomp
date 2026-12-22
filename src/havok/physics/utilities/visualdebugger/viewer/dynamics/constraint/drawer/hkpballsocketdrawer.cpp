@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkpballsocketdrawer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkpballsocketdrawer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkpballsocketdrawer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkpballsocketdrawer.cpp)
 
 struct __declspec(align(16)) hkVector4
 {
@@ -68,7 +67,7 @@ struct Obj
 };
 
 // Computes transforms from the body's shape motion, updates m40/m50 vectors, calls FUN_00de44c0/FUN_00de4530, then fires the listener with both vectors.
-// @f3 0x00a6f260 (community match, verified in this file)
+// @f3 0x00a6f260
 struct VecM
 {
     hkVector4 v;

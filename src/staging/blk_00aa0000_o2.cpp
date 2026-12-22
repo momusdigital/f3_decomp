@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00aa0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00aa0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -788,7 +787,7 @@ struct S_00aa36f0_Foo
     void WriteBufferByte(unsigned char* buffer);
 };
 
-// @f3 0x008a0ea0 (community match, verified in this file)
+// @f3 0x008a0ea0
 void __cdecl FUN_0089e930(unsigned int value);
 
 // pdb: NiFixedAllocator::DoDeallocate | NiSmallObjectAllocator.obj | fnv360_0822_retail, objopen_prop, medium

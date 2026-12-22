@@ -204,7 +204,7 @@ struct FUN_00c2a6e0_shell : NiPSysGrowFadeModifier
 {
     void AppendGrowFadeModifierStrings(StrArr* pkStrings);
 };
-// @f3 0x00acab50 (community match, verified in this file)
+// @f3 0x00acab50
 // pdb: NiPSysGrowFadeModifier::GetViewerStrings | NiPSysGrowFadeModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void FUN_00c2a6e0_shell::AppendGrowFadeModifierStrings(StrArr* pkStrings)

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp)
 
 extern "C" void* g_011f3f68;
 
@@ -1611,7 +1610,7 @@ struct NiPathInterpolatorStub : NiKeyBasedInterpolatorStub
 };
 
 // Compares base equality, path objects and interpolator, path lengths, total length, point count, flags, and timing state.
-// @f3 0x008b88b0 (community match, verified in this file)
+// @f3 0x008b88b0
 // pdb: NiPathInterpolator::IsEqual | NiPathInterpolator.obj | fnv360_0721_beta, objrun + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 bool NiPathInterpolatorStub::NiPathInterpolator_IsEqual(NiObjectStub* pkObject)
 {

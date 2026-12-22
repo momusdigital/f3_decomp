@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0097dab0 (community match, verified in this file)
+// @f3 0x0097dab0
 namespace f3m_0097dab0 {
 namespace list_shape_97 {
 struct Shape;

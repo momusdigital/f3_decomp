@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/phantom/hkpaabbphantom.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpaabbphantom.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/phantom/hkpaabbphantom.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpaabbphantom.cpp)
 
 #include "havok/hkpAabbPhantom.h"
 
@@ -89,7 +88,7 @@ class hkObjXcf24d0
 };
 
 // Searches m_items for pv and returns true if found, otherwise false.
-// @f3 0x00978bb0 (community match, verified in this file)
+// @f3 0x00978bb0
 hkBoolXcf24d0 hkObjXcf24d0::ContainsItem(void* item) const
 {
     const hkArrayXcf24d0<void*>& items = *reinterpret_cast<const hkArrayXcf24d0<void*>*>(&unk0C0);
@@ -115,7 +114,7 @@ struct FUN_00cf2a60_t : hkpAabbPhantom
     void FUN_00cf2a60(hkpCollidable* collidable);
 };
 // Searches the phantom's collidable list for the given collidable, notifies via NotifyAll whether it was present, and removes it by swapping in the last entry.
-// @f3 0x00978c40 (community match, verified in this file)
+// @f3 0x00978c40
 struct AabbPhantomLayout
 {
     int unk00;

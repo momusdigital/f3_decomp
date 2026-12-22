@@ -2,8 +2,7 @@
 #include "f3_common.h"
 #include "fnv_asm_helpers.h"
 // SSE_DECLARATIONS_DEFER_TO_SDK
-// src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/mesh/hkgpmesh.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/mesh/hkgpmesh.cpp)
 
 extern "C" void __cdecl Deallocate(void*);
 
@@ -23,7 +22,7 @@ struct FUN_00e114c0_Class {
     void ReleaseSubobject();
 };
 // Releases the subobject held in unkE4 with flag 1 if present, then clears the pointer.
-// @f3 0x005870e0 (community match, verified in this file)
+// @f3 0x005870e0
 // pdb: BSFaceGenAnimationData::ClearExpressionTarget | BSFaceGenAnimationData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 void FUN_00e114c0_Class::ReleaseSubobject() {
     if (unk0c)
@@ -951,7 +950,7 @@ struct ListNode {
 };
 
 // Walks the linked list from m_pHead and replaces every node's m_i34 equal to oldValue with newValue.
-// @f3 0x00736dc0 (community match, verified in this file)
+// @f3 0x00736dc0
 namespace f3m_00736dc0 {
 struct S_736dc0_Rec
 {

@@ -137,7 +137,7 @@ struct Blk
 };
 
 // Frees data, recursively frees the next block, and deletes this block; returns this.
-// @f3 0x00846030 (community match, verified in this file)
+// @f3 0x00846030
 struct MemoryManagerDeallocR
 {
     Blk* Deallocate(void*);

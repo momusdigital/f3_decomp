@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00560000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00560000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00565710 (community match, verified in this file)
+// @f3 0x00565710
 extern "C" void* __cdecl _alloca(unsigned int size);
 namespace f3m_00565710 {
 struct File10 {
@@ -216,7 +215,7 @@ bool TESTopic10::FUN_00565710(File10* pFile)
 }
 }
 
-// @f3 0x00560060 (community match, verified in this file)
+// @f3 0x00560060
 #include <vector>
 #include <malloc.h>
 #include <string.h>
@@ -439,7 +438,7 @@ void TESRace::FUN_00560060()
 }
 }
 
-// @f3 0x00561fb0 (community match, verified in this file)
+// @f3 0x00561fb0
 #include <vector>
 #include <stdlib.h>
 #include <string.h>

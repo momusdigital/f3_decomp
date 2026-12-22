@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/malleable/hkpmalleableconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/malleable/hkpmalleableconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/malleable/hkpmalleableconstraintdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/malleable/hkpmalleableconstraintdata.cpp)
 
 #include "havok/hkpMalleableConstraintData.h"
 
@@ -17,7 +16,7 @@ struct hkMalleableConstraintData
     void SetContactNormal(int index);
 };
 
-// @f3 0x008fbfc0 (community match, verified in this file)
+// @f3 0x008fbfc0
 struct MalleableRuntime
 {
     int unk00;
@@ -107,7 +106,7 @@ struct FUN_00cdf620_cls
     void DispatchArg(FUN_00cdf620_Arg* pkArg);
 };
 
-// @f3 0x0095b060 (community match, verified in this file)
+// @f3 0x0095b060
 namespace task1470 {
 class FUN_00cdf620_Target {
 public:
@@ -135,7 +134,7 @@ void FUN_00cdf620_cls::DispatchArg(FUN_00cdf620_Arg* argument) {
 
 
 // Forwards the pair to m_inner's virtual forward and returns its result.
-// @f3 0x00652db0 (community match, verified in this file)
+// @f3 0x00652db0
 extern int DAT_01076860;
 extern int DAT_01075b24;
 namespace f3m_00652db0 {
@@ -272,7 +271,7 @@ struct Cdf7c0Self
 };
 
 // Copies src, scales the copy's unk24 by m_fSpringStrength, then calls FUN_00d72190 for a contact atom or FUN_00d6f460 otherwise.
-// @f3 0x0095b220 (community match, verified in this file)
+// @f3 0x0095b220
 struct __declspec(align(16)) Cdf7c0Buf96
 {
     int unk00;

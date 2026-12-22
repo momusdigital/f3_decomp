@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00c80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c80000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -138,7 +137,7 @@ void FUN_00c8aa40_cls::FUN_00c8aa40(int* pOther)
         reinterpret_cast<FUN_00cf4ce0_cls*>(m_p8)->FUN_00cf4ce0(reinterpret_cast<FUN_00c8aa40_cls*>(pOther)->m_p8);
 }
 
-// @f3 0x005ad270 (community match, verified in this file)
+// @f3 0x005ad270
 namespace f3m_005ad270 {
 struct C_005ad270 { int FUN_005ad270(); };
 // pdb: PackageLocation::GetSaveSize | PackageLocation.obj | fnv360_0822_retail, call_seq, medium
@@ -211,7 +210,7 @@ struct FUN_00c80630_holder
     int* m_pc;
     void ResetHolder();
 };
-// @f3 0x0045bd00 (community match, verified in this file)
+// @f3 0x0045bd00
 struct FUN_0086ba60_cls
 {
     void FUN_0086ba60(int* p);
@@ -318,7 +317,7 @@ struct FUN_00c9a070_shell
 };
 
 // Adjusts each of the three components of p using the corresponding fHi/fLo bounds via Adjust_00c9a070.
-// @f3 0x00908c40 (community match, verified in this file)
+// @f3 0x00908c40
 // pdb: bhkWorldM::CalcNewCenter | bhkWorldM.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arCenter
 void FUN_00c9a070_shell::AdjustVector(float* p)
@@ -480,7 +479,7 @@ struct ScriptX
 };
 extern void(__stdcall* DAT_0126820c_enter)(int*);
 extern void(__stdcall* DAT_0126820c_leave)(int*);
-// @f3 0x00568600 (community match, verified in this file)
+// @f3 0x00568600
 extern "C" __declspec(dllimport) void __stdcall fnv_EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall fnv_LeaveCriticalSection(void*);
 extern int DAT_010f327c;
@@ -572,7 +571,7 @@ struct bhkBlendCollisionObject : FUN_00c6b910
     bhkBlendCollisionObject* FUN_00c81670(int value);
 };
 
-// @f3 0x008f31a0 (community match, verified in this file)
+// @f3 0x008f31a0
 namespace task1442 {
 void* __cdecl FUN_0089eb90(unsigned);
 extern int DAT_010f2edc;
@@ -676,7 +675,7 @@ struct StringHolder
 };
 
 // Looks up a named property on param_1, dynamic-casts the result to a float-bearing object, and returns its value at offset 0x18, defaulting to 1.0f.
-// @f3 0x008f38a0 (community match, verified in this file)
+// @f3 0x008f38a0
 NiObject* __cdecl FUN_007235f0(void* obj);
 
 // pdb: bhkBlendCollisionObject::GetBlendValue | bhkBlendCollisionObject.obj | fnv360_0822_retail, objrun, medium
@@ -1321,7 +1320,7 @@ class C815B0Constraint : public C815B0Base
 };
 
 // Compares the base fields via C815B0Base::IsEqual, then checks that m_fMaxAngle and m_fMinAngle match the other constraint's values.
-// @f3 0x008f3070 (community match, verified in this file)
+// @f3 0x008f3070
 // pdb: bhkBlendCollisionObject::IsEqual | bhkBlendCollisionObject.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apObject
 bool C815B0Constraint::FUN_00c815b0(C815B0Constraint* pkOther)
@@ -1446,7 +1445,7 @@ class C819A0Derived : public C819A0Base
     float m_fMaximum;
 };
 
-// @f3 0x008f3310 (community match, verified in this file)
+// @f3 0x008f3310
 extern C819A0Range DAT_00f79d30[];
 
 // pdb: bhkBlendCollisionObject::LinkObject | bhkBlendCollisionObject.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: bhkStiffSpringConstraint::bhkStiffSpringConstraint)
@@ -1701,7 +1700,7 @@ struct NiColor
 };
 
 // Writes the NiColor associated with the low 7 bits of layer into out, falling back to DAT_011a9b7c for unknown layers.
-// @f3 0x008f6020 (community match, verified in this file)
+// @f3 0x008f6020
 extern NiColor DAT_00f731bc;
 // pdb: bhkCollisionFilter::GetDebugColor | bhkCollisionFilter.obj | fnv360_0822_retail, uconst, low
 // pdb params: aiFilter, arColor
@@ -2121,7 +2120,7 @@ class FUN_00c84f10_cls
 };
 
 // If a is not -1 and v51() returns an object, forwards a to its v56; otherwise returns m_i10 masked to 0x1f.
-// @f3 0x008f76a0 (community match, verified in this file)
+// @f3 0x008f76a0
 struct TargetStub
 {
     virtual void t00();
@@ -2637,7 +2636,7 @@ class BC85BA0WorldObject : public BC85BA0RefObject
     BC85BA0HkObject* m_pkHkObject;
 };
 
-// @f3 0x008f9a90 (community match, verified in this file)
+// @f3 0x008f9a90
 // pdb: bhkWorldObject::Link | bhkWorldObject.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: abAttach
 void BC85BA0WorldObject::SetHkObjectUserData(bool bAdd)
@@ -3045,7 +3044,7 @@ class C87710HavokObject
 };
 
 // Reads the object's data block of GetDataSize() bytes from the stream into the buffer returned by GetData and returns that size.
-// @f3 0x008f7f40 (community match, verified in this file)
+// @f3 0x008f7f40
 // pdb: bhkSerializable::LoadCInfo | bhkSerializable.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
 unsigned int C87710HavokObject::FUN_00c87710(C87710Stream& kStream)
@@ -3308,7 +3307,7 @@ class BC87850RefObject
 };
 
 // Gets the serialize data buffer and handle, saves the base binary, writes the buffer to the stream, then frees the serialize data.
-// @f3 0x008f8060 (community match, verified in this file)
+// @f3 0x008f8060
 // pdb: bhkSerializable::SaveBinary | bhkSerializable.obj | fnv360_0822_retail, call_seq, high
 // pdb params: arStream
 // pdb: bhkSerializable::SaveBinary | bhkSerializable.obj | fnv360_0822_retail, call_seq, high (was: SaveSerializeData)
@@ -3722,7 +3721,7 @@ class FUN_00c886c0_cls
 };
 
 // Creates a TLS flag guard, then if m_08 is set calls CallWithArgs(t,1,1), looks up DAT_012681f0 and applies the result if nonzero.
-// @f3 0x008fa3f0 (community match, verified in this file)
+// @f3 0x008fa3f0
 extern int DAT_010f32f8;
 void __cdecl FUN_00e34374();
 
@@ -3993,7 +3992,7 @@ struct S_00c89810_Owner
 };
 
 // Calls mB4 to obtain a result object, invokes its v2 with value, clears m_p4->unk8, then calls mA8.
-// @f3 0x008fbe10 (community match, verified in this file)
+// @f3 0x008fbe10
 struct S_00c89810_ResultF3
 {
     virtual void v0();
@@ -4116,7 +4115,7 @@ struct FUN_00c898e0_Holder
 };
 
 // Gets the sub-object, forwards arg to its inner object's Slot21 if present, then calls FUN_00a81fe0(arg).
-// @f3 0x008fbef0 (community match, verified in this file)
+// @f3 0x008fbef0
 struct FUN_00c898e0_Sub;
 struct FUN_00c898e0_Inner;
 struct FUN_008fbef0_Stand
@@ -4366,7 +4365,7 @@ struct FUN_00c89960_cls
 };
 
 // Calls FUN_00c878c0 with a1, resolves an inner object via v45, calls its v5 with a1, then v41(1).
-// @f3 0x008fbf70 (community match, verified in this file)
+// @f3 0x008fbf70
 struct Stub_8f80d0
 {
     void FUN_008f80d0(void* stream);
@@ -4465,7 +4464,7 @@ struct S_00c89a30_Obj
     void FUN_00c6b320(S_00c89a30_Owner* owner);
     bool FUN_00c89a30(S_00c89a30_Obj* other);
 };
-// @f3 0x008fc120 (community match, verified in this file)
+// @f3 0x008fc120
 struct S_00c89a30_ObjF3
 {
     virtual void s00();
@@ -5037,7 +5036,7 @@ struct S_00c8a280_Obj
     void FUN_00c8a280(S_00c8a280_Stream& kStream);
 };
 // Writes a version value, the m_0c values of m_0c and m_10 (or 0), calls v4, then writes m_08 to the stream.
-// @f3 0x008fc5d0 (community match, verified in this file)
+// @f3 0x008fc5d0
 // pdb: hkConstraintCinfo::SaveBinary | bhkConstraint.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arStream
 void S_00c8a280_Obj::FUN_00c8a280(S_00c8a280_Stream& kStream)
@@ -5357,7 +5356,7 @@ struct FUN_00c8a7a0_cls
 };
 
 // Calls Run twice on the object, calls Init, then obtains a pointer via v2D and zeroes its second and third words.
-// @f3 0x008fb740 (community match, verified in this file)
+// @f3 0x008fb740
 struct StreamStub_82b560
 {
     void FUN_0082b560();
@@ -5456,7 +5455,7 @@ class FUN_00c8a980_cls
 };
 
 // Calls FUN_00ba87d0 and, if it succeeds, also compares m_18 and m_1C of both objects' m_08 blocks, returning whether all match.
-// @f3 0x008fb7f0 (community match, verified in this file)
+// @f3 0x008fb7f0
 struct FUN_00c8a980_clsF3
 {
     bool FUN_008c1550(FUN_00c8a980_cls* apOther);
@@ -5636,7 +5635,7 @@ struct FUN_00c8b000_cls
     void UpdateListEntries(int a1, int a2);
 };
 
-// @f3 0x008fcc70 (community match, verified in this file)
+// @f3 0x008fcc70
 namespace f3m_008fcc70 {
 struct ObjView8fcc70
 {
@@ -5783,7 +5782,7 @@ struct H_00c8b1d0
 };
 void __cdecl FUN_00cf0930(char* data, void* shared, char* component);
 void __cdecl LoadIntArray(FileContext* object, char* component);
-// @f3 0x008fcd00 (community match, verified in this file)
+// @f3 0x008fcd00
 // pdb: bhkListShape::LoadBinary | bhkListShape.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: arStream
 // pdb: bhkListShape::LoadBinary | bhkListShape.obj | fnv360_0822_retail, caller_sim, high (was: ProcessFileContext)
@@ -6198,7 +6197,7 @@ static inline hkpListShapeStub* GetHkListShape(bhkListShapeStub* p)
     return p ? p->m_pHavokObject : 0;
 }
 
-// @f3 0x008fd7e0 (community match, verified in this file)
+// @f3 0x008fd7e0
 extern char DAT_00e32750[];
 extern char DAT_00e347d0[];
 
@@ -6537,7 +6536,7 @@ struct SwapBlock_c8ce70
     void SwapEndian();
 };
 
-// @f3 0x008fe660 (community match, verified in this file)
+// @f3 0x008fe660
 // pdb: bhkRigidBodyCinfo::Endian | bhkRigidBody.obj | fnv360_0822_retail, call_seq, medium
 void SwapBlock_c8ce70::SwapEndian()
 {
@@ -6716,7 +6715,7 @@ struct FUN_00c90e00
 };
 
 // If flag is set and m_24 equals DAT_01012060, sets m_24 to 1.0f.
-// @f3 0x0090ab60 (community match, verified in this file)
+// @f3 0x0090ab60
 extern const double DAT_00db38b0;
 extern float DAT_00de6e60;
 extern void* DAT_00e35170[];
@@ -6937,7 +6936,7 @@ struct LargeArray_c9ac00
     void Resize(unsigned int uiMaxSize);
 };
 
-// @f3 0x009147c0 (community match, verified in this file)
+// @f3 0x009147c0
 namespace n9147c0 {
 struct Key {
     float a;
@@ -7530,7 +7529,7 @@ struct FUN_00c9ea90 : FUN_00c9ea90_Base
     FUN_00c9ea90(int a1);
 };
 
-// @f3 0x0090dec0 (community match, verified in this file)
+// @f3 0x0090dec0
 // pdb: hkpPhantom::hkpPhantom | hkpShapePhantom.obj | fnv360_0822_debug, callee_sim, low
 // pdb params: shape
 FUN_00c9ea90::FUN_00c9ea90(int aiValue) : FUN_00c9ea90_Base(aiValue, 2)
@@ -7980,7 +7979,7 @@ struct FUN_00c825b0_cls
     void AddToViewerStrings(ViewerStrings* pkStrings);
 };
 
-// @f3 0x008f4230 (community match, verified in this file)
+// @f3 0x008f4230
 // pdb: bhkBlendCollisionObject::AddViewerStrings | bhkBlendCollisionObject.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
 void FUN_00c825b0_cls::AddToViewerStrings(ViewerStrings* pkStrings)
@@ -8487,7 +8486,7 @@ struct bhkWorldObjectX
 };
 
 // Ensures node has a name, computes a point via GetLayerColor and adds the node to the world's debug nodes, returning the node.
-// @f3 0x008fa0e0 (community match, verified in this file)
+// @f3 0x008fa0e0
 struct F3World2162
 {
     virtual void v00();
@@ -8937,7 +8936,7 @@ class C8A910Constraint
     void FUN_00c8a910(C8A910Stream& kStream);
 };
 
-// @f3 0x008fb780 (community match, verified in this file)
+// @f3 0x008fb780
 // pdb: bhkBinaryAction::LinkObject | bhkBinaryAction.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
 void C8A910Constraint::FUN_00c8a910(C8A910Stream& kStream)
@@ -9206,7 +9205,7 @@ class C8B4D0Group
 };
 
 // Iterates all children of the group's havok data and calls Apply(iArg1, iArg2) on each child's wrapper if present.
-// @f3 0x008fd1e0 (community match, verified in this file)
+// @f3 0x008fd1e0
 struct CWrap52
 {
     virtual void U00();
@@ -9365,7 +9364,7 @@ struct MyObj
 };
 
 // Resizes the output key and value arrays to the map's entry count, then fills them with each entry's key and interface value.
-// @f3 0x008fcd80 (community match, verified in this file)
+// @f3 0x008fcd80
 extern "C" void FUN_00901e90(struct F3Arr* arr, int newSize, int elemSize);
 struct F3Arr
 {
@@ -9625,7 +9624,7 @@ class ObstacleManagerC9A
 };
 
 // Removes the given obstacle from m_kObstacles when pkData is non-null and its ref count is above zero.
-// @f3 0x0090a750 (community match, verified in this file)
+// @f3 0x0090a750
 void ObstacleManagerC9A::FUN_00c9a520(ObstacleDataC9A* pkData)
 {
     if (pkData && pkData->m_uiRefCount > 0)
@@ -9929,7 +9928,7 @@ struct Owner253
     void bhkSerializable_CopyMembers(void* destination, void* process);
     void ClonePhysicsData(void* destination, void* process);
 };
-// @f3 0x008fb680 (community match, verified in this file)
+// @f3 0x008fb680
 // pdb: bhkBinaryAction::CopyMembers | bhkBinaryAction.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pDest, arCloneData
 void Owner253::ClonePhysicsData(void* destination, void* process)
@@ -10363,7 +10362,7 @@ struct ControllerPtr
     ControllerPtr& operator=(const ControllerPtr& other);
 };
 // Walks the node's controller collection, activating or removing controllers by type, then recurses into child nodes.
-// @f3 0x008f1df0 (community match, verified in this file)
+// @f3 0x008f1df0
 struct N2066_This5380d0
 {
     bool FUN_004c8ee0(Param5380d0*);
@@ -11126,7 +11125,7 @@ struct C817D0Cls
     void FUN_00c65b00();
 };
 
-// @f3 0x008f3460 (community match, verified in this file)
+// @f3 0x008f3460
 extern __declspec(thread) int DAT_tls_0x2a0;
 
 struct FUN_008d2120_holder
@@ -11536,7 +11535,7 @@ struct DiagSink
 };
 extern DiagSink* diagnosticSink;
 // Adds or removes a constraint body on the target, fixing the constraint id and reporting when the target bodies are not yet in the world.
-// @f3 0x008fc200 (community match, verified in this file)
+// @f3 0x008fc200
 namespace Isolated8fc200 {
 struct AttachObject;
 struct AttachData;
@@ -11843,7 +11842,7 @@ struct bhkListOwner_c8b090
     void SetListShape(ListInfo_c8b090* info);
 };
 
-// @f3 0x008fceb0 (community match, verified in this file)
+// @f3 0x008fceb0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 
@@ -11989,7 +11988,7 @@ struct C8B540Group : C8B4D0Group
 };
 
 // Iterates children, calls Select on each child's wrapper and returns the first non-0x24 GetResult result, else m_iFallback masked with 0x1f.
-// @f3 0x008fd250 (community match, verified in this file)
+// @f3 0x008fd250
 struct C8B540SelectedF3
 {
     virtual void s000();
@@ -12206,7 +12205,7 @@ class C90160Derived : public BC88760Base
     C90160Derived* FUN_00c90160(BC88760CloningProcess& cloning);
 };
 
-// @f3 0x00901c40 (community match, verified in this file)
+// @f3 0x00901c40
 // pdb: bhkBlendCollisionObjectAddRotation::CreateClone | bhkBlendCollisionObjectAddRotation.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: arCloneData
 C90160Derived* C90160Derived::FUN_00c90160(BC88760CloningProcess& cloning)
@@ -12228,7 +12227,7 @@ int __cdecl FUN_00c90350()
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
 
-// @f3 0x00464c90 (community match, verified in this file)
+// @f3 0x00464c90
 namespace f3m_00464c90 {
 namespace f3m_00464c90 {
 
@@ -12535,7 +12534,7 @@ struct ObjectController
 };
 
 // If replacement differs from m_pObject, calls v28() when v25()'s state has a nonzero field at 0x350, then calls FUN_00c87c50(replacement).
-// @f3 0x008f7fa0 (community match, verified in this file)
+// @f3 0x008f7fa0
 struct OC_Stub
 {
     virtual void v00();
@@ -12819,7 +12818,7 @@ struct FUN_00d53200_class
     void FUN_00c8a230(NiStream& kStream);
 };
 // Calls NiStream_ReadMultipleLinkIDs on kStream, calls vfn10, then calls ReadBinaryValue(&kStream, unk08).
-// @f3 0x008fc580 (community match, verified in this file)
+// @f3 0x008fc580
 struct W30FileCtx
 {
     void FUN_0082b620();
@@ -13064,7 +13063,7 @@ struct FUN_00c9a520_shell
     void FUN_00c9a5e0(void* pvArg);
 };
 
-// @f3 0x0090a7e0 (community match, verified in this file)
+// @f3 0x0090a7e0
 struct NativeView1468 {
     virtual void v0();
     virtual void v1();
@@ -13105,7 +13104,7 @@ struct DispatchContainer
 };
 typedef void*(__thiscall* GetTarget)(DispatchObject*);
 // Finds a target from container->objectLink (or container) by object type 8/10 via vtable slot 4, or type 9 via unk08; returns target->Dispatch(argument) or 0x24.
-// @f3 0x008f1b80 (community match, verified in this file)
+// @f3 0x008f1b80
 // pdb: bhkUtilFunctions::GetMaterialValue | bhkUtilFunctions.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arBody
 int __cdecl FUN_00c80020(DispatchContainer* container)
@@ -13319,7 +13318,7 @@ static inline bool CheckBody(ProbeD* body, ProbeObj*& obj)
     return false;
 }
 // Gets a body via obj->m_1c->GetD(), or via the first child's m_1c when extra data bit 1 is set; returns whether CheckBody is true for it.
-// @f3 0x008f1c80 (community match, verified in this file)
+// @f3 0x008f1c80
 extern int DAT_010f3220;
 ProbeE* __cdecl FUN_00aa60f0(ProbeObj* o);
 ProbeD* __cdecl FUN_008da450(ProbeC* child);
@@ -13432,7 +13431,7 @@ struct WalkNode_c804
 };
 
 // For node and recursively each child, looks up DAT_012043f8 in m_1c and, if found, applies a value with its low 7 bits set to flag via Apply2.
-// @f3 0x005e5540 (community match, verified in this file)
+// @f3 0x005e5540
 namespace Walk107 {
 struct Resource;
 struct Shape {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18;unsigned flags;};
@@ -13539,7 +13538,7 @@ struct WorkStack_cls
 };
 
 // Recursively searches a work stack for a node matching a dynamic cast, pushing children with increased depth when no match is found.
-// @f3 0x008f2760 (community match, verified in this file)
+// @f3 0x008f2760
 NiObject* __cdecl FUN_00424fe0(WorkNode_cls* apNode);
 // pdb: bhkUtilFunctions::FindCollisionObjectBFSRec | bhkUtilFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apObject, apQueue, auiMaxLevel, auiCurLevel
@@ -13830,7 +13829,7 @@ struct A50Cls
     void __thiscall FUN_00c81a50();
 };
 // If m_10 is set, calls its ve4(m_20) when m_20 is 4 and kind m_08->m_e8 is not 4, or m_20 is 1 and kind is 4 or 5; a null m_08 also calls.
-// @f3 0x008f3760 (community match, verified in this file)
+// @f3 0x008f3760
 struct FUN_00c81a50_Inner
 {
     int unk00;
@@ -14018,7 +14017,7 @@ inline void SetFlagPair(unsigned int uiA, unsigned int uiB, bool bSelected)
 }
 
 // Zeroes DAT_01268078 and DAT_01267e70, fills DAT_01267f20 with 0xFF, applies many pair flag and mask updates, calls FUN_00c82870(34, ...), and sets three ints.
-// @f3 0x008f4500 (community match, verified in this file)
+// @f3 0x008f4500
 extern unsigned __int64 DAT_010f2f98[];
 extern unsigned int DAT_010f30f0[];
 extern unsigned int DAT_010f2ee8[];
@@ -14899,7 +14898,7 @@ struct FUN_00c84d00_cls
 
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 
-// @f3 0x008f7490 (community match, verified in this file)
+// @f3 0x008f7490
 // pdb: bhkShape::LoadBinary | bhkShape.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: bhkShape::RegisterStreamables)
 // pdb params: arStream
 void FUN_00c84d00_cls::FUN_00c84d00(FUN_00c84d00_obj* apObj)
@@ -14972,7 +14971,7 @@ class Obj
     bool FUN_00c85810(Obj* a);
 };
 // If m_08 is set: with a null, calls v28; otherwise if v25() differs from a->m_08, calls v28, passes m_08 to a->FUN_00c6b0a0 and returns true.
-// @f3 0x008f8210 (community match, verified in this file)
+// @f3 0x008f8210
 struct R3_Callee
 {
     void FUN_008d8af0(Obj* p);
@@ -15447,7 +15446,7 @@ struct Base674
     static void operator delete(void* memory);
 };
 // Reads a type byte and, for types 1 to 3, allocates the matching Base674 subclass, calls its stream method and returns it; otherwise returns null.
-// @f3 0x008fc6d0 (community match, verified in this file)
+// @f3 0x008fc6d0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct hkThreadMemoryF3c
@@ -15777,7 +15776,7 @@ struct LoaderLocal
     void LoadShapes(LoadStreamLocal*);
 };
 // Refills items with shapes read from stream (some wrapped in WrapperLocal), builds an old-version message when version < 17, then calls FUN_00c84cc0.
-// @f3 0x008fd620 (community match, verified in this file)
+// @f3 0x008fd620
 struct hkThreadMemoryLoadF3
 {
     void FUN_008f6d90(void* p, int nbytes, int memClass);
@@ -16037,7 +16036,7 @@ struct MotionSettings
 };
 
 // Sets first, second, and mode fields from preset-specific constants based on the preset index.
-// @f3 0x0090a8b0 (community match, verified in this file)
+// @f3 0x0090a8b0
 namespace f3m_0090a8b0 {
 struct MotionSettingsView_90a8b0
 {
@@ -16575,7 +16574,7 @@ struct FUN_00c90030_holder
 };
 
 // If unk10 is set, calls UpdateNodeState; otherwise calls FUN_00a68bf0 on unk08, then computes a transform and copies 9 ints into source at offset 0x68.
-// @f3 0x00901ce0 (community match, verified in this file)
+// @f3 0x00901ce0
 // pdb: bhkBlendCollisionObjectAddRotation::UpdateWorldData | bhkBlendCollisionObjectAddRotation.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: UpdateData
 void __thiscall FUN_00c90030_holder::FUN_00c90030(int aiState)
@@ -16664,7 +16663,7 @@ struct FUN_00c9aeb0 : BaseC9
 };
 
 // Initializes the FUN_00c9aeb0 object by zeroing unk34, setting unk50 and unk54 to -1.0f, and zeroing unk58.
-// @f3 0x00914c20 (community match, verified in this file)
+// @f3 0x00914c20
 // pdb: bhkBlendController::bhkBlendController | bhkBlendController.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: BSLagBoneController::BSLagBoneController)
 FUN_00c9aeb0::FUN_00c9aeb0()
 {
@@ -16778,7 +16777,7 @@ struct S00c81c50_Ptr
 };
 
 // Returns pkNode's collision object, else searches its first node, a child chosen by esize, and that child's children for one; returns null if none.
-// @f3 0x008f3950 (community match, verified in this file)
+// @f3 0x008f3950
 S00c81c50_Obj* __cdecl FUN_007235f0(S00c81c50_Obj* pkNode);
 S00c81c50_Obj* __cdecl FUN_00424d50(int* pkRTTI, S00c81c50_Obj* pkObject);
 extern int DAT_0108f200;
@@ -16868,7 +16867,7 @@ struct S_00c8cd20_object
 };
 
 // Returns the DAT_010c7948 entry for a Z577's index (from the owner's FUN_00ca86c0 result, or a local one filled via FUN_00ca9360), else 0.0.
-// @f3 0x004e6160 (community match, verified in this file)
+// @f3 0x004e6160
 extern float DAT_00e35180[];
 struct Z577F3
 {
@@ -17392,7 +17391,7 @@ class ListShapeSharingView : public bhkListShapeStub
 };
 
 // Returns FUN_00c84ec0(a1) ANDed with V52(a1) of each non-null child shape in the list, stopping early once the result is zero.
-// @f3 0x008fd150 (community match, verified in this file)
+// @f3 0x008fd150
 // pdb: bhkListShape::CanShare | bhkListShape.obj | fnv360_0721_beta, objrun_sim, low
 // pdb params: arCloneData
 unsigned char ListShapeSharingView::FUN_00c8b440(int a1)
@@ -17517,7 +17516,7 @@ struct Target_c9b090
     }
     void FUN_00c9b090(float* input);
 };
-// @f3 0x009151c0 (community match, verified in this file)
+// @f3 0x009151c0
 struct FUN_00914a50_obj
 {
     void FUN_00914a50();

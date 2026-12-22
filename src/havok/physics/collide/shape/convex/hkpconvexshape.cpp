@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/convex/hkpconvexshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/hkpconvexshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/convex/hkpconvexshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/hkpconvexshape.cpp)
 
 #include "havok/hkpConvexShape.h"
 
@@ -103,7 +102,7 @@ struct S00c9e1f0_Obj
 };
 
 // Returns the radius (m_10) plus the projection of the supporting vertex in the direction onto that direction.
-// @f3 0x00916f60 (community match, verified in this file)
+// @f3 0x00916f60
 float S00c9e1f0_Obj::GetDotProductOffset(int arg)
 {
     __declspec(align(16)) float v[4];

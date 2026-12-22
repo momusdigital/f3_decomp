@@ -1,7 +1,6 @@
 #include "f3_common.h"
 #include "havok/hkMonitorStream.h"
-// src/havok/physics/dynamics/world/util/hkpworldcallbackutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldcallbackutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/util/hkpworldcallbackutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldcallbackutil.cpp)
 
 struct AudioTlsState
 {
@@ -213,7 +212,7 @@ struct D00370Array
 };
 
 // Iterates cleanupArray backwards and removes every null element via removeAtAndCopy.
-// @f3 0x00988440 (community match, verified in this file)
+// @f3 0x00988440
 // pdb: worldCallbackUtil_cleanupNullPointers | hkpWorldCallbackUtil.obj | fnv360_0822_retail, call_seq, high
 static void FUN_00d00370(D00370Array& array)
 {
@@ -2231,7 +2230,7 @@ struct D015A0World
 
 
 // Invokes contactCallback on each non-null listener in world->m_kContactListeners, then removes null entries from the array.
-// @f3 0x009894a0 (community match, verified in this file)
+// @f3 0x009894a0
 static void D015A0CleanupNullPointers(D015A0ListenerArray* a)
 {
     for (int i = a->m_iElementCount - 1; i >= 0; --i)
@@ -3155,7 +3154,7 @@ void __cdecl FUN_00d01900(WorldD* world, RemovedEvent& event)
 
 extern void*(__stdcall* DAT_00fdf044)(unsigned long);
 // Iterates pOwner's listener array, profiling each call to v05(a2), then calls FUN_00d00370 on the array.
-// @f3 0x00908a00 (community match, verified in this file)
+// @f3 0x00908a00
 #include <windows.h>
 
 extern "C" void _ReadWriteBarrier(void);
@@ -3360,7 +3359,7 @@ struct S00d01850_Owner
 struct S00d01850_Owner;
 struct S00d01850_Out;
 void __cdecl FUN_00d00370(D00370Array*);
-// @f3 0x00988bb0 (community match, verified in this file)
+// @f3 0x00988bb0
 struct FUN_00d01850_Owner
 {
     int unk000;

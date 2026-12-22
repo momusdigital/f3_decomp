@@ -3,13 +3,12 @@
 #include <new>
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_00420000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00420000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x004247a0 (community match, verified in this file)
+// @f3 0x004247a0
 namespace f3m_004247a0 {
 
 
@@ -62,7 +61,7 @@ void FUN_004247a0()
 }
 }   // namespace f3m_004247a0
 
-// @f3 0x0042c010 (community match, verified in this file)
+// @f3 0x0042c010
 #include <windows.h>
 namespace f3m_0042c010 {
 
@@ -317,7 +316,7 @@ QueuedHelmet::QueuedHelmet(HelmetActorData* actor, void* owner, unsigned int unu
 }
 }   // namespace f3m_0042c010
 
-// @f3 0x004260d0 (community match, verified in this file)
+// @f3 0x004260d0
 #include <windows.h>
 namespace f3m_004260d0 {
 
@@ -338,7 +337,7 @@ void FUN_004260d0_Class::FUN_004260d0() {
 }
 }   // namespace f3m_004260d0
 
-// @f3 0x00429340 (community match, verified in this file)
+// @f3 0x00429340
 namespace f3m_00429340 {
 
 
@@ -417,7 +416,7 @@ void __stdcall FUN_00429340(void* item, void* target, void* owner)
 }
 }   // namespace f3m_00429340
 
-// @f3 0x00434130 (community match, verified in this file)
+// @f3 0x00434130
 namespace f3m_00434130 {
 struct FUN_00434130_Arg
 {
@@ -451,7 +450,7 @@ int __cdecl FUN_00434130(FUN_00434130_Arg* arg)
 }
 }   // namespace f3m_00434130
 
-// @f3 0x004225a0 (community match, verified in this file)
+// @f3 0x004225a0
 #include <new>
 extern float DAT_0108cba0;
 extern const float DAT_00f5e548;
@@ -508,7 +507,7 @@ void Sampler::FUN_004225a0()
 }
 }   // namespace f3m_004225a0
 
-// @f3 0x0042eff0 (community match, verified in this file)
+// @f3 0x0042eff0
 #include <string>
 namespace f3m_0042eff0 {
 
@@ -536,7 +535,7 @@ StringAssignFO3& StringAssignFO3::FUN_0042eff0(const StringAssignFO3& right, siz
 }
 }   // namespace f3m_0042eff0
 
-// @f3 0x00431220 (community match, verified in this file)
+// @f3 0x00431220
 #include <exception>
 #include <string>
 namespace f3m_00431220 {
@@ -559,7 +558,7 @@ LogicErrorCopy::LogicErrorCopy(const LogicErrorCopy& other)
 
 }   // namespace f3m_00431220
 
-// @f3 0x00424af0 (community match, verified in this file)
+// @f3 0x00424af0
 namespace f3m_00424af0 {
 
 namespace task1450 {
@@ -575,7 +574,7 @@ void* FUN_00424af0(unsigned int count){
 }
 }   // namespace f3m_00424af0
 
-// @f3 0x0042b280 (community match, verified in this file)
+// @f3 0x0042b280
 namespace f3m_0042b280 {
 
 struct HeapX { void* alloc(unsigned); };
@@ -626,7 +625,7 @@ Owner::Owner(unsigned n, unsigned m, int v) {
 
 
 
-// @f3 0x004274a0 (community match, verified in this file)
+// @f3 0x004274a0
 namespace f3m_004274a0 {
 namespace f3m_004274a0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -648,7 +647,7 @@ void C::FUN_004274a0()
 }
 }   // namespace f3m_004274a0
 
-// @f3 0x0043ac20 (community match, verified in this file)
+// @f3 0x0043ac20
 namespace f3m_0043ac20 {
 extern const char DAT_00db8e9c[];
 extern const char DAT_00db8ea0[];
@@ -1315,7 +1314,7 @@ void BatchTES::FUN_0043ac20(int mode)
 
 }   // namespace f3m_0043ac20
 
-// @f3 0x00427200 (community match, verified in this file)
+// @f3 0x00427200
 namespace f3m_00427200 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* lpAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);
@@ -1370,7 +1369,7 @@ bool FUN_00427200_cls::FUN_00427200(const char* path, EntryPtr* out)
 }
 }   // namespace f3m_00427200
 
-// @f3 0x0042ba60 (community match, verified in this file)
+// @f3 0x0042ba60
 namespace f3m_0042ba60 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

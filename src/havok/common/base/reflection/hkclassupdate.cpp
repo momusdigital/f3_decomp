@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/reflection/hkclassupdate.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclassupdate.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/reflection/hkclassupdate.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclassupdate.cpp)
 
 struct Allocator;
 struct BSAudio
@@ -30,7 +29,7 @@ struct TypeNode
     Member* FUN_00d46f80(int);
 };
 // Walks a type node and its members, skipping nodes whose visited flags intersect mask, marking them visited, and invoking callback on each member.
-// @f3 0x009b2b60 (community match, verified in this file)
+// @f3 0x009b2b60
 struct VisitMapSet
 {
     void FUN_00cb1870(TypeNode* node, unsigned int flags);
@@ -192,7 +191,7 @@ extern const char DAT_010d27bc[];
 int __cdecl FUN_00cb0fa0(const char*, const char*);
 
 // Marks the node visited and, when its name matches DAT_010d27bc, writes 0x19 at the selected member offset.
-// @f3 0x009b2d30 (community match, verified in this file)
+// @f3 0x009b2d30
 struct MapMethods
 {
     unsigned int FUN_009227d0(void* node, int initial);

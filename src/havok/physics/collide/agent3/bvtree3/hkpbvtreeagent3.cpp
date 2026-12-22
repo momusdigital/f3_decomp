@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp)
 
 void __fastcall FUN_00d2d890(void* self, int, void*, int);
 void __fastcall CallWithValueSource(void* self, int, int, int);
@@ -83,7 +82,7 @@ struct CallBuf
 };
 
 // Calls f4 on the ValueSource, fills a CallBuf with the arguments and result, then passes it to hkAgent1nMachine_UpdateShapeCollectionFilter with p2.
-// @f3 0x009b4bd0 (community match, verified in this file)
+// @f3 0x009b4bd0
 struct SourceDispatch {
     void* unk00;
     void* unk04;
@@ -164,7 +163,7 @@ struct Agent
 extern "C" void __cdecl FUN_00d97250(int, int, void*);
 
 // Calls p->f6 with the type name hkBvTreeAgent3, then FUN_00d97250 with a2, a3 and p, then p->f7().
-// @f3 0x009b4b50 (community match, verified in this file)
+// @f3 0x009b4b50
 struct AgentViewD430
 {
     virtual void v0();
@@ -238,7 +237,7 @@ struct S00d2d890_Rec3
 int FUN_00d2d4f0(int a, int b, S00d2d890_Local* l, void* c, int d, int e, char* f, int g);
 
 // Takes 0x4000 bytes from an arena, calls FUN_00d2d4f0, FUN_00d2d4b0 and FUN_00da4aa0 between timing markers, restores the arena and returns child + 0x10.
-// @f3 0x009b5700 (community match, verified in this file)
+// @f3 0x009b5700
 extern unsigned long DAT_010f3170;
 int FUN_009b4c20(int a);
 void FUN_00a2b910(char* a, char* b, void* c, int d, char* e, int f);

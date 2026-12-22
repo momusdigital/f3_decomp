@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp)
 
 #include "havok/hkpStorageExtendedMeshShape.h"
 
@@ -248,7 +247,7 @@ class FUN_00d4a180 : public FUN_00d56f10
     FUN_00d4a180(hkFinishLoadedObjectFlagD4A1 flag) throw();
 };
 
-// @f3 0x009d5090 (community match, verified in this file)
+// @f3 0x009d5090
 struct ArrD4A1F3
 {
     void* m_data;

@@ -1,10 +1,7 @@
-// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachine_gs_nogs_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachine_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp)
 void ProcessEntryPair();
 void hkAgent1nMachine_VisitAllAgents(int, int, void*);
 void hkAgent1nMachine_UpdateShapeCollectionFilter(int b, int a);
@@ -2720,7 +2717,7 @@ if(pointToCheck.getDistance()<=referencePoint->getDistance()-minDeltaDistanceToA
 return HK_CONTACT_PAIR_NO_CONFLICT;
 }
 return HK_CONTACT_PAIR_REJECT_NEW;}
-// @f3 0x00a2a7c0 (community match, verified in this file)
+// @f3 0x00a2a7c0
 extern hkResult __cdecl hkCalcMultiPenetrationDepth(const hkTransform&,const hkpConvexShape*,const hkpConvexShape**,int,const hkTransform&,hkContactPoint**);
 extern "C" void* (__stdcall* DAT_00fdf044)(unsigned long);
 extern hkThreadLocalData<StringCursor*> g_pMonitorStream;

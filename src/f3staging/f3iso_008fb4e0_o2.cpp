@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x008fb4e0 (community match, verified in this file)
+// @f3 0x008fb4e0
 namespace f3m_008fb4e0 {
 namespace S8fb4e0_ {
 struct ResourceInfo;

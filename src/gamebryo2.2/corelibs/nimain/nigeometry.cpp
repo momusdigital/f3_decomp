@@ -67,7 +67,7 @@ void NiGeometry::ReplaceModelData(NiGeometryData* data)
     }
 }
 
-// @f3 0x0084b3c0 (community match, verified in this file)
+// @f3 0x0084b3c0
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
 extern long DAT_0108ede0;
 extern long DAT_0108ede4;
@@ -152,7 +152,7 @@ void NiGeometry::UpdateWorldBound()
     }
 }
 
-// @f3 0x0084b5c0 (community match, verified in this file)
+// @f3 0x0084b5c0
 extern NiRTTI DAT_01090708;
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
 
@@ -1701,7 +1701,7 @@ struct S00a7ff70_Geom : NiAVObject
     void NiGeometry_ApplyTransform(const ThreeByThreeMatrix& kMat, const S00a7ff70_P3& kTrn, bool bOnLeft);
 };
 // Updates vertex and normal arrays using kMat and kTrn, with a different calculation when bOnLeft is true, then calls ComputeBoundingSphere.
-// @f3 0x0084ab10 (community match, verified in this file)
+// @f3 0x0084ab10
 struct MatrixInverseProxy
 {
     float m_afEntries[3][3];

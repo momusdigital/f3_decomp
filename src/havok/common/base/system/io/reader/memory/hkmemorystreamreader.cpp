@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/system/io/reader/memory/hkmemorystreamreader.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/reader/memory/hkmemorystreamreader.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/system/io/reader/memory/hkmemorystreamreader.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/reader/memory/hkmemorystreamreader.cpp)
 
 struct FUN_00e059e0
 {
@@ -295,7 +294,7 @@ class FUN_00e05b40 : public hkRefObjE05B
 };
 
 // Stores size and external flag; if not external, allocates size bytes from the router heap and copies data into it, otherwise keeps the data pointer.
-// @f3 0x00a84f70 (community match, verified in this file)
+// @f3 0x00a84f70
 #include <windows.h>
 
 extern DWORD DAT_010f3170;

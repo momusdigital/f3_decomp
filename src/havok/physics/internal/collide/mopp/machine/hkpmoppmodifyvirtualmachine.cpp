@@ -1,5 +1,4 @@
-// src/havok/physics/internal/collide/mopp/machine/hkpmoppmodifyvirtualmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppmodifyvirtualmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/mopp/machine/hkpmoppmodifyvirtualmachine.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppmodifyvirtualmachine.cpp)
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
@@ -107,7 +106,7 @@ __forceinline int read24(const Byte* p) { return (int(p[0])*256+p[1])*256+p[2]; 
 
 __forceinline int read32(const Byte* p) { return ((int(p[0])*256+p[1])*256+p[2])*256+p[3]; }
 
-// @f3 0x00a9ce90 (community match, verified in this file)
+// @f3 0x00a9ce90
 struct SplitWorkspace { int leftJump,rightJump; BoolResult c4,c2,c1,c3; };
 struct MatchStream {
  int unk00,unk04,unk08;
@@ -277,7 +276,7 @@ SplitWorkspace work;
         case 0x4f:
             terminalId = op - 0x30;
         terminal: {
-            int chunkId = codeOffset; 
+            int chunkId = codeOffset;
             int id = (mask & (chunkId << 8)) | (state->primitive + terminalId);
             evaluate(id,state->properties); }
         case 0:
@@ -343,7 +342,7 @@ struct S00e67230_Machine {
     void FUN_00e67230(const S00e67230_Code* codeIn, const S00e67230_Aabb& aabb, Visitor* modifierOut);
 };
 
-// @f3 0x00a9d740 (community match, verified in this file)
+// @f3 0x00a9d740
 extern Byte DAT_0116d0a2;
 Byte __cdecl FUN_00a284b0(int value);
 struct FUN_00a9ce90_cls

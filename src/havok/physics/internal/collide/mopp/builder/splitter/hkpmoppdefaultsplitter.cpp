@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/internal/collide/mopp/builder/splitter/hkpmoppdefaultsplitter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/splitter/hkpmoppdefaultsplitter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/mopp/builder/splitter/hkpmoppdefaultsplitter.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/splitter/hkpmoppdefaultsplitter.cpp)
 
 struct FUN_00e0a070
 {
@@ -574,7 +573,7 @@ struct Cls_00e0a950
 };
 
 // Switches on a0 (0-3) to adjust the pointers a3-a8 and swap or copy E records; case 3 calls unk28->v20 with a vector and its negation.
-// @f3 0x00a89f40 (community match, verified in this file)
+// @f3 0x00a89f40
 // pdb: hkpMoppDefaultSplitter::sortLeftAndRight | hkpMoppDefaultSplitter.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_seq) + skyrim(call_seq), high
 void Cls_00e0a950::hkpMoppDefaultSplitter_sortLeftAndRight(int a0, FUN_00e0a950_Src* a1, int a2, int* a3, int* a4, FUN_00e0a950_E** a5,
                                 FUN_00e0a950_E** a6, FUN_00e0a950_E** a7, FUN_00e0a950_E** a8)
@@ -1020,7 +1019,7 @@ class hkProcessorE0A5
 };
 
 // Configures the processor with input, output, settings and buffers, allocates a stack, runs FUN_00e0a270, and finalizes the output.
-// @f3 0x00a89b30 (community match, verified in this file)
+// @f3 0x00a89b30
 struct ProcessorCallE0A5 { int FUN_00a89840(int a,hkJobE0A5* job,int b,int c); };
 struct StackAllocatorE0A5
 {
@@ -1772,7 +1771,7 @@ class QuadSplitter
 };
 
 // Partitions elements in in into outA and outB by quadrant relative to center, updating capacities and totals.
-// @f3 0x00a89680 (community match, verified in this file)
+// @f3 0x00a89680
 struct QuadAxisInfo {int unk00,unk04,unk08,unk0c,unk10;int axis;};
 struct QuadCenterView
 {

@@ -1,13 +1,12 @@
 #include <math.h>
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_005c0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_005c0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x005c8b90 (community match, verified in this file)
+// @f3 0x005c8b90
 namespace f3m_005c8b90 {
 
 
@@ -77,7 +76,7 @@ void AE8DE0_Class::FUN_005c8b90(AE8DE0_Record* a1, int a2, NiObjPtr a3)
 
 }   // namespace f3m_005c8b90
 
-// @f3 0x005c89c0 (community match, verified in this file)
+// @f3 0x005c89c0
 #include <windows.h>
 namespace f3m_005c89c0 {
 namespace Cleanup108{
@@ -169,7 +168,7 @@ void Owner108::FUN_005c89c0(){
 
 }   // namespace f3m_005c89c0
 
-// @f3 0x005c31a0 (community match, verified in this file)
+// @f3 0x005c31a0
 extern char DAT_00dbe764;
 namespace f3m_005c31a0 {
 struct VecA { float x, y, z; VecA() { x = -3.402823466e+38f; y = -3.402823466e+38f; z = -3.402823466e+38f; } };
@@ -181,7 +180,7 @@ class Holder { public: VecA a; VecB b; Base18 sub; Tail tail; Holder(); };
 Holder::Holder() : tail(0) {  }
 }   // namespace f3m_005c31a0
 
-// @f3 0x005c6320 (community match, verified in this file)
+// @f3 0x005c6320
 namespace f3m_005c6320 {
 
 
@@ -638,7 +637,7 @@ bool SearchC::FUN_005c6320(QueryC* query,OutputC* output) {
 }
 }   // namespace f3m_005c6320
 
-// @f3 0x005d31c0 (community match, verified in this file)
+// @f3 0x005d31c0
 #include <math.h>
 extern float DAT_00e00ea4;
 extern float DAT_00e00ea0;
@@ -823,7 +822,7 @@ bool PathSmootherPOVSearch::FUN_005d31c0(const NavMeshEdgePoint& edge, Sphere& s
 }
 }   // namespace f3m_005d31c0
 
-// @f3 0x005dbc20 (community match, verified in this file)
+// @f3 0x005dbc20
 extern unsigned int DAT_00e27ed4;
 namespace f3m_005dbc20 {
 
@@ -959,7 +958,7 @@ int AStarSearch::FUN_005dbc20(unsigned int nKey, float fWeight, AStarNode*& rNod
 } // namespace fn_005dbc20
 }   // namespace f3m_005dbc20
 
-// @f3 0x005d25a0 (community match, verified in this file)
+// @f3 0x005d25a0
 #include <math.h>
 #include <float.h>
 namespace f3m_005d25a0 {

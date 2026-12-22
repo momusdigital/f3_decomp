@@ -1,10 +1,9 @@
 #include <stdarg.h>
-// src/f3staging/f3blk_00c00000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00c00000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x00c164f4 (community match, verified in this file)
+// @f3 0x00c164f4
 namespace f3m_00c164f4 {
 namespace f3m_00c164f4 {
 struct LockEntry { void* lock; int kind; };
@@ -32,7 +31,7 @@ extern "C" void __cdecl FUN_00c164f4(void)
 }
 }   // namespace f3m_00c164f4
 
-// @f3 0x00c09dd5 (community match, verified in this file)
+// @f3 0x00c09dd5
 namespace f3m_00c09dd5 {
 namespace f3m_00c09dd5 {
 struct EHExceptionRecord {
@@ -134,7 +133,7 @@ extern "C" void caller_of_FUN_00c09dd5()
 }
 }   // namespace f3m_00c09dd5
 
-// @f3 0x00c0b95e (community match, verified in this file)
+// @f3 0x00c0b95e
 namespace f3m_00c0b95e {
 namespace f3m_00c0b95e {
 extern "C" int __cdecl FUN_00c1bc08(unsigned int* currentControl, unsigned int newControl, unsigned int mask);
@@ -148,7 +147,7 @@ extern "C" void __cdecl FUN_00c0b95e(void)
 }
 }   // namespace f3m_00c0b95e
 
-// @f3 0x00c0c4e6 (community match, verified in this file)
+// @f3 0x00c0c4e6
 namespace f3m_00c0c4e6 {
 namespace f3m_00c0c4e6 {
 typedef void (__cdecl* terminate_function)(void);
@@ -179,7 +178,7 @@ extern "C" void __cdecl FUN_00c0c4e6(void)
 }
 }   // namespace f3m_00c0c4e6
 
-// @f3 0x00c0c532 (community match, verified in this file)
+// @f3 0x00c0c532
 extern "C" void* DAT_01179b80;
 namespace f3m_00c0c532 {
 namespace f3m_00c0c532 {
@@ -203,7 +202,7 @@ extern "C" void __cdecl FUN_00c0c532(void)
 }
 }   // namespace f3m_00c0c532
 
-// @f3 0x00c173ab (community match, verified in this file)
+// @f3 0x00c173ab
 extern "C" void* DAT_0117a4a4;
 namespace f3m_00c173ab {
 extern "C" unsigned long __cdecl _exception_code(void);
@@ -259,7 +258,7 @@ extern "C" int __cdecl FUN_00c173ab(void* lpCriticalSection, unsigned long dwSpi
 }
 }   // namespace f3m_00c173ab
 
-// @f3 0x00c09b74 (community match, verified in this file)
+// @f3 0x00c09b74
 namespace f3m_00c09b74 {
 extern "C" void* __cdecl _exception_info(void);
 namespace f3m_00c09b74 {
@@ -323,7 +322,7 @@ extern "C" void __cdecl FUN_00c09b74(EHRegistrationNode_* pRN, DispatcherContext
 }
 }   // namespace f3m_00c09b74
 
-// @f3 0x00c1270e (community match, verified in this file)
+// @f3 0x00c1270e
 namespace f3m_00c1270e {
 namespace f3m_00c1270e {
 struct CritSect { void* debugInfo; long lockCount; long recursionCount; void* owningThread; void* lockSemaphore; unsigned long spinCount; };
@@ -469,7 +468,7 @@ extern "C" int __cdecl FUN_00c1270e(void)
 }
 }   // namespace f3m_00c1270e
 
-// @f3 0x00c17a36 (community match, verified in this file)
+// @f3 0x00c17a36
 namespace f3m_00c17a36 {
 namespace crt_handle_lock {
 struct CriticalSection {
@@ -553,7 +552,7 @@ extern "C" int __cdecl FUN_00c17a36(int fd, const void* buffer, unsigned count)
 }
 }   // namespace f3m_00c17a36
 
-// @f3 0x00c164ab (community match, verified in this file)
+// @f3 0x00c164ab
 namespace f3m_00c164ab {
 namespace f3m_00c164ab {
 struct LockEntry { void* lock; int kind; };
@@ -580,7 +579,7 @@ extern "C" int __cdecl FUN_00c164ab(void)
 }
 }   // namespace f3m_00c164ab
 
-// @f3 0x00c09c9a (community match, verified in this file)
+// @f3 0x00c09c9a
 namespace f3m_00c09c9a {
 namespace f3m_00c09c9a {
 struct ThrowInfo { unsigned int attributes; void* pmfnUnwind; };
@@ -611,7 +610,7 @@ extern "C" void __cdecl FUN_00c09c9a(EHExceptionRecord* pExcept, unsigned char f
 }
 }   // namespace f3m_00c09c9a
 
-// @f3 0x00c0a0f0 (community match, verified in this file)
+// @f3 0x00c0a0f0
 namespace f3m_00c0a0f0 {
 namespace f3m_00c0a0f0 {
 struct HandlerType { unsigned int adjectives; void* pType; int dispCatchObj; void* addressOfHandler; };
@@ -659,7 +658,7 @@ extern "C" void __cdecl FUN_00c0a0f0(EHExceptionRecord* pExcept, void* pRN, Hand
 }
 }   // namespace f3m_00c0a0f0
 
-// @f3 0x00c08ec6 (community match, verified in this file)
+// @f3 0x00c08ec6
 namespace f3m_00c08ec6 {
 namespace f3m_00c08ec6 {
 struct LocInfo { int refcount; };
@@ -698,7 +697,7 @@ extern "C" void __cdecl FUN_00c08ec6(LocaleStruct* plocinfo)
 }
 }   // namespace f3m_00c08ec6
 
-// @f3 0x00c064b8 (community match, verified in this file)
+// @f3 0x00c064b8
 extern "C" int DAT_0117a640;
 extern "C" void* DAT_0117a32c;
 namespace f3m_00c064b8 {
@@ -742,7 +741,7 @@ extern "C" void __cdecl FUN_00c064b8(void* pBlock)
 }
 }   // namespace f3m_00c064b8
 
-// @f3 0x00c067da (community match, verified in this file)
+// @f3 0x00c067da
 extern "C" int DAT_0117a640;
 extern "C" void* DAT_0117a32c;
 namespace f3m_00c067da {
@@ -787,7 +786,7 @@ extern "C" unsigned int __cdecl FUN_00c067da(void* pblock)
 }
 }   // namespace f3m_00c067da
 
-// @f3 0x00c0ce55 (community match, verified in this file)
+// @f3 0x00c0ce55
 namespace f3m_00c0ce55 {
 namespace f3m_00c0ce55 {
 struct MbcInfo { long refcount; };
@@ -837,7 +836,7 @@ extern "C" MbcInfo* __cdecl FUN_00c0ce55(void)
 }
 }   // namespace f3m_00c0ce55
 
-// @f3 0x00c0c0f3 (community match, verified in this file)
+// @f3 0x00c0c0f3
 namespace f3m_00c0c0f3 {
 namespace f3m_00c0c0f3 {
 struct MbcInfo { long refcount; };
@@ -898,7 +897,7 @@ extern "C" void __cdecl FUN_00c0c0f3(Tiddata* ptd, void* ptloci)
 }
 }   // namespace f3m_00c0c0f3
 
-// @f3 0x00c07983 (community match, verified in this file)
+// @f3 0x00c07983
 extern "C" int DAT_0117b780;
 extern "C" void** DAT_0117a770;
 namespace f3m_00c07983 {
@@ -949,7 +948,7 @@ extern "C" int __cdecl FUN_00c07983(int flushflag)
 }
 }   // namespace f3m_00c07983
 
-// @f3 0x00c18242 (community match, verified in this file)
+// @f3 0x00c18242
 namespace f3m_00c18242 {
 namespace f3m_00c18242 {
 struct ioinfo {
@@ -1016,7 +1015,7 @@ extern "C" long __cdecl FUN_00c18242(int fh, long pos, int mthd)
 }
 }   // namespace f3m_00c18242
 
-// @f3 0x00c18480 (community match, verified in this file)
+// @f3 0x00c18480
 namespace f3m_00c18480 {
 namespace f3m_00c18480 {
 struct ioinfo {
@@ -1089,7 +1088,7 @@ good:
 }
 }   // namespace f3m_00c18480
 
-// @f3 0x00c180d3 (community match, verified in this file)
+// @f3 0x00c180d3
 namespace f3m_00c180d3 {
 namespace f3m_00c180d3 {
 struct ioinfo {
@@ -1165,7 +1164,7 @@ extern "C" int __cdecl FUN_00c180d3(int fh, void* buf, unsigned cnt)
 }
 }   // namespace f3m_00c180d3
 
-// @f3 0x00c1831e (community match, verified in this file)
+// @f3 0x00c1831e
 extern "C" int DAT_0117a640;
 extern "C" unsigned int DAT_0117a630;
 extern "C" void* DAT_0117a32c;
@@ -1235,7 +1234,7 @@ extern "C" void* __cdecl FUN_00c1831e(unsigned int num, unsigned int size, int* 
 }
 }   // namespace f3m_00c1831e
 
-// @f3 0x00c12da8 (community match, verified in this file)
+// @f3 0x00c12da8
 extern "C" int DAT_0117b780;
 extern "C" void** DAT_0117a770;
 namespace f3m_00c12da8 {
@@ -1302,7 +1301,7 @@ extern "C" FILE_* __cdecl FUN_00c12da8(void)
 }
 }   // namespace f3m_00c12da8
 
-// @f3 0x00c03bca (community match, verified in this file)
+// @f3 0x00c03bca
 namespace f3m_00c03bca {
 
 namespace f3m_00c03bca {
@@ -1380,7 +1379,7 @@ extern "C" int __cdecl FUN_00c03bca(FILE_* str, const char* format, ...)
 }
 }   // namespace f3m_00c03bca
 
-// @f3 0x00c09f71 (community match, verified in this file)
+// @f3 0x00c09f71
 namespace f3m_00c09f71 {
 namespace f3m_00c09f71 {
 struct TypeDescriptor { const void* pVFTable; void* spare; char name[1]; };
@@ -1459,7 +1458,7 @@ extern "C" int __cdecl FUN_00c09f71(EHExceptionRecord* pExcept, void* pRN, Handl
 }
 }   // namespace f3m_00c09f71
 
-// @f3 0x00c05a70 (community match, verified in this file)
+// @f3 0x00c05a70
 namespace f3m_00c05a70 {
 namespace f3m_00c05a70 {
 struct FILE_ { char* _ptr; int _cnt; char* _base; int _flag; int _file; int _charbuf; int _bufsiz; char* _tmpfname; };
@@ -1555,7 +1554,7 @@ done: ;
 }
 }   // namespace f3m_00c05a70
 
-// @f3 0x00c1d533 (community match, verified in this file)
+// @f3 0x00c1d533
 namespace f3m_00c1d533 {
 namespace f3m_00c1d533 {
 struct CritSect { void* debugInfo; long lockCount; long recursionCount; void* owningThread; void* lockSemaphore; unsigned long spinCount; };
@@ -1658,7 +1657,7 @@ extern "C" int __cdecl FUN_00c1d533(void)
 }
 }   // namespace f3m_00c1d533
 
-// @f3 0x00c05def (community match, verified in this file)
+// @f3 0x00c05def
 extern "C" char __ImageBase;
 extern "C" unsigned int DAT_01179b18;
 extern "C" unsigned int DAT_01179b20;
@@ -1800,7 +1799,7 @@ extern "C" int __cdecl FUN_00c05def(void)
 }
 }   // namespace f3m_00c05def
 
-// @f3 0x00c171d7 (community match, verified in this file)
+// @f3 0x00c171d7
 namespace f3m_00c171d7 {
 namespace f3m_00c171d7 {
 typedef void (__cdecl* _PHNDLR)(int);
@@ -1925,7 +1924,7 @@ extern "C" int __cdecl FUN_00c171d7(int signum)
 }
 }   // namespace f3m_00c171d7
 
-// @f3 0x00c0d14c (community match, verified in this file)
+// @f3 0x00c0d14c
 namespace f3m_00c0d14c {
 namespace f3m_00c0d14c {
 struct MbcInfo {
@@ -2058,7 +2057,7 @@ extern "C" int __cdecl FUN_00c0d14c(int codepage)
 }
 }   // namespace f3m_00c0d14c
 
-// @f3 0x00c1de2b (community match, verified in this file)
+// @f3 0x00c1de2b
 namespace f3m_00c1de2b {
 namespace f3m_00c1de2b {
 struct ioinfo {
@@ -2146,7 +2145,7 @@ extern "C" int __cdecl FUN_00c1de2b(const char* path, int oflag, int shflag, int
 }
 }   // namespace f3m_00c1de2b
 
-// @f3 0x00c1cad2 (community match, verified in this file)
+// @f3 0x00c1cad2
 namespace f3m_00c1cad2 {
 namespace f3m_00c1cad2 {
 struct SYSTEMTIME_ { unsigned short wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds; };
@@ -2298,7 +2297,7 @@ extern "C" void __cdecl FUN_00c1cad2(void)
 }
 }   // namespace f3m_00c1cad2
 
-// @f3 0x00c0c241 (community match, verified in this file)
+// @f3 0x00c0c241
 namespace f3m_00c0c241 {
 namespace f3m_00c0c241 {
 struct MbcInfo { long refcount; };
@@ -2378,7 +2377,7 @@ extern "C" void __stdcall FUN_00c0c241(void* data)
 }
 }   // namespace f3m_00c0c241
 
-// @f3 0x00c09937 (community match, verified in this file)
+// @f3 0x00c09937
 namespace f3m_00c09937 {
 namespace f3m_00c09937 {
 struct LocInfo {
@@ -2528,7 +2527,7 @@ extern "C" char* __cdecl FUN_00c09937(int _category, const char* _locale)
 }
 }   // namespace f3m_00c09937
 
-// @f3 0x00c06546 (community match, verified in this file)
+// @f3 0x00c06546
 extern "C" int DAT_0117a640;
 extern "C" unsigned int DAT_0117a630;
 extern "C" void* DAT_0117a32c;
@@ -2668,7 +2667,7 @@ extern "C" void* __cdecl FUN_00c06546(void* pBlock, unsigned int newsize)
 }
 }   // namespace f3m_00c06546
 
-// @f3 0x00c1d471 (community match, verified in this file)
+// @f3 0x00c1d471
 namespace f3m_00c1d471 {
 namespace f3m_00c1d471 {
 struct ioinfo {

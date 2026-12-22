@@ -50,7 +50,7 @@ struct UnknownComObj
     UnknownComVtable* lpVtbl;
 };
 
-// @f3 0x00889290 (community match, verified in this file)
+// @f3 0x00889290
 // pdb: D3DDevice_SetSamplerState_MaxMipLevel | state.obj | fnv360_1110_debug, objopen_prop, low, conflict (skyrim: NiGeometryBufferData::~NiGeometryBufferData)
 // pdb params: pDevice, Sampler, Value
 void FUN_00e8f0f0_shell::DestroyGeometryBufferData()

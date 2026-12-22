@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/container/string/hkstring.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstring.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/container/string/hkstring.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstring.cpp)
 
 extern "C" void __cdecl FUN_00ecc7b0(char* dest, const char* src, int count);
 
@@ -46,7 +45,7 @@ struct BSAudio
 BSAudio* FUN_00c85750();
 
 // Reads unk10 from the BSAudio returned by FUN_00c85750 and passes it with a and b to FUN_00cb11b0.
-// @f3 0x005435a0 (community match, verified in this file)
+// @f3 0x005435a0
 extern unsigned int FUN_00f5a830[];
 
 // pdb: BGSEntryPointFunction::ExecuteFunction | BGSEntryPointFunction.obj | fnv360_0822_retail, call_seq, medium
@@ -80,7 +79,7 @@ void __cdecl FUN_00cb1090(char* pcDest, const char* pcSrc)
 }
 
 // Compares two byte buffers over n bytes, four at a time, returning -1, 1 or 0 based on the first differing byte.
-// @f3 0x004b20a0 (community match, verified in this file)
+// @f3 0x004b20a0
 #include <string.h>
 int __cdecl FUN_00cb1290(const unsigned char* left,const unsigned char* right,unsigned int count) {
     return memcmp(left,right,count);

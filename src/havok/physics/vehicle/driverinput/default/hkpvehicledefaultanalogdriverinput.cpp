@@ -1,11 +1,10 @@
 #include "f3_common.h"
-// src/havok/physics/vehicle/driverinput/default/hkpvehicledefaultanalogdriverinput.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/driverinput/default/hkpvehicledefaultanalogdriverinput.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/vehicle/driverinput/default/hkpvehicledefaultanalogdriverinput.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/driverinput/default/hkpvehicledefaultanalogdriverinput.cpp)
 
 #include "havok/hkpVehicleDefaultAnalogDriverInput.h"
 
 // Fills output with the results of calculateX, calculateY, calculateZ and calculateButton, and copies status->unk10 into output->autoReverse.
-// @f3 0x007fa880 (community match, verified in this file)
+// @f3 0x007fa880
 struct PlaybackSource1188
 {
     int first;

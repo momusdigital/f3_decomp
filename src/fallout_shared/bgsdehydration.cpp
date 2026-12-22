@@ -328,7 +328,7 @@ class FUN_00401150_cls
     void FUN_00401150();
 };
 
-// @f3 0x0041ce60 (community match, verified in this file)
+// @f3 0x0041ce60
 struct FUN_0086ba60_cls
 {
     void FUN_0086ba60(void* p);

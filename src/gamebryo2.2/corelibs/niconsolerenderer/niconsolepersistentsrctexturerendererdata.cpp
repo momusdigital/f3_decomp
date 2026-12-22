@@ -662,7 +662,7 @@ struct FUN_00e90d20_shell
     int FUN_00e90d20(NiObject*);
 };
 // Returns the value at offset 0x24 of the object at pkObj+0x24, or 0x16 if absent or the cast fails the Check.
-// @f3 0x0088bb10 (community match, verified in this file)
+// @f3 0x0088bb10
 struct Node00e90d20
 {
     char pad00[0x24];
@@ -2060,7 +2060,7 @@ struct FUN_00e914e0_cls
 };
 
 // Updates m_08, m_6c, m_70 and m_1114 from m_113c, m_1144, m_1148, m_1164 and the m_10fc sub-object's m_5d4/m_5d5 bytes.
-// @f3 0x0088c9a0 (community match, verified in this file)
+// @f3 0x0088c9a0
 void FUN_00e914e0_cls::UpdateFlags()
 {
     if ((m_113c & 0x100) != 0 && (m_113c & 0x100000) != 0)
@@ -4083,7 +4083,7 @@ struct Counts
 };
 
 // Normalizes fmt (6->2) and tile (3->0), then returns the first non-zero Counts field chosen by fmt and tile, or 0.
-// @f3 0x008843d0 (community match, verified in this file)
+// @f3 0x008843d0
 // pdb: NiXenonTextureData::FindClosestPixelFormat | NiXenonTextureData.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: NiDX9TextureData::FindClosestPixelFormat)
 // pdb params: kPrefs, ppkDestFmts
 int __cdecl SelectFormatTileValue(Pair* p, Counts* pCounts)
@@ -5652,7 +5652,7 @@ struct OwnerProxy
     PixelProxy* FUN_00e8fe10(TextureProxy*, int);
 };
 // Creates a D3D texture and optional render target from source dimensions and format, storing the result in texture and surface.
-// @f3 0x00889fb0 (community match, verified in this file)
+// @f3 0x00889fb0
 D3DMULTISAMPLE_TYPE FUN_008827c0(int);
 
 // pdb: NiDX9RenderedTextureData::CreateSurf | NiDX9RenderedTextureData.obj | tesv_win, ustr, medium
@@ -7507,7 +7507,7 @@ static bool FnvIsPowerOfTwo(unsigned value)
 }
 
 // Creates an FnvOutput for a source and device, resolving pixel data and texture resources while handling failures and reference counting.
-// @f3 0x0087bfe0 (community match, verified in this file)
+// @f3 0x0087bfe0
 FnvOutput* __cdecl FUN_0088a3a0(FnvSource*, FnvDevice*);
 FnvResourceManager* __cdecl NiImageConverter_GetImageConverter();
 void __cdecl FUN_00c24b70(void*, int);

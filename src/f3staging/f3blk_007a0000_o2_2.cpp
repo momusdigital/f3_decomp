@@ -1,12 +1,11 @@
 #include <math.h>
 #include <intrin.h>
-// src/f3staging/f3blk_007a0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_007a0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x007b7eb0 (community match, verified in this file)
+// @f3 0x007b7eb0
 namespace f3m_007b7eb0 {
 namespace task1659 {
 struct NiPoint3 {float x,y,z;};
@@ -309,7 +308,7 @@ float __cdecl FUN_007b7eb0(S_009a8460_Actor* actor, int type, bool flag)
 }
 }   // namespace f3m_007b7eb0
 
-// @f3 0x007b60d0 (community match, verified in this file)
+// @f3 0x007b60d0
 namespace f3m_007b60d0 {
 namespace q7b60d0 {
 struct Ref;
@@ -391,7 +390,7 @@ Ref* r=ref; if(r && r->owner) r->owner->Remove(r);
 }
 }   // namespace f3m_007b60d0
 
-// @f3 0x007b76e0 (community match, verified in this file)
+// @f3 0x007b76e0
 namespace f3m_007b76e0 {
 namespace f3m_007b76e0
 {

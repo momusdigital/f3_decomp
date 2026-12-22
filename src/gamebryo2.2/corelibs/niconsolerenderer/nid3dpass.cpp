@@ -897,7 +897,7 @@ extern int DAT_0126f6c0;
 extern int DAT_0126f6c4;
 extern int DAT_0126f6c8;
 
-// @f3 0x00888420 (community match, verified in this file)
+// @f3 0x00888420
 // pdb: NiD3DPass::SetD3DRenderer | NiD3DPass.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkD3DRenderer
 void FUN_00e7e8d0(int pObject)
@@ -2579,7 +2579,7 @@ extern float DAT_0126f708;
 extern float DAT_0126f70c;
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 // For modes 1–6, combines indexed floats from m and the block at DAT_0126f6c4, writes to DAT_0126f6d0–DAT_0126f70c, and returns false otherwise.
-// @f3 0x0088f150 (community match, verified in this file)
+// @f3 0x0088f150
 struct MatrixOwner88 {
     unsigned int unk000;
     unsigned int unk004;

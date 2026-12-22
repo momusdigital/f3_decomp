@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/query/multithreaded/raycastquery/cpu/hkpcpukdtreebuildjob.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/multithreaded/raycastquery/cpu/hkpcpukdtreebuildjob.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/query/multithreaded/raycastquery/cpu/hkpcpukdtreebuildjob.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/multithreaded/raycastquery/cpu/hkpcpukdtreebuildjob.cpp)
 
 #include <xmmintrin.h>
 #include <windows.h>
@@ -281,7 +280,7 @@ static __forceinline void S00d947e0_memClear16(int* p, int n)
 }
 
 // Writes profiler records, clears a buffer, calls FUN_00d8d030, queues an S00d947e0_Cmd via a2->FUN_00d04b50, calls FUN_00df0680, then calls a2->ProcessCallback.
-// @f3 0x00a23820 (community match, verified in this file)
+// @f3 0x00a23820
 // 0x00a23820 - hkCpuSolveConstraintsJob (Havok thread pool): monitor-stream timer begin, solver
 // temporaries cleared, constraints solved, integrate-motion job queued, solver results exported, job finished.
 #include <new>
@@ -507,7 +506,7 @@ void __cdecl FUN_00d947e0( S00d947e0_Obj** a1, S00d947e0_Queue* apQueue, S00d947
                                                      *(P2PJobEntry*)apData );
 }
 
-// @f3 0x00a239c0 (community match, verified in this file)
+// @f3 0x00a239c0
 namespace f3m_00a239c0 {
 // 0x00a239c0: hkCpuBuildJacobiansFromTask of Havok 5.5.0 (hkpDynamics, hkpCpuBuildJacobiansJob.cpp), a file-local
 // (static) function: for every atom info of a build-jacobians task it points the constraint query at the constraint's

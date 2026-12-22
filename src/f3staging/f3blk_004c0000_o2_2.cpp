@@ -2,13 +2,12 @@
 #include <string.h>
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_004c0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_004c0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x004d8410 (community match, verified in this file)
+// @f3 0x004d8410
 namespace f3m_004d8410 {
 
 
@@ -52,7 +51,7 @@ void Cell8410::FUN_004d8410() {
 }
 }   // namespace f3m_004d8410
 
-// @f3 0x004d5fd0 (community match, verified in this file)
+// @f3 0x004d5fd0
 namespace f3m_004d5fd0 {
 
 
@@ -663,7 +662,7 @@ void Cell5fd0::FUN_004d5fd0(bool flag)
 }
 }   // namespace f3m_004d5fd0
 
-// @f3 0x004c2270 (community match, verified in this file)
+// @f3 0x004c2270
 #include <windows.h>
 extern float g_time4C22;
 namespace f3m_004c2270 {
@@ -731,7 +730,7 @@ bool Transition4C22::ImageSpaceModifierInstanceForm_StartTransition(Target4C22* 
 }
 }   // namespace f3m_004c2270
 
-// @f3 0x004d3450 (community match, verified in this file)
+// @f3 0x004d3450
 namespace f3m_004d3450 {
 struct Pair651 {
     int first;
@@ -767,7 +766,7 @@ int Owner651::TESObjectCELL_GetDataY()
 }
 }   // namespace f3m_004d3450
 
-// @f3 0x004cdf90 (community match, verified in this file)
+// @f3 0x004cdf90
 namespace f3m_004cdf90 {
 // FUN_004cdf90 -- TESObjectLAND::TESObjectLAND (thiscall constructor)
 // Two EH unwind states: base subobject at +0 (this) and a ref-counted
@@ -825,7 +824,7 @@ TESObjectLAND::TESObjectLAND()
 }
 }   // namespace f3m_004cdf90
 
-// @f3 0x004c1f50 (community match, verified in this file)
+// @f3 0x004c1f50
 #include <windows.h>
 namespace f3m_004c1f50 {
 class FUN_00825830 {
@@ -854,7 +853,7 @@ FUN_004c1f50::~FUN_004c1f50() {
 }
 }   // namespace f3m_004c1f50
 
-// @f3 0x004da190 (community match, verified in this file)
+// @f3 0x004da190
 extern const int DAT_00f4a768_x;
 extern const char DAT_00f46078_x[];
 extern const char DAT_00f47a3c_x[];
@@ -966,7 +965,7 @@ bool Cell_004da190::FUN_004da190(Item_004da190* item)
 }
 }   // namespace f3m_004da190
 
-// @f3 0x004d8460 (community match, verified in this file)
+// @f3 0x004d8460
 namespace f3m_004d8460 {
 namespace f3m_004d8460 {
 
@@ -1110,7 +1109,7 @@ void Cell::FUN_004d8460()
 }
 }   // namespace f3m_004d8460
 
-// @f3 0x004cf050 (community match, verified in this file)
+// @f3 0x004cf050
 namespace f3m_004cf050 {
 
 
@@ -1634,7 +1633,7 @@ bool LandForm::FUN_004cf050()
 }  // namespace f3m_004cf050
 }   // namespace f3m_004cf050
 
-// @f3 0x004d3a10 (community match, verified in this file)
+// @f3 0x004d3a10
 namespace f3m_004d3a10 {
 namespace n4d3a10 {
 struct CellCoords { int x; int y; };
@@ -1666,7 +1665,7 @@ bool CellA10::FUN_004d3a10(const CellPos* pos)
 }
 }   // namespace f3m_004d3a10
 
-// @f3 0x004d3cc0 (community match, verified in this file)
+// @f3 0x004d3cc0
 namespace f3m_004d3cc0 {
 namespace n4d3cc0 {
 struct NiPoint3 { float x, y, z; };
@@ -1724,7 +1723,7 @@ void Cell::TESObjectCELL_AdjustCoordForNorthRotation(const NiPoint3& kIn, NiPoin
 }
 }   // namespace f3m_004d3cc0
 
-// @f3 0x004db3e0 (community match, verified in this file)
+// @f3 0x004db3e0
 namespace f3m_004db3e0 {
 namespace CellMapPicture {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);

@@ -1,12 +1,11 @@
 #include <windows.h>
 #include <string.h>
-// src/f3staging/f3blk_00bc0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00bc0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00bdb8f0 (community match, verified in this file)
+// @f3 0x00bdb8f0
 extern int DAT_00e2c4d0,DAT_00e2c4d4,DAT_00e2c4d8;
 namespace f3m_00bdb8f0 {
 namespace Audio1859 {
@@ -152,7 +151,7 @@ default: return 0x10c;
 }
 }   // namespace f3m_00bdb8f0
 
-// @f3 0x00bd0770 (community match, verified in this file)
+// @f3 0x00bd0770
 namespace f3m_00bd0770 {
 namespace f3m_00bd0770 {
 struct Storage { char bytes[0x104]; void Init(){bytes[0]=0;} };
@@ -194,7 +193,7 @@ Layout::Layout() {
 }
 }   // namespace f3m_00bd0770
 
-// @f3 0x00bd88b0 (community match, verified in this file)
+// @f3 0x00bd88b0
 namespace f3m_00bd88b0 {
 struct VolumeView_bd88b0 {
     virtual void slot00();
@@ -233,7 +232,7 @@ void VolumeView_bd88b0::FUN_00bd88b0(unsigned short value)
 }
 }   // namespace f3m_00bd88b0
 
-// @f3 0x00bdc1a0 (community match, verified in this file)
+// @f3 0x00bdc1a0
 #include <string.h>
 namespace f3m_00bdc1a0 {
 struct FUN_00bdc1a0 {
@@ -253,7 +252,7 @@ FUN_00bdc1a0::FUN_00bdc1a0() : unk2d4(0), unk2d8(0)
 }
 }   // namespace f3m_00bdc1a0
 
-// @f3 0x00bd7a00 (community match, verified in this file)
+// @f3 0x00bd7a00
 namespace f3m_00bd7a00 {
 namespace f3m_00bd7a00 {
 struct FUN_00bd7a00_Obj
