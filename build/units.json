@@ -78370,7 +78370,7 @@
     },
     {
      "address": "0x0054a500",
-     "symbol": "?CreatureSounds_FreeAllCreatureSoundLists@Owner54a500@f3m_0054a500@@QAEXI@Z",
+     "symbol": "?CreatureSounds_FreeCreatureSoundList@Owner54a500@f3m_0054a500@@QAEXI@Z",
      "size": 137
     },
     {
@@ -80784,7 +80784,7 @@
     "?DAT_00de216c@Match491@f3m_00549100@@3UTable@12@A": "0x00de216c",
     "?DAT_01090a78@Match491@f3m_00549100@@3UHeap@12@A": "0x01090a78",
     "?MemoryManager_Deallocate@Heap@Match491@f3m_00549100@@QAEXPAX@Z": "0x0086ba60",
-    "?CreatureSounds_FreeAllCreatureSoundLists@Owner54a7@f3m_0054a790@@QAEXI@Z": "0x0054a500",
+    "?CreatureSounds_FreeCreatureSoundList@Owner54a7@f3m_0054a790@@QAEXI@Z": "0x0054a500",
     "?TESForm_LoadGame_2@Owner_551460@f3m_00551460@@QAEXII@Z": "0x00455410",
     "?TESReactionForm_LoadGame@Component_551460@f3m_00551460@@QAEXII@Z": "0x0045a1e0",
     "?FUN_00454340@Owner_551460@f3m_00551460@@QAEXPAXI@Z": "0x00454340",
@@ -81444,7 +81444,7 @@
     "??1FUN_0059acd0@Task1658@f3m_00546660@@QAE@XZ": "0x005ae1d0",
     "??0FUN_0059acd0@Task1658@f3m_00546660@@QAE@XZ": "0x0059acd0",
     "?TESCondition_Copy@FUN_0059acd0@Task1658@f3m_00546660@@QAEXPAU123@PAX@Z": "0x005ae2d0",
-    "?CreatureSounds_FreeAllCreatureSoundLists@CloneBuckets@f3m_0054a7c0@@QAEXI@Z": "0x0054a500",
+    "?CreatureSounds_FreeCreatureSoundList@CloneBuckets@f3m_0054a7c0@@QAEXI@Z": "0x0054a500",
     "?MemoryManager_Allocate@CloneHeap@f3m_0054a7c0@@QAEPAXI@Z": "0x0086b930",
     "?CreatureSounds_AddCreatureSound@CloneBuckets@f3m_0054a7c0@@QAEXPAUCloneItem@2@I@Z": "0x0054a590",
     "?BSSimpleList_IsEmpty@Node54a500@f3m_0054a500@@QAEHXZ": "0x00645c20",

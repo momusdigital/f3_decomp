@@ -4462,7 +4462,7 @@ struct FUN_00e7f210_cls
 
 // Allocates a node holding n items, appends each item pointer to m_pItems (growing as needed), then pushes the node onto m_pHead.
 // @fnv 0x00e7f210
-// pdb: NiTPool<NiD3DRenderStateGroup::NiD3DRSEntry,NiTNewInterface<NiD3DRenderStateGroup::NiD3DRSEntry> >::GetFreeObject | NiD3DRenderStateGroup.obj | fnv360_0822_retail, call_seq, medium
+// Proposed name (inferred, medium confidence): NiTPool<NiD3DRenderStateGroup::NiD3DRSEntry,NiTNewInterface<NiD3DRenderStateGroup::NiD3DRSEntry> >::CreateNewObjects
 void FUN_00e7f210_cls::AppendItems(unsigned int n)
 {
     void* mem = DAT_011f6238.Alloc(0xc);

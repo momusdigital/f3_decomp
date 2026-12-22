@@ -12368,11 +12368,10 @@ Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_12(unsigned flags){table=&D
 }   // namespace f3m_00549100
 
 // @f3 0x0054a790
+// Proposed name (inferred, medium confidence): CreatureSounds::~CreatureSounds
 namespace f3m_0054a790 {
-struct Owner54a7{void CreatureSounds_FreeAllCreatureSoundLists(unsigned);void FUN_0054a790();};
-// pdb: TESActorBaseData::GetFlagBit | TESDataHandler.obj | fnv360_0822_debug, call_seq, medium
-// pdb params: aiFlag
-void Owner54a7::FUN_0054a790(){unsigned i=0;unsigned remaining=12;do{CreatureSounds_FreeAllCreatureSoundLists(i);++i;}while(--remaining);}
+struct Owner54a7{void CreatureSounds_FreeCreatureSoundList(unsigned);void FUN_0054a790();};
+void Owner54a7::FUN_0054a790(){unsigned i=0;unsigned remaining=12;do{CreatureSounds_FreeCreatureSoundList(i);++i;}while(--remaining);}
 }   // namespace f3m_0054a790
 
 // @f3 0x00551460
@@ -22681,13 +22680,13 @@ struct CloneLink {CloneItem* item;CloneLink* next;};
 struct CloneBuckets {
  CloneLink* lists[12];
  CloneLink* At(unsigned index) {CloneLink* result=0; if(index<12)result=lists[index]; return result;}
- void CreatureSounds_FreeAllCreatureSoundLists(unsigned);void CreatureSounds_AddCreatureSound(CloneItem*,unsigned);void CreatureSounds_Copy(CloneBuckets*);
+ void CreatureSounds_FreeCreatureSoundList(unsigned);void CreatureSounds_AddCreatureSound(CloneItem*,unsigned);void CreatureSounds_Copy(CloneBuckets*);
 };
 inline CloneLink* CheckedBucket(CloneLink** cursor,unsigned index){CloneLink* node=0; if(index<=11)node=*cursor; return node;}
 // pdb: CreatureSounds::Copy | CreatureSounds.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCopy
 void CloneBuckets::CreatureSounds_Copy(CloneBuckets* source) {
- for(unsigned i=0,remaining=12;remaining;++i,--remaining)CreatureSounds_FreeAllCreatureSoundLists(i);
+ for(unsigned i=0,remaining=12;remaining;++i,--remaining)CreatureSounds_FreeCreatureSoundList(i);
  if(source) {
  unsigned i=0;
  CloneLink** cursor=source->lists;
@@ -22711,13 +22710,13 @@ void CloneBuckets::CreatureSounds_Copy(CloneBuckets* source) {
 }   // namespace f3m_0054a7c0
 
 // @f3 0x0054a500
+// name: inferred, medium confidence: CreatureSounds::FreeCreatureSoundList
 namespace f3m_0054a500 {
 struct Node54a500 { void* item; Node54a500* next; int BSSimpleList_IsEmpty(); void FUN_006c8220(); };
 struct Heap54a500 { void MemoryManager_Deallocate(void*); };
-struct Owner54a500 { Node54a500* lists[12]; void CreatureSounds_FreeAllCreatureSoundLists(unsigned); };
+struct Owner54a500 { Node54a500* lists[12]; void CreatureSounds_FreeCreatureSoundList(unsigned); };
 int Node54a500::BSSimpleList_IsEmpty() { if(next || item) return 0; return 1; }
-// pdb: CreatureSounds::FreeAllCreatureSoundLists | CreatureSounds.obj | fnv360_0822_retail, call_seq, medium
-void Owner54a500::CreatureSounds_FreeAllCreatureSoundLists(unsigned index) {
+void Owner54a500::CreatureSounds_FreeCreatureSoundList(unsigned index) {
  if(index<=11) { Node54a500* node=lists[index]; while(node) { if((unsigned char)node->BSSimpleList_IsEmpty()) break; ((Heap54a500*)&DAT_01090a78)->MemoryManager_Deallocate(node->item); Node54a500* next=node->next; if(next) { node->next=next->next; node->item=next->item; next->next=0; next->FUN_006c8220(); ((Heap54a500*)&DAT_01090a78)->MemoryManager_Deallocate(next); } else node->item=0; } }
  Node54a500* node=lists[index]; if(node) { node->FUN_006c8220(); ((Heap54a500*)&DAT_01090a78)->MemoryManager_Deallocate(node); } lists[index]=0;
 }

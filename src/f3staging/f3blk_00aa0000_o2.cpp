@@ -14522,7 +14522,6 @@ struct Obj {
     bool BSTaskManager_Pause();
     void FUN_00aa2820();
 };
-// pdb: GetCurrentThreadId | getcurrentthreadid.obj | fnv360_0721_retail, call_seq, medium
 void Obj::FUN_00aa2820()
 {
     if (BSTaskManager_Pause() && callback)
