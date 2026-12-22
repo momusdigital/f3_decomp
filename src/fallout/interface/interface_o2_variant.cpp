@@ -105,6 +105,7 @@ extern char* DAT_011f91c8;
 extern unsigned char DAT_011f91d8;
 void __fastcall FUN_00b5fd60(char*);
 // @fnv 0x00b60040
+// Proposed name (inferred, low confidence): BSShaderManager::ProcessAllQueuedLights
 void FUN_00b60040()
 {
     char** p = &DAT_011f91c8;

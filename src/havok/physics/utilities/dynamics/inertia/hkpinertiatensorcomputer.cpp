@@ -305,6 +305,7 @@ static inline float S00cec3d0_Cube(float x)
     return x * x * x;
 }
 
+// Proposed name (inferred, low confidence): InternalInertiaTensorComputer::compProjectionIntegrals
 void S00cec3d0_Base::FUN_00cec000(const float* v)
 {
     P1 = v[A] * v[B];
@@ -841,6 +842,7 @@ static __forceinline void S_SetZero(S_00ced310_M* m)
 
 // Stores the maximum of the three diagonal components of m into all three diagonal slots, zeroing the rest.
 // @f3 0x00972c90
+// Proposed name (inferred, low confidence): hkpInertiaTensorComputer::setMaxDiagonalInertia
 struct __declspec(align(16)) Zero553 {
     float x,y,z,w;
     __forceinline void Clear(){x=y=z=w=0.0f;}

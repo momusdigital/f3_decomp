@@ -1,5 +1,6 @@
 #include <windows.h>
 // src/f3staging/f3blk_00d80000_o2.cpp: functions whose original source file is not known yet
+// Compiler-made start-up code in this file: 839 clean-ups of static objects, 40 registrations of such clean-ups, 11 functions that set static variables, 2 builders of static objects, 1 copy of a math constant.
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
@@ -1696,6 +1697,7 @@ void __cdecl FUN_00d85940() {
 }
 
 // @f3 0x00d859a0
+// Start-up code: registers the setting "iMaxFX:Audio".
 #include <stdlib.h>
 namespace f3m_00d859a0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };
@@ -1710,6 +1712,7 @@ void __cdecl FUN_00d859a0() {
 }
 
 // @f3 0x00d859c0
+// Start-up code: registers the setting "iVoiceDecodeBufferSize:Audio".
 #include <stdlib.h>
 namespace f3m_00d859c0 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };
@@ -1724,6 +1727,7 @@ void __cdecl FUN_00d859c0() {
 }
 
 // @f3 0x00d85c70
+// Start-up code: registers the setting "uXenonPresenceUpdateInterval:Online".
 #include <stdlib.h>
 namespace f3m_00d85c70 {
 struct Setting { void FUN_0043b7f0(const char* name, unsigned int value); };
@@ -2849,6 +2853,7 @@ void FUN_00d80a10()
 }
 
 // @f3 0x00d80750
+// Start-up code: builds Havok's type description (hkClass) of hkpWorld.
 extern char DAT_00e34e00[];
 extern char DAT_0116c3c0[];
 extern char DAT_00e84130[];
@@ -3124,6 +3129,7 @@ void __cdecl FUN_00d98720()
 }
 
 // @f3 0x00d8c2b0
+// Exit code: destroys the setting "fMeleeMovementRestrictionsUpdateTime".
 struct ShutdownObjectA8 {
     void FUN_00403170();
 };
@@ -3153,6 +3159,7 @@ void FUN_00d8a440()
 }
 
 // @f3 0x00d92240
+// Exit code: destroys the setting "sEyessmall".
 struct ShutdownObjectA9 {
     void FUN_00403170();
 };
@@ -3162,6 +3169,7 @@ void __cdecl FUN_00d92240() {
 }
 
 // @f3 0x00d8c3d0
+// Exit code: destroys the setting "iCombatTargetLostRemoveSearchCount".
 namespace ExitCleanupD8 {
 struct ExitObject { void FUN_00403170(); };
 extern ExitObject DAT_00f5f678;
@@ -3206,6 +3214,7 @@ extern GlobalCleanupD9A4 DAT_011796b0;
 void FUN_00d9a440() { DAT_011796b0.FUN_006c8220(); }
 
 // @f3 0x00d8c470
+// Exit code: destroys the setting "fCombatTeammateFollowRadiusMult".
 namespace CleanupD8C470 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5f6f0;
@@ -3213,6 +3222,7 @@ void FUN_00d8c470() { DAT_00f5f6f0.FUN_00403170(); }
 }
 
 // @f3 0x00d95150
+// Exit code: destroys the setting "sSkillLevelExpert".
 namespace close_d95150 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f66be0;
@@ -3223,11 +3233,13 @@ void FUN_00d95150()
 }
 
 // @f3 0x00d8b1a0
+// Exit code: destroys the setting "fLockPickQualityBase".
 struct StaticObjectD8b1a0 { void FUN_00403170(); };
 extern StaticObjectD8b1a0 DAT_00f5e7b4;
 void __cdecl FUN_00d8b1a0() { DAT_00f5e7b4.FUN_00403170(); }
 
 // @f3 0x00d8c8a0
+// Exit code: destroys the setting "fCombatThreatNegativeExtrudeTime".
 namespace CleanupD8C8A0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5fa14;
@@ -3235,6 +3247,7 @@ void FUN_00d8c8a0() { DAT_00f5fa14.FUN_00403170(); }
 }
 
 // @f3 0x00d8fed0
+// Exit code: destroys the setting "iMaxCharacterLevel".
 namespace f3m_00d8fed0 {
 void __fastcall FUN_00403170(void *p);
 void __fastcall FUN_00d8fed0() {
@@ -3253,11 +3266,13 @@ extern StaticObjectD96b80 DAT_01079d1c;
 void __cdecl FUN_00d96b80() { DAT_01079d1c.FUN_004310a0(); }
 
 // @f3 0x00d8f0f0
+// Exit code: destroys the setting "iPersuasionBribeScale".
 struct GlobalCleanupD8F0 { void FUN_00403170(); };
 extern GlobalCleanupD8F0 DAT_00f61898;
 void FUN_00d8f0f0() { DAT_00f61898.FUN_00403170(); }
 
 // @f3 0x00d8b7b0
+// Exit code: destroys the setting "fSpellCastingDetectionMod".
 struct StaticObjectD8b7b0 { void FUN_00403170(); };
 extern StaticObjectD8b7b0 DAT_00f5ec40;
 void __cdecl FUN_00d8b7b0() { DAT_00f5ec40.FUN_00403170(); }
@@ -3274,6 +3289,7 @@ extern StaticCleanupA31 DAT_0107c094;
 void __cdecl FUN_00d97d10() { DAT_0107c094.FUN_004310a0(); }
 
 // @f3 0x00d94270
+// Exit code: destroys the setting "sNoFastTravelScriptBlock".
 namespace CleanupD942 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f654e0;
@@ -3281,11 +3297,13 @@ void FUN_00d94270() { DAT_00f654e0.FUN_00403170(); }
 }
 
 // @f3 0x00d8b640
+// Exit code: destroys the setting "fOverShoulderOffsetPointZoomingY".
 struct StaticCleanupA32 { void FUN_00403170(); };
 extern StaticCleanupA32 DAT_00f5eb2c;
 void __cdecl FUN_00d8b640() { DAT_00f5eb2c.FUN_00403170(); }
 
 // @f3 0x00d8eba0
+// Exit code: destroys the setting "iCrimeGoldStealHorse".
 struct StaticCleanupA33 { void FUN_00403170(); };
 extern StaticCleanupA33 DAT_00f6149c;
 void __cdecl FUN_00d8eba0() { DAT_00f6149c.FUN_00403170(); }
@@ -3302,6 +3320,7 @@ void FUN_00d96220()
 }
 
 // @f3 0x00d8b420
+// Exit code: destroys the setting "fVanityModeWheelMin".
 struct CleanupB_00d8b420 {
     void FUN_00403170();
 };
@@ -3319,6 +3338,7 @@ void FUN_00d98a30() { DAT_010f2c9c.FUN_004310a0(); }
 }
 
 // @f3 0x00d8a830
+// Exit code: destroys the setting "fSecundaAngleFadeStart".
 namespace Cleanup_00d8a830 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5df84;
@@ -3326,6 +3346,7 @@ void FUN_00d8a830() { DAT_00f5df84.FUN_00403170(); }
 }
 
 // @f3 0x00d92340
+// Exit code: destroys the setting "sMouthprotruding".
 struct CleanupB_00d92340 {
     void FUN_00403170();
 };
@@ -3342,6 +3363,7 @@ extern StaticCleanupA34 DAT_0106e190;
 void __cdecl FUN_00d87a70() { DAT_0106e190.FUN_004310a0(); }
 
 // @f3 0x00d8fda0
+// Exit code: destroys the setting "fCameraShakeMultMin".
 namespace close_d8fda0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6221c;
@@ -3352,6 +3374,7 @@ void FUN_00d8fda0()
 }
 
 // @f3 0x00d8f170
+// Exit code: destroys the setting "fRepairMin".
 namespace CleanupD8F1 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f618f8;
@@ -3359,6 +3382,7 @@ void FUN_00d8f170() { DAT_00f618f8.FUN_00403170(); }
 }
 
 // @f3 0x00d92050
+// Exit code: destroys the setting "sForehead".
 struct CleanupObjectD92050 { void FUN_00403170(); };
 extern CleanupObjectD92050 DAT_00f63b48;
 void __cdecl FUN_00d92050(){DAT_00f63b48.FUN_00403170();}
@@ -3372,6 +3396,7 @@ void FUN_00d97f90() { DAT_0108d098.FUN_007d0a60(); }
 }
 
 // @f3 0x00d8af10
+// Exit code: destroys the setting "fAISocialTimerForConversationsMax".
 struct StaticCleanupA35 { void FUN_00403170(); };
 extern StaticCleanupA35 DAT_00f5e5c8;
 void __cdecl FUN_00d8af10() { DAT_00f5e5c8.FUN_00403170(); }
@@ -3387,6 +3412,7 @@ void FUN_00d957a0()
 }
 
 // @f3 0x00d8d3d0
+// Exit code: destroys the setting "fCombatStaffTimer".
 struct CleanupObjectD8d3d0 { void FUN_00403170(); };
 extern CleanupObjectD8d3d0 DAT_00f60278;
 void __cdecl FUN_00d8d3d0(){DAT_00f60278.FUN_00403170();}
@@ -3399,6 +3425,7 @@ void FUN_00d97120() { DAT_0107a208.FUN_004310a0(); }
 }
 
 // @f3 0x00d87520
+// Exit code: destroys the setting "sKarmicTitleEvil09".
 namespace close_d87520 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4a538;
@@ -3409,11 +3436,13 @@ void FUN_00d87520()
 }
 
 // @f3 0x00d8bb60
+// Exit code: destroys the setting "fFollowSlowdownZoneWidth".
 struct CleanupD8BB { void FUN_00403170(); };
 extern CleanupD8BB DAT_00f5ef04;
 void FUN_00d8bb60() { DAT_00f5ef04.FUN_00403170(); }
 
 // @f3 0x00d920b0
+// Exit code: destroys the setting "sBeard".
 namespace Cleanup_00d920b0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f63b90;
@@ -3436,11 +3465,13 @@ extern CleanupObjectD96200 DAT_010774a8;
 void __cdecl FUN_00d96200(){DAT_010774a8.FUN_006c8220();}
 
 // @f3 0x00d93920
+// Exit code: destroys the setting "sWeaponBreak".
 struct CleanupD939 { void FUN_00403170(); };
 extern CleanupD939 DAT_00f64de4;
 void FUN_00d93920() { DAT_00f64de4.FUN_00403170(); }
 
 // @f3 0x00d93d90
+// Exit code: destroys the setting "sAutoLoading".
 struct CleanupB_00d93d90 {
     void FUN_00403170();
 };
@@ -3451,11 +3482,13 @@ void FUN_00d93d90()
 }
 
 // @f3 0x00d93f40
+// Exit code: destroys the setting "sEssentialCharacterDown".
 struct StaticCleanupA37 { void FUN_00403170(); };
 extern StaticCleanupA37 DAT_00f6527c;
 void __cdecl FUN_00d93f40() { DAT_00f6527c.FUN_00403170(); }
 
 // @f3 0x00d8c350
+// Exit code: destroys the setting "fCoveredAdvanceMinAdvanceDistanceMin".
 namespace CleanupD8C3 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f618;
@@ -3463,11 +3496,13 @@ void FUN_00d8c350() { DAT_00f5f618.FUN_00403170(); }
 }
 
 // @f3 0x00d8a150
+// Exit code: destroys the setting "fRaceGeneticVariation".
 struct CleanupObjectD8a150 { void FUN_00403170(); };
 extern CleanupObjectD8a150 DAT_00f5cd18;
 void __cdecl FUN_00d8a150(){DAT_00f5cd18.FUN_00403170();}
 
 // @f3 0x00d8b550
+// Exit code: destroys the setting "fChase3rdPersonVanityXYMult".
 namespace Cleanup_00d8b550 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5ea78;
@@ -3486,6 +3521,7 @@ void FUN_00d87a30()
 }
 
 // @f3 0x00d92a70
+// Exit code: destroys the setting "sRSMShapeOption10".
 struct CleanupD92A { void FUN_00403170(); };
 extern CleanupD92A DAT_00f642e0;
 void FUN_00d92a70() { DAT_00f642e0.FUN_00403170(); }
@@ -3496,6 +3532,7 @@ extern StaticCleanupA38 DAT_0117970c;
 void __cdecl FUN_00d9a4d0() { DAT_0117970c.FUN_004310a0(); }
 
 // @f3 0x00d8b2d0
+// Exit code: destroys the setting "fAIMaxHeadTrackDistanceFromPC".
 struct CleanupB_00d8b2d0 {
     void FUN_00403170();
 };
@@ -3506,6 +3543,7 @@ void FUN_00d8b2d0()
 }
 
 // @f3 0x00d93000
+// Exit code: destroys the setting "sNoWaitTakingHealthDamage".
 namespace CleanupD930 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6470c;
@@ -3513,6 +3551,7 @@ void FUN_00d93000() { DAT_00f6470c.FUN_00403170(); }
 }
 
 // @f3 0x00d8f840
+// Exit code: destroys the setting "iClassMonk".
 struct CleanupObjectD8f840 { void FUN_00403170(); };
 extern CleanupObjectD8f840 DAT_00f61e14;
 void __cdecl FUN_00d8f840(){DAT_00f61e14.FUN_00403170();}
@@ -3534,6 +3573,7 @@ void FUN_00d95a60()
 }
 
 // @f3 0x00d8ce20
+// Exit code: destroys the setting "fVATSCamTransRBRampDown".
 namespace Cleanup_00d8ce20 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5fe34;
@@ -3541,6 +3581,7 @@ void FUN_00d8ce20() { DAT_00f5fe34.FUN_00403170(); }
 }
 
 // @f3 0x00d947b0
+// Exit code: destroys the setting "fEyePitchMinOffsetEmotionAngry".
 struct CleanupObjectD947b0 { void FUN_00403170(); };
 extern CleanupObjectD947b0 DAT_00f658dc;
 void __cdecl FUN_00d947b0(){DAT_00f658dc.FUN_00403170();}
@@ -3563,6 +3604,7 @@ void FUN_00d96fe0()
 }
 
 // @f3 0x00d8b970
+// Exit code: destroys the setting "fSandboxBreakfastMin".
 namespace CleanupD8B9 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5ed90;
@@ -3570,16 +3612,19 @@ void FUN_00d8b970() { DAT_00f5ed90.FUN_00403170(); }
 }
 
 // @f3 0x00d92470
+// Exit code: destroys the setting "sSkinshade".
 struct CleanupObjectD92470 { void FUN_00403170(); };
 extern CleanupObjectD92470 DAT_00f63e60;
 void __cdecl FUN_00d92470(){DAT_00f63e60.FUN_00403170();}
 
 // @f3 0x00d8bcd0
+// Exit code: destroys the setting "fAVDHealRateEndurance9Bonus".
 struct CleanupD8BC { void FUN_00403170(); };
 extern CleanupD8BC DAT_00f5f058;
 void FUN_00d8bcd0() { DAT_00f5f058.FUN_00403170(); }
 
 // @f3 0x00d8cc70
+// Exit code: destroys the setting "fIronSightsDOFSwitchSeconds".
 struct CleanupB_00d8cc70 {
     void FUN_00403170();
 };
@@ -3590,6 +3635,7 @@ void FUN_00d8cc70()
 }
 
 // @f3 0x00d8f520
+// Exit code: destroys the setting "fHostileActorInteriorDistance".
 namespace Cleanup_00d8f520 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61bbc;
@@ -3597,11 +3643,13 @@ void FUN_00d8f520() { DAT_00f61bbc.FUN_00403170(); }
 }
 
 // @f3 0x00d87090
+// Exit code: destroys the setting "fAlignGoodMinKarma".
 struct CleanupD870 { void FUN_00403170(); };
 extern CleanupD870 DAT_00f4a1cc;
 void FUN_00d87090() { DAT_00f4a1cc.FUN_00403170(); }
 
 // @f3 0x00d8f5e0
+// Exit code: destroys the setting "iMapMarkerRevealDistance".
 namespace close_d8f5e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61c4c;
@@ -3612,6 +3660,7 @@ void FUN_00d8f5e0()
 }
 
 // @f3 0x00d86b40
+// Exit code: destroys the setting "sLockLevelNameVeryHard".
 struct CleanupObjectD86b40 { void FUN_00403170(); };
 extern CleanupObjectD86b40 DAT_00f47cfc;
 void __cdecl FUN_00d86b40(){DAT_00f47cfc.FUN_00403170();}
@@ -3624,6 +3673,7 @@ void FUN_00d96580() { DAT_010778a4.FUN_004310a0(); }
 }
 
 // @f3 0x00d91a40
+// Exit code: destroys the setting "sInventoryHotKey".
 struct CleanupB_00d91a40 {
     void FUN_00403170();
 };
@@ -3634,6 +3684,7 @@ void FUN_00d91a40()
 }
 
 // @f3 0x00d903b0
+// Exit code: destroys the setting "fMagicArmorPenaltyMin".
 namespace close_d903b0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f626b4;
@@ -3644,6 +3695,7 @@ void FUN_00d903b0()
 }
 
 // @f3 0x00d86bb0
+// Exit code: destroys the setting "iLockLevelMaxImpossible".
 namespace Cleanup_00d86bb0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f47d50;
@@ -3663,6 +3715,7 @@ void __cdecl FUN_00d98b90() {
 }
 
 // @f3 0x00d8f180
+// Exit code: destroys the setting "fRepairMax".
 namespace close_d8f180 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61904;
@@ -3679,11 +3732,13 @@ extern StaticCleanupA41 DAT_01079ee4;
 void __cdecl FUN_00d96bb0() { DAT_01079ee4.FUN_004310a0(); }
 
 // @f3 0x00d86b70
+// Exit code: destroys the setting "iLockLevelMaxEasy".
 struct StaticCleanupA42 { void FUN_00403170(); };
 extern StaticCleanupA42 DAT_00f47d20;
 void __cdecl FUN_00d86b70() { DAT_00f47d20.FUN_00403170(); }
 
 // @f3 0x00d945e0
+// Exit code: destroys the setting "sBrainDamagedByPlayerIcon".
 struct CleanupB_00d945e0 {
     void FUN_00403170();
 };
@@ -3694,6 +3749,7 @@ void FUN_00d945e0()
 }
 
 // @f3 0x00d8f0e0
+// Exit code: destroys the setting "fPersuasionMaxSelect".
 struct Obj_f6188c { void __thiscall FUN_00403170(); };
 extern Obj_f6188c DAT_00f6188c;
 void __cdecl FUN_00d8f0e0() {
@@ -3701,6 +3757,7 @@ void __cdecl FUN_00d8f0e0() {
 }
 
 // @f3 0x00d8bb20
+// Exit code: destroys the setting "fFollowWalkMaxSpeedupMultiplier".
 struct CleanupObjectD8bb20 { void FUN_00403170(); };
 extern CleanupObjectD8bb20 DAT_00f5eed4;
 void __cdecl FUN_00d8bb20(){DAT_00f5eed4.FUN_00403170();}
@@ -3712,6 +3769,7 @@ extern StaticCleanupA43 DAT_0106ce0c;
 void __cdecl FUN_00d86f30() { DAT_0106ce0c.FUN_004310a0(); }
 
 // @f3 0x00d88740
+// Exit code: destroys the setting "sMonthMarch".
 struct CleanupB_00d88740 {
     void FUN_00403170();
 };
@@ -3722,6 +3780,7 @@ void FUN_00d88740()
 }
 
 // @f3 0x00d90850
+// Exit code: destroys the setting "fShockSegmentVariance".
 struct CleanupObjectD90850 { void FUN_00403170(); };
 extern CleanupObjectD90850 DAT_00f62a2c;
 void __cdecl FUN_00d90850(){DAT_00f62a2c.FUN_00403170();}
@@ -3734,6 +3793,7 @@ void FUN_00d9a3e0() { DAT_01179604.FUN_004310a0(); }
 }
 
 // @f3 0x00d8e350
+// Exit code: destroys the setting "fKnockdownCurrentHealthThreshold".
 namespace close_00d8e350 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60e18;
@@ -3744,6 +3804,7 @@ void FUN_00d8e350()
 }
 
 // @f3 0x00d8bd10
+// Exit code: destroys the setting "fAVDMeleeDamageStrengthOffset".
 struct CleanupObjectD8bd10 { void FUN_00403170(); };
 extern CleanupObjectD8bd10 DAT_00f5f088;
 void __cdecl FUN_00d8bd10(){DAT_00f5f088.FUN_00403170();}
@@ -3756,6 +3817,7 @@ void FUN_00d89b40() { DAT_01070b98.FUN_004310a0(); }
 }
 
 // @f3 0x00d8f530
+// Exit code: destroys the setting "fHostileActorExteriorDistance".
 namespace Cleanup_00d8f530 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61bc8;
@@ -3763,6 +3825,7 @@ void FUN_00d8f530() { DAT_00f61bc8.FUN_00403170(); }
 }
 
 // @f3 0x00d8bd30
+// Exit code: destroys the setting "fAVDSkillLuckBonusMult".
 struct StaticCleanupA45 { void FUN_00403170(); };
 extern StaticCleanupA45 DAT_00f5f0a0;
 void __cdecl FUN_00d8bd30() { DAT_00f5f0a0.FUN_00403170(); }
@@ -3778,6 +3841,7 @@ void FUN_00d97e80()
 }
 
 // @f3 0x00d8fd20
+// Exit code: destroys the setting "fZKeyComplexHelperWeightMax".
 struct CleanupB_00d8fd20 {
     void FUN_00403170();
 };
@@ -3788,6 +3852,7 @@ void FUN_00d8fd20()
 }
 
 // @f3 0x00d8b6b0
+// Exit code: destroys the setting "iLowResponsiblityLevel".
 namespace f3_00d8b6b0 {
 struct Obj {
     void FUN_00403170();
@@ -3800,11 +3865,13 @@ void __cdecl FUN_00d8b6b0() {
 }
 
 // @f3 0x00d8dfc0
+// Exit code: destroys the setting "iMessIntactLimbDismemberChance".
 struct CleanupObjectD8dfc0 { void FUN_00403170(); };
 extern CleanupObjectD8dfc0 DAT_00f60b6c;
 void __cdecl FUN_00d8dfc0(){DAT_00f60b6c.FUN_00403170();}
 
 // @f3 0x00d88f00
+// Exit code: destroys the setting "sTerminalServerText10".
 namespace Cleanup_00d88f00 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4d990;
@@ -3812,6 +3879,7 @@ void FUN_00d88f00() { DAT_00f4d990.FUN_00403170(); }
 }
 
 // @f3 0x00d87390
+// Exit code: destroys the setting "sKarmicTitleNeutral14".
 namespace f3_00d87390 {
 struct Obj {
     void FUN_00403170();
@@ -3824,6 +3892,7 @@ void __cdecl FUN_00d87390() {
 }
 
 // @f3 0x00d8ab20
+// Exit code: destroys the setting "fSneakStealthBoyMult".
 namespace close_00d8ab20 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e2d4;
@@ -3834,6 +3903,7 @@ void FUN_00d8ab20()
 }
 
 // @f3 0x00d8e4d0
+// Exit code: destroys the setting "fVATSStealthMult".
 namespace CleanupD8E4 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60f38;
@@ -3846,6 +3916,7 @@ extern StaticCleanupA46 DAT_01072bc8;
 void __cdecl FUN_00d8a730() { DAT_01072bc8.FUN_00575420(); }
 
 // @f3 0x00d92c60
+// Exit code: destroys the setting "sRSMShapeOption53".
 struct CleanupObjectD92c60 { void FUN_00403170(); };
 extern CleanupObjectD92c60 DAT_00f64454;
 void __cdecl FUN_00d92c60(){DAT_00f64454.FUN_00403170();}
@@ -3856,6 +3927,7 @@ extern StaticCleanupA47 DAT_010775b8;
 void __cdecl FUN_00d96310() { DAT_010775b8.FUN_004310a0(); }
 
 // @f3 0x00d927f0
+// Exit code: destroys the setting "iHairColor07".
 namespace Cleanup_00d927f0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64100;
@@ -3863,6 +3935,7 @@ void FUN_00d927f0() { DAT_00f64100.FUN_00403170(); }
 }
 
 // @f3 0x00d876b0
+// Exit code: destroys the setting "fConfidenceAverage".
 namespace close_00d876b0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4a684;
@@ -3873,11 +3946,13 @@ void FUN_00d876b0()
 }
 
 // @f3 0x00d94450
+// Exit code: destroys the setting "sPCMenuHintS".
 struct CleanupObjectD94450 { void FUN_00403170(); };
 extern CleanupObjectD94450 DAT_00f65648;
 void __cdecl FUN_00d94450(){DAT_00f65648.FUN_00403170();}
 
 // @f3 0x00d909d0
+// Exit code: destroys the setting "fAbsorbGlowColorB".
 namespace CleanupD909 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62b4c;
@@ -3885,11 +3960,13 @@ void FUN_00d909d0() { DAT_00f62b4c.FUN_00403170(); }
 }
 
 // @f3 0x00d943e0
+// Exit code: destroys the setting "sRewardXPIcon".
 struct CleanupD943 { void FUN_00403170(); };
 extern CleanupD943 DAT_00f655f4;
 void FUN_00d943e0() { DAT_00f655f4.FUN_00403170(); }
 
 // @f3 0x00d88fa0
+// Exit code: destroys the setting "fFurnitureMarker02DeltaZ".
 struct CleanupB_00d88fa0 {
     void FUN_00403170();
 };
@@ -3900,6 +3977,7 @@ void FUN_00d88fa0()
 }
 
 // @f3 0x00d92790
+// Exit code: destroys the setting "iHairColor01".
 struct StaticCleanupA48 { void FUN_00403170(); };
 extern StaticCleanupA48 DAT_00f640b8;
 void __cdecl FUN_00d92790() { DAT_00f640b8.FUN_00403170(); }
@@ -3910,6 +3988,7 @@ extern CleanupObjectD95b70 DAT_01076938;
 void __cdecl FUN_00d95b70(){DAT_01076938.FUN_004310a0();}
 
 // @f3 0x00d8bfd0
+// Exit code: destroys the setting "fCombatSplashDamageMinDamage".
 namespace Cleanup_00d8bfd0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5f378;
@@ -3917,6 +3996,7 @@ void FUN_00d8bfd0() { DAT_00f5f378.FUN_00403170(); }
 }
 
 // @f3 0x00d8ce90
+// Exit code: destroys the setting "iVATSStrangerMaxHP".
 namespace f3m_00d8ce90 {
 struct ThunkTarget {
     void __thiscall FUN_00403170();
@@ -3931,11 +4011,13 @@ void __thiscall f3m_00d8ce90::ThunkClass::FUN_00d8ce90() {
 }
 
 // @f3 0x00d8b230
+// Exit code: destroys the setting "iNumberGuardsCrimeResponse".
 struct CleanupD8B2 { void FUN_00403170(); };
 extern CleanupD8B2 DAT_00f5e820;
 void FUN_00d8b230() { DAT_00f5e820.FUN_00403170(); }
 
 // @f3 0x00d90f90
+// Exit code: destroys the setting "sMerchantNoGold".
 struct CleanupB_00d90f90 {
     void FUN_00403170();
 };
@@ -3946,6 +4028,7 @@ void FUN_00d90f90()
 }
 
 // @f3 0x00d93a50
+// Exit code: destroys the setting "sCanNotTrainAnymore".
 namespace close_00d93a50 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64ec8;
@@ -3968,6 +4051,7 @@ void FUN_00d89d40() { DAT_01071570.FUN_004310a0(); }
 }
 
 // @f3 0x00d93b00
+// Exit code: destroys the setting "sLockpickSkillText".
 namespace CleanupD93B {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64f4c;
@@ -3975,6 +4059,7 @@ void FUN_00d93b00() { DAT_00f64f4c.FUN_00403170(); }
 }
 
 // @f3 0x00d8d2f0
+// Exit code: destroys the setting "fBlockScoreNoShieldMult".
 struct CleanupD8D2 { void FUN_00403170(); };
 extern CleanupD8D2 DAT_00f601d0;
 void FUN_00d8d2f0() { DAT_00f601d0.FUN_00403170(); }
@@ -3990,6 +4075,7 @@ void FUN_00d98a20()
 }
 
 // @f3 0x00d8ec00
+// Exit code: destroys the setting "fCrimeDispTresspass".
 namespace close_00d8ec00 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f614e4;
@@ -4000,6 +4086,7 @@ void FUN_00d8ec00()
 }
 
 // @f3 0x00d8ebf0
+// Exit code: destroys the setting "fCrimeDispPickpocket".
 struct CleanupD8EB { void FUN_00403170(); };
 extern CleanupD8EB DAT_00f614d8;
 void FUN_00d8ebf0() { DAT_00f614d8.FUN_00403170(); }
@@ -4012,6 +4099,7 @@ void FUN_00d95610() { DAT_010758a0.FUN_0043ba00(); }
 }
 
 // @f3 0x00d8f300
+// Exit code: destroys the setting "fEnchantmentEffectPointsMult".
 namespace Cleanup_00d8f300 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61a24;
@@ -4029,6 +4117,7 @@ void FUN_00d89e70()
 }
 
 // @f3 0x00d8fbf0
+// Exit code: destroys the setting "fWadeRadiationDamageMult".
 struct CleanupB_00d8fbf0 {
     void FUN_00403170();
 };
@@ -4039,6 +4128,7 @@ void FUN_00d8fbf0()
 }
 
 // @f3 0x00d908d0
+// Exit code: destroys the setting "fShockBranchSegmentVariance".
 namespace f3m_00d908d0 {
 struct T_00d908d0 {
     void __thiscall FUN_00403170(void);
@@ -4049,6 +4139,7 @@ void __cdecl FUN_00d908d0() {
 }   // namespace f3m_00d908d0
 
 // @f3 0x00d873f0
+// Exit code: destroys the setting "sKarmicTitleNeutral20".
 struct CleanupB_00d873f0 {
     void FUN_00403170();
 };
@@ -4064,6 +4155,7 @@ extern StaticCleanupA52 DAT_0106df58;
 void __cdecl FUN_00d877d0() { DAT_0106df58.FUN_004310a0(); }
 
 // @f3 0x00d931f0
+// Exit code: destroys the setting "sDifficulty".
 struct StaticCleanupA53 { void FUN_00403170(); };
 extern StaticCleanupA53 DAT_00f64880;
 void __cdecl FUN_00d931f0() { DAT_00f64880.FUN_00403170(); }
@@ -4079,6 +4171,7 @@ void FUN_00d88630()
 }
 
 // @f3 0x00d89670
+// Exit code: destroys the setting "fFurnitureMarker39DeltaX".
 namespace Cleanup_00d89670 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4e290;
@@ -4086,6 +4179,7 @@ void FUN_00d89670() { DAT_00f4e290.FUN_00403170(); }
 }
 
 // @f3 0x00d91860
+// Exit code: destroys the setting "iHUDCompassIconBlinkLongestPause".
 namespace f3m_00d91860 {
 struct Target_d91860 {
     void FUN_00403170();
@@ -4103,11 +4197,13 @@ void __cdecl FUN_00d84bb0() { FUN_00c00d1f(FUN_00d99a70); }
 }   // namespace f3m_00d84bb0
 
 // @f3 0x00d927b0
+// Exit code: destroys the setting "iHairColor03".
 struct StaticCleanupA55 { void FUN_00403170(); };
 extern StaticCleanupA55 DAT_00f640d0;
 void __cdecl FUN_00d927b0() { DAT_00f640d0.FUN_00403170(); }
 
 // @f3 0x00d91cf0
+// Exit code: destroys the setting "sMakeActiveQuest".
 struct CleanupB_00d91cf0 {
     void FUN_00403170();
 };
@@ -4124,6 +4220,7 @@ extern StaticCleanupA56 DAT_0106ff80;
 void __cdecl FUN_00d88ca0() { DAT_0106ff80.FUN_004310a0(); }
 
 // @f3 0x00d8d180
+// Exit code: destroys the setting "fWeaponConditionSpread8".
 namespace Cleanup_00d8d180 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f600bc;
@@ -4131,11 +4228,13 @@ void FUN_00d8d180() { DAT_00f600bc.FUN_00403170(); }
 }
 
 // @f3 0x00d930c0
+// Exit code: destroys the setting "sSettings".
 struct StaticCleanupA57 { void FUN_00403170(); };
 extern StaticCleanupA57 DAT_00f6479c;
 void __cdecl FUN_00d930c0() { DAT_00f6479c.FUN_00403170(); }
 
 // @f3 0x00d8aa30
+// Exit code: destroys the setting "fSneakSoundLosMult".
 namespace close_00d8aa30 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e220;
@@ -4146,6 +4245,7 @@ void FUN_00d8aa30()
 }
 
 // @f3 0x00d8f850
+// Exit code: destroys the setting "iClassSorcerer".
 struct CleanupB_00d8f850 {
     void FUN_00403170();
 };
@@ -4162,6 +4262,7 @@ extern StaticCleanupA58 DAT_01072678;
 void __cdecl FUN_00d8a290() { DAT_01072678.FUN_00565db0(); }
 
 // @f3 0x00d91820
+// Exit code: destroys the setting "iHUDCompassIconBlinkThresholdDist".
 namespace close_00d91820 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f63524;
@@ -4172,6 +4273,7 @@ void FUN_00d91820()
 }
 
 // @f3 0x00d8e7a0
+// Exit code: destroys the setting "fJumpDoubleMult".
 struct CleanupB_00d8e7a0 {
     void FUN_00403170();
 };
@@ -4182,6 +4284,7 @@ void FUN_00d8e7a0()
 }
 
 // @f3 0x00d89190
+// Exit code: destroys the setting "fFurnitureMarker13DeltaX".
 namespace f3_00d89190 {
 struct Obj {
     void FUN_00403170();
@@ -4204,6 +4307,7 @@ void FUN_00d98a90()
 }
 
 // @f3 0x00d8e910
+// Exit code: destroys the setting "fActorSwimBreathMult".
 namespace f3_00d8e910 {
 struct Obj {
     void FUN_00403170();
@@ -4216,6 +4320,7 @@ void __cdecl FUN_00d8e910() {
 }
 
 // @f3 0x00d8aca0
+// Exit code: destroys the setting "fDispActorRespBase".
 namespace f3_00d8aca0 {
 struct Obj {
     void FUN_00403170();
@@ -4228,6 +4333,7 @@ void __cdecl FUN_00d8aca0() {
 }
 
 // @f3 0x00d89420
+// Exit code: destroys the setting "fFurnitureMarker26DeltaZ".
 namespace f3_00d89420 {
 struct Obj {
     void FUN_00403170();
@@ -4252,6 +4358,7 @@ void FUN_00d854b0()
 }   // namespace f3m_00d854b0
 
 // @f3 0x00d934e0
+// Exit code: destroys the setting "sKeyLocked".
 namespace close_00d934e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64ab4;
@@ -4262,16 +4369,19 @@ void FUN_00d934e0()
 }
 
 // @f3 0x00d8ee00
+// Exit code: destroys the setting "fPersBullyEner".
 struct CleanupObjectD8ee00 { void FUN_00403170(); };
 extern CleanupObjectD8ee00 DAT_00f61664;
 void __cdecl FUN_00d8ee00(){DAT_00f61664.FUN_00403170();}
 
 // @f3 0x00d86960
+// Exit code: destroys the setting "sMagicCastConstant".
 struct StaticCleanupA61 { void FUN_00403170(); };
 extern StaticCleanupA61 DAT_00f46cdc;
 void __cdecl FUN_00d86960() { DAT_00f46cdc.FUN_00403170(); }
 
 // @f3 0x00d94330
+// Exit code: destroys the setting "sMiscPlayerDeadLoadOption".
 struct CleanupB_00d94330 {
     void FUN_00403170();
 };
@@ -4282,16 +4392,19 @@ void FUN_00d94330()
 }
 
 // @f3 0x00d93e80
+// Exit code: destroys the setting "sNoProfileSelected".
 struct CleanupObjectD93e80 { void FUN_00403170(); };
 extern CleanupObjectD93e80 DAT_00f651ec;
 void __cdecl FUN_00d93e80(){DAT_00f651ec.FUN_00403170();}
 
 // @f3 0x00d8f7e0
+// Exit code: destroys the setting "iClassBarbarian".
 struct StaticCleanupA62 { void FUN_00403170(); };
 extern StaticCleanupA62 DAT_00f61dcc;
 void __cdecl FUN_00d8f7e0() { DAT_00f61dcc.FUN_00403170(); }
 
 // @f3 0x00d93740
+// Exit code: destroys the setting "sAlignEvil".
 namespace Cleanup_00d93740 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64c7c;
@@ -4321,6 +4434,7 @@ extern CleanupObjectD98940 DAT_010f2ac8;
 void __cdecl FUN_00d98940(){DAT_010f2ac8.FUN_004310a0();}
 
 // @f3 0x00d8f140
+// Exit code: destroys the setting "fPersuasionMaxInput".
 namespace close_00d8f140 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f618d4;
@@ -4331,6 +4445,7 @@ void FUN_00d8f140()
 }
 
 // @f3 0x00d89140
+// Exit code: destroys the setting "fFurnitureMarker11DeltaY".
 struct CleanupB_00d89140 {
     void FUN_00403170();
 };
@@ -4349,6 +4464,7 @@ void FUN_00d97080() { DAT_0107a16c.FUN_004310a0(); }
 }
 
 // @f3 0x00d93040
+// Exit code: destroys the setting "sNoSleepInRadiation".
 struct CleanupObjectD93040 { void FUN_00403170(); };
 extern CleanupObjectD93040 DAT_00f6473c;
 void __cdecl FUN_00d93040(){DAT_00f6473c.FUN_00403170();}
@@ -4360,6 +4476,7 @@ extern StaticCleanupA64 DAT_0107a278;
 void __cdecl FUN_00d97290() { DAT_0107a278.FUN_004310a0(); }
 
 // @f3 0x00d914c0
+// Exit code: destroys the setting "sHotKeyString".
 namespace close_00d914c0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6329c;
@@ -4370,6 +4487,7 @@ void FUN_00d914c0()
 }
 
 // @f3 0x00d89590
+// Exit code: destroys the setting "fFurnitureMarker34DeltaY".
 struct CleanupB_00d89590 {
     void FUN_00403170();
 };
@@ -4380,16 +4498,19 @@ void FUN_00d89590()
 }
 
 // @f3 0x00d8a8c0
+// Exit code: destroys the setting "fWeatherFlashDuration".
 struct StaticCleanupA65 { void FUN_00403170(); };
 extern StaticCleanupA65 DAT_00f5dff0;
 void __cdecl FUN_00d8a8c0() { DAT_00f5dff0.FUN_00403170(); }
 
 // @f3 0x00d8bc20
+// Exit code: destroys the setting "fAVDNPCHealthEnduranceMult".
 struct CleanupObjectD8bc20 { void FUN_00403170(); };
 extern CleanupObjectD8bc20 DAT_00f5efd4;
 void __cdecl FUN_00d8bc20(){DAT_00f5efd4.FUN_00403170();}
 
 // @f3 0x00d943c0
+// Exit code: destroys the setting "sMagicEffectResisted".
 namespace Cleanup_00d943c0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f655dc;
@@ -4397,6 +4518,7 @@ void FUN_00d943c0() { DAT_00f655dc.FUN_00403170(); }
 }
 
 // @f3 0x00d92170
+// Exit code: destroys the setting "sCheekboneslow".
 struct CleanupB_00d92170 {
     void FUN_00403170();
 };
@@ -4407,11 +4529,13 @@ void FUN_00d92170()
 }
 
 // @f3 0x00d8d280
+// Exit code: destroys the setting "iArmorDamageBootsChance".
 struct StaticCleanupA66 { void FUN_00403170(); };
 extern StaticCleanupA66 DAT_00f6017c;
 void __cdecl FUN_00d8d280() { DAT_00f6017c.FUN_00403170(); }
 
 // @f3 0x00d93650
+// Exit code: destroys the setting "sStatsSkills".
 struct StaticCleanupA67 { void FUN_00403170(); };
 extern StaticCleanupA67 DAT_00f64bc8;
 void __cdecl FUN_00d93650() { DAT_00f64bc8.FUN_00403170(); }
@@ -4427,6 +4551,7 @@ extern StaticCleanupA68 DAT_010707a4;
 void __cdecl FUN_00d89a40() { DAT_010707a4.FUN_004310a0(); }
 
 // @f3 0x00d90d30
+// Exit code: destroys the setting "sGold".
 struct CleanupB_00d90d30 {
     void FUN_00403170();
 };
@@ -4445,6 +4570,7 @@ void FUN_00d952f0() { DAT_010746c0.FUN_004310a0(); }
 }
 
 // @f3 0x00d93d00
+// Exit code: destroys the setting "sLoadFromMainMenu".
 namespace f3_00d93d00 {
 struct Obj {
     void FUN_00403170();
@@ -4457,11 +4583,13 @@ void __cdecl FUN_00d93d00() {
 }
 
 // @f3 0x00d8dd30
+// Exit code: destroys the setting "iPerkHandToHandBlockRecoilChance".
 struct CleanupObjectD8dd30 { void FUN_00403170(); };
 extern CleanupObjectD8dd30 DAT_00f60980;
 void __cdecl FUN_00d8dd30(){DAT_00f60980.FUN_00403170();}
 
 // @f3 0x00d8d8d0
+// Exit code: destroys the setting "fVATSTargetFOVMinFOV".
 struct CleanupB_00d8d8d0 {
     void FUN_00403170();
 };
@@ -4472,6 +4600,7 @@ void FUN_00d8d8d0()
 }
 
 // @f3 0x00d8bd90
+// Exit code: destroys the setting "fAVDSkillMedicineBase".
 namespace Cleanup_00d8bd90 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5f0e8;
@@ -4490,6 +4619,7 @@ void __cdecl FUN_00d85560() {
 }   // namespace f3m_00d85560
 
 // @f3 0x00d92d30
+// Exit code: destroys the setting "sRSMToneOption11".
 namespace f3_00d92d30 {
 struct Obj {
     void FUN_00403170();
@@ -4502,6 +4632,7 @@ void __cdecl FUN_00d92d30() {
 }
 
 // @f3 0x00d94d20
+// Exit code: destroys the setting "fActionPointsPowerAttackMult".
 struct CleanupB_00d94d20 {
     void FUN_00403170();
 };
@@ -4512,6 +4643,7 @@ void FUN_00d94d20()
 }
 
 // @f3 0x00d938a0
+// Exit code: destroys the setting "fVATSTargetSelectCamPanTime".
 namespace Cleanup_00d938a0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64d84;
@@ -4519,6 +4651,7 @@ void FUN_00d938a0() { DAT_00f64d84.FUN_00403170(); }
 }
 
 // @f3 0x00d8c2e0
+// Exit code: destroys the setting "fCombatAbsoluteMaxRangeMult".
 struct CleanupB_00d8c2e0 {
     void FUN_00403170();
 };
@@ -4546,6 +4679,7 @@ void FUN_00d9a250() { DAT_01179198.FUN_004310a0(); }
 }
 
 // @f3 0x00d8a7b0
+// Exit code: destroys the setting "fWeatherCloudSpeedMax".
 struct CleanupObjectD8a7b0 { void FUN_00403170(); };
 extern CleanupObjectD8a7b0 DAT_00f5dec4;
 void __cdecl FUN_00d8a7b0(){DAT_00f5dec4.FUN_00403170();}
@@ -4561,11 +4695,13 @@ void FUN_00d95bf0()
 }
 
 // @f3 0x00d93c90
+// Exit code: destroys the setting "sSaveGameNoMasterFilesFound".
 struct StaticCleanupA71 { void FUN_00403170(); };
 extern StaticCleanupA71 DAT_00f65078;
 void __cdecl FUN_00d93c90() { DAT_00f65078.FUN_00403170(); }
 
 // @f3 0x00d92760
+// Exit code: destroys the setting "sHairColor14".
 struct CleanupObjectD92760 { void FUN_00403170(); };
 extern CleanupObjectD92760 DAT_00f64094;
 void __cdecl FUN_00d92760(){DAT_00f64094.FUN_00403170();}
@@ -4582,6 +4718,7 @@ void FUN_00d97310()
 }
 
 // @f3 0x00d92350
+// Exit code: destroys the setting "sMouthtilt".
 struct StaticCleanupA72 { void FUN_00403170(); };
 extern StaticCleanupA72 DAT_00f63d88;
 void __cdecl FUN_00d92350() { DAT_00f63d88.FUN_00403170(); }
@@ -4592,6 +4729,7 @@ extern CleanupObjectD97260 DAT_0107a144;
 void __cdecl FUN_00d97260(){DAT_0107a144.FUN_004310a0();}
 
 // @f3 0x00d93560
+// Exit code: destroys the setting "iAttractModeIdleTime".
 namespace close_00d93560 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64b14;
@@ -4602,11 +4740,13 @@ void FUN_00d93560()
 }
 
 // @f3 0x00d8bcf0
+// Exit code: destroys the setting "fAVDCritLuckBase".
 struct CleanupObjectD8bcf0 { void FUN_00403170(); };
 extern CleanupObjectD8bcf0 DAT_00f5f070;
 void __cdecl FUN_00d8bcf0(){DAT_00f5f070.FUN_00403170();}
 
 // @f3 0x00d93480
+// Exit code: destroys the setting "sHelp".
 struct CleanupB_00d93480 {
     void FUN_00403170();
 };
@@ -4617,6 +4757,7 @@ void FUN_00d93480()
 }
 
 // @f3 0x00d91d10
+// Exit code: destroys the setting "sRadioWaveformFileFormat".
 struct CleanupObjectD91d10 { void FUN_00403170(); };
 extern CleanupObjectD91d10 DAT_00f638d8;
 void __cdecl FUN_00d91d10(){DAT_00f638d8.FUN_00403170();}
@@ -4632,6 +4773,7 @@ void FUN_00d992c0()
 }
 
 // @f3 0x00d88820
+// Exit code: destroys the setting "sDayThursday".
 struct StaticCleanupA75 { void FUN_00403170(); };
 extern StaticCleanupA75 DAT_00f4ce74;
 void __cdecl FUN_00d88820() { DAT_00f4ce74.FUN_00403170(); }
@@ -4648,11 +4790,13 @@ void FUN_00d88060()
 }
 
 // @f3 0x00d94c60
+// Exit code: destroys the setting "sActionPointsThrow".
 struct CleanupObjectD94c60 { void FUN_00403170(); };
 extern CleanupObjectD94c60 DAT_00f6634c;
 void __cdecl FUN_00d94c60(){DAT_00f6634c.FUN_00403170();}
 
 // @f3 0x00d93540
+// Exit code: destroys the setting "sAmber".
 namespace close_00d93540 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64afc;
@@ -4663,11 +4807,13 @@ void FUN_00d93540()
 }
 
 // @f3 0x00d8b6a0
+// Exit code: destroys the setting "fSittingMaxLookingDown".
 struct StaticCleanupA76 { void FUN_00403170(); };
 extern StaticCleanupA76 DAT_00f5eb74;
 void __cdecl FUN_00d8b6a0() { DAT_00f5eb74.FUN_00403170(); }
 
 // @f3 0x00d8eed0
+// Exit code: destroys the setting "fPersBoastPers".
 struct CleanupB_00d8eed0 {
     void FUN_00403170();
 };
@@ -4686,11 +4832,13 @@ void __cdecl FUN_00d83bd0() { FUN_00c00d1f(FUN_00d99430); }
 }   // namespace f3m_00d83bd0
 
 // @f3 0x00d8cb90
+// Exit code: destroys the setting "fDamagePowerAttackBackBonus".
 struct CleanupObjectD8cb90 { void FUN_00403170(); };
 extern CleanupObjectD8cb90 DAT_00f5fc48;
 void __cdecl FUN_00d8cb90(){DAT_00f5fc48.FUN_00403170();}
 
 // @f3 0x00d8c670
+// Exit code: destroys the setting "fCombatSearchExteriorMinRadius".
 namespace close_00d8c670 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f870;
@@ -4701,6 +4849,7 @@ void FUN_00d8c670()
 }
 
 // @f3 0x00d888e0
+// Exit code: destroys the setting "sHolidayTalesAndTallows".
 namespace Cleanup_00d888e0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4cf04;
@@ -4708,6 +4857,7 @@ void FUN_00d888e0() { DAT_00f4cf04.FUN_00403170(); }
 }
 
 // @f3 0x00d8cc00
+// Exit code: destroys the setting "fAutoAimMaxDegreesVATS".
 struct CleanupB_00d8cc00 {
     void FUN_00403170();
 };
@@ -4718,6 +4868,7 @@ void FUN_00d8cc00()
 }
 
 // @f3 0x00d87670
+// Exit code: destroys the setting "sKarmicTitleEvil30".
 namespace Cleanup_00d87670 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4a634;
@@ -4725,6 +4876,7 @@ void FUN_00d87670() { DAT_00f4a634.FUN_00403170(); }
 }
 
 // @f3 0x00d872b0
+// Exit code: destroys the setting "sKarmicTitleGood30".
 namespace f3_00d872b0 {
 struct Obj {
     void FUN_00403170();
@@ -4761,6 +4913,7 @@ void __cdecl FUN_00d89f90() {
 }
 
 // @f3 0x00d8dc50
+// Exit code: destroys the setting "fDeathForceRangedForceMin".
 namespace f3_00d8dc50 {
 struct Obj {
     void FUN_00403170();
@@ -4773,6 +4926,7 @@ void __cdecl FUN_00d8dc50() {
 }
 
 // @f3 0x00d8bc80
+// Exit code: destroys the setting "fAVDCarryWeightsBase".
 namespace Cleanup_00d8bc80 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5f01c;
@@ -4780,6 +4934,7 @@ void FUN_00d8bc80() { DAT_00f5f01c.FUN_00403170(); }
 }
 
 // @f3 0x00d90910
+// Exit code: destroys the setting "fAbsorbBoltsRadius".
 namespace f3_00d90910 {
 struct Obj {
     void FUN_00403170();
@@ -4792,6 +4947,7 @@ void __cdecl FUN_00d90910() {
 }
 
 // @f3 0x00d908b0
+// Exit code: destroys the setting "iShockBranchSegmentsPerBolt".
 struct CleanupB_00d908b0 {
     void FUN_00403170();
 };
@@ -4802,6 +4958,7 @@ void FUN_00d908b0()
 }
 
 // @f3 0x00d8f430
+// Exit code: destroys the setting "fSubmergedLinearDampingH".
 namespace close_00d8f430 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61b08;
@@ -4812,6 +4969,7 @@ void FUN_00d8f430()
 }
 
 // @f3 0x00d8e810
+// Exit code: destroys the setting "fPerkHeavyArmorMasterSpeedMult".
 namespace f3_00d8e810 {
 struct Obj {
     void FUN_00403170();
@@ -4824,6 +4982,7 @@ void __cdecl FUN_00d8e810() {
 }
 
 // @f3 0x00d94080
+// Exit code: destroys the setting "sTouchRange".
 struct CleanupB_00d94080 {
     void FUN_00403170();
 };
@@ -4834,6 +4993,7 @@ void FUN_00d94080()
 }
 
 // @f3 0x00d8f940
+// Exit code: destroys the setting "fObjectHitOneHandReach".
 namespace Cleanup_00d8f940 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61ed4;
@@ -4841,11 +5001,13 @@ void FUN_00d8f940() { DAT_00f61ed4.FUN_00403170(); }
 }
 
 // @f3 0x00d87490
+// Exit code: destroys the setting "sKarmicTitleNeutral30".
 struct CleanupObjectD87490 { void FUN_00403170(); };
 extern CleanupObjectD87490 DAT_00f4a4cc;
 void __cdecl FUN_00d87490(){DAT_00f4a4cc.FUN_00403170();}
 
 // @f3 0x00d8cbc0
+// Exit code: destroys the setting "fAutoAimMaxDistance".
 namespace f3_00d8cbc0 {
 struct Obj {
     void FUN_00403170();
@@ -4858,6 +5020,7 @@ void __cdecl FUN_00d8cbc0() {
 }
 
 // @f3 0x00d8e700
+// Exit code: destroys the setting "fMoveMaxFlySpeed".
 namespace close_00d8e700 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61124;
@@ -4881,11 +5044,13 @@ void __cdecl FUN_00d97100() {
 }
 
 // @f3 0x00d931c0
+// Exit code: destroys the setting "sPauseText".
 struct StaticCleanupA82 { void FUN_00403170(); };
 extern StaticCleanupA82 DAT_00f6485c;
 void __cdecl FUN_00d931c0() { DAT_00f6485c.FUN_00403170(); }
 
 // @f3 0x00d8a9b0
+// Exit code: destroys the setting "fSunXExtreme".
 struct CleanupObjectD8a9b0 { void FUN_00403170(); };
 extern CleanupObjectD8a9b0 DAT_00f5e0fc;
 void __cdecl FUN_00d8a9b0(){DAT_00f5e0fc.FUN_00403170();}
@@ -4914,11 +5079,13 @@ void __cdecl FUN_00d98a40() {
 }
 
 // @f3 0x00d8add0
+// Exit code: destroys the setting "fSearchPackageTimer".
 struct StaticCleanupA83 { void FUN_00403170(); };
 extern StaticCleanupA83 DAT_00f5e4d8;
 void __cdecl FUN_00d8add0() { DAT_00f5e4d8.FUN_00403170(); }
 
 // @f3 0x00d8c3a0
+// Exit code: destroys the setting "fCombatTargetLostRemoveTime".
 namespace Cleanup_00d8c3a0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5f654;
@@ -4936,6 +5103,7 @@ void FUN_00d824a0()
 }   // namespace f3m_00d824a0
 
 // @f3 0x00d8db30
+// Exit code: destroys the setting "fEnemyHealthBarTimer".
 namespace close_00d8db30 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60800;
@@ -4946,6 +5114,7 @@ void FUN_00d8db30()
 }
 
 // @f3 0x00d906c0
+// Exit code: destroys the setting "fMagicLevelMagnitudeMult".
 namespace f3_00d906c0 {
 struct Obj {
     void FUN_00403170();
@@ -4958,11 +5127,13 @@ void __cdecl FUN_00d906c0() {
 }
 
 // @f3 0x00d87690
+// Exit code: destroys the setting "fConfidenceFoolhardy".
 struct StaticCleanupA84 { void FUN_00403170(); };
 extern StaticCleanupA84 DAT_00f4a66c;
 void __cdecl FUN_00d87690() { DAT_00f4a66c.FUN_00403170(); }
 
 // @f3 0x00d8f560
+// Exit code: destroys the setting "fDifficultyDefaultValue".
 namespace Cleanup_00d8f560 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61bec;
@@ -4997,6 +5168,7 @@ void FUN_00d97b10()
 }
 
 // @f3 0x00d93590
+// Exit code: destroys the setting "sShadowFade".
 namespace f3_00d93590 {
 struct Obj {
     void FUN_00403170();
@@ -5009,6 +5181,7 @@ void __cdecl FUN_00d93590() {
 }
 
 // @f3 0x00d8ccb0
+// Exit code: destroys the setting "fVATSDOFSwitchSeconds".
 namespace close_00d8ccb0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5fd20;
@@ -5019,11 +5192,13 @@ void FUN_00d8ccb0()
 }
 
 // @f3 0x00d8fea0
+// Exit code: destroys the setting "fImpactShaderMaxMagnitude".
 struct StaticCleanupA86 { void FUN_00403170(); };
 extern StaticCleanupA86 DAT_00f622dc;
 void __cdecl FUN_00d8fea0() { DAT_00f622dc.FUN_00403170(); }
 
 // @f3 0x00d903f0
+// Exit code: destroys the setting "fWortcraftStrChanceDenom".
 namespace f3m_00d903f0 {
 struct Unknown { void FUN_00403170(); };
 extern Unknown DAT_00f626e4;
@@ -5033,6 +5208,7 @@ void __cdecl FUN_00d903f0() {
 }
 
 // @f3 0x00d94760
+// Exit code: destroys the setting "fEyePitchMaxOffsetEmotionSad".
 namespace Cleanup_00d94760 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f658a0;
@@ -5040,11 +5216,13 @@ void FUN_00d94760() { DAT_00f658a0.FUN_00403170(); }
 }
 
 // @f3 0x00d8b330
+// Exit code: destroys the setting "fAIGreetingTimer".
 struct StaticCleanupA87 { void FUN_00403170(); };
 extern StaticCleanupA87 DAT_00f5e8e0;
 void __cdecl FUN_00d8b330() { DAT_00f5e8e0.FUN_00403170(); }
 
 // @f3 0x00d88810
+// Exit code: destroys the setting "sDayWednesday".
 namespace f3_00d88810 {
 struct Obj {
     void FUN_00403170();
@@ -5067,11 +5245,13 @@ void FUN_00d90ad0()
 }
 
 // @f3 0x00d8c380
+// Exit code: destroys the setting "fCombatGroupFleeingTargetLostRemoveDistanceTime".
 struct StaticCleanupA88 { void FUN_00403170(); };
 extern StaticCleanupA88 DAT_00f5f63c;
 void __cdecl FUN_00d8c380() { DAT_00f5f63c.FUN_00403170(); }
 
 // @f3 0x00d88f50
+// Exit code: destroys the setting "fFurnitureMarker01DeltaX".
 namespace f3_00d88f50 {
 struct Obj {
     void FUN_00403170();
@@ -5084,6 +5264,7 @@ void __cdecl FUN_00d88f50() {
 }
 
 // @f3 0x00d928d0
+// Exit code: destroys the setting "sRSMCustomize".
 namespace close_00d928d0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f641a8;
@@ -5094,6 +5275,7 @@ void FUN_00d928d0()
 }
 
 // @f3 0x00d8b720
+// Exit code: destroys the setting "fCombatRoundAmount".
 namespace f3_00d8b720 {
 struct Obj {
     void FUN_00403170();
@@ -5118,6 +5300,7 @@ void __cdecl FUN_00d963b0() {
 }
 
 // @f3 0x00d92380
+// Exit code: destroys the setting "sNosebridgeshallow".
 struct CleanupB_00d92380 {
     void FUN_00403170();
 };
@@ -5128,6 +5311,7 @@ void FUN_00d92380()
 }
 
 // @f3 0x00d92090
+// Exit code: destroys the setting "sGeneralSkin".
 namespace close_00d92090 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f63b78;
@@ -5138,6 +5322,7 @@ void FUN_00d92090()
 }
 
 // @f3 0x00d93ab0
+// Exit code: destroys the setting "sImpossibleLock".
 namespace f3_00d93ab0 {
 struct Obj {
     void FUN_00403170();
@@ -5150,11 +5335,13 @@ void __cdecl FUN_00d93ab0() {
 }
 
 // @f3 0x00d90410
+// Exit code: destroys the setting "fWortalchmult".
 struct CleanupObjectD90410 { void FUN_00403170(); };
 extern CleanupObjectD90410 DAT_00f626fc;
 void __cdecl FUN_00d90410(){DAT_00f626fc.FUN_00403170();}
 
 // @f3 0x00d8e830
+// Exit code: destroys the setting "fPerkLightArmorNoviceDamageMult".
 struct StaticCleanupA91 { void FUN_00403170(); };
 extern StaticCleanupA91 DAT_00f61208;
 void __cdecl FUN_00d8e830() { DAT_00f61208.FUN_00403170(); }
@@ -5202,6 +5389,7 @@ void FUN_00d989f0()
 }
 
 // @f3 0x00d8aa20
+// Exit code: destroys the setting "fSneakSkillMult".
 struct StaticCleanupA93 { void FUN_00403170(); };
 extern StaticCleanupA93 DAT_00f5e214;
 void __cdecl FUN_00d8aa20() { DAT_00f5e214.FUN_00403170(); }
@@ -5234,6 +5422,7 @@ void FUN_00d89b20()
 }
 
 // @f3 0x00d92480
+// Exit code: destroys the setting "sSkintintorange".
 struct CleanupB_00d92480 {
     void FUN_00403170();
 };
@@ -5244,6 +5433,7 @@ void FUN_00d92480()
 }
 
 // @f3 0x00d8abe0
+// Exit code: destroys the setting "fSneakLostMin".
 namespace Cleanup_00d8abe0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5e364;
@@ -5263,6 +5453,7 @@ void __cdecl FUN_00d96480() {
 }
 
 // @f3 0x00d93420
+// Exit code: destroys the setting "sConfirmLoad".
 struct StaticCleanupA94 { void FUN_00403170(); };
 extern StaticCleanupA94 DAT_00f64a24;
 void __cdecl FUN_00d93420() { DAT_00f64a24.FUN_00403170(); }
@@ -5273,6 +5464,7 @@ extern CleanupObjectD96380 DAT_0107768c;
 void __cdecl FUN_00d96380(){DAT_0107768c.FUN_004310a0();}
 
 // @f3 0x00d93390
+// Exit code: destroys the setting "sFootstepsVolume".
 namespace f3_00d93390 {
 struct Obj {
     void FUN_00403170();
@@ -5285,6 +5477,7 @@ void __cdecl FUN_00d93390() {
 }
 
 // @f3 0x00d8a1a0
+// Exit code: destroys the setting "iStandardEmotionValue".
 namespace close_00d8a1a0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5cd70;
@@ -5295,11 +5488,13 @@ void FUN_00d8a1a0()
 }
 
 // @f3 0x00d91e80
+// Exit code: destroys the setting "sNPCModelBeast".
 struct StaticCleanupA95 { void FUN_00403170(); };
 extern StaticCleanupA95 DAT_00f639ec;
 void __cdecl FUN_00d91e80() { DAT_00f639ec.FUN_00403170(); }
 
 // @f3 0x00d8e730
+// Exit code: destroys the setting "fJumpFallHeightMult".
 struct CleanupB_00d8e730 {
     void FUN_00403170();
 };
@@ -5317,6 +5512,7 @@ void FUN_00d96a70() { DAT_0107969c.FUN_004310a0(); }
 }
 
 // @f3 0x00d88910
+// Exit code: destroys the setting "sHolidayWarriorsFestival".
 namespace f3_00d88910 {
 struct Obj {
     void FUN_00403170();
@@ -5335,6 +5531,7 @@ extern CleanupObjectD97f10 DAT_0108cbc4;
 void __cdecl FUN_00d97f10(){DAT_0108cbc4.FUN_004310a0();}
 
 // @f3 0x00d8b350
+// Exit code: destroys the setting "fAIHoldDefaultHeadTrackTimer".
 namespace close_00d8b350 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e8f8;
@@ -5345,16 +5542,19 @@ void FUN_00d8b350()
 }
 
 // @f3 0x00d8c580
+// Exit code: destroys the setting "fCombatFleeMaxDoorDistance".
 struct StaticCleanupA96 { void FUN_00403170(); };
 extern StaticCleanupA96 DAT_00f5f7bc;
 void __cdecl FUN_00d8c580() { DAT_00f5f7bc.FUN_00403170(); }
 
 // @f3 0x00d8fba0
+// Exit code: destroys the setting "fExplosionShudderFrequencyY".
 struct StaticCleanupA97 { void FUN_00403170(); };
 extern StaticCleanupA97 DAT_00f6209c;
 void __cdecl FUN_00d8fba0() { DAT_00f6209c.FUN_00403170(); }
 
 // @f3 0x00d94f00
+// Exit code: destroys the setting "iXPLevelHackComputerHard".
 namespace f3_00d94f00 {
 struct Obj {
     void FUN_00403170();
@@ -5367,6 +5567,7 @@ void __cdecl FUN_00d94f00() {
 }
 
 // @f3 0x00d90cb0
+// Exit code: destroys the setting "sYes".
 namespace close_00d90cb0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62c90;
@@ -5377,6 +5578,7 @@ void FUN_00d90cb0()
 }
 
 // @f3 0x00d8b160
+// Exit code: destroys the setting "fPickLevelMult".
 namespace Cleanup_00d8b160 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5e784;
@@ -5390,6 +5592,7 @@ extern StaticCleanupA98 DAT_010778f4;
 void __cdecl FUN_00d96620() { DAT_010778f4.FUN_004310a0(); }
 
 // @f3 0x00d8c480
+// Exit code: destroys the setting "fCombatTeammateFollowRadiusMin".
 namespace f3_00d8c480 {
 struct Obj {
     void FUN_00403170();
@@ -5402,6 +5605,7 @@ void __cdecl FUN_00d8c480() {
 }
 
 // @f3 0x00d872e0
+// Exit code: destroys the setting "sKarmicTitleNeutral03".
 struct CleanupB_00d872e0 {
     void FUN_00403170();
 };
@@ -5412,6 +5616,7 @@ void FUN_00d872e0()
 }
 
 // @f3 0x00d8acc0
+// Exit code: destroys the setting "fDispTargetRaceMult".
 namespace close_00d8acc0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e40c;
@@ -5422,6 +5627,7 @@ void FUN_00d8acc0()
 }
 
 // @f3 0x00d8c5a0
+// Exit code: destroys the setting "fCombatFleeMaxCoverDistance".
 namespace f3_00d8c5a0 {
 struct Obj {
     void FUN_00403170();
@@ -5464,6 +5670,7 @@ void FUN_00d97f00()
 }
 
 // @f3 0x00d89040
+// Exit code: destroys the setting "fFurnitureMarker06DeltaX".
 namespace f3_00d89040 {
 struct Obj {
     void FUN_00403170();
@@ -5476,11 +5683,13 @@ void __cdecl FUN_00d89040() {
 }
 
 // @f3 0x00d8d6d0
+// Exit code: destroys the setting "fGunShellEjectSpeed".
 struct CleanupObjectD8d6d0 { void FUN_00403170(); };
 extern CleanupObjectD8d6d0 DAT_00f604b8;
 void __cdecl FUN_00d8d6d0(){DAT_00f604b8.FUN_00403170();}
 
 // @f3 0x00d8dc90
+// Exit code: destroys the setting "iAINPCRacePowerChance".
 struct CleanupB_00d8dc90 {
     void FUN_00403170();
 };
@@ -5497,6 +5706,7 @@ extern StaticCleanupA101 DAT_0116f2e8;
 void __cdecl FUN_00d99740() { DAT_0116f2e8.FUN_004310a0(); }
 
 // @f3 0x00d936d0
+// Exit code: destroys the setting "sStatsRADAbbrev".
 struct CleanupObjectD936d0 { void FUN_00403170(); };
 extern CleanupObjectD936d0 DAT_00f64c28;
 void __cdecl FUN_00d936d0(){DAT_00f64c28.FUN_00403170();}
@@ -5509,26 +5719,31 @@ void FUN_00d963d0() { DAT_01077780.FUN_004310a0(); }
 }
 
 // @f3 0x00d8ef10
+// Exit code: destroys the setting "iPersuasionAngleMin".
 struct StaticCleanupA102 { void FUN_00403170(); };
 extern StaticCleanupA102 DAT_00f61730;
 void __cdecl FUN_00d8ef10() { DAT_00f61730.FUN_00403170(); }
 
 // @f3 0x00d91dd0
+// Exit code: destroys the setting "fLocalMapMarkerMinSize".
 struct StaticCleanupA103 { void FUN_00403170(); };
 extern StaticCleanupA103 DAT_00f63968;
 void __cdecl FUN_00d91dd0() { DAT_00f63968.FUN_00403170(); }
 
 // @f3 0x00d90fe0
+// Exit code: destroys the setting "sAttributesTitle".
 struct CleanupObjectD90fe0 { void FUN_00403170(); };
 extern CleanupObjectD90fe0 DAT_00f62ef4;
 void __cdecl FUN_00d90fe0(){DAT_00f62ef4.FUN_00403170();}
 
 // @f3 0x00d925a0
+// Exit code: destroys the setting "sEyebrowslow".
 struct CleanupObjectD925a0 { void FUN_00403170(); };
 extern CleanupObjectD925a0 DAT_00f63f44;
 void __cdecl FUN_00d925a0(){DAT_00f63f44.FUN_00403170();}
 
 // @f3 0x00d8fc10
+// Exit code: destroys the setting "iXPRewardPickLock".
 struct StaticCleanupA104 { void FUN_00403170(); };
 extern StaticCleanupA104 DAT_00f620f0;
 void __cdecl FUN_00d8fc10() { DAT_00f620f0.FUN_00403170(); }
@@ -5539,11 +5754,13 @@ extern StaticCleanupA105 DAT_01075d60;
 void __cdecl FUN_00d959d0() { DAT_01075d60.FUN_004310a0(); }
 
 // @f3 0x00d8c5b0
+// Exit code: destroys the setting "fCombatFleeNormalDistance".
 struct CleanupObjectD8c5b0 { void FUN_00403170(); };
 extern CleanupObjectD8c5b0 DAT_00f5f7e0;
 void __cdecl FUN_00d8c5b0(){DAT_00f5f7e0.FUN_00403170();}
 
 // @f3 0x00d91cc0
+// Exit code: destroys the setting "sStopAudio".
 namespace Cleanup_00d91cc0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f6389c;
@@ -5551,6 +5768,7 @@ void FUN_00d91cc0() { DAT_00f6389c.FUN_00403170(); }
 }
 
 // @f3 0x00d8ebd0
+// Exit code: destroys the setting "fCrimeDispMurder".
 namespace f3_00d8ebd0 {
 struct Obj {
     void FUN_00403170();
@@ -5563,11 +5781,13 @@ void __cdecl FUN_00d8ebd0() {
 }
 
 // @f3 0x00d86820
+// Exit code: destroys the setting "sMagicSchoolAlteration".
 struct StaticCleanupA106 { void FUN_00403170(); };
 extern StaticCleanupA106 DAT_00f46bec;
 void __cdecl FUN_00d86820() { DAT_00f46bec.FUN_00403170(); }
 
 // @f3 0x00d94830
+// Exit code: destroys the setting "fEyePitchMinOffsetEmotionNeutral".
 namespace f3_00d94830 {
 struct Obj {
     void FUN_00403170();
@@ -5585,6 +5805,7 @@ extern StaticCleanupA107 DAT_01075954;
 void __cdecl FUN_00d95710() { DAT_01075954.FUN_004310a0(); }
 
 // @f3 0x00d903e0
+// Exit code: destroys the setting "fWortcraftChanceLuckDenom".
 namespace f3_00d903e0 {
 struct Obj {
     void FUN_00403170();
@@ -5613,11 +5834,13 @@ void FUN_00d86fb0() { DAT_0106ce40.FUN_004310a0(); }
 }
 
 // @f3 0x00d8ca20
+// Exit code: destroys the setting "fCombatConfidenceModifierMax".
 struct StaticCleanupA108 { void FUN_00403170(); };
 extern StaticCleanupA108 DAT_00f5fb34;
 void __cdecl FUN_00d8ca20() { DAT_00f5fb34.FUN_00403170(); }
 
 // @f3 0x00d94820
+// Exit code: destroys the setting "fEyePitchMaxOffsetEmotionNeutral".
 namespace f3_00d94820 {
 struct Obj {
     void FUN_00403170();
@@ -5630,6 +5853,7 @@ void __cdecl FUN_00d94820() {
 }
 
 // @f3 0x00d8ea80
+// Exit code: destroys the setting "iLevelUp01Mult".
 struct CleanupObjectD8ea80 { void FUN_00403170(); };
 extern CleanupObjectD8ea80 DAT_00f613c4;
 void __cdecl FUN_00d8ea80(){DAT_00f613c4.FUN_00403170();}
@@ -5647,6 +5871,7 @@ void __cdecl FUN_00d8a480() {
 }
 
 // @f3 0x00d8dc40
+// Exit code: destroys the setting "fDeathForceDamageMax".
 namespace f3_00d8dc40 {
 struct Obj {
     void FUN_00403170();
@@ -5672,6 +5897,7 @@ void __cdecl FUN_00d975f0() {
 }
 
 // @f3 0x00d902c0
+// Exit code: destroys the setting "fMagicAreaScaleMax".
 namespace f3_00d902c0 {
 struct Obj {
     void FUN_00403170();
@@ -5696,6 +5922,7 @@ void __cdecl FUN_00d95be0() {
 }
 
 // @f3 0x00d8b180
+// Exit code: destroys the setting "fLockLevelBase".
 namespace f3_00d8b180 {
 struct Obj {
     void FUN_00403170();
@@ -5708,6 +5935,7 @@ void __cdecl FUN_00d8b180() {
 }
 
 // @f3 0x00d8d900
+// Exit code: destroys the setting "fVATSTargetActorZMultNear".
 namespace f3_00d8d900 {
 struct Obj {
     void FUN_00403170();
@@ -5720,11 +5948,13 @@ void __cdecl FUN_00d8d900() {
 }
 
 // @f3 0x00d8aa00
+// Exit code: destroys the setting "fSneakBootWeightBase".
 struct StaticCleanupA111 { void FUN_00403170(); };
 extern StaticCleanupA111 DAT_00f5e1fc;
 void __cdecl FUN_00d8aa00() { DAT_00f5e1fc.FUN_00403170(); }
 
 // @f3 0x00d91400
+// Exit code: destroys the setting "sActiveMineDescription".
 namespace close_00d91400 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6320c;
@@ -5735,11 +5965,13 @@ void FUN_00d91400()
 }
 
 // @f3 0x00d89630
+// Exit code: destroys the setting "fFurnitureMarker37DeltaZ".
 struct StaticCleanupA112 { void FUN_00403170(); };
 extern StaticCleanupA112 DAT_00f4e260;
 void __cdecl FUN_00d89630() { DAT_00f4e260.FUN_00403170(); }
 
 // @f3 0x00d8c2a0
+// Exit code: destroys the setting "fNPCMaxGunWobbleAngle".
 namespace f3_00d8c2a0 {
 struct Obj {
     void FUN_00403170();
@@ -5752,6 +5984,7 @@ void __cdecl FUN_00d8c2a0() {
 }
 
 // @f3 0x00d8f6e0
+// Exit code: destroys the setting "fRumbleHitBlockedStrength".
 struct CleanupB_00d8f6e0 {
     void FUN_00403170();
 };
@@ -5762,6 +5995,7 @@ void FUN_00d8f6e0()
 }
 
 // @f3 0x00d917d0
+// Exit code: destroys the setting "sSneakDanger".
 namespace close_00d917d0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f634e8;
@@ -5772,6 +6006,7 @@ void FUN_00d917d0()
 }
 
 // @f3 0x00d8cdd0
+// Exit code: destroys the setting "fVATSImageSpaceTransitionTime".
 namespace f3_00d8cdd0 {
 struct Obj {
     void FUN_00403170();
@@ -5784,6 +6019,7 @@ void __cdecl FUN_00d8cdd0() {
 }
 
 // @f3 0x00d8c200
+// Exit code: destroys the setting "fMovementTargetAvoidCost".
 struct CleanupObjectD8c200 { void FUN_00403170(); };
 extern CleanupObjectD8c200 DAT_00f5f51c;
 void __cdecl FUN_00d8c200(){DAT_00f5f51c.FUN_00403170();}
@@ -5813,6 +6049,7 @@ void __cdecl FUN_00d85180() {
 }   // namespace f3m_00d85180
 
 // @f3 0x00d8dff0
+// Exit code: destroys the setting "iMessTargetedLimbExplodeBonus".
 namespace close_00d8dff0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60b90;
@@ -5835,11 +6072,13 @@ void __cdecl FUN_00d99750() {
 }
 
 // @f3 0x00d910e0
+// Exit code: destroys the setting "iComputersDisplayRateMenus".
 struct CleanupObjectD910e0 { void FUN_00403170(); };
 extern CleanupObjectD910e0 DAT_00f62fb4;
 void __cdecl FUN_00d910e0(){DAT_00f62fb4.FUN_00403170();}
 
 // @f3 0x00d93dc0
+// Exit code: destroys the setting "sSaveSuccessful".
 struct StaticCleanupA114 { void FUN_00403170(); };
 extern StaticCleanupA114 DAT_00f6515c;
 void __cdecl FUN_00d93dc0() { DAT_00f6515c.FUN_00403170(); }
@@ -5867,6 +6106,7 @@ extern CleanupObjectD878d0 DAT_0106e01c;
 void __cdecl FUN_00d878d0(){DAT_0106e01c.FUN_006c8220();}
 
 // @f3 0x00d914b0
+// Exit code: destroys the setting "sSpeechChallengeFailure".
 namespace f3_00d914b0 {
 struct Obj {
     void FUN_00403170();
@@ -5879,6 +6119,7 @@ void __cdecl FUN_00d914b0() {
 }
 
 // @f3 0x00d93a00
+// Exit code: destroys the setting "sHeavyArmorNoJump".
 namespace close_00d93a00 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64e8c;
@@ -5907,6 +6148,7 @@ void __cdecl FUN_00d8a160() {
 }
 
 // @f3 0x00d95080
+// Exit code: destroys the setting "iXPRewardSpeechChallengeAverage".
 struct CleanupB_00d95080 {
     void FUN_00403170();
 };
@@ -5917,6 +6159,7 @@ void FUN_00d95080()
 }
 
 // @f3 0x00d8b560
+// Exit code: destroys the setting "fChase3rdPersonZUnitsPerSecond".
 struct CleanupObjectD8b560 { void FUN_00403170(); };
 extern CleanupObjectD8b560 DAT_00f5ea84;
 void __cdecl FUN_00d8b560(){DAT_00f5ea84.FUN_00403170();}
@@ -5934,6 +6177,7 @@ void __cdecl FUN_00d88c10() {
 }
 
 // @f3 0x00d8c7d0
+// Exit code: destroys the setting "fCombatDialogueAttackMaxElapsedTime".
 namespace close_00d8c7d0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f978;
@@ -5951,11 +6195,13 @@ void FUN_00d8a6d0() { DAT_01072b80.FUN_00575420(); }
 }
 
 // @f3 0x00d8e930
+// Exit code: destroys the setting "fBarterBuyBase".
 struct StaticCleanupA116 { void FUN_00403170(); };
 extern StaticCleanupA116 DAT_00f612c8;
 void __cdecl FUN_00d8e930() { DAT_00f612c8.FUN_00403170(); }
 
 // @f3 0x00d93b20
+// Exit code: destroys the setting "sPicksRemainingText".
 namespace f3_00d93b20 {
 struct Obj {
     void FUN_00403170();
@@ -5968,6 +6214,7 @@ void __cdecl FUN_00d93b20() {
 }
 
 // @f3 0x00d8e440
+// Exit code: destroys the setting "fVATSRangeSpreadMax".
 struct CleanupB_00d8e440 {
     void FUN_00403170();
 };
@@ -5978,16 +6225,19 @@ void FUN_00d8e440()
 }
 
 // @f3 0x00d930d0
+// Exit code: destroys the setting "sCrew".
 struct StaticCleanupA117 { void FUN_00403170(); };
 extern StaticCleanupA117 DAT_00f647a8;
 void __cdecl FUN_00d930d0() { DAT_00f647a8.FUN_00403170(); }
 
 // @f3 0x00d8fb50
+// Exit code: destroys the setting "fExplosionShudderDurationX".
 struct CleanupObjectD8fb50 { void FUN_00403170(); };
 extern CleanupObjectD8fb50 DAT_00f62060;
 void __cdecl FUN_00d8fb50(){DAT_00f62060.FUN_00403170();}
 
 // @f3 0x00d88ed0
+// Exit code: destroys the setting "sTerminalServerText7".
 namespace close_00d88ed0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4d96c;
@@ -6010,6 +6260,7 @@ void __cdecl FUN_00d980d0() {
 }
 
 // @f3 0x00d8ad20
+// Exit code: destroys the setting "fDispTargetCharOffset".
 struct CleanupB_00d8ad20 {
     void FUN_00403170();
 };
@@ -6020,6 +6271,7 @@ void FUN_00d8ad20()
 }
 
 // @f3 0x00d89b30
+// Exit code: destroys the setting "fLevelScalingMult".
 namespace Cleanup_00d89b30 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4ec04;
@@ -6027,11 +6279,13 @@ void FUN_00d89b30() { DAT_00f4ec04.FUN_00403170(); }
 }
 
 // @f3 0x00d86850
+// Exit code: destroys the setting "sMagicSchoolIllusion".
 struct CleanupObjectD86850 { void FUN_00403170(); };
 extern CleanupObjectD86850 DAT_00f46c10;
 void __cdecl FUN_00d86850(){DAT_00f46c10.FUN_00403170();}
 
 // @f3 0x00d91420
+// Exit code: destroys the setting "sJunk".
 struct CleanupB_00d91420 {
     void FUN_00403170();
 };
@@ -6042,6 +6296,7 @@ void FUN_00d91420()
 }
 
 // @f3 0x00d91800
+// Exit code: destroys the setting "iHUDCompassIconBlinkMaxDist".
 namespace f3_00d91800 {
 struct Obj {
     void FUN_00403170();
@@ -6054,11 +6309,13 @@ void __cdecl FUN_00d91800() {
 }
 
 // @f3 0x00d8e310
+// Exit code: destroys the setting "fArmorRatingMult".
 struct CleanupObjectD8e310 { void FUN_00403170(); };
 extern CleanupObjectD8e310 DAT_00f60de8;
 void __cdecl FUN_00d8e310(){DAT_00f60de8.FUN_00403170();}
 
 // @f3 0x00d935b0
+// Exit code: destroys the setting "sSpecularityFade".
 namespace close_00d935b0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64b50;
@@ -6069,6 +6326,7 @@ void FUN_00d935b0()
 }
 
 // @f3 0x00d93400
+// Exit code: destroys the setting "sConfirmNew".
 namespace Cleanup_00d93400 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64a0c;
@@ -6076,6 +6334,7 @@ void FUN_00d93400() { DAT_00f64a0c.FUN_00403170(); }
 }
 
 // @f3 0x00d8ff50
+// Exit code: destroys the setting "fDiffMultHPToPCH".
 struct CleanupB_00d8ff50 {
     void FUN_00403170();
 };
@@ -6113,6 +6372,7 @@ void FUN_00d97a10()
 }
 
 // @f3 0x00d91d80
+// Exit code: destroys the setting "fWorldQuestMarkerMaxSize".
 namespace f3_00d91d80 {
 struct Obj {
     void FUN_00403170();
@@ -6140,6 +6400,7 @@ void FUN_00d97fc0() { DAT_0108d128.FUN_004310a0(); }
 }
 
 // @f3 0x00d8c390
+// Exit code: destroys the setting "fCombatGroupFleeingTargetLostRemoveDistance".
 namespace Cleanup_00d8c390 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5f648;
@@ -6153,6 +6414,7 @@ extern StaticCleanupA121 DAT_01175708;
 void __cdecl FUN_00d99980() { DAT_01175708.FUN_004310a0(); }
 
 // @f3 0x00d92c30
+// Exit code: destroys the setting "sRSMShapeOption48".
 struct CleanupB_00d92c30 {
     void FUN_00403170();
 };
@@ -6163,6 +6425,7 @@ void FUN_00d92c30()
 }
 
 // @f3 0x00d93670
+// Exit code: destroys the setting "sStatsGeneral".
 namespace close_00d93670 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64be0;
@@ -6178,11 +6441,13 @@ extern StaticCleanupA122 DAT_01073cc8;
 void __cdecl FUN_00d94a30() { DAT_01073cc8.FUN_004310a0(); }
 
 // @f3 0x00d8eea0
+// Exit code: destroys the setting "fPersBoastStre".
 struct StaticCleanupA123 { void FUN_00403170(); };
 extern StaticCleanupA123 DAT_00f616dc;
 void __cdecl FUN_00d8eea0() { DAT_00f616dc.FUN_00403170(); }
 
 // @f3 0x00d93200
+// Exit code: destroys the setting "sCrosshair".
 struct CleanupB_00d93200 {
     void FUN_00403170();
 };
@@ -6193,6 +6458,7 @@ void FUN_00d93200()
 }
 
 // @f3 0x00d8b990
+// Exit code: destroys the setting "fSandboxLunchMin".
 namespace close_00d8b990 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5eda8;
@@ -6203,11 +6469,13 @@ void FUN_00d8b990()
 }
 
 // @f3 0x00d915c0
+// Exit code: destroys the setting "sRadsPerSecond".
 struct CleanupObjectD915c0 { void FUN_00403170(); };
 extern CleanupObjectD915c0 DAT_00f6335c;
 void __cdecl FUN_00d915c0(){DAT_00f6335c.FUN_00403170();}
 
 // @f3 0x00d8be90
+// Exit code: destroys the setting "fAIMeleeWeaponMult".
 struct CleanupB_00d8be90 {
     void FUN_00403170();
 };
@@ -6218,6 +6486,7 @@ void FUN_00d8be90()
 }
 
 // @f3 0x00d8ad30
+// Exit code: destroys the setting "fFightDispBase".
 namespace close_00d8ad30 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e460;
@@ -6228,16 +6497,19 @@ void FUN_00d8ad30()
 }
 
 // @f3 0x00d89450
+// Exit code: destroys the setting "fFurnitureMarker27DeltaZ".
 struct CleanupObjectD89450 { void FUN_00403170(); };
 extern CleanupObjectD89450 DAT_00f4e0f8;
 void __cdecl FUN_00d89450(){DAT_00f4e0f8.FUN_00403170();}
 
 // @f3 0x00d921e0
+// Exit code: destroys the setting "sChinretracted".
 struct StaticCleanupA124 { void FUN_00403170(); };
 extern StaticCleanupA124 DAT_00f63c74;
 void __cdecl FUN_00d921e0() { DAT_00f63c74.FUN_00403170(); }
 
 // @f3 0x00d94c90
+// Exit code: destroys the setting "sActionPointsReload".
 struct CleanupB_00d94c90 {
     void FUN_00403170();
 };
@@ -6248,6 +6520,7 @@ void FUN_00d94c90()
 }
 
 // @f3 0x00d94b80
+// Exit code: destroys the setting "fActionPointsAttackPistol".
 struct StaticCleanupA125 { void FUN_00403170(); };
 extern StaticCleanupA125 DAT_00f662a4;
 void __cdecl FUN_00d94b80() { DAT_00f662a4.FUN_00403170(); }
@@ -6264,11 +6537,13 @@ void FUN_00d9a4c0()
 }
 
 // @f3 0x00d917b0
+// Exit code: destroys the setting "sSneakDetected".
 struct CleanupObjectD917b0 { void FUN_00403170(); };
 extern CleanupObjectD917b0 DAT_00f634d0;
 void __cdecl FUN_00d917b0(){DAT_00f634d0.FUN_00403170();}
 
 // @f3 0x00d8e500
+// Exit code: destroys the setting "fVATSDestructibleMult".
 struct CleanupB_00d8e500 {
     void FUN_00403170();
 };
@@ -6279,6 +6554,7 @@ void FUN_00d8e500()
 }
 
 // @f3 0x00d898b0
+// Exit code: destroys the setting "fFurnitureMarker31HeadingDelta".
 namespace Cleanup_00d898b0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4e440;
@@ -6286,11 +6562,13 @@ void FUN_00d898b0() { DAT_00f4e440.FUN_00403170(); }
 }
 
 // @f3 0x00d91b80
+// Exit code: destroys the setting "sMoveMarker".
 struct StaticCleanupA126 { void FUN_00403170(); };
 extern StaticCleanupA126 DAT_00f637ac;
 void __cdecl FUN_00d91b80() { DAT_00f637ac.FUN_00403170(); }
 
 // @f3 0x00d8ba60
+// Exit code: destroys the setting "fSandboxEnergyMultIdleMarker".
 namespace close_00d8ba60 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5ee44;
@@ -6301,11 +6579,13 @@ void FUN_00d8ba60()
 }
 
 // @f3 0x00d8c4e0
+// Exit code: destroys the setting "fCombatItemRestoreTimer".
 struct CleanupObjectD8c4e0 { void FUN_00403170(); };
 extern CleanupObjectD8c4e0 DAT_00f5f744;
 void __cdecl FUN_00d8c4e0(){DAT_00f5f744.FUN_00403170();}
 
 // @f3 0x00d869f0
+// Exit code: destroys the setting "fMagicBallMaximumDistance".
 struct StaticCleanupA127 { void FUN_00403170(); };
 extern StaticCleanupA127 DAT_00f46d48;
 void __cdecl FUN_00d869f0() { DAT_00f46d48.FUN_00403170(); }
@@ -6329,11 +6609,13 @@ void FUN_00d87000() { DAT_0106cf18.FUN_004310a0(); }
 }
 
 // @f3 0x00d923c0
+// Exit code: destroys the setting "sNosenostriltilt".
 struct CleanupObjectD923c0 { void FUN_00403170(); };
 extern CleanupObjectD923c0 DAT_00f63ddc;
 void __cdecl FUN_00d923c0(){DAT_00f63ddc.FUN_00403170();}
 
 // @f3 0x00d88900
+// Exit code: destroys the setting "sHolidayEmperorsBirthday".
 namespace close_00d88900 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4cf1c;
@@ -6344,6 +6626,7 @@ void FUN_00d88900()
 }
 
 // @f3 0x00d91f90
+// Exit code: destroys the setting "sRed".
 struct CleanupB_00d91f90 {
     void FUN_00403170();
 };
@@ -6354,6 +6637,7 @@ void FUN_00d91f90()
 }
 
 // @f3 0x00d8eeb0
+// Exit code: destroys the setting "fPersBoastIntel".
 namespace close_00d8eeb0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f616e8;
@@ -6369,6 +6653,7 @@ extern CleanupObjectD8a3e0 DAT_01072acc;
 void __cdecl FUN_00d8a3e0(){DAT_01072acc.FUN_004310a0();}
 
 // @f3 0x00d8b370
+// Exit code: destroys the setting "fAIExteriorSpectatorDistance".
 struct CleanupB_00d8b370 {
     void FUN_00403170();
 };
@@ -6409,11 +6694,13 @@ void FUN_00d88390()
 }
 
 // @f3 0x00d8dad0
+// Exit code: destroys the setting "fRockitDamageBonusWeightMult".
 struct CleanupObjectD8dad0 { void FUN_00403170(); };
 extern CleanupObjectD8dad0 DAT_00f607b8;
 void __cdecl FUN_00d8dad0(){DAT_00f607b8.FUN_00403170();}
 
 // @f3 0x00d8e1f0
+// Exit code: destroys the setting "fCombatPlayerLimbDamageMult".
 struct CleanupObjectD8e1f0 { void FUN_00403170(); };
 extern CleanupObjectD8e1f0 DAT_00f60d10;
 void __cdecl FUN_00d8e1f0(){DAT_00f60d10.FUN_00403170();}
@@ -6427,6 +6714,7 @@ void FUN_00d883d0() { DAT_0106fc1c.FUN_004310a0(); }
 }
 
 // @f3 0x00d8cf90
+// Exit code: destroys the setting "fWeaponConditionJam8".
 namespace Cleanup_00d8cf90 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5ff48;
@@ -6434,6 +6722,7 @@ void FUN_00d8cf90() { DAT_00f5ff48.FUN_00403170(); }
 }
 
 // @f3 0x00d89000
+// Exit code: destroys the setting "fFurnitureMarker04DeltaZ".
 namespace f3_00d89000 {
 struct Obj {
     void FUN_00403170();
@@ -6458,6 +6747,7 @@ void __cdecl FUN_00d96800() {
 }
 
 // @f3 0x00d8b940
+// Exit code: destroys the setting "fSandboxSleepStartMax".
 namespace f3_00d8b940 {
 struct Obj {
     void FUN_00403170();
@@ -6482,6 +6772,7 @@ void __cdecl FUN_00d877f0() {
 }
 
 // @f3 0x00d91010
+// Exit code: destroys the setting "sAttributesCount".
 namespace f3_00d91010 {
 struct Obj {
     void FUN_00403170();
@@ -6494,6 +6785,7 @@ void __cdecl FUN_00d91010() {
 }
 
 // @f3 0x00d86aa0
+// Exit code: destroys the setting "iWortcraftMaxEffectsMaster".
 struct CleanupB_00d86aa0 {
     void FUN_00403170();
 };
@@ -6527,6 +6819,7 @@ extern StaticCleanupA132 DAT_01073d0c;
 void __cdecl FUN_00d949e0() { DAT_01073d0c.FUN_004310a0(); }
 
 // @f3 0x00d931b0
+// Exit code: destroys the setting "sDownloadsNotAvail".
 namespace f3_00d931b0 {
 struct Obj {
     void FUN_00403170();
@@ -6539,6 +6832,7 @@ void __cdecl FUN_00d931b0() {
 }
 
 // @f3 0x00d932c0
+// Exit code: destroys the setting "sActorFade".
 namespace Cleanup_00d932c0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f6491c;
@@ -6569,6 +6863,7 @@ void __cdecl FUN_00d972d0(void)
 }   // namespace f3m_00d972d0
 
 // @f3 0x00d92300
+// Exit code: destroys the setting "sMouthhigh".
 struct StaticCleanupA133 { void FUN_00403170(); };
 extern StaticCleanupA133 DAT_00f63d4c;
 void __cdecl FUN_00d92300() { DAT_00f63d4c.FUN_00403170(); }
@@ -6602,6 +6897,7 @@ void __cdecl FUN_00d96700() {
 }
 
 // @f3 0x00d92430
+// Exit code: destroys the setting "sNosesellionthin".
 struct CleanupB_00d92430 {
     void FUN_00403170();
 };
@@ -6612,11 +6908,13 @@ void FUN_00d92430()
 }
 
 // @f3 0x00d90350
+// Exit code: destroys the setting "fMagicCloudDurationMin".
 struct CleanupObjectD90350 { void FUN_00403170(); };
 extern CleanupObjectD90350 DAT_00f6266c;
 void __cdecl FUN_00d90350(){DAT_00f6266c.FUN_00403170();}
 
 // @f3 0x00d8b8c0
+// Exit code: destroys the setting "fGuardPackageAttackRadiusMult".
 namespace f3_00d8b8c0 {
 struct Obj {
     void FUN_00403170();
@@ -6629,6 +6927,7 @@ void __cdecl FUN_00d8b8c0() {
 }
 
 // @f3 0x00d8e3f0
+// Exit code: destroys the setting "fPerkSneakAttackMarksmanMasterMult".
 struct StaticCleanupA134 { void FUN_00403170(); };
 extern StaticCleanupA134 DAT_00f60e90;
 void __cdecl FUN_00d8e3f0() { DAT_00f60e90.FUN_00403170(); }
@@ -6651,6 +6950,7 @@ void FUN_00d97d70()
 }
 
 // @f3 0x00d89a60
+// Exit code: destroys the setting "sArmorWeightHeavy".
 namespace f3_00d89a60 {
 struct Obj {
     void FUN_00403170();
@@ -6663,11 +6963,13 @@ void __cdecl FUN_00d89a60() {
 }
 
 // @f3 0x00d8d240
+// Exit code: destroys the setting "iArmorDamageCuirassChance".
 struct StaticCleanupA135 { void FUN_00403170(); };
 extern StaticCleanupA135 DAT_00f6014c;
 void __cdecl FUN_00d8d240() { DAT_00f6014c.FUN_00403170(); }
 
 // @f3 0x00d90a90
+// Exit code: destroys the setting "fAddictionUsageMonitorThreshold".
 struct CleanupB_00d90a90 {
     void FUN_00403170();
 };
@@ -6678,11 +6980,13 @@ void FUN_00d90a90()
 }
 
 // @f3 0x00d8e610
+// Exit code: destroys the setting "fValueofItemForNoOwnership".
 struct CleanupObjectD8e610 { void FUN_00403170(); };
 extern CleanupObjectD8e610 DAT_00f61070;
 void __cdecl FUN_00d8e610(){DAT_00f61070.FUN_00403170();}
 
 // @f3 0x00d974a0
+// Exit code: destroys the setting "sOKText".
 namespace f3_00d974a0 {
 struct Obj {
     void FUN_00403170();
@@ -6703,11 +7007,13 @@ void FUN_00d96f70() { DAT_0107a4b0.FUN_004310a0(); }
 }
 
 // @f3 0x00d892f0
+// Exit code: destroys the setting "fFurnitureMarker20DeltaY".
 struct CleanupObjectD892f0 { void FUN_00403170(); };
 extern CleanupObjectD892f0 DAT_00f4dff0;
 void __cdecl FUN_00d892f0(){DAT_00f4dff0.FUN_00403170();}
 
 // @f3 0x00d8ecf0
+// Exit code: destroys the setting "fPersAdmireConf".
 struct CleanupB_00d8ecf0 {
     void FUN_00403170();
 };
@@ -6718,6 +7024,7 @@ void FUN_00d8ecf0()
 }
 
 // @f3 0x00d94510
+// Exit code: destroys the setting "sChestDamagedIcon".
 namespace f3_00d94510 {
 struct Obj {
     void FUN_00403170();
@@ -6730,6 +7037,7 @@ void __cdecl FUN_00d94510() {
 }
 
 // @f3 0x00d91c70
+// Exit code: destroys the setting "sTextNote".
 struct StaticCleanupA137 { void FUN_00403170(); };
 extern StaticCleanupA137 DAT_00f63860;
 void __cdecl FUN_00d91c70() { DAT_00f63860.FUN_00403170(); }
@@ -6747,11 +7055,13 @@ void __cdecl FUN_00d98d70() {
 }
 
 // @f3 0x00d8e390
+// Exit code: destroys the setting "fPerkSneakAttackMarksmanApprenticeMult".
 struct CleanupObjectD8e390 { void FUN_00403170(); };
 extern CleanupObjectD8e390 DAT_00f60e48;
 void __cdecl FUN_00d8e390(){DAT_00f60e48.FUN_00403170();}
 
 // @f3 0x00d8fe30
+// Exit code: destroys the setting "fPlayerDetectActorValue".
 struct CleanupB_00d8fe30 {
     void FUN_00403170();
 };
@@ -6762,6 +7072,7 @@ void FUN_00d8fe30()
 }
 
 // @f3 0x00d8f370
+// Exit code: destroys the setting "fBuoyancyGlass".
 namespace close_00d8f370 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61a78;
@@ -6772,6 +7083,7 @@ void FUN_00d8f370()
 }
 
 // @f3 0x00d8c840
+// Exit code: destroys the setting "fCombatDetectionDialogueMinElapsedTime".
 namespace f3_00d8c840 {
 struct Obj {
     void FUN_00403170();
@@ -6791,6 +7103,7 @@ void FUN_00d86d40() { DAT_0106cbf4.FUN_004310a0(); }
 }
 
 // @f3 0x00d945a0
+// Exit code: destroys the setting "sLeftLegDamagedByPlayerIcon".
 struct CleanupObjectD945a0 { void FUN_00403170(); };
 extern CleanupObjectD945a0 DAT_00f65744;
 void __cdecl FUN_00d945a0(){DAT_00f65744.FUN_00403170();}
@@ -6808,6 +7121,7 @@ void __cdecl FUN_00d8a4a0() {
 }
 
 // @f3 0x00d91280
+// Exit code: destroys the setting "sHackingLockout3".
 struct CleanupB_00d91280 {
     void FUN_00403170();
 };
@@ -6818,6 +7132,7 @@ void FUN_00d91280()
 }
 
 // @f3 0x00d94f80
+// Exit code: destroys the setting "iXPLevelPickLockEasy".
 namespace close_00d94f80 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f66690;
@@ -6828,11 +7143,13 @@ void FUN_00d94f80()
 }
 
 // @f3 0x00d8f270
+// Exit code: destroys the setting "fPotionT2CalDurMult".
 struct CleanupObjectD8f270 { void FUN_00403170(); };
 extern CleanupObjectD8f270 DAT_00f619b8;
 void __cdecl FUN_00d8f270(){DAT_00f619b8.FUN_00403170();}
 
 // @f3 0x00d8f990
+// Exit code: destroys the setting "fRemoveExcessComplexDeadTime".
 namespace Cleanup_00d8f990 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61f10;
@@ -6840,6 +7157,7 @@ void FUN_00d8f990() { DAT_00f61f10.FUN_00403170(); }
 }
 
 // @f3 0x00d94fa0
+// Exit code: destroys the setting "iXPLevelPickLockHard".
 namespace f3_00d94fa0 {
 struct Obj {
     void FUN_00403170();
@@ -6852,6 +7170,7 @@ void __cdecl FUN_00d94fa0() {
 }
 
 // @f3 0x00d90900
+// Exit code: destroys the setting "iShockDebug".
 struct CleanupB_00d90900 {
     void FUN_00403170();
 };
@@ -6862,6 +7181,7 @@ void FUN_00d90900()
 }
 
 // @f3 0x00d901b0
+// Exit code: destroys the setting "fMagicResistActorSkillMult".
 namespace close_00d901b0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62534;
@@ -6872,6 +7192,7 @@ void FUN_00d901b0()
 }
 
 // @f3 0x00d86870
+// Exit code: destroys the setting "sMagicSchoolRestoration".
 namespace f3_00d86870 {
 struct Obj {
     void FUN_00403170();
@@ -6890,6 +7211,7 @@ extern CleanupObjectD87f00 DAT_0106f6a8;
 void __cdecl FUN_00d87f00(){DAT_0106f6a8.FUN_004310a0();}
 
 // @f3 0x00d913d0
+// Exit code: destroys the setting "sValue".
 namespace close_00d913d0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f631e8;
@@ -6913,6 +7235,7 @@ void __cdecl FUN_00d958e0() {
 }
 
 // @f3 0x00d8e4c0
+// Exit code: destroys the setting "fVATSMeleeArmConditionBase".
 namespace Cleanup_00d8e4c0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f60f2c;
@@ -6920,6 +7243,7 @@ void FUN_00d8e4c0() { DAT_00f60f2c.FUN_00403170(); }
 }
 
 // @f3 0x00d93cc0
+// Exit code: destroys the setting "sSaveGameNoLongerAvailable".
 namespace f3_00d93cc0 {
 struct Obj {
     void FUN_00403170();
@@ -6945,6 +7269,7 @@ void __cdecl FUN_00d95a20() {
 }
 
 // @f3 0x00d8d580
+// Exit code: destroys the setting "fGunSpreadCondBase".
 namespace Cleanup_00d8d580 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f603bc;
@@ -6952,6 +7277,7 @@ void FUN_00d8d580() { DAT_00f603bc.FUN_00403170(); }
 }
 
 // @f3 0x00d894b0
+// Exit code: destroys the setting "fFurnitureMarker29DeltaZ".
 namespace f3_00d894b0 {
 struct Obj {
     void FUN_00403170();
@@ -6964,6 +7290,7 @@ void __cdecl FUN_00d894b0() {
 }
 
 // @f3 0x00d867b0
+// Exit code: destroys the setting "sMagicCastInsufficientMagicka".
 namespace f3_00d867b0 {
 struct Obj {
     void FUN_00403170();
@@ -6976,6 +7303,7 @@ void __cdecl FUN_00d867b0() {
 }
 
 // @f3 0x00d93e30
+// Exit code: destroys the setting "sNoRestart".
 namespace Cleanup_00d93e30 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f651b0;
@@ -6983,6 +7311,7 @@ void FUN_00d93e30() { DAT_00f651b0.FUN_00403170(); }
 }
 
 // @f3 0x00d8cd50
+// Exit code: destroys the setting "fVATSPlayerTimeUpdateMult".
 struct StaticCleanupA141 { void FUN_00403170(); };
 extern StaticCleanupA141 DAT_00f5fd98;
 void __cdecl FUN_00d8cd50() { DAT_00f5fd98.FUN_00403170(); }
@@ -7046,6 +7375,7 @@ extern StaticCleanupA143 DAT_0106f948;
 void __cdecl FUN_00d88620() { DAT_0106f948.FUN_0043ba00(); }
 
 // @f3 0x00d91230
+// Exit code: destroys the setting "sHackingDenied".
 struct CleanupObjectD91230 { void FUN_00403170(); };
 extern CleanupObjectD91230 DAT_00f630b0;
 void __cdecl FUN_00d91230(){DAT_00f630b0.FUN_00403170();}
@@ -7064,6 +7394,7 @@ void __cdecl FUN_00d97600() {
 }
 
 // @f3 0x00d8e470
+// Exit code: destroys the setting "fVATSSpreadMult".
 namespace f3_00d8e470 {
 struct Obj {
     void FUN_00403170();
@@ -7076,6 +7407,7 @@ void __cdecl FUN_00d8e470() {
 }
 
 // @f3 0x00d8a7f0
+// Exit code: destroys the setting "fMasserAngleShadowEarlyFade".
 namespace close_00d8a7f0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5df54;
@@ -7086,6 +7418,7 @@ void FUN_00d8a7f0()
 }
 
 // @f3 0x00d8f0c0
+// Exit code: destroys the setting "fPersuasionBaseValueMaxSelect".
 struct CleanupB_00d8f0c0 {
     void FUN_00403170();
 };
@@ -7096,16 +7429,19 @@ void FUN_00d8f0c0()
 }
 
 // @f3 0x00d8cb00
+// Exit code: destroys the setting "fDamageGunWeapCondMult".
 struct CleanupObjectD8cb00 { void FUN_00403170(); };
 extern CleanupObjectD8cb00 DAT_00f5fbdc;
 void __cdecl FUN_00d8cb00(){DAT_00f5fbdc.FUN_00403170();}
 
 // @f3 0x00d8aff0
+// Exit code: destroys the setting "fSneakAmbushTargetMod".
 struct StaticCleanupA144 { void FUN_00403170(); };
 extern StaticCleanupA144 DAT_00f5e670;
 void __cdecl FUN_00d8aff0() { DAT_00f5e670.FUN_00403170(); }
 
 // @f3 0x00d87270
+// Exit code: destroys the setting "sKarmicTitleGood26".
 namespace f3_00d87270 {
 struct Obj {
     void FUN_00403170();
@@ -7160,11 +7496,13 @@ extern CleanupObjectD97200 DAT_0107a2c8;
 void __cdecl FUN_00d97200(){DAT_0107a2c8.FUN_004310a0();}
 
 // @f3 0x00d8f9d0
+// Exit code: destroys the setting "fDeathSoundMaxDistance".
 struct StaticCleanupA146 { void FUN_00403170(); };
 extern StaticCleanupA146 DAT_00f61f40;
 void __cdecl FUN_00d8f9d0() { DAT_00f61f40.FUN_00403170(); }
 
 // @f3 0x00d92ea0
+// Exit code: destroys the setting "sRepairAllItems".
 namespace close_00d92ea0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64604;
@@ -7175,6 +7513,7 @@ void FUN_00d92ea0()
 }
 
 // @f3 0x00d904f0
+// Exit code: destroys the setting "fAlchemyGoldMult".
 namespace f3_00d904f0 {
 struct Obj {
     void FUN_00403170();
@@ -7187,6 +7526,7 @@ void __cdecl FUN_00d904f0() {
 }
 
 // @f3 0x00d8c820
+// Exit code: destroys the setting "fCombatDialogueFleeMinElapsedTime".
 struct StaticCleanupA147 { void FUN_00403170(); };
 extern StaticCleanupA147 DAT_00f5f9b4;
 void __cdecl FUN_00d8c820() { DAT_00f5f9b4.FUN_00403170(); }
@@ -7199,11 +7539,13 @@ void FUN_00d96b60() { DAT_01079b0c.FUN_004310a0(); }
 }
 
 // @f3 0x00d8b290
+// Exit code: destroys the setting "fAIEscortWaitDistanceInterior".
 struct CleanupObjectD8b290 { void FUN_00403170(); };
 extern CleanupObjectD8b290 DAT_00f5e868;
 void __cdecl FUN_00d8b290(){DAT_00f5e868.FUN_00403170();}
 
 // @f3 0x00d8ef30
+// Exit code: destroys the setting "iPersuasionBribeGold".
 namespace close_00d8ef30 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61748;
@@ -7214,6 +7556,7 @@ void FUN_00d8ef30()
 }
 
 // @f3 0x00d93a10
+// Exit code: destroys the setting "sHeavyArmorSink".
 namespace f3_00d93a10 {
 struct Obj {
     void FUN_00403170();
@@ -7226,11 +7569,13 @@ void __cdecl FUN_00d93a10() {
 }
 
 // @f3 0x00d944d0
+// Exit code: destroys the setting "sRightLegDamagedMessage".
 struct StaticCleanupA148 { void FUN_00403170(); };
 extern StaticCleanupA148 DAT_00f656a8;
 void __cdecl FUN_00d944d0() { DAT_00f656a8.FUN_00403170(); }
 
 // @f3 0x00d94690
+// Exit code: destroys the setting "fTrackMaxZ".
 namespace f3_00d94690 {
 struct Obj {
     void FUN_00403170();
@@ -7243,11 +7588,13 @@ void __cdecl FUN_00d94690() {
 }
 
 // @f3 0x00d90e70
+// Exit code: destroys the setting "sQuestCompletedText".
 struct CleanupObjectD90e70 { void FUN_00403170(); };
 extern CleanupObjectD90e70 DAT_00f62de0;
 void __cdecl FUN_00d90e70(){DAT_00f62de0.FUN_00403170();}
 
 // @f3 0x00d8eac0
+// Exit code: destroys the setting "iLevelUp05Mult".
 namespace f3_00d8eac0 {
 struct Obj {
     void FUN_00403170();
@@ -7260,6 +7607,7 @@ void __cdecl FUN_00d8eac0() {
 }
 
 // @f3 0x00d90c30
+// Exit code: destroys the setting "sSexFemale".
 namespace close_00d90c30 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62c30;
@@ -7270,6 +7618,7 @@ void FUN_00d90c30()
 }
 
 // @f3 0x00d8cd10
+// Exit code: destroys the setting "fIronSightsMotionBlur".
 struct CleanupB_00d8cd10 {
     void FUN_00403170();
 };
@@ -7280,6 +7629,7 @@ void FUN_00d8cd10()
 }
 
 // @f3 0x00d94a40
+// Exit code: destroys the setting "fTreeNearDistanceBase".
 namespace Cleanup_00d94a40 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f65efc;
@@ -7299,6 +7649,7 @@ void __cdecl FUN_00d948a0() {
 }
 
 // @f3 0x00d87890
+// Exit code: destroys the setting "fSprayDecalsDistance".
 namespace close_00d87890 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4b198;
@@ -7309,6 +7660,7 @@ void FUN_00d87890()
 }
 
 // @f3 0x00d974b0
+// Exit code: destroys the setting "sContinueText".
 struct CleanupB_00d974b0 {
     void FUN_00403170();
 };
@@ -7325,6 +7677,7 @@ extern CleanupObjectD970b0 DAT_0107a26c;
 void __cdecl FUN_00d970b0(){DAT_0107a26c.FUN_004310a0();}
 
 // @f3 0x00d92aa0
+// Exit code: destroys the setting "sRSMShapeOption13".
 namespace f3_00d92aa0 {
 struct Obj {
     void FUN_00403170();
@@ -7337,6 +7690,7 @@ void __cdecl FUN_00d92aa0() {
 }
 
 // @f3 0x00d8ee60
+// Exit code: destroys the setting "fPersBoastAggr".
 namespace Cleanup_00d8ee60 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f616ac;
@@ -7367,6 +7721,7 @@ void FUN_00d95940()
 }
 
 // @f3 0x00d8c8b0
+// Exit code: destroys the setting "fCombatThreatTimedExplosionLength".
 namespace f3_00d8c8b0 {
 struct Obj {
     void FUN_00403170();
@@ -7379,6 +7734,7 @@ void __cdecl FUN_00d8c8b0() {
 }
 
 // @f3 0x00d8c3b0
+// Exit code: destroys the setting "fCombatTargetLostRemoveDistanceTime".
 namespace f3_00d8c3b0 {
 struct Obj {
     void FUN_00403170();
@@ -7391,6 +7747,7 @@ void __cdecl FUN_00d8c3b0() {
 }
 
 // @f3 0x00d8e890
+// Exit code: destroys the setting "iHorseTurnDegreesRampUpPerSecond".
 namespace Cleanup_00d8e890 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61250;
@@ -7441,6 +7798,7 @@ void FUN_00d87b30() { DAT_0106e258.FUN_004310a0(); }
 }
 
 // @f3 0x00d895e0
+// Exit code: destroys the setting "fFurnitureMarker36DeltaX".
 namespace f3_00d895e0 {
 struct Obj {
     void FUN_00403170();
@@ -7453,6 +7811,7 @@ void __cdecl FUN_00d895e0() {
 }
 
 // @f3 0x00d89800
+// Exit code: destroys the setting "fFurnitureMarker20HeadingDelta".
 namespace close_00d89800 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4e3bc;
@@ -7463,6 +7822,7 @@ void FUN_00d89800()
 }
 
 // @f3 0x00d94000
+// Exit code: destroys the setting "sAddedEffects".
 struct StaticCleanupA151 { void FUN_00403170(); };
 extern StaticCleanupA151 DAT_00f6530c;
 void __cdecl FUN_00d94000() { DAT_00f6530c.FUN_00403170(); }
@@ -7480,6 +7840,7 @@ void __cdecl FUN_00d8a6f0() {
 }
 
 // @f3 0x00d8f3e0
+// Exit code: destroys the setting "fBuoyancyMultBody".
 namespace f3m_00d8f3e0 {
 struct T_00403170 {
     void __thiscall FUN_00403170(void);
@@ -7497,11 +7858,13 @@ extern StaticCleanupA152 DAT_0106df88;
 void __cdecl FUN_00d87850() { DAT_0106df88.FUN_004310a0(); }
 
 // @f3 0x00d918d0
+// Exit code: destroys the setting "sInventoryArmorClass".
 struct CleanupObjectD918d0 { void FUN_00403170(); };
 extern CleanupObjectD918d0 DAT_00f635a8;
 void __cdecl FUN_00d918d0(){DAT_00f635a8.FUN_00403170();}
 
 // @f3 0x00d91510
+// Exit code: destroys the setting "sFullHealth".
 namespace close_00d91510 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f632d8;
@@ -7512,6 +7875,7 @@ void FUN_00d91510()
 }
 
 // @f3 0x00d93550
+// Exit code: destroys the setting "sWhite".
 struct CleanupB_00d93550 {
     void FUN_00403170();
 };
@@ -7534,11 +7898,13 @@ void __cdecl FUN_00d86ea0() {
 }
 
 // @f3 0x00d8fbc0
+// Exit code: destroys the setting "fRadiationAccumulationRate".
 struct StaticCleanupA153 { void FUN_00403170(); };
 extern StaticCleanupA153 DAT_00f620b4;
 void __cdecl FUN_00d8fbc0() { DAT_00f620b4.FUN_00403170(); }
 
 // @f3 0x00d8d670
+// Exit code: destroys the setting "fGunSpreadCrouchMult".
 namespace close_00d8d670 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60470;
@@ -7554,6 +7920,7 @@ extern CleanupObjectD99ea0 DAT_01178240;
 void __cdecl FUN_00d99ea0(){DAT_01178240.FUN_004310a0();}
 
 // @f3 0x00d8fc20
+// Exit code: destroys the setting "iXPRewardHackComputer".
 struct CleanupB_00d8fc20 {
     void FUN_00403170();
 };
@@ -7584,6 +7951,7 @@ void FUN_00d962f0() { DAT_0107760c.FUN_004310a0(); }
 }
 
 // @f3 0x00d913b0
+// Exit code: destroys the setting "sHealth".
 struct StaticCleanupA154 { void FUN_00403170(); };
 extern StaticCleanupA154 DAT_00f631d0;
 void __cdecl FUN_00d913b0() { DAT_00f631d0.FUN_00403170(); }
@@ -7616,6 +7984,7 @@ extern CleanupObjectD8a390 DAT_00f5dc90;
 void __cdecl FUN_00d8a390(){DAT_00f5dc90.FUN_00572ca0();}
 
 // @f3 0x00d8ee10
+// Exit code: destroys the setting "fPersBullyResp".
 struct CleanupB_00d8ee10 {
     void FUN_00403170();
 };
@@ -7650,21 +8019,25 @@ void FUN_00d88b90() { DAT_0106ffa8.FUN_004310a0(); }
 }
 
 // @f3 0x00d8b1d0
+// Exit code: destroys the setting "fLockPickBreakMult".
 struct CleanupObjectD8b1d0 { void FUN_00403170(); };
 extern CleanupObjectD8b1d0 DAT_00f5e7d8;
 void __cdecl FUN_00d8b1d0(){DAT_00f5e7d8.FUN_00403170();}
 
 // @f3 0x00d87550
+// Exit code: destroys the setting "sKarmicTitleEvil12".
 struct StaticCleanupA156 { void FUN_00403170(); };
 extern StaticCleanupA156 DAT_00f4a55c;
 void __cdecl FUN_00d87550() { DAT_00f4a55c.FUN_00403170(); }
 
 // @f3 0x00d8cfb0
+// Exit code: destroys the setting "fWeaponConditionJam10".
 struct CleanupObjectD8cfb0 { void FUN_00403170(); };
 extern CleanupObjectD8cfb0 DAT_00f5ff60;
 void __cdecl FUN_00d8cfb0(){DAT_00f5ff60.FUN_00403170();}
 
 // @f3 0x00d8cf60
+// Exit code: destroys the setting "fWeaponConditionJam5".
 namespace close_00d8cf60 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5ff24;
@@ -7675,6 +8048,7 @@ void FUN_00d8cf60()
 }
 
 // @f3 0x00d8dab0
+// Exit code: destroys the setting "fProjectileInventoryGrenadeFreakoutTime".
 struct StaticCleanupA157 { void FUN_00403170(); };
 extern StaticCleanupA157 DAT_00f607a0;
 void __cdecl FUN_00d8dab0() { DAT_00f607a0.FUN_00403170(); }
@@ -7685,11 +8059,13 @@ extern StaticCleanupA158 DAT_0107bdf4;
 void __cdecl FUN_00d97c50() { DAT_0107bdf4.FUN_004310a0(); }
 
 // @f3 0x00d8dd70
+// Exit code: destroys the setting "fCreatureDefaultTurningSpeed".
 struct CleanupObjectD8dd70 { void FUN_00403170(); };
 extern CleanupObjectD8dd70 DAT_00f609b0;
 void __cdecl FUN_00d8dd70(){DAT_00f609b0.FUN_00403170();}
 
 // @f3 0x00d943a0
+// Exit code: destroys the setting "sRadiationSick".
 namespace f3_00d943a0 {
 struct Obj {
     void FUN_00403170();
@@ -7702,6 +8078,7 @@ void __cdecl FUN_00d943a0() {
 }
 
 // @f3 0x00d90760
+// Exit code: destroys the setting "fShockBoltsLength".
 struct CleanupB_00d90760 {
     void FUN_00403170();
 };
@@ -7712,11 +8089,13 @@ void FUN_00d90760()
 }
 
 // @f3 0x00d93b30
+// Exit code: destroys the setting "sCloseButton".
 struct CleanupObjectD93b30 { void FUN_00403170(); };
 extern CleanupObjectD93b30 DAT_00f64f70;
 void __cdecl FUN_00d93b30(){DAT_00f64f70.FUN_00403170();}
 
 // @f3 0x00d8aac0
+// Exit code: destroys the setting "fSneakSleepBonus".
 namespace f3_00d8aac0 {
 struct Obj {
     void FUN_00403170();
@@ -7729,6 +8108,7 @@ void __cdecl FUN_00d8aac0() {
 }
 
 // @f3 0x00d8c6a0
+// Exit code: destroys the setting "fCombatSearchInteriorMinRadius".
 namespace close_00d8c6a0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f894;
@@ -7739,6 +8119,7 @@ void FUN_00d8c6a0()
 }
 
 // @f3 0x00d8d720
+// Exit code: destroys the setting "fGunDecalCameraDistance".
 namespace f3_00d8d720 {
 struct Obj {
     void FUN_00403170();
@@ -7751,6 +8132,7 @@ void __cdecl FUN_00d8d720() {
 }
 
 // @f3 0x00d8a910
+// Exit code: destroys the setting "fDaytimeColorExtension".
 struct CleanupB_00d8a910 {
     void FUN_00403170();
 };
@@ -7779,6 +8161,7 @@ void __cdecl FUN_00d97970() {
 }
 
 // @f3 0x00d89850
+// Exit code: destroys the setting "fFurnitureMarker25HeadingDelta".
 struct CleanupB_00d89850 {
     void FUN_00403170();
 };
@@ -7789,6 +8172,7 @@ void FUN_00d89850()
 }
 
 // @f3 0x00d92450
+// Exit code: destroys the setting "sNosetilt".
 struct Obj_d92450 {
     void FUN_00403170();
 };
@@ -7810,11 +8194,13 @@ void __cdecl FUN_00d884c0() {
 }
 
 // @f3 0x00d88f20
+// Exit code: destroys the setting "iMaxArrowsInQuiver".
 struct StaticCleanupA161 { void FUN_00403170(); };
 extern StaticCleanupA161 DAT_00f4d9dc;
 void __cdecl FUN_00d88f20() { DAT_00f4d9dc.FUN_00403170(); }
 
 // @f3 0x00d867c0
+// Exit code: destroys the setting "sMagicCastInsufficientSkill".
 namespace Cleanup_00d867c0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f46ac0;
@@ -7834,11 +8220,13 @@ void __cdecl FUN_00d89e50() {
 }
 
 // @f3 0x00d8fc00
+// Exit code: destroys the setting "iXPRewardKillOpponent".
 struct StaticCleanupA162 { void FUN_00403170(); };
 extern StaticCleanupA162 DAT_00f620e4;
 void __cdecl FUN_00d8fc00() { DAT_00f620e4.FUN_00403170(); }
 
 // @f3 0x00d90880
+// Exit code: destroys the setting "iShockBranchNumBolts".
 namespace f3_00d90880 {
 struct Obj {
     void FUN_00403170();
@@ -7851,6 +8239,7 @@ void __cdecl FUN_00d90880() {
 }
 
 // @f3 0x00d90040
+// Exit code: destroys the setting "fSpeechChallengeSpeechBase".
 struct StaticCleanupA163 { void FUN_00403170(); };
 extern StaticCleanupA163 DAT_00f62414;
 void __cdecl FUN_00d90040() { DAT_00f62414.FUN_00403170(); }
@@ -7867,6 +8256,7 @@ void FUN_00d98bd0()
 }
 
 // @f3 0x00d8cea0
+// Exit code: destroys the setting "fVatsShotgunSpreadRatio".
 namespace Cleanup_00d8cea0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5fe94;
@@ -7874,6 +8264,7 @@ void FUN_00d8cea0() { DAT_00f5fe94.FUN_00403170(); }
 }
 
 // @f3 0x00d8ca40
+// Exit code: destroys the setting "fCombatLowFleeingTargetHitPercent".
 namespace f3_00d8ca40 {
 struct Obj {
     void FUN_00403170();
@@ -7886,6 +8277,7 @@ void __cdecl FUN_00d8ca40() {
 }
 
 // @f3 0x00d908c0
+// Exit code: destroys the setting "fShockBranchSegmentLength".
 namespace close_00d908c0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62a80;
@@ -7896,11 +8288,13 @@ void FUN_00d908c0()
 }
 
 // @f3 0x00d8cdb0
+// Exit code: destroys the setting "fVATSCameraMinTime".
 struct StaticCleanupA164 { void FUN_00403170(); };
 extern StaticCleanupA164 DAT_00f5fde0;
 void __cdecl FUN_00d8cdb0() { DAT_00f5fde0.FUN_00403170(); }
 
 // @f3 0x00d8c8c0
+// Exit code: destroys the setting "fCombatThreatExplosiveObjectThreatTime".
 namespace f3_00d8c8c0 {
 struct Obj {
     void FUN_00403170();
@@ -7913,11 +8307,13 @@ void __cdecl FUN_00d8c8c0() {
 }
 
 // @f3 0x00d87650
+// Exit code: destroys the setting "sKarmicTitleEvil28".
 struct CleanupObjectD87650 { void FUN_00403170(); };
 extern CleanupObjectD87650 DAT_00f4a61c;
 void __cdecl FUN_00d87650(){DAT_00f4a61c.FUN_00403170();}
 
 // @f3 0x00d930b0
+// Exit code: destroys the setting "sNew".
 namespace close_00d930b0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64790;
@@ -7928,6 +8324,7 @@ void FUN_00d930b0()
 }
 
 // @f3 0x00d8de90
+// Exit code: destroys the setting "sActivateNPCCalmed".
 namespace f3_00d8de90 {
 struct Obj {
     void FUN_00403170();
@@ -7940,11 +8337,13 @@ void __cdecl FUN_00d8de90() {
 }
 
 // @f3 0x00d8e880
+// Exit code: destroys the setting "iHorseTurnDegreesPerSecond".
 struct StaticCleanupA165 { void FUN_00403170(); };
 extern StaticCleanupA165 DAT_00f61244;
 void __cdecl FUN_00d8e880() { DAT_00f61244.FUN_00403170(); }
 
 // @f3 0x00d8baf0
+// Exit code: destroys the setting "fKarmaModStealing".
 namespace Cleanup_00d8baf0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5eeb0;
@@ -7965,11 +8364,13 @@ void __cdecl FUN_00d88cc0() {
 }
 
 // @f3 0x00d8a800
+// Exit code: destroys the setting "fMasserSpeed".
 struct CleanupObjectD8a800 { void FUN_00403170(); };
 extern CleanupObjectD8a800 DAT_00f5df60;
 void __cdecl FUN_00d8a800(){DAT_00f5df60.FUN_00403170();}
 
 // @f3 0x00d92100
+// Exit code: destroys the setting "sFaceforehead".
 namespace close_00d92100 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f63bcc;
@@ -7985,6 +8386,7 @@ extern StaticCleanupA166 DAT_0107bccc;
 void __cdecl FUN_00d97b60() { DAT_0107bccc.FUN_00491490(); }
 
 // @f3 0x00d91660
+// Exit code: destroys the setting "sKarmaMajorGainedImage".
 struct CleanupB_00d91660 {
     void FUN_00403170();
 };
@@ -7995,6 +8397,7 @@ void FUN_00d91660()
 }
 
 // @f3 0x00d8c810
+// Exit code: destroys the setting "fCombatDialogueAvoidThreatMaxElapsedTime".
 namespace f3_00d8c810 {
 struct Obj {
     void FUN_00403170();
@@ -8023,6 +8426,7 @@ extern CleanupObjectD97c00 DAT_0107bbf4;
 void __cdecl FUN_00d97c00(){DAT_0107bbf4.FUN_004310a0();}
 
 // @f3 0x00d94040
+// Exit code: destroys the setting "sAreaText".
 namespace Cleanup_00d94040 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f6533c;
@@ -8041,6 +8445,7 @@ void FUN_00d86f90()
 }
 
 // @f3 0x00d93aa0
+// Exit code: destroys the setting "sForceLock".
 namespace f3_00d93aa0 {
 struct Obj {
     void FUN_00403170();
@@ -8062,11 +8467,13 @@ void __cdecl FUN_00d96280() {
 }   // namespace f3m_00d96280
 
 // @f3 0x00d8f830
+// Exit code: destroys the setting "iClassThief".
 struct StaticCleanupA168 { void FUN_00403170(); };
 extern StaticCleanupA168 DAT_00f61e08;
 void __cdecl FUN_00d8f830() { DAT_00f61e08.FUN_00403170(); }
 
 // @f3 0x00d8c7e0
+// Exit code: destroys the setting "fCombatDialogueFireExplosiveMinElapsedTime".
 namespace f3_00d8c7e0 {
 struct Obj {
     void FUN_00403170();
@@ -8079,11 +8486,13 @@ void __cdecl FUN_00d8c7e0() {
 }
 
 // @f3 0x00d8fc90
+// Exit code: destroys the setting "fZKeyMaxForce".
 struct CleanupObjectD8fc90 { void FUN_00403170(); };
 extern CleanupObjectD8fc90 DAT_00f62150;
 void __cdecl FUN_00d8fc90(){DAT_00f62150.FUN_00403170();}
 
 // @f3 0x00d92b20
+// Exit code: destroys the setting "sRSMShapeOption22".
 namespace f3_00d92b20 {
 struct Obj {
     void FUN_00403170();
@@ -8113,11 +8522,13 @@ void FUN_00d90b40() { DAT_010732a8.FUN_004310a0(); }
 }
 
 // @f3 0x00d8ba30
+// Exit code: destroys the setting "fSandboxDurationMultWandering".
 struct CleanupObjectD8ba30 { void FUN_00403170(); };
 extern CleanupObjectD8ba30 DAT_00f5ee20;
 void __cdecl FUN_00d8ba30(){DAT_00f5ee20.FUN_00403170();}
 
 // @f3 0x00d8c040
+// Exit code: destroys the setting "fCombatAvoidThreatsChance".
 namespace close_00d8c040 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f3cc;
@@ -8128,6 +8539,7 @@ void FUN_00d8c040()
 }
 
 // @f3 0x00d86740
+// Exit code: destroys the setting "sMagicEffectItemAbsorb".
 namespace f3_00d86740 {
 struct Obj {
     void FUN_00403170();
@@ -8140,6 +8552,7 @@ void __cdecl FUN_00d86740() {
 }
 
 // @f3 0x00d8fd70
+// Exit code: destroys the setting "sRagdollDataDefault".
 namespace f3_00d8fd70 {
 struct Obj {
     void FUN_00403170();
@@ -8157,6 +8570,7 @@ extern CleanupObjectD89c80 DAT_010715b0;
 void __cdecl FUN_00d89c80(){DAT_010715b0.FUN_005e4e20();}
 
 // @f3 0x00d88e70
+// Exit code: destroys the setting "sTerminalServerText1".
 namespace Cleanup_00d88e70 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4d924;
@@ -8164,6 +8578,7 @@ void FUN_00d88e70() { DAT_00f4d924.FUN_00403170(); }
 }
 
 // @f3 0x00d924e0
+// Exit code: destroys the setting "sBeardcircle".
 struct CleanupB_00d924e0 {
     void FUN_00403170();
 };
@@ -8174,11 +8589,13 @@ void FUN_00d924e0()
 }
 
 // @f3 0x00d8f480
+// Exit code: destroys the setting "fSplashSoundLight".
 struct CleanupObjectD8f480 { void FUN_00403170(); };
 extern CleanupObjectD8f480 DAT_00f61b44;
 void __cdecl FUN_00d8f480(){DAT_00f61b44.FUN_00403170();}
 
 // @f3 0x00d91850
+// Exit code: destroys the setting "iHUDCompassIconBlinkThresholdBlinkTime".
 namespace f3_00d91850 {
 struct Obj {
     void FUN_00403170();
@@ -8201,6 +8618,7 @@ void FUN_00d95fe0()
 }
 
 // @f3 0x00d97470
+// Exit code: destroys the setting "sAbortText".
 namespace Cleanup_00d97470 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f6de00;
@@ -8214,6 +8632,7 @@ extern CleanupObjectD87c80 DAT_0106e0a8;
 void __cdecl FUN_00d87c80(){DAT_0106e0a8.FUN_004310a0();}
 
 // @f3 0x00d94c70
+// Exit code: destroys the setting "sActionPointsDrop".
 namespace f3_00d94c70 {
 struct Obj {
     void FUN_00403170();
@@ -8226,6 +8645,7 @@ void __cdecl FUN_00d94c70() {
 }
 
 // @f3 0x00d8ed20
+// Exit code: destroys the setting "fPersAdmireStre".
 namespace f3_00d8ed20 {
 struct Obj {
     void FUN_00403170();
@@ -8293,6 +8713,7 @@ void __cdecl FUN_00d8a4c0() {
 }
 
 // @f3 0x00d90dc0
+// Exit code: destroys the setting "sOn".
 namespace f3_00d90dc0 {
 struct Obj {
     void FUN_00403170();
@@ -8316,6 +8737,7 @@ void FUN_00d97040()
 }
 
 // @f3 0x00d93130
+// Exit code: destroys the setting "sDefaults".
 namespace f3_00d93130 {
 struct Obj {
     void FUN_00403170();
@@ -8328,6 +8750,7 @@ void __cdecl FUN_00d93130() {
 }
 
 // @f3 0x00d8caa0
+// Exit code: destroys the setting "fAIPowerAttackFatigueBase".
 struct CleanupObjectD8caa0 { void FUN_00403170(); };
 extern CleanupObjectD8caa0 DAT_00f5fb94;
 void __cdecl FUN_00d8caa0(){DAT_00f5fb94.FUN_00403170();}
@@ -8343,6 +8766,7 @@ void FUN_00d882f0()
 }
 
 // @f3 0x00d94840
+// Exit code: destroys the setting "fEyeHeadingMaxOffsetEmotionNeutral".
 namespace f3_00d94840 {
 struct Obj {
     void FUN_00403170();
@@ -8355,6 +8779,7 @@ void __cdecl FUN_00d94840() {
 }
 
 // @f3 0x00d90ca0
+// Exit code: destroys the setting "sOk".
 struct StaticCleanupA171 { void FUN_00403170(); };
 extern StaticCleanupA171 DAT_00f62c84;
 void __cdecl FUN_00d90ca0() { DAT_00f62c84.FUN_00403170(); }
@@ -8373,6 +8798,7 @@ void __cdecl FUN_00d9a470() {
 }
 
 // @f3 0x00d88fc0
+// Exit code: destroys the setting "fFurnitureMarker03DeltaY".
 namespace f3_00d88fc0 {
 struct Obj {
     void FUN_00403170();
@@ -8385,16 +8811,19 @@ void __cdecl FUN_00d88fc0() {
 }
 
 // @f3 0x00d8f8e0
+// Exit code: destroys the setting "fMaxArmorRating".
 struct StaticCleanupA172 { void FUN_00403170(); };
 extern StaticCleanupA172 DAT_00f61e8c;
 void __cdecl FUN_00d8f8e0() { DAT_00f61e8c.FUN_00403170(); }
 
 // @f3 0x00d8d6e0
+// Exit code: destroys the setting "fGunShellLifetime".
 struct CleanupObjectD8d6e0 { void FUN_00403170(); };
 extern CleanupObjectD8d6e0 DAT_00f604c4;
 void __cdecl FUN_00d8d6e0(){DAT_00f604c4.FUN_00403170();}
 
 // @f3 0x00d8e8c0
+// Exit code: destroys the setting "iFallLegDamageChance".
 struct S_00d8e8c0 {
     void __thiscall FUN_00403170();
 };
@@ -8416,6 +8845,7 @@ void __cdecl FUN_00d9a350() {
 }
 
 // @f3 0x00d8d5d0
+// Exit code: destroys the setting "fGunSpreadArmMult".
 namespace close_00d8d5d0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f603f8;
@@ -8426,11 +8856,13 @@ void FUN_00d8d5d0()
 }
 
 // @f3 0x00d919b0
+// Exit code: destroys the setting "sInventoryApparel".
 struct StaticCleanupA173 { void FUN_00403170(); };
 extern StaticCleanupA173 DAT_00f63650;
 void __cdecl FUN_00d919b0() { DAT_00f63650.FUN_00403170(); }
 
 // @f3 0x00d8fad0
+// Exit code: destroys the setting "fGameplayImpulseScale".
 struct CleanupB_00d8fad0 {
     void FUN_00403170();
 };
@@ -8441,6 +8873,7 @@ void FUN_00d8fad0()
 }
 
 // @f3 0x00d891f0
+// Exit code: destroys the setting "fFurnitureMarker15DeltaX".
 namespace Cleanup_00d891f0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4df30;
@@ -8454,6 +8887,7 @@ extern CleanupObjectD95920 DAT_01075c74;
 void __cdecl FUN_00d95920(){DAT_01075c74.FUN_004310a0();}
 
 // @f3 0x00d8ede0
+// Exit code: destroys the setting "fPersBullyAggr".
 namespace f3_00d8ede0 {
 struct Obj {
     void FUN_00403170();
@@ -8489,6 +8923,7 @@ void __cdecl FUN_00d86fd0() {
 }
 
 // @f3 0x00d91350
+// Exit code: destroys the setting "iHackingMinWords".
 struct CleanupB_00d91350 {
     void FUN_00403170();
 };
@@ -8504,6 +8939,7 @@ extern StaticCleanupA174 DAT_0107b14c;
 void __cdecl FUN_00d977d0() { DAT_0107b14c.FUN_004310a0(); }
 
 // @f3 0x00d88ef0
+// Exit code: destroys the setting "sTerminalServerText9".
 struct CleanupObjectD88ef0 { void FUN_00403170(); };
 extern CleanupObjectD88ef0 DAT_00f4d984;
 void __cdecl FUN_00d88ef0(){DAT_00f4d984.FUN_00403170();}
@@ -8520,6 +8956,7 @@ void __cdecl FUN_00d83a30() {
 }   // namespace f3m_00d83a30
 
 // @f3 0x00d93930
+// Exit code: destroys the setting "sCantRemoveWornItem".
 namespace close_00d93930 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64df0;
@@ -8530,11 +8967,13 @@ void FUN_00d93930()
 }
 
 // @f3 0x00d90f60
+// Exit code: destroys the setting "sSell".
 struct StaticCleanupA175 { void FUN_00403170(); };
 extern StaticCleanupA175 DAT_00f62e94;
 void __cdecl FUN_00d90f60() { DAT_00f62e94.FUN_00403170(); }
 
 // @f3 0x00d8f690
+// Exit code: destroys the setting "fRumbleStruckTime".
 namespace Cleanup_00d8f690 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61cd0;
@@ -8542,6 +8981,7 @@ void FUN_00d8f690() { DAT_00f61cd0.FUN_00403170(); }
 }
 
 // @f3 0x00d8be20
+// Exit code: destroys the setting "fAVDTagSkillBonus".
 struct CleanupB_00d8be20 {
     void FUN_00403170();
 };
@@ -8570,6 +9010,7 @@ extern CleanupObjectD99150 DAT_0116da28;
 void __cdecl FUN_00d99150(){DAT_0116da28.FUN_004310a0();}
 
 // @f3 0x00d94670
+// Exit code: destroys the setting "fTrackXY".
 namespace close_00d94670 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f657ec;
@@ -8580,6 +9021,7 @@ void FUN_00d94670()
 }
 
 // @f3 0x00d8e5d0
+// Exit code: destroys the setting "fActorWeaponDesirabilityDamageMult".
 struct StaticCleanupA176 { void FUN_00403170(); };
 extern StaticCleanupA176 DAT_00f61040;
 void __cdecl FUN_00d8e5d0() { DAT_00f61040.FUN_00403170(); }
@@ -8598,11 +9040,13 @@ void __cdecl FUN_00d95890() {
 }
 
 // @f3 0x00d86b10
+// Exit code: destroys the setting "sLockLevelNameEasy".
 struct CleanupObjectD86b10 { void FUN_00403170(); };
 extern CleanupObjectD86b10 DAT_00f47cd8;
 void __cdecl FUN_00d86b10(){DAT_00f47cd8.FUN_00403170();}
 
 // @f3 0x00d88ee0
+// Exit code: destroys the setting "sTerminalServerText8".
 struct CleanupB_00d88ee0 {
     void FUN_00403170();
 };
@@ -8613,6 +9057,7 @@ void FUN_00d88ee0()
 }
 
 // @f3 0x00d8ea00
+// Exit code: destroys the setting "iBarterDispositionPenalty".
 namespace Cleanup_00d8ea00 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61364;
@@ -8620,6 +9065,7 @@ void FUN_00d8ea00() { DAT_00f61364.FUN_00403170(); }
 }
 
 // @f3 0x00d922f0
+// Exit code: destroys the setting "sMouthhappy".
 struct StaticCleanupA177 { void FUN_00403170(); };
 extern StaticCleanupA177 DAT_00f63d40;
 void __cdecl FUN_00d922f0() { DAT_00f63d40.FUN_00403170(); }
@@ -8638,11 +9084,13 @@ void __cdecl FUN_00d95870() {
 }
 
 // @f3 0x00d8f9c0
+// Exit code: destroys the setting "fActorAnimZAdjust".
 struct CleanupObjectD8f9c0 { void FUN_00403170(); };
 extern CleanupObjectD8f9c0 DAT_00f61f34;
 void __cdecl FUN_00d8f9c0(){DAT_00f61f34.FUN_00403170();}
 
 // @f3 0x00d92dc0
+// Exit code: destroys the setting "sRSMToneOption20".
 struct CleanupB_00d92dc0 {
     void FUN_00403170();
 };
@@ -8653,6 +9101,7 @@ void FUN_00d92dc0()
 }
 
 // @f3 0x00d87040
+// Exit code: destroys the setting "fDefaultFatigue".
 namespace f3_00d87040 {
 struct Obj {
     void FUN_00403170();
@@ -8682,6 +9131,7 @@ void FUN_00d97820()
 }
 
 // @f3 0x00d86a40
+// Exit code: destroys the setting "fMagicFogOptimalDistance".
 struct CleanupB_00d86a40 {
     void FUN_00403170();
 };
@@ -8692,6 +9142,7 @@ void FUN_00d86a40()
 }
 
 // @f3 0x00d8ee80
+// Exit code: destroys the setting "fPersBoastEner".
 namespace Cleanup_00d8ee80 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f616c4;
@@ -8699,6 +9150,7 @@ void FUN_00d8ee80() { DAT_00f616c4.FUN_00403170(); }
 }
 
 // @f3 0x00d8bb40
+// Exit code: destroys the setting "fFollowRunMaxSpeedupMultiplier".
 namespace f3_00d8bb40 {
 struct Obj {
     void FUN_00403170();
@@ -8711,6 +9163,7 @@ void __cdecl FUN_00d8bb40() {
 }
 
 // @f3 0x00d88e80
+// Exit code: destroys the setting "sTerminalServerText2".
 struct CleanupB_00d88e80 {
     void FUN_00403170();
 };
@@ -8721,6 +9174,7 @@ void FUN_00d88e80()
 }
 
 // @f3 0x00d8c830
+// Exit code: destroys the setting "fCombatDialogueFleeMaxElapsedTime".
 namespace f3_00d8c830 {
 struct Obj {
     void FUN_00403170();
@@ -8733,6 +9187,7 @@ void __cdecl FUN_00d8c830() {
 }
 
 // @f3 0x00d8edd0
+// Exit code: destroys the setting "fPersJokePers".
 namespace Cleanup_00d8edd0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61640;
@@ -8740,6 +9195,7 @@ void FUN_00d8edd0() { DAT_00f61640.FUN_00403170(); }
 }
 
 // @f3 0x00d86970
+// Exit code: destroys the setting "sMagicRangeSelf".
 struct CleanupB_00d86970 {
     void FUN_00403170();
 };
@@ -8763,6 +9219,7 @@ void __cdecl FUN_00d97d30() {
 }
 
 // @f3 0x00d89280
+// Exit code: destroys the setting "fFurnitureMarker18DeltaX".
 namespace f3_00d89280 {
 struct Obj {
     void FUN_00403170();
@@ -8775,6 +9232,7 @@ void __cdecl FUN_00d89280() {
 }
 
 // @f3 0x00d924c0
+// Exit code: destroys the setting "sBeardlight".
 namespace Cleanup_00d924c0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f63e9c;
@@ -8782,6 +9240,7 @@ void FUN_00d924c0() { DAT_00f63e9c.FUN_00403170(); }
 }
 
 // @f3 0x00d8f340
+// Exit code: destroys the setting "fBuoyancyBottle".
 namespace f3_00d8f340 {
 struct Obj {
     void FUN_00403170();
@@ -8794,6 +9253,7 @@ void __cdecl FUN_00d8f340() {
 }
 
 // @f3 0x00d94f10
+// Exit code: destroys the setting "iXPLevelHackComputerVeryHard".
 namespace f3_00d94f10 {
 struct Obj {
     void FUN_00403170();
@@ -8806,6 +9266,7 @@ void __cdecl FUN_00d94f10() {
 }
 
 // @f3 0x00d8e020
+// Exit code: destroys the setting "iDismemberBloodDecalCount".
 struct CleanupObjectD8e020 { void FUN_00403170(); };
 extern CleanupObjectD8e020 DAT_00f60bb4;
 void __cdecl FUN_00d8e020(){DAT_00f60bb4.FUN_00403170();}
@@ -8823,11 +9284,13 @@ void __cdecl FUN_00d97a90() {
 }
 
 // @f3 0x00d92d50
+// Exit code: destroys the setting "sRSMToneOption13".
 struct StaticCleanupA181 { void FUN_00403170(); };
 extern StaticCleanupA181 DAT_00f64508;
 void __cdecl FUN_00d92d50() { DAT_00f64508.FUN_00403170(); }
 
 // @f3 0x00d8f1e0
+// Exit code: destroys the setting "fPotionMortPestleMult".
 struct CleanupB_00d8f1e0 {
     void FUN_00403170();
 };
@@ -8838,6 +9301,7 @@ void FUN_00d8f1e0()
 }
 
 // @f3 0x00d895a0
+// Exit code: destroys the setting "fFurnitureMarker34DeltaZ".
 namespace Cleanup_00d895a0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4e1f4;
@@ -8855,6 +9319,7 @@ void FUN_00d99a00()
 }
 
 // @f3 0x00d8a950
+// Exit code: destroys the setting "fStarsRotateZAxis".
 namespace f3_00d8a950 {
 struct Obj {
     void FUN_00403170();
@@ -8890,6 +9355,7 @@ void FUN_00d8a350()
 }
 
 // @f3 0x00d8ac70
+// Exit code: destroys the setting "fDispTargetCharBase".
 namespace close_00d8ac70 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e3d0;
@@ -8900,16 +9366,19 @@ void FUN_00d8ac70()
 }
 
 // @f3 0x00d8ab10
+// Exit code: destroys the setting "fSneakDistanceAttenuationExponent".
 struct StaticCleanupA183 { void FUN_00403170(); };
 extern StaticCleanupA183 DAT_00f5e2c8;
 void __cdecl FUN_00d8ab10() { DAT_00f5e2c8.FUN_00403170(); }
 
 // @f3 0x00d8e090
+// Exit code: destroys the setting "fBloodSplatterMinOpacity".
 struct CleanupObjectD8e090 { void FUN_00403170(); };
 extern CleanupObjectD8e090 DAT_00f60c08;
 void __cdecl FUN_00d8e090(){DAT_00f60c08.FUN_00403170();}
 
 // @f3 0x00d8fef0
+// Exit code: destroys the setting "iXPBumpBase".
 namespace f3_00d8fef0 {
 struct Obj {
     void FUN_00403170();
@@ -8922,6 +9391,7 @@ void __cdecl FUN_00d8fef0() {
 }
 
 // @f3 0x00d8b080
+// Exit code: destroys the setting "fAIEnergyLevelBase".
 namespace Cleanup_00d8b080 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5e6dc;
@@ -8939,6 +9409,7 @@ void FUN_00d97720()
 }
 
 // @f3 0x00d8d4e0
+// Exit code: destroys the setting "fFatigueBlockSkillBase".
 namespace close_00d8d4e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60344;
@@ -8961,11 +9432,13 @@ void __cdecl FUN_00d88710() {
 }
 
 // @f3 0x00d8be60
+// Exit code: destroys the setting "fAVDRadResistEnduranceOffset".
 struct StaticCleanupA184 { void FUN_00403170(); };
 extern StaticCleanupA184 DAT_00f5f184;
 void __cdecl FUN_00d8be60() { DAT_00f5f184.FUN_00403170(); }
 
 // @f3 0x00d92400
+// Exit code: destroys the setting "sNoseselliondown".
 struct CleanupB_00d92400 {
     void FUN_00403170();
 };
@@ -8986,6 +9459,7 @@ void FUN_00d87840()
 }
 
 // @f3 0x00d8ce70
+// Exit code: destroys the setting "fVATSStrangerDistance".
 namespace f3_00d8ce70 {
 struct Obj {
     void FUN_00403170();
@@ -8998,11 +9472,13 @@ void __cdecl FUN_00d8ce70() {
 }
 
 // @f3 0x00d946b0
+// Exit code: destroys the setting "fTrackEyeZ".
 struct StaticCleanupA185 { void FUN_00403170(); };
 extern StaticCleanupA185 DAT_00f6581c;
 void __cdecl FUN_00d946b0() { DAT_00f6581c.FUN_00403170(); }
 
 // @f3 0x00d8fe20
+// Exit code: destroys the setting "fVATSSmartCameraCheckHeight".
 struct CleanupObjectD8fe20 { void FUN_00403170(); };
 extern CleanupObjectD8fe20 DAT_00f6227c;
 void __cdecl FUN_00d8fe20(){DAT_00f6227c.FUN_00403170();}
@@ -9019,6 +9495,7 @@ void __cdecl FUN_00d84e50() {
 }   // namespace f3m_00d84e50
 
 // @f3 0x00d93b40
+// Exit code: destroys the setting "sOutOfLockpicks".
 struct CleanupB_00d93b40 {
     void FUN_00403170();
 };
@@ -9040,6 +9517,7 @@ void FUN_00d98c60()
 }
 
 // @f3 0x00d928c0
+// Exit code: destroys the setting "sRSMHair".
 namespace f3_00d928c0 {
 struct Obj {
     void FUN_00403170();
@@ -9064,6 +9542,7 @@ extern CleanupObjectD87f30 DAT_0106f76c;
 void __cdecl FUN_00d87f30(){DAT_0106f76c.FUN_004310a0();}
 
 // @f3 0x00d93b50
+// Exit code: destroys the setting "sLockBroken".
 struct CleanupB_00d93b50 {
     void FUN_00403170();
 };
@@ -9074,6 +9553,7 @@ void FUN_00d93b50()
 }
 
 // @f3 0x00d92150
+// Exit code: destroys the setting "sBrowRidgeInner".
 namespace f3_00d92150 {
 struct Obj {
     void FUN_00403170();
@@ -9086,6 +9566,7 @@ void __cdecl FUN_00d92150() {
 }
 
 // @f3 0x00d89970
+// Exit code: destroys the setting "iLevCreaLevelDifferenceMax".
 struct StaticCleanupA187 { void FUN_00403170(); };
 extern StaticCleanupA187 DAT_00f4e568;
 void __cdecl FUN_00d89970() { DAT_00f4e568.FUN_00403170(); }
@@ -9102,11 +9583,13 @@ void FUN_00d972e0()
 }
 
 // @f3 0x00d86880
+// Exit code: destroys the setting "sMagicTypeSpell".
 struct CleanupObjectD86880 { void FUN_00403170(); };
 extern CleanupObjectD86880 DAT_00f46c34;
 void __cdecl FUN_00d86880(){DAT_00f46c34.FUN_00403170();}
 
 // @f3 0x00d93ca0
+// Exit code: destroys the setting "sSaveGameIsCorrupt".
 struct StaticCleanupA188 { void FUN_00403170(); };
 extern StaticCleanupA188 DAT_00f65084;
 void __cdecl FUN_00d93ca0() { DAT_00f65084.FUN_00403170(); }
@@ -9124,6 +9607,7 @@ void __cdecl FUN_00d97250() {
 }
 
 // @f3 0x00d89540
+// Exit code: destroys the setting "fFurnitureMarker32DeltaZ".
 namespace close_00d89540 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4e1ac;
@@ -9134,6 +9618,7 @@ void FUN_00d89540()
 }
 
 // @f3 0x00d8db10
+// Exit code: destroys the setting "fMinesBlinkSlow".
 namespace f3_00d8db10 {
 struct Obj {
     void FUN_00403170();
@@ -9146,11 +9631,13 @@ void __cdecl FUN_00d8db10() {
 }
 
 // @f3 0x00d8ca30
+// Exit code: destroys the setting "fCombatLowTargetHitPercent".
 struct CleanupObjectD8ca30 { void FUN_00403170(); };
 extern CleanupObjectD8ca30 DAT_00f5fb40;
 void __cdecl FUN_00d8ca30(){DAT_00f5fb40.FUN_00403170();}
 
 // @f3 0x00d8d880
+// Exit code: destroys the setting "fIronSightsFOVTimeChange".
 struct CleanupB_00d8d880 {
     void FUN_00403170();
 };
@@ -9161,6 +9648,7 @@ void FUN_00d8d880()
 }
 
 // @f3 0x00d8b4b0
+// Exit code: destroys the setting "fVanityModeAutoXSpeed".
 namespace close_00d8b4b0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5ea00;
@@ -9171,6 +9659,7 @@ void FUN_00d8b4b0()
 }
 
 // @f3 0x00d8c0d0
+// Exit code: destroys the setting "fPickupWeaponMeleeDistanceMin".
 namespace f3_00d8c0d0 {
 struct Obj {
     void FUN_00403170();
@@ -9183,6 +9672,7 @@ void __cdecl FUN_00d8c0d0() {
 }
 
 // @f3 0x00d91300
+// Exit code: destroys the setting "iHackingInputRate".
 namespace f3_00d91300 {
 struct Obj {
     void FUN_00403170();
@@ -9202,6 +9692,7 @@ void FUN_00d88220() { DAT_0106f8e8.FUN_004310a0(); }
 }
 
 // @f3 0x00d8eaa0
+// Exit code: destroys the setting "iLevelUp03Mult".
 namespace Cleanup_00d8eaa0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f613dc;
@@ -9215,6 +9706,7 @@ extern StaticCleanupA191 DAT_010f2bc0;
 void __cdecl FUN_00d98950() { DAT_010f2bc0.FUN_004310a0(); }
 
 // @f3 0x00d92e30
+// Exit code: destroys the setting "sChangeItemSelection".
 struct CleanupB_00d92e30 {
     void FUN_00403170();
 };
@@ -9225,6 +9717,7 @@ void FUN_00d92e30()
 }
 
 // @f3 0x00d946c0
+// Exit code: destroys the setting "fTrackDeadZoneXY".
 struct StaticCleanupA192 { void FUN_00403170(); };
 extern StaticCleanupA192 DAT_00f65828;
 void __cdecl FUN_00d946c0() { DAT_00f65828.FUN_00403170(); }
@@ -9240,6 +9733,7 @@ void FUN_00d98130()
 }
 
 // @f3 0x00d8e1b0
+// Exit code: destroys the setting "fCombatDamageBonusSneakingMult".
 struct StaticCleanupA193 { void FUN_00403170(); };
 extern StaticCleanupA193 DAT_00f60ce0;
 void __cdecl FUN_00d8e1b0() { DAT_00f60ce0.FUN_00403170(); }
@@ -9262,6 +9756,7 @@ void FUN_00d87e70() { DAT_0106f628.FUN_004310a0(); }
 }
 
 // @f3 0x00d91640
+// Exit code: destroys the setting "sKarmaMajorLost".
 namespace close_00d91640 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f633bc;
@@ -9272,11 +9767,13 @@ void FUN_00d91640()
 }
 
 // @f3 0x00d94130
+// Exit code: destroys the setting "sNoPickPocketAgain".
 struct StaticCleanupA194 { void FUN_00403170(); };
 extern StaticCleanupA194 DAT_00f653f0;
 void __cdecl FUN_00d94130() { DAT_00f653f0.FUN_00403170(); }
 
 // @f3 0x00d94e30
+// Exit code: destroys the setting "iXPRewardKillOpponentVeryEasy".
 namespace close_00d94e30 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f66594;
@@ -9287,6 +9784,7 @@ void FUN_00d94e30()
 }
 
 // @f3 0x00d8da10
+// Exit code: destroys the setting "fProjectileKnockMultBiped".
 struct StaticCleanupA195 { void FUN_00403170(); };
 extern StaticCleanupA195 DAT_00f60728;
 void __cdecl FUN_00d8da10() { DAT_00f60728.FUN_00403170(); }
@@ -9299,6 +9797,7 @@ void FUN_00d967a0() { DAT_01077a5c.FUN_004310a0(); }
 }
 
 // @f3 0x00d90740
+// Exit code: destroys the setting "fMagicTrackingMultBolt".
 struct CleanupObjectD90740 { void FUN_00403170(); };
 extern CleanupObjectD90740 DAT_00f62960;
 void __cdecl FUN_00d90740(){DAT_00f62960.FUN_00403170();}
@@ -9315,6 +9814,7 @@ void FUN_00d96660()
 }
 
 // @f3 0x00d88960
+// Exit code: destroys the setting "sSeasonFall".
 namespace close_00d88960 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4cf64;
@@ -9325,6 +9825,7 @@ void FUN_00d88960()
 }
 
 // @f3 0x00d90e10
+// Exit code: destroys the setting "sAddItemtoSpellList".
 struct StaticCleanupA196 { void FUN_00403170(); };
 extern StaticCleanupA196 DAT_00f62d98;
 void __cdecl FUN_00d90e10() { DAT_00f62d98.FUN_00403170(); }
@@ -9336,6 +9837,7 @@ extern CleanupObjectD972a0 DAT_0107a528;
 void __cdecl FUN_00d972a0(){DAT_0107a528.FUN_004310a0();}
 
 // @f3 0x00d8bbb0
+// Exit code: destroys the setting "fFollowSpaceBetweenFollowers".
 struct CleanupB_00d8bbb0 {
     void FUN_00403170();
 };
@@ -9346,6 +9848,7 @@ void FUN_00d8bbb0()
 }
 
 // @f3 0x00d8ff80
+// Exit code: destroys the setting "fDiffMultHPByPCE".
 namespace close_00d8ff80 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62384;
@@ -9356,11 +9859,13 @@ void FUN_00d8ff80()
 }
 
 // @f3 0x00d8fc50
+// Exit code: destroys the setting "iDialogueDispositionFriendValue".
 struct StaticCleanupA197 { void FUN_00403170(); };
 extern StaticCleanupA197 DAT_00f62120;
 void __cdecl FUN_00d8fc50() { DAT_00f62120.FUN_00403170(); }
 
 // @f3 0x00d8de10
+// Exit code: destroys the setting "fAICombatNoAreaEffectAllyDistance".
 namespace Cleanup_00d8de10 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f60a28;
@@ -9380,11 +9885,13 @@ void __cdecl FUN_00d88190() {
 }
 
 // @f3 0x00d94740
+// Exit code: destroys the setting "fEyeHeadingMaxOffsetEmotionHappy".
 struct StaticCleanupA198 { void FUN_00403170(); };
 extern StaticCleanupA198 DAT_00f65888;
 void __cdecl FUN_00d94740() { DAT_00f65888.FUN_00403170(); }
 
 // @f3 0x00d8e530
+// Exit code: destroys the setting "fVATSGrenadeRangeMin".
 struct CleanupObjectD8e530 { void FUN_00403170(); };
 extern CleanupObjectD8e530 DAT_00f60f80;
 void __cdecl FUN_00d8e530(){DAT_00f60f80.FUN_00403170();}
@@ -9400,6 +9907,7 @@ void FUN_00d86ce0()
 }
 
 // @f3 0x00d909e0
+// Exit code: destroys the setting "fAbsorbMoveSpeed".
 namespace close_00d909e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62b58;
@@ -9410,6 +9918,7 @@ void FUN_00d909e0()
 }
 
 // @f3 0x00d8f660
+// Exit code: destroys the setting "fPainDelay".
 namespace f3_00d8f660 {
 struct Obj {
     void FUN_00403170();
@@ -9429,6 +9938,7 @@ void __cdecl FUN_00d86340(){FUN_00c00d1f(FUN_00d9a5a0);}
 }   // namespace f3m_00d86340
 
 // @f3 0x00d89270
+// Exit code: destroys the setting "fFurnitureMarker17DeltaZ".
 namespace f3_00d89270 {
 struct Obj {
     void FUN_00403170();
@@ -9441,6 +9951,7 @@ void __cdecl FUN_00d89270() {
 }
 
 // @f3 0x00d8e850
+// Exit code: destroys the setting "fPerkHeavyArmorJourneymanDamageMult".
 namespace close_00d8e850 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61220;
@@ -9451,6 +9962,7 @@ void FUN_00d8e850()
 }
 
 // @f3 0x00d8c020
+// Exit code: destroys the setting "fDangerousObjectExplosionDamage".
 namespace Cleanup_00d8c020 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5f3b4;
@@ -9458,6 +9970,7 @@ void FUN_00d8c020() { DAT_00f5f3b4.FUN_00403170(); }
 }
 
 // @f3 0x00d8e280
+// Exit code: destroys the setting "fUnarmedCreatureDPSMult".
 struct CleanupB_00d8e280 {
     void FUN_00403170();
 };
@@ -9468,6 +9981,7 @@ void FUN_00d8e280()
 }
 
 // @f3 0x00d8de20
+// Exit code: destroys the setting "fAICombatTargetUnreachablePriorityMult".
 struct CleanupObjectD8de20 { void FUN_00403170(); };
 extern CleanupObjectD8de20 DAT_00f60a34;
 void __cdecl FUN_00d8de20(){DAT_00f60a34.FUN_00403170();}
@@ -9478,11 +9992,13 @@ extern CleanupObjectD96760 DAT_010779c4;
 void __cdecl FUN_00d96760(){DAT_010779c4.FUN_004310a0();}
 
 // @f3 0x00d919f0
+// Exit code: destroys the setting "sInventoryMisc".
 struct CleanupObjectD919f0 { void FUN_00403170(); };
 extern CleanupObjectD919f0 DAT_00f63680;
 void __cdecl FUN_00d919f0(){DAT_00f63680.FUN_00403170();}
 
 // @f3 0x00d93410
+// Exit code: destroys the setting "sConfirmContinue".
 namespace Cleanup_00d93410 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64a18;
@@ -9490,6 +10006,7 @@ void FUN_00d93410() { DAT_00f64a18.FUN_00403170(); }
 }
 
 // @f3 0x00d93c60
+// Exit code: destroys the setting "sMenuDisplayLevelString".
 namespace Cleanup_00d93c60 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f65054;
@@ -9497,6 +10014,7 @@ void FUN_00d93c60() { DAT_00f65054.FUN_00403170(); }
 }
 
 // @f3 0x00d910c0
+// Exit code: destroys the setting "sComputersBack".
 namespace f3_00d910c0 {
 struct Obj {
     void FUN_00403170();
@@ -9509,6 +10027,7 @@ void __cdecl FUN_00d910c0() {
 }
 
 // @f3 0x00d887a0
+// Exit code: destroys the setting "sMonthSeptember".
 namespace f3_00d887a0 {
 struct Obj {
     void FUN_00403170();
@@ -9521,6 +10040,7 @@ void __cdecl FUN_00d887a0() {
 }
 
 // @f3 0x00d878b0
+// Exit code: destroys the setting "iSprayDecalsDebug".
 namespace f3m_00d878b0 {
 struct ThunkTarget {
     void __thiscall FUN_00403170();
@@ -9535,6 +10055,7 @@ void __thiscall f3m_00d878b0::ThunkClass::FUN_00d878b0() {
 }
 
 // @f3 0x00d8dd00
+// Exit code: destroys the setting "iPerkBlockStaggerChance".
 namespace f3_00d8dd00 {
 struct Obj {
     void FUN_00403170();
@@ -9547,11 +10068,13 @@ void __cdecl FUN_00d8dd00() {
 }
 
 // @f3 0x00d8acb0
+// Exit code: destroys the setting "fDispActorRespMult".
 struct StaticCleanupA201 { void FUN_00403170(); };
 extern StaticCleanupA201 DAT_00f5e400;
 void __cdecl FUN_00d8acb0() { DAT_00f5e400.FUN_00403170(); }
 
 // @f3 0x00d91ec0
+// Exit code: destroys the setting "sBald".
 struct CleanupB_00d91ec0 {
     void FUN_00403170();
 };
@@ -9562,6 +10085,7 @@ void FUN_00d91ec0()
 }
 
 // @f3 0x00d8bf40
+// Exit code: destroys the setting "fAIDodgeFavorLeftRightMult".
 namespace close_00d8bf40 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f30c;
@@ -9577,6 +10101,7 @@ extern StaticCleanupA202 DAT_01077564;
 void __cdecl FUN_00d962e0() { DAT_01077564.FUN_004310a0(); }
 
 // @f3 0x00d8a370
+// Exit code: destroys the setting "fHitCasterSizeLarge".
 namespace f3_00d8a370 {
 struct Obj {
     void FUN_00403170();
@@ -9589,6 +10114,7 @@ void __cdecl FUN_00d8a370() {
 }
 
 // @f3 0x00d90750
+// Exit code: destroys the setting "fMagicTrackingMultFog".
 namespace close_00d90750 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6296c;
@@ -9611,6 +10137,7 @@ void __cdecl FUN_00d99730() {
 }
 
 // @f3 0x00d97f40
+// Exit code: destroys the setting "fProjectileDefaultTracerRange".
 struct CleanupB_00d97f40 {
     void FUN_00403170();
 };
@@ -9621,6 +10148,7 @@ void FUN_00d97f40()
 }
 
 // @f3 0x00d8faa0
+// Exit code: destroys the setting "fExplosionWaterRadiusRatio".
 namespace f3_00d8faa0 {
 struct Obj {
     void FUN_00403170();
@@ -9640,11 +10168,13 @@ void FUN_00d96470() { DAT_010777d8.FUN_004310a0(); }
 }
 
 // @f3 0x00d94cc0
+// Exit code: destroys the setting "sActionPointsSwitchWeapon".
 struct CleanupObjectD94cc0 { void FUN_00403170(); };
 extern CleanupObjectD94cc0 DAT_00f66394;
 void __cdecl FUN_00d94cc0(){DAT_00f66394.FUN_00403170();}
 
 // @f3 0x00d8aed0
+// Exit code: destroys the setting "fAISocialRadiusToTriggerConversation".
 namespace f3_00d8aed0 {
 struct Obj {
     void FUN_00403170();
@@ -9667,6 +10197,7 @@ void FUN_00d964a0()
 }
 
 // @f3 0x00d89260
+// Exit code: destroys the setting "fFurnitureMarker17DeltaY".
 struct StaticCleanupA204 { void FUN_00403170(); };
 extern StaticCleanupA204 DAT_00f4df84;
 void __cdecl FUN_00d89260() { DAT_00f4df84.FUN_00403170(); }
@@ -9678,6 +10209,7 @@ extern CleanupObjectD88020 DAT_0106f85c;
 void __cdecl FUN_00d88020(){DAT_0106f85c.FUN_004310a0();}
 
 // @f3 0x00d91990
+// Exit code: destroys the setting "sInventoryName".
 namespace f3_00d91990 {
 struct Obj {
     void FUN_00403170();
@@ -9690,6 +10222,7 @@ void __cdecl FUN_00d91990() {
 }
 
 // @f3 0x00d866d0
+// Exit code: destroys the setting "sMagicEffectItemLock".
 namespace Cleanup_00d866d0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f46580;
@@ -9697,6 +10230,7 @@ void FUN_00d866d0() { DAT_00f46580.FUN_00403170(); }
 }
 
 // @f3 0x00d8e8e0
+// Exit code: destroys the setting "fFatigueReturnMult".
 namespace close_00d8e8e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6128c;
@@ -9707,11 +10241,13 @@ void FUN_00d8e8e0()
 }
 
 // @f3 0x00d8f4b0
+// Exit code: destroys the setting "fSplashSoundOutMult".
 struct StaticCleanupA205 { void FUN_00403170(); };
 extern StaticCleanupA205 DAT_00f61b68;
 void __cdecl FUN_00d8f4b0() { DAT_00f61b68.FUN_00403170(); }
 
 // @f3 0x00d870a0
+// Exit code: destroys the setting "fAlignVeryEvilMaxKarma".
 struct CleanupB_00d870a0 {
     void FUN_00403170();
 };
@@ -9722,6 +10258,7 @@ void FUN_00d870a0()
 }
 
 // @f3 0x00d8b310
+// Exit code: destroys the setting "fAIMinGreetingDistance".
 namespace f3_00d8b310 {
 struct Obj {
     void FUN_00403170();
@@ -9734,11 +10271,13 @@ void __cdecl FUN_00d8b310() {
 }
 
 // @f3 0x00d8fe80
+// Exit code: destroys the setting "fImpactShaderMaxDistance".
 struct CleanupObjectD8fe80 { void FUN_00403170(); };
 extern CleanupObjectD8fe80 DAT_00f622c4;
 void __cdecl FUN_00d8fe80(){DAT_00f622c4.FUN_00403170();}
 
 // @f3 0x00d8fbd0
+// Exit code: destroys the setting "fRadiationDecayRate".
 namespace f3_00d8fbd0 {
 struct Obj {
     void FUN_00403170();
@@ -9762,6 +10301,7 @@ void FUN_00d882a0()
 }
 
 // @f3 0x00d94770
+// Exit code: destroys the setting "fEyePitchMinOffsetEmotionSad".
 struct CleanupB_00d94770 {
     void FUN_00403170();
 };
@@ -9772,11 +10312,13 @@ void FUN_00d94770()
 }
 
 // @f3 0x00d8a030
+// Exit code: destroys the setting "fCreatureCalcDamage".
 struct StaticCleanupA206 { void FUN_00403170(); };
 extern StaticCleanupA206 DAT_00f5c7f4;
 void __cdecl FUN_00d8a030() { DAT_00f5c7f4.FUN_00403170(); }
 
 // @f3 0x00d8e9f0
+// Exit code: destroys the setting "fBarterDispositionMod".
 namespace f3_00d8e9f0 {
 struct Obj {
     void FUN_00403170();
@@ -9796,16 +10338,19 @@ void FUN_00d8a4f0() { DAT_01072b40.FUN_00575420(); }
 }
 
 // @f3 0x00d97490
+// Exit code: destroys the setting "sIgnoreText".
 struct CleanupObjectD97490 { void FUN_00403170(); };
 extern CleanupObjectD97490 DAT_00f6de18;
 void __cdecl FUN_00d97490(){DAT_00f6de18.FUN_00403170();}
 
 // @f3 0x00d894d0
+// Exit code: destroys the setting "fFurnitureMarker30DeltaY".
 struct StaticCleanupA207 { void FUN_00403170(); };
 extern StaticCleanupA207 DAT_00f4e158;
 void __cdecl FUN_00d894d0() { DAT_00f4e158.FUN_00403170(); }
 
 // @f3 0x00d94460
+// Exit code: destroys the setting "sPCMenuHintX".
 struct CleanupB_00d94460 {
     void FUN_00403170();
 };
@@ -9816,6 +10361,7 @@ void FUN_00d94460()
 }
 
 // @f3 0x00d90000
+// Exit code: destroys the setting "fDiffMultXPVH".
 namespace close_00d90000 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f623e4;
@@ -9844,6 +10390,7 @@ extern StaticCleanupA208 DAT_0107a1cc;
 void __cdecl FUN_00d972f0() { DAT_0107a1cc.FUN_004310a0(); }
 
 // @f3 0x00d8bba0
+// Exit code: destroys the setting "fFollowExtraCatchUpSpeedMult".
 struct CleanupObjectD8bba0 { void FUN_00403170(); };
 extern CleanupObjectD8bba0 DAT_00f5ef34;
 void __cdecl FUN_00d8bba0(){DAT_00f5ef34.FUN_00403170();}
@@ -9872,6 +10419,7 @@ void FUN_00d97940()
 }
 
 // @f3 0x00d8cf70
+// Exit code: destroys the setting "fWeaponConditionJam6".
 namespace close_00d8cf70 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5ff30;
@@ -9890,6 +10438,7 @@ void FUN_00d86f50() { DAT_0106cea4.FUN_004310a0(); }
 }
 
 // @f3 0x00d93760
+// Exit code: destroys the setting "sAlignVeryEvil".
 namespace f3_00d93760 {
 struct Obj {
     void FUN_00403170();
@@ -9912,6 +10461,7 @@ void FUN_00d88130()
 }
 
 // @f3 0x00d8f150
+// Exit code: destroys the setting "fPersuasionMinInput".
 namespace close_00d8f150 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f618e0;
@@ -9922,6 +10472,7 @@ void FUN_00d8f150()
 }
 
 // @f3 0x00d8d7e0
+// Exit code: destroys the setting "fArrowBounceRotateSpeed".
 namespace f3_00d8d7e0 {
 struct Obj {
     void FUN_00403170();
@@ -9934,11 +10485,13 @@ void __cdecl FUN_00d8d7e0() {
 }
 
 // @f3 0x00d92f00
+// Exit code: destroys the setting "sNoRepairHostileActorsNear".
 struct CleanupObjectD92f00 { void FUN_00403170(); };
 extern CleanupObjectD92f00 DAT_00f6464c;
 void __cdecl FUN_00d92f00(){DAT_00f6464c.FUN_00403170();}
 
 // @f3 0x00d93600
+// Exit code: destroys the setting "sStatsHP".
 namespace Cleanup_00d93600 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64b8c;
@@ -9946,6 +10499,7 @@ void FUN_00d93600() { DAT_00f64b8c.FUN_00403170(); }
 }
 
 // @f3 0x00d90320
+// Exit code: destroys the setting "fMagicCloudSizeScale".
 namespace f3_00d90320 {
 struct Obj {
     void FUN_00403170();
@@ -9958,11 +10512,13 @@ void __cdecl FUN_00d90320() {
 }
 
 // @f3 0x00d922b0
+// Exit code: destroys the setting "sJawwide".
 struct CleanupObjectD922b0 { void FUN_00403170(); };
 extern CleanupObjectD922b0 DAT_00f63d10;
 void __cdecl FUN_00d922b0(){DAT_00f63d10.FUN_00403170();}
 
 // @f3 0x00d94df0
+// Exit code: destroys the setting "iXPLevelKillNPCEasy".
 namespace f3_00d94df0 {
 struct Obj {
     void FUN_00403170();
@@ -9975,6 +10531,7 @@ void __cdecl FUN_00d94df0() {
 }
 
 // @f3 0x00d93f30
+// Exit code: destroys the setting "sPoisonBowConfirmMessage".
 namespace Cleanup_00d93f30 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f65270;
@@ -9982,6 +10539,7 @@ void FUN_00d93f30() { DAT_00f65270.FUN_00403170(); }
 }
 
 // @f3 0x00d90680
+// Exit code: destroys the setting "iMagicMaxPotionsApprentice".
 namespace f3_00d90680 {
 struct Obj {
     void FUN_00403170();
@@ -9994,6 +10552,7 @@ void __cdecl FUN_00d90680() {
 }
 
 // @f3 0x00d94110
+// Exit code: destroys the setting "sNoTalkUnConscious".
 namespace f3_00d94110 {
 struct Obj {
     void FUN_00403170();
@@ -10006,6 +10565,7 @@ void __cdecl FUN_00d94110() {
 }
 
 // @f3 0x00d89180
+// Exit code: destroys the setting "fFurnitureMarker12DeltaZ".
 namespace Cleanup_00d89180 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4dedc;
@@ -10013,6 +10573,7 @@ void FUN_00d89180() { DAT_00f4dedc.FUN_00403170(); }
 }
 
 // @f3 0x00d8f550
+// Exit code: destroys the setting "fDifficultyMaxValue".
 namespace f3_00d8f550 {
 struct Obj {
     void FUN_00403170();
@@ -10043,11 +10604,13 @@ extern CleanupObjectD96b20 DAT_01079b6c;
 void __cdecl FUN_00d96b20(){DAT_01079b6c.FUN_004310a0();}
 
 // @f3 0x00d92410
+// Exit code: destroys the setting "sNosesellionshallow".
 struct StaticCleanupA211 { void FUN_00403170(); };
 extern StaticCleanupA211 DAT_00f63e18;
 void __cdecl FUN_00d92410() { DAT_00f63e18.FUN_00403170(); }
 
 // @f3 0x00d93d10
+// Exit code: destroys the setting "sLoadWhilePlaying".
 struct CleanupB_00d93d10 {
     void FUN_00403170();
 };
@@ -10058,6 +10621,7 @@ void FUN_00d93d10()
 }
 
 // @f3 0x00d8acf0
+// Exit code: destroys the setting "fDispTargetFactionRankMult".
 namespace f3_00d8acf0 {
 struct Obj {
     void FUN_00403170();
@@ -10070,6 +10634,7 @@ void __cdecl FUN_00d8acf0() {
 }
 
 // @f3 0x00d915e0
+// Exit code: destroys the setting "sExplosive".
 namespace close_00d915e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f63374;
@@ -10087,16 +10652,19 @@ void FUN_00d95790() { DAT_01075a60.FUN_00491490(); }
 }
 
 // @f3 0x00d8ba50
+// Exit code: destroys the setting "fSandboxEnergyMultFurniture".
 struct StaticCleanupA212 { void FUN_00403170(); };
 extern StaticCleanupA212 DAT_00f5ee38;
 void __cdecl FUN_00d8ba50() { DAT_00f5ee38.FUN_00403170(); }
 
 // @f3 0x00d8a870
+// Exit code: destroys the setting "fSecundaZOffset".
 struct CleanupObjectD8a870 { void FUN_00403170(); };
 extern CleanupObjectD8a870 DAT_00f5dfb4;
 void __cdecl FUN_00d8a870(){DAT_00f5dfb4.FUN_00403170();}
 
 // @f3 0x00d90440
+// Exit code: destroys the setting "fMagicSunDamageBaseDamage".
 struct CleanupB_00d90440 {
     void FUN_00403170();
 };
@@ -10118,6 +10686,7 @@ void FUN_00d86f40()
 }
 
 // @f3 0x00d920a0
+// Exit code: destroys the setting "sSkin".
 struct StaticCleanupA213 { void FUN_00403170(); };
 extern StaticCleanupA213 DAT_00f63b84;
 void __cdecl FUN_00d920a0() { DAT_00f63b84.FUN_00403170(); }
@@ -10152,6 +10721,7 @@ void __cdecl FUN_00d85450(){FUN_00c00d1f(FUN_00d99ec0);}
 }   // namespace f3m_00d85450
 
 // @f3 0x00d8ad10
+// Exit code: destroys the setting "fDispTargetDiseaseBase".
 namespace close_00d8ad10 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e448;
@@ -10162,6 +10732,7 @@ void FUN_00d8ad10()
 }
 
 // @f3 0x00d92910
+// Exit code: destroys the setting "sRSMEyeColor".
 namespace f3_00d92910 {
 struct Obj {
     void FUN_00403170();
@@ -10180,11 +10751,13 @@ extern StaticCleanupA214 DAT_00f5d1fc;
 void __cdecl FUN_00d8a2a0() { DAT_00f5d1fc.FUN_00403170(); }
 
 // @f3 0x00d8b1f0
+// Exit code: destroys the setting "fLockTrapGoOffMult".
 struct CleanupObjectD8b1f0 { void FUN_00403170(); };
 extern CleanupObjectD8b1f0 DAT_00f5e7f0;
 void __cdecl FUN_00d8b1f0(){DAT_00f5e7f0.FUN_00403170();}
 
 // @f3 0x00d92850
+// Exit code: destroys the setting "iHairColor13".
 struct CleanupB_00d92850 {
     void FUN_00403170();
 };
@@ -10212,6 +10785,7 @@ void FUN_00d87730()
 }
 
 // @f3 0x00d8b5b0
+// Exit code: destroys the setting "fActorTurnAnimMinTime".
 namespace close_00d8b5b0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5eac0;
@@ -10227,11 +10801,13 @@ extern StaticCleanupA216 DAT_01073c84;
 void __cdecl FUN_00d94990() { DAT_01073c84.FUN_004310a0(); }
 
 // @f3 0x00d88800
+// Exit code: destroys the setting "sDayTuesday".
 struct StaticCleanupA217 { void FUN_00403170(); };
 extern StaticCleanupA217 DAT_00f4ce5c;
 void __cdecl FUN_00d88800() { DAT_00f4ce5c.FUN_00403170(); }
 
 // @f3 0x00d94660
+// Exit code: destroys the setting "fTrackSpeed".
 struct CleanupB_00d94660 {
     void FUN_00403170();
 };
@@ -10242,6 +10818,7 @@ void FUN_00d94660()
 }
 
 // @f3 0x00d8e540
+// Exit code: destroys the setting "fVATSGrenadeSkillFactor".
 namespace close_00d8e540 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60f8c;
@@ -10252,11 +10829,13 @@ void FUN_00d8e540()
 }
 
 // @f3 0x00d8c520
+// Exit code: destroys the setting "fCombatRadiusMinMult".
 struct CleanupObjectD8c520 { void FUN_00403170(); };
 extern CleanupObjectD8c520 DAT_00f5f774;
 void __cdecl FUN_00d8c520(){DAT_00f5f774.FUN_00403170();}
 
 // @f3 0x00d933f0
+// Exit code: destroys the setting "sConfirmQuit".
 namespace Cleanup_00d933f0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64a00;
@@ -10264,11 +10843,13 @@ void FUN_00d933f0() { DAT_00f64a00.FUN_00403170(); }
 }
 
 // @f3 0x00d927d0
+// Exit code: destroys the setting "iHairColor05".
 struct StaticCleanupA218 { void FUN_00403170(); };
 extern StaticCleanupA218 DAT_00f640e8;
 void __cdecl FUN_00d927d0() { DAT_00f640e8.FUN_00403170(); }
 
 // @f3 0x00d8c420
+// Exit code: destroys the setting "fCombatDetectionLostTime".
 namespace close_00d8c420 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f6b4;
@@ -10279,6 +10860,7 @@ void FUN_00d8c420()
 }
 
 // @f3 0x00d8ca90
+// Exit code: destroys the setting "fAIPowerAttackKnockdownBonus".
 struct CleanupB_00d8ca90 {
     void FUN_00403170();
 };
@@ -10289,11 +10871,13 @@ void FUN_00d8ca90()
 }
 
 // @f3 0x00d91be0
+// Exit code: destroys the setting "sJournalTitleCurrent".
 struct CleanupObjectD91be0 { void FUN_00403170(); };
 extern CleanupObjectD91be0 DAT_00f637f4;
 void __cdecl FUN_00d91be0(){DAT_00f637f4.FUN_00403170();}
 
 // @f3 0x00d8a990
+// Exit code: destroys the setting "fSunReduceGlareSpeed".
 struct CleanupB_00d8a990 {
     void FUN_00403170();
 };
@@ -10341,6 +10925,7 @@ extern CleanupObjectD953c0 DAT_0107491c;
 void __cdecl FUN_00d953c0(){DAT_0107491c.FUN_004310a0();}
 
 // @f3 0x00d8ffc0
+// Exit code: destroys the setting "fDiffMultXPVE".
 namespace Cleanup_00d8ffc0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f623b4;
@@ -10348,6 +10933,7 @@ void FUN_00d8ffc0() { DAT_00f623b4.FUN_00403170(); }
 }
 
 // @f3 0x00d8ae70
+// Exit code: destroys the setting "iFriendHitCombatAllowed".
 namespace Cleanup_00d8ae70 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5e550;
@@ -10360,6 +10946,7 @@ extern StaticCleanupA221 DAT_010f2d2c;
 void __cdecl FUN_00d98af0() { DAT_010f2d2c.FUN_004310a0(); }
 
 // @f3 0x00d91cb0
+// Exit code: destroys the setting "sPlayAudio".
 struct CleanupB_00d91cb0 {
     void FUN_00403170();
 };
@@ -10370,6 +10957,7 @@ void FUN_00d91cb0()
 }
 
 // @f3 0x00d8fd50
+// Exit code: destroys the setting "fSayOncePerDayInfoTimer".
 struct StaticCleanupA222 { void FUN_00403170(); };
 extern StaticCleanupA222 DAT_00f621e0;
 void __cdecl FUN_00d8fd50() { DAT_00f621e0.FUN_00403170(); }
@@ -10393,11 +10981,13 @@ void FUN_00d87ff0() { DAT_0106fba4.FUN_004310a0(); }
 }
 
 // @f3 0x00d8e800
+// Exit code: destroys the setting "fPerkHeavyArmorExpertSpeedMult".
 struct StaticCleanupA223 { void FUN_00403170(); };
 extern StaticCleanupA223 DAT_00f611e4;
 void __cdecl FUN_00d8e800() { DAT_00f611e4.FUN_00403170(); }
 
 // @f3 0x00d91030
+// Exit code: destroys the setting "sSkillsCount".
 struct CleanupB_00d91030 {
     void FUN_00403170();
 };
@@ -10408,6 +10998,7 @@ void FUN_00d91030()
 }
 
 // @f3 0x00d8b280
+// Exit code: destroys the setting "fAIEscortWaitDistanceExterior".
 namespace close_00d8b280 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e85c;
@@ -10418,6 +11009,7 @@ void FUN_00d8b280()
 }
 
 // @f3 0x00d8d800
+// Exit code: destroys the setting "fArrowBounceBlockPercentage".
 struct CleanupB_00d8d800 {
     void FUN_00403170();
 };
@@ -10428,6 +11020,7 @@ void FUN_00d8d800()
 }
 
 // @f3 0x00d942f0
+// Exit code: destroys the setting "sDiscoveredText".
 namespace close_00d942f0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f65540;
@@ -10438,6 +11031,7 @@ void FUN_00d942f0()
 }
 
 // @f3 0x00d94aa0
+// Exit code: destroys the setting "fLeafRockSpeedSwayInfluence".
 struct StaticCleanupA224 { void FUN_00403170(); };
 extern StaticCleanupA224 DAT_00f65f44;
 void __cdecl FUN_00d94aa0() { DAT_00f65f44.FUN_00403170(); }
@@ -10459,6 +11053,7 @@ extern CleanupObjectD981a0 DAT_0108dcac;
 void __cdecl FUN_00d981a0(){DAT_0108dcac.FUN_004310a0();}
 
 // @f3 0x00d87300
+// Exit code: destroys the setting "sKarmicTitleNeutral05".
 namespace close_00d87300 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4a3a0;
@@ -10469,6 +11064,7 @@ void FUN_00d87300()
 }
 
 // @f3 0x00d8cb40
+// Exit code: destroys the setting "fDamageStrengthMult".
 struct CleanupB_00d8cb40 {
     void FUN_00403170();
 };
@@ -10505,6 +11101,7 @@ extern CleanupObjectD948c0 DAT_01073a74;
 void __cdecl FUN_00d948c0(){DAT_01073a74.FUN_004310a0();}
 
 // @f3 0x00d91610
+// Exit code: destroys the setting "iKarmaChangeThreshold".
 namespace close_00d91610 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f63398;
@@ -10515,6 +11112,7 @@ void FUN_00d91610()
 }
 
 // @f3 0x00d87330
+// Exit code: destroys the setting "sKarmicTitleNeutral08".
 struct CleanupB_00d87330 {
     void FUN_00403170();
 };
@@ -10525,6 +11123,7 @@ void FUN_00d87330()
 }
 
 // @f3 0x00d8d830
+// Exit code: destroys the setting "fArrowGravityMin".
 struct StaticCleanupA227 { void FUN_00403170(); };
 extern StaticCleanupA227 DAT_00f605c0;
 void __cdecl FUN_00d8d830() { DAT_00f605c0.FUN_00403170(); }
@@ -10542,6 +11141,7 @@ void __cdecl FUN_00d9a1d0() {
 }
 
 // @f3 0x00d87130
+// Exit code: destroys the setting "sKarmicTitleGood06".
 namespace Cleanup_00d87130 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4a244;
@@ -10549,11 +11149,13 @@ void FUN_00d87130() { DAT_00f4a244.FUN_00403170(); }
 }
 
 // @f3 0x00d8f800
+// Exit code: destroys the setting "iClassScout".
 struct StaticCleanupA228 { void FUN_00403170(); };
 extern StaticCleanupA228 DAT_00f61de4;
 void __cdecl FUN_00d8f800() { DAT_00f61de4.FUN_00403170(); }
 
 // @f3 0x00d906e0
+// Exit code: destroys the setting "fMagicCEEnchantMagOffset".
 namespace f3_00d906e0 {
 struct Obj {
     void FUN_00403170();
@@ -10566,6 +11168,7 @@ void __cdecl FUN_00d906e0() {
 }
 
 // @f3 0x00d8b4f0
+// Exit code: destroys the setting "fFirstPersonZoomMinMult".
 struct CleanupB_00d8b4f0 {
     void FUN_00403170();
 };
@@ -10576,6 +11179,7 @@ void FUN_00d8b4f0()
 }
 
 // @f3 0x00d92740
+// Exit code: destroys the setting "sHairColor12".
 namespace close_00d92740 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6407c;
@@ -10586,6 +11190,7 @@ void FUN_00d92740()
 }
 
 // @f3 0x00d8e120
+// Exit code: destroys the setting "sBloodSplatterAlpha01OPTFilename".
 namespace close_00d8e120 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60c74;
@@ -10596,11 +11201,13 @@ void FUN_00d8e120()
 }
 
 // @f3 0x00d8deb0
+// Exit code: destroys the setting "fCombatVulnerabilityMod".
 struct CleanupObjectD8deb0 { void FUN_00403170(); };
 extern CleanupObjectD8deb0 DAT_00f60aa0;
 void __cdecl FUN_00d8deb0(){DAT_00f60aa0.FUN_00403170();}
 
 // @f3 0x00d92250
+// Exit code: destroys the setting "sEyestilt".
 struct CleanupB_00d92250 {
     void FUN_00403170();
 };
@@ -10623,6 +11230,7 @@ void __cdecl FUN_00d87f10() {
 }
 
 // @f3 0x00d891b0
+// Exit code: destroys the setting "fFurnitureMarker13DeltaZ".
 namespace close_00d891b0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4df00;
@@ -10633,11 +11241,13 @@ void FUN_00d891b0()
 }
 
 // @f3 0x00d8b2e0
+// Exit code: destroys the setting "fAIMaxHeadTrackDistance".
 struct CleanupObjectD8b2e0 { void FUN_00403170(); };
 extern CleanupObjectD8b2e0 DAT_00f5e8a4;
 void __cdecl FUN_00d8b2e0(){DAT_00f5e8a4.FUN_00403170();}
 
 // @f3 0x00d92900
+// Exit code: destroys the setting "sRSMFacialHair".
 struct CleanupB_00d92900 {
     void FUN_00403170();
 };
@@ -10648,6 +11258,7 @@ void FUN_00d92900()
 }
 
 // @f3 0x00d892a0
+// Exit code: destroys the setting "fFurnitureMarker18DeltaZ".
 namespace f3_00d892a0 {
 struct Obj {
     void FUN_00403170();
@@ -10660,6 +11271,7 @@ void __cdecl FUN_00d892a0() {
 }
 
 // @f3 0x00d8bbe0
+// Exit code: destroys the setting "fDetectionLargeActorSizeMult".
 namespace f3_00d8bbe0 {
 struct Obj {
     void FUN_00403170();
@@ -10672,11 +11284,13 @@ void __cdecl FUN_00d8bbe0() {
 }
 
 // @f3 0x00d8bd50
+// Exit code: destroys the setting "fAVDSkillBigGunsBase".
 struct CleanupObjectD8bd50 { void FUN_00403170(); };
 extern CleanupObjectD8bd50 DAT_00f5f0b8;
 void __cdecl FUN_00d8bd50(){DAT_00f5f0b8.FUN_00403170();}
 
 // @f3 0x00d8e5e0
+// Exit code: destroys the setting "fActorWeaponDesirabilitySkillMult".
 namespace f3_00d8e5e0 {
 struct Obj {
     void FUN_00403170();
@@ -10689,6 +11303,7 @@ void __cdecl FUN_00d8e5e0() {
 }
 
 // @f3 0x00d921f0
+// Exit code: destroys the setting "sChinshallow".
 namespace Cleanup_00d921f0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f63c80;
@@ -10696,11 +11311,13 @@ void FUN_00d921f0() { DAT_00f63c80.FUN_00403170(); }
 }
 
 // @f3 0x00d8b5f0
+// Exit code: destroys the setting "fOverShoulderStartBlendDist".
 struct StaticCleanupA231 { void FUN_00403170(); };
 extern StaticCleanupA231 DAT_00f5eaf0;
 void __cdecl FUN_00d8b5f0() { DAT_00f5eaf0.FUN_00403170(); }
 
 // @f3 0x00d90290
+// Exit code: destroys the setting "fMagicExplosionIncorporealTime".
 namespace f3_00d90290 {
 struct Obj {
     void FUN_00403170();
@@ -10725,6 +11342,7 @@ void __cdecl FUN_00d885d0() {
 }
 
 // @f3 0x00d8f870
+// Exit code: destroys the setting "iClassWitchhunter".
 namespace Cleanup_00d8f870 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61e38;
@@ -10744,6 +11362,7 @@ void __cdecl FUN_00d88490() {
 }
 
 // @f3 0x00d8dd10
+// Exit code: destroys the setting "iPerkMarksmanKnockdownChance".
 struct CleanupB_00d8dd10 {
     void FUN_00403170();
 };
@@ -10754,6 +11373,7 @@ void FUN_00d8dd10()
 }
 
 // @f3 0x00d94d60
+// Exit code: destroys the setting "fActionPointsRestoreRate".
 namespace close_00d94d60 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6640c;
@@ -10764,6 +11384,7 @@ void FUN_00d94d60()
 }
 
 // @f3 0x00d91020
+// Exit code: destroys the setting "sTraitsCount".
 struct CleanupB_00d91020 {
     void FUN_00403170();
 };
@@ -10774,6 +11395,7 @@ void FUN_00d91020()
 }
 
 // @f3 0x00d944b0
+// Exit code: destroys the setting "sChestDamagedMessage".
 namespace f3_00d944b0 {
 struct Obj {
     void FUN_00403170();
@@ -10786,6 +11408,7 @@ void __cdecl FUN_00d944b0() {
 }
 
 // @f3 0x00d93710
+// Exit code: destroys the setting "sStatsNoEffects".
 namespace Cleanup_00d93710 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64c58;
@@ -10793,6 +11416,7 @@ void FUN_00d93710() { DAT_00f64c58.FUN_00403170(); }
 }
 
 // @f3 0x00d8de40
+// Exit code: destroys the setting "iAICombatRestoreHealthPercentage".
 namespace close_00d8de40 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60a4c;
@@ -10803,11 +11427,13 @@ void FUN_00d8de40()
 }
 
 // @f3 0x00d8f860
+// Exit code: destroys the setting "iClassBattlemage".
 struct CleanupObjectD8f860 { void FUN_00403170(); };
 extern CleanupObjectD8f860 DAT_00f61e2c;
 void __cdecl FUN_00d8f860(){DAT_00f61e2c.FUN_00403170();}
 
 // @f3 0x00d8d110
+// Exit code: destroys the setting "fWeaponConditionSpread1".
 namespace f3_00d8d110 {
 struct Obj {
     void FUN_00403170();
@@ -10820,6 +11446,7 @@ void __cdecl FUN_00d8d110() {
 }
 
 // @f3 0x00d8c320
+// Exit code: destroys the setting "fCombatMissileStickDepth".
 struct CleanupB_00d8c320 {
     void FUN_00403170();
 };
@@ -10863,6 +11490,7 @@ extern StaticCleanupA235 DAT_01072b58;
 void __cdecl FUN_00d8a740() { DAT_01072b58.FUN_00575420(); }
 
 // @f3 0x00d8da20
+// Exit code: destroys the setting "fProjectileKnockMultTrap".
 struct CleanupObjectD8da20 { void FUN_00403170(); };
 extern CleanupObjectD8da20 DAT_00f60734;
 void __cdecl FUN_00d8da20(){DAT_00f60734.FUN_00403170();}
@@ -10891,6 +11519,7 @@ void FUN_00d96a80()
 }
 
 // @f3 0x00d87630
+// Exit code: destroys the setting "sKarmicTitleEvil26".
 namespace Cleanup_00d87630 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4a604;
@@ -10898,11 +11527,13 @@ void FUN_00d87630() { DAT_00f4a604.FUN_00403170(); }
 }
 
 // @f3 0x00d94120
+// Exit code: destroys the setting "sNoTalkFleeing".
 struct StaticCleanupA236 { void FUN_00403170(); };
 extern StaticCleanupA236 DAT_00f653e4;
 void __cdecl FUN_00d94120() { DAT_00f653e4.FUN_00403170(); }
 
 // @f3 0x00d8e9c0
+// Exit code: destroys the setting "fBarterHaggleBase".
 namespace close_00d8e9c0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61334;
@@ -10913,6 +11544,7 @@ void FUN_00d8e9c0()
 }
 
 // @f3 0x00d8f890
+// Exit code: destroys the setting "iClassNightblade".
 struct CleanupObjectD8f890 { void FUN_00403170(); };
 extern CleanupObjectD8f890 DAT_00f61e50;
 void __cdecl FUN_00d8f890(){DAT_00f61e50.FUN_00403170();}
@@ -10946,6 +11578,7 @@ extern StaticCleanupA237 DAT_0106fc10;
 void __cdecl FUN_00d88450() { DAT_0106fc10.FUN_004310a0(); }
 
 // @f3 0x00d8b0a0
+// Exit code: destroys the setting "fAIMaxWanderTime".
 namespace close_00d8b0a0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e6f4;
@@ -10976,11 +11609,13 @@ void __cdecl FUN_00d95810() {
 }
 
 // @f3 0x00d92730
+// Exit code: destroys the setting "sHairColor11".
 struct CleanupObjectD92730 { void FUN_00403170(); };
 extern CleanupObjectD92730 DAT_00f64070;
 void __cdecl FUN_00d92730(){DAT_00f64070.FUN_00403170();}
 
 // @f3 0x00d92800
+// Exit code: destroys the setting "iHairColor08".
 struct StaticCleanupA238 { void FUN_00403170(); };
 extern StaticCleanupA238 DAT_00f6410c;
 void __cdecl FUN_00d92800() { DAT_00f6410c.FUN_00403170(); }
@@ -11009,6 +11644,7 @@ void __cdecl FUN_00d89cc0() {
 }
 
 // @f3 0x00d8d070
+// Exit code: destroys the setting "fWeaponConditionReloadJam2".
 namespace close_00d8d070 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5fff0;
@@ -11041,6 +11677,7 @@ void FUN_00d8a790()
 }
 
 // @f3 0x00d8cc10
+// Exit code: destroys the setting "fAutoAimMaxDegreesMelee".
 namespace f3_00d8cc10 {
 struct Obj {
     void FUN_00403170();
@@ -11053,11 +11690,13 @@ void __cdecl FUN_00d8cc10() {
 }
 
 // @f3 0x00d90860
+// Exit code: destroys the setting "iShockSubSegments".
 struct CleanupObjectD90860 { void FUN_00403170(); };
 extern CleanupObjectD90860 DAT_00f62a38;
 void __cdecl FUN_00d90860(){DAT_00f62a38.FUN_00403170();}
 
 // @f3 0x00d8da00
+// Exit code: destroys the setting "fProjectileKnockMultProp".
 namespace f3_00d8da00 {
 struct Obj {
     void FUN_00403170();
@@ -11081,6 +11720,7 @@ void FUN_00d9a4a0()
 }
 
 // @f3 0x00d891e0
+// Exit code: destroys the setting "fFurnitureMarker14DeltaZ".
 namespace close_00d891e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4df24;
@@ -11097,6 +11737,7 @@ extern CleanupObjectD95900 DAT_01075c50;
 void __cdecl FUN_00d95900(){DAT_01075c50.FUN_004310a0();}
 
 // @f3 0x00d86ed0
+// Exit code: destroys the setting "fDebrisMinExtent".
 namespace Cleanup_00d86ed0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4933c;
@@ -11104,6 +11745,7 @@ void FUN_00d86ed0() { DAT_00f4933c.FUN_00403170(); }
 }
 
 // @f3 0x00d907c0
+// Exit code: destroys the setting "fShockCastVOffset".
 namespace f3_00d907c0 {
 struct Obj {
     void FUN_00403170();
@@ -11116,6 +11758,7 @@ void __cdecl FUN_00d907c0() {
 }
 
 // @f3 0x00d8ce50
+// Exit code: destroys the setting "fVATSMeleeMaxDistance".
 namespace f3_00d8ce50 {
 struct Obj {
     void FUN_00403170();
@@ -11128,6 +11771,7 @@ void __cdecl FUN_00d8ce50() {
 }
 
 // @f3 0x00d89090
+// Exit code: destroys the setting "fFurnitureMarker07DeltaZ".
 namespace Cleanup_00d89090 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4de28;
@@ -11135,6 +11779,7 @@ void FUN_00d89090() { DAT_00f4de28.FUN_00403170(); }
 }
 
 // @f3 0x00d91970
+// Exit code: destroys the setting "sInventoryItems".
 namespace f3_00d91970 {
 struct Obj {
     void FUN_00403170();
@@ -11147,6 +11792,7 @@ void __cdecl FUN_00d91970() {
 }
 
 // @f3 0x00d8c850
+// Exit code: destroys the setting "fCombatDetectionDialogueMaxElapsedTime".
 namespace f3_00d8c850 {
 struct Obj {
     void FUN_00403170();
@@ -11170,6 +11816,7 @@ void __cdecl FUN_00d84ca0() {
 }   // namespace f3m_00d84ca0
 
 // @f3 0x00d936b0
+// Exit code: destroys the setting "sStatsCrippled".
 namespace f3_00d936b0 {
 struct Obj {
     void FUN_00403170();
@@ -11182,6 +11829,7 @@ void __cdecl FUN_00d936b0() {
 }
 
 // @f3 0x00d94f30
+// Exit code: destroys the setting "iXPRewardHackComputerEasy".
 namespace f3_00d94f30 {
 struct Obj {
     void FUN_00403170();
@@ -11194,6 +11842,7 @@ void __cdecl FUN_00d94f30() {
 }
 
 // @f3 0x00d871b0
+// Exit code: destroys the setting "sKarmicTitleGood14".
 namespace f3_00d871b0 {
 struct Obj {
     void FUN_00403170();
@@ -11206,11 +11855,13 @@ void __cdecl FUN_00d871b0() {
 }
 
 // @f3 0x00d936c0
+// Exit code: destroys the setting "sStatsCNDAbbrev".
 struct CleanupObjectD936c0 { void FUN_00403170(); };
 extern CleanupObjectD936c0 DAT_00f64c1c;
 void __cdecl FUN_00d936c0(){DAT_00f64c1c.FUN_00403170();}
 
 // @f3 0x00d8f950
+// Exit code: destroys the setting "fObjectHitTwoHandReach".
 struct StaticCleanupA241 { void FUN_00403170(); };
 extern StaticCleanupA241 DAT_00f61ee0;
 void __cdecl FUN_00d8f950() { DAT_00f61ee0.FUN_00403170(); }
@@ -11228,6 +11879,7 @@ void __cdecl FUN_00d981b0() {
 }
 
 // @f3 0x00d8ed40
+// Exit code: destroys the setting "fPersAdmireWillp".
 struct CleanupB_00d8ed40 {
     void FUN_00403170();
 };
@@ -11254,11 +11906,13 @@ extern StaticCleanupA242 DAT_01074898;
 void __cdecl FUN_00d95390() { DAT_01074898.FUN_004310a0(); }
 
 // @f3 0x00d94cb0
+// Exit code: destroys the setting "sActionPointsStand".
 struct CleanupObjectD94cb0 { void FUN_00403170(); };
 extern CleanupObjectD94cb0 DAT_00f66388;
 void __cdecl FUN_00d94cb0(){DAT_00f66388.FUN_00403170();}
 
 // @f3 0x00d8fec0
+// Exit code: destroys the setting "fHealingRateSleepingMult".
 namespace f3_00d8fec0 {
 struct Obj {
     void FUN_00403170();
@@ -11281,6 +11935,7 @@ void FUN_00d89a30()
 }
 
 // @f3 0x00d8b0f0
+// Exit code: destroys the setting "fPickNumMult".
 struct CleanupB_00d8b0f0 {
     void FUN_00403170();
 };
@@ -11296,6 +11951,7 @@ extern StaticCleanupA243 DAT_010f2c84;
 void __cdecl FUN_00d98a10() { DAT_010f2c84.FUN_004310a0(); }
 
 // @f3 0x00d8e7c0
+// Exit code: destroys the setting "fJumpMoveMult".
 namespace Cleanup_00d8e7c0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f611b4;
@@ -11326,6 +11982,7 @@ void FUN_00d986a0()
 }
 
 // @f3 0x00d8be50
+// Exit code: destroys the setting "fAVDRadResistEnduranceMult".
 struct CleanupB_00d8be50 {
     void FUN_00403170();
 };
@@ -11375,11 +12032,13 @@ void FUN_00d97d60()
 }
 
 // @f3 0x00d8e680
+// Exit code: destroys the setting "fMoveSneakMult".
 struct StaticCleanupA245 { void FUN_00403170(); };
 extern StaticCleanupA245 DAT_00f610c4;
 void __cdecl FUN_00d8e680() { DAT_00f610c4.FUN_00403170(); }
 
 // @f3 0x00d8ca00
+// Exit code: destroys the setting "fCombatGroupCombatStrengthUpdateTime".
 struct CleanupB_00d8ca00 {
     void FUN_00403170();
 };
@@ -11390,6 +12049,7 @@ void FUN_00d8ca00()
 }
 
 // @f3 0x00d92f30
+// Exit code: destroys the setting "sHowMany".
 namespace f3_00d92f30 {
 struct Obj {
     void FUN_00403170();
@@ -11402,6 +12062,7 @@ void __cdecl FUN_00d92f30() {
 }
 
 // @f3 0x00d94530
+// Exit code: destroys the setting "sRightLegDamagedIcon".
 struct CleanupObjectD94530 { void FUN_00403170(); };
 extern CleanupObjectD94530 DAT_00f656f0;
 void __cdecl FUN_00d94530(){DAT_00f656f0.FUN_00403170();}
@@ -11418,6 +12079,7 @@ void FUN_00d8a0a0()
 }
 
 // @f3 0x00d8ce00
+// Exit code: destroys the setting "fVATSCamTransRBRampup".
 namespace f3_00d8ce00 {
 struct Obj {
     void FUN_00403170();
@@ -11430,6 +12092,7 @@ void __cdecl FUN_00d8ce00() {
 }
 
 // @f3 0x00d8f9e0
+// Exit code: destroys the setting "iMerchantRespawnDay1".
 struct CleanupB_00d8f9e0 {
     void FUN_00403170();
 };
@@ -11440,6 +12103,7 @@ void FUN_00d8f9e0()
 }
 
 // @f3 0x00d8f1d0
+// Exit code: destroys the setting "fRechargeGoldMult".
 namespace Cleanup_00d8f1d0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61940;
@@ -11459,11 +12123,13 @@ void __cdecl FUN_00d8a510() {
 }
 
 // @f3 0x00d8e5a0
+// Exit code: destroys the setting "fActorLuckSkillMult".
 struct CleanupObjectD8e5a0 { void FUN_00403170(); };
 extern CleanupObjectD8e5a0 DAT_00f6101c;
 void __cdecl FUN_00d8e5a0(){DAT_00f6101c.FUN_00403170();}
 
 // @f3 0x00d8ce60
+// Exit code: destroys the setting "fVATSMeleeReachMult".
 namespace h_00d8ce60_ {
 struct ThunkTarget {
     void real_method();
@@ -11488,6 +12154,7 @@ void __cdecl FUN_00d88b60() {
 }
 
 // @f3 0x00d94060
+// Exit code: destroys the setting "sSelfRange".
 struct CleanupB_00d94060 {
     void FUN_00403170();
 };
@@ -11498,6 +12165,7 @@ void FUN_00d94060()
 }
 
 // @f3 0x00d88730
+// Exit code: destroys the setting "sMonthFebruary".
 namespace close_00d88730 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4cdc0;
@@ -11508,6 +12176,7 @@ void FUN_00d88730()
 }
 
 // @f3 0x00d8ab80
+// Exit code: destroys the setting "fPickUpWeaponDelay".
 namespace close_00d8ab80 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e31c;
@@ -11518,6 +12187,7 @@ void FUN_00d8ab80()
 }
 
 // @f3 0x00d8ff00
+// Exit code: destroys the setting "iLevelUpSkillPointsBase".
 namespace f3_00d8ff00 {
 struct Obj {
     void FUN_00403170();
@@ -11537,6 +12207,7 @@ void FUN_00d96870() { DAT_0107912c.FUN_004310a0(); }
 }
 
 // @f3 0x00d925f0
+// Exit code: destroys the setting "sEyebrowsuppert".
 struct CleanupB_00d925f0 {
     void FUN_00403170();
 };
@@ -11547,11 +12218,13 @@ void FUN_00d925f0()
 }
 
 // @f3 0x00d8c060
+// Exit code: destroys the setting "fExplosiveProjectileBlockedResetTime".
 struct StaticCleanupA247 { void FUN_00403170(); };
 extern StaticCleanupA247 DAT_00f5f3e4;
 void __cdecl FUN_00d8c060() { DAT_00f5f3e4.FUN_00403170(); }
 
 // @f3 0x00d88ea0
+// Exit code: destroys the setting "sTerminalServerText4".
 namespace f3_00d88ea0 {
 struct Obj {
     void FUN_00403170();
@@ -11564,11 +12237,13 @@ void __cdecl FUN_00d88ea0() {
 }
 
 // @f3 0x00d94f40
+// Exit code: destroys the setting "iXPRewardHackComputerAverage".
 struct CleanupObjectD94f40 { void FUN_00403170(); };
 extern CleanupObjectD94f40 DAT_00f66660;
 void __cdecl FUN_00d94f40(){DAT_00f66660.FUN_00403170();}
 
 // @f3 0x00d93e10
+// Exit code: destroys the setting "sRestartToUseNewContent".
 namespace close_00d93e10 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f65198;
@@ -11579,6 +12254,7 @@ void FUN_00d93e10()
 }
 
 // @f3 0x00d874b0
+// Exit code: destroys the setting "sKarmicTitleEvil02".
 struct CleanupB_00d874b0 {
     void FUN_00403170();
 };
@@ -11589,6 +12265,7 @@ void FUN_00d874b0()
 }
 
 // @f3 0x00d8c0e0
+// Exit code: destroys the setting "fPickupWeaponMeleeDistanceMax".
 namespace f3_00d8c0e0 {
 struct Obj {
     void FUN_00403170();
@@ -11601,6 +12278,7 @@ void __cdecl FUN_00d8c0e0() {
 }
 
 // @f3 0x00d896f0
+// Exit code: destroys the setting "fFurnitureMarker03HeadingDelta".
 namespace Cleanup_00d896f0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4e2f0;
@@ -11645,6 +12323,7 @@ void __cdecl FUN_00d880f0() {
 }
 
 // @f3 0x00d92e90
+// Exit code: destroys the setting "sRepairItem".
 namespace Cleanup_00d92e90 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f645f8;
@@ -11652,6 +12331,7 @@ void FUN_00d92e90() { DAT_00f645f8.FUN_00403170(); }
 }
 
 // @f3 0x00d89770
+// Exit code: destroys the setting "fFurnitureMarker11HeadingDelta".
 namespace f3_00d89770 {
 struct Obj {
     void FUN_00403170();
@@ -11664,6 +12344,7 @@ void __cdecl FUN_00d89770() {
 }
 
 // @f3 0x00d8ab40
+// Exit code: destroys the setting "fActorAlertSoundTimer".
 struct StaticCleanupA251 { void FUN_00403170(); };
 extern StaticCleanupA251 DAT_00f5e2ec;
 void __cdecl FUN_00d8ab40() { DAT_00f5e2ec.FUN_00403170(); }
@@ -11681,6 +12362,7 @@ void __cdecl FUN_00d99120() {
 }
 
 // @f3 0x00d93190
+// Exit code: destroys the setting "sDownloadsAvailable".
 struct CleanupB_00d93190 {
     void FUN_00403170();
 };
@@ -11691,6 +12373,7 @@ void FUN_00d93190()
 }
 
 // @f3 0x00d8fe10
+// Exit code: destroys the setting "fVATSSmartCameraCheckStepCount".
 namespace Cleanup_00d8fe10 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f62270;
@@ -11698,6 +12381,7 @@ void FUN_00d8fe10() { DAT_00f62270.FUN_00403170(); }
 }
 
 // @f3 0x00d8b810
+// Exit code: destroys the setting "iAINumberActorsComplexScene".
 namespace close_00d8b810 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5ec88;
@@ -11708,11 +12392,13 @@ void FUN_00d8b810()
 }
 
 // @f3 0x00d8fa60
+// Exit code: destroys the setting "sExplosionSplashParticles".
 struct StaticCleanupA252 { void FUN_00403170(); };
 extern StaticCleanupA252 DAT_00f61fac;
 void __cdecl FUN_00d8fa60() { DAT_00f61fac.FUN_00403170(); }
 
 // @f3 0x00d8c450
+// Exit code: destroys the setting "fCombatFollowRadiusMin".
 namespace f3_00d8c450 {
 struct Obj {
     void FUN_00403170();
@@ -11725,11 +12411,13 @@ void __cdecl FUN_00d8c450() {
 }
 
 // @f3 0x00d8daf0
+// Exit code: destroys the setting "fMinesDelayMin".
 struct CleanupObjectD8daf0 { void FUN_00403170(); };
 extern CleanupObjectD8daf0 DAT_00f607d0;
 void __cdecl FUN_00d8daf0(){DAT_00f607d0.FUN_00403170();}
 
 // @f3 0x00d8d360
+// Exit code: destroys the setting "fCombatSpeakPowerAttackChance".
 namespace f3_00d8d360 {
 struct Obj {
     void FUN_00403170();
@@ -11742,11 +12430,13 @@ void __cdecl FUN_00d8d360() {
 }
 
 // @f3 0x00d8ed10
+// Exit code: destroys the setting "fPersAdmireResp".
 struct StaticCleanupA253 { void FUN_00403170(); };
 extern StaticCleanupA253 DAT_00f615b0;
 void __cdecl FUN_00d8ed10() { DAT_00f615b0.FUN_00403170(); }
 
 // @f3 0x00d8f4e0
+// Exit code: destroys the setting "fSplashScale2".
 namespace close_00d8f4e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61b8c;
@@ -11757,6 +12447,7 @@ void FUN_00d8f4e0()
 }
 
 // @f3 0x00d943b0
+// Exit code: destroys the setting "sRadiationNotSick".
 namespace f3_00d943b0 {
 struct Obj {
     void FUN_00403170();
@@ -11769,11 +12460,13 @@ void __cdecl FUN_00d943b0() {
 }
 
 // @f3 0x00d8c100
+// Exit code: destroys the setting "fPickupWeaponRangedDistanceMax".
 struct CleanupObjectD8c100 { void FUN_00403170(); };
 extern CleanupObjectD8c100 DAT_00f5f45c;
 void __cdecl FUN_00d8c100(){DAT_00f5f45c.FUN_00403170();}
 
 // @f3 0x00d947d0
+// Exit code: destroys the setting "fEyeHeadingMinOffsetEmotionAngry".
 namespace close_00d947d0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f658f4;
@@ -11789,6 +12482,7 @@ extern StaticCleanupA254 DAT_01079618;
 void __cdecl FUN_00d96a90() { DAT_01079618.FUN_004310a0(); }
 
 // @f3 0x00d91ab0
+// Exit code: destroys the setting "sLevelUpPerkCounterPl".
 namespace f3_00d91ab0 {
 struct Obj {
     void FUN_00403170();
@@ -11807,11 +12501,13 @@ extern CleanupObjectD95530 DAT_010757b4;
 void __cdecl FUN_00d95530(){DAT_010757b4.FUN_004310a0();}
 
 // @f3 0x00d8f420
+// Exit code: destroys the setting "fSubmergedMaxWaterDistance".
 struct StaticCleanupA255 { void FUN_00403170(); };
 extern StaticCleanupA255 DAT_00f61afc;
 void __cdecl FUN_00d8f420() { DAT_00f61afc.FUN_00403170(); }
 
 // @f3 0x00d931e0
+// Exit code: destroys the setting "sResetToDefaults".
 namespace close_00d931e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64874;
@@ -11822,6 +12518,7 @@ void FUN_00d931e0()
 }
 
 // @f3 0x00d8d290
+// Exit code: destroys the setting "iArmorDamageShieldChance".
 namespace f3_00d8d290 {
 struct Obj {
     void FUN_00403170();
@@ -11834,6 +12531,7 @@ void __cdecl FUN_00d8d290() {
 }
 
 // @f3 0x00d8df10
+// Exit code: destroys the setting "fPhysicsDamage1Mass".
 struct CleanupB_00d8df10 {
     void FUN_00403170();
 };
@@ -11844,6 +12542,7 @@ void FUN_00d8df10()
 }
 
 // @f3 0x00d87190
+// Exit code: destroys the setting "sKarmicTitleGood12".
 namespace f3_00d87190 {
 struct Obj {
     void FUN_00403170();
@@ -11856,6 +12555,7 @@ void __cdecl FUN_00d87190() {
 }
 
 // @f3 0x00d92a80
+// Exit code: destroys the setting "sRSMShapeOption11".
 struct CleanupObjectD92a80 { void FUN_00403170(); };
 extern CleanupObjectD92a80 DAT_00f642ec;
 void __cdecl FUN_00d92a80(){DAT_00f642ec.FUN_00403170();}
@@ -11871,6 +12571,7 @@ void FUN_00d95bc0()
 }
 
 // @f3 0x00d8aa80
+// Exit code: destroys the setting "fSneakActionMult".
 struct StaticCleanupA256 { void FUN_00403170(); };
 extern StaticCleanupA256 DAT_00f5e25c;
 void __cdecl FUN_00d8aa80() { DAT_00f5e25c.FUN_00403170(); }
@@ -11886,6 +12587,7 @@ void __cdecl FUN_00d83bf0() {
 }   // namespace f3m_00d83bf0
 
 // @f3 0x00d8c160
+// Exit code: destroys the setting "fPickupItemDistanceFudge".
 struct CleanupB_00d8c160 {
     void FUN_00403170();
 };
@@ -11909,11 +12611,13 @@ void __cdecl FUN_00d978f0() {
 }
 
 // @f3 0x00d92f70
+// Exit code: destroys the setting "sNoWaitInJail".
 struct CleanupObjectD92f70 { void FUN_00403170(); };
 extern CleanupObjectD92f70 DAT_00f646a0;
 void __cdecl FUN_00d92f70(){DAT_00f646a0.FUN_00403170();}
 
 // @f3 0x00d8dcb0
+// Exit code: destroys the setting "iCombatHighPriorityModifier".
 namespace close_00d8dcb0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60920;
@@ -11924,11 +12628,13 @@ void FUN_00d8dcb0()
 }
 
 // @f3 0x00d93270
+// Exit code: destroys the setting "sHUDColor".
 struct StaticCleanupA258 { void FUN_00403170(); };
 extern StaticCleanupA258 DAT_00f648e0;
 void __cdecl FUN_00d93270() { DAT_00f648e0.FUN_00403170(); }
 
 // @f3 0x00d92190
+// Exit code: destroys the setting "sCheekbonesthin".
 namespace f3_00d92190 {
 struct Obj {
     void FUN_00403170();
@@ -11941,6 +12647,7 @@ void __cdecl FUN_00d92190() {
 }
 
 // @f3 0x00d918b0
+// Exit code: destroys the setting "sEnableHelp".
 struct CleanupB_00d918b0 {
     void FUN_00403170();
 };
@@ -11951,6 +12658,7 @@ void FUN_00d918b0()
 }
 
 // @f3 0x00d8b950
+// Exit code: destroys the setting "fSandboxSleepDurationMin".
 namespace f3_00d8b950 {
 struct Obj {
     void FUN_00403170();
@@ -11963,11 +12671,13 @@ void __cdecl FUN_00d8b950() {
 }
 
 // @f3 0x00d922e0
+// Exit code: destroys the setting "sMouthdrawn".
 struct CleanupObjectD922e0 { void FUN_00403170(); };
 extern CleanupObjectD922e0 DAT_00f63d34;
 void __cdecl FUN_00d922e0(){DAT_00f63d34.FUN_00403170();}
 
 // @f3 0x00d92070
+// Exit code: destroys the setting "sMouth".
 namespace f3_00d92070 {
 struct Obj {
     void FUN_00403170();
@@ -11980,6 +12690,7 @@ void __cdecl FUN_00d92070() {
 }
 
 // @f3 0x00d8fc30
+// Exit code: destroys the setting "iXPRewardDiscoverMapMarker".
 struct CleanupB_00d8fc30 {
     void FUN_00403170();
 };
@@ -11995,6 +12706,7 @@ extern CleanupObjectD97af0 DAT_0107bcdc;
 void __cdecl FUN_00d97af0(){DAT_0107bcdc.FUN_00491490();}
 
 // @f3 0x00d8b1b0
+// Exit code: destroys the setting "fLockPickQualityMult".
 namespace close_00d8b1b0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e7c0;
@@ -12005,6 +12717,7 @@ void FUN_00d8b1b0()
 }
 
 // @f3 0x00d86860
+// Exit code: destroys the setting "sMagicSchoolMysticism".
 namespace f3_00d86860 {
 struct Obj {
     void FUN_00403170();
@@ -12022,6 +12735,7 @@ extern CleanupObjectD98ac0 DAT_010f2d08;
 void __cdecl FUN_00d98ac0(){DAT_010f2d08.FUN_004310a0();}
 
 // @f3 0x00d93500
+// Exit code: destroys the setting "sNormal".
 namespace f3_00d93500 {
 struct Obj {
     void FUN_00403170();
@@ -12045,6 +12759,7 @@ void FUN_00d864f2()
 }   // namespace f3m_00d864f2
 
 // @f3 0x00d92570
+// Exit code: destroys the setting "sEyesdark".
 namespace f3_00d92570 {
 struct Obj {
     void FUN_00403170();
@@ -12069,6 +12784,7 @@ void __cdecl FUN_00d98100() {
 }
 
 // @f3 0x00d91900
+// Exit code: destroys the setting "sInventoryWeightUpper".
 struct CleanupB_00d91900 {
     void FUN_00403170();
 };
@@ -12079,6 +12795,7 @@ void FUN_00d91900()
 }
 
 // @f3 0x00d92610
+// Exit code: destroys the setting "sLipstickdarkred".
 namespace f3_00d92610 {
 struct Obj {
     void FUN_00403170();
@@ -12102,6 +12819,7 @@ void __cdecl FUN_00d84150() {
 }   // namespace f3m_00d84150
 
 // @f3 0x00d92f40
+// Exit code: destroys the setting "sHowManyWait".
 namespace f3_00d92f40 {
 struct Obj {
     void FUN_00403170();
@@ -12114,6 +12832,7 @@ void __cdecl FUN_00d92f40() {
 }
 
 // @f3 0x00d8b000
+// Exit code: destroys the setting "fSneakAmbushNonTargetMod".
 namespace f3_00d8b000 {
 struct Obj {
     void FUN_00403170();
@@ -12126,6 +12845,7 @@ void __cdecl FUN_00d8b000() {
 }
 
 // @f3 0x00d887f0
+// Exit code: destroys the setting "sDayMonday".
 struct CleanupB_00d887f0 {
     void FUN_00403170();
 };
@@ -12141,6 +12861,7 @@ extern StaticCleanupA261 DAT_0116f464;
 void __cdecl FUN_00d99770() { DAT_0116f464.FUN_00ade640(); }
 
 // @f3 0x00d94800
+// Exit code: destroys the setting "fEyeHeadingMaxOffsetEmotionFear".
 namespace close_00d94800 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f65918;
@@ -12157,6 +12878,7 @@ extern StaticCleanupA262 DAT_0106fe64;
 void __cdecl FUN_00d88b30() { DAT_0106fe64.FUN_00bd12d0(); }
 
 // @f3 0x00d8c210
+// Exit code: destroys the setting "fMovementNearTargetAvoidRadius".
 namespace f3_00d8c210 {
 struct Obj {
     void FUN_00403170();
@@ -12169,6 +12891,7 @@ void __cdecl FUN_00d8c210() {
 }
 
 // @f3 0x00d94070
+// Exit code: destroys the setting "sTargetRange".
 namespace close_00d94070 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f65360;
@@ -12179,6 +12902,7 @@ void FUN_00d94070()
 }
 
 // @f3 0x00d8bda0
+// Exit code: destroys the setting "fAVDSkillMeleeWeaponsBase".
 namespace Cleanup_00d8bda0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5f0f4;
@@ -12186,11 +12910,13 @@ void FUN_00d8bda0() { DAT_00f5f0f4.FUN_00403170(); }
 }
 
 // @f3 0x00d92c80
+// Exit code: destroys the setting "sRSMShapeOption55".
 struct StaticCleanupA263 { void FUN_00403170(); };
 extern StaticCleanupA263 DAT_00f6446c;
 void __cdecl FUN_00d92c80() { DAT_00f6446c.FUN_00403170(); }
 
 // @f3 0x00d95090
+// Exit code: destroys the setting "iXPRewardSpeechChallengeHard".
 namespace f3_00d95090 {
 struct Obj {
     void FUN_00403170();
@@ -12226,11 +12952,13 @@ void __cdecl FUN_00d8a140() {
 }
 
 // @f3 0x00d86b20
+// Exit code: destroys the setting "sLockLevelNameAverage".
 struct StaticCleanupA264 { void FUN_00403170(); };
 extern StaticCleanupA264 DAT_00f47ce4;
 void __cdecl FUN_00d86b20() { DAT_00f47ce4.FUN_00403170(); }
 
 // @f3 0x00d917a0
+// Exit code: destroys the setting "sSneakHidden".
 namespace f3_00d917a0 {
 struct Obj {
     void FUN_00403170();
@@ -12248,11 +12976,13 @@ extern StaticCleanupA265 DAT_0106fab4;
 void __cdecl FUN_00d88600() { DAT_0106fab4.FUN_0043ba00(); }
 
 // @f3 0x00d8aa10
+// Exit code: destroys the setting "fSneakBootWeightMult".
 struct CleanupObjectD8aa10 { void FUN_00403170(); };
 extern CleanupObjectD8aa10 DAT_00f5e208;
 void __cdecl FUN_00d8aa10(){DAT_00f5e208.FUN_00403170();}
 
 // @f3 0x00d8e1e0
+// Exit code: destroys the setting "iWeaponCriticalHitDropChance".
 namespace close_00d8e1e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60d04;
@@ -12263,6 +12993,7 @@ void FUN_00d8e1e0()
 }
 
 // @f3 0x00d8ceb0
+// Exit code: destroys the setting "fVATSParalyzePalmChance".
 namespace f3_00d8ceb0 {
 struct Obj {
     void FUN_00403170();
@@ -12275,6 +13006,7 @@ void __cdecl FUN_00d8ceb0() {
 }
 
 // @f3 0x00d921a0
+// Exit code: destroys the setting "sCheeksconcave".
 struct CleanupB_00d921a0 {
     void FUN_00403170();
 };
@@ -12285,6 +13017,7 @@ void FUN_00d921a0()
 }
 
 // @f3 0x00d8f780
+// Exit code: destroys the setting "iClassHealer".
 namespace f3_00d8f780 {
 struct Obj {
     void FUN_00403170();
@@ -12297,6 +13030,7 @@ void __cdecl FUN_00d8f780() {
 }
 
 // @f3 0x00d93ba0
+// Exit code: destroys the setting "sSaveGameContentIsMissing".
 namespace Cleanup_00d93ba0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64fc4;
@@ -12313,6 +13047,7 @@ void __cdecl FUN_00d85490() {
 }   // namespace f3m_00d85490
 
 // @f3 0x00d8f8b0
+// Exit code: destroys the setting "fEssentialDeathTime".
 namespace close_00d8f8b0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61e68;
@@ -12336,11 +13071,13 @@ void __cdecl FUN_00d87af0() {
 }
 
 // @f3 0x00d8fde0
+// Exit code: destroys the setting "fCameraShakeExplosionDistMult".
 struct CleanupObjectD8fde0 { void FUN_00403170(); };
 extern CleanupObjectD8fde0 DAT_00f6224c;
 void __cdecl FUN_00d8fde0(){DAT_00f6224c.FUN_00403170();}
 
 // @f3 0x00d93f90
+// Exit code: destroys the setting "sSuccessfulSneakAttackMain".
 struct StaticCleanupA267 { void FUN_00403170(); };
 extern StaticCleanupA267 DAT_00f652b8;
 void __cdecl FUN_00d93f90() { DAT_00f652b8.FUN_00403170(); }
@@ -12351,6 +13088,7 @@ extern StaticCleanupA268 DAT_010796d0;
 void __cdecl FUN_00d96a10() { DAT_010796d0.FUN_004310a0(); }
 
 // @f3 0x00d92460
+// Exit code: destroys the setting "sSkinflushed".
 struct CleanupObjectD92460 { void FUN_00403170(); };
 extern CleanupObjectD92460 DAT_00f63e54;
 void __cdecl FUN_00d92460(){DAT_00f63e54.FUN_00403170();}
@@ -12369,6 +13107,7 @@ void __cdecl FUN_00d98c20() {
 }
 
 // @f3 0x00d90120
+// Exit code: destroys the setting "fMagicSpellLevelApprenticeMin".
 namespace close_00d90120 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f624c8;
@@ -12399,11 +13138,13 @@ void __cdecl FUN_00d97710() {
 }
 
 // @f3 0x00d8c0b0
+// Exit code: destroys the setting "fPickupWeaponUnarmedDistanceMin".
 struct CleanupObjectD8c0b0 { void FUN_00403170(); };
 extern CleanupObjectD8c0b0 DAT_00f5f420;
 void __cdecl FUN_00d8c0b0(){DAT_00f5f420.FUN_00403170();}
 
 // @f3 0x00d8e250
+// Exit code: destroys the setting "fDamageArmConditionBase".
 namespace close_00d8e250 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60d58;
@@ -12414,6 +13155,7 @@ void FUN_00d8e250()
 }
 
 // @f3 0x00d94540
+// Exit code: destroys the setting "sLeftArmDamagedIcon".
 namespace f3_00d94540 {
 struct Obj {
     void FUN_00403170();
@@ -12426,16 +13168,19 @@ void __cdecl FUN_00d94540() {
 }
 
 // @f3 0x00d90a60
+// Exit code: destroys the setting "fConcussionTimer".
 struct CleanupObjectD90a60 { void FUN_00403170(); };
 extern CleanupObjectD90a60 DAT_00f62bb8;
 void __cdecl FUN_00d90a60(){DAT_00f62bb8.FUN_00403170();}
 
 // @f3 0x00d8d7c0
+// Exit code: destroys the setting "fArrowSpeedMult".
 struct CleanupObjectD8d7c0 { void FUN_00403170(); };
 extern CleanupObjectD8d7c0 DAT_00f6056c;
 void __cdecl FUN_00d8d7c0(){DAT_00f6056c.FUN_00403170();}
 
 // @f3 0x00d8f880
+// Exit code: destroys the setting "iClassSpellsword".
 namespace f3_00d8f880 {
 struct Obj {
     void FUN_00403170();
@@ -12448,6 +13193,7 @@ void __cdecl FUN_00d8f880() {
 }
 
 // @f3 0x00d8ea90
+// Exit code: destroys the setting "iLevelUp02Mult".
 namespace f3_00d8ea90 {
 struct Obj {
     void FUN_00403170();
@@ -12460,11 +13206,13 @@ void __cdecl FUN_00d8ea90() {
 }
 
 // @f3 0x00d86be0
+// Exit code: destroys the setting "fLeveledActorMultHard".
 struct CleanupObjectD86be0 { void FUN_00403170(); };
 extern CleanupObjectD86be0 DAT_00f47d74;
 void __cdecl FUN_00d86be0(){DAT_00f47d74.FUN_00403170();}
 
 // @f3 0x00d92fa0
+// Exit code: destroys the setting "sNoWaitTrespass".
 namespace f3_00d92fa0 {
 struct Obj {
     void FUN_00403170();
@@ -12482,6 +13230,7 @@ extern CleanupObjectD87800 DAT_0106df0c;
 void __cdecl FUN_00d87800(){DAT_0106df0c.FUN_0043ba00();}
 
 // @f3 0x00d8cd60
+// Exit code: destroys the setting "fVATSTargetTimeUpdateMult".
 namespace f3_00d8cd60 {
 struct Obj {
     void FUN_00403170();
@@ -12494,6 +13243,7 @@ void __cdecl FUN_00d8cd60() {
 }
 
 // @f3 0x00d934d0
+// Exit code: destroys the setting "sPressControl".
 namespace f3_00d934d0 {
 struct Obj {
     void FUN_00403170();
@@ -12506,6 +13256,7 @@ void __cdecl FUN_00d934d0() {
 }
 
 // @f3 0x00d8f5c0
+// Exit code: destroys the setting "fClothingArmorScale".
 namespace f3_00d8f5c0 {
 struct Obj {
     void FUN_00403170();
@@ -12518,6 +13269,7 @@ void __cdecl FUN_00d8f5c0() {
 }
 
 // @f3 0x00d8ac90
+// Exit code: destroys the setting "fDispTargetKarmaMult".
 namespace f3_00d8ac90 {
 struct Obj {
     void FUN_00403170();
@@ -12540,6 +13292,7 @@ void FUN_00d86d70()
 }
 
 // @f3 0x00d8c1a0
+// Exit code: destroys the setting "fCoverWaitReloadClipPercent".
 namespace f3_00d8c1a0 {
 struct Obj {
     void FUN_00403170();
@@ -12552,6 +13305,7 @@ void __cdecl FUN_00d8c1a0() {
 }
 
 // @f3 0x00d93070
+// Exit code: destroys the setting "sPMTime".
 struct CleanupB_00d93070 {
     void FUN_00403170();
 };
@@ -12574,6 +13328,7 @@ void FUN_00d96440() { DAT_010776d4.FUN_004310a0(); }
 }
 
 // @f3 0x00d93ce0
+// Exit code: destroys the setting "sSaveOverSaveGame".
 namespace f3_00d93ce0 {
 struct Obj {
     void FUN_00403170();
@@ -12611,6 +13366,7 @@ void __cdecl FUN_00d97850() {
 }
 
 // @f3 0x00d911b0
+// Exit code: destroys the setting "sHackingIntro10".
 namespace f3_00d911b0 {
 struct Obj {
     void FUN_00403170();
@@ -12623,6 +13379,7 @@ void __cdecl FUN_00d911b0() {
 }
 
 // @f3 0x00d922a0
+// Exit code: destroys the setting "sJawretracted".
 struct ShutdownObjectD922A0 { void FUN_00403170(); };
 extern ShutdownObjectD922A0 DAT_00f63d04;
 void __cdecl FUN_00d922a0() { DAT_00f63d04.FUN_00403170(); }
@@ -12645,6 +13402,7 @@ void FUN_00d885b0() { DAT_0106f778.FUN_0043ba00(); }
 }
 
 // @f3 0x00d8cb20
+// Exit code: destroys the setting "fDamageMeleeWeapCondMult".
 namespace Cleanup_00d8cb20 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5fbf4;
@@ -12652,6 +13410,7 @@ void FUN_00d8cb20() { DAT_00f5fbf4.FUN_00403170(); }
 }
 
 // @f3 0x00d8b4c0
+// Exit code: destroys the setting "fVanityModeAutoYSpeed".
 namespace f3_00d8b4c0 {
 struct Obj {
     void FUN_00403170();
@@ -12671,6 +13430,7 @@ void __cdecl FUN_00d98960() { DAT_010f2bcc.FUN_004310a0(); }
 }   // namespace f3m_00d98960
 
 // @f3 0x00d93f50
+// Exit code: destroys the setting "sCanNotReadBook".
 namespace f3m_00d93f50 {
 // Target 0x00d93f50 (10 bytes): mov ecx,0xf65288 ; jmp 0x403170
 // 0x403170 is a thiscall constructor; 0xf65288 is the global object.
@@ -12758,6 +13518,7 @@ void __cdecl FUN_00d86c70()
 }
 
 // @f3 0x00d8fe70
+// Exit code: destroys the setting "fSkillUseFactor".
 struct CleanupB_00d8fe70 {
     void FUN_00403170();
 };
@@ -12768,6 +13529,7 @@ void FUN_00d8fe70()
 }
 
 // @f3 0x00d91780
+// Exit code: destroys the setting "iQuestReminderPipboyDisabledTime".
 struct StaticCleanupA271 { void FUN_00403170(); };
 extern StaticCleanupA271 DAT_00f634ac;
 void __cdecl FUN_00d91780() { DAT_00f634ac.FUN_00403170(); }
@@ -12819,11 +13581,13 @@ void __cdecl FUN_00d96350() {
 }
 
 // @f3 0x00d92360
+// Exit code: destroys the setting "sMouthunderbite".
 struct StaticCleanupA273 { void FUN_00403170(); };
 extern StaticCleanupA273 DAT_00f63d94;
 void __cdecl FUN_00d92360() { DAT_00f63d94.FUN_00403170(); }
 
 // @f3 0x00d90480
+// Exit code: destroys the setting "fMagicSunDamageScreenGlowMult".
 namespace f3_00d90480 {
 struct Obj {
     void FUN_00403170();
@@ -12836,11 +13600,13 @@ void __cdecl FUN_00d90480() {
 }
 
 // @f3 0x00d876d0
+// Exit code: destroys the setting "fConfidenceCowardly".
 struct CleanupObjectD876d0 { void FUN_00403170(); };
 extern CleanupObjectD876d0 DAT_00f4a69c;
 void __cdecl FUN_00d876d0(){DAT_00f4a69c.FUN_00403170();}
 
 // @f3 0x00d939a0
+// Exit code: destroys the setting "sCantEquipGeneric".
 namespace close_00d939a0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64e44;
@@ -12851,6 +13617,7 @@ void FUN_00d939a0()
 }
 
 // @f3 0x00d86770
+// Exit code: destroys the setting "sMagicCostliestEffectSkillOf".
 namespace Cleanup_00d86770 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f46830;
@@ -12858,6 +13625,7 @@ void FUN_00d86770() { DAT_00f46830.FUN_00403170(); }
 }
 
 // @f3 0x00d93380
+// Exit code: destroys the setting "sMusicVolume".
 namespace f3_00d93380 {
 struct Obj {
     void FUN_00403170();
@@ -12870,11 +13638,13 @@ void __cdecl FUN_00d93380() {
 }
 
 // @f3 0x00d8e270
+// Exit code: destroys the setting "fUnarmedNPCDPSMult".
 struct CleanupObjectD8e270 { void FUN_00403170(); };
 extern CleanupObjectD8e270 DAT_00f60d70;
 void __cdecl FUN_00d8e270(){DAT_00f60d70.FUN_00403170();}
 
 // @f3 0x00d8e630
+// Exit code: destroys the setting "fMoveEncumEffectNoWea".
 namespace f3m_00d8e630 {
 namespace f3m_00d8e630 {
 void __fastcall FUN_00403170(void *p);
@@ -12885,11 +13655,13 @@ void __fastcall FUN_00d8e630() {
 }   // namespace f3m_00d8e630
 
 // @f3 0x00d93580
+// Exit code: destroys the setting "sGrassFade".
 struct StaticCleanupA274 { void FUN_00403170(); };
 extern StaticCleanupA274 DAT_00f64b2c;
 void __cdecl FUN_00d93580() { DAT_00f64b2c.FUN_00403170(); }
 
 // @f3 0x00d8b8a0
+// Exit code: destroys the setting "iCoolDownTimerSetting".
 namespace Cleanup_00d8b8a0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5ecf4;
@@ -12897,6 +13669,7 @@ void FUN_00d8b8a0() { DAT_00f5ecf4.FUN_00403170(); }
 }
 
 // @f3 0x00d92b70
+// Exit code: destroys the setting "sRSMShapeOption35".
 namespace close_00d92b70 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f643a0;
@@ -12907,6 +13680,7 @@ void FUN_00d92b70()
 }
 
 // @f3 0x00d94350
+// Exit code: destroys the setting "sAttributeDamaged".
 namespace f3_00d94350 {
 struct Obj {
     void FUN_00403170();
@@ -12919,6 +13693,7 @@ void __cdecl FUN_00d94350() {
 }
 
 // @f3 0x00d907d0
+// Exit code: destroys the setting "fShockCoreColorR".
 struct StaticCleanupA275 { void FUN_00403170(); };
 extern StaticCleanupA275 DAT_00f629cc;
 void __cdecl FUN_00d907d0() { DAT_00f629cc.FUN_00403170(); }
@@ -12929,6 +13704,7 @@ extern CleanupObjectD9a210 DAT_01179168;
 void __cdecl FUN_00d9a210(){DAT_01179168.FUN_004310a0();}
 
 // @f3 0x00d939d0
+// Exit code: destroys the setting "sCantUnequipGeneric".
 namespace f3_00d939d0 {
 struct Obj {
     void FUN_00403170();
@@ -12941,6 +13717,7 @@ void __cdecl FUN_00d939d0() {
 }
 
 // @f3 0x00d8c0c0
+// Exit code: destroys the setting "fPickupWeaponUnarmedDistanceMax".
 namespace Cleanup_00d8c0c0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5f42c;
@@ -12948,6 +13725,7 @@ void FUN_00d8c0c0() { DAT_00f5f42c.FUN_00403170(); }
 }
 
 // @f3 0x00d94ec0
+// Exit code: destroys the setting "iXPRewardKillNPCVeryHard".
 namespace close_00d94ec0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f66600;
@@ -12975,6 +13753,7 @@ void __cdecl FUN_00d864d2()
 }
 
 // @f3 0x00d8fcd0
+// Exit code: destroys the setting "fZKeyMaxForceWeightLow".
 namespace f3_00d8fcd0 {
 struct Obj {
     void FUN_00403170();
@@ -13021,11 +13800,13 @@ void __cdecl FUN_00d86c40()
 }
 
 // @f3 0x00d905e0
+// Exit code: destroys the setting "fMagicTelekinesisObjectDamping".
 struct StaticCleanupA276 { void FUN_00403170(); };
 extern StaticCleanupA276 DAT_00f62858;
 void __cdecl FUN_00d905e0() { DAT_00f62858.FUN_00403170(); }
 
 // @f3 0x00d8b3a0
+// Exit code: destroys the setting "iAIDistanceRadiusMinLocation".
 struct CleanupObjectD8b3a0 { void FUN_00403170(); };
 extern CleanupObjectD8b3a0 DAT_00f5e934;
 void __cdecl FUN_00d8b3a0(){DAT_00f5e934.FUN_00403170();}
@@ -13114,6 +13895,7 @@ void __cdecl FUN_00d99100() {
 }
 
 // @f3 0x00d92ca0
+// Exit code: destroys the setting "sRSMToneOption02".
 namespace Cleanup_00d92ca0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64484;
@@ -13286,6 +14068,7 @@ void __cdecl FUN_00d86d80()
 }
 
 // @f3 0x00d8d8a0
+// Exit code: destroys the setting "fVATSTargetFOVMultFar".
 struct CleanupObjectD8d8a0 { void FUN_00403170(); };
 extern CleanupObjectD8d8a0 DAT_00f60614;
 void __cdecl FUN_00d8d8a0(){DAT_00f60614.FUN_00403170();}
@@ -13308,6 +14091,7 @@ void __cdecl FUN_00d86d90()
 }
 
 // @f3 0x00d895c0
+// Exit code: destroys the setting "fFurnitureMarker35DeltaY".
 namespace Cleanup_00d895c0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4e20c;
@@ -13382,6 +14166,7 @@ void __cdecl FUN_00d86dc0()
 }
 
 // @f3 0x00d8da90
+// Exit code: destroys the setting "fGrenadeFriction".
 namespace close_00d8da90 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60788;
@@ -13392,6 +14177,7 @@ void FUN_00d8da90()
 }
 
 // @f3 0x00d934c0
+// Exit code: destroys the setting "sDevice".
 namespace f3_00d934c0 {
 struct Obj {
     void FUN_00403170();
@@ -13404,6 +14190,7 @@ void __cdecl FUN_00d934c0() {
 }
 
 // @f3 0x00d8efb0
+// Exit code: destroys the setting "fSpeechCraftBase".
 struct CleanupObjectD8efb0 { void FUN_00403170(); };
 extern CleanupObjectD8efb0 DAT_00f617a8;
 void __cdecl FUN_00d8efb0(){DAT_00f617a8.FUN_00403170();}
@@ -13420,6 +14207,7 @@ void FUN_00d997d0()
 }
 
 // @f3 0x00d8f3d0
+// Exit code: destroys the setting "fBuoyancyWood".
 namespace Cleanup_00d8f3d0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61ac0;
@@ -13427,6 +14215,7 @@ void FUN_00d8f3d0() { DAT_00f61ac0.FUN_00403170(); }
 }
 
 // @f3 0x00d8feb0
+// Exit code: destroys the setting "fHealingRateSleepingBase".
 namespace f3_00d8feb0 {
 struct Obj {
     void FUN_00403170();
@@ -13439,6 +14228,7 @@ void __cdecl FUN_00d8feb0() {
 }
 
 // @f3 0x00d87500
+// Exit code: destroys the setting "sKarmicTitleEvil07".
 namespace f3m_00d87500 {
 struct Obj {
     void FUN_00403170();
@@ -13456,6 +14246,7 @@ extern CleanupObjectD98970 DAT_010f2bd8;
 void __cdecl FUN_00d98970(){DAT_010f2bd8.FUN_004310a0();}
 
 // @f3 0x00d90190
+// Exit code: destroys the setting "fMagicEnchantmentDrainMult".
 namespace f3_00d90190 {
 struct Obj {
     void FUN_00403170();
@@ -13468,6 +14259,7 @@ void __cdecl FUN_00d90190() {
 }
 
 // @f3 0x00d8ce40
+// Exit code: destroys the setting "fVATSPlayerDamageMult".
 namespace close_00d8ce40 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5fe4c;
@@ -13483,6 +14275,7 @@ extern CleanupObjectD95970 DAT_01075ca8;
 void __cdecl FUN_00d95970(){DAT_01075ca8.FUN_00491490();}
 
 // @f3 0x00d8b2b0
+// Exit code: destroys the setting "fAItalktosameNPCtimer".
 namespace f3_00d8b2b0 {
 struct Obj {
     void FUN_00403170();
@@ -13495,6 +14288,7 @@ void __cdecl FUN_00d8b2b0() {
 }
 
 // @f3 0x00d89a50
+// Exit code: destroys the setting "sArmorWeightLight".
 namespace Cleanup_00d89a50 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4e8e4;
@@ -13502,6 +14296,7 @@ void FUN_00d89a50() { DAT_00f4e8e4.FUN_00403170(); }
 }
 
 // @f3 0x00d8eb80
+// Exit code: destroys the setting "iCrimeGoldPickpocket".
 namespace f3_00d8eb80 {
 struct Obj {
     void FUN_00403170();
@@ -13526,6 +14321,7 @@ void __cdecl FUN_00d9a310() {
 }
 
 // @f3 0x00d8efa0
+// Exit code: destroys the setting "iDeathDropWeaponChance".
 namespace f3_00d8efa0 {
 struct Obj {
     void FUN_00403170();
@@ -13538,6 +14334,7 @@ void __cdecl FUN_00d8efa0() {
 }
 
 // @f3 0x00d8dbd0
+// Exit code: destroys the setting "sBloodParticleMeleeDefault".
 namespace f3_00d8dbd0 {
 struct Obj {
     void FUN_00403170();
@@ -13558,6 +14355,7 @@ void FUN_00d88590() { DAT_0106fc9c.FUN_0043ba00(); }
 }
 
 // @f3 0x00d94a60
+// Exit code: destroys the setting "fTreeSizeConversion".
 namespace f3_00d94a60 {
 struct Obj {
     void FUN_00403170();
@@ -13570,6 +14368,7 @@ void __cdecl FUN_00d94a60() {
 }
 
 // @f3 0x00d87400
+// Exit code: destroys the setting "sKarmicTitleNeutral21".
 struct CleanupB_00d87400 {
     void FUN_00403170();
 };
@@ -13580,11 +14379,13 @@ void FUN_00d87400()
 }
 
 // @f3 0x00d8e590
+// Exit code: destroys the setting "iActorLuckSkillBase".
 struct StaticCleanupA281 { void FUN_00403170(); };
 extern StaticCleanupA281 DAT_00f61010;
 void __cdecl FUN_00d8e590() { DAT_00f61010.FUN_00403170(); }
 
 // @f3 0x00d94c30
+// Exit code: destroys the setting "fActionPointsHeal".
 namespace close_00d94c30 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f66328;
@@ -13595,6 +14396,7 @@ void FUN_00d94c30()
 }
 
 // @f3 0x00d91ba0
+// Exit code: destroys the setting "sRemoveMarker".
 namespace f3_00d91ba0 {
 struct Obj {
     void FUN_00403170();
@@ -13607,11 +14409,13 @@ void __cdecl FUN_00d91ba0() {
 }
 
 // @f3 0x00d8ba20
+// Exit code: destroys the setting "fSandboxDurationMultEating".
 struct StaticCleanupA282 { void FUN_00403170(); };
 extern StaticCleanupA282 DAT_00f5ee14;
 void __cdecl FUN_00d8ba20() { DAT_00f5ee14.FUN_00403170(); }
 
 // @f3 0x00d898d0
+// Exit code: destroys the setting "fFurnitureMarker33HeadingDelta".
 namespace f3_00d898d0 {
 struct Obj {
     void FUN_00403170();
@@ -13624,11 +14428,13 @@ void __cdecl FUN_00d898d0() {
 }
 
 // @f3 0x00d87150
+// Exit code: destroys the setting "sKarmicTitleGood08".
 struct CleanupObjectD87150 { void FUN_00403170(); };
 extern CleanupObjectD87150 DAT_00f4a25c;
 void __cdecl FUN_00d87150(){DAT_00f4a25c.FUN_00403170();}
 
 // @f3 0x00d94e60
+// Exit code: destroys the setting "iXPRewardKillOpponentHard".
 namespace close_00d94e60 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f665b8;
@@ -13659,6 +14465,7 @@ void __cdecl FUN_00d854a0() {
 }   // namespace f3m_00d854a0
 
 // @f3 0x00d8d430
+// Exit code: destroys the setting "fKnockbackAgilBase".
 namespace f3_00d8d430 {
 struct Obj {
     void FUN_00403170();
@@ -13671,6 +14478,7 @@ void __cdecl FUN_00d8d430() {
 }
 
 // @f3 0x00d8ddf0
+// Exit code: destroys the setting "fCombatRangedStandoffTimer".
 struct CleanupObjectD8ddf0 { void FUN_00403170(); };
 extern CleanupObjectD8ddf0 DAT_00f60a10;
 void __cdecl FUN_00d8ddf0(){DAT_00f60a10.FUN_00403170();}
@@ -13687,6 +14495,7 @@ void FUN_00d96610()
 }
 
 // @f3 0x00d93980
+// Exit code: destroys the setting "sAnimationCanNotEquipWeapon".
 namespace f3_00d93980 {
 struct Obj {
     void FUN_00403170();
@@ -13699,6 +14508,7 @@ void __cdecl FUN_00d93980() {
 }
 
 // @f3 0x00d910d0
+// Exit code: destroys the setting "sComputersAddedNote".
 struct CleanupB_00d910d0 {
     void FUN_00403170();
 };
@@ -13715,6 +14525,7 @@ extern StaticCleanupA284 DAT_01071920;
 void __cdecl FUN_00d89f10() { DAT_01071920.FUN_004310a0(); }
 
 // @f3 0x00d90e20
+// Exit code: destroys the setting "sRemoveItemfromInventory".
 namespace f3_00d90e20 {
 struct Obj {
     void FUN_00403170();
@@ -13740,11 +14551,13 @@ void FUN_00d8a3d0() { DAT_01072aac.FUN_004310a0(); }
 }
 
 // @f3 0x00d8d9a0
+// Exit code: destroys the setting "iAimingNumIterations".
 struct StaticCleanupA285 { void FUN_00403170(); };
 extern StaticCleanupA285 DAT_00f606d4;
 void __cdecl FUN_00d8d9a0() { DAT_00f606d4.FUN_00403170(); }
 
 // @f3 0x00d94a80
+// Exit code: destroys the setting "fLeafRockTimeScale".
 namespace close_00d94a80 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f65f2c;
@@ -13768,6 +14581,7 @@ void __cdecl FUN_00d970c0() {
 }
 
 // @f3 0x00d92e20
+// Exit code: destroys the setting "sRSMToneOption26".
 struct ThunkD92E20 { void FUN_00403170(); };
 extern ThunkD92E20 DAT_00f645a4;
 void FUN_00d92e20() { DAT_00f645a4.FUN_00403170(); }
@@ -13821,6 +14635,7 @@ void __cdecl FUN_00d86dd0()
 }
 
 // @f3 0x00d8fcf0
+// Exit code: destroys the setting "fZKeyMaxContactDistance".
 struct StaticCleanupA286 { void FUN_00403170(); };
 extern StaticCleanupA286 DAT_00f62198;
 void __cdecl FUN_00d8fcf0() { DAT_00f62198.FUN_00403170(); }
@@ -13916,6 +14731,7 @@ void __cdecl FUN_00d86e30()
 }
 
 // @f3 0x00d8afd0
+// Exit code: destroys the setting "fDistanceProjectileExplosionDetection".
 namespace f3_00d8afd0 {
 struct Obj {
     void FUN_00403170();
@@ -13928,6 +14744,7 @@ void __cdecl FUN_00d8afd0() {
 }
 
 // @f3 0x00d8ba70
+// Exit code: destroys the setting "fSandboxEnergyMultEating".
 struct StaticCleanupA287 { void FUN_00403170(); };
 extern StaticCleanupA287 DAT_00f5ee50;
 void __cdecl FUN_00d8ba70() { DAT_00f5ee50.FUN_00403170(); }
@@ -13969,6 +14786,7 @@ void __cdecl FUN_00d86e50()
 }
 
 // @f3 0x00d8e1a0
+// Exit code: destroys the setting "fCombatSneakAttackBonusMult".
 struct CleanupObjectD8e1a0 { void FUN_00403170(); };
 extern CleanupObjectD8e1a0 DAT_00f60cd4;
 void __cdecl FUN_00d8e1a0(){DAT_00f60cd4.FUN_00403170();}
@@ -14035,6 +14853,7 @@ void __cdecl FUN_00d86e90()
 }
 
 // @f3 0x00d89a90
+// Exit code: destroys the setting "iArmorWeightGreaves".
 namespace close_00d89a90 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4e914;
@@ -14109,6 +14928,7 @@ void __cdecl FUN_00d86f10()
 }
 
 // @f3 0x00d8d3f0
+// Exit code: destroys the setting "fKnockdownAgilMult".
 struct StaticCleanupA288 { void FUN_00403170(); };
 extern StaticCleanupA288 DAT_00f60290;
 void __cdecl FUN_00d8d3f0() { DAT_00f60290.FUN_00403170(); }
@@ -14132,6 +14952,7 @@ void __cdecl FUN_00d86f20()
 }
 
 // @f3 0x00d8dd80
+// Exit code: destroys the setting "iCombatCastDrainMinimumValue".
 struct CleanupB_00d8dd80 {
     void FUN_00403170();
 };
@@ -14244,6 +15065,7 @@ void FUN_00d98bc0() { DAT_010f2dc8.FUN_004310a0(); }
 }
 
 // @f3 0x00d912a0
+// Exit code: destroys the setting "sHackingDudRemoved".
 namespace close_00d912a0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f63104;
@@ -14266,6 +15088,7 @@ void __cdecl FUN_00d97cc0() {
 }
 
 // @f3 0x00d87140
+// Exit code: destroys the setting "sKarmicTitleGood07".
 struct CleanupB_00d87140 {
     void FUN_00403170();
 };
@@ -14276,11 +15099,13 @@ void FUN_00d87140()
 }
 
 // @f3 0x00d878a0
+// Exit code: destroys the setting "fSprayDecalsGravity".
 struct CleanupObjectD878a0 { void FUN_00403170(); };
 extern CleanupObjectD878a0 DAT_00f4b1a4;
 void __cdecl FUN_00d878a0(){DAT_00f4b1a4.FUN_00403170();}
 
 // @f3 0x00d8c700
+// Exit code: destroys the setting "fCombatSearchLookTime".
 namespace close_00d8c700 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f8dc;
@@ -14291,6 +15116,7 @@ void FUN_00d8c700()
 }
 
 // @f3 0x00d93610
+// Exit code: destroys the setting "sStatsAP".
 namespace Cleanup_00d93610 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64b98;
@@ -14298,6 +15124,7 @@ void FUN_00d93610() { DAT_00f64b98.FUN_00403170(); }
 }
 
 // @f3 0x00d91de0
+// Exit code: destroys the setting "fLocalMapMarkerMaxSize".
 namespace f3_00d91de0 {
 struct Obj {
     void FUN_00403170();
@@ -14310,6 +15137,7 @@ void __cdecl FUN_00d91de0() {
 }
 
 // @f3 0x00d8d3a0
+// Exit code: destroys the setting "fCombatForwardAttackChance".
 namespace f3_00d8d3a0 {
 struct Obj {
     void FUN_00403170();
@@ -14322,6 +15150,7 @@ void __cdecl FUN_00d8d3a0() {
 }
 
 // @f3 0x00d90500
+// Exit code: destroys the setting "fItemPointsMult".
 struct CleanupB_00d90500 {
     void FUN_00403170();
 };
@@ -14337,6 +15166,7 @@ extern CleanupObjectD9a1e0 DAT_011791d8;
 void __cdecl FUN_00d9a1e0(){DAT_011791d8.FUN_00bd1ff0();}
 
 // @f3 0x00d91b00
+// Exit code: destroys the setting "sRanksText".
 namespace Cleanup_00d91b00 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f6374c;
@@ -14344,6 +15174,7 @@ void FUN_00d91b00() { DAT_00f6374c.FUN_00403170(); }
 }
 
 // @f3 0x00d8d4c0
+// Exit code: destroys the setting "fFatigueBlockBase".
 namespace f3_00d8d4c0 {
 struct Obj {
     void FUN_00403170();
@@ -14356,6 +15187,7 @@ void __cdecl FUN_00d8d4c0() {
 }
 
 // @f3 0x00d8f120
+// Exit code: destroys the setting "iPersuasionDemandScale".
 struct CleanupB_00d8f120 {
     void FUN_00403170();
 };
@@ -14366,6 +15198,7 @@ void FUN_00d8f120()
 }
 
 // @f3 0x00d94380
+// Exit code: destroys the setting "sRadiationIncrease".
 namespace Cleanup_00d94380 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f655ac;
@@ -14373,6 +15206,7 @@ void FUN_00d94380() { DAT_00f655ac.FUN_00403170(); }
 }
 
 // @f3 0x00d8bc30
+// Exit code: destroys the setting "fAVDNPCHealthEnduranceOffset".
 namespace f3_00d8bc30 {
 struct Obj {
     void FUN_00403170();
@@ -14385,6 +15219,7 @@ void __cdecl FUN_00d8bc30() {
 }
 
 // @f3 0x00d8e690
+// Exit code: destroys the setting "fMoveBaseSpeed".
 namespace Cleanup_00d8e690 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f610d0;
@@ -14407,6 +15242,7 @@ void __thiscall f3m_00d87ef0::ThunkClass::FUN_00d87ef0() {
 }
 
 // @f3 0x00d8bee0
+// Exit code: destroys the setting "fAIRangMagicSpellMult".
 namespace f3_00d8bee0 {
 struct Obj {
     void FUN_00403170();
@@ -14552,6 +15388,7 @@ void __cdecl FUN_00d87760()
 }
 
 // @f3 0x00d92770
+// Exit code: destroys the setting "sHairColor15".
 struct StaticCleanupA291 { void FUN_00403170(); };
 extern StaticCleanupA291 DAT_00f640a0;
 void __cdecl FUN_00d92770() { DAT_00f640a0.FUN_00403170(); }
@@ -14677,6 +15514,7 @@ void __cdecl FUN_00d87860()
 }
 
 // @f3 0x00d8e640
+// Exit code: destroys the setting "fMoveRunMult".
 struct CleanupB_00d8e640 {
     void FUN_00403170();
 };
@@ -14705,6 +15543,7 @@ void __cdecl FUN_00d87870()
 }
 
 // @f3 0x00d91b30
+// Exit code: destroys the setting "sTravel".
 struct StaticCleanupA292 { void FUN_00403170(); };
 extern StaticCleanupA292 DAT_00f63770;
 void __cdecl FUN_00d91b30() { DAT_00f63770.FUN_00403170(); }
@@ -14763,6 +15602,7 @@ void __cdecl FUN_00d87980()
 }
 
 // @f3 0x00d8bb50
+// Exit code: destroys the setting "fFollowRunMinSlowdownMultiplier".
 namespace f3_00d8bb50 {
 struct Obj {
     void FUN_00403170();
@@ -14811,6 +15651,7 @@ void __cdecl FUN_00d879a0()
 }
 
 // @f3 0x00d92a40
+// Exit code: destroys the setting "sRSMShapeOption07".
 namespace close_00d92a40 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f642bc;
@@ -14821,6 +15662,7 @@ void FUN_00d92a40()
 }
 
 // @f3 0x00d90420
+// Exit code: destroys the setting "fWortStrMult".
 struct CleanupB_00d90420 {
     void FUN_00403170();
 };
@@ -14831,6 +15673,7 @@ void FUN_00d90420()
 }
 
 // @f3 0x00d8cfc0
+// Exit code: destroys the setting "fWeaponConditionRateOfFire1".
 namespace f3_00d8cfc0 {
 struct Obj {
     void FUN_00403170();
@@ -14843,6 +15686,7 @@ void __cdecl FUN_00d8cfc0() {
 }
 
 // @f3 0x00d8dde0
+// Exit code: destroys the setting "fCombatBuffMaxTimer".
 namespace close_00d8dde0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60a04;
@@ -14853,11 +15697,13 @@ void FUN_00d8dde0()
 }
 
 // @f3 0x00d92b30
+// Exit code: destroys the setting "sRSMShapeOption27".
 struct CleanupObject { void FUN_00403170(); };
 extern CleanupObject DAT_00f64370;
 void __cdecl FUN_00d92b30() { DAT_00f64370.FUN_00403170(); }
 
 // @f3 0x00d8b4a0
+// Exit code: destroys the setting "fVanityModeAutoDelay".
 struct CleanupB_00d8b4a0 {
     void FUN_00403170();
 };
@@ -14873,6 +15719,7 @@ extern StaticCleanupA294 DAT_0106fbbc;
 void __cdecl FUN_00d881d0() { DAT_0106fbbc.FUN_004310a0(); }
 
 // @f3 0x00d8e3a0
+// Exit code: destroys the setting "fPerkSneakAttackMeleeJourneymanMult".
 namespace close_00d8e3a0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60e54;
@@ -14883,6 +15730,7 @@ void FUN_00d8e3a0()
 }
 
 // @f3 0x00d92af0
+// Exit code: destroys the setting "sRSMShapeOption19".
 extern CleanupObject DAT_00f64340;
 namespace f3m_00d92af0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -14890,6 +15738,7 @@ void __cdecl FUN_00d92af0() { DAT_00f64340.FUN_00403170(); }
 }   // namespace f3m_00d92af0
 
 // @f3 0x00d8ead0
+// Exit code: destroys the setting "iLevelUp06Mult".
 namespace f3_00d8ead0 {
 struct Obj {
     void FUN_00403170();
@@ -14902,11 +15751,13 @@ void __cdecl FUN_00d8ead0() {
 }
 
 // @f3 0x00d8cdc0
+// Exit code: destroys the setting "fVATSGrenadeDistAimZMult".
 struct StaticCleanupA295 { void FUN_00403170(); };
 extern StaticCleanupA295 DAT_00f5fdec;
 void __cdecl FUN_00d8cdc0() { DAT_00f5fdec.FUN_00403170(); }
 
 // @f3 0x00d91150
+// Exit code: destroys the setting "sHackingIntro04".
 namespace f3_00d91150 {
 struct Obj {
     void FUN_00403170();
@@ -14930,6 +15781,7 @@ void FUN_00d98010()
 }
 
 // @f3 0x00d8d010
+// Exit code: destroys the setting "fWeaponConditionRateOfFire6".
 struct CleanupB_00d8d010 {
     void FUN_00403170();
 };
@@ -14940,6 +15792,7 @@ void FUN_00d8d010()
 }
 
 // @f3 0x00d8ae40
+// Exit code: destroys the setting "fAiAcquireKillMult".
 extern CleanupObject DAT_00f5e52c;
 namespace f3m_00d8ae40 {
 struct CleanupObject { void FUN_00403170(); };
@@ -15001,6 +15854,7 @@ void __cdecl FUN_00d879e0()
 }
 
 // @f3 0x00d93850
+// Exit code: destroys the setting "sVatsAimed".
 struct StaticCleanupA296 { void FUN_00403170(); };
 extern StaticCleanupA296 DAT_00f64d48;
 void __cdecl FUN_00d93850() { DAT_00f64d48.FUN_00403170(); }
@@ -15104,6 +15958,7 @@ void __cdecl FUN_00d87a60()
 }
 
 // @f3 0x00d8e740
+// Exit code: destroys the setting "fJumpFallVelocityMin".
 extern CleanupObject DAT_00f61154;
 namespace f3m_00d8e740 {
 struct CleanupObject { void FUN_00403170(); };
@@ -15129,6 +15984,7 @@ void __cdecl FUN_00d87a80()
 }
 
 // @f3 0x00d8d230
+// Exit code: destroys the setting "fHandReachMult".
 namespace close_00d8d230 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60140;
@@ -15157,6 +16013,7 @@ void __cdecl FUN_00d87a90()
 }
 
 // @f3 0x00d90e60
+// Exit code: destroys the setting "sQuestAddedText".
 namespace f3_00d90e60 {
 struct Obj {
     void FUN_00403170();
@@ -15205,6 +16062,7 @@ void __cdecl FUN_00d87ab0()
 }
 
 // @f3 0x00d8cc60
+// Exit code: destroys the setting "fDOFDistanceMult".
 struct CleanupB_00d8cc60 {
     void FUN_00403170();
 };
@@ -15287,6 +16145,7 @@ void __cdecl FUN_00d87b10()
 }
 
 // @f3 0x00d8df40
+// Exit code: destroys the setting "fPhysicsDamage1Damage".
 namespace f3_00d8df40 {
 struct Obj {
     void FUN_00403170();
@@ -15342,6 +16201,7 @@ void __cdecl FUN_00d87b50()
 }
 
 // @f3 0x00d934a0
+// Exit code: destroys the setting "sActionMapping".
 struct StaticCleanupA298 { void FUN_00403170(); };
 extern StaticCleanupA298 DAT_00f64a84;
 void __cdecl FUN_00d934a0() { DAT_00f64a84.FUN_00403170(); }
@@ -15365,6 +16225,7 @@ void __cdecl FUN_00d87b70()
 }
 
 // @f3 0x00d905d0
+// Exit code: destroys the setting "fMagicTelekinesisSpringElasticity".
 namespace close_00d905d0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6284c;
@@ -15400,6 +16261,7 @@ void __cdecl FUN_00d951d0() { DAT_01074310.FUN_005e4e20(); }
 }   // namespace f3m_00d951d0
 
 // @f3 0x00d8dc10
+// Exit code: destroys the setting "fDeathForceForceMin".
 namespace f3_00d8dc10 {
 struct Obj {
     void FUN_00403170();
@@ -15412,6 +16274,7 @@ void __cdecl FUN_00d8dc10() {
 }
 
 // @f3 0x00d8c3f0
+// Exit code: destroys the setting "fCombatSearchTargetHiddenMaxTime".
 namespace close_00d8c3f0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f690;
@@ -15434,6 +16297,7 @@ void __cdecl FUN_00d956e0() {
 }
 
 // @f3 0x00d93010
+// Exit code: destroys the setting "sNoSleepTrespass".
 namespace Cleanup_00d93010 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64718;
@@ -15441,6 +16305,7 @@ void FUN_00d93010() { DAT_00f64718.FUN_00403170(); }
 }
 
 // @f3 0x00d8e950
+// Exit code: destroys the setting "fBarterBuyMult".
 extern CleanupObject DAT_00f612e0;
 namespace f3m_00d8e950 {
 struct CleanupObject { void FUN_00403170(); };
@@ -15448,6 +16313,7 @@ void __cdecl FUN_00d8e950() { DAT_00f612e0.FUN_00403170(); }
 }   // namespace f3m_00d8e950
 
 // @f3 0x00d8f100
+// Exit code: destroys the setting "iPersuasionBribeRefuse".
 extern CleanupObject DAT_00f618a4;
 namespace f3m_00d8f100 {
 struct CleanupObject { void FUN_00403170(); };
@@ -15455,6 +16321,7 @@ void __cdecl FUN_00d8f100() { DAT_00f618a4.FUN_00403170(); }
 }   // namespace f3m_00d8f100
 
 // @f3 0x00d8c460
+// Exit code: destroys the setting "fCombatFollowRadiusBase".
 namespace Cleanup_00d8c460 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5f6e4;
@@ -15462,6 +16329,7 @@ void FUN_00d8c460() { DAT_00f5f6e4.FUN_00403170(); }
 }
 
 // @f3 0x00d94fc0
+// Exit code: destroys the setting "iXPRewardPickLockVeryEasy".
 struct CleanupB_00d94fc0 {
     void FUN_00403170();
 };
@@ -15472,11 +16340,13 @@ void FUN_00d94fc0()
 }
 
 // @f3 0x00d8b7c0
+// Exit code: destroys the setting "fSpellCastingDetectionHitActorMod".
 struct CleanupObjectD8b7c0 { void FUN_00403170(); };
 extern CleanupObjectD8b7c0 DAT_00f5ec4c;
 void __cdecl FUN_00d8b7c0(){DAT_00f5ec4c.FUN_00403170();}
 
 // @f3 0x00d91450
+// Exit code: destroys the setting "fDialogZoomInSeconds".
 namespace f3_00d91450 {
 struct Obj {
     void FUN_00403170();
@@ -15489,6 +16359,7 @@ void __cdecl FUN_00d91450() {
 }
 
 // @f3 0x00d91a60
+// Exit code: destroys the setting "iInventoryAskQuantityAt".
 extern CleanupObject DAT_00f636d4;
 namespace f3m_00d91a60 {
 struct CleanupObject { void FUN_00403170(); };
@@ -15496,6 +16367,7 @@ void __cdecl FUN_00d91a60() { DAT_00f636d4.FUN_00403170(); }
 }   // namespace f3m_00d91a60
 
 // @f3 0x00d8b680
+// Exit code: destroys the setting "fOverShoulderOffsetPointZ".
 namespace Cleanup_00d8b680 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5eb5c;
@@ -15503,6 +16375,7 @@ void FUN_00d8b680() { DAT_00f5eb5c.FUN_00403170(); }
 }
 
 // @f3 0x00d90560
+// Exit code: destroys the setting "fMagicLightRadiusBase".
 namespace f3_00d90560 {
 struct Obj {
     void FUN_00403170();
@@ -15515,6 +16388,7 @@ void __cdecl FUN_00d90560() {
 }
 
 // @f3 0x00d92500
+// Exit code: destroys the setting "sBeardmoustache".
 struct CleanupB_00d92500 {
     void FUN_00403170();
 };
@@ -15635,6 +16509,7 @@ void __cdecl FUN_00d87bd0()
 }
 
 // @f3 0x00d8d950
+// Exit code: destroys the setting "fVATSMoveCameraYPercent".
 namespace Cleanup_00d8d950 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f60698;
@@ -15816,6 +16691,7 @@ void __cdecl FUN_00d87c90()
 }
 
 // @f3 0x00d8ab30
+// Exit code: destroys the setting "fDetectionViewCone".
 namespace Cleanup_00d8ab30 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5e2e0;
@@ -15913,6 +16789,7 @@ void __cdecl FUN_00d87d50()
 }
 
 // @f3 0x00d905c0
+// Exit code: destroys the setting "fMagicTelekinesisSpringDamping".
 namespace f3_00d905c0 {
 struct Obj {
     void FUN_00403170();
@@ -15942,6 +16819,7 @@ void __cdecl FUN_00d87d70()
 }
 
 // @f3 0x00d8eb70
+// Exit code: destroys the setting "fCrimeGoldSteal".
 namespace f3_00d8eb70 {
 struct Obj {
     void FUN_00403170();
@@ -15954,11 +16832,13 @@ void __cdecl FUN_00d8eb70() {
 }
 
 // @f3 0x00d8c8f0
+// Exit code: destroys the setting "fCombatThreatAvoidCost".
 struct StaticCleanupA301 { void FUN_00403170(); };
 extern StaticCleanupA301 DAT_00f5fa50;
 void __cdecl FUN_00d8c8f0() { DAT_00f5fa50.FUN_00403170(); }
 
 // @f3 0x00d8b770
+// Exit code: destroys the setting "fPlayerDeathReloadTime".
 struct CleanupB_00d8b770 {
     void FUN_00403170();
 };
@@ -15969,6 +16849,7 @@ void FUN_00d8b770()
 }
 
 // @f3 0x00d95050
+// Exit code: destroys the setting "iXPLevelSpeechChallengeVeryHard".
 namespace close_00d95050 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6672c;
@@ -15979,6 +16860,7 @@ void FUN_00d95050()
 }
 
 // @f3 0x00d8aea0
+// Exit code: destroys the setting "iAllyHitNonCombatAllowed".
 namespace f3_00d8aea0 {
 struct Obj {
     void FUN_00403170();
@@ -16004,6 +16886,7 @@ void __cdecl FUN_00d88460() { DAT_0106f6d0.FUN_00491490(); }
 }   // namespace f3m_00d88460
 
 // @f3 0x00d8b090
+// Exit code: destroys the setting "fAIEngergyLevelMult".
 namespace f3_00d8b090 {
 struct Obj {
     void FUN_00403170();
@@ -16022,6 +16905,7 @@ extern StaticCleanupA303 DAT_0107a308;
 void __cdecl FUN_00d97320() { DAT_0107a308.FUN_004310a0(); }
 
 // @f3 0x00d8bd80
+// Exit code: destroys the setting "fAVDSkillLockpickBase".
 struct CleanupB_00d8bd80 {
     void FUN_00403170();
 };
@@ -16032,6 +16916,7 @@ void FUN_00d8bd80()
 }
 
 // @f3 0x00d8d4d0
+// Exit code: destroys the setting "fFatigueBlockMult".
 namespace close_00d8d4d0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60338;
@@ -16042,6 +16927,7 @@ void FUN_00d8d4d0()
 }
 
 // @f3 0x00d901e0
+// Exit code: destroys the setting "fMagicDefaultTouchDistance".
 namespace f3_00d901e0 {
 struct Obj {
     void FUN_00403170();
@@ -16054,6 +16940,7 @@ void __cdecl FUN_00d901e0() {
 }
 
 // @f3 0x00d8c900
+// Exit code: destroys the setting "fCombatThreatProximityExplosionAvoidTime".
 namespace close_00d8c900 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5fa5c;
@@ -16064,6 +16951,7 @@ void FUN_00d8c900()
 }
 
 // @f3 0x00d92dd0
+// Exit code: destroys the setting "sRSMToneOption21".
 struct CleanupB_00d92dd0 {
     void FUN_00403170();
 };
@@ -16081,11 +16969,13 @@ void __cdecl FUN_00d88170() { DAT_0106fa90.FUN_004310a0(); }
 }   // namespace f3m_00d88170
 
 // @f3 0x00d91750
+// Exit code: destroys the setting "fQuestCinematicObjectiveFadeInDelay".
 struct StaticCleanupA304 { void FUN_00403170(); };
 extern StaticCleanupA304 DAT_00f63488;
 void __cdecl FUN_00d91750() { DAT_00f63488.FUN_00403170(); }
 
 // @f3 0x00d8b620
+// Exit code: destroys the setting "fOverShoulderRotMult".
 namespace f3_00d8b620 {
 struct Obj {
     void FUN_00403170();
@@ -16110,11 +17000,13 @@ void __cdecl FUN_00d980c0() {
 }
 
 // @f3 0x00d93bc0
+// Exit code: destroys the setting "sSaveGameOutOfDiskSpace".
 struct StaticCleanupA305 { void FUN_00403170(); };
 extern StaticCleanupA305 DAT_00f64fdc;
 void __cdecl FUN_00d93bc0() { DAT_00f64fdc.FUN_00403170(); }
 
 // @f3 0x00d94b40
+// Exit code: destroys the setting "fUpdateInterval".
 extern CleanupObject DAT_00f66100;
 namespace f3m_00d94b40 {
 struct CleanupObject { void FUN_00403170(); };
@@ -16122,6 +17014,7 @@ void __cdecl FUN_00d94b40() { DAT_00f66100.FUN_00403170(); }
 }   // namespace f3m_00d94b40
 
 // @f3 0x00d95030
+// Exit code: destroys the setting "iXPLevelSpeechChallengeAverage".
 namespace close_00d95030 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f66714;
@@ -16132,6 +17025,7 @@ void FUN_00d95030()
 }
 
 // @f3 0x00d94d10
+// Exit code: destroys the setting "fActionPointsAimAdjustment".
 struct CleanupB_00d94d10 {
     void FUN_00403170();
 };
@@ -16142,6 +17036,7 @@ void FUN_00d94d10()
 }
 
 // @f3 0x00d8ba80
+// Exit code: destroys the setting "fSandboxEnergyMultWandering".
 namespace f3_00d8ba80 {
 struct Obj {
     void FUN_00403170();
@@ -16154,6 +17049,7 @@ void __cdecl FUN_00d8ba80() {
 }
 
 // @f3 0x00d8cc90
+// Exit code: destroys the setting "fIronSightsDOFDistance".
 namespace close_00d8cc90 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5fd08;
@@ -16164,6 +17060,7 @@ void FUN_00d8cc90()
 }
 
 // @f3 0x00d93950
+// Exit code: destroys the setting "sDropEquippedItemWarning".
 extern CleanupObject DAT_00f64e08;
 namespace f3m_00d93950 {
 struct CleanupObject { void FUN_00403170(); };
@@ -16171,6 +17068,7 @@ void __cdecl FUN_00d93950() { DAT_00f64e08.FUN_00403170(); }
 }   // namespace f3m_00d93950
 
 // @f3 0x00d8dea0
+// Exit code: destroys the setting "sActivateCreatureCalmed".
 struct CleanupB_00d8dea0 {
     void FUN_00403170();
 };
@@ -16181,11 +17079,13 @@ void FUN_00d8dea0()
 }
 
 // @f3 0x00d89660
+// Exit code: destroys the setting "fFurnitureMarker38DeltaZ".
 struct StaticCleanupA307 { void FUN_00403170(); };
 extern StaticCleanupA307 DAT_00f4e284;
 void __cdecl FUN_00d89660() { DAT_00f4e284.FUN_00403170(); }
 
 // @f3 0x00d90520
+// Exit code: destroys the setting "iMagicLightMaxCount".
 namespace Cleanup_00d90520 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f627c8;
@@ -16208,6 +17108,7 @@ extern StaticCleanupA308 DAT_0106eac4;
 void __cdecl FUN_00d87de0() { DAT_0106eac4.FUN_004310a0(); }
 
 // @f3 0x00d92e50
+// Exit code: destroys the setting "sRepair".
 namespace f3_00d92e50 {
 struct Obj {
     void FUN_00403170();
@@ -16227,6 +17128,7 @@ void __cdecl FUN_00d96fa0() { DAT_0107a4ec.FUN_004310a0(); }
 }   // namespace f3m_00d96fa0
 
 // @f3 0x00d94e20
+// Exit code: destroys the setting "iXPLevelKillNPCVeryHard".
 namespace Cleanup_00d94e20 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f66588;
@@ -16234,6 +17136,7 @@ void FUN_00d94e20() { DAT_00f66588.FUN_00403170(); }
 }
 
 // @f3 0x00d910f0
+// Exit code: destroys the setting "iComputersDisplayRateNotes".
 struct CleanupB_00d910f0 {
     void FUN_00403170();
 };
@@ -16256,6 +17159,7 @@ void __cdecl FUN_00d95750() {
 }
 
 // @f3 0x00d91bb0
+// Exit code: destroys the setting "sMapMarkerNotFound".
 extern CleanupObject DAT_00f637d0;
 namespace f3m_00d91bb0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -16263,6 +17167,7 @@ void __cdecl FUN_00d91bb0() { DAT_00f637d0.FUN_00403170(); }
 }   // namespace f3m_00d91bb0
 
 // @f3 0x00d869d0
+// Exit code: destroys the setting "sMagicProjectileTypeFog".
 namespace f3_00d869d0 {
 struct Obj {
     void FUN_00403170();
@@ -16275,6 +17180,7 @@ void __cdecl FUN_00d869d0() {
 }
 
 // @f3 0x00d92d40
+// Exit code: destroys the setting "sRSMToneOption12".
 namespace close_00d92d40 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f644fc;
@@ -16285,6 +17191,7 @@ void FUN_00d92d40()
 }
 
 // @f3 0x00d8b750
+// Exit code: destroys the setting "fDyingTimer".
 namespace Cleanup_00d8b750 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5ebf8;
@@ -16299,6 +17206,7 @@ void __cdecl FUN_00d9a4e0() { DAT_01179718.FUN_004310a0(); }
 }   // namespace f3m_00d9a4e0
 
 // @f3 0x00d8c8e0
+// Exit code: destroys the setting "fCombatThreatSignificantScore".
 struct CleanupB_00d8c8e0 {
     void FUN_00403170();
 };
@@ -16309,6 +17217,7 @@ void FUN_00d8c8e0()
 }
 
 // @f3 0x00d92680
+// Exit code: destroys the setting "sHairColor0".
 namespace f3_00d92680 {
 struct Obj {
     void FUN_00403170();
@@ -16321,6 +17230,7 @@ void __cdecl FUN_00d92680() {
 }
 
 // @f3 0x00d97440
+// Exit code: destroys the setting "sYesText".
 namespace Cleanup_00d97440 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f6dddc;
@@ -16497,6 +17407,7 @@ void __cdecl FUN_00d87ea0()
 }
 
 // @f3 0x00d93230
+// Exit code: destroys the setting "sSaveOnTravel".
 namespace Cleanup_00d93230 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f648b0;
@@ -16556,6 +17467,7 @@ void __cdecl FUN_00d87ed0()
 }
 
 // @f3 0x00d8b8f0
+// Exit code: destroys the setting "fSandBoxExtraDialogueRange".
 namespace f3_00d8b8f0 {
 struct Obj {
     void FUN_00403170();
@@ -16621,6 +17533,7 @@ void __cdecl FUN_00d87f40()
 }
 
 // @f3 0x00d93fa0
+// Exit code: destroys the setting "sSuccessfulSneakAttackEnd".
 namespace Cleanup_00d93fa0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f652c4;
@@ -16679,6 +17592,7 @@ void __cdecl FUN_00d87f70()
 }
 
 // @f3 0x00d95130
+// Exit code: destroys the setting "sSkillLevelApprentice".
 namespace f3_00d95130 {
 struct Obj {
     void FUN_00403170();
@@ -16759,11 +17673,13 @@ void __cdecl FUN_00d87fc0()
 }
 
 // @f3 0x00d93a60
+// Exit code: destroys the setting "sCanNotTrainHigher".
 struct StaticCleanupA311 { void FUN_00403170(); };
 extern StaticCleanupA311 DAT_00f64ed4;
 void __cdecl FUN_00d93a60() { DAT_00f64ed4.FUN_00403170(); }
 
 // @f3 0x00d92530
+// Exit code: destroys the setting "sEyelidslight".
 struct CleanupB_00d92530 {
     void FUN_00403170();
 };
@@ -16774,6 +17690,7 @@ void FUN_00d92530()
 }
 
 // @f3 0x00d8f440
+// Exit code: destroys the setting "fSubmergedLinearDampingV".
 namespace f3_00d8f440 {
 struct Obj {
     void FUN_00403170();
@@ -16786,6 +17703,7 @@ void __cdecl FUN_00d8f440() {
 }
 
 // @f3 0x00d93300
+// Exit code: destroys the setting "sStartNewGame".
 namespace Cleanup_00d93300 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f6494c;
@@ -16793,6 +17711,7 @@ void FUN_00d93300() { DAT_00f6494c.FUN_00403170(); }
 }
 
 // @f3 0x00d90f40
+// Exit code: destroys the setting "sEnterName".
 namespace close_00d90f40 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62e7c;
@@ -16803,11 +17722,13 @@ void FUN_00d90f40()
 }
 
 // @f3 0x00d8bf00
+// Exit code: destroys the setting "fAIFleeConfBase".
 struct StaticCleanupA312 { void FUN_00403170(); };
 extern StaticCleanupA312 DAT_00f5f2dc;
 void __cdecl FUN_00d8bf00() { DAT_00f5f2dc.FUN_00403170(); }
 
 // @f3 0x00d98020
+// Exit code: destroys the setting "fPathPointZDistanceAllowance".
 namespace f3_00d98020 {
 struct Obj {
     void FUN_00403170();
@@ -16837,11 +17758,13 @@ void __cdecl FUN_00d8a780() { DAT_01072b98.FUN_00575420(); }
 }   // namespace f3m_00d8a780
 
 // @f3 0x00d91f10
+// Exit code: destroys the setting "sFace".
 struct StaticCleanupA313 { void FUN_00403170(); };
 extern StaticCleanupA313 DAT_00f63a58;
 void __cdecl FUN_00d91f10() { DAT_00f63a58.FUN_00403170(); }
 
 // @f3 0x00d8b7f0
+// Exit code: destroys the setting "fAIIdleAnimationDistance".
 namespace f3_00d8b7f0 {
 struct Obj {
     void FUN_00403170();
@@ -16854,6 +17777,7 @@ void __cdecl FUN_00d8b7f0() {
 }
 
 // @f3 0x00d90720
+// Exit code: destroys the setting "fMagicTrackingLimitComplex".
 namespace close_00d90720 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62948;
@@ -16864,6 +17788,7 @@ void FUN_00d90720()
 }
 
 // @f3 0x00d890c0
+// Exit code: destroys the setting "fFurnitureMarker08DeltaZ".
 extern CleanupObject DAT_00f4de4c;
 namespace f3m_00d890c0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -16871,6 +17796,7 @@ void __cdecl FUN_00d890c0() { DAT_00f4de4c.FUN_00403170(); }
 }   // namespace f3m_00d890c0
 
 // @f3 0x00d91c80
+// Exit code: destroys the setting "sImageNote".
 namespace f3_00d91c80 {
 struct Obj {
     void FUN_00403170();
@@ -16883,6 +17809,7 @@ void __cdecl FUN_00d91c80() {
 }
 
 // @f3 0x00d8fd30
+// Exit code: destroys the setting "fZKeyComplexHelperWeightMin".
 struct StaticCleanupA314 { void FUN_00403170(); };
 extern StaticCleanupA314 DAT_00f621c8;
 void __cdecl FUN_00d8fd30() { DAT_00f621c8.FUN_00403170(); }
@@ -16899,6 +17826,7 @@ void FUN_00d97830()
 }
 
 // @f3 0x00d92b80
+// Exit code: destroys the setting "sRSMShapeOption36".
 namespace f3_00d92b80 {
 struct Obj {
     void FUN_00403170();
@@ -17021,6 +17949,7 @@ void __cdecl FUN_00d88030()
 }
 
 // @f3 0x00d8eb50
+// Exit code: destroys the setting "iCrimeGoldAttack".
 namespace close_00d8eb50 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61460;
@@ -17061,6 +17990,7 @@ void __cdecl FUN_00d9a3a0() {
 }
 
 // @f3 0x00d8f070
+// Exit code: destroys the setting "fPersuasionAccuracyMinDispostion".
 extern CleanupObject DAT_00f61838;
 namespace f3m_00d8f070 {
 struct CleanupObject { void FUN_00403170(); };
@@ -17140,6 +18070,7 @@ void __cdecl FUN_00d88090()
 }
 
 // @f3 0x00d8de70
+// Exit code: destroys the setting "fAIMagicTimer".
 struct StaticCleanupA316 { void FUN_00403170(); };
 extern StaticCleanupA316 DAT_00f60a70;
 void __cdecl FUN_00d8de70() { DAT_00f60a70.FUN_00403170(); }
@@ -17271,6 +18202,7 @@ void __cdecl FUN_00d88100()
 }
 
 // @f3 0x00d8bfa0
+// Exit code: destroys the setting "fPlayerTargetCombatDistance".
 struct StaticCleanupA317 { void FUN_00403170(); };
 extern StaticCleanupA317 DAT_00f5f354;
 void __cdecl FUN_00d8bfa0() { DAT_00f5f354.FUN_00403170(); }
@@ -17334,6 +18266,7 @@ void __cdecl FUN_00d88140()
 }
 
 // @f3 0x00d90c90
+// Exit code: destroys the setting "sSpace".
 namespace f3_00d90c90 {
 struct Obj {
     void FUN_00403170();
@@ -17373,6 +18306,7 @@ void __cdecl FUN_00d88180()
 }
 
 // @f3 0x00d90430
+// Exit code: destroys the setting "fWortcraftFatigueMag".
 namespace Cleanup_00d90430 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f62714;
@@ -17380,6 +18314,7 @@ void FUN_00d90430() { DAT_00f62714.FUN_00403170(); }
 }
 
 // @f3 0x00d8f670
+// Exit code: destroys the setting "fRumblePainTime".
 struct StaticCleanupA318 { void FUN_00403170(); };
 extern StaticCleanupA318 DAT_00f61cb8;
 void __cdecl FUN_00d8f670() { DAT_00f61cb8.FUN_00403170(); }
@@ -17407,6 +18342,7 @@ void FUN_00d98250()
 }
 
 // @f3 0x00d867f0
+// Exit code: destroys the setting "sMagicCastMultipleBoundEffects".
 extern CleanupObject DAT_00f46ae4;
 namespace f3m_00d867f0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -17421,6 +18357,7 @@ void FUN_00d899a0() { DAT_01070734.FUN_004310a0(); }
 }
 
 // @f3 0x00d8ab70
+// Exit code: destroys the setting "iSoundLevelLoud".
 namespace close_00d8ab70 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e310;
@@ -17443,6 +18380,7 @@ void __cdecl FUN_00d89d90() {
 }
 
 // @f3 0x00d8fa70
+// Exit code: destroys the setting "fExplosionSplashRadius".
 extern CleanupObject DAT_00f61fb8;
 namespace f3m_00d8fa70 {
 struct CleanupObject { void FUN_00403170(); };
@@ -17468,6 +18406,7 @@ void FUN_00d974e0()
 }
 
 // @f3 0x00d90460
+// Exit code: destroys the setting "fMagicSunDamageSunHiddenScale".
 namespace f3_00d90460 {
 struct Obj {
     void FUN_00403170();
@@ -17480,6 +18419,7 @@ void __cdecl FUN_00d90460() {
 }
 
 // @f3 0x00d90800
+// Exit code: destroys the setting "fShockGlowColorR".
 extern CleanupObject DAT_00f629f0;
 namespace f3m_00d90800 {
 struct CleanupObject { void FUN_00403170(); };
@@ -17487,6 +18427,7 @@ void __cdecl FUN_00d90800() { DAT_00f629f0.FUN_00403170(); }
 }   // namespace f3m_00d90800
 
 // @f3 0x00d866a0
+// Exit code: destroys the setting "sMagicEffectItemSecondsPlural".
 namespace Cleanup_00d866a0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4655c;
@@ -17494,6 +18435,7 @@ void FUN_00d866a0() { DAT_00f4655c.FUN_00403170(); }
 }
 
 // @f3 0x00d94c00
+// Exit code: destroys the setting "fActionPointsStand".
 struct CleanupB_00d94c00 {
     void FUN_00403170();
 };
@@ -17545,6 +18487,7 @@ void __cdecl FUN_00d881a0()
 }
 
 // @f3 0x00d93ea0
+// Exit code: destroys the setting "sFindingContentMessage".
 namespace Cleanup_00d93ea0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f65204;
@@ -17569,6 +18512,7 @@ void __cdecl FUN_00d881b0()
 }
 
 // @f3 0x00d94cf0
+// Exit code: destroys the setting "fActionPointsFOVMult".
 namespace f3_00d94cf0 {
 struct Obj {
     void FUN_00403170();
@@ -17700,6 +18644,7 @@ void __cdecl FUN_00d88250()
 }
 
 // @f3 0x00d8b110
+// Exit code: destroys the setting "fPickSpring2".
 namespace f3_00d8b110 {
 struct Obj {
     void FUN_00403170();
@@ -17781,6 +18726,7 @@ void __cdecl FUN_00d88290()
 }
 
 // @f3 0x00d8e5b0
+// Exit code: destroys the setting "fArmorWeightLightMaxMod".
 struct CleanupB_00d8e5b0 {
     void FUN_00403170();
 };
@@ -17825,6 +18771,7 @@ void __cdecl FUN_00d882c0()
 }
 
 // @f3 0x00d8e920
+// Exit code: destroys the setting "fActorSwimBreathDamage".
 namespace Cleanup_00d8e920 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f612bc;
@@ -17832,6 +18779,7 @@ void FUN_00d8e920() { DAT_00f612bc.FUN_00403170(); }
 }
 
 // @f3 0x00d873a0
+// Exit code: destroys the setting "sKarmicTitleNeutral15".
 namespace f3_00d873a0 {
 struct Obj {
     void FUN_00403170();
@@ -17930,6 +18878,7 @@ void __cdecl FUN_00d88340()
 }
 
 // @f3 0x00d932a0
+// Exit code: destroys the setting "sTextureSize".
 namespace f3_00d932a0 {
 struct Obj {
     void FUN_00403170();
@@ -17942,6 +18891,7 @@ void __cdecl FUN_00d932a0() {
 }
 
 // @f3 0x00d89360
+// Exit code: destroys the setting "fFurnitureMarker22DeltaZ".
 namespace close_00d89360 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4e044;
@@ -17961,6 +18911,7 @@ void __cdecl FUN_00d84420() {
 }   // namespace f3m_00d84420
 
 // @f3 0x00d94630
+// Exit code: destroys the setting "fBlinkUpTime".
 struct CleanupB_00d94630 {
     void FUN_00403170();
 };
@@ -17983,6 +18934,7 @@ void FUN_00d957b0() { DAT_01075abc.FUN_00491490(); }
 }
 
 // @f3 0x00d907e0
+// Exit code: destroys the setting "fShockCoreColorG".
 extern CleanupObject DAT_00f629d8;
 namespace f3m_00d907e0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -17990,6 +18942,7 @@ void __cdecl FUN_00d907e0() { DAT_00f629d8.FUN_00403170(); }
 }   // namespace f3m_00d907e0
 
 // @f3 0x00d89480
+// Exit code: destroys the setting "fFurnitureMarker28DeltaZ".
 namespace close_00d89480 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4e11c;
@@ -18000,6 +18953,7 @@ void FUN_00d89480()
 }
 
 // @f3 0x00d89320
+// Exit code: destroys the setting "fFurnitureMarker21DeltaY".
 namespace f3_00d89320 {
 struct Obj {
     void FUN_00403170();
@@ -18012,11 +18966,13 @@ void __cdecl FUN_00d89320() {
 }
 
 // @f3 0x00d8c1b0
+// Exit code: destroys the setting "fCoverFiringReloadClipPercent".
 struct StaticCleanupA323 { void FUN_00403170(); };
 extern StaticCleanupA323 DAT_00f5f4e0;
 void __cdecl FUN_00d8c1b0() { DAT_00f5f4e0.FUN_00403170(); }
 
 // @f3 0x00d8d630
+// Exit code: destroys the setting "fGunSpreadDriftMult".
 namespace f3_00d8d630 {
 struct Obj {
     void FUN_00403170();
@@ -18047,6 +19003,7 @@ void FUN_00d97020()
 }
 
 // @f3 0x00d89150
+// Exit code: destroys the setting "fFurnitureMarker11DeltaZ".
 namespace f3_00d89150 {
 struct Obj {
     void FUN_00403170();
@@ -18059,6 +19016,7 @@ void __cdecl FUN_00d89150() {
 }
 
 // @f3 0x00d8be30
+// Exit code: destroys the setting "fAVDPoisonResistEnduranceMult".
 extern CleanupObject DAT_00f5f160;
 namespace f3m_00d8be30 {
 struct CleanupObject { void FUN_00403170(); };
@@ -18066,6 +19024,7 @@ void __cdecl FUN_00d8be30() { DAT_00f5f160.FUN_00403170(); }
 }   // namespace f3m_00d8be30
 
 // @f3 0x00d90100
+// Exit code: destroys the setting "fMagicSpellLevelCostBase".
 namespace f3_00d90100 {
 struct Obj {
     void FUN_00403170();
@@ -18083,6 +19042,7 @@ extern StaticCleanupA324 DAT_01070798;
 void __cdecl FUN_00d89990() { DAT_01070798.FUN_004310a0(); }
 
 // @f3 0x00d90e00
+// Exit code: destroys the setting "sAddItemtoInventory".
 namespace close_00d90e00 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62d8c;
@@ -18111,6 +19071,7 @@ void __cdecl FUN_00d88350()
 }
 
 // @f3 0x00d91d90
+// Exit code: destroys the setting "fWorldfPlayerCursorMinSize".
 namespace f3_00d91d90 {
 struct Obj {
     void FUN_00403170();
@@ -18257,6 +19218,7 @@ void __cdecl FUN_00d88410()
 }
 
 // @f3 0x00d94250
+// Exit code: destroys the setting "sNoFastTravelHostileActorsNear".
 namespace f3_00d94250 {
 struct Obj {
     void FUN_00403170();
@@ -18390,6 +19352,7 @@ void __cdecl FUN_00d884f0()
 }
 
 // @f3 0x00d8c6b0
+// Exit code: destroys the setting "fCombatSearchInteriorMediumRadius".
 namespace f3_00d8c6b0 {
 struct Obj {
     void FUN_00403170();
@@ -18477,6 +19440,7 @@ void __cdecl FUN_00d88540()
 }
 
 // @f3 0x00d8bb90
+// Exit code: destroys the setting "fFollowMatchSpeedZoneWidth".
 extern CleanupObject DAT_00f5ef28;
 namespace f3m_00d8bb90 {
 struct CleanupObject { void FUN_00403170(); };
@@ -18501,6 +19465,7 @@ void __cdecl FUN_00d88550()
 }
 
 // @f3 0x00d92040
+// Exit code: destroys the setting "sChin".
 namespace Cleanup_00d92040 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f63b3c;
@@ -18508,6 +19473,7 @@ void FUN_00d92040() { DAT_00f63b3c.FUN_00403170(); }
 }
 
 // @f3 0x00d90da0
+// Exit code: destroys the setting "sNone".
 namespace f3_00d90da0 {
 struct Obj {
     void FUN_00403170();
@@ -18520,11 +19486,13 @@ void __cdecl FUN_00d90da0() {
 }
 
 // @f3 0x00d8bed0
+// Exit code: destroys the setting "fAIMagicSpellMult".
 struct StaticCleanupA328 { void FUN_00403170(); };
 extern StaticCleanupA328 DAT_00f5f2b8;
 void __cdecl FUN_00d8bed0() { DAT_00f5f2b8.FUN_00403170(); }
 
 // @f3 0x00d90d20
+// Exit code: destroys the setting "sTo".
 namespace close_00d90d20 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62ce4;
@@ -18535,6 +19503,7 @@ void FUN_00d90d20()
 }
 
 // @f3 0x00d892b0
+// Exit code: destroys the setting "fFurnitureMarker19DeltaX".
 extern CleanupObject DAT_00f4dfc0;
 namespace f3m_00d892b0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -18542,6 +19511,7 @@ void __cdecl FUN_00d892b0() { DAT_00f4dfc0.FUN_00403170(); }
 }   // namespace f3m_00d892b0
 
 // @f3 0x00d8d7d0
+// Exit code: destroys the setting "fArrowAgeMax".
 struct CleanupB_00d8d7d0 {
     void FUN_00403170();
 };
@@ -18559,6 +19529,7 @@ void FUN_00d976b0() { DAT_0107acdc.FUN_004310a0(); }
 }
 
 // @f3 0x00d8e7d0
+// Exit code: destroys the setting "iPerkHeavyArmorJumpSum".
 namespace close_00d8e7d0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f611c0;
@@ -18569,6 +19540,7 @@ void FUN_00d8e7d0()
 }
 
 // @f3 0x00d8e6b0
+// Exit code: destroys the setting "fMoveSwimWalkBase".
 extern CleanupObject DAT_00f610e8;
 namespace f3m_00d8e6b0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -18576,6 +19548,7 @@ void __cdecl FUN_00d8e6b0() { DAT_00f610e8.FUN_00403170(); }
 }   // namespace f3m_00d8e6b0
 
 // @f3 0x00d86ac0
+// Exit code: destroys the setting "fChameleonMinRefraction".
 namespace Cleanup_00d86ac0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f46de4;
@@ -18593,6 +19566,7 @@ void FUN_00d9a360()
 }
 
 // @f3 0x00d94400
+// Exit code: destroys the setting "sPCControlsTriggerPrefix".
 extern CleanupObject DAT_00f6560c;
 namespace f3m_00d94400 {
 struct CleanupObject { void FUN_00403170(); };
@@ -18600,6 +19574,7 @@ void __cdecl FUN_00d94400() { DAT_00f6560c.FUN_00403170(); }
 }   // namespace f3m_00d94400
 
 // @f3 0x00d8df60
+// Exit code: destroys the setting "fPhysicsDamage3Damage".
 namespace Cleanup_00d8df60 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f60b24;
@@ -18607,6 +19582,7 @@ void FUN_00d8df60() { DAT_00f60b24.FUN_00403170(); }
 }
 
 // @f3 0x00d87530
+// Exit code: destroys the setting "sKarmicTitleEvil10".
 struct CleanupB_00d87530 {
     void FUN_00403170();
 };
@@ -18634,6 +19610,7 @@ void __cdecl FUN_00d88560()
 }
 
 // @f3 0x00d94030
+// Exit code: destroys the setting "sMagnitudeIsLevelText".
 struct CleanupB_00d94030 {
     void FUN_00403170();
 };
@@ -18686,6 +19663,7 @@ void __cdecl FUN_00d88580()
 }
 
 // @f3 0x00d8f960
+// Exit code: destroys the setting "fRemoveExcessDeadTime".
 extern CleanupObject DAT_00f61eec;
 namespace f3m_00d8f960 {
 struct CleanupObject { void FUN_00403170(); };
@@ -18693,6 +19671,7 @@ void __cdecl FUN_00d8f960() { DAT_00f61eec.FUN_00403170(); }
 }   // namespace f3m_00d8f960
 
 // @f3 0x00d8cab0
+// Exit code: destroys the setting "fAIPowerAttackFatigueMult".
 namespace close_00d8cab0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5fba0;
@@ -18822,6 +19801,7 @@ void __cdecl FUN_00d88660()
 }
 
 // @f3 0x00d8d020
+// Exit code: destroys the setting "fWeaponConditionRateOfFire7".
 extern CleanupObject DAT_00f5ffb4;
 namespace f3m_00d8d020 {
 struct CleanupObject { void FUN_00403170(); };
@@ -18899,6 +19879,7 @@ void __cdecl FUN_00d88b50()
 }
 
 // @f3 0x00d91580
+// Exit code: destroys the setting "sHUDHealth".
 namespace close_00d91580 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6332c;
@@ -19016,6 +19997,7 @@ void __cdecl FUN_00d88bd0()
 }
 
 // @f3 0x00d8db60
+// Exit code: destroys the setting "fWeaponClutterKnockMaxWeaponMass".
 namespace close_00d8db60 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60824;
@@ -19026,6 +20008,7 @@ void FUN_00d8db60()
 }
 
 // @f3 0x00d8e7f0
+// Exit code: destroys the setting "fPerkHeavyArmorSinkGravityMult".
 namespace f3_00d8e7f0 {
 struct Obj {
     void FUN_00403170();
@@ -19038,6 +20021,7 @@ void __cdecl FUN_00d8e7f0() {
 }
 
 // @f3 0x00d94750
+// Exit code: destroys the setting "fEyeHeadingMinOffsetEmotionHappy".
 namespace f3_00d94750 {
 struct Obj {
     void FUN_00403170();
@@ -19050,6 +20034,7 @@ void __cdecl FUN_00d94750() {
 }
 
 // @f3 0x00d8bc10
+// Exit code: destroys the setting "fAVDHealthLevelMult".
 namespace f3_00d8bc10 {
 struct Obj {
     void FUN_00403170();
@@ -19096,6 +20081,7 @@ void __cdecl FUN_00d88bf0()
 }
 
 // @f3 0x00d89810
+// Exit code: destroys the setting "fFurnitureMarker21HeadingDelta".
 namespace f3_00d89810 {
 struct Obj {
     void FUN_00403170();
@@ -19194,6 +20180,7 @@ void __cdecl FUN_00d88c70()
 }
 
 // @f3 0x00d904b0
+// Exit code: destroys the setting "fMagicSunDamagePainTimer".
 namespace f3_00d904b0 {
 struct Obj {
     void FUN_00403170();
@@ -19312,6 +20299,7 @@ void __cdecl FUN_00d88cf0()
 }
 
 // @f3 0x00d89720
+// Exit code: destroys the setting "fFurnitureMarker06HeadingDelta".
 namespace f3_00d89720 {
 struct Obj {
     void FUN_00403170();
@@ -19430,6 +20418,7 @@ void __cdecl FUN_00d88d70()
 }
 
 // @f3 0x00d90280
+// Exit code: destroys the setting "fMagicExplosionIncorporealMult".
 namespace f3_00d90280 {
 struct Obj {
     void FUN_00403170();
@@ -19459,6 +20448,7 @@ void __cdecl FUN_00d88d80()
 }
 
 // @f3 0x00d89930
+// Exit code: destroys the setting "fFurnitureMarker39HeadingDelta".
 namespace f3_00d89930 {
 struct Obj {
     void FUN_00403170();
@@ -19471,6 +20461,7 @@ void __cdecl FUN_00d89930() {
 }
 
 // @f3 0x00d8d250
+// Exit code: destroys the setting "iArmorDamageGreavesChance".
 struct CleanupB_00d8d250 {
     void FUN_00403170();
 };
@@ -19481,6 +20472,7 @@ void FUN_00d8d250()
 }
 
 // @f3 0x00d86980
+// Exit code: destroys the setting "sMagicRangeTouch".
 namespace Cleanup_00d86980 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f46cf4;
@@ -19512,6 +20504,7 @@ void __cdecl FUN_00d97ac0() {
 }
 
 // @f3 0x00d91fb0
+// Exit code: destroys the setting "sBlue".
 namespace f3_00d91fb0 {
 struct Obj {
     void FUN_00403170();
@@ -19589,6 +20582,7 @@ void __cdecl FUN_00d88db0()
 }
 
 // @f3 0x00d90ed0
+// Exit code: destroys the setting "sDefaultMessage".
 namespace Cleanup_00d90ed0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f62e28;
@@ -19613,6 +20607,7 @@ void __cdecl FUN_00d88dc0()
 }
 
 // @f3 0x00d8f220
+// Exit code: destroys the setting "fPotionT1CalMagMult".
 struct CleanupB_00d8f220 {
     void FUN_00403170();
 };
@@ -19641,6 +20636,7 @@ void __cdecl FUN_00d88e40()
 }
 
 // @f3 0x00d92520
+// Exit code: destroys the setting "sEyesocketsdark".
 namespace f3_00d92520 {
 struct Obj {
     void FUN_00403170();
@@ -19738,6 +20734,7 @@ void __cdecl FUN_00d899e0()
 }
 
 // @f3 0x00d933a0
+// Exit code: destroys the setting "sVoiceVolume".
 namespace f3_00d933a0 {
 struct Obj {
     void FUN_00403170();
@@ -19852,6 +20849,7 @@ void __cdecl FUN_00d89b10()
 }
 
 // @f3 0x00d91390
+// Exit code: destroys the setting "sName".
 namespace f3_00d91390 {
 struct Obj {
     void FUN_00403170();
@@ -19934,6 +20932,7 @@ void __cdecl FUN_00d89bc0()
 }
 
 // @f3 0x00d8d2a0
+// Exit code: destroys the setting "fBlockSkillBase".
 namespace f3_00d8d2a0 {
 struct Obj {
     void FUN_00403170();
@@ -19946,6 +20945,7 @@ void __cdecl FUN_00d8d2a0() {
 }
 
 // @f3 0x00d91530
+// Exit code: destroys the setting "iQuestReminderTimerLimit".
 namespace f3_00d91530 {
 struct Obj {
     void FUN_00403170();
@@ -19958,6 +20958,7 @@ void __cdecl FUN_00d91530() {
 }
 
 // @f3 0x00d8d040
+// Exit code: destroys the setting "fWeaponConditionRateOfFire9".
 namespace f3_00d8d040 {
 struct Obj {
     void FUN_00403170();
@@ -19970,6 +20971,7 @@ void __cdecl FUN_00d8d040() {
 }
 
 // @f3 0x00d8c1c0
+// Exit code: destroys the setting "fEmbeddedWeaponSwitchChance".
 namespace f3_00d8c1c0 {
 struct Obj {
     void FUN_00403170();
@@ -19982,6 +20984,7 @@ void __cdecl FUN_00d8c1c0() {
 }
 
 // @f3 0x00d90690
+// Exit code: destroys the setting "iMagicMaxPotionsJourneyman".
 namespace f3_00d90690 {
 struct Obj {
     void FUN_00403170();
@@ -20045,6 +21048,7 @@ void __cdecl FUN_00d89bf0()
 }
 
 // @f3 0x00d8b580
+// Exit code: destroys the setting "fCharacterDefaultTurningSpeed".
 namespace f3_00d8b580 {
 struct Obj {
     void FUN_00403170();
@@ -20142,6 +21146,7 @@ void __cdecl FUN_00d89c50()
 }
 
 // @f3 0x00d8b730
+// Exit code: destroys the setting "iCurrentTargetBonus".
 namespace f3_00d8b730 {
 struct Obj {
     void FUN_00403170();
@@ -20256,6 +21261,7 @@ void __cdecl FUN_00d89e00()
 }
 
 // @f3 0x00d94100
+// Exit code: destroys the setting "sChemsWithdrawal".
 namespace f3_00d94100 {
 struct Obj {
     void FUN_00403170();
@@ -20372,6 +21378,7 @@ void __cdecl FUN_00d89f80()
 }
 
 // @f3 0x00d94b30
+// Exit code: destroys the setting "iUpdateGroups".
 namespace f3_00d94b30 {
 struct Obj {
     void FUN_00403170();
@@ -20394,6 +21401,7 @@ void FUN_00d96460()
 }
 
 // @f3 0x00d939f0
+// Exit code: destroys the setting "sOverEncumbered".
 namespace f3_00d939f0 {
 struct Obj {
     void FUN_00403170();
@@ -20406,11 +21414,13 @@ void __cdecl FUN_00d939f0() {
 }
 
 // @f3 0x00d92390
+// Exit code: destroys the setting "sNosebridgeshort".
 struct StaticCleanupA341 { void FUN_00403170(); };
 extern StaticCleanupA341 DAT_00f63db8;
 void __cdecl FUN_00d92390() { DAT_00f63db8.FUN_00403170(); }
 
 // @f3 0x00d8a9f0
+// Exit code: destroys the setting "fSneakMaxDistance".
 namespace f3_00d8a9f0 {
 struct Obj {
     void FUN_00403170();
@@ -20423,6 +21433,7 @@ void __cdecl FUN_00d8a9f0() {
 }
 
 // @f3 0x00d88e60
+// Exit code: destroys the setting "sTerminalLocked".
 namespace f3_00d88e60 {
 struct Obj {
     void FUN_00403170();
@@ -20435,6 +21446,7 @@ void __cdecl FUN_00d88e60() {
 }
 
 // @f3 0x00d8ab00
+// Exit code: destroys the setting "fSneakExteriorDistanceMult".
 namespace Cleanup_00d8ab00 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5e2bc;
@@ -20449,11 +21461,13 @@ void __cdecl FUN_00d96aa0() { DAT_01079598.FUN_004310a0(); }
 }   // namespace f3m_00d96aa0
 
 // @f3 0x00d8f7c0
+// Exit code: destroys the setting "iClassPriest".
 struct StaticCleanupA342 { void FUN_00403170(); };
 extern StaticCleanupA342 DAT_00f61db4;
 void __cdecl FUN_00d8f7c0() { DAT_00f61db4.FUN_00403170(); }
 
 // @f3 0x00d8d0b0
+// Exit code: destroys the setting "fWeaponConditionReloadJam6".
 namespace close_00d8d0b0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60020;
@@ -20464,6 +21478,7 @@ void FUN_00d8d0b0()
 }
 
 // @f3 0x00d8bce0
+// Exit code: destroys the setting "fAVDHealRateEndurance10Bonus".
 namespace f3_00d8bce0 {
 struct Obj {
     void FUN_00403170();
@@ -20476,11 +21491,13 @@ void __cdecl FUN_00d8bce0() {
 }
 
 // @f3 0x00d89680
+// Exit code: destroys the setting "fFurnitureMarker39DeltaY".
 struct StaticCleanupA343 { void FUN_00403170(); };
 extern StaticCleanupA343 DAT_00f4e29c;
 void __cdecl FUN_00d89680() { DAT_00f4e29c.FUN_00403170(); }
 
 // @f3 0x00d91210
+// Exit code: destroys the setting "sHackingHeader3".
 extern CleanupObject DAT_00f63098;
 namespace f3m_00d91210 {
 struct CleanupObject { void FUN_00403170(); };
@@ -20488,6 +21505,7 @@ void __cdecl FUN_00d91210() { DAT_00f63098.FUN_00403170(); }
 }   // namespace f3m_00d91210
 
 // @f3 0x00d903d0
+// Exit code: destroys the setting "fWortcraftChanceIntDenom".
 namespace f3_00d903d0 {
 struct Obj {
     void FUN_00403170();
@@ -20518,6 +21536,7 @@ void __cdecl FUN_00d89fa0()
 }
 
 // @f3 0x00d90fc0
+// Exit code: destroys the setting "iCapsLimit".
 namespace close_00d90fc0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62edc;
@@ -20564,6 +21583,7 @@ void __cdecl FUN_00d89fc0()
 }
 
 // @f3 0x00d90110
+// Exit code: destroys the setting "fMagicSpellLevelCostMult".
 namespace Cleanup_00d90110 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f624bc;
@@ -20606,6 +21626,7 @@ void __cdecl FUN_00d8a330()
 }
 
 // @f3 0x00d942d0
+// Exit code: destroys the setting "sPlayerLeavingBorderRegion".
 namespace f3_00d942d0 {
 struct Obj {
     void FUN_00403170();
@@ -20635,6 +21656,7 @@ void __cdecl FUN_00d8a340()
 }
 
 // @f3 0x00d91e20
+// Exit code: destroys the setting "fLocalPlayerCursorMaxSize".
 struct CleanupB_00d91e20 {
     void FUN_00403170();
 };
@@ -20662,6 +21684,7 @@ void __cdecl FUN_00d8a380()
 }
 
 // @f3 0x00d8ef70
+// Exit code: destroys the setting "iPersuasionInner".
 extern CleanupObject DAT_00f61778;
 namespace f3m_00d8ef70 {
 struct CleanupObject { void FUN_00403170(); };
@@ -20703,6 +21726,7 @@ void __cdecl FUN_00d8a3b0()
 }
 
 // @f3 0x00d8fb70
+// Exit code: destroys the setting "fExplosionShudderIntensityX".
 struct StaticCleanupA344 { void FUN_00403170(); };
 extern StaticCleanupA344 DAT_00f62078;
 void __cdecl FUN_00d8fb70() { DAT_00f62078.FUN_00403170(); }
@@ -20844,6 +21868,7 @@ void __cdecl FUN_00d8a460()
 }
 
 // @f3 0x00d87430
+// Exit code: destroys the setting "sKarmicTitleNeutral24".
 extern CleanupObject DAT_00f4a484;
 namespace f3m_00d87430 {
 struct CleanupObject { void FUN_00403170(); };
@@ -20896,6 +21921,7 @@ void __cdecl FUN_00d8a4b0()
 }
 
 // @f3 0x00d91080
+// Exit code: destroys the setting "sNumberAbbrev".
 namespace Cleanup_00d91080 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f62f6c;
@@ -20920,6 +21946,7 @@ void __cdecl FUN_00d8a4d0()
 }
 
 // @f3 0x00d90c20
+// Exit code: destroys the setting "sSexMale".
 namespace f3_00d90c20 {
 struct Obj {
     void FUN_00403170();
@@ -20932,6 +21959,7 @@ void __cdecl FUN_00d90c20() {
 }
 
 // @f3 0x00d8bbf0
+// Exit code: destroys the setting "fAVDHealthEnduranceMult".
 struct CleanupB_00d8bbf0 {
     void FUN_00403170();
 };
@@ -20942,6 +21970,7 @@ void FUN_00d8bbf0()
 }
 
 // @f3 0x00d8d700
+// Exit code: destroys the setting "fGunShellRotateRandomize".
 namespace f3_00d8d700 {
 struct Obj {
     void FUN_00403170();
@@ -20954,6 +21983,7 @@ void __cdecl FUN_00d8d700() {
 }
 
 // @f3 0x00d8c7b0
+// Exit code: destroys the setting "fCombatSearchCheckDoorMovingTime".
 extern CleanupObject DAT_00f5f960;
 namespace f3m_00d8c7b0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -20961,6 +21991,7 @@ void __cdecl FUN_00d8c7b0() { DAT_00f5f960.FUN_00403170(); }
 }   // namespace f3m_00d8c7b0
 
 // @f3 0x00d91a30
+// Exit code: destroys the setting "sInventoryDrop".
 namespace close_00d91a30 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f636b0;
@@ -20971,6 +22002,7 @@ void FUN_00d91a30()
 }
 
 // @f3 0x00d904c0
+// Exit code: destroys the setting "fMagicSunDamagePainInitialDelay".
 struct CleanupB_00d904c0 {
     void FUN_00403170();
 };
@@ -20981,6 +22013,7 @@ void FUN_00d904c0()
 }
 
 // @f3 0x00d8c310
+// Exit code: destroys the setting "fCombatCoverMaxRangeMult".
 namespace f3_00d8c310 {
 struct Obj {
     void FUN_00403170();
@@ -20993,6 +22026,7 @@ void __cdecl FUN_00d8c310() {
 }
 
 // @f3 0x00d8cce0
+// Exit code: destroys the setting "fVATSRadialStrength".
 namespace Cleanup_00d8cce0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5fd44;
@@ -21007,6 +22041,7 @@ void __cdecl FUN_00d97e20() { DAT_0108c8a4.FUN_004310a0(); }
 }   // namespace f3m_00d97e20
 
 // @f3 0x00d91da0
+// Exit code: destroys the setting "fWorldPlayerCursorMaxSize".
 namespace f3_00d91da0 {
 struct Obj {
     void FUN_00403170();
@@ -21019,6 +22054,7 @@ void __cdecl FUN_00d91da0() {
 }
 
 // @f3 0x00d8be80
+// Exit code: destroys the setting "fAVDUnarmedDamageBase".
 namespace close_00d8be80 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f19c;
@@ -21029,6 +22065,7 @@ void FUN_00d8be80()
 }
 
 // @f3 0x00d8bf80
+// Exit code: destroys the setting "fDetectionEventExpireTime".
 struct CleanupB_00d8bf80 {
     void FUN_00403170();
 };
@@ -21047,6 +22084,7 @@ void __cdecl FUN_00d97060() { DAT_0107a3c8.FUN_004310a0(); }
 }   // namespace f3m_00d97060
 
 // @f3 0x00d91f30
+// Exit code: destroys the setting "sEyes".
 namespace f3_00d91f30 {
 struct Obj {
     void FUN_00403170();
@@ -21064,6 +22102,7 @@ extern StaticCleanupA345 DAT_00f79764;
 void __cdecl FUN_00d989e0() { DAT_00f79764.FUN_008dbaa0(); }
 
 // @f3 0x00d89010
+// Exit code: destroys the setting "fFurnitureMarker05DeltaX".
 struct CleanupB_00d89010 {
     void FUN_00403170();
 };
@@ -21074,6 +22113,7 @@ void FUN_00d89010()
 }
 
 // @f3 0x00d888f0
+// Exit code: destroys the setting "sHolidayWitchesFestival".
 namespace close_00d888f0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4cf10;
@@ -21084,6 +22124,7 @@ void FUN_00d888f0()
 }
 
 // @f3 0x00d90c70
+// Exit code: destroys the setting "sSexFemalePronoun".
 namespace Cleanup_00d90c70 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f62c60;
@@ -21149,6 +22190,7 @@ void __cdecl FUN_00d8a550()
 }
 
 // @f3 0x00d90fa0
+// Exit code: destroys the setting "sNotEnoughCaps".
 namespace close_00d90fa0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62ec4;
@@ -21244,6 +22286,7 @@ void __cdecl FUN_00d8a5a0()
 }
 
 // @f3 0x00d8ddd0
+// Exit code: destroys the setting "fCombatBuffStandoffTimer".
 struct StaticCleanupA346 { void FUN_00403170(); };
 extern StaticCleanupA346 DAT_00f609f8;
 void __cdecl FUN_00d8ddd0() { DAT_00f609f8.FUN_00403170(); }
@@ -21266,6 +22309,7 @@ void __cdecl FUN_00d8a5b0()
 }
 
 // @f3 0x00d8adf0
+// Exit code: destroys the setting "fAiAcquireStealBase".
 namespace close_00d8adf0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e4f0;
@@ -21361,6 +22405,7 @@ void __cdecl FUN_00d8a610()
 }
 
 // @f3 0x00d8df50
+// Exit code: destroys the setting "fPhysicsDamage2Damage".
 namespace Cleanup_00d8df50 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f60b18;
@@ -21402,6 +22447,7 @@ void __cdecl FUN_00d8a630()
 }
 
 // @f3 0x00d93630
+// Exit code: destroys the setting "sStatsStatus".
 struct StaticCleanupA347 { void FUN_00403170(); };
 extern StaticCleanupA347 DAT_00f64bb0;
 void __cdecl FUN_00d93630() { DAT_00f64bb0.FUN_00403170(); }
@@ -21424,6 +22470,7 @@ void __cdecl FUN_00d8a640()
 }
 
 // @f3 0x00d8c140
+// Exit code: destroys the setting "fPickupWeaponDistanceMinMaxDPSMult".
 struct StaticCleanupA348 { void FUN_00403170(); };
 extern StaticCleanupA348 DAT_00f5f48c;
 void __cdecl FUN_00d8c140() { DAT_00f5f48c.FUN_00403170(); }
@@ -21480,6 +22527,7 @@ void __cdecl FUN_00d8a670()
 }
 
 // @f3 0x00d8d770
+// Exit code: destroys the setting "fNonAttackGunWobbleMult".
 namespace Cleanup_00d8d770 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f60530;
@@ -21487,6 +22535,7 @@ void FUN_00d8d770() { DAT_00f60530.FUN_00403170(); }
 }
 
 // @f3 0x00d86b50
+// Exit code: destroys the setting "sLockLevelNameImpossible".
 namespace Cleanup_00d86b50 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f47d08;
@@ -21494,11 +22543,13 @@ void FUN_00d86b50() { DAT_00f47d08.FUN_00403170(); }
 }
 
 // @f3 0x00d8dbf0
+// Exit code: destroys the setting "sImpactParticleConcreteDefault".
 struct StaticCleanupA351 { void FUN_00403170(); };
 extern StaticCleanupA351 DAT_00f60890;
 void __cdecl FUN_00d8dbf0() { DAT_00f60890.FUN_00403170(); }
 
 // @f3 0x00d8cb30
+// Exit code: destroys the setting "fDamageStrengthBase".
 namespace close_00d8cb30 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5fc00;
@@ -21520,6 +22571,7 @@ void FUN_00d97ed0()
 }
 
 // @f3 0x00d92980
+// Exit code: destroys the setting "sRSMEyeSockets".
 struct StaticCleanupA352 { void FUN_00403170(); };
 extern StaticCleanupA352 DAT_00f6422c;
 void __cdecl FUN_00d92980() { DAT_00f6422c.FUN_00403170(); }
@@ -21576,6 +22628,7 @@ void __cdecl FUN_00d8a6a0()
 }
 
 // @f3 0x00d8c120
+// Exit code: destroys the setting "fPickupWeaponTargetUnreachableDistanceMult".
 namespace close_00d8c120 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f474;
@@ -21654,6 +22707,7 @@ void __cdecl FUN_00d8a700()
 }
 
 // @f3 0x00d8d490
+// Exit code: destroys the setting "fFatigueAttackWeaponBase".
 struct CleanupB_00d8d490 {
     void FUN_00403170();
 };
@@ -21766,6 +22820,7 @@ void __cdecl FUN_00d8a970()
 }
 
 // @f3 0x00d92ab0
+// Exit code: destroys the setting "sRSMShapeOption14".
 namespace close_00d92ab0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64310;
@@ -21793,6 +22848,7 @@ void __cdecl FUN_00d90ae0()
 }
 
 // @f3 0x00d893f0
+// Exit code: destroys the setting "fFurnitureMarker25DeltaZ".
 extern CleanupObject DAT_00f4e0b0;
 namespace f3m_00d893f0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -21817,6 +22873,7 @@ void __cdecl FUN_00d90af0()
 }
 
 // @f3 0x00d8d860
+// Exit code: destroys the setting "fArrowWeakSpeed".
 struct StaticCleanupA354 { void FUN_00403170(); };
 extern StaticCleanupA354 DAT_00f605e4;
 void __cdecl FUN_00d8d860() { DAT_00f605e4.FUN_00403170(); }
@@ -21873,6 +22930,7 @@ void __cdecl FUN_00d90b20()
 }
 
 // @f3 0x00d90f00
+// Exit code: destroys the setting "sExit".
 struct CleanupB_00d90f00 {
     void FUN_00403170();
 };
@@ -21929,11 +22987,13 @@ void __cdecl FUN_00d854c0()
 }   // namespace f3m_00d854c0
 
 // @f3 0x00d8adc0
+// Exit code: destroys the setting "iAIFriendlyHitMinDisposition".
 struct StaticCleanupA355 { void FUN_00403170(); };
 extern StaticCleanupA355 DAT_00f5e4cc;
 void __cdecl FUN_00d8adc0() { DAT_00f5e4cc.FUN_00403170(); }
 
 // @f3 0x00d94490
+// Exit code: destroys the setting "sPCMenuHintRMB".
 namespace close_00d94490 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f65678;
@@ -21944,6 +23004,7 @@ void FUN_00d94490()
 }
 
 // @f3 0x00d8e3b0
+// Exit code: destroys the setting "fPerkSneakAttackMarksmanJourneymanMult".
 extern CleanupObject DAT_00f60e60;
 namespace f3m_00d8e3b0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -21951,6 +23012,7 @@ void __cdecl FUN_00d8e3b0() { DAT_00f60e60.FUN_00403170(); }
 }   // namespace f3m_00d8e3b0
 
 // @f3 0x00d8fe60
+// Exit code: destroys the setting "fSkillUseExp".
 namespace f3_00d8fe60 {
 struct Obj {
     void FUN_00403170();
@@ -21963,6 +23025,7 @@ void __cdecl FUN_00d8fe60() {
 }
 
 // @f3 0x00d8dd20
+// Exit code: destroys the setting "iPerkMarksmanParalyzeChance".
 struct CleanupB_00d8dd20 {
     void FUN_00403170();
 };
@@ -21988,6 +23051,7 @@ void FUN_00d96410()
 }
 
 // @f3 0x00d8cf80
+// Exit code: destroys the setting "fWeaponConditionJam7".
 namespace f3_00d8cf80 {
 struct Obj {
     void FUN_00403170();
@@ -22007,6 +23071,7 @@ void __cdecl FUN_00d95ba0() { DAT_010769e0.FUN_004310a0(); }
 }   // namespace f3m_00d95ba0
 
 // @f3 0x00d87540
+// Exit code: destroys the setting "sKarmicTitleEvil11".
 namespace f3_00d87540 {
 struct Obj {
     void FUN_00403170();
@@ -22019,6 +23084,7 @@ void __cdecl FUN_00d87540() {
 }
 
 // @f3 0x00d93460
+// Exit code: destroys the setting "sNewSave".
 struct CleanupB_00d93460 {
     void FUN_00403170();
 };
@@ -22029,6 +23095,7 @@ void FUN_00d93460()
 }
 
 // @f3 0x00d8f200
+// Exit code: destroys the setting "fPotionT1RetMagMult".
 struct StaticCleanupA357 { void FUN_00403170(); };
 extern StaticCleanupA357 DAT_00f61964;
 void __cdecl FUN_00d8f200() { DAT_00f61964.FUN_00403170(); }
@@ -22039,6 +23106,7 @@ extern StaticCleanupA358 DAT_010790a0;
 void __cdecl FUN_00d96840() { DAT_010790a0.FUN_004310a0(); }
 
 // @f3 0x00d8dfb0
+// Exit code: destroys the setting "fBeamWidthDefault".
 namespace close_00d8dfb0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60b60;
@@ -22049,6 +23117,7 @@ void FUN_00d8dfb0()
 }
 
 // @f3 0x00d92cc0
+// Exit code: destroys the setting "sRSMToneOption04".
 namespace Cleanup_00d92cc0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f6449c;
@@ -22068,6 +23137,7 @@ void __cdecl FUN_00d96530() {
 }
 
 // @f3 0x00d8f310
+// Exit code: destroys the setting "iPCStartSpellSkillLevel".
 namespace f3m_00d8f310 {
 namespace f3m_00d8f310 {
 struct Obj_d8f310 {
@@ -22091,6 +23161,7 @@ void FUN_00d955f0()
 }
 
 // @f3 0x00d8b660
+// Exit code: destroys the setting "fOverShoulderOffsetPointX".
 extern CleanupObject DAT_00f5eb44;
 namespace f3m_00d8b660 {
 struct CleanupObject { void FUN_00403170(); };
@@ -22098,6 +23169,7 @@ void __cdecl FUN_00d8b660() { DAT_00f5eb44.FUN_00403170(); }
 }   // namespace f3m_00d8b660
 
 // @f3 0x00d88750
+// Exit code: destroys the setting "sMonthApril".
 struct CleanupB_00d88750 {
     void FUN_00403170();
 };
@@ -22108,6 +23180,7 @@ void FUN_00d88750()
 }
 
 // @f3 0x00d940f0
+// Exit code: destroys the setting "sChemsAddicted".
 namespace close_00d940f0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f653c0;
@@ -22118,6 +23191,7 @@ void FUN_00d940f0()
 }
 
 // @f3 0x00d8b700
+// Exit code: destroys the setting "fFleeIsSafeTimer".
 namespace f3_00d8b700 {
 struct Obj {
     void FUN_00403170();
@@ -22164,6 +23238,7 @@ void __cdecl FUN_00d90b70()
 }
 
 // @f3 0x00d912f0
+// Exit code: destroys the setting "sHackingAccessing3".
 struct CleanupB_00d912f0 {
     void FUN_00403170();
 };
@@ -22225,6 +23300,7 @@ void __cdecl FUN_00d90ba0()
 }
 
 // @f3 0x00d93050
+// Exit code: destroys the setting "sNoSleepTakingHealthDamage".
 namespace f3_00d93050 {
 struct Obj {
     void FUN_00403170();
@@ -22254,6 +23330,7 @@ void __cdecl FUN_00d90bc0()
 }
 
 // @f3 0x00d8c110
+// Exit code: destroys the setting "fDisarmedPickupWeaponDistanceMult".
 namespace Cleanup_00d8c110 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5f468;
@@ -22278,6 +23355,7 @@ void __cdecl FUN_00d90bd0()
 }
 
 // @f3 0x00d8f230
+// Exit code: destroys the setting "fPotionT1CalDurMult".
 struct CleanupB_00d8f230 {
     void FUN_00403170();
 };
@@ -22339,6 +23417,7 @@ void __cdecl FUN_00d90c10()
 }
 
 // @f3 0x00d8dcf0
+// Exit code: destroys the setting "iPerkBlockDisarmChance".
 namespace f3_00d8dcf0 {
 struct Obj {
     void FUN_00403170();
@@ -22455,6 +23534,7 @@ void __cdecl FUN_00d94900()
 }
 
 // @f3 0x00d86f00
+// Exit code: destroys the setting "fCharacterControllerMultipleStepSpeed".
 namespace f3_00d86f00 {
 struct Obj {
     void FUN_00403170();
@@ -22539,6 +23619,7 @@ void __cdecl FUN_00d94950()
 }
 
 // @f3 0x00d91190
+// Exit code: destroys the setting "sHackingIntro08".
 namespace f3_00d91190 {
 struct Obj {
     void FUN_00403170();
@@ -22551,6 +23632,7 @@ void __cdecl FUN_00d91190() {
 }
 
 // @f3 0x00d92220
+// Exit code: destroys the setting "sChinwide".
 extern CleanupObject DAT_00f63ca4;
 namespace f3m_00d92220 {
 struct CleanupObject { void FUN_00403170(); };
@@ -22558,6 +23640,7 @@ void __cdecl FUN_00d92220() { DAT_00f63ca4.FUN_00403170(); }
 }   // namespace f3m_00d92220
 
 // @f3 0x00d92b50
+// Exit code: destroys the setting "sRSMShapeOption32".
 namespace f3_00d92b50 {
 struct Obj {
     void FUN_00403170();
@@ -22570,6 +23653,7 @@ void __cdecl FUN_00d92b50() {
 }
 
 // @f3 0x00d94730
+// Exit code: destroys the setting "fEyePitchMinOffsetEmotionHappy".
 extern CleanupObject DAT_00f6587c;
 namespace f3m_00d94730 {
 struct CleanupObject { void FUN_00403170(); };
@@ -22577,6 +23661,7 @@ void __cdecl FUN_00d94730() { DAT_00f6587c.FUN_00403170(); }
 }   // namespace f3m_00d94730
 
 // @f3 0x00d8db50
+// Exit code: destroys the setting "fWeaponClutterKnockMult".
 namespace f3_00d8db50 {
 struct Obj {
     void FUN_00403170();
@@ -22589,6 +23674,7 @@ void __cdecl FUN_00d8db50() {
 }
 
 // @f3 0x00d921b0
+// Exit code: destroys the setting "sCheeksround".
 namespace f3m_00d921b0 {
 namespace f3m_00d921b0 {
 void __fastcall FUN_00403170(void *p);
@@ -22599,6 +23685,7 @@ void __fastcall FUN_00d921b0() {
 }   // namespace f3m_00d921b0
 
 // @f3 0x00d867e0
+// Exit code: destroys the setting "sMagicCastPowerUsed".
 namespace f3_00d867e0 {
 struct Obj {
     void FUN_00403170();
@@ -22611,6 +23698,7 @@ void __cdecl FUN_00d867e0() {
 }
 
 // @f3 0x00d874c0
+// Exit code: destroys the setting "sKarmicTitleEvil03".
 namespace Cleanup_00d874c0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4a4f0;
@@ -22749,6 +23837,7 @@ void __cdecl FUN_00d94af0()
 }
 
 // @f3 0x00d8ccf0
+// Exit code: destroys the setting "fVATSRadialRampup".
 namespace f3_00d8ccf0 {
 struct Obj {
     void FUN_00403170();
@@ -23003,11 +24092,13 @@ void __cdecl FUN_00d953b0()
 }
 
 // @f3 0x00d92700
+// Exit code: destroys the setting "sHairColor8".
 struct StaticCleanupA361 { void FUN_00403170(); };
 extern StaticCleanupA361 DAT_00f6404c;
 void __cdecl FUN_00d92700() { DAT_00f6404c.FUN_00403170(); }
 
 // @f3 0x00d89ad0
+// Exit code: destroys the setting "fRandomDoorDistance".
 namespace f3_00d89ad0 {
 struct Obj {
     void FUN_00403170();
@@ -23020,6 +24111,7 @@ void __cdecl FUN_00d89ad0() {
 }
 
 // @f3 0x00d8d970
+// Exit code: destroys the setting "fVATSMoveCameraLimbPercent".
 struct CleanupB_00d8d970 {
     void FUN_00403170();
 };
@@ -23030,11 +24122,13 @@ void FUN_00d8d970()
 }
 
 // @f3 0x00d93f00
+// Exit code: destroys the setting "sPoisonNoWeaponMessage".
 struct StaticCleanupA362 { void FUN_00403170(); };
 extern StaticCleanupA362 DAT_00f6524c;
 void __cdecl FUN_00d93f00() { DAT_00f6524c.FUN_00403170(); }
 
 // @f3 0x00d94470
+// Exit code: destroys the setting "sPCMenuHintF".
 namespace f3_00d94470 {
 struct Obj {
     void FUN_00403170();
@@ -23059,6 +24153,7 @@ void __cdecl FUN_00d96f90() {
 }   // namespace f3m_00d96f90
 
 // @f3 0x00d90dd0
+// Exit code: destroys the setting "sOff".
 namespace Cleanup_00d90dd0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f62d68;
@@ -23066,6 +24161,7 @@ void FUN_00d90dd0() { DAT_00f62d68.FUN_00403170(); }
 }
 
 // @f3 0x00d8c600
+// Exit code: destroys the setting "fCombatFleeLastDoorRestrictTime".
 extern CleanupObject DAT_00f5f81c;
 namespace f3m_00d8c600 {
 struct CleanupObject { void FUN_00403170(); };
@@ -23073,6 +24169,7 @@ void __cdecl FUN_00d8c600() { DAT_00f5f81c.FUN_00403170(); }
 }   // namespace f3m_00d8c600
 
 // @f3 0x00d8abf0
+// Exit code: destroys the setting "iSneakSkillUseDistance".
 namespace f3_00d8abf0 {
 struct Obj {
     void FUN_00403170();
@@ -23085,6 +24182,7 @@ void __cdecl FUN_00d8abf0() {
 }
 
 // @f3 0x00d940b0
+// Exit code: destroys the setting "sMiscUnknownEffect".
 struct CleanupB_00d940b0 {
     void FUN_00403170();
 };
@@ -23095,11 +24193,13 @@ void FUN_00d940b0()
 }
 
 // @f3 0x00d902f0
+// Exit code: destroys the setting "fMagicCloudSpeedBase".
 struct StaticCleanupA363 { void FUN_00403170(); };
 extern StaticCleanupA363 DAT_00f62624;
 void __cdecl FUN_00d902f0() { DAT_00f62624.FUN_00403170(); }
 
 // @f3 0x00d90490
+// Exit code: destroys the setting "fMagicSunDamageScreenGlowRateUp".
 namespace close_00d90490 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f6275c;
@@ -23110,6 +24210,7 @@ void FUN_00d90490()
 }
 
 // @f3 0x00d8ccd0
+// Exit code: destroys the setting "fVATSDOFRange".
 namespace f3_00d8ccd0 {
 struct Obj {
     void FUN_00403170();
@@ -23122,11 +24223,13 @@ void __cdecl FUN_00d8ccd0() {
 }
 
 // @f3 0x00d92440
+// Exit code: destroys the setting "sNoseshort".
 struct StaticCleanupA364 { void FUN_00403170(); };
 extern StaticCleanupA364 DAT_00f63e3c;
 void __cdecl FUN_00d92440() { DAT_00f63e3c.FUN_00403170(); }
 
 // @f3 0x00d8b870
+// Exit code: destroys the setting "iGuardWarnings".
 struct CleanupB_00d8b870 {
     void FUN_00403170();
 };
@@ -23137,6 +24240,7 @@ void FUN_00d8b870()
 }
 
 // @f3 0x00d93060
+// Exit code: destroys the setting "sAMTime".
 namespace Cleanup_00d93060 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64754;
@@ -23144,6 +24248,7 @@ void FUN_00d93060() { DAT_00f64754.FUN_00403170(); }
 }
 
 // @f3 0x00d925d0
+// Exit code: destroys the setting "sEyebrowslower".
 namespace close_00d925d0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f63f68;
@@ -23154,11 +24259,13 @@ void FUN_00d925d0()
 }
 
 // @f3 0x00d89080
+// Exit code: destroys the setting "fFurnitureMarker07DeltaY".
 struct StaticCleanupA365 { void FUN_00403170(); };
 extern StaticCleanupA365 DAT_00f4de1c;
 void __cdecl FUN_00d89080() { DAT_00f4de1c.FUN_00403170(); }
 
 // @f3 0x00d86ae0
+// Exit code: destroys the setting "fMagicDefaultCEBarterFactor".
 namespace f3_00d86ae0 {
 struct Obj {
     void FUN_00403170();
@@ -23171,6 +24278,7 @@ void __cdecl FUN_00d86ae0() {
 }
 
 // @f3 0x00d92320
+// Exit code: destroys the setting "sMouthlipslarge".
 extern CleanupObject DAT_00f63d64;
 namespace f3m_00d92320 {
 struct CleanupObject { void FUN_00403170(); };
@@ -23212,6 +24320,7 @@ void __cdecl FUN_00d95410()
 }
 
 // @f3 0x00d90870
+// Exit code: destroys the setting "fShockSubSegmentVariance".
 struct CleanupB_00d90870 {
     void FUN_00403170();
 };
@@ -23239,6 +24348,7 @@ void __cdecl FUN_00d95420()
 }
 
 // @f3 0x00d90c60
+// Exit code: destroys the setting "sSexMalePronoun".
 namespace close_00d90c60 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62c54;
@@ -23267,6 +24377,7 @@ void __cdecl FUN_00d95600()
 }
 
 // @f3 0x00d90aa0
+// Exit code: destroys the setting "fMagicMedicineSkillBase".
 struct StaticCleanupA366 { void FUN_00403170(); };
 extern StaticCleanupA366 DAT_00f62be8;
 void __cdecl FUN_00d90aa0() { DAT_00f62be8.FUN_00403170(); }
@@ -23323,6 +24434,7 @@ void __cdecl FUN_00d95640()
 }
 
 // @f3 0x00d91e60
+// Exit code: destroys the setting "sConfirmChoice1".
 namespace f3_00d91e60 {
 struct Obj {
     void FUN_00403170();
@@ -23352,6 +24464,7 @@ void __cdecl FUN_00d95650()
 }
 
 // @f3 0x00d93be0
+// Exit code: destroys the setting "sMenuDisplayXBoxSaveMessage".
 extern CleanupObject DAT_00f64ff4;
 namespace f3m_00d93be0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -23427,11 +24540,13 @@ void __cdecl FUN_00d95690()
 }
 
 // @f3 0x00d874d0
+// Exit code: destroys the setting "sKarmicTitleEvil04".
 struct StaticCleanupA367 { void FUN_00403170(); };
 extern StaticCleanupA367 DAT_00f4a4fc;
 void __cdecl FUN_00d874d0() { DAT_00f4a4fc.FUN_00403170(); }
 
 // @f3 0x00d87590
+// Exit code: destroys the setting "sKarmicTitleEvil16".
 namespace f3_00d87590 {
 struct Obj {
     void FUN_00403170();
@@ -23529,6 +24644,7 @@ void __cdecl FUN_00d956f0()
 }
 
 // @f3 0x00d91ca0
+// Exit code: destroys the setting "sRemaining".
 namespace close_00d91ca0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f63884;
@@ -23573,6 +24689,7 @@ void __cdecl FUN_00d95770()
 }
 
 // @f3 0x00d8fae0
+// Exit code: destroys the setting "fGameplayImpulseMultTrap".
 namespace f3_00d8fae0 {
 struct Obj {
     void FUN_00403170();
@@ -23602,6 +24719,7 @@ void __cdecl FUN_00d95780()
 }
 
 // @f3 0x00d8c680
+// Exit code: destroys the setting "fCombatSearchExteriorMediumRadius".
 extern CleanupObject DAT_00f5f87c;
 namespace f3m_00d8c680 {
 struct CleanupObject { void FUN_00403170(); };
@@ -23627,6 +24745,7 @@ void __cdecl FUN_00d957c0()
 }
 
 // @f3 0x00d8b0e0
+// Exit code: destroys the setting "fPickNumBase".
 struct CleanupB_00d8b0e0 {
     void FUN_00403170();
 };
@@ -23637,6 +24756,7 @@ void FUN_00d8b0e0()
 }
 
 // @f3 0x00d89780
+// Exit code: destroys the setting "fFurnitureMarker12HeadingDelta".
 namespace f3_00d89780 {
 struct Obj {
     void FUN_00403170();
@@ -23649,6 +24769,7 @@ void __cdecl FUN_00d89780() {
 }
 
 // @f3 0x00d92b10
+// Exit code: destroys the setting "sRSMShapeOption21".
 namespace close_00d92b10 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64358;
@@ -23659,6 +24780,7 @@ void FUN_00d92b10()
 }
 
 // @f3 0x00d88f60
+// Exit code: destroys the setting "fFurnitureMarker01DeltaY".
 struct CleanupB_00d88f60 {
     void FUN_00403170();
 };
@@ -23669,6 +24791,7 @@ void FUN_00d88f60()
 }
 
 // @f3 0x00d92580
+// Exit code: destroys the setting "sEyeswhites".
 extern CleanupObject DAT_00f63f2c;
 namespace f3m_00d92580 {
 struct CleanupObject { void FUN_00403170(); };
@@ -23676,6 +24799,7 @@ void __cdecl FUN_00d92580() { DAT_00f63f2c.FUN_00403170(); }
 }   // namespace f3m_00d92580
 
 // @f3 0x00d8b340
+// Exit code: destroys the setting "fAIDefaultSpeechMult".
 namespace close_00d8b340 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e8ec;
@@ -23686,6 +24810,7 @@ void FUN_00d8b340()
 }
 
 // @f3 0x00d8ff10
+// Exit code: destroys the setting "iLevelUpSkillPointsInterval".
 namespace f3_00d8ff10 {
 struct Obj {
     void FUN_00403170();
@@ -23698,6 +24823,7 @@ void __cdecl FUN_00d8ff10() {
 }
 
 // @f3 0x00d8f240
+// Exit code: destroys the setting "fPotionT1AleMagMult".
 struct CleanupB_00d8f240 {
     void FUN_00403170();
 };
@@ -23708,6 +24834,7 @@ void FUN_00d8f240()
 }
 
 // @f3 0x00d91a90
+// Exit code: destroys the setting "sLevelUpPerkCounter".
 extern CleanupObject DAT_00f636f8;
 namespace f3m_00d91a90 {
 struct CleanupObject { void FUN_00403170(); };
@@ -23715,6 +24842,7 @@ void __cdecl FUN_00d91a90() { DAT_00f636f8.FUN_00403170(); }
 }   // namespace f3m_00d91a90
 
 // @f3 0x00d89400
+// Exit code: destroys the setting "fFurnitureMarker26DeltaX".
 namespace close_00d89400 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4e0bc;
@@ -23725,6 +24853,7 @@ void FUN_00d89400()
 }
 
 // @f3 0x00d8c940
+// Exit code: destroys the setting "fCombatMusicNearCombatOuterRadius".
 namespace f3_00d8c940 {
 struct Obj {
     void FUN_00403170();
@@ -23853,6 +24982,7 @@ void __cdecl FUN_00d95880()
 }
 
 // @f3 0x00d8b7a0
+// Exit code: destroys the setting "fObjectWeightPickupDetectionMult".
 struct CleanupB_00d8b7a0 {
     void FUN_00403170();
 };
@@ -23863,6 +24993,7 @@ void FUN_00d8b7a0()
 }
 
 // @f3 0x00d8dbe0
+// Exit code: destroys the setting "sImpactParticleMetalDefault".
 struct StaticCleanupA371 { void FUN_00403170(); };
 extern StaticCleanupA371 DAT_00f60884;
 void __cdecl FUN_00d8dbe0() { DAT_00f60884.FUN_00403170(); }
@@ -23958,6 +25089,7 @@ void __cdecl FUN_00d958f0()
 }
 
 // @f3 0x00d90180
+// Exit code: destroys the setting "fMagicEnchantmentDrainBase".
 namespace close_00d90180 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62510;
@@ -24004,6 +25136,7 @@ void __cdecl FUN_00d95930()
 }
 
 // @f3 0x00d8c890
+// Exit code: destroys the setting "fCombatThreatExtrudeTime".
 struct StaticCleanupA372 { void FUN_00403170(); };
 extern StaticCleanupA372 DAT_00f5fa08;
 void __cdecl FUN_00d8c890() { DAT_00f5fa08.FUN_00403170(); }
@@ -24072,6 +25205,7 @@ void FUN_00d95f90()
 }
 
 // @f3 0x00d94310
+// Exit code: destroys the setting "sRadioStationDiscovered".
 namespace f3m_00d94310 {
 
 struct Cleanup {
@@ -24156,11 +25290,13 @@ void __cdecl FUN_00d95a00()
 }
 
 // @f3 0x00d8d0e0
+// Exit code: destroys the setting "fWeaponConditionReloadJam9".
 struct StaticCleanupA373 { void FUN_00403170(); };
 extern StaticCleanupA373 DAT_00f60044;
 void __cdecl FUN_00d8d0e0() { DAT_00f60044.FUN_00403170(); }
 
 // @f3 0x00d88790
+// Exit code: destroys the setting "sMonthAugust".
 namespace close_00d88790 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4ce08;
@@ -24171,6 +25307,7 @@ void FUN_00d88790()
 }
 
 // @f3 0x00d89820
+// Exit code: destroys the setting "fFurnitureMarker22HeadingDelta".
 namespace Cleanup_00d89820 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4e3d4;
@@ -24178,11 +25315,13 @@ void FUN_00d89820() { DAT_00f4e3d4.FUN_00403170(); }
 }
 
 // @f3 0x00d91170
+// Exit code: destroys the setting "sHackingIntro06".
 struct StaticCleanupA374 { void FUN_00403170(); };
 extern StaticCleanupA374 DAT_00f63020;
 void __cdecl FUN_00d91170() { DAT_00f63020.FUN_00403170(); }
 
 // @f3 0x00d906f0
+// Exit code: destroys the setting "fMagicDiseaseTransferBase".
 extern CleanupObject DAT_00f62924;
 namespace f3m_00d906f0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -24190,6 +25329,7 @@ void __cdecl FUN_00d906f0() { DAT_00f62924.FUN_00403170(); }
 }   // namespace f3m_00d906f0
 
 // @f3 0x00d8a020
+// Exit code: destroys the setting "fCombatSoundFleshPct".
 namespace close_00d8a020 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5a490;
@@ -24205,6 +25345,7 @@ extern StaticCleanupA375 DAT_01077120;
 void __cdecl FUN_00d95fa0() { DAT_01077120.FUN_004310a0(); }
 
 // @f3 0x00d93c80
+// Exit code: destroys the setting "sMenuDisplayDayString".
 extern CleanupObject DAT_00f6506c;
 namespace f3m_00d93c80 {
 struct CleanupObject { void FUN_00403170(); };
@@ -24212,6 +25353,7 @@ void __cdecl FUN_00d93c80() { DAT_00f6506c.FUN_00403170(); }
 }   // namespace f3m_00d93c80
 
 // @f3 0x00d89500
+// Exit code: destroys the setting "fFurnitureMarker31DeltaY".
 namespace close_00d89500 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4e17c;
@@ -24222,6 +25364,7 @@ void FUN_00d89500()
 }
 
 // @f3 0x00d90300
+// Exit code: destroys the setting "fMagicCloudLifeScale".
 namespace Cleanup_00d90300 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f62630;
@@ -24229,11 +25372,13 @@ void FUN_00d90300() { DAT_00f62630.FUN_00403170(); }
 }
 
 // @f3 0x00d8d540
+// Exit code: destroys the setting "fFleeDistanceInterior".
 struct StaticCleanupA377 { void FUN_00403170(); };
 extern StaticCleanupA377 DAT_00f6038c;
 void __cdecl FUN_00d8d540() { DAT_00f6038c.FUN_00403170(); }
 
 // @f3 0x00d8d710
+// Exit code: destroys the setting "fGunShellCameraDistance".
 extern CleanupObject DAT_00f604e8;
 namespace f3m_00d8d710 {
 struct CleanupObject { void FUN_00403170(); };
@@ -24241,11 +25386,13 @@ void __cdecl FUN_00d8d710() { DAT_00f604e8.FUN_00403170(); }
 }   // namespace f3m_00d8d710
 
 // @f3 0x00d8c750
+// Exit code: destroys the setting "fCombatSearchCheckInvestigateMaxDistance".
 struct StaticCleanupA378 { void FUN_00403170(); };
 extern StaticCleanupA378 DAT_00f5f918;
 void __cdecl FUN_00d8c750() { DAT_00f5f918.FUN_00403170(); }
 
 // @f3 0x00d937a0
+// Exit code: destroys the setting "sStatsRadResist".
 namespace close_00d937a0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64cc4;
@@ -24256,6 +25403,7 @@ void FUN_00d937a0()
 }
 
 // @f3 0x00d93530
+// Exit code: destroys the setting "sPlayTime".
 struct CleanupB_00d93530 {
     void FUN_00403170();
 };
@@ -24338,6 +25486,7 @@ void __cdecl FUN_00d95a50()
 }
 
 // @f3 0x00d8f980
+// Exit code: destroys the setting "iRemoveExcessDeadTotalActorCount".
 namespace Cleanup_00d8f980 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f61f04;
@@ -24422,6 +25571,7 @@ void __cdecl FUN_00d95bb0()
 }
 
 // @f3 0x00d8c780
+// Exit code: destroys the setting "fCombatSearchCheckDoorDistance".
 namespace close_00d8c780 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5f93c;
@@ -24449,6 +25599,7 @@ void __cdecl FUN_00d95bd0()
 }
 
 // @f3 0x00d8c720
+// Exit code: destroys the setting "fCombatSearchCheckDestinationMidDistance".
 struct CleanupB_00d8c720 {
     void FUN_00403170();
 };
@@ -24564,6 +25715,7 @@ void __cdecl FUN_00d95e10()
 }
 
 // @f3 0x00d91250
+// Exit code: destroys the setting "sHackingCorrect".
 namespace close_00d91250 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f630c8;
@@ -24574,6 +25726,7 @@ void FUN_00d91250()
 }
 
 // @f3 0x00d8c5f0
+// Exit code: destroys the setting "fCombatFleeTargetAvoidCost".
 extern CleanupObject DAT_00f5f810;
 namespace f3m_00d8c5f0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -24676,6 +25829,7 @@ void FUN_00d97700()
 }
 
 // @f3 0x00d868c0
+// Exit code: destroys the setting "sMagicTypePower".
 namespace close_00d868c0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f46c64;
@@ -24693,6 +25847,7 @@ void __cdecl FUN_00d98c80() { DAT_010f2e58.FUN_004310a0(); }
 }   // namespace f3m_00d98c80
 
 // @f3 0x00d93cd0
+// Exit code: destroys the setting "sSaveGameCorruptMenuMessage".
 extern CleanupObject DAT_00f650a8;
 namespace f3m_00d93cd0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -24700,6 +25855,7 @@ void __cdecl FUN_00d93cd0() { DAT_00f650a8.FUN_00403170(); }
 }   // namespace f3m_00d93cd0
 
 // @f3 0x00d8fd80
+// Exit code: destroys the setting "fCameraShakeTime".
 extern CleanupObject DAT_00f62204;
 namespace f3m_00d8fd80 {
 struct CleanupObject { void FUN_00403170(); };
@@ -25209,6 +26365,7 @@ void __cdecl FUN_00d96390()
 }
 
 // @f3 0x00d890e0
+// Exit code: destroys the setting "fFurnitureMarker09DeltaY".
 struct StaticCleanupA381 { void FUN_00403170(); };
 extern StaticCleanupA381 DAT_00f4de64;
 void __cdecl FUN_00d890e0() { DAT_00f4de64.FUN_00403170(); }
@@ -25343,6 +26500,7 @@ void __cdecl FUN_00d96430()
 }
 
 // @f3 0x00d8aa60
+// Exit code: destroys the setting "fSneakSoundsMult".
 namespace close_00d8aa60 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e244;
@@ -25387,6 +26545,7 @@ void __cdecl FUN_00d964b0()
 }
 
 // @f3 0x00d8c180
+// Exit code: destroys the setting "fCoverEvaluationLastSeenExpireTime".
 struct StaticCleanupA382 { void FUN_00403170(); };
 extern StaticCleanupA382 DAT_00f5f4bc;
 void __cdecl FUN_00d8c180() { DAT_00f5f4bc.FUN_00403170(); }
@@ -25426,6 +26585,7 @@ void __cdecl FUN_00d964d0()
 }
 
 // @f3 0x00d872c0
+// Exit code: destroys the setting "sKarmicTitleNeutral01".
 struct CleanupB_00d872c0 {
     void FUN_00403170();
 };
@@ -25443,6 +26603,7 @@ void __cdecl FUN_00d96960() { DAT_00f6c5e8.FUN_006c6480(); }
 }   // namespace f3m_00d96960
 
 // @f3 0x00d8b3b0
+// Exit code: destroys the setting "fAITrespassWarningTimer".
 namespace Cleanup_00d8b3b0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5e940;
@@ -25450,6 +26611,7 @@ void FUN_00d8b3b0() { DAT_00f5e940.FUN_00403170(); }
 }
 
 // @f3 0x00d8eaf0
+// Exit code: destroys the setting "iLevelUp08Mult".
 struct StaticCleanupA383 { void FUN_00403170(); };
 extern StaticCleanupA383 DAT_00f61418;
 void __cdecl FUN_00d8eaf0() { DAT_00f61418.FUN_00403170(); }
@@ -25467,6 +26629,7 @@ void FUN_00d845e0()
 }   // namespace f3m_00d845e0
 
 // @f3 0x00d8efd0
+// Exit code: destroys the setting "fBribeBase".
 struct CleanupB_00d8efd0 {
     void FUN_00403170();
 };
@@ -25477,6 +26640,7 @@ void FUN_00d8efd0()
 }
 
 // @f3 0x00d8d0f0
+// Exit code: destroys the setting "fWeaponConditionReloadJam10".
 extern CleanupObject DAT_00f60050;
 namespace f3m_00d8d0f0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -25490,6 +26654,7 @@ extern StaticCleanupA384 DAT_0107bc30;
 void __cdecl FUN_00d97980() { DAT_0107bc30.FUN_004310a0(); }
 
 // @f3 0x00d8fa20
+// Exit code: destroys the setting "fExplosionForceMultLinear".
 namespace close_00d8fa20 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61f7c;
@@ -25500,6 +26665,7 @@ void FUN_00d8fa20()
 }
 
 // @f3 0x00d8d9d0
+// Exit code: destroys the setting "fArrowFakeMass".
 struct CleanupB_00d8d9d0 {
     void FUN_00403170();
 };
@@ -25510,6 +26676,7 @@ void FUN_00d8d9d0()
 }
 
 // @f3 0x00d937b0
+// Exit code: destroys the setting "sStatsXPMax".
 namespace Cleanup_00d937b0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64cd0;
@@ -25517,6 +26684,7 @@ void FUN_00d937b0() { DAT_00f64cd0.FUN_00403170(); }
 }
 
 // @f3 0x00d94c20
+// Exit code: destroys the setting "fActionPointsToggleWeaponDrawn".
 extern CleanupObject DAT_00f6631c;
 namespace f3m_00d94c20 {
 struct CleanupObject { void FUN_00403170(); };
@@ -25524,6 +26692,7 @@ void __cdecl FUN_00d94c20() { DAT_00f6631c.FUN_00403170(); }
 }   // namespace f3m_00d94c20
 
 // @f3 0x00d8c910
+// Exit code: destroys the setting "fCombatMusicUpdateTime".
 namespace close_00d8c910 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5fa68;
@@ -25747,6 +26916,7 @@ void __cdecl FUN_00d965e0()
 }
 
 // @f3 0x00d88f90
+// Exit code: destroys the setting "fFurnitureMarker02DeltaY".
 namespace Cleanup_00d88f90 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4dd68;
@@ -25896,11 +27066,13 @@ void __cdecl FUN_00d966a0()
 }
 
 // @f3 0x00d94710
+// Exit code: destroys the setting "fLookDownDisableBlinkingAmt".
 struct StaticCleanupA391 { void FUN_00403170(); };
 extern StaticCleanupA391 DAT_00f65864;
 void __cdecl FUN_00d94710() { DAT_00f65864.FUN_00403170(); }
 
 // @f3 0x00d91e50
+// Exit code: destroys the setting "sPlayer".
 namespace Cleanup_00d91e50 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f639c8;
@@ -25908,6 +27080,7 @@ void FUN_00d91e50() { DAT_00f639c8.FUN_00403170(); }
 }
 
 // @f3 0x00d8c740
+// Exit code: destroys the setting "fCombatSearchCheckDestinationTime".
 struct CleanupB_00d8c740 {
     void FUN_00403170();
 };
@@ -25918,6 +27091,7 @@ void FUN_00d8c740()
 }
 
 // @f3 0x00d89380
+// Exit code: destroys the setting "fFurnitureMarker23DeltaY".
 namespace close_00d89380 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4e05c;
@@ -25928,11 +27102,13 @@ void FUN_00d89380()
 }
 
 // @f3 0x00d8e260
+// Exit code: destroys the setting "iMinClipSizeToAddReloadDelay".
 struct StaticCleanupA392 { void FUN_00403170(); };
 extern StaticCleanupA392 DAT_00f60d64;
 void __cdecl FUN_00d8e260() { DAT_00f60d64.FUN_00403170(); }
 
 // @f3 0x00d8a8f0
+// Exit code: destroys the setting "fSecondsBetweenWindowUpdate".
 namespace f3_00d8a8f0 {
 struct Obj {
     void FUN_00403170();
@@ -25945,6 +27121,7 @@ void __cdecl FUN_00d8a8f0() {
 }
 
 // @f3 0x00d91180
+// Exit code: destroys the setting "sHackingIntro07".
 struct CleanupB_00d91180 {
     void FUN_00403170();
 };
@@ -25955,6 +27132,7 @@ void FUN_00d91180()
 }
 
 // @f3 0x00d89ab0
+// Exit code: destroys the setting "iArmorWeightBoots".
 extern CleanupObject DAT_00f4e92c;
 namespace f3m_00d89ab0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -25962,6 +27140,7 @@ void __cdecl FUN_00d89ab0() { DAT_00f4e92c.FUN_00403170(); }
 }   // namespace f3m_00d89ab0
 
 // @f3 0x00d89230
+// Exit code: destroys the setting "fFurnitureMarker16DeltaY".
 namespace close_00d89230 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4df60;
@@ -25972,6 +27151,7 @@ void FUN_00d89230()
 }
 
 // @f3 0x00d8d850
+// Exit code: destroys the setting "fArrowBowTimerMult".
 namespace f3_00d8d850 {
 struct Obj {
     void FUN_00403170();
@@ -25989,6 +27169,7 @@ extern StaticCleanupA393 DAT_01179114;
 void __cdecl FUN_00d9a2b0() { DAT_01179114.FUN_00491490(); }
 
 // @f3 0x00d87110
+// Exit code: destroys the setting "sKarmicTitleGood04".
 namespace f3_00d87110 {
 struct Obj {
     void FUN_00403170();
@@ -26001,6 +27182,7 @@ void __cdecl FUN_00d87110() {
 }
 
 // @f3 0x00d91730
+// Exit code: destroys the setting "fQuestCinematicObjectiveFadeIn".
 struct CleanupB_00d91730 {
     void FUN_00403170();
 };
@@ -26011,6 +27193,7 @@ void FUN_00d91730()
 }
 
 // @f3 0x00d86680
+// Exit code: destroys the setting "sMagicEffectItemPercent".
 namespace close_00d86680 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f46544;
@@ -26021,6 +27204,7 @@ void FUN_00d86680()
 }
 
 // @f3 0x00d887e0
+// Exit code: destroys the setting "sDaySunday".
 namespace f3_00d887e0 {
 struct Obj {
     void FUN_00403170();
@@ -26375,11 +27559,13 @@ void __cdecl FUN_00d968d0()
 }
 
 // @f3 0x00d8e560
+// Exit code: destroys the setting "fCombatGrenadeBounceTimeMin".
 struct StaticCleanupA394 { void FUN_00403170(); };
 extern StaticCleanupA394 DAT_00f60fa4;
 void __cdecl FUN_00d8e560() { DAT_00f60fa4.FUN_00403170(); }
 
 // @f3 0x00d86910
+// Exit code: destroys the setting "sMagicTypeLevelled".
 struct CleanupB_00d86910 {
     void FUN_00403170();
 };
@@ -26390,6 +27576,7 @@ void FUN_00d86910()
 }
 
 // @f3 0x00d89560
+// Exit code: destroys the setting "fFurnitureMarker33DeltaY".
 namespace Cleanup_00d89560 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4e1c4;
@@ -26681,6 +27868,7 @@ void __cdecl FUN_00d96a00()
 }
 
 // @f3 0x00d8d270
+// Exit code: destroys the setting "iArmorDamageGauntletsChance".
 namespace close_00d8d270 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60170;
@@ -26708,6 +27896,7 @@ void __cdecl FUN_00d96a40()
 }
 
 // @f3 0x00d8f260
+// Exit code: destroys the setting "fPotionT2RetDurMult".
 struct CleanupB_00d8f260 {
     void FUN_00403170();
 };
@@ -26769,11 +27958,13 @@ void __cdecl FUN_00d96ae0()
 }
 
 // @f3 0x00d8fdf0
+// Exit code: destroys the setting "fLockSkillBase".
 struct StaticCleanupA402 { void FUN_00403170(); };
 extern StaticCleanupA402 DAT_00f62258;
 void __cdecl FUN_00d8fdf0() { DAT_00f62258.FUN_00403170(); }
 
 // @f3 0x00d88840
+// Exit code: destroys the setting "sDaySaturday".
 namespace close_00d88840 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4ce8c;
@@ -26784,6 +27975,7 @@ void FUN_00d88840()
 }
 
 // @f3 0x00d8ace0
+// Exit code: destroys the setting "fDispTargetFactionRankBase".
 struct CleanupB_00d8ace0 {
     void FUN_00403170();
 };
@@ -26794,6 +27986,7 @@ void FUN_00d8ace0()
 }
 
 // @f3 0x00d918a0
+// Exit code: destroys the setting "sDisableHelp".
 extern CleanupObject DAT_00f63584;
 namespace f3m_00d918a0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -26801,11 +27994,13 @@ void __cdecl FUN_00d918a0() { DAT_00f63584.FUN_00403170(); }
 }   // namespace f3m_00d918a0
 
 // @f3 0x00d94e90
+// Exit code: destroys the setting "iXPRewardKillNPCEasy".
 struct StaticCleanupA403 { void FUN_00403170(); };
 extern StaticCleanupA403 DAT_00f665dc;
 void __cdecl FUN_00d94e90() { DAT_00f665dc.FUN_00403170(); }
 
 // @f3 0x00d8d8b0
+// Exit code: destroys the setting "fVATSTargetFOVMultFarDist".
 namespace Cleanup_00d8d8b0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f60620;
@@ -26823,6 +28018,7 @@ void FUN_00d975a0()
 }
 
 // @f3 0x00d92600
+// Exit code: destroys the setting "sLipsflushed".
 struct CleanupB_00d92600 {
     void FUN_00403170();
 };
@@ -26833,6 +28029,7 @@ void FUN_00d92600()
 }
 
 // @f3 0x00d95000
+// Exit code: destroys the setting "iXPRewardPickLockVeryHard".
 extern CleanupObject DAT_00f666f0;
 namespace f3m_00d95000 {
 struct CleanupObject { void FUN_00403170(); };
@@ -26840,11 +28037,13 @@ void __cdecl FUN_00d95000() { DAT_00f666f0.FUN_00403170(); }
 }   // namespace f3m_00d95000
 
 // @f3 0x00d93fb0
+// Exit code: destroys the setting "sCriticalStrike".
 struct StaticCleanupA404 { void FUN_00403170(); };
 extern StaticCleanupA404 DAT_00f652d0;
 void __cdecl FUN_00d93fb0() { DAT_00f652d0.FUN_00403170(); }
 
 // @f3 0x00d90830
+// Exit code: destroys the setting "iShockSegmentsPerBolt".
 namespace close_00d90830 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62a14;
@@ -26855,6 +28054,7 @@ void FUN_00d90830()
 }
 
 // @f3 0x00d872f0
+// Exit code: destroys the setting "sKarmicTitleNeutral04".
 struct CleanupB_00d872f0 {
     void FUN_00403170();
 };
@@ -26865,6 +28065,7 @@ void FUN_00d872f0()
 }
 
 // @f3 0x00d8de30
+// Exit code: destroys the setting "fAIUpdateMovementRestrictionsDistance".
 extern CleanupObject DAT_00f60a40;
 namespace f3m_00d8de30 {
 struct CleanupObject { void FUN_00403170(); };
@@ -27107,6 +28308,7 @@ void __cdecl FUN_00d97070()
 }
 
 // @f3 0x00d868d0
+// Exit code: destroys the setting "sMagicTypePoison".
 extern CleanupObject DAT_00f46c70;
 namespace f3m_00d868d0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -27237,6 +28439,7 @@ void __cdecl FUN_00d97140()
 }
 
 // @f3 0x00d92df0
+// Exit code: destroys the setting "sRSMToneOption23".
 namespace Cleanup_00d92df0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64580;
@@ -27244,11 +28447,13 @@ void FUN_00d92df0() { DAT_00f64580.FUN_00403170(); }
 }
 
 // @f3 0x00d8e2e0
+// Exit code: destroys the setting "fDamageToWeaponMeleeMult".
 struct StaticCleanupA411 { void FUN_00403170(); };
 extern StaticCleanupA411 DAT_00f60dc4;
 void __cdecl FUN_00d8e2e0() { DAT_00f60dc4.FUN_00403170(); }
 
 // @f3 0x00d90cd0
+// Exit code: destroys the setting "sCancel".
 struct CleanupB_00d90cd0 {
     void FUN_00403170();
 };
@@ -27259,6 +28464,7 @@ void FUN_00d90cd0()
 }
 
 // @f3 0x00d8b840
+// Exit code: destroys the setting "iDispKaramMax".
 namespace Cleanup_00d8b840 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5ecac;
@@ -27283,6 +28489,7 @@ void FUN_00d847b0()
 }   // namespace f3m_00d847b0
 
 // @f3 0x00d929c0
+// Exit code: destroys the setting "sRSMCharacter".
 struct CleanupB_00d929c0 {
     void FUN_00403170();
 };
@@ -27293,6 +28500,7 @@ void FUN_00d929c0()
 }
 
 // @f3 0x00d8e420
+// Exit code: destroys the setting "fVATSThrownWeaponRangeMult".
 extern CleanupObject DAT_00f60eb4;
 namespace f3m_00d8e420 {
 struct CleanupObject { void FUN_00403170(); };
@@ -27300,6 +28508,7 @@ void __cdecl FUN_00d8e420() { DAT_00f60eb4.FUN_00403170(); }
 }   // namespace f3m_00d8e420
 
 // @f3 0x00d8b9a0
+// Exit code: destroys the setting "fSandboxLunchMax".
 namespace close_00d8b9a0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5edb4;
@@ -27310,11 +28519,13 @@ void FUN_00d8b9a0()
 }
 
 // @f3 0x00d8b070
+// Exit code: destroys the setting "fPickPocketAmountMult".
 struct StaticCleanupA413 { void FUN_00403170(); };
 extern StaticCleanupA413 DAT_00f5e6d0;
 void __cdecl FUN_00d8b070() { DAT_00f5e6d0.FUN_00403170(); }
 
 // @f3 0x00d935c0
+// Exit code: destroys the setting "sObjectLODFade".
 struct CleanupB_00d935c0 {
     void FUN_00403170();
 };
@@ -27397,6 +28608,7 @@ void __cdecl FUN_00d971a0()
 }
 
 // @f3 0x00d8afa0
+// Exit code: destroys the setting "iDistancetoAttackedTarget".
 extern CleanupObject DAT_00f5e634;
 namespace f3m_00d8afa0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -27455,6 +28667,7 @@ void __cdecl FUN_00d971d0()
 }
 
 // @f3 0x00d87580
+// Exit code: destroys the setting "sKarmicTitleEvil15".
 namespace close_00d87580 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4a580;
@@ -27482,6 +28695,7 @@ void __cdecl FUN_00d971f0()
 }
 
 // @f3 0x00d8d0a0
+// Exit code: destroys the setting "fWeaponConditionReloadJam5".
 struct StaticCleanupA414 { void FUN_00403170(); };
 extern StaticCleanupA414 DAT_00f60014;
 void __cdecl FUN_00d8d0a0() { DAT_00f60014.FUN_00403170(); }
@@ -27504,6 +28718,7 @@ void __cdecl FUN_00d97220()
 }
 
 // @f3 0x00d91c10
+// Exit code: destroys the setting "sMapMarkerAdded".
 struct CleanupB_00d91c10 {
     void FUN_00403170();
 };
@@ -27637,6 +28852,7 @@ void __cdecl FUN_00d97340()
 }
 
 // @f3 0x00d8ecc0
+// Exit code: destroys the setting "fTorchLightLevelInterior".
 namespace close_00d8ecc0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f61574;
@@ -27724,6 +28940,7 @@ void __cdecl FUN_00d97380()
 }
 
 // @f3 0x00d93250
+// Exit code: destroys the setting "sGeneralSubtitles".
 namespace Cleanup_00d93250 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f648c8;
@@ -27731,6 +28948,7 @@ void FUN_00d93250() { DAT_00f648c8.FUN_00403170(); }
 }
 
 // @f3 0x00d95010
+// Exit code: destroys the setting "iXPLevelSpeechChallengeVeryEasy".
 extern CleanupObject DAT_00f666fc;
 namespace f3m_00d95010 {
 struct CleanupObject { void FUN_00403170(); };
@@ -27738,6 +28956,7 @@ void __cdecl FUN_00d95010() { DAT_00f666fc.FUN_00403170(); }
 }   // namespace f3m_00d95010
 
 // @f3 0x00d8ff70
+// Exit code: destroys the setting "fDiffMultHPByPCVE".
 namespace Cleanup_00d8ff70 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f62378;
@@ -27745,11 +28964,13 @@ void FUN_00d8ff70() { DAT_00f62378.FUN_00403170(); }
 }
 
 // @f3 0x00d8e9d0
+// Exit code: destroys the setting "fBarterHaggleMax".
 struct StaticCleanupA421 { void FUN_00403170(); };
 extern StaticCleanupA421 DAT_00f61340;
 void __cdecl FUN_00d8e9d0() { DAT_00f61340.FUN_00403170(); }
 
 // @f3 0x00d8c7c0
+// Exit code: destroys the setting "fCombatDialogueAttackMinElapsedTime".
 struct CleanupB_00d8c7c0 {
     void FUN_00403170();
 };
@@ -27824,6 +29045,7 @@ void __cdecl FUN_00d973b0()
 }
 
 // @f3 0x00d8cfa0
+// Exit code: destroys the setting "fWeaponConditionJam9".
 namespace Cleanup_00d8cfa0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f5ff54;
@@ -27831,6 +29053,7 @@ void FUN_00d8cfa0() { DAT_00f5ff54.FUN_00403170(); }
 }
 
 // @f3 0x00d8f330
+// Exit code: destroys the setting "fBuoyancySodaCan".
 struct StaticCleanupA422 { void FUN_00403170(); };
 extern StaticCleanupA422 DAT_00f61a48;
 void __cdecl FUN_00d8f330() { DAT_00f61a48.FUN_00403170(); }
@@ -27926,6 +29149,7 @@ void __cdecl FUN_00d974c0()
 }
 
 // @f3 0x00d90700
+// Exit code: destroys the setting "fMagicDiseaseTransferMult".
 extern CleanupObject DAT_00f62930;
 namespace f3m_00d90700 {
 struct CleanupObject { void FUN_00403170(); };
@@ -27950,6 +29174,7 @@ void __cdecl FUN_00d974d0()
 }
 
 // @f3 0x00d94240
+// Exit code: destroys the setting "sNoFastTravelCombat".
 namespace close_00d94240 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f654bc;
@@ -28046,6 +29271,7 @@ void __cdecl FUN_00d975e0()
 }
 
 // @f3 0x00d91540
+// Exit code: destroys the setting "fMaxRadiationLevel".
 struct StaticCleanupA423 { void FUN_00403170(); };
 extern StaticCleanupA423 DAT_00f632fc;
 void __cdecl FUN_00d91540() { DAT_00f632fc.FUN_00403170(); }
@@ -28159,6 +29385,7 @@ void __cdecl FUN_00d97660()
 }
 
 // @f3 0x00d875e0
+// Exit code: destroys the setting "sKarmicTitleEvil21".
 namespace close_00d875e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4a5c8;
@@ -28169,6 +29396,7 @@ void FUN_00d875e0()
 }
 
 // @f3 0x00d89490
+// Exit code: destroys the setting "fFurnitureMarker29DeltaX".
 namespace Cleanup_00d89490 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4e128;
@@ -28176,6 +29404,7 @@ void FUN_00d89490() { DAT_00f4e128.FUN_00403170(); }
 }
 
 // @f3 0x00d941d0
+// Exit code: destroys the setting "sNoMoreFollowers".
 extern CleanupObject DAT_00f65468;
 namespace f3m_00d941d0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -28199,6 +29428,7 @@ extern StaticCleanupA424 DAT_0107b2ac;
 void __cdecl FUN_00d97810() { DAT_0107b2ac.FUN_006c8220(); }
 
 // @f3 0x00d89210
+// Exit code: destroys the setting "fFurnitureMarker15DeltaZ".
 namespace close_00d89210 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4df48;
@@ -28209,6 +29439,7 @@ void FUN_00d89210()
 }
 
 // @f3 0x00d8b500
+// Exit code: destroys the setting "fFirstPersonZoomMaxMult".
 struct CleanupB_00d8b500 {
     void FUN_00403170();
 };
@@ -28227,6 +29458,7 @@ void __cdecl FUN_00d83cc0() { FUN_00c00d1f(FUN_00d995e0); }
 }   // namespace f3m_00d83cc0
 
 // @f3 0x00d86640
+// Exit code: destroys the setting "sMagicEffectItemFor".
 struct Obj00f46514
 {
     void FUN_00403170();
@@ -28240,6 +29472,7 @@ void FUN_00d86640()
 }
 
 // @f3 0x00d86650
+// Exit code: destroys the setting "sMagicEffectItemOn".
 struct Obj00f46520
 {
     void FUN_00403170();
@@ -28253,6 +29486,7 @@ void FUN_00d86650()
 }
 
 // @f3 0x00d86660
+// Exit code: destroys the setting "sMagicEffectItemIn".
 struct Obj00f4652c
 {
     void FUN_00403170();
@@ -28266,6 +29500,7 @@ void FUN_00d86660()
 }
 
 // @f3 0x00d93d40
+// Exit code: destroys the setting "sQuickLoading".
 extern CleanupObject DAT_00f650fc;
 namespace f3m_00d93d40 {
 struct CleanupObject { void FUN_00403170(); };
@@ -28273,6 +29508,7 @@ void __cdecl FUN_00d93d40() { DAT_00f650fc.FUN_00403170(); }
 }   // namespace f3m_00d93d40
 
 // @f3 0x00d86670
+// Exit code: destroys the setting "sMagicEffectItemSecondsSingular".
 struct Obj00f46538
 {
     void FUN_00403170();
@@ -28286,11 +29522,13 @@ void FUN_00d86670()
 }
 
 // @f3 0x00d8d2c0
+// Exit code: destroys the setting "fBlockMax".
 struct StaticCleanupA431 { void FUN_00403170(); };
 extern StaticCleanupA431 DAT_00f601ac;
 void __cdecl FUN_00d8d2c0() { DAT_00f601ac.FUN_00403170(); }
 
 // @f3 0x00d86690
+// Exit code: destroys the setting "sMagicEffectItemPointsSingular".
 struct Obj00f46550
 {
     void FUN_00403170();
@@ -28304,6 +29542,7 @@ void FUN_00d86690()
 }
 
 // @f3 0x00d8e820
+// Exit code: destroys the setting "fPerkLightArmorExpertSpeedMult".
 struct CleanupB_00d8e820 {
     void FUN_00403170();
 };
@@ -28332,6 +29571,7 @@ void __cdecl FUN_00d97670()
 }
 
 // @f3 0x00d941f0
+// Exit code: destroys the setting "sVampireTalk".
 namespace close_00d941f0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f65480;
@@ -28411,6 +29651,7 @@ void __cdecl FUN_00d976d0()
 }
 
 // @f3 0x00d866b0
+// Exit code: destroys the setting "sMagicEffectItemPointsPlural".
 struct Obj00f46568
 {
     void FUN_00403170();
@@ -28441,6 +29682,7 @@ void __cdecl FUN_00d976e0()
 }
 
 // @f3 0x00d91840
+// Exit code: destroys the setting "iHUDCompassIconBlinkFastestBlinkTime".
 namespace Cleanup_00d91840 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f6353c;
@@ -28482,6 +29724,7 @@ void __cdecl FUN_00d97780()
 }
 
 // @f3 0x00d90d10
+// Exit code: destroys the setting "sFor".
 struct StaticCleanupA432 { void FUN_00403170(); };
 extern StaticCleanupA432 DAT_00f62cd8;
 void __cdecl FUN_00d90d10() { DAT_00f62cd8.FUN_00403170(); }
@@ -28504,6 +29747,7 @@ void __cdecl FUN_00d977e0()
 }
 
 // @f3 0x00d866c0
+// Exit code: destroys the setting "sMagicEffectItemFeet".
 struct Obj00f46574
 {
     void FUN_00403170();
@@ -28535,6 +29779,7 @@ void __cdecl FUN_00d97860()
 }
 
 // @f3 0x00d8d9f0
+// Exit code: destroys the setting "fProjectileKnockMultClutter".
 namespace close_00d8d9f0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60710;
@@ -28563,6 +29808,7 @@ void __cdecl FUN_00d97870()
 }
 
 // @f3 0x00d93af0
+// Exit code: destroys the setting "sNoLockPickIfCrimeAlert".
 struct CleanupB_00d93af0 {
     void FUN_00403170();
 };
@@ -28627,6 +29873,7 @@ void __cdecl FUN_00d978d0()
 }
 
 // @f3 0x00d866e0
+// Exit code: destroys the setting "sMagicEffectItemCreateLock".
 struct Obj00f4658c
 {
     void FUN_00403170();
@@ -28692,6 +29939,7 @@ void __cdecl FUN_00d97920()
 }
 
 // @f3 0x00d866f0
+// Exit code: destroys the setting "sMagicEffectItemUpToLevel".
 struct Obj00f46598
 {
     void FUN_00403170();
@@ -28722,6 +29970,7 @@ void __cdecl FUN_00d97930()
 }
 
 // @f3 0x00d90d00
+// Exit code: destroys the setting "sBack".
 struct StaticCleanupA433 { void FUN_00403170(); };
 extern StaticCleanupA433 DAT_00f62ccc;
 void __cdecl FUN_00d90d00() { DAT_00f62ccc.FUN_00403170(); }
@@ -28763,6 +30012,7 @@ void __cdecl FUN_00d97960()
 }
 
 // @f3 0x00d87570
+// Exit code: destroys the setting "sKarmicTitleEvil14".
 extern CleanupObject DAT_00f4a574;
 namespace f3m_00d87570 {
 struct CleanupObject { void FUN_00403170(); };
@@ -28770,6 +30020,7 @@ void __cdecl FUN_00d87570() { DAT_00f4a574.FUN_00403170(); }
 }   // namespace f3m_00d87570
 
 // @f3 0x00d86930
+// Exit code: destroys the setting "sMagicCastOnce".
 namespace close_00d86930 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f46cb8;
@@ -28780,6 +30031,7 @@ void FUN_00d86930()
 }
 
 // @f3 0x00d86700
+// Exit code: destroys the setting "sMagicEffectItemFortify".
 struct Obj00f465a4
 {
     void FUN_00403170();
@@ -28803,6 +30055,7 @@ void FUN_00d97d40()
 }
 
 // @f3 0x00d86710
+// Exit code: destroys the setting "sMagicEffectItemRestore".
 struct Obj00f465b0
 {
     void FUN_00403170();
@@ -28816,6 +30069,7 @@ void FUN_00d86710()
 }
 
 // @f3 0x00d87120
+// Exit code: destroys the setting "sKarmicTitleGood05".
 namespace Cleanup_00d87120 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4a238;
@@ -28823,11 +30077,13 @@ void FUN_00d87120() { DAT_00f4a238.FUN_00403170(); }
 }
 
 // @f3 0x00d89980
+// Exit code: destroys the setting "iLevItemLevelDifferenceMax".
 struct StaticCleanupA434 { void FUN_00403170(); };
 extern StaticCleanupA434 DAT_00f4e580;
 void __cdecl FUN_00d89980() { DAT_00f4e580.FUN_00403170(); }
 
 // @f3 0x00d86720
+// Exit code: destroys the setting "sMagicEffectItemDrain".
 struct Obj00f465bc
 {
     void FUN_00403170();
@@ -28841,6 +30097,7 @@ void FUN_00d86720()
 }
 
 // @f3 0x00d93790
+// Exit code: destroys the setting "sStatsAlcohol".
 namespace close_00d93790 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64cb8;
@@ -28851,6 +30108,7 @@ void FUN_00d93790()
 }
 
 // @f3 0x00d8da60
+// Exit code: destroys the setting "fArrowOptimalDistance".
 struct CleanupB_00d8da60 {
     void FUN_00403170();
 };
@@ -28861,6 +30119,7 @@ void FUN_00d8da60()
 }
 
 // @f3 0x00d86730
+// Exit code: destroys the setting "sMagicEffectItemDamage".
 struct Obj00f465c8
 {
     void FUN_00403170();
@@ -28874,6 +30133,7 @@ void FUN_00d86730()
 }
 
 // @f3 0x00d8dd60
+// Exit code: destroys the setting "fCombatGiantCreatureReachMult".
 extern CleanupObject DAT_00f609a4;
 namespace f3m_00d8dd60 {
 struct CleanupObject { void FUN_00403170(); };
@@ -28881,6 +30141,7 @@ void __cdecl FUN_00d8dd60() { DAT_00f609a4.FUN_00403170(); }
 }   // namespace f3m_00d8dd60
 
 // @f3 0x00d86750
+// Exit code: destroys the setting "sMagicRangeStrike".
 struct Obj00f465e0
 {
     void FUN_00403170();
@@ -28894,6 +30155,7 @@ void FUN_00d86750()
 }
 
 // @f3 0x00d86760
+// Exit code: destroys the setting "sMagicCostliestEffectRequires".
 struct Obj00f46824
 {
     void FUN_00403170();
@@ -28907,6 +30169,7 @@ void FUN_00d86760()
 }
 
 // @f3 0x00d8e320
+// Exit code: destroys the setting "fArmorRatingConditionBase".
 namespace Cleanup_00d8e320 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f60df4;
@@ -28914,6 +30177,7 @@ void FUN_00d8e320() { DAT_00f60df4.FUN_00403170(); }
 }
 
 // @f3 0x00d86780
+// Exit code: destroys the setting "sMagicSchool".
 struct Obj00f4683c
 {
     void FUN_00403170();
@@ -28927,6 +30191,7 @@ void FUN_00d86780()
 }
 
 // @f3 0x00d8c9a0
+// Exit code: destroys the setting "fCombatMusicPlayerCombatStrengthCap".
 extern CleanupObject DAT_00f5fad4;
 namespace f3m_00d8c9a0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -28934,6 +30199,7 @@ void __cdecl FUN_00d8c9a0() { DAT_00f5fad4.FUN_00403170(); }
 }   // namespace f3m_00d8c9a0
 
 // @f3 0x00d867a0
+// Exit code: destroys the setting "sMagicCastOKText".
 struct Obj00f46aa8
 {
     void FUN_00403170();
@@ -28947,6 +30213,7 @@ void FUN_00d867a0()
 }
 
 // @f3 0x00d867d0
+// Exit code: destroys the setting "sMagicCastSilenced".
 struct Obj00f46acc
 {
     void FUN_00403170();
@@ -28960,6 +30227,7 @@ void FUN_00d867d0()
 }
 
 // @f3 0x00d86800
+// Exit code: destroys the setting "sMagicCastRangedUnderwater".
 struct Obj00f46af0
 {
     void FUN_00403170();
@@ -28973,6 +30241,7 @@ void FUN_00d86800()
 }
 
 // @f3 0x00d8b250
+// Exit code: destroys the setting "iNumberActorsAllowedToFollowPlayer".
 extern CleanupObject DAT_00f5e838;
 namespace f3m_00d8b250 {
 struct CleanupObject { void FUN_00403170(); };
@@ -28980,6 +30249,7 @@ void __cdecl FUN_00d8b250() { DAT_00f5e838.FUN_00403170(); }
 }   // namespace f3m_00d8b250
 
 // @f3 0x00d86810
+// Exit code: destroys the setting "iMagicMaxSummonedCreatureTypes".
 struct Obj00f46afc
 {
     void FUN_00403170();
@@ -28993,6 +30263,7 @@ void FUN_00d86810()
 }
 
 // @f3 0x00d94650
+// Exit code: destroys the setting "fBlinkDelayMax".
 namespace Cleanup_00d94650 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f657d4;
@@ -29000,6 +30271,7 @@ void FUN_00d94650() { DAT_00f657d4.FUN_00403170(); }
 }
 
 // @f3 0x00d86830
+// Exit code: destroys the setting "sMagicSchoolConjuration".
 struct Obj00f46bf8
 {
     void FUN_00403170();
@@ -29013,6 +30285,7 @@ void FUN_00d86830()
 }
 
 // @f3 0x00d86840
+// Exit code: destroys the setting "sMagicSchoolDestruction".
 struct Obj00f46c04
 {
     void FUN_00403170();
@@ -29026,6 +30299,7 @@ void FUN_00d86840()
 }
 
 // @f3 0x00d86890
+// Exit code: destroys the setting "sMagicTypeAbility".
 struct Obj00f46c40
 {
     void FUN_00403170();
@@ -29039,6 +30313,7 @@ void FUN_00d86890()
 }
 
 // @f3 0x00d868a0
+// Exit code: destroys the setting "sMagicTypeDisease".
 struct Obj00f46c4c
 {
     void FUN_00403170();
@@ -29052,11 +30327,13 @@ void FUN_00d868a0()
 }
 
 // @f3 0x00d8c550
+// Exit code: destroys the setting "fCombatFleeWaitTime".
 struct StaticCleanupA441 { void FUN_00403170(); };
 extern StaticCleanupA441 DAT_00f5f798;
 void __cdecl FUN_00d8c550() { DAT_00f5f798.FUN_00403170(); }
 
 // @f3 0x00d8cec0
+// Exit code: destroys the setting "fVATSGrenadeSuccessExplodeTimer".
 namespace close_00d8cec0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5feac;
@@ -29067,6 +30344,7 @@ void FUN_00d8cec0()
 }
 
 // @f3 0x00d868b0
+// Exit code: destroys the setting "sMagicTypeLesserPower".
 struct Obj00f46c58
 {
     void FUN_00403170();
@@ -29089,6 +30367,7 @@ void FUN_00d84c30() { register_d84c30::FUN_00c00d1f(register_d84c30::FUN_00d99ac
 }   // namespace f3m_00d84c30
 
 // @f3 0x00d868e0
+// Exit code: destroys the setting "sMagicTypeEnchantment".
 struct Obj00f46c7c
 {
     void FUN_00403170();
@@ -29108,6 +30387,7 @@ extern StaticCleanupA442 DAT_00f5cac8;
 void __cdecl FUN_00d8a0b0() { DAT_00f5cac8.FUN_00403170(); }
 
 // @f3 0x00d871c0
+// Exit code: destroys the setting "sKarmicTitleGood15".
 namespace close_00d871c0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4a2b0;
@@ -29118,6 +30398,7 @@ void FUN_00d871c0()
 }
 
 // @f3 0x00d868f0
+// Exit code: destroys the setting "sMagicTypePotion".
 struct Obj00f46c88
 {
     void FUN_00403170();
@@ -29131,6 +30412,7 @@ void FUN_00d868f0()
 }
 
 // @f3 0x00d8bc50
+// Exit code: destroys the setting "fAVDActionPointsMult".
 extern CleanupObject DAT_00f5eff8;
 namespace f3m_00d8bc50 {
 struct CleanupObject { void FUN_00403170(); };
@@ -29138,6 +30420,7 @@ void __cdecl FUN_00d8bc50() { DAT_00f5eff8.FUN_00403170(); }
 }   // namespace f3m_00d8bc50
 
 // @f3 0x00d86900
+// Exit code: destroys the setting "sMagicTypeWortcraft".
 struct Obj00f46c94
 {
     void FUN_00403170();
@@ -29151,6 +30434,7 @@ void FUN_00d86900()
 }
 
 // @f3 0x00d942e0
+// Exit code: destroys the setting "sLoadingArea".
 struct CleanupB_00d942e0 {
     void FUN_00403170();
 };
@@ -29167,6 +30451,7 @@ extern StaticCleanupA443 DAT_010f2abc;
 void __cdecl FUN_00d98930() { DAT_010f2abc.FUN_004310a0(); }
 
 // @f3 0x00d92db0
+// Exit code: destroys the setting "sRSMToneOption19".
 namespace Cleanup_00d92db0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64550;
@@ -29174,6 +30459,7 @@ void FUN_00d92db0() { DAT_00f64550.FUN_00403170(); }
 }
 
 // @f3 0x00d86920
+// Exit code: destroys the setting "sMagicTypeAddiction".
 struct Obj00f46cac
 {
     void FUN_00403170();
@@ -29187,6 +30473,7 @@ void FUN_00d86920()
 }
 
 // @f3 0x00d92c90
+// Exit code: destroys the setting "sRSMToneOption01".
 namespace close_00d92c90 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f64478;
@@ -29197,6 +30484,7 @@ void FUN_00d92c90()
 }
 
 // @f3 0x00d93e00
+// Exit code: destroys the setting "sNoDeviceSelected".
 struct CleanupB_00d93e00 {
     void FUN_00403170();
 };
@@ -29207,11 +30495,13 @@ void FUN_00d93e00()
 }
 
 // @f3 0x00d93900
+// Exit code: destroys the setting "sVATSMessageNoAmmo".
 struct StaticCleanupA444 { void FUN_00403170(); };
 extern StaticCleanupA444 DAT_00f64dcc;
 void __cdecl FUN_00d93900() { DAT_00f64dcc.FUN_00403170(); }
 
 // @f3 0x00d922c0
+// Exit code: destroys the setting "sJawNeck".
 namespace close_00d922c0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f63d1c;
@@ -29222,6 +30512,7 @@ void FUN_00d922c0()
 }
 
 // @f3 0x00d91440
+// Exit code: destroys the setting "sTeammateOverencumbered".
 struct CleanupB_00d91440 {
     void FUN_00403170();
 };
@@ -29232,6 +30523,7 @@ void FUN_00d91440()
 }
 
 // @f3 0x00d915a0
+// Exit code: destroys the setting "sHitPointsShort".
 extern CleanupObject DAT_00f63344;
 namespace f3m_00d915a0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -29239,6 +30531,7 @@ void __cdecl FUN_00d915a0() { DAT_00f63344.FUN_00403170(); }
 }   // namespace f3m_00d915a0
 
 // @f3 0x00d900b0
+// Exit code: destroys the setting "fMagicAreaBaseCostMult".
 namespace Cleanup_00d900b0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f62474;
@@ -29316,6 +30609,7 @@ void __cdecl FUN_00d979f0()
 }
 
 // @f3 0x00d86940
+// Exit code: destroys the setting "sMagicCastWhenStrikes".
 struct Obj00f46cc4
 {
     void FUN_00403170();
@@ -29347,6 +30641,7 @@ void __cdecl FUN_00d97a00()
 }
 
 // @f3 0x00d8dce0
+// Exit code: destroys the setting "iPerkAttackDisarmChance".
 extern CleanupObject DAT_00f60944;
 namespace f3m_00d8dce0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -29424,6 +30719,7 @@ void __cdecl FUN_00d97a50()
 }
 
 // @f3 0x00d86950
+// Exit code: destroys the setting "sMagicCastWhenUsed".
 struct Obj00f46cd0
 {
     void FUN_00403170();
@@ -29522,6 +30818,7 @@ void __cdecl FUN_00d97ab0()
 }
 
 // @f3 0x00d86990
+// Exit code: destroys the setting "sMagicRangeTarget".
 struct Obj00f46d00
 {
     void FUN_00403170();
@@ -29620,6 +30917,7 @@ void __cdecl FUN_00d97b30()
 }
 
 // @f3 0x00d869a0
+// Exit code: destroys the setting "sMagicProjectileTypeBall".
 struct Obj00f46d0c
 {
     void FUN_00403170();
@@ -29701,6 +30999,7 @@ void __cdecl FUN_00d97bb0()
 }
 
 // @f3 0x00d869b0
+// Exit code: destroys the setting "sMagicProjectileTypeBolt".
 struct Obj00f46d18
 {
     void FUN_00403170();
@@ -29765,6 +31064,7 @@ void __cdecl FUN_00d97be0()
 }
 
 // @f3 0x00d869c0
+// Exit code: destroys the setting "sMagicProjectileTypeSpray".
 struct Obj00f46d24
 {
     void FUN_00403170();
@@ -29778,6 +31078,7 @@ void FUN_00d869c0()
 }
 
 // @f3 0x00d94210
+// Exit code: destroys the setting "sPickpocket".
 struct StaticCleanupA451 { void FUN_00403170(); };
 extern StaticCleanupA451 DAT_00f65498;
 void __cdecl FUN_00d94210() { DAT_00f65498.FUN_00403170(); }
@@ -29878,6 +31179,7 @@ void __cdecl FUN_00d97c60()
 }
 
 // @f3 0x00d869e0
+// Exit code: destroys the setting "fMagicBallOptimalDistance".
 struct Obj00f46d3c
 {
     void FUN_00403170();
@@ -29925,6 +31227,7 @@ void __cdecl FUN_00d97c80()
 }
 
 // @f3 0x00d86b80
+// Exit code: destroys the setting "iLockLevelMaxAverage".
 namespace close_00d86b80 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f47d2c;
@@ -29969,6 +31272,7 @@ void __cdecl FUN_00d97ca0()
 }
 
 // @f3 0x00d86a10
+// Exit code: destroys the setting "fMagicBoltMaximumDistance".
 struct Obj00f46d60
 {
     void FUN_00403170();
@@ -30053,6 +31357,7 @@ void __cdecl FUN_00d97d20()
 }
 
 // @f3 0x00d86a20
+// Exit code: destroys the setting "fMagicSprayOptimalDistance".
 struct Obj00f46d6c
 {
     void FUN_00403170();
@@ -30066,6 +31371,7 @@ void FUN_00d86a20()
 }
 
 // @f3 0x00d92d20
+// Exit code: destroys the setting "sRSMToneOption10".
 namespace Cleanup_00d92d20 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f644e4;
@@ -30091,6 +31397,7 @@ void __cdecl FUN_00d97d80()
 }
 
 // @f3 0x00d8d100
+// Exit code: destroys the setting "fWeaponConditionCriticalChanceMult".
 extern CleanupObject DAT_00f6005c;
 namespace f3m_00d8d100 {
 struct CleanupObject { void FUN_00403170(); };
@@ -30115,6 +31422,7 @@ void __cdecl FUN_00d97da0()
 }
 
 // @f3 0x00d8ee90
+// Exit code: destroys the setting "fPersBoastResp".
 struct StaticCleanupA452 { void FUN_00403170(); };
 extern StaticCleanupA452 DAT_00f616d0;
 void __cdecl FUN_00d8ee90() { DAT_00f616d0.FUN_00403170(); }
@@ -30154,6 +31462,7 @@ void __cdecl FUN_00d97dd0()
 }
 
 // @f3 0x00d92490
+// Exit code: destroys the setting "sSkintintpurple".
 struct CleanupB_00d92490 {
     void FUN_00403170();
 };
@@ -30164,6 +31473,7 @@ void FUN_00d92490()
 }
 
 // @f3 0x00d86a30
+// Exit code: destroys the setting "fMagicSprayMaximumDistance".
 struct Obj00f46d78
 {
     void FUN_00403170();
@@ -30177,6 +31487,7 @@ void FUN_00d86a30()
 }
 
 // @f3 0x00d8b410
+// Exit code: destroys the setting "fVanityModeWheelOutMult".
 namespace close_00d8b410 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e988;
@@ -30306,6 +31617,7 @@ void __cdecl FUN_00d97e70()
 }
 
 // @f3 0x00d86a50
+// Exit code: destroys the setting "fMagicFogMaximumDistance".
 struct Obj00f46d90
 {
     void FUN_00403170();
@@ -30370,11 +31682,13 @@ void __cdecl FUN_00d97eb0()
 }
 
 // @f3 0x00d92810
+// Exit code: destroys the setting "iHairColor09".
 struct StaticCleanupA453 { void FUN_00403170(); };
 extern StaticCleanupA453 DAT_00f64118;
 void __cdecl FUN_00d92810() { DAT_00f64118.FUN_00403170(); }
 
 // @f3 0x00d924d0
+// Exit code: destroys the setting "sBeardcheeks".
 extern CleanupObject DAT_00f63ea8;
 namespace f3m_00d924d0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -30400,6 +31714,7 @@ void __cdecl FUN_00d97f60()
 }
 
 // @f3 0x00d86a60
+// Exit code: destroys the setting "iWortcraftMaxEffectsNovice".
 struct Obj00f46d9c
 {
     void FUN_00403170();
@@ -30431,6 +31746,7 @@ void __cdecl FUN_00d97f70()
 }
 
 // @f3 0x00d87340
+// Exit code: destroys the setting "sKarmicTitleNeutral09".
 namespace close_00d87340 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4a3d0;
@@ -30458,6 +31774,7 @@ void __cdecl FUN_00d97f80()
 }
 
 // @f3 0x00d8f8a0
+// Exit code: destroys the setting "iClassCharactergenClass".
 struct CleanupB_00d8f8a0 {
     void FUN_00403170();
 };
@@ -30540,6 +31857,7 @@ void __cdecl FUN_00d97fe0()
 }
 
 // @f3 0x00d86a70
+// Exit code: destroys the setting "iWortcraftMaxEffectsApprentice".
 struct Obj00f46da8
 {
     void FUN_00403170();
@@ -30553,11 +31871,13 @@ void FUN_00d86a70()
 }
 
 // @f3 0x00d90a00
+// Exit code: destroys the setting "fMagicCostScale".
 struct StaticCleanupA454 { void FUN_00403170(); };
 extern StaticCleanupA454 DAT_00f62b70;
 void __cdecl FUN_00d90a00() { DAT_00f62b70.FUN_00403170(); }
 
 // @f3 0x00d8d530
+// Exit code: destroys the setting "fFleeDistanceExterior".
 namespace close_00d8d530 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f60380;
@@ -30568,6 +31888,7 @@ void FUN_00d8d530()
 }
 
 // @f3 0x00d86a80
+// Exit code: destroys the setting "iWortcraftMaxEffectsJourneyman".
 struct Obj00f46db4
 {
     void FUN_00403170();
@@ -30581,6 +31902,7 @@ void FUN_00d86a80()
 }
 
 // @f3 0x00d916f0
+// Exit code: destroys the setting "fQuestCinematicCharacterFadeIn".
 extern CleanupObject DAT_00f63440;
 namespace f3m_00d916f0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -30588,6 +31910,7 @@ void __cdecl FUN_00d916f0() { DAT_00f63440.FUN_00403170(); }
 }   // namespace f3m_00d916f0
 
 // @f3 0x00d92130
+// Exit code: destroys the setting "sFacethin".
 struct CleanupB_00d92130 {
     void FUN_00403170();
 };
@@ -30598,6 +31921,7 @@ void FUN_00d92130()
 }
 
 // @f3 0x00d86a90
+// Exit code: destroys the setting "iWortcraftMaxEffectsExpert".
 struct Obj00f46dc0
 {
     void FUN_00403170();
@@ -30611,6 +31935,7 @@ void FUN_00d86a90()
 }
 
 // @f3 0x00d86ab0
+// Exit code: destroys the setting "fChameleonMaxRefraction".
 struct Obj00f46dd8
 {
     void FUN_00403170();
@@ -30624,6 +31949,7 @@ void FUN_00d86ab0()
 }
 
 // @f3 0x00d8b880
+// Exit code: destroys the setting "fWarningTimer".
 extern CleanupObject DAT_00f5ecdc;
 namespace f3m_00d8b880 {
 struct CleanupObject { void FUN_00403170(); };
@@ -30631,11 +31957,13 @@ void __cdecl FUN_00d8b880() { DAT_00f5ecdc.FUN_00403170(); }
 }   // namespace f3m_00d8b880
 
 // @f3 0x00d91e70
+// Exit code: destroys the setting "sConfirmChoice2".
 struct StaticCleanupA461 { void FUN_00403170(); };
 extern StaticCleanupA461 DAT_00f639e0;
 void __cdecl FUN_00d91e70() { DAT_00f639e0.FUN_00403170(); }
 
 // @f3 0x00d87210
+// Exit code: destroys the setting "sKarmicTitleGood20".
 namespace Cleanup_00d87210 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4a2ec;
@@ -30643,6 +31971,7 @@ void FUN_00d87210() { DAT_00f4a2ec.FUN_00403170(); }
 }
 
 // @f3 0x00d86ad0
+// Exit code: destroys the setting "fMagicDefaultCEEnchantFactor".
 struct Obj00f46df0
 {
     void FUN_00403170();
@@ -30656,6 +31985,7 @@ void FUN_00d86ad0()
 }
 
 // @f3 0x00d86af0
+// Exit code: destroys the setting "fLeveledLockMult".
 struct Obj00f47cc0
 {
     void FUN_00403170();
@@ -30669,11 +31999,13 @@ void FUN_00d86af0()
 }
 
 // @f3 0x00d932f0
+// Exit code: destroys the setting "sLoadingLOD".
 struct StaticCleanupA462 { void FUN_00403170(); };
 extern StaticCleanupA462 DAT_00f64940;
 void __cdecl FUN_00d932f0() { DAT_00f64940.FUN_00403170(); }
 
 // @f3 0x00d86b00
+// Exit code: destroys the setting "sLockLevelNameVeryEasy".
 struct Obj00f47ccc
 {
     void FUN_00403170();
@@ -30687,6 +32019,7 @@ void FUN_00d86b00()
 }
 
 // @f3 0x00d86b30
+// Exit code: destroys the setting "sLockLevelNameHard".
 struct Obj00f47cf0
 {
     void FUN_00403170();
@@ -30700,11 +32033,13 @@ void FUN_00d86b30()
 }
 
 // @f3 0x00d8ef00
+// Exit code: destroys the setting "iPersuasionPower3".
 struct StaticCleanupA463 { void FUN_00403170(); };
 extern StaticCleanupA463 DAT_00f61724;
 void __cdecl FUN_00d8ef00() { DAT_00f61724.FUN_00403170(); }
 
 // @f3 0x00d93700
+// Exit code: destroys the setting "sStatsAddicted".
 namespace Cleanup_00d93700 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f64c4c;
@@ -30712,6 +32047,7 @@ void FUN_00d93700() { DAT_00f64c4c.FUN_00403170(); }
 }
 
 // @f3 0x00d86b60
+// Exit code: destroys the setting "iLockLevelMaxVeryEasy".
 struct Obj00f47d14
 {
     void FUN_00403170();
@@ -30725,6 +32061,7 @@ void FUN_00d86b60()
 }
 
 // @f3 0x00d91ef0
+// Exit code: destroys the setting "sMain".
 namespace close_00d91ef0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f63a40;
@@ -30744,6 +32081,7 @@ void FUN_00d85040() { register_d85040::FUN_00c00d1f(register_d85040::FUN_00d99d8
 }   // namespace f3m_00d85040
 
 // @f3 0x00d86b90
+// Exit code: destroys the setting "iLockLevelMaxHard".
 struct Obj00f47d38
 {
     void FUN_00403170();
@@ -30757,11 +32095,13 @@ void FUN_00d86b90()
 }
 
 // @f3 0x00d8e710
+// Exit code: destroys the setting "fJumpFallHeightMin".
 struct StaticCleanupA464 { void FUN_00403170(); };
 extern StaticCleanupA464 DAT_00f61130;
 void __cdecl FUN_00d8e710() { DAT_00f61130.FUN_00403170(); }
 
 // @f3 0x00d8ad60
+// Exit code: destroys the setting "fFightAggrMult".
 namespace close_00d8ad60 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5e484;
@@ -30772,6 +32112,7 @@ void FUN_00d8ad60()
 }
 
 // @f3 0x00d86ba0
+// Exit code: destroys the setting "iLockLevelMaxVeryHard".
 struct Obj00f47d44
 {
     void FUN_00403170();
@@ -30785,6 +32126,7 @@ void FUN_00d86ba0()
 }
 
 // @f3 0x00d8cb60
+// Exit code: destroys the setting "fDamagePowerAttackBonus".
 extern CleanupObject DAT_00f5fc24;
 namespace f3m_00d8cb60 {
 struct CleanupObject { void FUN_00403170(); };
@@ -30792,6 +32134,7 @@ void __cdecl FUN_00d8cb60() { DAT_00f5fc24.FUN_00403170(); }
 }   // namespace f3m_00d8cb60
 
 // @f3 0x00d86bc0
+// Exit code: destroys the setting "fLeveledActorMultEasy".
 struct Obj00f47d5c
 {
     void FUN_00403170();
@@ -30805,6 +32148,7 @@ void FUN_00d86bc0()
 }
 
 // @f3 0x00d92e70
+// Exit code: destroys the setting "sRepairSkill".
 struct CleanupB_00d92e70 {
     void FUN_00403170();
 };
@@ -30815,6 +32159,7 @@ void FUN_00d92e70()
 }
 
 // @f3 0x00d86bd0
+// Exit code: destroys the setting "fLeveledActorMultMedium".
 struct Obj00f47d68
 {
     void FUN_00403170();
@@ -30828,6 +32173,7 @@ void FUN_00d86bd0()
 }
 
 // @f3 0x00d942b0
+// Exit code: destroys the setting "sNoFastTravelAlarm".
 namespace Cleanup_00d942b0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f65510;
@@ -30835,6 +32181,7 @@ void FUN_00d942b0() { DAT_00f65510.FUN_00403170(); }
 }
 
 // @f3 0x00d893e0
+// Exit code: destroys the setting "fFurnitureMarker25DeltaY".
 namespace close_00d893e0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f4e0a4;
@@ -30845,6 +32192,7 @@ void FUN_00d893e0()
 }
 
 // @f3 0x00d86bf0
+// Exit code: destroys the setting "fLeveledActorMultBoss".
 struct Obj00f47d80
 {
     void FUN_00403170();
@@ -30858,6 +32206,7 @@ void FUN_00d86bf0()
 }
 
 // @f3 0x00d8e0e0
+// Exit code: destroys the setting "fBloodSplatterFlareOffsetScale".
 extern CleanupObject DAT_00f60c44;
 namespace f3m_00d8e0e0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -30865,6 +32214,7 @@ void __cdecl FUN_00d8e0e0() { DAT_00f60c44.FUN_00403170(); }
 }   // namespace f3m_00d8e0e0
 
 // @f3 0x00d86ee0
+// Exit code: destroys the setting "fDebrisMaxVelocity".
 struct Obj00f49348
 {
     void FUN_00403170();
@@ -30878,6 +32228,7 @@ void FUN_00d86ee0()
 }
 
 // @f3 0x00d8ee40
+// Exit code: destroys the setting "fPersBullyWillp".
 struct CleanupB_00d8ee40 {
     void FUN_00403170();
 };
@@ -30888,6 +32239,7 @@ void FUN_00d8ee40()
 }
 
 // @f3 0x00d86ef0
+// Exit code: destroys the setting "fFadeToBlackFadeSeconds".
 struct Obj00f49354
 {
     void FUN_00403170();
@@ -30901,6 +32253,7 @@ void FUN_00d86ef0()
 }
 
 // @f3 0x00d907f0
+// Exit code: destroys the setting "fShockCoreColorB".
 namespace close_00d907f0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f629e4;
@@ -30911,6 +32264,7 @@ void FUN_00d907f0()
 }
 
 // @f3 0x00d927e0
+// Exit code: destroys the setting "iHairColor06".
 extern CleanupObject DAT_00f640f4;
 namespace f3m_00d927e0 {
 struct CleanupObject { void FUN_00403170(); };
@@ -30918,6 +32272,7 @@ void __cdecl FUN_00d927e0() { DAT_00f640f4.FUN_00403170(); }
 }   // namespace f3m_00d927e0
 
 // @f3 0x00d87050
+// Exit code: destroys the setting "fDefaultKarma".
 struct Obj00f4a19c
 {
     void FUN_00403170();
@@ -30931,6 +32286,7 @@ void FUN_00d87050()
 }
 
 // @f3 0x00d89d80
+// Exit code: destroys the setting "iHoursToRespawnCell".
 namespace Cleanup_00d89d80 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f4fab0;
@@ -30938,6 +32294,7 @@ void FUN_00d89d80() { DAT_00f4fab0.FUN_00403170(); }
 }
 
 // @f3 0x00d8d990
+// Exit code: destroys the setting "fProjectileMaxDistance".
 struct CleanupB_00d8d990 {
     void FUN_00403170();
 };
@@ -30948,6 +32305,7 @@ void FUN_00d8d990()
 }
 
 // @f3 0x00d87060
+// Exit code: destroys the setting "fKarmaDeathPenalty".
 struct Obj00f4a1a8
 {
     void FUN_00403170();
@@ -30961,6 +32319,7 @@ void FUN_00d87060()
 }
 
 // @f3 0x00d87070
+// Exit code: destroys the setting "iBaseDisposition".
 struct Obj00f4a1b4
 {
     void FUN_00403170();
@@ -30974,6 +32333,7 @@ void FUN_00d87070()
 }
 
 // @f3 0x00d8f090
+// Exit code: destroys the setting "fPersuasionAccuracyMinSelect".
 extern CleanupObject DAT_00f61850;
 namespace f3m_00d8f090 {
 struct CleanupObject { void FUN_00403170(); };
@@ -30981,6 +32341,7 @@ void __cdecl FUN_00d8f090() { DAT_00f61850.FUN_00403170(); }
 }   // namespace f3m_00d8f090
 
 // @f3 0x00d87080
+// Exit code: destroys the setting "fAlignEvilMaxKarma".
 struct Obj00f4a1c0
 {
     void FUN_00403170();
@@ -30994,6 +32355,7 @@ void FUN_00d87080()
 }
 
 // @f3 0x00d870b0
+// Exit code: destroys the setting "fAlignVeryGoodMinKarma".
 struct Obj00f4a1e4
 {
     void FUN_00403170();
@@ -31025,6 +32387,7 @@ void __cdecl FUN_00d97ff0()
 }
 
 // @f3 0x00d870c0
+// Exit code: destroys the setting "fAlignMinKarma".
 struct Obj00f4a1f0
 {
     void FUN_00403170();
@@ -31107,6 +32470,7 @@ void __cdecl FUN_00d98080()
 }
 
 // @f3 0x00d870d0
+// Exit code: destroys the setting "fAlignMaxKarma".
 struct Obj00f4a1fc
 {
     void FUN_00403170();
@@ -31188,6 +32552,7 @@ void __cdecl FUN_00d980e0()
 }
 
 // @f3 0x00d870e0
+// Exit code: destroys the setting "sKarmicTitleGood01".
 struct Obj00f4a208
 {
     void FUN_00403170();
@@ -31252,6 +32617,7 @@ void __cdecl FUN_00d98120()
 }
 
 // @f3 0x00d907a0
+// Exit code: destroys the setting "fShockBoltGrowWidth".
 struct StaticCleanupA471 { void FUN_00403170(); };
 extern StaticCleanupA471 DAT_00f629a8;
 void __cdecl FUN_00d907a0() { DAT_00f629a8.FUN_00403170(); }
@@ -31274,6 +32640,7 @@ void __cdecl FUN_00d98140()
 }
 
 // @f3 0x00d870f0
+// Exit code: destroys the setting "sKarmicTitleGood02".
 struct Obj00f4a214
 {
     void FUN_00403170();
@@ -31304,6 +32671,7 @@ void __cdecl FUN_00d98150()
 }
 
 // @f3 0x00d8ccc0
+// Exit code: destroys the setting "fVATSDOFStrengthCap".
 namespace close_00d8ccc0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f5fd2c;
@@ -31331,6 +32699,7 @@ void __cdecl FUN_00d98160()
 }
 
 // @f3 0x00d925e0
+// Exit code: destroys the setting "sEyebrowsouter".
 struct CleanupB_00d925e0 {
     void FUN_00403170();
 };
@@ -31409,6 +32778,7 @@ void __cdecl FUN_00d981c0()
 }
 
 // @f3 0x00d87100
+// Exit code: destroys the setting "sKarmicTitleGood03".
 struct Obj00f4a220
 {
     void FUN_00403170();
@@ -31463,6 +32833,7 @@ void __cdecl FUN_00d981f0()
 }
 
 // @f3 0x00d8f9a0
+// Exit code: destroys the setting "iRemoveExcessDeadComplexCount".
 struct StaticCleanupA472 { void FUN_00403170(); };
 extern StaticCleanupA472 DAT_00f61f1c;
 void __cdecl FUN_00d8f9a0() { DAT_00f61f1c.FUN_00403170(); }
@@ -31502,6 +32873,7 @@ void __cdecl FUN_00d98230()
 }
 
 // @f3 0x00d87160
+// Exit code: destroys the setting "sKarmicTitleGood09".
 struct Obj00f4a268
 {
     void FUN_00403170();
@@ -31549,6 +32921,7 @@ void __cdecl FUN_00d986f0()
 }
 
 // @f3 0x00d8b130
+// Exit code: destroys the setting "fPickSpring4".
 struct CleanupB_00d8b130 {
     void FUN_00403170();
 };
@@ -31559,6 +32932,7 @@ void FUN_00d8b130()
 }
 
 // @f3 0x00d90980
+// Exit code: destroys the setting "fAbsorbCoreColorR".
 namespace close_00d90980 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62b10;
@@ -31603,6 +32977,7 @@ void __cdecl FUN_00d988e0()
 }
 
 // @f3 0x00d951a0
+// Exit code: destroys the setting "iSkillMasterMin".
 namespace Cleanup_00d951a0 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f66c1c;
@@ -31646,6 +33021,7 @@ void __cdecl FUN_00d98920()
 }
 
 // @f3 0x00d87170
+// Exit code: destroys the setting "sKarmicTitleGood10".
 struct Obj00f4a274
 {
     void FUN_00403170();
@@ -31693,6 +33069,7 @@ void __cdecl FUN_00d98990()
 }
 
 // @f3 0x00d8df20
+// Exit code: destroys the setting "fPhysicsDamage2Mass".
 extern CleanupObject DAT_00f60af4;
 namespace f3m_00d8df20 {
 struct CleanupObject { void FUN_00403170(); };
@@ -31718,6 +33095,7 @@ void __cdecl FUN_00d989d0()
 }
 
 // @f3 0x00d92e40
+// Exit code: destroys the setting "sSelectItemToRepair".
 struct StaticCleanupA473 { void FUN_00403170(); };
 extern StaticCleanupA473 DAT_00f645bc;
 void __cdecl FUN_00d92e40() { DAT_00f645bc.FUN_00403170(); }
@@ -31740,6 +33118,7 @@ void __cdecl FUN_00d98a00()
 }
 
 // @f3 0x00d92e60
+// Exit code: destroys the setting "sRepairServicesTitle".
 namespace f3_00d92e60 {
 struct Obj {
     void FUN_00403170();
@@ -31769,6 +33148,7 @@ void __cdecl FUN_00d98a70()
 }
 
 // @f3 0x00d87180
+// Exit code: destroys the setting "sKarmicTitleGood11".
 struct Obj00f4a280
 {
     void FUN_00403170();
@@ -31850,6 +33230,7 @@ void __cdecl FUN_00d98ad0()
 }
 
 // @f3 0x00d8fbe0
+// Exit code: destroys the setting "fSwimRadiationDamageMult".
 namespace close_00d8fbe0 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f620cc;
@@ -31860,6 +33241,7 @@ void FUN_00d8fbe0()
 }
 
 // @f3 0x00d871a0
+// Exit code: destroys the setting "sKarmicTitleGood13".
 struct Obj00f4a298
 {
     void FUN_00403170();
@@ -31943,11 +33325,13 @@ void __cdecl FUN_00d98b40()
 }
 
 // @f3 0x00d8e840
+// Exit code: destroys the setting "fPerkHeavyArmorNoviceDamageMult".
 struct StaticCleanupA474 { void FUN_00403170(); };
 extern StaticCleanupA474 DAT_00f61214;
 void __cdecl FUN_00d8e840() { DAT_00f61214.FUN_00403170(); }
 
 // @f3 0x00d871d0
+// Exit code: destroys the setting "sKarmicTitleGood16".
 struct Obj00f4a2bc
 {
     void FUN_00403170();
@@ -32005,6 +33389,7 @@ void __cdecl FUN_00d98b70()
 }
 
 // @f3 0x00d8f8c0
+// Exit code: destroys the setting "fEssentialHealthPercentReGain".
 namespace f3_00d8f8c0 {
 struct Obj {
     void FUN_00403170();
@@ -32051,6 +33436,7 @@ void __cdecl FUN_00d98bb0()
 }
 
 // @f3 0x00d871e0
+// Exit code: destroys the setting "sKarmicTitleGood17".
 struct Obj00f4a2c8
 {
     void FUN_00403170();
@@ -32100,6 +33486,7 @@ void __cdecl FUN_00d98c00()
 }
 
 // @f3 0x00d90770
+// Exit code: destroys the setting "fShockBoltsRadius".
 namespace close_00d90770 {
 struct Object { void FUN_00403170(); };
 extern Object DAT_00f62984;
@@ -32110,6 +33497,7 @@ void FUN_00d90770()
 }
 
 // @f3 0x00d8e550
+// Exit code: destroys the setting "fVATSRangeSpreadUncertainty".
 namespace Cleanup_00d8e550 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f60f98;
@@ -32135,6 +33523,7 @@ void __cdecl FUN_00d98c30()
 }
 
 // @f3 0x00d8af00
+// Exit code: destroys the setting "fAISocialchanceForConversationInterior".
 namespace f3_00d8af00 {
 struct Obj {
     void FUN_00403170();
@@ -32201,6 +33590,7 @@ void __cdecl FUN_00d98c90()
 }
 
 // @f3 0x00d92970
+// Exit code: destroys the setting "sRSMGeneral".
 struct CleanupB_00d92970 {
     void FUN_00403170();
 };
@@ -32211,6 +33601,7 @@ void FUN_00d92970()
 }
 
 // @f3 0x00d871f0
+// Exit code: destroys the setting "sKarmicTitleGood18".
 struct Obj00f4a2d4
 {
     void FUN_00403170();
@@ -32276,6 +33667,7 @@ void __cdecl FUN_00d98d60()
 }
 
 // @f3 0x00d94ca0
+// Exit code: destroys the setting "sActionPointsCrouch".
 namespace f3_00d94ca0 {
 struct Obj {
     void FUN_00403170();
@@ -32288,6 +33680,7 @@ void __cdecl FUN_00d94ca0() {
 }
 
 // @f3 0x00d87200
+// Exit code: destroys the setting "sKarmicTitleGood19".
 struct Obj00f4a2e0
 {
     void FUN_00403170();
@@ -32388,6 +33781,7 @@ void __cdecl FUN_00d990f0()
 }
 
 // @f3 0x00d87220
+// Exit code: destroys the setting "sKarmicTitleGood21".
 struct Obj00f4a2f8
 {
     void FUN_00403170();
@@ -32401,6 +33795,7 @@ void FUN_00d87220()
 }
 
 // @f3 0x00d90600
+// Exit code: destroys the setting "fMagicTelekinesisComplexSpringDamping".
 namespace f3_00d90600 {
 struct Obj {
     void FUN_00403170();
@@ -32413,6 +33808,7 @@ void __cdecl FUN_00d90600() {
 }
 
 // @f3 0x00d94ea0
+// Exit code: destroys the setting "iXPRewardKillNPCAverage".
 struct Obj_00d94ea0 { void __thiscall FUN_00403170(); };
 extern Obj_00d94ea0 DAT_00f665e8;
 void __cdecl FUN_00d94ea0() {
@@ -32420,6 +33816,7 @@ void __cdecl FUN_00d94ea0() {
 }
 
 // @f3 0x00d87230
+// Exit code: destroys the setting "sKarmicTitleGood22".
 struct Obj00f4a304
 {
     void FUN_00403170();
@@ -32433,6 +33830,7 @@ void FUN_00d87230()
 }
 
 // @f3 0x00d87240
+// Exit code: destroys the setting "sKarmicTitleGood23".
 struct Obj00f4a310
 {
     void FUN_00403170();
@@ -32446,6 +33844,7 @@ void FUN_00d87240()
 }
 
 // @f3 0x00d89030
+// Exit code: destroys the setting "fFurnitureMarker05DeltaZ".
 namespace f3_00d89030 {
 struct Obj {
     void FUN_00403170();
@@ -32458,6 +33857,7 @@ void __cdecl FUN_00d89030() {
 }
 
 // @f3 0x00d87250
+// Exit code: destroys the setting "sKarmicTitleGood24".
 struct Obj00f4a31c
 {
     void FUN_00403170();
@@ -32471,6 +33871,7 @@ void FUN_00d87250()
 }
 
 // @f3 0x00d87260
+// Exit code: destroys the setting "sKarmicTitleGood25".
 struct Obj00f4a328
 {
     void FUN_00403170();
@@ -32484,6 +33885,7 @@ void FUN_00d87260()
 }
 
 // @f3 0x00d91980
+// Exit code: destroys the setting "sInventoryQuantity".
 namespace f3_00d91980 {
 struct Obj {
     void FUN_00403170();
@@ -32496,6 +33898,7 @@ void __cdecl FUN_00d91980() {
 }
 
 // @f3 0x00d87280
+// Exit code: destroys the setting "sKarmicTitleGood27".
 struct Obj00f4a340
 {
     void FUN_00403170();
@@ -32509,6 +33912,7 @@ void FUN_00d87280()
 }
 
 // @f3 0x00d93260
+// Exit code: destroys the setting "sResolution".
 namespace f3_00d93260 {
 struct Obj {
     void FUN_00403170();
@@ -32521,6 +33925,7 @@ void __cdecl FUN_00d93260() {
 }
 
 // @f3 0x00d87290
+// Exit code: destroys the setting "sKarmicTitleGood28".
 struct Obj00f4a34c
 {
     void FUN_00403170();
@@ -32534,6 +33939,7 @@ void FUN_00d87290()
 }
 
 // @f3 0x00d8c620
+// Exit code: destroys the setting "fCombatFleeInitialDoorRestrictChance".
 namespace f3_00d8c620 {
 struct Obj {
     void FUN_00403170();
@@ -32546,6 +33952,7 @@ void __cdecl FUN_00d8c620() {
 }
 
 // @f3 0x00d872a0
+// Exit code: destroys the setting "sKarmicTitleGood29".
 struct Obj00f4a358
 {
     void FUN_00403170();
@@ -32559,6 +33966,7 @@ void FUN_00d872a0()
 }
 
 // @f3 0x00d872d0
+// Exit code: destroys the setting "sKarmicTitleNeutral02".
 struct Obj00f4a37c
 {
     void FUN_00403170();
@@ -32572,6 +33980,7 @@ void FUN_00d872d0()
 }
 
 // @f3 0x00d87310
+// Exit code: destroys the setting "sKarmicTitleNeutral06".
 struct Obj00f4a3ac
 {
     void FUN_00403170();
@@ -32585,6 +33994,7 @@ void FUN_00d87310()
 }
 
 // @f3 0x00d8be70
+// Exit code: destroys the setting "fAVDUnarmedDamageMult".
 namespace f3_00d8be70 {
 struct Obj {
     void FUN_00403170();
@@ -32597,6 +34007,7 @@ void __cdecl FUN_00d8be70() {
 }
 
 // @f3 0x00d87320
+// Exit code: destroys the setting "sKarmicTitleNeutral07".
 struct Obj00f4a3b8
 {
     void FUN_00403170();
@@ -32610,6 +34021,7 @@ void FUN_00d87320()
 }
 
 // @f3 0x00d91f80
+// Exit code: destroys the setting "sStyle".
 namespace f3_00d91f80 {
 struct Obj {
     void FUN_00403170();
@@ -32622,6 +34034,7 @@ void __cdecl FUN_00d91f80() {
 }
 
 // @f3 0x00d87350
+// Exit code: destroys the setting "sKarmicTitleNeutral10".
 struct Obj00f4a3dc
 {
     void FUN_00403170();
@@ -32635,6 +34048,7 @@ void FUN_00d87350()
 }
 
 // @f3 0x00d8f7f0
+// Exit code: destroys the setting "iClassCrusader".
 namespace f3_00d8f7f0 {
 struct Obj {
     void FUN_00403170();
@@ -32647,6 +34061,7 @@ void __cdecl FUN_00d8f7f0() {
 }
 
 // @f3 0x00d87360
+// Exit code: destroys the setting "sKarmicTitleNeutral11".
 struct Obj00f4a3e8
 {
     void FUN_00403170();
@@ -32660,6 +34075,7 @@ void FUN_00d87360()
 }
 
 // @f3 0x00d92cb0
+// Exit code: destroys the setting "sRSMToneOption03".
 namespace f3_00d92cb0 {
 struct Obj {
     void FUN_00403170();
@@ -32672,6 +34088,7 @@ void __cdecl FUN_00d92cb0() {
 }
 
 // @f3 0x00d87370
+// Exit code: destroys the setting "sKarmicTitleNeutral12".
 struct Obj00f4a3f4
 {
     void FUN_00403170();
@@ -32685,6 +34102,7 @@ void FUN_00d87370()
 }
 
 // @f3 0x00d87380
+// Exit code: destroys the setting "sKarmicTitleNeutral13".
 struct Obj00f4a400
 {
     void FUN_00403170();
@@ -32698,6 +34116,7 @@ void FUN_00d87380()
 }
 
 // @f3 0x00d8b800
+// Exit code: destroys the setting "fAIUseWeaponDistance".
 namespace f3_00d8b800 {
 struct Obj {
     void FUN_00403170();
@@ -32710,6 +34129,7 @@ void __cdecl FUN_00d8b800() {
 }
 
 // @f3 0x00d873b0
+// Exit code: destroys the setting "sKarmicTitleNeutral16".
 struct Obj00f4a424
 {
     void FUN_00403170();
@@ -32723,6 +34143,7 @@ void FUN_00d873b0()
 }
 
 // @f3 0x00d873c0
+// Exit code: destroys the setting "sKarmicTitleNeutral17".
 struct Obj00f4a430
 {
     void FUN_00403170();
@@ -32736,6 +34157,7 @@ void FUN_00d873c0()
 }
 
 // @f3 0x00d8b120
+// Exit code: destroys the setting "fPickSpring3".
 namespace f3_00d8b120 {
 struct Obj {
     void FUN_00403170();
@@ -32748,6 +34170,7 @@ void __cdecl FUN_00d8b120() {
 }
 
 // @f3 0x00d873d0
+// Exit code: destroys the setting "sKarmicTitleNeutral18".
 struct Obj00f4a43c
 {
     void FUN_00403170();
@@ -32778,6 +34201,7 @@ void __cdecl FUN_00d99110()
 }
 
 // @f3 0x00d8cf50
+// Exit code: destroys the setting "fWeaponConditionJam4".
 namespace f3_00d8cf50 {
 struct Obj {
     void FUN_00403170();
@@ -32790,6 +34214,7 @@ void __cdecl FUN_00d8cf50() {
 }
 
 // @f3 0x00d873e0
+// Exit code: destroys the setting "sKarmicTitleNeutral19".
 struct Obj00f4a448
 {
     void FUN_00403170();
@@ -32871,6 +34296,7 @@ void __cdecl FUN_00d99180()
 }
 
 // @f3 0x00d87410
+// Exit code: destroys the setting "sKarmicTitleNeutral22".
 struct Obj00f4a46c
 {
     void FUN_00403170();
@@ -32920,6 +34346,7 @@ void __cdecl FUN_00d99290()
 }
 
 // @f3 0x00d95170
+// Exit code: destroys the setting "iSkillApprenticeMin".
 namespace f3_00d95170 {
 struct Obj {
     void FUN_00403170();
@@ -32966,6 +34393,7 @@ void __cdecl FUN_00d99760()
 }
 
 // @f3 0x00d87420
+// Exit code: destroys the setting "sKarmicTitleNeutral23".
 struct Obj00f4a478
 {
     void FUN_00403170();
@@ -33064,6 +34492,7 @@ void __cdecl FUN_00d99f60()
 }
 
 // @f3 0x00d87440
+// Exit code: destroys the setting "sKarmicTitleNeutral25".
 struct Obj00f4a490
 {
     void FUN_00403170();
@@ -33129,6 +34558,7 @@ void __cdecl FUN_00d9a110()
 }
 
 // @f3 0x00d93100
+// Exit code: destroys the setting "sDisplay".
 namespace f3_00d93100 {
 struct Obj {
     void FUN_00403170();
@@ -33193,6 +34623,7 @@ void __cdecl FUN_00d9a190()
 }
 
 // @f3 0x00d87450
+// Exit code: destroys the setting "sKarmicTitleNeutral26".
 struct Obj00f4a49c
 {
     void FUN_00403170();
@@ -33257,6 +34688,7 @@ void __cdecl FUN_00d9a1c0()
 }
 
 // @f3 0x00d950a0
+// Exit code: destroys the setting "iXPRewardSpeechChallengeVeryHard".
 namespace f3_00d950a0 {
 struct Obj {
     void FUN_00403170();
@@ -33286,6 +34718,7 @@ void __cdecl FUN_00d9a1f0()
 }
 
 // @f3 0x00d87460
+// Exit code: destroys the setting "sKarmicTitleNeutral27".
 struct Obj00f4a4a8
 {
     void FUN_00403170();
@@ -33384,6 +34817,7 @@ void __cdecl FUN_00d9a270()
 }
 
 // @f3 0x00d87470
+// Exit code: destroys the setting "sKarmicTitleNeutral28".
 struct Obj00f4a4b4
 {
     void FUN_00403170();
@@ -33397,6 +34831,7 @@ void FUN_00d87470()
 }
 
 // @f3 0x00d8ec20
+// Exit code: destroys the setting "iCrimeDaysInPrisonMod".
 namespace f3_00d8ec20 {
 struct Obj {
     void FUN_00403170();
@@ -33460,6 +34895,7 @@ void __cdecl FUN_00d9a2d0()
 }
 
 // @f3 0x00d87480
+// Exit code: destroys the setting "sKarmicTitleNeutral29".
 struct Obj00f4a4c0
 {
     void FUN_00403170();
@@ -33490,6 +34926,7 @@ void __cdecl FUN_00d9a2e0()
 }
 
 // @f3 0x00d92f60
+// Exit code: destroys the setting "sHours".
 namespace f3m_00d92f60 {
 namespace f3m_00d92f60 {
 void __fastcall FUN_00403170(void *p);
@@ -33534,6 +34971,7 @@ void __cdecl FUN_00d9a330()
 }
 
 // @f3 0x00d93c70
+// Exit code: destroys the setting "sMenuDisplayUnknownLocationString".
 namespace f3_00d93c70 {
 struct Obj {
     void FUN_00403170();
@@ -33597,6 +35035,7 @@ void __cdecl FUN_00d9a3c0()
 }
 
 // @f3 0x00d874a0
+// Exit code: destroys the setting "sKarmicTitleEvil01".
 struct Obj00f4a4d8
 {
     void FUN_00403170();
@@ -33713,6 +35152,7 @@ void __cdecl FUN_00d9a520()
 }
 
 // @f3 0x00d874e0
+// Exit code: destroys the setting "sKarmicTitleEvil05".
 struct Obj00f4a508
 {
     void FUN_00403170();
@@ -33760,6 +35200,7 @@ void __cdecl FUN_00d9a540()
 }
 
 // @f3 0x00d8ae00
+// Exit code: destroys the setting "fAiAcquireStealMult".
 namespace f3_00d8ae00 {
 struct Obj {
     void FUN_00403170();
@@ -33807,6 +35248,7 @@ void __cdecl FUN_00d9a590()
 }
 
 // @f3 0x00d874f0
+// Exit code: destroys the setting "sKarmicTitleEvil06".
 struct Obj00f4a514
 {
     void FUN_00403170();
@@ -33837,6 +35279,7 @@ void __cdecl FUN_00d9a5b7()
 }
 
 // @f3 0x00d8ee20
+// Exit code: destroys the setting "fPersBullyStre".
 namespace f3_00d8ee20 {
 struct Obj {
     void FUN_00403170();
@@ -33849,6 +35292,7 @@ void __cdecl FUN_00d8ee20() {
 }
 
 // @f3 0x00d87510
+// Exit code: destroys the setting "sKarmicTitleEvil08".
 struct Obj00f4a52c
 {
     void FUN_00403170();
@@ -33862,6 +35306,7 @@ void FUN_00d87510()
 }
 
 // @f3 0x00d87560
+// Exit code: destroys the setting "sKarmicTitleEvil13".
 struct Obj00f4a568
 {
     void FUN_00403170();
@@ -33875,6 +35320,7 @@ void FUN_00d87560()
 }
 
 // @f3 0x00d875a0
+// Exit code: destroys the setting "sKarmicTitleEvil17".
 struct Obj00f4a598
 {
     void FUN_00403170();
@@ -33888,6 +35334,7 @@ void FUN_00d875a0()
 }
 
 // @f3 0x00d8b390
+// Exit code: destroys the setting "fAIInteriorSpectatorDistance".
 namespace f3_00d8b390 {
 struct Obj {
     void FUN_00403170();
@@ -33900,6 +35347,7 @@ void __cdecl FUN_00d8b390() {
 }
 
 // @f3 0x00d875b0
+// Exit code: destroys the setting "sKarmicTitleEvil18".
 struct Obj00f4a5a4
 {
     void FUN_00403170();
@@ -33913,6 +35361,7 @@ void FUN_00d875b0()
 }
 
 // @f3 0x00d875c0
+// Exit code: destroys the setting "sKarmicTitleEvil19".
 struct Obj00f4a5b0
 {
     void FUN_00403170();
@@ -33926,6 +35375,7 @@ void FUN_00d875c0()
 }
 
 // @f3 0x00d875d0
+// Exit code: destroys the setting "sKarmicTitleEvil20".
 struct Obj00f4a5bc
 {
     void FUN_00403170();
@@ -33939,6 +35389,7 @@ void FUN_00d875d0()
 }
 
 // @f3 0x00d909a0
+// Exit code: destroys the setting "fAbsorbCoreColorB".
 namespace f3_00d909a0 {
 struct Obj {
     void FUN_00403170();
@@ -33951,6 +35402,7 @@ void __cdecl FUN_00d909a0() {
 }
 
 // @f3 0x00d875f0
+// Exit code: destroys the setting "sKarmicTitleEvil22".
 struct Obj00f4a5d4
 {
     void FUN_00403170();
@@ -33964,6 +35416,7 @@ void FUN_00d875f0()
 }
 
 // @f3 0x00d8ac50
+// Exit code: destroys the setting "fDispActorCharBase".
 namespace f3_00d8ac50 {
 struct Obj {
     void FUN_00403170();
@@ -33976,6 +35429,7 @@ void __cdecl FUN_00d8ac50() {
 }
 
 // @f3 0x00d87600
+// Exit code: destroys the setting "sKarmicTitleEvil23".
 struct Obj00f4a5e0
 {
     void FUN_00403170();
@@ -33989,6 +35443,7 @@ void FUN_00d87600()
 }
 
 // @f3 0x00d920c0
+// Exit code: destroys the setting "sEyebrows".
 namespace f3_00d920c0 {
 struct Obj {
     void FUN_00403170();
@@ -34001,6 +35456,7 @@ void __cdecl FUN_00d920c0() {
 }
 
 // @f3 0x00d87610
+// Exit code: destroys the setting "sKarmicTitleEvil24".
 struct Obj00f4a5ec
 {
     void FUN_00403170();
@@ -34014,11 +35470,13 @@ void FUN_00d87610()
 }
 
 // @f3 0x00d8f1a0
+// Exit code: destroys the setting "fRepairSkillBase".
 struct Obj_d8f1a0 { void FUN_00403170(); };
 extern Obj_d8f1a0 DAT_00f6191c;
 void __cdecl FUN_00d8f1a0() { DAT_00f6191c.FUN_00403170(); }
 
 // @f3 0x00d87620
+// Exit code: destroys the setting "sKarmicTitleEvil25".
 struct Obj00f4a5f8
 {
     void FUN_00403170();
@@ -34032,6 +35490,7 @@ void FUN_00d87620()
 }
 
 // @f3 0x00d92960
+// Exit code: destroys the setting "sRSMBlueAbbrev".
 namespace f3_00d92960 {
 struct Obj {
     void FUN_00403170();
@@ -34044,6 +35503,7 @@ void __cdecl FUN_00d92960() {
 }
 
 // @f3 0x00d87640
+// Exit code: destroys the setting "sKarmicTitleEvil27".
 struct Obj00f4a610
 {
     void FUN_00403170();
@@ -34057,6 +35517,7 @@ void FUN_00d87640()
 }
 
 // @f3 0x00d87660
+// Exit code: destroys the setting "sKarmicTitleEvil29".
 struct Obj00f4a628
 {
     void FUN_00403170();
@@ -34070,6 +35531,7 @@ void FUN_00d87660()
 }
 
 // @f3 0x00d876a0
+// Exit code: destroys the setting "fConfidenceBrave".
 struct Obj00f4a678
 {
     void FUN_00403170();
@@ -34083,6 +35545,7 @@ void FUN_00d876a0()
 }
 
 // @f3 0x00d92f50
+// Exit code: destroys the setting "sHour".
 namespace f3_00d92f50 {
 struct Obj {
     void FUN_00403170();
@@ -34095,6 +35558,7 @@ void __cdecl FUN_00d92f50() {
 }
 
 // @f3 0x00d876c0
+// Exit code: destroys the setting "fConfidenceCautious".
 struct Obj00f4a690
 {
     void FUN_00403170();
@@ -34108,6 +35572,7 @@ void FUN_00d876c0()
 }
 
 // @f3 0x00d92ec0
+// Exit code: destroys the setting "sNoSpareParts".
 namespace f3_00d92ec0 {
 struct Obj {
     void FUN_00403170();
@@ -34134,6 +35599,7 @@ void FUN_00d878e0()
 }
 
 // @f3 0x00d8b5e0
+// Exit code: destroys the setting "iActorTorsoMaxRotation".
 namespace f3_00d8b5e0 {
 struct Obj {
     void FUN_00403170();
@@ -34172,6 +35638,7 @@ void FUN_00d87920()
 }
 
 // @f3 0x00d91c60
+// Exit code: destroys the setting "sCommsTabText".
 namespace f3_00d91c60 {
 struct Obj {
     void FUN_00403170();
@@ -34198,6 +35665,7 @@ void FUN_00d87d10()
 }
 
 // @f3 0x00d88720
+// Exit code: destroys the setting "sMonthJanuary".
 struct Obj00f4cdb4
 {
     void FUN_00403170();
@@ -34211,6 +35679,7 @@ void FUN_00d88720()
 }
 
 // @f3 0x00d91930
+// Exit code: destroys the setting "sInventoryCondition".
 namespace f3_00d91930 {
 struct Obj {
     void FUN_00403170();
@@ -34223,6 +35692,7 @@ void __cdecl FUN_00d91930() {
 }
 
 // @f3 0x00d88760
+// Exit code: destroys the setting "sMonthMay".
 struct Obj00f4cde4
 {
     void FUN_00403170();
@@ -34287,6 +35757,7 @@ void __cdecl FUN_00d83b80()
 }   // namespace f3m_00d83b80
 
 // @f3 0x00d8a010
+// Exit code: destroys the setting "fCombatSoundArmorPct".
 namespace f3_00d8a010 {
 struct Obj {
     void FUN_00403170();
@@ -34299,6 +35770,7 @@ void __cdecl FUN_00d8a010() {
 }
 
 // @f3 0x00d88770
+// Exit code: destroys the setting "sMonthJune".
 struct Obj00f4cdf0
 {
     void FUN_00403170();
@@ -34380,6 +35852,7 @@ void __cdecl FUN_00d83c00()
 }   // namespace f3m_00d83c00
 
 // @f3 0x00d88780
+// Exit code: destroys the setting "sMonthJuly".
 struct Obj00f4cdfc
 {
     void FUN_00403170();
@@ -34427,6 +35900,7 @@ void __cdecl FUN_00d83c30()
 }   // namespace f3m_00d83c30
 
 // @f3 0x00d8f5a0
+// Exit code: destroys the setting "fClothingBase".
 namespace f3_00d8f5a0 {
 struct Obj {
     void FUN_00403170();
@@ -34473,6 +35947,7 @@ void __cdecl FUN_00d83c80()
 }   // namespace f3m_00d83c80
 
 // @f3 0x00d887b0
+// Exit code: destroys the setting "sMonthOctober".
 struct Obj00f4ce20
 {
     void FUN_00403170();
@@ -34536,6 +36011,7 @@ void __cdecl FUN_00d84430()
 }   // namespace f3m_00d84430
 
 // @f3 0x00d8cd80
+// Exit code: destroys the setting "fVATSShotLongBurstTime".
 namespace f3_00d8cd80 {
 struct Obj {
     void FUN_00403170();
@@ -34596,6 +36072,7 @@ void __cdecl FUN_00d84c50()
 }   // namespace f3m_00d84c50
 
 // @f3 0x00d887c0
+// Exit code: destroys the setting "sMonthNovember".
 struct Obj00f4ce2c
 {
     void FUN_00403170();
@@ -34673,6 +36150,7 @@ void __cdecl FUN_00d84c90()
 }   // namespace f3m_00d84c90
 
 // @f3 0x00d887d0
+// Exit code: destroys the setting "sMonthDecember".
 struct Obj00f4ce38
 {
     void FUN_00403170();
@@ -34734,6 +36212,7 @@ void __cdecl FUN_00d854d0()
 }   // namespace f3m_00d854d0
 
 // @f3 0x00d89840
+// Exit code: destroys the setting "fFurnitureMarker24HeadingDelta".
 namespace f3m_00d89840 {
 void __fastcall FUN_00403170(void *p);
 void __cdecl FUN_00d89840() {
@@ -34758,6 +36237,7 @@ void __cdecl FUN_00d85ed0()
 }   // namespace f3m_00d85ed0
 
 // @f3 0x00d88830
+// Exit code: destroys the setting "sDayFriday".
 struct Obj00f4ce80
 {
     void FUN_00403170();
@@ -34771,6 +36251,7 @@ void FUN_00d88830()
 }
 
 // @f3 0x00d92de0
+// Exit code: destroys the setting "sRSMToneOption22".
 namespace f3_00d92de0 {
 struct Obj {
     void FUN_00403170();
@@ -34815,6 +36296,7 @@ void __cdecl FUN_00d85f20()
 }   // namespace f3m_00d85f20
 
 // @f3 0x00d88850
+// Exit code: destroys the setting "sHolidayNewLifeFestival".
 struct Obj00f4ce98
 {
     void FUN_00403170();
@@ -34828,6 +36310,7 @@ void FUN_00d88850()
 }
 
 // @f3 0x00d90ec0
+// Exit code: destroys the setting "sMissingImage".
 namespace f3_00d90ec0 {
 struct Obj {
     void FUN_00403170();
@@ -34840,6 +36323,7 @@ void __cdecl FUN_00d90ec0() {
 }
 
 // @f3 0x00d88860
+// Exit code: destroys the setting "sHolidaySouthWindsPrayer".
 struct Obj00f4cea4
 {
     void FUN_00403170();
@@ -34853,6 +36337,7 @@ void FUN_00d88860()
 }
 
 // @f3 0x00d88870
+// Exit code: destroys the setting "sHolidayFirstPlanting".
 struct Obj00f4ceb0
 {
     void FUN_00403170();
@@ -34866,6 +36351,7 @@ void FUN_00d88870()
 }
 
 // @f3 0x00d940c0
+// Exit code: destroys the setting "sMiscConstantEffect".
 namespace f3_00d940c0 {
 struct Obj {
     void FUN_00403170();
@@ -34878,6 +36364,7 @@ void __cdecl FUN_00d940c0() {
 }
 
 // @f3 0x00d88880
+// Exit code: destroys the setting "sHolidayJestersDay".
 struct Obj00f4cebc
 {
     void FUN_00403170();
@@ -34891,6 +36378,7 @@ void FUN_00d88880()
 }
 
 // @f3 0x00d94ac0
+// Exit code: destroys the setting "fLeafRockAmountSwayInfluence".
 namespace f3_00d94ac0 {
 struct Obj {
     void FUN_00403170();
@@ -34903,6 +36391,7 @@ void __cdecl FUN_00d94ac0() {
 }
 
 // @f3 0x00d88890
+// Exit code: destroys the setting "sHolidaySecondPlanting".
 struct Obj00f4cec8
 {
     void FUN_00403170();
@@ -34916,6 +36405,7 @@ void FUN_00d88890()
 }
 
 // @f3 0x00d888a0
+// Exit code: destroys the setting "sHolidayMidYearCelebration".
 struct Obj00f4ced4
 {
     void FUN_00403170();
@@ -34929,6 +36419,7 @@ void FUN_00d888a0()
 }
 
 // @f3 0x00d888b0
+// Exit code: destroys the setting "sHolidayMerchantsFestival".
 struct Obj00f4cee0
 {
     void FUN_00403170();
@@ -34942,6 +36433,7 @@ void FUN_00d888b0()
 }
 
 // @f3 0x00d946d0
+// Exit code: destroys the setting "fTrackDeadZoneZ".
 namespace f3_00d946d0 {
 struct Obj {
     void FUN_00403170();
@@ -34954,6 +36446,7 @@ void __cdecl FUN_00d946d0() {
 }
 
 // @f3 0x00d8aa90
+// Exit code: destroys the setting "fDetectionSneakLightMod".
 namespace f3_00d8aa90 {
 struct Obj {
     void FUN_00403170();
@@ -34966,6 +36459,7 @@ void __cdecl FUN_00d8aa90() {
 }
 
 // @f3 0x00d8f3f0
+// Exit code: destroys the setting "fBuoyancyMultExtremity".
 namespace f3_00d8f3f0 {
 struct Obj {
     void FUN_00403170();
@@ -34978,6 +36472,7 @@ void __cdecl FUN_00d8f3f0() {
 }
 
 // @f3 0x00d89050
+// Exit code: destroys the setting "fFurnitureMarker06DeltaY".
 namespace f3_00d89050 {
 struct Obj {
     void FUN_00403170();
@@ -34990,6 +36485,7 @@ void __cdecl FUN_00d89050() {
 }
 
 // @f3 0x00d8e040
+// Exit code: destroys the setting "fExplodeLimbRemovalDelayVATS".
 namespace f3_00d8e040 {
 struct Obj {
     void FUN_00403170();
@@ -35002,6 +36498,7 @@ void __cdecl FUN_00d8e040() {
 }
 
 // @f3 0x00d93690
+// Exit code: destroys the setting "sStatsRadiation".
 namespace f3_00d93690 {
 struct Obj {
     void FUN_00403170();
@@ -35014,6 +36511,7 @@ void __cdecl FUN_00d93690() {
 }
 
 // @f3 0x00d8f650
+// Exit code: destroys the setting "fPlayerHealthHeartbeatFast".
 namespace f3_00d8f650 {
 struct Obj {
     void FUN_00403170();
@@ -35026,6 +36524,7 @@ void __cdecl FUN_00d8f650() {
 }
 
 // @f3 0x00d88f80
+// Exit code: destroys the setting "fFurnitureMarker02DeltaX".
 namespace f3_00d88f80 {
 struct Obj {
     void FUN_00403170();
@@ -35056,6 +36555,7 @@ void __cdecl FUN_00d88360()
 }
 
 // @f3 0x00d90650
+// Exit code: destroys the setting "fMagicTelekinesiDistanceMult".
 namespace f3_00d90650 {
 struct Obj {
     void FUN_00403170();
@@ -35085,6 +36585,7 @@ void __cdecl FUN_00d89c30()
 }
 
 // @f3 0x00d92a90
+// Exit code: destroys the setting "sRSMShapeOption12".
 namespace f3_00d92a90 {
 struct Obj {
     void FUN_00403170();
@@ -35097,6 +36598,7 @@ void __cdecl FUN_00d92a90() {
 }
 
 // @f3 0x00d94560
+// Exit code: destroys the setting "sPartCrippledByPlayerMessage".
 namespace f3_00d94560 {
 struct Obj {
     void FUN_00403170();
@@ -35144,6 +36646,7 @@ void __cdecl FUN_00d976c0()
 }
 
 // @f3 0x00d90f10
+// Exit code: destroys the setting "sRemoteActivation".
 namespace f3_00d90f10 {
 struct Obj {
     void FUN_00403170();
@@ -35207,6 +36710,7 @@ void __cdecl FUN_00d97ec0()
 }
 
 // @f3 0x00d8c490
+// Exit code: destroys the setting "fCombatTeammateFollowRadiusBase".
 namespace f3_00d8c490 {
 struct Obj {
     void FUN_00403170();
@@ -35219,6 +36723,7 @@ void __cdecl FUN_00d8c490() {
 }
 
 // @f3 0x00d8d080
+// Exit code: destroys the setting "fWeaponConditionReloadJam3".
 namespace f3_00d8d080 {
 struct Obj {
     void FUN_00403170();
@@ -35231,6 +36736,7 @@ void __cdecl FUN_00d8d080() {
 }
 
 // @f3 0x00d8fb60
+// Exit code: destroys the setting "fExplosionShudderDurationY".
 namespace f3_00d8fb60 {
 struct Obj {
     void FUN_00403170();
@@ -35243,6 +36749,7 @@ void __cdecl FUN_00d8fb60() {
 }
 
 // @f3 0x00d922d0
+// Exit code: destroys the setting "sJawline".
 namespace f3_00d922d0 {
 struct Obj {
     void FUN_00403170();
@@ -35255,6 +36762,7 @@ void __cdecl FUN_00d922d0() {
 }
 
 // @f3 0x00d8bfe0
+// Exit code: destroys the setting "fCombatSplashDamageMaxSpeed".
 namespace f3_00d8bfe0 {
 struct Obj {
     void FUN_00403170();
@@ -35267,6 +36775,7 @@ void __cdecl FUN_00d8bfe0() {
 }
 
 // @f3 0x00d89580
+// Exit code: destroys the setting "fFurnitureMarker34DeltaX".
 namespace f3_00d89580 {
 struct Obj {
     void FUN_00403170();
@@ -35279,11 +36788,13 @@ void __cdecl FUN_00d89580() {
 }
 
 // @f3 0x00d8ab60
+// Exit code: destroys the setting "iSoundLevelNormal".
 struct Obj_00d8ab60 { void FUN_00403170(); };
 extern Obj_00d8ab60 DAT_00f5e304;
 void __cdecl FUN_00d8ab60() { DAT_00f5e304.FUN_00403170(); }
 
 // @f3 0x00d8faf0
+// Exit code: destroys the setting "fGameplayImpulseMultBiped".
 namespace f3_00d8faf0 {
 struct Obj {
     void FUN_00403170();
@@ -35296,6 +36807,7 @@ void __cdecl FUN_00d8faf0() {
 }
 
 // @f3 0x00d8e070
+// Exit code: destroys the setting "fBloodSplatterMinSize".
 namespace f3_00d8e070 {
 struct Obj {
     void FUN_00403170();
@@ -35308,6 +36820,7 @@ void __cdecl FUN_00d8e070() {
 }
 
 // @f3 0x00d8b530
+// Exit code: destroys the setting "fFirstPersonHandChaseSecondsAttack".
 namespace f3_00d8b530 {
 struct Obj {
     void FUN_00403170();
@@ -35320,6 +36833,7 @@ void __cdecl FUN_00d8b530() {
 }
 
 // @f3 0x00d8e620
+// Exit code: destroys the setting "fMoveEncumEffect".
 namespace f3_00d8e620 {
 struct Obj {
     void FUN_00403170();
@@ -35332,6 +36846,7 @@ void __cdecl FUN_00d8e620() {
 }
 
 // @f3 0x00d94220
+// Exit code: destroys the setting "sSearch".
 namespace f3_00d94220 {
 struct Obj {
     void FUN_00403170();
@@ -35344,6 +36859,7 @@ void __cdecl FUN_00d94220() {
 }
 
 // @f3 0x00d90260
+// Exit code: destroys the setting "fMagicExplosionPowerMult".
 namespace f3_00d90260 {
 struct Obj {
     void FUN_00403170();
@@ -35356,6 +36872,7 @@ void __cdecl FUN_00d90260() {
 }
 
 // @f3 0x00d8ec70
+// Exit code: destroys the setting "fNPCBaseMagickaMult".
 namespace f3_00d8ec70 {
 struct Obj {
     void FUN_00403170();
@@ -35368,6 +36885,7 @@ void __cdecl FUN_00d8ec70() {
 }
 
 // @f3 0x00d8e3c0
+// Exit code: destroys the setting "fPerkSneakAttackMeleeExpertMult".
 namespace f3_00d8e3c0 {
 struct Obj {
     void FUN_00403170();
@@ -35380,6 +36898,7 @@ void __cdecl FUN_00d8e3c0() {
 }
 
 // @f3 0x00d8fdb0
+// Exit code: destroys the setting "fCameraShakeDistMin".
 namespace f3_00d8fdb0 {
 struct Obj {
     void FUN_00403170();
@@ -35392,6 +36911,7 @@ void __cdecl FUN_00d8fdb0() {
 }
 
 // @f3 0x00d8dda0
+// Exit code: destroys the setting "fCombatCollectAlliesTimer".
 namespace f3_00d8dda0 {
 struct Obj {
     void FUN_00403170();
@@ -35404,6 +36924,7 @@ void __cdecl FUN_00d8dda0() {
 }
 
 // @f3 0x00d8ed60
+// Exit code: destroys the setting "fPersJokeAggr".
 namespace f3_00d8ed60 {
 struct Obj {
     void FUN_00403170();
@@ -35416,6 +36937,7 @@ void __cdecl FUN_00d8ed60() {
 }
 
 // @f3 0x00d8aa40
+// Exit code: destroys the setting "fSneakRunningMult".
 namespace f3_00d8aa40 {
 struct Obj {
     void FUN_00403170();
@@ -35428,6 +36950,7 @@ void __cdecl FUN_00d8aa40() {
 }
 
 // @f3 0x00d93840
+// Exit code: destroys the setting "sVatsAiming".
 namespace f3_00d93840 {
 struct Obj {
     void FUN_00403170();
@@ -35440,6 +36963,7 @@ void __cdecl FUN_00d93840() {
 }
 
 // @f3 0x00d8c980
+// Exit code: destroys the setting "fCombatMusicGroupThreatRatioMax".
 namespace f3_00d8c980 {
 struct Obj {
     void FUN_00403170();
@@ -35452,6 +36976,7 @@ void __cdecl FUN_00d8c980() {
 }
 
 // @f3 0x00d8c690
+// Exit code: destroys the setting "fCombatSearchExteriorMaxRadius".
 namespace f3_00d8c690 {
 struct Obj {
     void FUN_00403170();
@@ -35464,6 +36989,7 @@ void __cdecl FUN_00d8c690() {
 }
 
 // @f3 0x00d888c0
+// Exit code: destroys the setting "sHolidaySunsRest".
 namespace f3m_00d888c0 {
 
 struct Target
@@ -35481,6 +37007,7 @@ void __cdecl FUN_00d888c0()
 }
 
 // @f3 0x00d888d0
+// Exit code: destroys the setting "sHolidayHarvestsEnd".
 namespace f3m_00d888d0 {
 
 struct Target
@@ -35498,6 +37025,7 @@ void __cdecl FUN_00d888d0()
 }
 
 // @f3 0x00d89f50
+// Exit code: destroys the setting "iMessageBoxMaxItems".
 namespace f3_00d89f50 {
 struct Obj {
     void FUN_00403170();
@@ -35510,6 +37038,7 @@ void __cdecl FUN_00d89f50() {
 }
 
 // @f3 0x00d88920
+// Exit code: destroys the setting "sHolidayNorthWindsPrayer".
 namespace f3m_00d88920 {
 
 struct Target
@@ -35527,6 +37056,7 @@ void __cdecl FUN_00d88920()
 }
 
 // @f3 0x00d88930
+// Exit code: destroys the setting "sHolidayOldLifeFestival".
 namespace f3m_00d88930 {
 
 struct Target
@@ -35544,6 +37074,7 @@ void __cdecl FUN_00d88930()
 }
 
 // @f3 0x00d88940
+// Exit code: destroys the setting "sSeasonSpring".
 namespace f3m_00d88940 {
 
 struct Target
@@ -35561,6 +37092,7 @@ void __cdecl FUN_00d88940()
 }
 
 // @f3 0x00d88950
+// Exit code: destroys the setting "sSeasonSummer".
 namespace f3m_00d88950 {
 
 struct Target
@@ -35578,6 +37110,7 @@ void __cdecl FUN_00d88950()
 }
 
 // @f3 0x00d88970
+// Exit code: destroys the setting "sSeasonWinter".
 namespace f3m_00d88970 {
 
 struct Target
@@ -35595,6 +37128,7 @@ void __cdecl FUN_00d88970()
 }
 
 // @f3 0x00d88e50
+// Exit code: destroys the setting "fHackLevelMult".
 namespace f3m_00d88e50 {
 
 struct Target
@@ -35612,6 +37146,7 @@ void __cdecl FUN_00d88e50()
 }
 
 // @f3 0x00d88e90
+// Exit code: destroys the setting "sTerminalServerText3".
 namespace f3m_00d88e90 {
 
 struct Target
@@ -35629,6 +37164,7 @@ void __cdecl FUN_00d88e90()
 }
 
 // @f3 0x00d88eb0
+// Exit code: destroys the setting "sTerminalServerText5".
 namespace f3m_00d88eb0 {
 
 struct Target
@@ -35646,6 +37182,7 @@ void __cdecl FUN_00d88eb0()
 }
 
 // @f3 0x00d88ec0
+// Exit code: destroys the setting "sTerminalServerText6".
 namespace f3m_00d88ec0 {
 
 struct Target
@@ -35663,6 +37200,7 @@ void __cdecl FUN_00d88ec0()
 }
 
 // @f3 0x00d88f10
+// Exit code: destroys the setting "sHackIneligible".
 namespace f3m_00d88f10 {
 
 struct Target
@@ -35680,6 +37218,7 @@ void __cdecl FUN_00d88f10()
 }
 
 // @f3 0x00d88f30
+// Exit code: destroys the setting "sFloraSuccessMessage".
 namespace f3m_00d88f30 {
 
 struct Target
@@ -35697,6 +37236,7 @@ void __cdecl FUN_00d88f30()
 }
 
 // @f3 0x00d88f40
+// Exit code: destroys the setting "sFloraFailureMessage".
 namespace f3m_00d88f40 {
 
 struct Target
@@ -35714,6 +37254,7 @@ void __cdecl FUN_00d88f40()
 }
 
 // @f3 0x00d88f70
+// Exit code: destroys the setting "fFurnitureMarker01DeltaZ".
 namespace f3m_00d88f70 {
 
 struct Target
@@ -35731,6 +37272,7 @@ void __cdecl FUN_00d88f70()
 }
 
 // @f3 0x00d93310
+// Exit code: destroys the setting "sBrightness".
 namespace f3_00d93310 {
 struct Obj {
     void FUN_00403170();
@@ -35743,6 +37285,7 @@ void __cdecl FUN_00d93310() {
 }
 
 // @f3 0x00d88fb0
+// Exit code: destroys the setting "fFurnitureMarker03DeltaX".
 namespace f3m_00d88fb0 {
 
 struct Target
@@ -35760,6 +37303,7 @@ void __cdecl FUN_00d88fb0()
 }
 
 // @f3 0x00d88fd0
+// Exit code: destroys the setting "fFurnitureMarker03DeltaZ".
 namespace f3m_00d88fd0 {
 
 struct Target
@@ -35777,6 +37321,7 @@ void __cdecl FUN_00d88fd0()
 }
 
 // @f3 0x00d88fe0
+// Exit code: destroys the setting "fFurnitureMarker04DeltaX".
 namespace f3m_00d88fe0 {
 
 struct Target
@@ -35794,6 +37339,7 @@ void __cdecl FUN_00d88fe0()
 }
 
 // @f3 0x00d88ff0
+// Exit code: destroys the setting "fFurnitureMarker04DeltaY".
 namespace f3m_00d88ff0 {
 
 struct Target
@@ -35811,6 +37357,7 @@ void __cdecl FUN_00d88ff0()
 }
 
 // @f3 0x00d89020
+// Exit code: destroys the setting "fFurnitureMarker05DeltaY".
 namespace f3m_00d89020 {
 
 struct Target
@@ -35828,6 +37375,7 @@ void __cdecl FUN_00d89020()
 }
 
 // @f3 0x00d89060
+// Exit code: destroys the setting "fFurnitureMarker06DeltaZ".
 namespace f3m_00d89060 {
 
 struct Target
@@ -35845,6 +37393,7 @@ void __cdecl FUN_00d89060()
 }
 
 // @f3 0x00d89070
+// Exit code: destroys the setting "fFurnitureMarker07DeltaX".
 namespace f3m_00d89070 {
 
 struct Target
@@ -35862,6 +37411,7 @@ void __cdecl FUN_00d89070()
 }
 
 // @f3 0x00d890a0
+// Exit code: destroys the setting "fFurnitureMarker08DeltaX".
 namespace f3m_00d890a0 {
 
 struct Target
@@ -35879,6 +37429,7 @@ void __cdecl FUN_00d890a0()
 }
 
 // @f3 0x00d890b0
+// Exit code: destroys the setting "fFurnitureMarker08DeltaY".
 namespace f3m_00d890b0 {
 
 struct Target
@@ -35896,6 +37447,7 @@ void __cdecl FUN_00d890b0()
 }
 
 // @f3 0x00d91120
+// Exit code: destroys the setting "sHackingIntro01".
 namespace f3_00d91120 {
 struct Obj {
     void FUN_00403170();
@@ -35908,6 +37460,7 @@ void __cdecl FUN_00d91120() {
 }
 
 // @f3 0x00d890d0
+// Exit code: destroys the setting "fFurnitureMarker09DeltaX".
 namespace f3m_00d890d0 {
 
 struct Target
@@ -35925,6 +37478,7 @@ void __cdecl FUN_00d890d0()
 }
 
 // @f3 0x00d890f0
+// Exit code: destroys the setting "fFurnitureMarker09DeltaZ".
 namespace f3m_00d890f0 {
 
 struct Target
@@ -35942,6 +37496,7 @@ void __cdecl FUN_00d890f0()
 }
 
 // @f3 0x00d89100
+// Exit code: destroys the setting "fFurnitureMarker10DeltaX".
 namespace f3m_00d89100 {
 
 struct Target
@@ -35959,6 +37514,7 @@ void __cdecl FUN_00d89100()
 }
 
 // @f3 0x00d89110
+// Exit code: destroys the setting "fFurnitureMarker10DeltaY".
 namespace f3m_00d89110 {
 
 struct Target
@@ -35976,6 +37532,7 @@ void __cdecl FUN_00d89110()
 }
 
 // @f3 0x00d89120
+// Exit code: destroys the setting "fFurnitureMarker10DeltaZ".
 namespace f3m_00d89120 {
 
 struct Target
@@ -35993,6 +37550,7 @@ void __cdecl FUN_00d89120()
 }
 
 // @f3 0x00d89130
+// Exit code: destroys the setting "fFurnitureMarker11DeltaX".
 namespace f3m_00d89130 {
 
 struct Target
@@ -36010,6 +37568,7 @@ void __cdecl FUN_00d89130()
 }
 
 // @f3 0x00d89160
+// Exit code: destroys the setting "fFurnitureMarker12DeltaX".
 namespace f3m_00d89160 {
 
 struct Target
@@ -36027,6 +37586,7 @@ void __cdecl FUN_00d89160()
 }
 
 // @f3 0x00d89170
+// Exit code: destroys the setting "fFurnitureMarker12DeltaY".
 namespace f3m_00d89170 {
 
 struct Target
@@ -36044,6 +37604,7 @@ void __cdecl FUN_00d89170()
 }
 
 // @f3 0x00d891a0
+// Exit code: destroys the setting "fFurnitureMarker13DeltaY".
 namespace f3m_00d891a0 {
 
 struct Target
@@ -36061,6 +37622,7 @@ void __cdecl FUN_00d891a0()
 }
 
 // @f3 0x00d8ea50
+// Exit code: destroys the setting "fPerkAthleticsExpertFatigueMult".
 namespace f3_00d8ea50 {
 struct Obj {
     void FUN_00403170();
@@ -36073,6 +37635,7 @@ void __cdecl FUN_00d8ea50() {
 }
 
 // @f3 0x00d891c0
+// Exit code: destroys the setting "fFurnitureMarker14DeltaX".
 namespace f3m_00d891c0 {
 
 struct Target
@@ -36090,6 +37653,7 @@ void __cdecl FUN_00d891c0()
 }
 
 // @f3 0x00d891d0
+// Exit code: destroys the setting "fFurnitureMarker14DeltaY".
 namespace f3m_00d891d0 {
 
 struct Target
@@ -36107,6 +37671,7 @@ void __cdecl FUN_00d891d0()
 }
 
 // @f3 0x00d89200
+// Exit code: destroys the setting "fFurnitureMarker15DeltaY".
 namespace f3m_00d89200 {
 
 struct Target
@@ -36124,6 +37689,7 @@ void __cdecl FUN_00d89200()
 }
 
 // @f3 0x00d89220
+// Exit code: destroys the setting "fFurnitureMarker16DeltaX".
 namespace f3m_00d89220 {
 
 struct Target
@@ -36141,6 +37707,7 @@ void __cdecl FUN_00d89220()
 }
 
 // @f3 0x00d89240
+// Exit code: destroys the setting "fFurnitureMarker16DeltaZ".
 namespace f3m_00d89240 {
 
 struct Target
@@ -36158,6 +37725,7 @@ void __cdecl FUN_00d89240()
 }
 
 // @f3 0x00d89250
+// Exit code: destroys the setting "fFurnitureMarker17DeltaX".
 namespace f3m_00d89250 {
 
 struct Target
@@ -36175,6 +37743,7 @@ void __cdecl FUN_00d89250()
 }
 
 // @f3 0x00d89290
+// Exit code: destroys the setting "fFurnitureMarker18DeltaY".
 namespace f3m_00d89290 {
 
 struct Target
@@ -36192,6 +37761,7 @@ void __cdecl FUN_00d89290()
 }
 
 // @f3 0x00d8e6c0
+// Exit code: destroys the setting "fMoveSwimWalkAthleticsMult".
 namespace f3_00d8e6c0 {
 struct Obj {
     void FUN_00403170();
@@ -36204,6 +37774,7 @@ void __cdecl FUN_00d8e6c0() {
 }
 
 // @f3 0x00d892c0
+// Exit code: destroys the setting "fFurnitureMarker19DeltaY".
 namespace f3m_00d892c0 {
 
 struct Target
@@ -36221,6 +37792,7 @@ void __cdecl FUN_00d892c0()
 }
 
 // @f3 0x00d892d0
+// Exit code: destroys the setting "fFurnitureMarker19DeltaZ".
 namespace f3m_00d892d0 {
 
 struct Target
@@ -36238,6 +37810,7 @@ void __cdecl FUN_00d892d0()
 }
 
 // @f3 0x00d892e0
+// Exit code: destroys the setting "fFurnitureMarker20DeltaX".
 namespace f3m_00d892e0 {
 
 struct Target
@@ -36255,6 +37828,7 @@ void __cdecl FUN_00d892e0()
 }
 
 // @f3 0x00d89300
+// Exit code: destroys the setting "fFurnitureMarker20DeltaZ".
 namespace f3m_00d89300 {
 
 struct Target
@@ -36272,6 +37846,7 @@ void __cdecl FUN_00d89300()
 }
 
 // @f3 0x00d89310
+// Exit code: destroys the setting "fFurnitureMarker21DeltaX".
 namespace f3m_00d89310 {
 
 struct Target
@@ -36289,6 +37864,7 @@ void __cdecl FUN_00d89310()
 }
 
 // @f3 0x00d89330
+// Exit code: destroys the setting "fFurnitureMarker21DeltaZ".
 namespace f3m_00d89330 {
 
 struct Target
@@ -36306,6 +37882,7 @@ void __cdecl FUN_00d89330()
 }
 
 // @f3 0x00d89340
+// Exit code: destroys the setting "fFurnitureMarker22DeltaX".
 namespace f3m_00d89340 {
 
 struct Target
@@ -36323,6 +37900,7 @@ void __cdecl FUN_00d89340()
 }
 
 // @f3 0x00d89350
+// Exit code: destroys the setting "fFurnitureMarker22DeltaY".
 namespace f3m_00d89350 {
 
 struct Target
@@ -36340,6 +37918,7 @@ void __cdecl FUN_00d89350()
 }
 
 // @f3 0x00d89370
+// Exit code: destroys the setting "fFurnitureMarker23DeltaX".
 namespace f3m_00d89370 {
 
 struct Target
@@ -36357,6 +37936,7 @@ void __cdecl FUN_00d89370()
 }
 
 // @f3 0x00d89390
+// Exit code: destroys the setting "fFurnitureMarker23DeltaZ".
 namespace f3m_00d89390 {
 
 struct Target
@@ -36374,6 +37954,7 @@ void __cdecl FUN_00d89390()
 }
 
 // @f3 0x00d893a0
+// Exit code: destroys the setting "fFurnitureMarker24DeltaX".
 namespace f3m_00d893a0 {
 
 struct Target
@@ -36391,6 +37972,7 @@ void __cdecl FUN_00d893a0()
 }
 
 // @f3 0x00d893b0
+// Exit code: destroys the setting "fFurnitureMarker24DeltaY".
 namespace f3m_00d893b0 {
 
 struct Target
@@ -36408,6 +37990,7 @@ void __cdecl FUN_00d893b0()
 }
 
 // @f3 0x00d893c0
+// Exit code: destroys the setting "fFurnitureMarker24DeltaZ".
 namespace f3m_00d893c0 {
 
 struct Target
@@ -36425,6 +38008,7 @@ void __cdecl FUN_00d893c0()
 }
 
 // @f3 0x00d893d0
+// Exit code: destroys the setting "fFurnitureMarker25DeltaX".
 namespace f3m_00d893d0 {
 
 struct Target
@@ -36442,6 +38026,7 @@ void __cdecl FUN_00d893d0()
 }
 
 // @f3 0x00d89410
+// Exit code: destroys the setting "fFurnitureMarker26DeltaY".
 namespace f3m_00d89410 {
 
 struct Target
@@ -36459,6 +38044,7 @@ void __cdecl FUN_00d89410()
 }
 
 // @f3 0x00d920d0
+// Exit code: destroys the setting "sMouthLips".
 namespace f3_00d920d0 {
 struct Obj {
     void FUN_00403170();
@@ -36471,6 +38057,7 @@ void __cdecl FUN_00d920d0() {
 }
 
 // @f3 0x00d89430
+// Exit code: destroys the setting "fFurnitureMarker27DeltaX".
 namespace f3m_00d89430 {
 
 struct Target
@@ -36488,6 +38075,7 @@ void __cdecl FUN_00d89430()
 }
 
 // @f3 0x00d89440
+// Exit code: destroys the setting "fFurnitureMarker27DeltaY".
 namespace f3m_00d89440 {
 
 struct Target
@@ -36505,6 +38093,7 @@ void __cdecl FUN_00d89440()
 }
 
 // @f3 0x00d89460
+// Exit code: destroys the setting "fFurnitureMarker28DeltaX".
 namespace f3m_00d89460 {
 
 struct Target
@@ -36522,6 +38111,7 @@ void __cdecl FUN_00d89460()
 }
 
 // @f3 0x00d89470
+// Exit code: destroys the setting "fFurnitureMarker28DeltaY".
 namespace f3m_00d89470 {
 
 struct Target
@@ -36539,6 +38129,7 @@ void __cdecl FUN_00d89470()
 }
 
 // @f3 0x00d894a0
+// Exit code: destroys the setting "fFurnitureMarker29DeltaY".
 namespace f3m_00d894a0 {
 
 struct Target
@@ -36556,6 +38147,7 @@ void __cdecl FUN_00d894a0()
 }
 
 // @f3 0x00d8f2e0
+// Exit code: destroys the setting "fTorchEvaluationTimer".
 namespace f3_00d8f2e0 {
 struct Obj {
     void FUN_00403170();
@@ -36568,6 +38160,7 @@ void __cdecl FUN_00d8f2e0() {
 }
 
 // @f3 0x00d897e0
+// Exit code: destroys the setting "fFurnitureMarker18HeadingDelta".
 namespace f3_00d897e0 {
 struct Obj {
     void FUN_00403170();
@@ -36580,6 +38173,7 @@ void __cdecl FUN_00d897e0() {
 }
 
 // @f3 0x00d8dd90
+// Exit code: destroys the setting "fCombatLineOfSightTimer".
 namespace f3_00d8dd90 {
 struct Obj {
     void FUN_00403170();
@@ -36592,6 +38186,7 @@ void __cdecl FUN_00d8dd90() {
 }
 
 // @f3 0x00d93990
+// Exit code: destroys the setting "sAnimationCanNotEquipArmor".
 namespace f3_00d93990 {
 struct Obj {
     void FUN_00403170();
@@ -36604,6 +38199,7 @@ void __cdecl FUN_00d93990() {
 }
 
 // @f3 0x00d8bc00
+// Exit code: destroys the setting "fAVDHealthEnduranceOffset".
 namespace f3_00d8bc00 {
 struct Obj {
     void FUN_00403170();
@@ -36616,6 +38212,7 @@ void __cdecl FUN_00d8bc00() {
 }
 
 // @f3 0x00d90590
+// Exit code: destroys the setting "fMagicTelekinesisMoveMax".
 namespace f3_00d90590 {
 struct Obj {
     void FUN_00403170();
@@ -36628,6 +38225,7 @@ void __cdecl FUN_00d90590() {
 }
 
 // @f3 0x00d93a40
+// Exit code: destroys the setting "sDisableXBoxController".
 namespace f3_00d93a40 {
 struct Obj {
     void FUN_00403170();
@@ -36640,6 +38238,7 @@ void __cdecl FUN_00d93a40() {
 }
 
 // @f3 0x00d91b10
+// Exit code: destroys the setting "sLevelAbbrev".
 namespace f3_00d91b10 {
 struct Obj {
     void FUN_00403170();
@@ -36652,6 +38251,7 @@ void __cdecl FUN_00d91b10() {
 }
 
 // @f3 0x00d939b0
+// Exit code: destroys the setting "sCantEquipPowerArmor".
 namespace f3_00d939b0 {
 struct Obj {
     void FUN_00403170();
@@ -36664,6 +38264,7 @@ void __cdecl FUN_00d939b0() {
 }
 
 // @f3 0x00d8b6c0
+// Exit code: destroys the setting "iMediumResponsiblityLevel".
 namespace f3_00d8b6c0 {
 struct Obj {
     void FUN_00403170();
@@ -36676,6 +38277,7 @@ void __cdecl FUN_00d8b6c0() {
 }
 
 // @f3 0x00d894c0
+// Exit code: destroys the setting "fFurnitureMarker30DeltaX".
 namespace f3m_00d894c0 {
 
 struct Target
@@ -36693,6 +38295,7 @@ void __cdecl FUN_00d894c0()
 }
 
 // @f3 0x00d894e0
+// Exit code: destroys the setting "fFurnitureMarker30DeltaZ".
 namespace f3m_00d894e0 {
 
 struct Target
@@ -36710,6 +38313,7 @@ void __cdecl FUN_00d894e0()
 }
 
 // @f3 0x00d93120
+// Exit code: destroys the setting "sControls".
 namespace f3_00d93120 {
 struct Obj {
     void FUN_00403170();
@@ -36722,6 +38326,7 @@ void __cdecl FUN_00d93120() {
 }
 
 // @f3 0x00d894f0
+// Exit code: destroys the setting "fFurnitureMarker31DeltaX".
 namespace f3m_00d894f0 {
 
 struct Target
@@ -36739,6 +38344,7 @@ void __cdecl FUN_00d894f0()
 }
 
 // @f3 0x00d89510
+// Exit code: destroys the setting "fFurnitureMarker31DeltaZ".
 namespace f3m_00d89510 {
 
 struct Target
@@ -36756,6 +38362,7 @@ void __cdecl FUN_00d89510()
 }
 
 // @f3 0x00d89520
+// Exit code: destroys the setting "fFurnitureMarker32DeltaX".
 namespace f3m_00d89520 {
 
 struct Target
@@ -36773,6 +38380,7 @@ void __cdecl FUN_00d89520()
 }
 
 // @f3 0x00d89530
+// Exit code: destroys the setting "fFurnitureMarker32DeltaY".
 namespace f3m_00d89530 {
 
 struct Target
@@ -36790,6 +38398,7 @@ void __cdecl FUN_00d89530()
 }
 
 // @f3 0x00d89550
+// Exit code: destroys the setting "fFurnitureMarker33DeltaX".
 namespace f3m_00d89550 {
 
 struct Target
@@ -36807,6 +38416,7 @@ void __cdecl FUN_00d89550()
 }
 
 // @f3 0x00d89570
+// Exit code: destroys the setting "fFurnitureMarker33DeltaZ".
 namespace f3m_00d89570 {
 
 struct Target
@@ -36824,6 +38434,7 @@ void __cdecl FUN_00d89570()
 }
 
 // @f3 0x00d91710
+// Exit code: destroys the setting "fQuestCinematicCharacterRemain".
 namespace f3_00d91710 {
 struct Obj {
     void FUN_00403170();
@@ -36836,6 +38447,7 @@ void __cdecl FUN_00d91710() {
 }
 
 // @f3 0x00d895b0
+// Exit code: destroys the setting "fFurnitureMarker35DeltaX".
 namespace f3m_00d895b0 {
 
 struct Target
@@ -36853,6 +38465,7 @@ void __cdecl FUN_00d895b0()
 }
 
 // @f3 0x00d895d0
+// Exit code: destroys the setting "fFurnitureMarker35DeltaZ".
 namespace f3m_00d895d0 {
 
 struct Target
@@ -36870,6 +38483,7 @@ void __cdecl FUN_00d895d0()
 }
 
 // @f3 0x00d895f0
+// Exit code: destroys the setting "fFurnitureMarker36DeltaY".
 namespace f3m_00d895f0 {
 
 struct Target
@@ -36887,6 +38501,7 @@ void __cdecl FUN_00d895f0()
 }
 
 // @f3 0x00d89600
+// Exit code: destroys the setting "fFurnitureMarker36DeltaZ".
 namespace f3m_00d89600 {
 
 struct Target
@@ -36904,6 +38519,7 @@ void __cdecl FUN_00d89600()
 }
 
 // @f3 0x00d89610
+// Exit code: destroys the setting "fFurnitureMarker37DeltaX".
 namespace f3m_00d89610 {
 
 struct Target
@@ -36921,6 +38537,7 @@ void __cdecl FUN_00d89610()
 }
 
 // @f3 0x00d89620
+// Exit code: destroys the setting "fFurnitureMarker37DeltaY".
 namespace f3m_00d89620 {
 
 struct Target
@@ -36938,6 +38555,7 @@ void __cdecl FUN_00d89620()
 }
 
 // @f3 0x00d89640
+// Exit code: destroys the setting "fFurnitureMarker38DeltaX".
 namespace f3m_00d89640 {
 
 struct Target
@@ -36955,6 +38573,7 @@ void __cdecl FUN_00d89640()
 }
 
 // @f3 0x00d89650
+// Exit code: destroys the setting "fFurnitureMarker38DeltaY".
 namespace f3m_00d89650 {
 
 struct Target
@@ -36972,6 +38591,7 @@ void __cdecl FUN_00d89650()
 }
 
 // @f3 0x00d89690
+// Exit code: destroys the setting "fFurnitureMarker39DeltaZ".
 namespace f3m_00d89690 {
 
 struct Target
@@ -36989,6 +38609,7 @@ void __cdecl FUN_00d89690()
 }
 
 // @f3 0x00d896a0
+// Exit code: destroys the setting "fFurnitureMarker40DeltaX".
 namespace f3m_00d896a0 {
 
 struct Target
@@ -37006,6 +38627,7 @@ void __cdecl FUN_00d896a0()
 }
 
 // @f3 0x00d896b0
+// Exit code: destroys the setting "fFurnitureMarker40DeltaY".
 namespace f3m_00d896b0 {
 
 struct Target
@@ -37023,6 +38645,7 @@ void __cdecl FUN_00d896b0()
 }
 
 // @f3 0x00d901c0
+// Exit code: destroys the setting "fMagicResistTargetWillpowerBase".
 namespace f3_00d901c0 {
 struct Obj {
     void FUN_00403170();
@@ -37035,6 +38658,7 @@ void __cdecl FUN_00d901c0() {
 }
 
 // @f3 0x00d896c0
+// Exit code: destroys the setting "fFurnitureMarker40DeltaZ".
 namespace f3m_00d896c0 {
 
 struct Target
@@ -37052,6 +38676,7 @@ void __cdecl FUN_00d896c0()
 }
 
 // @f3 0x00d896d0
+// Exit code: destroys the setting "fFurnitureMarker01HeadingDelta".
 namespace f3m_00d896d0 {
 
 struct Target
@@ -37069,6 +38694,7 @@ void __cdecl FUN_00d896d0()
 }
 
 // @f3 0x00d896e0
+// Exit code: destroys the setting "fFurnitureMarker02HeadingDelta".
 namespace f3m_00d896e0 {
 
 struct Target
@@ -37086,6 +38712,7 @@ void __cdecl FUN_00d896e0()
 }
 
 // @f3 0x00d89700
+// Exit code: destroys the setting "fFurnitureMarker04HeadingDelta".
 namespace f3m_00d89700 {
 
 struct Target
@@ -37103,6 +38730,7 @@ void __cdecl FUN_00d89700()
 }
 
 // @f3 0x00d89710
+// Exit code: destroys the setting "fFurnitureMarker05HeadingDelta".
 namespace f3m_00d89710 {
 
 struct Target
@@ -37120,6 +38748,7 @@ void __cdecl FUN_00d89710()
 }
 
 // @f3 0x00d89730
+// Exit code: destroys the setting "fFurnitureMarker07HeadingDelta".
 namespace f3m_00d89730 {
 
 struct Target
@@ -37137,6 +38766,7 @@ void __cdecl FUN_00d89730()
 }
 
 // @f3 0x00d89740
+// Exit code: destroys the setting "fFurnitureMarker08HeadingDelta".
 namespace f3m_00d89740 {
 
 struct Target
@@ -37154,6 +38784,7 @@ void __cdecl FUN_00d89740()
 }
 
 // @f3 0x00d89750
+// Exit code: destroys the setting "fFurnitureMarker09HeadingDelta".
 namespace f3m_00d89750 {
 
 struct Target
@@ -37171,6 +38802,7 @@ void __cdecl FUN_00d89750()
 }
 
 // @f3 0x00d89760
+// Exit code: destroys the setting "fFurnitureMarker10HeadingDelta".
 namespace f3m_00d89760 {
 
 struct Target
@@ -37188,6 +38820,7 @@ void __cdecl FUN_00d89760()
 }
 
 // @f3 0x00d89790
+// Exit code: destroys the setting "fFurnitureMarker13HeadingDelta".
 namespace f3m_00d89790 {
 
 struct Target
@@ -37205,6 +38838,7 @@ void __cdecl FUN_00d89790()
 }
 
 // @f3 0x00d897a0
+// Exit code: destroys the setting "fFurnitureMarker14HeadingDelta".
 namespace f3m_00d897a0 {
 
 struct Target
@@ -37222,6 +38856,7 @@ void __cdecl FUN_00d897a0()
 }
 
 // @f3 0x00d8ae50
+// Exit code: destroys the setting "fFriendHitTimer".
 namespace f3_00d8ae50 {
 struct Obj {
     void FUN_00403170();
@@ -37234,6 +38869,7 @@ void __cdecl FUN_00d8ae50() {
 }
 
 // @f3 0x00d897b0
+// Exit code: destroys the setting "fFurnitureMarker15HeadingDelta".
 namespace f3m_00d897b0 {
 
 struct Target
@@ -37251,6 +38887,7 @@ void __cdecl FUN_00d897b0()
 }
 
 // @f3 0x00d897c0
+// Exit code: destroys the setting "fFurnitureMarker16HeadingDelta".
 namespace f3m_00d897c0 {
 
 struct Target
@@ -37268,6 +38905,7 @@ void __cdecl FUN_00d897c0()
 }
 
 // @f3 0x00d897d0
+// Exit code: destroys the setting "fFurnitureMarker17HeadingDelta".
 namespace f3m_00d897d0 {
 
 struct Target
@@ -37285,6 +38923,7 @@ void __cdecl FUN_00d897d0()
 }
 
 // @f3 0x00d897f0
+// Exit code: destroys the setting "fFurnitureMarker19HeadingDelta".
 namespace f3m_00d897f0 {
 
 struct Target
@@ -37302,6 +38941,7 @@ void __cdecl FUN_00d897f0()
 }
 
 // @f3 0x00d89830
+// Exit code: destroys the setting "fFurnitureMarker23HeadingDelta".
 namespace f3m_00d89830 {
 
 struct Target
@@ -37319,6 +38959,7 @@ void __cdecl FUN_00d89830()
 }
 
 // @f3 0x00d89860
+// Exit code: destroys the setting "fFurnitureMarker26HeadingDelta".
 namespace f3m_00d89860 {
 
 struct Target
@@ -37336,6 +38977,7 @@ void __cdecl FUN_00d89860()
 }
 
 // @f3 0x00d89870
+// Exit code: destroys the setting "fFurnitureMarker27HeadingDelta".
 namespace f3m_00d89870 {
 
 struct Target
@@ -37353,6 +38995,7 @@ void __cdecl FUN_00d89870()
 }
 
 // @f3 0x00d8f820
+// Exit code: destroys the setting "iClassRogue".
 namespace f3_00d8f820 {
 struct Obj {
     void FUN_00403170();
@@ -37365,6 +39008,7 @@ void __cdecl FUN_00d8f820() {
 }
 
 // @f3 0x00d89880
+// Exit code: destroys the setting "fFurnitureMarker28HeadingDelta".
 namespace f3m_00d89880 {
 
 struct Target
@@ -37382,6 +39026,7 @@ void __cdecl FUN_00d89880()
 }
 
 // @f3 0x00d89890
+// Exit code: destroys the setting "fFurnitureMarker29HeadingDelta".
 namespace f3m_00d89890 {
 
 struct Target
@@ -37399,6 +39044,7 @@ void __cdecl FUN_00d89890()
 }
 
 // @f3 0x00d898a0
+// Exit code: destroys the setting "fFurnitureMarker30HeadingDelta".
 namespace f3m_00d898a0 {
 
 struct Target
@@ -37416,6 +39062,7 @@ void __cdecl FUN_00d898a0()
 }
 
 // @f3 0x00d898c0
+// Exit code: destroys the setting "fFurnitureMarker32HeadingDelta".
 namespace f3m_00d898c0 {
 
 struct Target
@@ -37433,6 +39080,7 @@ void __cdecl FUN_00d898c0()
 }
 
 // @f3 0x00d898e0
+// Exit code: destroys the setting "fFurnitureMarker34HeadingDelta".
 namespace f3m_00d898e0 {
 
 struct Target
@@ -37450,6 +39098,7 @@ void __cdecl FUN_00d898e0()
 }
 
 // @f3 0x00d898f0
+// Exit code: destroys the setting "fFurnitureMarker35HeadingDelta".
 namespace f3m_00d898f0 {
 
 struct Target
@@ -37467,6 +39116,7 @@ void __cdecl FUN_00d898f0()
 }
 
 // @f3 0x00d89900
+// Exit code: destroys the setting "fFurnitureMarker36HeadingDelta".
 namespace f3m_00d89900 {
 
 struct Target
@@ -37484,6 +39134,7 @@ void __cdecl FUN_00d89900()
 }
 
 // @f3 0x00d89910
+// Exit code: destroys the setting "fFurnitureMarker37HeadingDelta".
 namespace f3m_00d89910 {
 
 struct Target
@@ -37501,6 +39152,7 @@ void __cdecl FUN_00d89910()
 }
 
 // @f3 0x00d89920
+// Exit code: destroys the setting "fFurnitureMarker38HeadingDelta".
 namespace f3m_00d89920 {
 
 struct Target
@@ -37518,6 +39170,7 @@ void __cdecl FUN_00d89920()
 }
 
 // @f3 0x00d89940
+// Exit code: destroys the setting "fFurnitureMarker40HeadingDelta".
 namespace f3m_00d89940 {
 
 struct Target
@@ -37535,6 +39188,7 @@ void __cdecl FUN_00d89940()
 }
 
 // @f3 0x00d93de0
+// Exit code: destroys the setting "sDeleteSuccessful".
 namespace f3_00d93de0 {
 struct Obj {
     void FUN_00403170();
@@ -37547,6 +39201,7 @@ void __cdecl FUN_00d93de0() {
 }
 
 // @f3 0x00d8fc60
+// Exit code: destroys the setting "fZKeySpringDamping".
 namespace f3_00d8fc60 {
 struct Obj {
     void FUN_00403170();
@@ -37559,6 +39214,7 @@ void __cdecl FUN_00d8fc60() {
 }
 
 // @f3 0x00d89960
+// Exit code: destroys the setting "iLevCharLevelDifferenceMax".
 namespace f3m_00d89960 {
 
 struct Target
@@ -37576,6 +39232,7 @@ void __cdecl FUN_00d89960()
 }
 
 // @f3 0x00d89a70
+// Exit code: destroys the setting "iArmorWeightHelmet".
 namespace f3m_00d89a70 {
 
 struct Target
@@ -37593,6 +39250,7 @@ void __cdecl FUN_00d89a70()
 }
 
 // @f3 0x00d89a80
+// Exit code: destroys the setting "iArmorWeightCuirass".
 namespace f3m_00d89a80 {
 
 struct Target
@@ -37610,6 +39268,7 @@ void __cdecl FUN_00d89a80()
 }
 
 // @f3 0x00d89ac0
+// Exit code: destroys the setting "iArmorWeightShield".
 namespace f3m_00d89ac0 {
 
 struct Target
@@ -37627,6 +39286,7 @@ void __cdecl FUN_00d89ac0()
 }
 
 // @f3 0x00d89ae0
+// Exit code: destroys the setting "fAutoDoorActivateDistance".
 namespace f3m_00d89ae0 {
 
 struct Target
@@ -37644,6 +39304,7 @@ void __cdecl FUN_00d89ae0()
 }
 
 // @f3 0x00d90a30
+// Exit code: destroys the setting "iMagnitudeLevelAffectsAll".
 namespace f3_00d90a30 {
 struct Obj {
     void FUN_00403170();
@@ -37656,6 +39317,7 @@ void __cdecl FUN_00d90a30() {
 }
 
 // @f3 0x00d89af0
+// Exit code: destroys the setting "sRandomDoorTeleportFailureMessage".
 namespace f3m_00d89af0 {
 
 struct Target
@@ -37690,6 +39352,7 @@ void __cdecl FUN_00d89cd0()
 }
 
 // @f3 0x00d89d60
+// Exit code: destroys the setting "sDefaultCellName".
 namespace f3m_00d89d60 {
 
 struct Target
@@ -37707,6 +39370,7 @@ void __cdecl FUN_00d89d60()
 }
 
 // @f3 0x00d89d70
+// Exit code: destroys the setting "fSeenDataUpdateRadius".
 namespace f3m_00d89d70 {
 
 struct Target
@@ -37724,6 +39388,7 @@ void __cdecl FUN_00d89d70()
 }
 
 // @f3 0x00d89de0
+// Exit code: destroys the setting "iCalcLevelAdjustDown".
 namespace f3m_00d89de0 {
 
 struct Target
@@ -37741,6 +39406,7 @@ void __cdecl FUN_00d89de0()
 }
 
 // @f3 0x00d89df0
+// Exit code: destroys the setting "iCalcLevelAdjustUp".
 namespace f3m_00d89df0 {
 
 struct Target
@@ -37758,6 +39424,7 @@ void __cdecl FUN_00d89df0()
 }
 
 // @f3 0x00d8f630
+// Exit code: destroys the setting "fNPCAttributeHealthMult".
 namespace f3_00d8f630 {
 struct Obj {
     void FUN_00403170();
@@ -37770,6 +39437,7 @@ void __cdecl FUN_00d8f630() {
 }
 
 // @f3 0x00d89f20
+// Exit code: destroys the setting "fVATSCameraDollyTime".
 namespace f3m_00d89f20 {
 
 struct Target
@@ -37787,6 +39455,7 @@ void __cdecl FUN_00d89f20()
 }
 
 // @f3 0x00d89f30
+// Exit code: destroys the setting "fVATSCameraDollyMin".
 namespace f3m_00d89f30 {
 
 struct Target
@@ -37804,6 +39473,7 @@ void __cdecl FUN_00d89f30()
 }
 
 // @f3 0x00d90370
+// Exit code: destroys the setting "fMagickaReturnBase".
 namespace f3_00d90370 {
 struct Obj {
     void FUN_00403170();
@@ -37816,6 +39486,7 @@ void __cdecl FUN_00d90370() {
 }
 
 // @f3 0x00d90630
+// Exit code: destroys the setting "fMagicTelekinesisComplexMaxForce".
 namespace f3_00d90630 {
 struct Obj {
     void FUN_00403170();
@@ -37828,6 +39499,7 @@ void __cdecl FUN_00d90630() {
 }
 
 // @f3 0x00d92ac0
+// Exit code: destroys the setting "sRSMShapeOption15".
 namespace f3_00d92ac0 {
 struct Obj {
     void FUN_00403170();
@@ -37840,6 +39512,7 @@ void __cdecl FUN_00d92ac0() {
 }
 
 // @f3 0x00d8c530
+// Exit code: destroys the setting "fCombatMoveToActorBufferDistance".
 namespace f3_00d8c530 {
 struct Obj {
     void FUN_00403170();
@@ -37852,6 +39525,7 @@ void __cdecl FUN_00d8c530() {
 }
 
 // @f3 0x00d8e360
+// Exit code: destroys the setting "fPerkSneakAttackMeleeNoviceMult".
 namespace f3_00d8e360 {
 struct Obj {
     void FUN_00403170();
@@ -37864,6 +39538,7 @@ void __cdecl FUN_00d8e360() {
 }
 
 // @f3 0x00d90db0
+// Exit code: destroys the setting "sReturn".
 namespace f3_00d90db0 {
 struct Obj {
     void FUN_00403170();
@@ -37876,6 +39551,7 @@ void __cdecl FUN_00d90db0() {
 }
 
 // @f3 0x00d91310
+// Exit code: destroys the setting "iHackingOutputRate".
 namespace f3_00d91310 {
 struct Obj {
     void FUN_00403170();
@@ -37888,6 +39564,7 @@ void __cdecl FUN_00d91310() {
 }
 
 // @f3 0x00d8c5c0
+// Exit code: destroys the setting "fCombatFleeBoostConfidenceTargetRadius".
 namespace f3_00d8c5c0 {
 struct Obj {
     void FUN_00403170();
@@ -37900,6 +39577,7 @@ void __cdecl FUN_00d8c5c0() {
 }
 
 // @f3 0x00d8afb0
+// Exit code: destroys the setting "fIdleChatterCommentTimer".
 namespace f3_00d8afb0 {
 struct Obj {
     void FUN_00403170();
@@ -37912,6 +39590,7 @@ void __cdecl FUN_00d8afb0() {
 }
 
 // @f3 0x00d8b9d0
+// Exit code: destroys the setting "fSandboxMealDurationMin".
 namespace f3_00d8b9d0 {
 struct Obj {
     void FUN_00403170();
@@ -37924,6 +39603,7 @@ void __cdecl FUN_00d8b9d0() {
 }
 
 // @f3 0x00d8b2f0
+// Exit code: destroys the setting "fAIBestHeadTrackDistance".
 namespace f3_00d8b2f0 {
 struct Obj {
     void FUN_00403170();
@@ -37936,6 +39616,7 @@ void __cdecl FUN_00d8b2f0() {
 }
 
 // @f3 0x00d89f40
+// Exit code: destroys the setting "fVATSCameraCutAwayDistance".
 namespace f3m_00d89f40 {
 
 struct Target
@@ -37953,6 +39634,7 @@ void __cdecl FUN_00d89f40()
 }
 
 // @f3 0x00d8a000
+// Exit code: destroys the setting "fCombatSoundWeaponPct".
 namespace f3m_00d8a000 {
 
 struct Target
@@ -37970,6 +39652,7 @@ void __cdecl FUN_00d8a000()
 }
 
 // @f3 0x00d8a040
+// Exit code: destroys the setting "fCreatureCalcCombat".
 namespace f3m_00d8a040 {
 
 struct Target
@@ -37987,6 +39670,7 @@ void __cdecl FUN_00d8a040()
 }
 
 // @f3 0x00d8a050
+// Exit code: destroys the setting "fCreatureCalcMagic".
 namespace f3m_00d8a050 {
 
 struct Target
@@ -38004,6 +39688,7 @@ void __cdecl FUN_00d8a050()
 }
 
 // @f3 0x00d8b490
+// Exit code: destroys the setting "fVanityModeXBoxXMult".
 namespace f3_00d8b490 {
 struct Obj {
     void FUN_00403170();
@@ -38016,6 +39701,7 @@ void __cdecl FUN_00d8b490() {
 }
 
 // @f3 0x00d8a060
+// Exit code: destroys the setting "fCreatureCalcStealth".
 namespace f3m_00d8a060 {
 
 struct Target
@@ -38087,6 +39773,7 @@ void __cdecl FUN_00d8a0e0()
 }
 
 // @f3 0x00d8a1b0
+// Exit code: destroys the setting "sSpecNameCombat".
 namespace f3m_00d8a1b0 {
 
 struct Target
@@ -38104,6 +39791,7 @@ void __cdecl FUN_00d8a1b0()
 }
 
 // @f3 0x00d8a1c0
+// Exit code: destroys the setting "sSpecNameMagic".
 namespace f3m_00d8a1c0 {
 
 struct Target
@@ -38121,6 +39809,7 @@ void __cdecl FUN_00d8a1c0()
 }
 
 // @f3 0x00d8dbb0
+// Exit code: destroys the setting "sDismemberRobotParticleDefault".
 namespace f3_00d8dbb0 {
 struct Obj {
     void FUN_00403170();
@@ -38133,6 +39822,7 @@ void __cdecl FUN_00d8dbb0() {
 }
 
 // @f3 0x00d8a1d0
+// Exit code: destroys the setting "sSpecNameStealth".
 namespace f3m_00d8a1d0 {
 
 struct Target
@@ -38150,6 +39840,7 @@ void __cdecl FUN_00d8a1d0()
 }
 
 // @f3 0x00d8a1e0
+// Exit code: destroys the setting "sNoviceSkillLevelText".
 namespace f3m_00d8a1e0 {
 
 struct Target
@@ -38239,6 +39930,7 @@ void __cdecl FUN_00d8a2e0()
 }
 
 // @f3 0x00d8e340
+// Exit code: destroys the setting "fKnockdownBaseHealthThreshold".
 namespace f3_00d8e340 {
 struct Obj {
     void FUN_00403170();
@@ -38251,6 +39943,7 @@ void __cdecl FUN_00d8e340() {
 }
 
 // @f3 0x00d8a360
+// Exit code: destroys the setting "fHitCasterSizeSmall".
 namespace f3m_00d8a360 {
 
 struct Target
@@ -38268,6 +39961,7 @@ void __cdecl FUN_00d8a360()
 }
 
 // @f3 0x00d8a7d0
+// Exit code: destroys the setting "fMasserAngleFadeStart".
 namespace f3m_00d8a7d0 {
 
 struct Target
@@ -38285,6 +39979,7 @@ void __cdecl FUN_00d8a7d0()
 }
 
 // @f3 0x00d8a7e0
+// Exit code: destroys the setting "fMasserAngleFadeEnd".
 namespace f3m_00d8a7e0 {
 
 struct Target
@@ -38302,6 +39997,7 @@ void __cdecl FUN_00d8a7e0()
 }
 
 // @f3 0x00d8a810
+// Exit code: destroys the setting "fMasserZOffset".
 namespace f3m_00d8a810 {
 
 struct Target
@@ -38319,6 +40015,7 @@ void __cdecl FUN_00d8a810()
 }
 
 // @f3 0x00d8a820
+// Exit code: destroys the setting "iMasserSize".
 namespace f3m_00d8a820 {
 
 struct Target
@@ -38336,6 +40033,7 @@ void __cdecl FUN_00d8a820()
 }
 
 // @f3 0x00d8a840
+// Exit code: destroys the setting "fSecundaAngleFadeEnd".
 namespace f3m_00d8a840 {
 
 struct Target
@@ -38353,6 +40051,7 @@ void __cdecl FUN_00d8a840()
 }
 
 // @f3 0x00d8a850
+// Exit code: destroys the setting "fSecundaAngleShadowEarlyFade".
 namespace f3m_00d8a850 {
 
 struct Target
@@ -38370,6 +40069,7 @@ void __cdecl FUN_00d8a850()
 }
 
 // @f3 0x00d8a860
+// Exit code: destroys the setting "fSecundaSpeed".
 namespace f3m_00d8a860 {
 
 struct Target
@@ -38387,6 +40087,7 @@ void __cdecl FUN_00d8a860()
 }
 
 // @f3 0x00d8a880
+// Exit code: destroys the setting "iSecundaSize".
 namespace f3m_00d8a880 {
 
 struct Target
@@ -38404,6 +40105,7 @@ void __cdecl FUN_00d8a880()
 }
 
 // @f3 0x00d8a890
+// Exit code: destroys the setting "fWeatherTransMax".
 namespace f3m_00d8a890 {
 
 struct Target
@@ -38421,6 +40123,7 @@ void __cdecl FUN_00d8a890()
 }
 
 // @f3 0x00d942a0
+// Exit code: destroys the setting "sNoFastTravelUndiscovered".
 namespace f3_00d942a0 {
 struct Obj {
     void FUN_00403170();
@@ -38433,6 +40136,7 @@ void __cdecl FUN_00d942a0() {
 }
 
 // @f3 0x00d8a8a0
+// Exit code: destroys the setting "fWeatherTransMin".
 namespace f3m_00d8a8a0 {
 
 struct Target
@@ -38450,6 +40154,7 @@ void __cdecl FUN_00d8a8a0()
 }
 
 // @f3 0x00d8a8b0
+// Exit code: destroys the setting "fWeatherTransAccel".
 namespace f3m_00d8a8b0 {
 
 struct Target
@@ -38467,6 +40172,7 @@ void __cdecl FUN_00d8a8b0()
 }
 
 // @f3 0x00d8a8d0
+// Exit code: destroys the setting "fWeatherFlashDirectional".
 namespace f3m_00d8a8d0 {
 
 struct Target
@@ -38484,6 +40190,7 @@ void __cdecl FUN_00d8a8d0()
 }
 
 // @f3 0x00d8a8e0
+// Exit code: destroys the setting "fWeatherFlashAmbient".
 namespace f3m_00d8a8e0 {
 
 struct Target
@@ -38501,6 +40208,7 @@ void __cdecl FUN_00d8a8e0()
 }
 
 // @f3 0x00d8a900
+// Exit code: destroys the setting "fUnderwaterFullDepth".
 namespace f3m_00d8a900 {
 
 struct Target
@@ -38518,6 +40226,7 @@ void __cdecl FUN_00d8a900()
 }
 
 // @f3 0x00d8a920
+// Exit code: destroys the setting "fStarsRotateDays".
 namespace f3m_00d8a920 {
 
 struct Target
@@ -38535,6 +40244,7 @@ void __cdecl FUN_00d8a920()
 }
 
 // @f3 0x00d8a930
+// Exit code: destroys the setting "fStarsRotateXAxis".
 namespace f3m_00d8a930 {
 
 struct Target
@@ -38552,6 +40262,7 @@ void __cdecl FUN_00d8a930()
 }
 
 // @f3 0x00d92080
+// Exit code: destroys the setting "sNose".
 namespace f3_00d92080 {
 struct Obj {
     void FUN_00403170();
@@ -38564,6 +40275,7 @@ void __cdecl FUN_00d92080() {
 }
 
 // @f3 0x00d8a940
+// Exit code: destroys the setting "fStarsRotateYAxis".
 namespace f3m_00d8a940 {
 
 struct Target
@@ -38581,6 +40293,7 @@ void __cdecl FUN_00d8a940()
 }
 
 // @f3 0x00d8a980
+// Exit code: destroys the setting "fSunMinimumGlareScale".
 namespace f3m_00d8a980 {
 
 struct Target
@@ -38598,6 +40311,7 @@ void __cdecl FUN_00d8a980()
 }
 
 // @f3 0x00d8a9a0
+// Exit code: destroys the setting "fSunAlphaTransTime".
 namespace f3m_00d8a9a0 {
 
 struct Target
@@ -38615,6 +40329,7 @@ void __cdecl FUN_00d8a9a0()
 }
 
 // @f3 0x00d8a9c0
+// Exit code: destroys the setting "fSunYExtreme".
 namespace f3m_00d8a9c0 {
 
 struct Target
@@ -38632,6 +40347,7 @@ void __cdecl FUN_00d8a9c0()
 }
 
 // @f3 0x00d8a9d0
+// Exit code: destroys the setting "fSunZExtreme".
 namespace f3m_00d8a9d0 {
 
 struct Target
@@ -38649,6 +40365,7 @@ void __cdecl FUN_00d8a9d0()
 }
 
 // @f3 0x00d8a9e0
+// Exit code: destroys the setting "fSneakBaseValue".
 namespace f3m_00d8a9e0 {
 
 struct Target
@@ -38666,6 +40383,7 @@ void __cdecl FUN_00d8a9e0()
 }
 
 // @f3 0x00d8d920
+// Exit code: destroys the setting "fVATSTargetActorZMultFarDist".
 namespace f3_00d8d920 {
 struct Obj {
     void FUN_00403170();
@@ -38678,6 +40396,7 @@ void __cdecl FUN_00d8d920() {
 }
 
 // @f3 0x00d8aa50
+// Exit code: destroys the setting "fSneakLightMult".
 namespace f3m_00d8aa50 {
 
 struct Target
@@ -38695,6 +40414,7 @@ void __cdecl FUN_00d8aa50()
 }
 
 // @f3 0x00d8aa70
+// Exit code: destroys the setting "fSneakSizeBase".
 namespace f3m_00d8aa70 {
 
 struct Target
@@ -38712,6 +40432,7 @@ void __cdecl FUN_00d8aa70()
 }
 
 // @f3 0x00d8aaa0
+// Exit code: destroys the setting "fSneakLightMoveMult".
 namespace f3m_00d8aaa0 {
 
 struct Target
@@ -38729,6 +40450,7 @@ void __cdecl FUN_00d8aaa0()
 }
 
 // @f3 0x00d8aab0
+// Exit code: destroys the setting "fSneakLightRunMult".
 namespace f3m_00d8aab0 {
 
 struct Target
@@ -38746,6 +40468,7 @@ void __cdecl FUN_00d8aab0()
 }
 
 // @f3 0x00d8aad0
+// Exit code: destroys the setting "fSneakAlertMod".
 namespace f3m_00d8aad0 {
 
 struct Target
@@ -38763,6 +40486,7 @@ void __cdecl FUN_00d8aad0()
 }
 
 // @f3 0x00d8aae0
+// Exit code: destroys the setting "fSneakPerceptionSkillMin".
 namespace f3m_00d8aae0 {
 
 struct Target
@@ -38780,6 +40504,7 @@ void __cdecl FUN_00d8aae0()
 }
 
 // @f3 0x00d8aaf0
+// Exit code: destroys the setting "fSneakPerceptionSkillMax".
 namespace f3m_00d8aaf0 {
 
 struct Target
@@ -38797,6 +40522,7 @@ void __cdecl FUN_00d8aaf0()
 }
 
 // @f3 0x00d8f060
+// Exit code: destroys the setting "fPersuasionBaseValueMaxDisposition".
 namespace f3_00d8f060 {
 struct Obj {
     void FUN_00403170();
@@ -38809,6 +40535,7 @@ void __cdecl FUN_00d8f060() {
 }
 
 // @f3 0x00d8ab50
+// Exit code: destroys the setting "iSoundLevelSilent".
 namespace f3m_00d8ab50 {
 
 struct Target
@@ -38826,6 +40553,7 @@ void __cdecl FUN_00d8ab50()
 }
 
 // @f3 0x00d8ab90
+// Exit code: destroys the setting "fCrimeSoundBase".
 namespace f3m_00d8ab90 {
 
 struct Target
@@ -38843,6 +40571,7 @@ void __cdecl FUN_00d8ab90()
 }
 
 // @f3 0x00d8aba0
+// Exit code: destroys the setting "fCrimeSoundMult".
 namespace f3m_00d8aba0 {
 
 struct Target
@@ -38860,6 +40589,7 @@ void __cdecl FUN_00d8aba0()
 }
 
 // @f3 0x00d8abb0
+// Exit code: destroys the setting "fSneakNoticedMin".
 namespace f3m_00d8abb0 {
 
 struct Target
@@ -38877,6 +40607,7 @@ void __cdecl FUN_00d8abb0()
 }
 
 // @f3 0x00d8abc0
+// Exit code: destroys the setting "fSneakSeenMin".
 namespace f3m_00d8abc0 {
 
 struct Target
@@ -38894,6 +40625,7 @@ void __cdecl FUN_00d8abc0()
 }
 
 // @f3 0x00d8abd0
+// Exit code: destroys the setting "fSneakUnseenMin".
 namespace f3m_00d8abd0 {
 
 struct Target
@@ -38911,6 +40643,7 @@ void __cdecl FUN_00d8abd0()
 }
 
 // @f3 0x00d8ac00
+// Exit code: destroys the setting "iSpeakSoundLipDistance".
 namespace f3m_00d8ac00 {
 
 struct Target
@@ -38928,6 +40661,7 @@ void __cdecl FUN_00d8ac00()
 }
 
 // @f3 0x00d8ac10
+// Exit code: destroys the setting "iBoneLODDistMult".
 namespace f3m_00d8ac10 {
 
 struct Target
@@ -38945,6 +40679,7 @@ void __cdecl FUN_00d8ac10()
 }
 
 // @f3 0x00d8ac20
+// Exit code: destroys the setting "fActorTeleportFadeSeconds".
 namespace f3m_00d8ac20 {
 
 struct Target
@@ -38962,6 +40697,7 @@ void __cdecl FUN_00d8ac20()
 }
 
 // @f3 0x00d8ac40
+// Exit code: destroys the setting "fDrinkRepeatRate".
 namespace f3m_00d8ac40 {
 
 struct Target
@@ -38979,6 +40715,7 @@ void __cdecl FUN_00d8ac40()
 }
 
 // @f3 0x00d8ac60
+// Exit code: destroys the setting "fDispActorCharMult".
 namespace f3m_00d8ac60 {
 
 struct Target
@@ -38996,6 +40733,7 @@ void __cdecl FUN_00d8ac60()
 }
 
 // @f3 0x00d94320
+// Exit code: destroys the setting "sMiscPlayerDeadMessage".
 namespace f3_00d94320 {
 struct Obj {
     void FUN_00403170();
@@ -39008,6 +40746,7 @@ void __cdecl FUN_00d94320() {
 }
 
 // @f3 0x00d8ac80
+// Exit code: destroys the setting "fDispTargetCharMult".
 namespace f3m_00d8ac80 {
 
 struct Target
@@ -39025,6 +40764,7 @@ void __cdecl FUN_00d8ac80()
 }
 
 // @f3 0x00d8acd0
+// Exit code: destroys the setting "fDispTargetFactionMult".
 namespace f3m_00d8acd0 {
 
 struct Target
@@ -39042,6 +40782,7 @@ void __cdecl FUN_00d8acd0()
 }
 
 // @f3 0x00d8ad00
+// Exit code: destroys the setting "fDispTargetWeaponBase".
 namespace f3m_00d8ad00 {
 
 struct Target
@@ -39059,6 +40800,7 @@ void __cdecl FUN_00d8ad00()
 }
 
 // @f3 0x00d917e0
+// Exit code: destroys the setting "sInaccessible".
 namespace f3_00d917e0 {
 struct Obj {
     void FUN_00403170();
@@ -39071,6 +40813,7 @@ void __cdecl FUN_00d917e0() {
 }
 
 // @f3 0x00d8e460
+// Exit code: destroys the setting "fVATSDistanceFactor".
 namespace f3_00d8e460 {
 struct Obj {
     void FUN_00403170();
@@ -39083,6 +40826,7 @@ void __cdecl FUN_00d8e460() {
 }
 
 // @f3 0x00d90210
+// Exit code: destroys the setting "fMagicBoltDuration".
 namespace f3_00d90210 {
 struct Obj {
     void FUN_00403170();
@@ -39095,6 +40839,7 @@ void __cdecl FUN_00d90210() {
 }
 
 // @f3 0x00d97f50
+// Exit code: destroys the setting "fProjectileReorientTracerMin".
 namespace f3m_00d97f50 {
 struct CleanupObj {
     void FUN_00403170();
@@ -39107,6 +40852,7 @@ void __cdecl FUN_00d97f50()
 }
 
 // @f3 0x00d8fb10
+// Exit code: destroys the setting "fGameplayImpulseMultClutter".
 namespace f3_00d8fb10 {
 struct Obj {
     void FUN_00403170();
@@ -39119,6 +40865,7 @@ void __cdecl FUN_00d8fb10() {
 }
 
 // @f3 0x00d93170
+// Exit code: destroys the setting "sMustRestart".
 namespace f3_00d93170 {
 struct Obj {
     void FUN_00403170();
@@ -39131,6 +40878,7 @@ void __cdecl FUN_00d93170() {
 }
 
 // @f3 0x00d8c2c0
+// Exit code: destroys the setting "fAutomaticWeaponBurstFireTime".
 namespace f3_00d8c2c0 {
 struct Obj {
     void FUN_00403170();
@@ -39143,6 +40891,7 @@ void __cdecl FUN_00d8c2c0() {
 }
 
 // @f3 0x00d932e0
+// Exit code: destroys the setting "sObjectFade".
 namespace f3_00d932e0 {
 struct Obj {
     void FUN_00403170();
@@ -39155,6 +40904,7 @@ void __cdecl FUN_00d932e0() {
 }
 
 // @f3 0x00d92710
+// Exit code: destroys the setting "sHairColor9".
 namespace f3_00d92710 {
 struct Obj {
     void FUN_00403170();
@@ -39167,6 +40917,7 @@ void __cdecl FUN_00d92710() {
 }
 
 // @f3 0x00d8eb30
+// Exit code: destroys the setting "fSkillUseMajorMult".
 namespace f3_00d8eb30 {
 struct Obj {
     void FUN_00403170();
@@ -39179,6 +40930,7 @@ void __cdecl FUN_00d8eb30() {
 }
 
 // @f3 0x00d8d060
+// Exit code: destroys the setting "fWeaponConditionReloadJam1".
 namespace f3_00d8d060 {
 struct Obj {
     void FUN_00403170();
@@ -39191,6 +40943,7 @@ void __cdecl FUN_00d8d060() {
 }
 
 // @f3 0x00d94090
+// Exit code: destroys the setting "sNoCharge".
 namespace Cleanup_00d94090 {
 struct Owner { void FUN_00403170(); };
 extern Owner DAT_00f65378;
@@ -39198,6 +40951,7 @@ void FUN_00d94090() { DAT_00f65378.FUN_00403170(); }
 }
 
 // @f3 0x00d90310
+// Exit code: destroys the setting "fMagicCloudSpeedScale".
 namespace f3_00d90310 {
 struct Obj {
     void FUN_00403170();
@@ -39210,6 +40964,7 @@ void __cdecl FUN_00d90310() {
 }
 
 // @f3 0x00d90d40
+// Exit code: destroys the setting "sYour".
 namespace Thunk_00d90d40
 {
 struct Owner
@@ -39226,6 +40981,7 @@ void FUN_00d90d40()
 }
 
 // @f3 0x00d8ad40
+// Exit code: destroys the setting "fFightDispMult".
 namespace f3m_00d8ad40 {
 
 struct Target
@@ -39243,6 +40999,7 @@ void __cdecl FUN_00d8ad40()
 }
 
 // @f3 0x00d8ad50
+// Exit code: destroys the setting "fFightAggrBase".
 namespace f3m_00d8ad50 {
 
 struct Target
@@ -39260,6 +41017,7 @@ void __cdecl FUN_00d8ad50()
 }
 
 // @f3 0x00d8ad70
+// Exit code: destroys the setting "fFightDistanceBase".
 namespace f3m_00d8ad70 {
 
 struct Target
@@ -39277,6 +41035,7 @@ void __cdecl FUN_00d8ad70()
 }
 
 // @f3 0x00d8ad80
+// Exit code: destroys the setting "fFightDistanceMult".
 namespace f3m_00d8ad80 {
 
 struct Target
@@ -39294,6 +41053,7 @@ void __cdecl FUN_00d8ad80()
 }
 
 // @f3 0x00d8ad90
+// Exit code: destroys the setting "fFightFriendDispBase".
 namespace f3m_00d8ad90 {
 
 struct Target
@@ -39311,6 +41071,7 @@ void __cdecl FUN_00d8ad90()
 }
 
 // @f3 0x00d8ada0
+// Exit code: destroys the setting "fFightFriendDispMult".
 namespace f3m_00d8ada0 {
 
 struct Target
@@ -39328,6 +41089,7 @@ void __cdecl FUN_00d8ada0()
 }
 
 // @f3 0x00d8adb0
+// Exit code: destroys the setting "fFightAbleToDetectTimer".
 namespace f3m_00d8adb0 {
 
 struct Target
@@ -39345,6 +41107,7 @@ void __cdecl FUN_00d8adb0()
 }
 
 // @f3 0x00d8ade0
+// Exit code: destroys the setting "fSearchPackageDistanceToTarget".
 namespace f3m_00d8ade0 {
 
 struct Target
@@ -39362,6 +41125,7 @@ void __cdecl FUN_00d8ade0()
 }
 
 // @f3 0x00d8ae10
+// Exit code: destroys the setting "fAiAcquirePickBase".
 namespace f3m_00d8ae10 {
 
 struct Target
@@ -39379,6 +41143,7 @@ void __cdecl FUN_00d8ae10()
 }
 
 // @f3 0x00d8ae20
+// Exit code: destroys the setting "fAiAcquirePickMult".
 namespace f3m_00d8ae20 {
 
 struct Target
@@ -39396,6 +41161,7 @@ void __cdecl FUN_00d8ae20()
 }
 
 // @f3 0x00d8ae30
+// Exit code: destroys the setting "fAiAcquireKillBase".
 namespace f3m_00d8ae30 {
 
 struct Target
@@ -39413,6 +41179,7 @@ void __cdecl FUN_00d8ae30()
 }
 
 // @f3 0x00d8ae80
+// Exit code: destroys the setting "iFriendHitNonCombatAllowed".
 namespace f3m_00d8ae80 {
 
 struct Target
@@ -39430,6 +41197,7 @@ void __cdecl FUN_00d8ae80()
 }
 
 // @f3 0x00d8ae90
+// Exit code: destroys the setting "iAllyHitCombatAllowed".
 namespace f3m_00d8ae90 {
 
 struct Target
@@ -39447,6 +41215,7 @@ void __cdecl FUN_00d8ae90()
 }
 
 // @f3 0x00d8aeb0
+// Exit code: destroys the setting "fAIAcquireObjectDistance".
 namespace f3m_00d8aeb0 {
 
 struct Target
@@ -39464,6 +41233,7 @@ void __cdecl FUN_00d8aeb0()
 }
 
 // @f3 0x00d8aec0
+// Exit code: destroys the setting "fAIFindBedChairsDistance".
 namespace f3m_00d8aec0 {
 
 struct Target
@@ -39481,6 +41251,7 @@ void __cdecl FUN_00d8aec0()
 }
 
 // @f3 0x00d8da30
+// Exit code: destroys the setting "fProjectileKnockMinMass".
 namespace f3_00d8da30 {
 struct Obj {
     void FUN_00403170();
@@ -39493,6 +41264,7 @@ void __cdecl FUN_00d8da30() {
 }
 
 // @f3 0x00d8aee0
+// Exit code: destroys the setting "fAISocialRadiusToTriggerConversationInterior".
 namespace f3m_00d8aee0 {
 
 struct Target
@@ -39510,6 +41282,7 @@ void __cdecl FUN_00d8aee0()
 }
 
 // @f3 0x00d8aef0
+// Exit code: destroys the setting "fAISocialchanceForConversation".
 namespace f3m_00d8aef0 {
 
 struct Target
@@ -39527,6 +41300,7 @@ void __cdecl FUN_00d8aef0()
 }
 
 // @f3 0x00d8af20
+// Exit code: destroys the setting "fAISocialTimerForConversationsMin".
 namespace f3m_00d8af20 {
 
 struct Target
@@ -39544,6 +41318,7 @@ void __cdecl FUN_00d8af20()
 }
 
 // @f3 0x00d8af30
+// Exit code: destroys the setting "fAIFurnitureDestinationRadius".
 namespace f3m_00d8af30 {
 
 struct Target
@@ -39561,6 +41336,7 @@ void __cdecl FUN_00d8af30()
 }
 
 // @f3 0x00d8af40
+// Exit code: destroys the setting "fAIRadiusToRunDetectionExterior".
 namespace f3m_00d8af40 {
 
 struct Target
@@ -39578,6 +41354,7 @@ void __cdecl FUN_00d8af40()
 }
 
 // @f3 0x00d8af50
+// Exit code: destroys the setting "fAIRadiusToRunDetectionInterior".
 namespace f3m_00d8af50 {
 
 struct Target
@@ -39595,6 +41372,7 @@ void __cdecl FUN_00d8af50()
 }
 
 // @f3 0x00d8de50
+// Exit code: destroys the setting "iAICombatRestoreMagickaPercentage".
 namespace f3_00d8de50 {
 struct Obj {
     void FUN_00403170();
@@ -39607,6 +41385,7 @@ void __cdecl FUN_00d8de50() {
 }
 
 // @f3 0x00d8af60
+// Exit code: destroys the setting "fAISpectatorCommentTimer".
 namespace f3m_00d8af60 {
 
 struct Target
@@ -39624,6 +41403,7 @@ void __cdecl FUN_00d8af60()
 }
 
 // @f3 0x00d8af70
+// Exit code: destroys the setting "fAISpectatorRememberThreatTimer".
 namespace f3m_00d8af70 {
 
 struct Target
@@ -39641,6 +41421,7 @@ void __cdecl FUN_00d8af70()
 }
 
 // @f3 0x00d8af80
+// Exit code: destroys the setting "fDetectionCommentTimer".
 namespace f3m_00d8af80 {
 
 struct Target
@@ -39658,6 +41439,7 @@ void __cdecl FUN_00d8af80()
 }
 
 // @f3 0x00d8af90
+// Exit code: destroys the setting "fDistancetoPlayerforConversations".
 namespace f3m_00d8af90 {
 
 struct Target
@@ -39675,6 +41457,7 @@ void __cdecl FUN_00d8af90()
 }
 
 // @f3 0x00d8afc0
+// Exit code: destroys the setting "fIdleChatterCommentTimerMax".
 namespace f3m_00d8afc0 {
 
 struct Target
@@ -39692,6 +41475,7 @@ void __cdecl FUN_00d8afc0()
 }
 
 // @f3 0x00d8afe0
+// Exit code: destroys the setting "fSneakCombatMod".
 namespace f3m_00d8afe0 {
 
 struct Target
@@ -39709,6 +41493,7 @@ void __cdecl FUN_00d8afe0()
 }
 
 // @f3 0x00d90470
+// Exit code: destroys the setting "fMagicSunDamageMinWeather".
 namespace f3_00d90470 {
 struct Obj {
     void FUN_00403170();
@@ -39721,6 +41506,7 @@ void __cdecl FUN_00d90470() {
 }
 
 // @f3 0x00d8b010
+// Exit code: destroys the setting "iChanceFleeDialog".
 namespace f3m_00d8b010 {
 
 struct Target
@@ -39738,6 +41524,7 @@ void __cdecl FUN_00d8b010()
 }
 
 // @f3 0x00d8b020
+// Exit code: destroys the setting "fPickPocketActorSkillBase".
 namespace f3m_00d8b020 {
 
 struct Target
@@ -39755,6 +41542,7 @@ void __cdecl FUN_00d8b020()
 }
 
 // @f3 0x00d8b030
+// Exit code: destroys the setting "fPickPocketActorSkillMult".
 namespace f3m_00d8b030 {
 
 struct Target
@@ -39772,6 +41560,7 @@ void __cdecl FUN_00d8b030()
 }
 
 // @f3 0x00d8b040
+// Exit code: destroys the setting "fPickPocketTargetSkillBase".
 namespace f3m_00d8b040 {
 
 struct Target
@@ -39789,6 +41578,7 @@ void __cdecl FUN_00d8b040()
 }
 
 // @f3 0x00d8b050
+// Exit code: destroys the setting "fPickPocketTargetSkillMult".
 namespace f3m_00d8b050 {
 
 struct Target
@@ -39806,6 +41596,7 @@ void __cdecl FUN_00d8b050()
 }
 
 // @f3 0x00d8b060
+// Exit code: destroys the setting "fPickPocketAmountBase".
 namespace f3m_00d8b060 {
 
 struct Target
@@ -39823,6 +41614,7 @@ void __cdecl FUN_00d8b060()
 }
 
 // @f3 0x00d8f920
+// Exit code: destroys the setting "fObjectHitWeaponReach".
 namespace f3_00d8f920 {
 struct Obj {
     void FUN_00403170();
@@ -39835,6 +41627,7 @@ void __cdecl FUN_00d8f920() {
 }
 
 // @f3 0x00d8b0b0
+// Exit code: destroys the setting "fAIIdleWaitTime".
 namespace f3m_00d8b0b0 {
 
 struct Target
@@ -39852,6 +41645,7 @@ void __cdecl FUN_00d8b0b0()
 }
 
 // @f3 0x00d8b0c0
+// Exit code: destroys the setting "fPickPocketMinChance".
 namespace f3m_00d8b0c0 {
 
 struct Target
@@ -39869,6 +41663,7 @@ void __cdecl FUN_00d8b0c0()
 }
 
 // @f3 0x00d8b0d0
+// Exit code: destroys the setting "fPickPocketMaxChance".
 namespace f3m_00d8b0d0 {
 
 struct Target
@@ -39886,6 +41681,7 @@ void __cdecl FUN_00d8b0d0()
 }
 
 // @f3 0x00d8b100
+// Exit code: destroys the setting "fPickSpring1".
 namespace f3m_00d8b100 {
 
 struct Target
@@ -39903,6 +41699,7 @@ void __cdecl FUN_00d8b100()
 }
 
 // @f3 0x00d8b140
+// Exit code: destroys the setting "fPickSpring5".
 namespace f3m_00d8b140 {
 
 struct Target
@@ -39920,6 +41717,7 @@ void __cdecl FUN_00d8b140()
 }
 
 // @f3 0x00d8b150
+// Exit code: destroys the setting "fPickLevelBase".
 namespace f3m_00d8b150 {
 
 struct Target
@@ -39937,6 +41735,7 @@ void __cdecl FUN_00d8b150()
 }
 
 // @f3 0x00d8b170
+// Exit code: destroys the setting "fLockSkillMult".
 namespace f3m_00d8b170 {
 
 struct Target
@@ -39954,6 +41753,7 @@ void __cdecl FUN_00d8b170()
 }
 
 // @f3 0x00d8b190
+// Exit code: destroys the setting "fLockLevelMult".
 namespace f3m_00d8b190 {
 
 struct Target
@@ -39971,6 +41771,7 @@ void __cdecl FUN_00d8b190()
 }
 
 // @f3 0x00d8b1c0
+// Exit code: destroys the setting "fLockPickBreakBase".
 namespace f3m_00d8b1c0 {
 
 struct Target
@@ -39988,6 +41789,7 @@ void __cdecl FUN_00d8b1c0()
 }
 
 // @f3 0x00d8b1e0
+// Exit code: destroys the setting "fLockTrapGoOffBase".
 namespace f3m_00d8b1e0 {
 
 struct Target
@@ -40005,6 +41807,7 @@ void __cdecl FUN_00d8b1e0()
 }
 
 // @f3 0x00d8b430
+// Exit code: destroys the setting "fVanityModeWheelMax".
 namespace Thunk_00d8b430
 {
 struct Owner
@@ -40021,6 +41824,7 @@ void FUN_00d8b430()
 }
 
 // @f3 0x00d8b200
+// Exit code: destroys the setting "iAlertAgressionMin".
 namespace f3m_00d8b200 {
 
 struct Target
@@ -40038,6 +41842,7 @@ void __cdecl FUN_00d8b200()
 }
 
 // @f3 0x00d94020
+// Exit code: destroys the setting "sDurationText".
 namespace f3_00d94020 {
 struct Obj {
     void FUN_00403170();
@@ -40050,6 +41855,7 @@ void __cdecl FUN_00d94020() {
 }
 
 // @f3 0x00d8b210
+// Exit code: destroys the setting "iCrimeAlarmRecDistance".
 namespace f3m_00d8b210 {
 
 struct Target
@@ -40067,6 +41873,7 @@ void __cdecl FUN_00d8b210()
 }
 
 // @f3 0x00d8b440
+// Exit code: destroys the setting "fVanityModeWheelDefault".
 namespace Thunk_00d8b440
 {
 struct Owner
@@ -40083,6 +41890,7 @@ void FUN_00d8b440()
 }
 
 // @f3 0x00d8b220
+// Exit code: destroys the setting "fCrimeAlarmRespMult".
 namespace f3m_00d8b220 {
 
 struct Target
@@ -40100,6 +41908,7 @@ void __cdecl FUN_00d8b220()
 }
 
 // @f3 0x00d8b240
+// Exit code: destroys the setting "iNumberActorsInCombatPlayer".
 namespace f3m_00d8b240 {
 
 struct Target
@@ -40117,6 +41926,7 @@ void __cdecl FUN_00d8b240()
 }
 
 // @f3 0x00d8b450
+// Exit code: destroys the setting "fVanityModeForceDefault".
 namespace Thunk_00d8b450
 {
 struct Owner
@@ -40133,6 +41943,7 @@ void FUN_00d8b450()
 }
 
 // @f3 0x00d8b260
+// Exit code: destroys the setting "fAIMoveDistanceToRecalcFollowPath".
 namespace f3m_00d8b260 {
 
 struct Target
@@ -40150,6 +41961,7 @@ void __cdecl FUN_00d8b260()
 }
 
 // @f3 0x00d8b460
+// Exit code: destroys the setting "fVanityModeWheelDeadMin".
 namespace Thunk_00d8b460
 {
 struct Owner
@@ -40166,6 +41978,7 @@ void FUN_00d8b460()
 }
 
 // @f3 0x00d8b270
+// Exit code: destroys the setting "fAIPursueDistanceLineOfSight".
 namespace f3m_00d8b270 {
 
 struct Target
@@ -40183,6 +41996,7 @@ void __cdecl FUN_00d8b270()
 }
 
 // @f3 0x00d8b2a0
+// Exit code: destroys the setting "fAIEscortHysteresisWidth".
 namespace f3m_00d8b2a0 {
 
 struct Target
@@ -40200,6 +42014,7 @@ void __cdecl FUN_00d8b2a0()
 }
 
 // @f3 0x00d8da70
+// Exit code: destroys the setting "fArrowMaxDistance".
 namespace f3_00d8da70 {
 struct Obj {
     void FUN_00403170();
@@ -40212,6 +42027,7 @@ void __cdecl FUN_00d8da70() {
 }
 
 // @f3 0x00d8b470
+// Exit code: destroys the setting "fVanityModeXMult".
 namespace Thunk_00d8b470
 {
 struct Owner
@@ -40228,6 +42044,7 @@ void FUN_00d8b470()
 }
 
 // @f3 0x00d8b2c0
+// Exit code: destroys the setting "fAItalktoNPCtimer".
 namespace f3m_00d8b2c0 {
 
 struct Target
@@ -40245,6 +42062,7 @@ void __cdecl FUN_00d8b2c0()
 }
 
 // @f3 0x00d8b480
+// Exit code: destroys the setting "fVanityModeYMult".
 namespace Thunk_00d8b480
 {
 struct Owner
@@ -40261,6 +42079,7 @@ void FUN_00d8b480()
 }
 
 // @f3 0x00d8b300
+// Exit code: destroys the setting "fAIInteriorHeadTrackMult".
 namespace f3m_00d8b300 {
 
 struct Target
@@ -40278,6 +42097,7 @@ void __cdecl FUN_00d8b300()
 }
 
 // @f3 0x00d8b320
+// Exit code: destroys the setting "fAIMaxSmileDistance".
 namespace f3m_00d8b320 {
 
 struct Target
@@ -40295,6 +42115,7 @@ void __cdecl FUN_00d8b320()
 }
 
 // @f3 0x00d8b4d0
+// Exit code: destroys the setting "fVanityModeAutoYDegrees".
 namespace Thunk_00d8b4d0
 {
 struct Owner
@@ -40311,6 +42132,7 @@ void FUN_00d8b4d0()
 }
 
 // @f3 0x00d8b360
+// Exit code: destroys the setting "fAIExteriorSpectatorDetection".
 namespace f3m_00d8b360 {
 
 struct Target
@@ -40328,6 +42150,7 @@ void __cdecl FUN_00d8b360()
 }
 
 // @f3 0x00d8b380
+// Exit code: destroys the setting "fAIInteriorSpectatorDetection".
 namespace f3m_00d8b380 {
 
 struct Target
@@ -40345,6 +42168,7 @@ void __cdecl FUN_00d8b380()
 }
 
 // @f3 0x00d8b4e0
+// Exit code: destroys the setting "sFirstPersonSkeleton".
 namespace Thunk_00d8b4e0
 {
 struct Owner
@@ -40361,6 +42185,7 @@ void FUN_00d8b4e0()
 }
 
 // @f3 0x00d8b3c0
+// Exit code: destroys the setting "fAIAwareofPlayerTimer".
 namespace f3m_00d8b3c0 {
 
 struct Target
@@ -40378,6 +42203,7 @@ void __cdecl FUN_00d8b3c0()
 }
 
 // @f3 0x00d8da50
+// Exit code: destroys the setting "iMineDisarmExperience".
 namespace f3_00d8da50 {
 struct Obj {
     void FUN_00403170();
@@ -40390,6 +42216,7 @@ void __cdecl FUN_00d8da50() {
 }
 
 // @f3 0x00d8b3d0
+// Exit code: destroys the setting "fAIConversationExploreTime".
 namespace f3m_00d8b3d0 {
 
 struct Target
@@ -40407,6 +42234,7 @@ void __cdecl FUN_00d8b3d0()
 }
 
 // @f3 0x00d8b3e0
+// Exit code: destroys the setting "fPowerAttackDelay".
 namespace f3m_00d8b3e0 {
 
 struct Target
@@ -40424,6 +42252,7 @@ void __cdecl FUN_00d8b3e0()
 }
 
 // @f3 0x00d8b3f0
+// Exit code: destroys the setting "fVanityModeDelay".
 namespace f3m_00d8b3f0 {
 
 struct Target
@@ -40441,6 +42270,7 @@ void __cdecl FUN_00d8b3f0()
 }
 
 // @f3 0x00d8b400
+// Exit code: destroys the setting "fVanityModeWheelInMult".
 namespace f3m_00d8b400 {
 
 struct Target
@@ -40458,6 +42288,7 @@ void __cdecl FUN_00d8b400()
 }
 
 // @f3 0x00d8d500
+// Exit code: destroys the setting "fMarksmanFatigueBurnPerSecond".
 namespace f3_00d8d500 {
 struct Obj {
     void FUN_00403170();
@@ -40470,6 +42301,7 @@ void __cdecl FUN_00d8d500() {
 }
 
 // @f3 0x00d924b0
+// Exit code: destroys the setting "sBeardflushed".
 namespace f3_00d924b0 {
 struct Obj {
     void FUN_00403170();
@@ -40482,6 +42314,7 @@ void __cdecl FUN_00d924b0() {
 }
 
 // @f3 0x00d8bd70
+// Exit code: destroys the setting "fAVDSkillExplosivesBase".
 namespace f3_00d8bd70 {
 struct Obj {
     void FUN_00403170();
@@ -40494,6 +42327,7 @@ void __cdecl FUN_00d8bd70() {
 }
 
 // @f3 0x00d92990
+// Exit code: destroys the setting "sRSMEyelids".
 namespace f3_00d92990 {
 struct Obj {
     void FUN_00403170();
@@ -40506,6 +42340,7 @@ void __cdecl FUN_00d92990() {
 }
 
 // @f3 0x00d92ed0
+// Exit code: destroys the setting "sRepairSkillTooLow".
 namespace f3_00d92ed0 {
 struct Obj {
     void FUN_00403170();
@@ -40518,6 +42353,7 @@ void __cdecl FUN_00d92ed0() {
 }
 
 // @f3 0x00d8d190
+// Exit code: destroys the setting "fWeaponConditionSpread9".
 namespace f3_00d8d190 {
 struct Obj {
     void FUN_00403170();
@@ -40530,6 +42366,7 @@ void __cdecl FUN_00d8d190() {
 }
 
 // @f3 0x00d8eb60
+// Exit code: destroys the setting "iCrimeGoldMurder".
 namespace f3_00d8eb60 {
 struct Obj {
     void FUN_00403170();
@@ -40542,6 +42379,7 @@ void __cdecl FUN_00d8eb60() {
 }
 
 // @f3 0x00d93350
+// Exit code: destroys the setting "sCameraPitch".
 namespace f3_00d93350 {
 struct Obj {
     void FUN_00403170();
@@ -40554,6 +42392,7 @@ void __cdecl FUN_00d93350() {
 }
 
 // @f3 0x00d92110
+// Exit code: destroys the setting "sFaceheavy".
 namespace f3_00d92110 {
 struct Obj {
     void FUN_00403170();
@@ -40566,6 +42405,7 @@ void __cdecl FUN_00d92110() {
 }
 
 // @f3 0x00d93340
+// Exit code: destroys the setting "sYSensitivity".
 namespace f3_00d93340 {
 struct Obj {
     void FUN_00403170();
@@ -40578,6 +42418,7 @@ void __cdecl FUN_00d93340() {
 }
 
 // @f3 0x00d92c70
+// Exit code: destroys the setting "sRSMShapeOption54".
 namespace f3_00d92c70 {
 struct Obj {
     void FUN_00403170();
@@ -40590,6 +42431,7 @@ void __cdecl FUN_00d92c70() {
 }
 
 // @f3 0x00d8cff0
+// Exit code: destroys the setting "fWeaponConditionRateOfFire4".
 namespace f3_00d8cff0 {
 struct Obj {
     void FUN_00403170();
@@ -40602,6 +42444,7 @@ void __cdecl FUN_00d8cff0() {
 }
 
 // @f3 0x00d8ec90
+// Exit code: destroys the setting "iTrainingSkills".
 namespace f3_00d8ec90 {
 struct Obj {
     void FUN_00403170();
@@ -40614,6 +42457,7 @@ void __cdecl FUN_00d8ec90() {
 }
 
 // @f3 0x00d8b510
+// Exit code: destroys the setting "fFirstPersonHandFollowMult".
 namespace f3m_00d8b510 {
 
 struct Target
@@ -40631,6 +42475,7 @@ void __cdecl FUN_00d8b510()
 }
 
 // @f3 0x00d8b520
+// Exit code: destroys the setting "fFirstPersonHandChaseSeconds".
 namespace f3m_00d8b520 {
 
 struct Target
@@ -40648,6 +42493,7 @@ void __cdecl FUN_00d8b520()
 }
 
 // @f3 0x00d8b540
+// Exit code: destroys the setting "fFirstPersonCameraMult".
 namespace f3m_00d8b540 {
 
 struct Target
@@ -40665,6 +42511,7 @@ void __cdecl FUN_00d8b540()
 }
 
 // @f3 0x00d8b570
+// Exit code: destroys the setting "iInventoryMenuIdleDelay".
 namespace f3m_00d8b570 {
 
 struct Target
@@ -40682,6 +42529,7 @@ void __cdecl FUN_00d8b570()
 }
 
 // @f3 0x00d8b590
+// Exit code: destroys the setting "fPCTurnAnimDeltaThreshold".
 namespace f3m_00d8b590 {
 
 struct Target
@@ -40699,6 +42547,7 @@ void __cdecl FUN_00d8b590()
 }
 
 // @f3 0x00d8b5a0
+// Exit code: destroys the setting "fPCTurnAnimMinTime".
 namespace f3m_00d8b5a0 {
 
 struct Target
@@ -40716,6 +42565,7 @@ void __cdecl FUN_00d8b5a0()
 }
 
 // @f3 0x00d8b5c0
+// Exit code: destroys the setting "iActorTurnDegree".
 namespace f3m_00d8b5c0 {
 
 struct Target
@@ -40733,6 +42583,7 @@ void __cdecl FUN_00d8b5c0()
 }
 
 // @f3 0x00d8b5d0
+// Exit code: destroys the setting "iActorKeepTurnDegree".
 namespace f3m_00d8b5d0 {
 
 struct Target
@@ -40750,6 +42601,7 @@ void __cdecl FUN_00d8b5d0()
 }
 
 // @f3 0x00d8b600
+// Exit code: destroys the setting "fOverShoulderPosX".
 namespace f3m_00d8b600 {
 
 struct Target
@@ -40767,6 +42619,7 @@ void __cdecl FUN_00d8b600()
 }
 
 // @f3 0x00d8c510
+// Exit code: destroys the setting "fCombatFiringArcStationaryTurnMult".
 namespace f3_00d8c510 {
 struct Obj {
     void FUN_00403170();
@@ -40779,6 +42632,7 @@ void __cdecl FUN_00d8c510() {
 }
 
 // @f3 0x00d8b610
+// Exit code: destroys the setting "fOverShoulderPosZ".
 namespace f3m_00d8b610 {
 
 struct Target
@@ -40796,6 +42650,7 @@ void __cdecl FUN_00d8b610()
 }
 
 // @f3 0x00d8b630
+// Exit code: destroys the setting "fOverShoulderOffsetPointZoomingX".
 namespace f3m_00d8b630 {
 
 struct Target
@@ -40813,6 +42668,7 @@ void __cdecl FUN_00d8b630()
 }
 
 // @f3 0x00d8b650
+// Exit code: destroys the setting "fOverShoulderOffsetPointZoomingZ".
 namespace f3m_00d8b650 {
 
 struct Target
@@ -40830,6 +42686,7 @@ void __cdecl FUN_00d8b650()
 }
 
 // @f3 0x00d8b670
+// Exit code: destroys the setting "fOverShoulderOffsetPointY".
 namespace f3m_00d8b670 {
 
 struct Target
@@ -40847,6 +42704,7 @@ void __cdecl FUN_00d8b670()
 }
 
 // @f3 0x00d8b690
+// Exit code: destroys the setting "fMountedMaxLookingDown".
 namespace f3m_00d8b690 {
 
 struct Target
@@ -40864,6 +42722,7 @@ void __cdecl FUN_00d8b690()
 }
 
 // @f3 0x00d8b6d0
+// Exit code: destroys the setting "iHighResponsibility".
 namespace f3m_00d8b6d0 {
 
 struct Target
@@ -40881,6 +42740,7 @@ void __cdecl FUN_00d8b6d0()
 }
 
 // @f3 0x00d8f390
+// Exit code: destroys the setting "fBuoyancyMetal".
 namespace f3_00d8f390 {
 struct Obj {
     void FUN_00403170();
@@ -40893,6 +42753,7 @@ void __cdecl FUN_00d8f390() {
 }
 
 // @f3 0x00d8b6e0
+// Exit code: destroys the setting "fDistanceExteriorReactCombat".
 namespace f3m_00d8b6e0 {
 
 struct Target
@@ -40910,6 +42771,7 @@ void __cdecl FUN_00d8b6e0()
 }
 
 // @f3 0x00d8b6f0
+// Exit code: destroys the setting "fDistanceInteriorReactCombat".
 namespace f3m_00d8b6f0 {
 
 struct Target
@@ -40927,6 +42789,7 @@ void __cdecl FUN_00d8b6f0()
 }
 
 // @f3 0x00d8b710
+// Exit code: destroys the setting "fBowHoldTimer".
 namespace f3m_00d8b710 {
 
 struct Target
@@ -40944,6 +42807,7 @@ void __cdecl FUN_00d8b710()
 }
 
 // @f3 0x00d8b740
+// Exit code: destroys the setting "fRemoteCombatMissedAttack".
 namespace f3m_00d8b740 {
 
 struct Target
@@ -40961,6 +42825,7 @@ void __cdecl FUN_00d8b740()
 }
 
 // @f3 0x00d8b760
+// Exit code: destroys the setting "fReEquipArmorTime".
 namespace f3m_00d8b760 {
 
 struct Target
@@ -40978,6 +42843,7 @@ void __cdecl FUN_00d8b760()
 }
 
 // @f3 0x00d8b780
+// Exit code: destroys the setting "fPlayerWeaponReloadTimer".
 namespace f3m_00d8b780 {
 
 struct Target
@@ -40995,6 +42861,7 @@ void __cdecl FUN_00d8b780()
 }
 
 // @f3 0x00d8b790
+// Exit code: destroys the setting "fPlayerPipBoyLightTimer".
 namespace f3m_00d8b790 {
 
 struct Target
@@ -41012,6 +42879,7 @@ void __cdecl FUN_00d8b790()
 }
 
 // @f3 0x00d94f50
+// Exit code: destroys the setting "iXPRewardHackComputerHard".
 namespace f3_00d94f50 {
 struct Obj {
     void FUN_00403170();
@@ -41024,6 +42892,7 @@ void __cdecl FUN_00d94f50() {
 }
 
 // @f3 0x00d8b7d0
+// Exit code: destroys the setting "fDetectionActionTimer".
 namespace f3m_00d8b7d0 {
 
 struct Target
@@ -41041,6 +42910,7 @@ void __cdecl FUN_00d8b7d0()
 }
 
 // @f3 0x00d8b7e0
+// Exit code: destroys the setting "fCheckDeadBodyTimer".
 namespace f3m_00d8b7e0 {
 
 struct Target
@@ -41058,6 +42928,7 @@ void __cdecl FUN_00d8b7e0()
 }
 
 // @f3 0x00d8b820
+// Exit code: destroys the setting "fShaderShadowUpdateDistance".
 namespace f3m_00d8b820 {
 
 struct Target
@@ -41075,6 +42946,7 @@ void __cdecl FUN_00d8b820()
 }
 
 // @f3 0x00d8b830
+// Exit code: destroys the setting "fSortActorDistanceListTimer".
 namespace f3m_00d8b830 {
 
 struct Target
@@ -41092,6 +42964,7 @@ void __cdecl FUN_00d8b830()
 }
 
 // @f3 0x00d8b850
+// Exit code: destroys the setting "iStealWarnings".
 namespace f3m_00d8b850 {
 
 struct Target
@@ -41109,6 +42982,7 @@ void __cdecl FUN_00d8b850()
 }
 
 // @f3 0x00d8b860
+// Exit code: destroys the setting "iPickPocketWarnings".
 namespace f3m_00d8b860 {
 
 struct Target
@@ -41126,6 +43000,7 @@ void __cdecl FUN_00d8b860()
 }
 
 // @f3 0x00d8ed80
+// Exit code: destroys the setting "fPersJokeEner".
 namespace f3_00d8ed80 {
 struct Obj {
     void FUN_00403170();
@@ -41138,6 +43013,7 @@ void __cdecl FUN_00d8ed80() {
 }
 
 // @f3 0x00d8b890
+// Exit code: destroys the setting "fTakeBackTimerSetting".
 namespace f3m_00d8b890 {
 
 struct Target
@@ -41155,6 +43031,7 @@ void __cdecl FUN_00d8b890()
 }
 
 // @f3 0x00d8b8b0
+// Exit code: destroys the setting "fPerceptionMult".
 namespace f3m_00d8b8b0 {
 
 struct Target
@@ -41172,6 +43049,7 @@ void __cdecl FUN_00d8b8b0()
 }
 
 // @f3 0x00d8b8d0
+// Exit code: destroys the setting "fAmbushOverRideRadiusforPlayerDetection".
 namespace f3m_00d8b8d0 {
 
 struct Target
@@ -41189,6 +43067,7 @@ void __cdecl FUN_00d8b8d0()
 }
 
 // @f3 0x00d8b8e0
+// Exit code: destroys the setting "fSandBoxSearchRadius".
 namespace f3m_00d8b8e0 {
 
 struct Target
@@ -41206,6 +43085,7 @@ void __cdecl FUN_00d8b8e0()
 }
 
 // @f3 0x00d8b900
+// Exit code: destroys the setting "iSandBoxPreventRepeatedActionTime".
 namespace f3m_00d8b900 {
 
 struct Target
@@ -41223,6 +43103,7 @@ void __cdecl FUN_00d8b900()
 }
 
 // @f3 0x00d8b910
+// Exit code: destroys the setting "iMinSandboxRescanSeconds".
 namespace f3m_00d8b910 {
 
 struct Target
@@ -41240,6 +43121,7 @@ void __cdecl FUN_00d8b910()
 }
 
 // @f3 0x00d8b920
+// Exit code: destroys the setting "iMaxSandboxRescanSeconds".
 namespace f3m_00d8b920 {
 
 struct Target
@@ -41257,6 +43139,7 @@ void __cdecl FUN_00d8b920()
 }
 
 // @f3 0x00d8b930
+// Exit code: destroys the setting "fSandboxSleepStartMin".
 namespace f3m_00d8b930 {
 
 struct Target
@@ -41274,6 +43157,7 @@ void __cdecl FUN_00d8b930()
 }
 
 // @f3 0x00d8b960
+// Exit code: destroys the setting "fSandboxSleepDurationMax".
 namespace f3m_00d8b960 {
 
 struct Target
@@ -41291,6 +43175,7 @@ void __cdecl FUN_00d8b960()
 }
 
 // @f3 0x00d8b980
+// Exit code: destroys the setting "fSandboxBreakfastMax".
 namespace f3m_00d8b980 {
 
 struct Target
@@ -41308,6 +43193,7 @@ void __cdecl FUN_00d8b980()
 }
 
 // @f3 0x00d8b9b0
+// Exit code: destroys the setting "fSandboxDinnerMin".
 namespace f3m_00d8b9b0 {
 
 struct Target
@@ -41325,6 +43211,7 @@ void __cdecl FUN_00d8b9b0()
 }
 
 // @f3 0x00d8eb90
+// Exit code: destroys the setting "iCrimeGoldTresspass".
 namespace f3_00d8eb90 {
 struct Obj {
     void FUN_00403170();
@@ -41337,6 +43224,7 @@ void __cdecl FUN_00d8eb90() {
 }
 
 // @f3 0x00d8b9c0
+// Exit code: destroys the setting "fSandboxDinnerMax".
 namespace f3m_00d8b9c0 {
 
 struct Target
@@ -41354,6 +43242,7 @@ void __cdecl FUN_00d8b9c0()
 }
 
 // @f3 0x00d8b9e0
+// Exit code: destroys the setting "fSandboxMealDurationMax".
 namespace f3m_00d8b9e0 {
 
 struct Target
@@ -41371,6 +43260,7 @@ void __cdecl FUN_00d8b9e0()
 }
 
 // @f3 0x00d8b9f0
+// Exit code: destroys the setting "fSandboxDurationBase".
 namespace f3m_00d8b9f0 {
 
 struct Target
@@ -41388,6 +43278,7 @@ void __cdecl FUN_00d8b9f0()
 }
 
 // @f3 0x00d8ba00
+// Exit code: destroys the setting "fSandboxDurationMultFurniture".
 namespace f3m_00d8ba00 {
 
 struct Target
@@ -41405,6 +43296,7 @@ void __cdecl FUN_00d8ba00()
 }
 
 // @f3 0x00d8ba10
+// Exit code: destroys the setting "fSandboxDurationMultIdleMarker".
 namespace f3m_00d8ba10 {
 
 struct Target
@@ -41422,6 +43314,7 @@ void __cdecl FUN_00d8ba10()
 }
 
 // @f3 0x00d8ba40
+// Exit code: destroys the setting "fSandboxEnergyMult".
 namespace f3m_00d8ba40 {
 
 struct Target
@@ -41439,6 +43332,7 @@ void __cdecl FUN_00d8ba40()
 }
 
 // @f3 0x00d8ba90
+// Exit code: destroys the setting "fSandboxDurationRangeMult".
 namespace f3m_00d8ba90 {
 
 struct Target
@@ -41456,6 +43350,7 @@ void __cdecl FUN_00d8ba90()
 }
 
 // @f3 0x00d8f470
+// Exit code: destroys the setting "fSplashSoundMedium".
 namespace f3_00d8f470 {
 struct Obj {
     void FUN_00403170();
@@ -41468,6 +43363,7 @@ void __cdecl FUN_00d8f470() {
 }
 
 // @f3 0x00d8baa0
+// Exit code: destroys the setting "fRadiationResistanceAvoidLevel".
 namespace f3m_00d8baa0 {
 
 struct Target
@@ -41485,6 +43381,7 @@ void __cdecl FUN_00d8baa0()
 }
 
 // @f3 0x00d8bab0
+// Exit code: destroys the setting "iSkillPointsTagSkillMult".
 namespace f3m_00d8bab0 {
 
 struct Target
@@ -41502,6 +43399,7 @@ void __cdecl FUN_00d8bab0()
 }
 
 // @f3 0x00d8bac0
+// Exit code: destroys the setting "fKarmaModKillingEvilActor".
 namespace f3m_00d8bac0 {
 
 struct Target
@@ -41519,6 +43417,7 @@ void __cdecl FUN_00d8bac0()
 }
 
 // @f3 0x00d8bad0
+// Exit code: destroys the setting "fKarmaModMurderingNonEvilNPC".
 namespace f3m_00d8bad0 {
 
 struct Target
@@ -41536,6 +43435,7 @@ void __cdecl FUN_00d8bad0()
 }
 
 // @f3 0x00d8bae0
+// Exit code: destroys the setting "fKarmaModMurderingNonEvilCreature".
 namespace f3m_00d8bae0 {
 
 struct Target
@@ -41553,6 +43453,7 @@ void __cdecl FUN_00d8bae0()
 }
 
 // @f3 0x00d8bb00
+// Exit code: destroys the setting "iKarmaMin".
 namespace f3m_00d8bb00 {
 
 struct Target
@@ -41570,6 +43471,7 @@ void __cdecl FUN_00d8bb00()
 }
 
 // @f3 0x00d93e90
+// Exit code: destroys the setting "sLoadingContentMessage".
 namespace f3_00d93e90 {
 struct Obj {
     void FUN_00403170();
@@ -41582,6 +43484,7 @@ void __cdecl FUN_00d93e90() {
 }
 
 // @f3 0x00d8bb10
+// Exit code: destroys the setting "iKarmaMax".
 namespace f3m_00d8bb10 {
 
 struct Target
@@ -41599,6 +43502,7 @@ void __cdecl FUN_00d8bb10()
 }
 
 // @f3 0x00d8bb30
+// Exit code: destroys the setting "fFollowWalkMinSlowdownMultiplier".
 namespace f3m_00d8bb30 {
 
 struct Target
@@ -41616,6 +43520,7 @@ void __cdecl FUN_00d8bb30()
 }
 
 // @f3 0x00d8bb70
+// Exit code: destroys the setting "fFollowStopZoneMinMult".
 namespace f3m_00d8bb70 {
 
 struct Target
@@ -41633,6 +43538,7 @@ void __cdecl FUN_00d8bb70()
 }
 
 // @f3 0x00d8bb80
+// Exit code: destroys the setting "fFollowWalkZoneMult".
 namespace f3m_00d8bb80 {
 
 struct Target
@@ -41650,6 +43556,7 @@ void __cdecl FUN_00d8bb80()
 }
 
 // @f3 0x00d8bbc0
+// Exit code: destroys the setting "fRadiationAvoidThreshold".
 namespace f3m_00d8bbc0 {
 
 struct Target
@@ -41667,6 +43574,7 @@ void __cdecl FUN_00d8bbc0()
 }
 
 // @f3 0x00d8bbd0
+// Exit code: destroys the setting "fDetectionLargeActorThreshold".
 namespace f3m_00d8bbd0 {
 
 struct Target
@@ -41684,6 +43592,7 @@ void __cdecl FUN_00d8bbd0()
 }
 
 // @f3 0x00d8d300
+// Exit code: destroys the setting "fCombatMinEngageDistance".
 namespace f3_00d8d300 {
 struct Obj {
     void FUN_00403170();
@@ -41696,6 +43605,7 @@ void __cdecl FUN_00d8d300() {
 }
 
 // @f3 0x00d8bc40
+// Exit code: destroys the setting "fAVDNPCHealthLevelMult".
 namespace f3m_00d8bc40 {
 
 struct Target
@@ -41713,6 +43623,7 @@ void __cdecl FUN_00d8bc40()
 }
 
 // @f3 0x00d8bc60
+// Exit code: destroys the setting "fAVDActionPointsBase".
 namespace f3m_00d8bc60 {
 
 struct Target
@@ -41730,11 +43641,13 @@ void __cdecl FUN_00d8bc60()
 }
 
 // @f3 0x00d91330
+// Exit code: destroys the setting "iHackingFlashOnDuration".
 struct ObjD91330 { void FUN_00403170(); };
 extern ObjD91330 DAT_00f63170;
 void __cdecl FUN_00d91330() { DAT_00f63170.FUN_00403170(); }
 
 // @f3 0x00d8f720
+// Exit code: destroys the setting "fRumbleShakeTimeMult".
 namespace f3_00d8f720 {
 struct Obj {
     void FUN_00403170();
@@ -41747,6 +43660,7 @@ void __cdecl FUN_00d8f720() {
 }
 
 // @f3 0x00d94be0
+// Exit code: destroys the setting "fActionPointsReload".
 namespace f3_00d94be0 {
 struct Obj {
     void FUN_00403170();
@@ -41759,6 +43673,7 @@ void __cdecl FUN_00d94be0() {
 }
 
 // @f3 0x00d8e8d0
+// Exit code: destroys the setting "fFatigueReturnBase".
 namespace f3_00d8e8d0 {
 struct Obj {
     void FUN_00403170();
@@ -41771,6 +43686,7 @@ void __cdecl FUN_00d8e8d0() {
 }
 
 // @f3 0x00d8c760
+// Exit code: destroys the setting "fCombatSearchCheckInvestigateTime".
 namespace f3_00d8c760 {
 struct Obj {
     void FUN_00403170();
@@ -41783,6 +43699,7 @@ void __cdecl FUN_00d8c760() {
 }
 
 // @f3 0x00d8d390
+// Exit code: destroys the setting "fCombatSpeakHitThreshold".
 namespace f3_00d8d390 {
 struct Obj {
     void FUN_00403170();
@@ -41795,6 +43712,7 @@ void __cdecl FUN_00d8d390() {
 }
 
 // @f3 0x00d92510
+// Exit code: destroys the setting "sEyesocketsbruised".
 namespace f3_00d92510 {
 struct Obj {
     void FUN_00403170();
@@ -41807,6 +43725,7 @@ void __cdecl FUN_00d92510() {
 }
 
 // @f3 0x00d93180
+// Exit code: destroys the setting "sCantChangeResolution".
 namespace f3_00d93180 {
 struct Obj {
     void FUN_00403170();
@@ -41819,6 +43738,7 @@ void __cdecl FUN_00d93180() {
 }
 
 // @f3 0x00d8c610
+// Exit code: destroys the setting "fCombatFleeUseDoorRestrictTime".
 namespace f3_00d8c610 {
 struct Obj {
     void FUN_00403170();
@@ -41831,6 +43751,7 @@ void __cdecl FUN_00d8c610() {
 }
 
 // @f3 0x00d94c80
+// Exit code: destroys the setting "sActionPointsAttack".
 namespace f3_00d94c80 {
 struct Obj {
     void FUN_00403170();
@@ -41843,6 +43764,7 @@ void __cdecl FUN_00d94c80() {
 }
 
 // @f3 0x00d92370
+// Exit code: destroys the setting "sMouthChin".
 namespace f3_00d92370 {
 struct Obj {
     void FUN_00403170();
@@ -41855,6 +43777,7 @@ void __cdecl FUN_00d92370() {
 }
 
 // @f3 0x00d92000
+// Exit code: destroys the setting "sReset".
 namespace f3_00d92000 {
 struct Obj {
     void FUN_00403170();
@@ -41867,6 +43790,7 @@ void __cdecl FUN_00d92000() {
 }
 
 // @f3 0x00d8bd60
+// Exit code: destroys the setting "fAVDSkillEnergyWeaponsBase".
 namespace f3m_00d8bd60 {
 
 struct Target
@@ -41884,6 +43808,7 @@ void __cdecl FUN_00d8bd60()
 }
 
 // @f3 0x00d8bdb0
+// Exit code: destroys the setting "fAVDSkillRepairBase".
 namespace f3m_00d8bdb0 {
 
 struct Target
@@ -41901,6 +43826,7 @@ void __cdecl FUN_00d8bdb0()
 }
 
 // @f3 0x00d8bdc0
+// Exit code: destroys the setting "fAVDSkillScienceBase".
 namespace f3m_00d8bdc0 {
 
 struct Target
@@ -41918,6 +43844,7 @@ void __cdecl FUN_00d8bdc0()
 }
 
 // @f3 0x00d93ed0
+// Exit code: destroys the setting "sStartANewGame".
 namespace f3_00d93ed0 {
 struct Obj {
     void FUN_00403170();
@@ -41930,6 +43857,7 @@ void __cdecl FUN_00d93ed0() {
 }
 
 // @f3 0x00d8bdd0
+// Exit code: destroys the setting "fAVDSkillSmallGunsBase".
 namespace f3m_00d8bdd0 {
 
 struct Target
@@ -41947,6 +43875,7 @@ void __cdecl FUN_00d8bdd0()
 }
 
 // @f3 0x00d8bde0
+// Exit code: destroys the setting "fAVDSkillSneakBase".
 namespace f3m_00d8bde0 {
 
 struct Target
@@ -41964,6 +43893,7 @@ void __cdecl FUN_00d8bde0()
 }
 
 // @f3 0x00d8bdf0
+// Exit code: destroys the setting "fAVDSkillSpeechBase".
 namespace f3m_00d8bdf0 {
 
 struct Target
@@ -41981,6 +43911,7 @@ void __cdecl FUN_00d8bdf0()
 }
 
 // @f3 0x00d8be00
+// Exit code: destroys the setting "fAVDSkillUnarmedBase".
 namespace f3m_00d8be00 {
 
 struct Target
@@ -41998,6 +43929,7 @@ void __cdecl FUN_00d8be00()
 }
 
 // @f3 0x00d8be10
+// Exit code: destroys the setting "fAVDSkillPrimaryBonusMult".
 namespace f3m_00d8be10 {
 
 struct Target
@@ -42015,6 +43947,7 @@ void __cdecl FUN_00d8be10()
 }
 
 // @f3 0x00d8be40
+// Exit code: destroys the setting "fAVDPoisonResistEnduranceOffset".
 namespace f3m_00d8be40 {
 
 struct Target
@@ -42032,6 +43965,7 @@ void __cdecl FUN_00d8be40()
 }
 
 // @f3 0x00d8c4d0
+// Exit code: destroys the setting "fCombatGuardFollowBufferDistance".
 namespace f3_00d8c4d0 {
 struct Obj {
     void FUN_00403170();
@@ -42044,6 +43978,7 @@ void __cdecl FUN_00d8c4d0() {
 }
 
 // @f3 0x00d8bea0
+// Exit code: destroys the setting "fAIMeleeArmorMult".
 namespace f3m_00d8bea0 {
 
 struct Target
@@ -42061,6 +43996,7 @@ void __cdecl FUN_00d8bea0()
 }
 
 // @f3 0x00d8beb0
+// Exit code: destroys the setting "fAIMeleeHandMult".
 namespace f3m_00d8beb0 {
 
 struct Target
@@ -42078,6 +44014,7 @@ void __cdecl FUN_00d8beb0()
 }
 
 // @f3 0x00d8bec0
+// Exit code: destroys the setting "fAIRangedWeaponMult".
 namespace f3m_00d8bec0 {
 
 struct Target
@@ -42095,6 +44032,7 @@ void __cdecl FUN_00d8bec0()
 }
 
 // @f3 0x00d8bef0
+// Exit code: destroys the setting "fAIFleeHealthMult".
 namespace f3m_00d8bef0 {
 
 struct Target
@@ -42112,6 +44050,7 @@ void __cdecl FUN_00d8bef0()
 }
 
 // @f3 0x00d8bf10
+// Exit code: destroys the setting "fAIFleeConfMult".
 namespace f3m_00d8bf10 {
 
 struct Target
@@ -42129,6 +44068,7 @@ void __cdecl FUN_00d8bf10()
 }
 
 // @f3 0x00d8bf20
+// Exit code: destroys the setting "iAIFleeMaxHitCount".
 namespace f3m_00d8bf20 {
 
 struct Target
@@ -42146,6 +44086,7 @@ void __cdecl FUN_00d8bf20()
 }
 
 // @f3 0x00d8bf30
+// Exit code: destroys the setting "fAIFleeSuccessTimeout".
 namespace f3m_00d8bf30 {
 
 struct Target
@@ -42163,6 +44104,7 @@ void __cdecl FUN_00d8bf30()
 }
 
 // @f3 0x00d938f0
+// Exit code: destroys the setting "sVATSMessageZeroChance".
 namespace f3_00d938f0 {
 struct Obj {
     void FUN_00403170();
@@ -42175,6 +44117,7 @@ void __cdecl FUN_00d938f0() {
 }
 
 // @f3 0x00d8bf50
+// Exit code: destroys the setting "fAIDodgeDecisionBase".
 namespace f3m_00d8bf50 {
 
 struct Target
@@ -42192,6 +44135,7 @@ void __cdecl FUN_00d8bf50()
 }
 
 // @f3 0x00d8bf60
+// Exit code: destroys the setting "fAIDodgeWalkChance".
 namespace f3m_00d8bf60 {
 
 struct Target
@@ -42209,6 +44153,7 @@ void __cdecl FUN_00d8bf60()
 }
 
 // @f3 0x00d8bf70
+// Exit code: destroys the setting "fAIDodgeVerticalRangedAttackMult".
 namespace f3m_00d8bf70 {
 
 struct Target
@@ -42226,6 +44171,7 @@ void __cdecl FUN_00d8bf70()
 }
 
 // @f3 0x00d8bf90
+// Exit code: destroys the setting "fAIFaceTargetAnimationAngle".
 namespace f3m_00d8bf90 {
 
 struct Target
@@ -42243,6 +44189,7 @@ void __cdecl FUN_00d8bf90()
 }
 
 // @f3 0x00d8bfb0
+// Exit code: destroys the setting "iCombatTargetPlayerSoftCap".
 namespace f3m_00d8bfb0 {
 
 struct Target
@@ -42260,6 +44207,7 @@ void __cdecl FUN_00d8bfb0()
 }
 
 // @f3 0x00d8bfc0
+// Exit code: destroys the setting "fCombatSplashDamageMinRadius".
 namespace f3m_00d8bfc0 {
 
 struct Target
@@ -42277,6 +44225,7 @@ void __cdecl FUN_00d8bfc0()
 }
 
 // @f3 0x00d8bff0
+// Exit code: destroys the setting "iAvoidHurtingNonTargetsResponsibility".
 namespace f3m_00d8bff0 {
 
 struct Target
@@ -42294,6 +44243,7 @@ void __cdecl FUN_00d8bff0()
 }
 
 // @f3 0x00d8c000
+// Exit code: destroys the setting "fDangerousProjectileExplosionDamage".
 namespace f3m_00d8c000 {
 
 struct Target
@@ -42311,6 +44261,7 @@ void __cdecl FUN_00d8c000()
 }
 
 // @f3 0x00d8c010
+// Exit code: destroys the setting "fDangerousProjectileExplosionRadius".
 namespace f3m_00d8c010 {
 
 struct Target
@@ -42328,6 +44279,7 @@ void __cdecl FUN_00d8c010()
 }
 
 // @f3 0x00d8c030
+// Exit code: destroys the setting "fDangerousObjectExplosionRadius".
 namespace f3m_00d8c030 {
 
 struct Target
@@ -42345,6 +44297,7 @@ void __cdecl FUN_00d8c030()
 }
 
 // @f3 0x00d8c070
+// Exit code: destroys the setting "fCombatFindBetterWeaponTime".
 namespace f3m_00d8c070 {
 
 struct Target
@@ -42362,6 +44315,7 @@ void __cdecl FUN_00d8c070()
 }
 
 // @f3 0x00d90cc0
+// Exit code: destroys the setting "sNo".
 namespace f3_00d90cc0 {
 struct Obj {
     void FUN_00403170();
@@ -42374,6 +44328,7 @@ void __cdecl FUN_00d90cc0() {
 }
 
 // @f3 0x00d8c080
+// Exit code: destroys the setting "fCombatDisarmedFindBetterWeaponTime".
 namespace f3m_00d8c080 {
 
 struct Target
@@ -42391,6 +44346,7 @@ void __cdecl FUN_00d8c080()
 }
 
 // @f3 0x00d8c090
+// Exit code: destroys the setting "fCombatDisarmedFindBetterWeaponInitialTime".
 namespace f3m_00d8c090 {
 
 struct Target
@@ -42408,6 +44364,7 @@ void __cdecl FUN_00d8c090()
 }
 
 // @f3 0x00d8c0a0
+// Exit code: destroys the setting "fPickupWeaponMinDPSImprovementPercent".
 namespace f3m_00d8c0a0 {
 
 struct Target
@@ -42425,6 +44382,7 @@ void __cdecl FUN_00d8c0a0()
 }
 
 // @f3 0x00d8c0f0
+// Exit code: destroys the setting "fPickupWeaponRangedDistanceMin".
 namespace f3m_00d8c0f0 {
 
 struct Target
@@ -42442,6 +44400,7 @@ void __cdecl FUN_00d8c0f0()
 }
 
 // @f3 0x00d8c130
+// Exit code: destroys the setting "fPickupWeaponRangedMeleeDPSRatioThreshold".
 namespace f3m_00d8c130 {
 
 struct Target
@@ -42459,6 +44418,7 @@ void __cdecl FUN_00d8c130()
 }
 
 // @f3 0x00d8c150
+// Exit code: destroys the setting "fPickupWeaponMeleeWeaponDPSMult".
 namespace f3m_00d8c150 {
 
 struct Target
@@ -42476,6 +44436,7 @@ void __cdecl FUN_00d8c150()
 }
 
 // @f3 0x00d92270
+// Exit code: destroys the setting "sForeheadsmall".
 namespace f3_00d92270 {
 struct Obj {
     void FUN_00403170();
@@ -42488,6 +44449,7 @@ void __cdecl FUN_00d92270() {
 }
 
 // @f3 0x00d8c170
+// Exit code: destroys the setting "fGrenadeHighArcSpeedPercentage".
 namespace f3m_00d8c170 {
 
 struct Target
@@ -42505,6 +44467,7 @@ void __cdecl FUN_00d8c170()
 }
 
 // @f3 0x00d8c190
+// Exit code: destroys the setting "fCoverFiredProjectileExpireTime".
 namespace f3m_00d8c190 {
 
 struct Target
@@ -42522,6 +44485,7 @@ void __cdecl FUN_00d8c190()
 }
 
 // @f3 0x00d8c1d0
+// Exit code: destroys the setting "fEmbeddedWeaponSwitchTime".
 namespace f3m_00d8c1d0 {
 
 struct Target
@@ -42539,6 +44503,7 @@ void __cdecl FUN_00d8c1d0()
 }
 
 // @f3 0x00d8c1e0
+// Exit code: destroys the setting "fMovementTargetAvoidRadiusMult".
 namespace f3m_00d8c1e0 {
 
 struct Target
@@ -42556,6 +44521,7 @@ void __cdecl FUN_00d8c1e0()
 }
 
 // @f3 0x00d8c1f0
+// Exit code: destroys the setting "fMovementTargetAvoidRadius".
 namespace f3m_00d8c1f0 {
 
 struct Target
@@ -42573,6 +44539,7 @@ void __cdecl FUN_00d8c1f0()
 }
 
 // @f3 0x00d8c220
+// Exit code: destroys the setting "fMovementNearTargetAvoidCost".
 namespace f3m_00d8c220 {
 
 struct Target
@@ -42590,6 +44557,7 @@ void __cdecl FUN_00d8c220()
 }
 
 // @f3 0x00d8c230
+// Exit code: destroys the setting "fCombatIronSightsDistance".
 namespace f3m_00d8c230 {
 
 struct Target
@@ -42607,6 +44575,7 @@ void __cdecl FUN_00d8c230()
 }
 
 // @f3 0x00d905b0
+// Exit code: destroys the setting "fMagicTelekinesisThrow".
 namespace f3_00d905b0 {
 struct Obj {
     void FUN_00403170();
@@ -42619,6 +44588,7 @@ void __cdecl FUN_00d905b0() {
 }
 
 // @f3 0x00d8c240
+// Exit code: destroys the setting "fCombatIronSightsRangeMult".
 namespace f3m_00d8c240 {
 
 struct Target
@@ -42636,6 +44606,7 @@ void __cdecl FUN_00d8c240()
 }
 
 // @f3 0x00d8c250
+// Exit code: destroys the setting "fTargetMovedRepathLength".
 namespace f3m_00d8c250 {
 
 struct Target
@@ -42653,6 +44624,7 @@ void __cdecl FUN_00d8c250()
 }
 
 // @f3 0x00d8c260
+// Exit code: destroys the setting "fTargetMovedCoveredMoveRepathLength".
 namespace f3m_00d8c260 {
 
 struct Target
@@ -42670,6 +44642,7 @@ void __cdecl FUN_00d8c260()
 }
 
 // @f3 0x00d8c270
+// Exit code: destroys the setting "fTargetMovedRepathLengthLow".
 namespace f3m_00d8c270 {
 
 struct Target
@@ -42687,6 +44660,7 @@ void __cdecl FUN_00d8c270()
 }
 
 // @f3 0x00d8c280
+// Exit code: destroys the setting "iBallisticProjectilePathPickSegments".
 namespace f3m_00d8c280 {
 
 struct Target
@@ -42704,6 +44678,7 @@ void __cdecl FUN_00d8c280()
 }
 
 // @f3 0x00d8c290
+// Exit code: destroys the setting "fGrenadeThrowHitFractionThreshold".
 namespace f3m_00d8c290 {
 
 struct Target
@@ -42721,6 +44696,7 @@ void __cdecl FUN_00d8c290()
 }
 
 // @f3 0x00d8c2d0
+// Exit code: destroys the setting "fAutomaticWeaponBurstCooldownTime".
 namespace f3m_00d8c2d0 {
 
 struct Target
@@ -42738,6 +44714,7 @@ void __cdecl FUN_00d8c2d0()
 }
 
 // @f3 0x00d93860
+// Exit code: destroys the setting "sVatsBodyPart".
 namespace f3_00d93860 {
 struct Obj {
     void FUN_00403170();
@@ -42750,6 +44727,7 @@ void __cdecl FUN_00d93860() {
 }
 
 // @f3 0x00d8c2f0
+// Exit code: destroys the setting "fCombatCurrentWeaponAbsoluteMaxRangeMult".
 namespace f3m_00d8c2f0 {
 
 struct Target
@@ -42767,6 +44745,7 @@ void __cdecl FUN_00d8c2f0()
 }
 
 // @f3 0x00d8c300
+// Exit code: destroys the setting "fCombatProjectileMaxRangeOptimalMult".
 namespace f3m_00d8c300 {
 
 struct Target
@@ -42784,6 +44763,7 @@ void __cdecl FUN_00d8c300()
 }
 
 // @f3 0x00d8c330
+// Exit code: destroys the setting "fCombatMissileImpaleDepth".
 namespace f3m_00d8c330 {
 
 struct Target
@@ -42801,6 +44781,7 @@ void __cdecl FUN_00d8c330()
 }
 
 // @f3 0x00d8c340
+// Exit code: destroys the setting "fCombatPathingLookAheadDelta".
 namespace f3m_00d8c340 {
 
 struct Target
@@ -42818,6 +44799,7 @@ void __cdecl FUN_00d8c340()
 }
 
 // @f3 0x00d8c360
+// Exit code: destroys the setting "fCoveredAdvanceMinAdvanceDistanceMax".
 namespace f3m_00d8c360 {
 
 struct Target
@@ -42835,6 +44817,7 @@ void __cdecl FUN_00d8c360()
 }
 
 // @f3 0x00d8c370
+// Exit code: destroys the setting "fCombatGroupFleeingTargetLostRemoveTime".
 namespace f3m_00d8c370 {
 
 struct Target
@@ -42852,6 +44835,7 @@ void __cdecl FUN_00d8c370()
 }
 
 // @f3 0x00d8c3c0
+// Exit code: destroys the setting "fCombatTargetLostRemoveDistance".
 namespace f3m_00d8c3c0 {
 
 struct Target
@@ -42869,6 +44853,7 @@ void __cdecl FUN_00d8c3c0()
 }
 
 // @f3 0x00d8c3e0
+// Exit code: destroys the setting "fCombatSearchTargetHiddenRemoveTime".
 namespace f3m_00d8c3e0 {
 
 struct Target
@@ -42886,6 +44871,7 @@ void __cdecl FUN_00d8c3e0()
 }
 
 // @f3 0x00d8c400
+// Exit code: destroys the setting "fCombatLOSBufferTime".
 namespace f3m_00d8c400 {
 
 struct Target
@@ -42903,6 +44889,7 @@ void __cdecl FUN_00d8c400()
 }
 
 // @f3 0x00d8c410
+// Exit code: destroys the setting "fCombatDetectionBufferTime".
 namespace f3m_00d8c410 {
 
 struct Target
@@ -42920,6 +44907,7 @@ void __cdecl FUN_00d8c410()
 }
 
 // @f3 0x00d8c430
+// Exit code: destroys the setting "fCombatFollowSneakFollowRadius".
 namespace f3m_00d8c430 {
 
 struct Target
@@ -42937,6 +44925,7 @@ void __cdecl FUN_00d8c430()
 }
 
 // @f3 0x00d94bb0
+// Exit code: destroys the setting "fActionPointsAttackLauncher".
 namespace f3_00d94bb0 {
 struct Obj {
     void FUN_00403170();
@@ -42949,6 +44938,7 @@ void __cdecl FUN_00d94bb0() {
 }
 
 // @f3 0x00d8c440
+// Exit code: destroys the setting "fCombatFollowRadiusMult".
 namespace f3m_00d8c440 {
 
 struct Target
@@ -42966,6 +44956,7 @@ void __cdecl FUN_00d8c440()
 }
 
 // @f3 0x00d8c4a0
+// Exit code: destroys the setting "fCombatGuardRadiusMult".
 namespace f3m_00d8c4a0 {
 
 struct Target
@@ -42983,6 +44974,7 @@ void __cdecl FUN_00d8c4a0()
 }
 
 // @f3 0x00d936a0
+// Exit code: destroys the setting "sStatsEffects".
 namespace f3_00d936a0 {
 struct Obj {
     void FUN_00403170();
@@ -42995,6 +44987,7 @@ void __cdecl FUN_00d936a0() {
 }
 
 // @f3 0x00d91bc0
+// Exit code: destroys the setting "sTune".
 namespace f3_00d91bc0 {
 struct Obj {
     void FUN_00403170();
@@ -43007,6 +45000,7 @@ void __cdecl FUN_00d91bc0() {
 }
 
 // @f3 0x00d8d930
+// Exit code: destroys the setting "fVATSTargetActorHeightPanMult".
 namespace f3_00d8d930 {
 struct Obj {
     void FUN_00403170();
@@ -43019,6 +45013,7 @@ void __cdecl FUN_00d8d930() {
 }
 
 // @f3 0x00d94300
+// Exit code: destroys the setting "sRadioSignalLost".
 namespace f3_00d94300 {
 struct Obj {
     void FUN_00403170();
@@ -43031,6 +45026,7 @@ void __cdecl FUN_00d94300() {
 }
 
 // @f3 0x00d8e430
+// Exit code: destroys the setting "fVATSMaxChance".
 namespace f3_00d8e430 {
 struct Obj {
     void FUN_00403170();
@@ -43043,6 +45039,7 @@ void __cdecl FUN_00d8e430() {
 }
 
 // @f3 0x00d93890
+// Exit code: destroys the setting "iVATSConcentratedFireBonus".
 namespace f3_00d93890 {
 struct Obj {
     void FUN_00403170();
@@ -43055,6 +45052,7 @@ void __cdecl FUN_00d93890() {
 }
 
 // @f3 0x00d8d350
+// Exit code: destroys the setting "fCombatSpeakAttackChance".
 namespace f3_00d8d350 {
 struct Obj {
     void FUN_00403170();
@@ -43067,6 +45065,7 @@ void __cdecl FUN_00d8d350() {
 }
 
 // @f3 0x00d933b0
+// Exit code: destroys the setting "sEffectsVolume".
 namespace f3_00d933b0 {
 struct Obj {
     void FUN_00403170();
@@ -43079,6 +45078,7 @@ void __cdecl FUN_00d933b0() {
 }
 
 // @f3 0x00d92c40
+// Exit code: destroys the setting "sRSMShapeOption50".
 namespace f3_00d92c40 {
 struct Obj {
     void FUN_00403170();
@@ -43091,6 +45091,7 @@ void __cdecl FUN_00d92c40() {
 }
 
 // @f3 0x00d90810
+// Exit code: destroys the setting "fShockGlowColorG".
 namespace f3_00d90810 {
 struct Obj {
     void FUN_00403170();
@@ -43103,6 +45104,7 @@ void __cdecl FUN_00d90810() {
 }
 
 // @f3 0x00d90e80
+// Exit code: destroys the setting "sQuestUpdatedText".
 namespace f3_00d90e80 {
 struct Obj {
     void FUN_00403170();
@@ -43115,6 +45117,7 @@ void __cdecl FUN_00d90e80() {
 }
 
 // @f3 0x00d8bc70
+// Exit code: destroys the setting "fAVDCarryWeightMult".
 namespace Thunk_00d8bc70
 {
 struct Owner
@@ -43131,6 +45134,7 @@ void FUN_00d8bc70()
 }
 
 // @f3 0x00d8bc90
+// Exit code: destroys the setting "fAVDDefaultBodyPartCondition".
 namespace Thunk_00d8bc90
 {
 struct Owner
@@ -43147,6 +45151,7 @@ void FUN_00d8bc90()
 }
 
 // @f3 0x00d93ee0
+// Exit code: destroys the setting "sLoadThisGame".
 namespace f3_00d93ee0 {
 struct Obj {
     void FUN_00403170();
@@ -43159,6 +45164,7 @@ void __cdecl FUN_00d93ee0() {
 }
 
 // @f3 0x00d8bca0
+// Exit code: destroys the setting "fAVDHealRateEndurance6Bonus".
 namespace Thunk_00d8bca0
 {
 struct Owner
@@ -43175,6 +45181,7 @@ void FUN_00d8bca0()
 }
 
 // @f3 0x00d8bcb0
+// Exit code: destroys the setting "fAVDHealRateEndurance7Bonus".
 namespace Thunk_00d8bcb0
 {
 struct Owner
@@ -43191,6 +45198,7 @@ void FUN_00d8bcb0()
 }
 
 // @f3 0x00d8bcc0
+// Exit code: destroys the setting "fAVDHealRateEndurance8Bonus".
 namespace Thunk_00d8bcc0
 {
 struct Owner
@@ -43207,6 +45215,7 @@ void FUN_00d8bcc0()
 }
 
 // @f3 0x00d8bd00
+// Exit code: destroys the setting "fAVDCritLuckMult".
 namespace Thunk_00d8bd00
 {
 struct Owner
@@ -43223,6 +45232,7 @@ void FUN_00d8bd00()
 }
 
 // @f3 0x00d8bd20
+// Exit code: destroys the setting "fAVDMeleeDamageStrengthMult".
 namespace Thunk_00d8bd20
 {
 struct Owner
@@ -43239,6 +45249,7 @@ void FUN_00d8bd20()
 }
 
 // @f3 0x00d8bd40
+// Exit code: destroys the setting "fAVDSkillBarterBase".
 namespace Thunk_00d8bd40
 {
 struct Owner
@@ -43255,6 +45266,7 @@ void FUN_00d8bd40()
 }
 
 // @f3 0x00d8c4b0
+// Exit code: destroys the setting "fCombatGuardRadiusMin".
 namespace f3m_00d8c4b0 {
 
 struct Target
@@ -43272,6 +45284,7 @@ void __cdecl FUN_00d8c4b0()
 }
 
 // @f3 0x00d8c4c0
+// Exit code: destroys the setting "fCombatLocationTargetRadiusMin".
 namespace f3m_00d8c4c0 {
 
 struct Target
@@ -43289,6 +45302,7 @@ void __cdecl FUN_00d8c4c0()
 }
 
 // @f3 0x00d8c4f0
+// Exit code: destroys the setting "fCombatItemBuffTimer".
 namespace f3m_00d8c4f0 {
 
 struct Target
@@ -43306,6 +45320,7 @@ void __cdecl FUN_00d8c4f0()
 }
 
 // @f3 0x00d8c500
+// Exit code: destroys the setting "fCombatInventoryUpdateTimer".
 namespace f3m_00d8c500 {
 
 struct Target
@@ -43323,6 +45338,7 @@ void __cdecl FUN_00d8c500()
 }
 
 // @f3 0x00d8c540
+// Exit code: destroys the setting "fCombatHideFailedTargetDistance".
 namespace f3m_00d8c540 {
 
 struct Target
@@ -43340,6 +45356,7 @@ void __cdecl FUN_00d8c540()
 }
 
 // @f3 0x00d8c560
+// Exit code: destroys the setting "fCombatFleeMinAllyDistance".
 namespace f3m_00d8c560 {
 
 struct Target
@@ -43357,6 +45374,7 @@ void __cdecl FUN_00d8c560()
 }
 
 // @f3 0x00d919e0
+// Exit code: destroys the setting "sInventoryAmmoTab".
 namespace f3_00d919e0 {
 struct Obj {
     void FUN_00403170();
@@ -43369,6 +45387,7 @@ void __cdecl FUN_00d919e0() {
 }
 
 // @f3 0x00d8c570
+// Exit code: destroys the setting "fCombatFleeMaxAllyDistance".
 namespace f3m_00d8c570 {
 
 struct Target
@@ -43386,6 +45405,7 @@ void __cdecl FUN_00d8c570()
 }
 
 // @f3 0x00d8c590
+// Exit code: destroys the setting "fCombatFleeMinCoverDistance".
 namespace f3m_00d8c590 {
 
 struct Target
@@ -43403,6 +45423,7 @@ void __cdecl FUN_00d8c590()
 }
 
 // @f3 0x00d8c5d0
+// Exit code: destroys the setting "fCombatFleeTargetAvoidRadius".
 namespace f3m_00d8c5d0 {
 
 struct Target
@@ -43420,6 +45441,7 @@ void __cdecl FUN_00d8c5d0()
 }
 
 // @f3 0x00d8c630
+// Exit code: destroys the setting "fCombatFleeDoorTargetCheckDistance".
 namespace f3m_00d8c630 {
 
 struct Target
@@ -43437,6 +45459,7 @@ void __cdecl FUN_00d8c630()
 }
 
 // @f3 0x00d8c640
+// Exit code: destroys the setting "fCombatSearchUpdateTime".
 namespace f3m_00d8c640 {
 
 struct Target
@@ -43454,6 +45477,7 @@ void __cdecl FUN_00d8c640()
 }
 
 // @f3 0x00d8c650
+// Exit code: destroys the setting "fCombatSearchAreaUpdateTime".
 namespace f3m_00d8c650 {
 
 struct Target
@@ -43471,6 +45495,7 @@ void __cdecl FUN_00d8c650()
 }
 
 // @f3 0x00d8c660
+// Exit code: destroys the setting "fCombatSearchSightRadius".
 namespace f3m_00d8c660 {
 
 struct Target
@@ -43488,6 +45513,7 @@ void __cdecl FUN_00d8c660()
 }
 
 // @f3 0x00d8c6c0
+// Exit code: destroys the setting "fCombatSearchInteriorMaxRadius".
 namespace f3m_00d8c6c0 {
 
 struct Target
@@ -43505,6 +45531,7 @@ void __cdecl FUN_00d8c6c0()
 }
 
 // @f3 0x00d8c6d0
+// Exit code: destroys the setting "fCombatSearchBufferDistance".
 namespace f3m_00d8c6d0 {
 
 struct Target
@@ -43522,6 +45549,7 @@ void __cdecl FUN_00d8c6d0()
 }
 
 // @f3 0x00d8c6e0
+// Exit code: destroys the setting "fCombatSearchLocationRemoveDistance".
 namespace f3m_00d8c6e0 {
 
 struct Target
@@ -43539,6 +45567,7 @@ void __cdecl FUN_00d8c6e0()
 }
 
 // @f3 0x00d8c6f0
+// Exit code: destroys the setting "iCombatSearchMaxSearchDoorFailure".
 namespace f3m_00d8c6f0 {
 
 struct Target
@@ -43556,6 +45585,7 @@ void __cdecl FUN_00d8c6f0()
 }
 
 // @f3 0x00d904a0
+// Exit code: destroys the setting "fMagicSunDamageScreenGlowRateDown".
 namespace f3_00d904a0 {
 struct Obj {
     void FUN_00403170();
@@ -43568,6 +45598,7 @@ void __cdecl FUN_00d904a0() {
 }
 
 // @f3 0x00d8c710
+// Exit code: destroys the setting "fCombatSearchCheckDestinationMaxDistance".
 namespace f3m_00d8c710 {
 
 struct Target
@@ -43585,6 +45616,7 @@ void __cdecl FUN_00d8c710()
 }
 
 // @f3 0x00d8c730
+// Exit code: destroys the setting "fCombatSearchCheckDestinationMinDistance".
 namespace f3m_00d8c730 {
 
 struct Target
@@ -43602,6 +45634,7 @@ void __cdecl FUN_00d8c730()
 }
 
 // @f3 0x00d8cc50
+// Exit code: destroys the setting "fAutoAimMissRatioHigh".
 namespace Thunk_00d8cc50
 {
 struct Owner
@@ -43618,6 +45651,7 @@ void FUN_00d8cc50()
 }
 
 // @f3 0x00d8c770
+// Exit code: destroys the setting "fCombatSearchCheckInvestigateInitialTime".
 namespace f3m_00d8c770 {
 
 struct Target
@@ -43635,6 +45669,7 @@ void __cdecl FUN_00d8c770()
 }
 
 // @f3 0x00d8cc80
+// Exit code: destroys the setting "fIronSightsDOFStrengthCap".
 namespace Thunk_00d8cc80
 {
 struct Owner
@@ -43651,6 +45686,7 @@ void FUN_00d8cc80()
 }
 
 // @f3 0x00d8c790
+// Exit code: destroys the setting "fCombatSearchCheckDoorMovingDistance".
 namespace f3m_00d8c790 {
 
 struct Target
@@ -43668,6 +45704,7 @@ void __cdecl FUN_00d8c790()
 }
 
 // @f3 0x00d8cca0
+// Exit code: destroys the setting "fIronSightsDOFRange".
 namespace Thunk_00d8cca0
 {
 struct Owner
@@ -43684,6 +45721,7 @@ void FUN_00d8cca0()
 }
 
 // @f3 0x00d8c7a0
+// Exit code: destroys the setting "fCombatSearchCheckDoorLowDistance".
 namespace f3m_00d8c7a0 {
 
 struct Target
@@ -43701,6 +45739,7 @@ void __cdecl FUN_00d8c7a0()
 }
 
 // @f3 0x00d8cd00
+// Exit code: destroys the setting "fVATSRadialStart".
 namespace Thunk_00d8cd00
 {
 struct Owner
@@ -43717,6 +45756,7 @@ void FUN_00d8cd00()
 }
 
 // @f3 0x00d8c7f0
+// Exit code: destroys the setting "fCombatDialogueFireExplosiveMaxElapsedTime".
 namespace f3m_00d8c7f0 {
 
 struct Target
@@ -43734,6 +45774,7 @@ void __cdecl FUN_00d8c7f0()
 }
 
 // @f3 0x00d8cd20
+// Exit code: destroys the setting "fIronSightsGunMotionBlur".
 namespace Thunk_00d8cd20
 {
 struct Owner
@@ -43750,6 +45791,7 @@ void FUN_00d8cd20()
 }
 
 // @f3 0x00d97f20
+// Exit code: destroys the setting "iMolotovTest".
 namespace f3_00d97f20 {
 struct Obj {
     void FUN_00403170();
@@ -43762,6 +45804,7 @@ void __cdecl FUN_00d97f20() {
 }
 
 // @f3 0x00d8c800
+// Exit code: destroys the setting "fCombatDialogueAvoidThreatMinElapsedTime".
 namespace f3m_00d8c800 {
 
 struct Target
@@ -43779,6 +45822,7 @@ void __cdecl FUN_00d8c800()
 }
 
 // @f3 0x00d8cd30
+// Exit code: destroys the setting "fMotionBlur".
 namespace Thunk_00d8cd30
 {
 struct Owner
@@ -43795,6 +45839,7 @@ void FUN_00d8cd30()
 }
 
 // @f3 0x00d8c860
+// Exit code: destroys the setting "fCombatDetectionDialogueIdleMinElapsedTime".
 namespace f3m_00d8c860 {
 
 struct Target
@@ -43812,6 +45857,7 @@ void __cdecl FUN_00d8c860()
 }
 
 // @f3 0x00d8cd70
+// Exit code: destroys the setting "fVATSShotBurstTime".
 namespace Thunk_00d8cd70
 {
 struct Owner
@@ -43828,6 +45874,7 @@ void FUN_00d8cd70()
 }
 
 // @f3 0x00d8c870
+// Exit code: destroys the setting "fCombatDetectionDialogueIdleMaxElapsedTime".
 namespace f3m_00d8c870 {
 
 struct Target
@@ -43845,6 +45892,7 @@ void __cdecl FUN_00d8c870()
 }
 
 // @f3 0x00d8cd90
+// Exit code: destroys the setting "iVATSCameraHitDist".
 namespace Thunk_00d8cd90
 {
 struct Owner
@@ -43861,6 +45909,7 @@ void FUN_00d8cd90()
 }
 
 // @f3 0x00d8c880
+// Exit code: destroys the setting "fCombatThreatExtrudeVelocityThreshold".
 namespace f3m_00d8c880 {
 
 struct Target
@@ -43878,6 +45927,7 @@ void __cdecl FUN_00d8c880()
 }
 
 // @f3 0x00d8c8d0
+// Exit code: destroys the setting "fCombatThreatDangerousObjectHealth".
 namespace f3m_00d8c8d0 {
 
 struct Target
@@ -43895,6 +45945,7 @@ void __cdecl FUN_00d8c8d0()
 }
 
 // @f3 0x00d8c920
+// Exit code: destroys the setting "fCombatMusicStopTime".
 namespace f3m_00d8c920 {
 
 struct Target
@@ -43912,6 +45963,7 @@ void __cdecl FUN_00d8c920()
 }
 
 // @f3 0x00d8c930
+// Exit code: destroys the setting "fCombatMusicNearCombatInnerRadius".
 namespace f3m_00d8c930 {
 
 struct Target
@@ -43929,6 +45981,7 @@ void __cdecl FUN_00d8c930()
 }
 
 // @f3 0x00d900f0
+// Exit code: destroys the setting "fMagicCasterSkillCostMult".
 namespace f3_00d900f0 {
 struct Obj {
     void FUN_00403170();
@@ -43941,6 +45994,7 @@ void __cdecl FUN_00d900f0() {
 }
 
 // @f3 0x00d8c950
+// Exit code: destroys the setting "fCombatMusicPlayerTargetedThreatRatio".
 namespace f3m_00d8c950 {
 
 struct Target
@@ -43958,6 +46012,7 @@ void __cdecl FUN_00d8c950()
 }
 
 // @f3 0x00d8c960
+// Exit code: destroys the setting "fCombatMusicGroupThreatRatioTimer".
 namespace f3m_00d8c960 {
 
 struct Target
@@ -43975,6 +46030,7 @@ void __cdecl FUN_00d8c960()
 }
 
 // @f3 0x00d8c970
+// Exit code: destroys the setting "fCombatMusicGroupThreatRatioMin".
 namespace f3m_00d8c970 {
 
 struct Target
@@ -43992,6 +46048,7 @@ void __cdecl FUN_00d8c970()
 }
 
 // @f3 0x00d8c990
+// Exit code: destroys the setting "fCombatMusicPlayerNearStrengthMult".
 namespace f3m_00d8c990 {
 
 struct Target
@@ -44009,6 +46066,7 @@ void __cdecl FUN_00d8c990()
 }
 
 // @f3 0x00d8c9b0
+// Exit code: destroys the setting "fCombatClusterUpdateTime".
 namespace f3m_00d8c9b0 {
 
 struct Target
@@ -44026,6 +46084,7 @@ void __cdecl FUN_00d8c9b0()
 }
 
 // @f3 0x00d8c9c0
+// Exit code: destroys the setting "fCombatYieldTime".
 namespace f3m_00d8c9c0 {
 
 struct Target
@@ -44043,6 +46102,7 @@ void __cdecl FUN_00d8c9c0()
 }
 
 // @f3 0x00d8c9d0
+// Exit code: destroys the setting "fCombatYieldRetryTime".
 namespace f3m_00d8c9d0 {
 
 struct Target
@@ -44060,6 +46120,7 @@ void __cdecl FUN_00d8c9d0()
 }
 
 // @f3 0x00d94680
+// Exit code: destroys the setting "fTrackMinZ".
 namespace f3_00d94680 {
 struct Obj {
     void FUN_00403170();
@@ -44072,6 +46133,7 @@ void __cdecl FUN_00d94680() {
 }
 
 // @f3 0x00d8c9e0
+// Exit code: destroys the setting "fCombatStrengthUpdateTime".
 namespace f3m_00d8c9e0 {
 
 struct Target
@@ -44089,6 +46151,7 @@ void __cdecl FUN_00d8c9e0()
 }
 
 // @f3 0x00d8cda0
+// Exit code: destroys the setting "fVATSCameraMaxTime".
 namespace Thunk_00d8cda0
 {
 struct Owner
@@ -44105,6 +46168,7 @@ void FUN_00d8cda0()
 }
 
 // @f3 0x00d8cde0
+// Exit code: destroys the setting "fVATSPlaybackDelay".
 namespace Thunk_00d8cde0
 {
 struct Owner
@@ -44121,6 +46185,7 @@ void FUN_00d8cde0()
 }
 
 // @f3 0x00d8c9f0
+// Exit code: destroys the setting "fCombatThreatRatioUpdateTime".
 namespace f3m_00d8c9f0 {
 
 struct Target
@@ -44138,6 +46203,7 @@ void __cdecl FUN_00d8c9f0()
 }
 
 // @f3 0x00d8cdf0
+// Exit code: destroys the setting "fVATSCamTransRBStrengthCap".
 namespace Thunk_00d8cdf0
 {
 struct Owner
@@ -44154,6 +46220,7 @@ void FUN_00d8cdf0()
 }
 
 // @f3 0x00d8ca10
+// Exit code: destroys the setting "fCombatConfidenceModifierMin".
 namespace f3m_00d8ca10 {
 
 struct Target
@@ -44171,6 +46238,7 @@ void __cdecl FUN_00d8ca10()
 }
 
 // @f3 0x00d8ce10
+// Exit code: destroys the setting "fVATSCamTransRBStart".
 namespace Thunk_00d8ce10
 {
 struct Owner
@@ -44187,6 +46255,7 @@ void FUN_00d8ce10()
 }
 
 // @f3 0x00d8ca50
+// Exit code: destroys the setting "fCombatLowMaxAttackDistance".
 namespace f3m_00d8ca50 {
 
 struct Target
@@ -44204,6 +46273,7 @@ void __cdecl FUN_00d8ca50()
 }
 
 // @f3 0x00d8ca60
+// Exit code: destroys the setting "fAIPowerAttackCreatureChance".
 namespace f3m_00d8ca60 {
 
 struct Target
@@ -44221,6 +46291,7 @@ void __cdecl FUN_00d8ca60()
 }
 
 // @f3 0x00d8ce30
+// Exit code: destroys the setting "fVATSCamTransRBDownStart".
 namespace Thunk_00d8ce30
 {
 struct Owner
@@ -44237,6 +46308,7 @@ void FUN_00d8ce30()
 }
 
 // @f3 0x00d8ca70
+// Exit code: destroys the setting "fAIPowerAttackNPCChance".
 namespace f3m_00d8ca70 {
 
 struct Target
@@ -44254,6 +46326,7 @@ void __cdecl FUN_00d8ca70()
 }
 
 // @f3 0x00d8ce80
+// Exit code: destroys the setting "fVATSStrangerOdds".
 namespace Thunk_00d8ce80
 {
 struct Owner
@@ -44270,6 +46343,7 @@ void FUN_00d8ce80()
 }
 
 // @f3 0x00d8ca80
+// Exit code: destroys the setting "fAIPowerAttackRecoilBonus".
 namespace f3m_00d8ca80 {
 
 struct Target
@@ -44287,6 +46361,7 @@ void __cdecl FUN_00d8ca80()
 }
 
 // @f3 0x00d8ced0
+// Exit code: destroys the setting "fVATSGrenadeSuccessMaxDistance".
 namespace Thunk_00d8ced0
 {
 struct Owner
@@ -44303,6 +46378,7 @@ void FUN_00d8ced0()
 }
 
 // @f3 0x00d8cee0
+// Exit code: destroys the setting "fVATSCriticalChanceBonus".
 namespace Thunk_00d8cee0
 {
 struct Owner
@@ -44319,6 +46395,7 @@ void FUN_00d8cee0()
 }
 
 // @f3 0x00d8cac0
+// Exit code: destroys the setting "fDamageWeaponMult".
 namespace f3m_00d8cac0 {
 
 struct Target
@@ -44336,6 +46413,7 @@ void __cdecl FUN_00d8cac0()
 }
 
 // @f3 0x00d8cad0
+// Exit code: destroys the setting "fDamageSkillBase".
 namespace f3m_00d8cad0 {
 
 struct Target
@@ -44353,6 +46431,7 @@ void __cdecl FUN_00d8cad0()
 }
 
 // @f3 0x00d8cae0
+// Exit code: destroys the setting "fDamageSkillMult".
 namespace f3m_00d8cae0 {
 
 struct Target
@@ -44370,6 +46449,7 @@ void __cdecl FUN_00d8cae0()
 }
 
 // @f3 0x00d8caf0
+// Exit code: destroys the setting "fDamageGunWeapCondBase".
 namespace f3m_00d8caf0 {
 
 struct Target
@@ -44387,6 +46467,7 @@ void __cdecl FUN_00d8caf0()
 }
 
 // @f3 0x00d90610
+// Exit code: destroys the setting "fMagicTelekinesisComplexSpringElasticity".
 namespace f3_00d90610 {
 struct Obj {
     void FUN_00403170();
@@ -44399,6 +46480,7 @@ void __cdecl FUN_00d90610() {
 }
 
 // @f3 0x00d8cb10
+// Exit code: destroys the setting "fDamageMeleeWeapCondBase".
 namespace f3m_00d8cb10 {
 
 struct Target
@@ -44416,6 +46498,7 @@ void __cdecl FUN_00d8cb10()
 }
 
 // @f3 0x00d8cb50
+// Exit code: destroys the setting "fDamageToArmorPercentage".
 namespace f3m_00d8cb50 {
 
 struct Target
@@ -44433,6 +46516,7 @@ void __cdecl FUN_00d8cb50()
 }
 
 // @f3 0x00d8cef0
+// Exit code: destroys the setting "fVATSH2HWarpDistanceMult".
 namespace Thunk_00d8cef0
 {
 struct Owner
@@ -44449,6 +46533,7 @@ void FUN_00d8cef0()
 }
 
 // @f3 0x00d8cb70
+// Exit code: destroys the setting "fDamagePowerAttackStandBonus".
 namespace f3m_00d8cb70 {
 
 struct Target
@@ -44466,6 +46551,7 @@ void __cdecl FUN_00d8cb70()
 }
 
 // @f3 0x00d8cf00
+// Exit code: destroys the setting "fVATSMeleeWarpDistanceMult".
 namespace Thunk_00d8cf00
 {
 struct Owner
@@ -44482,6 +46568,7 @@ void FUN_00d8cf00()
 }
 
 // @f3 0x00d8cb80
+// Exit code: destroys the setting "fDamagePowerAttackSideBonus".
 namespace f3m_00d8cb80 {
 
 struct Target
@@ -44499,6 +46586,7 @@ void __cdecl FUN_00d8cb80()
 }
 
 // @f3 0x00d8cf10
+// Exit code: destroys the setting "fVATSAutomaticMeleeDamageMult".
 namespace Thunk_00d8cf10
 {
 struct Owner
@@ -44515,6 +46603,7 @@ void FUN_00d8cf10()
 }
 
 // @f3 0x00d8cf20
+// Exit code: destroys the setting "fWeaponConditionJam1".
 namespace Thunk_00d8cf20
 {
 struct Owner
@@ -44531,6 +46620,7 @@ void FUN_00d8cf20()
 }
 
 // @f3 0x00d8cba0
+// Exit code: destroys the setting "fDamagePowerAttackForwardBonus".
 namespace f3m_00d8cba0 {
 
 struct Target
@@ -44548,6 +46638,7 @@ void __cdecl FUN_00d8cba0()
 }
 
 // @f3 0x00d8cf30
+// Exit code: destroys the setting "fWeaponConditionJam2".
 namespace Thunk_00d8cf30
 {
 struct Owner
@@ -44564,6 +46655,7 @@ void FUN_00d8cf30()
 }
 
 // @f3 0x00d8cbb0
+// Exit code: destroys the setting "fDamageSneakAttackMult".
 namespace f3m_00d8cbb0 {
 
 struct Target
@@ -44581,6 +46673,7 @@ void __cdecl FUN_00d8cbb0()
 }
 
 // @f3 0x00d8cf40
+// Exit code: destroys the setting "fWeaponConditionJam3".
 namespace Thunk_00d8cf40
 {
 struct Owner
@@ -44597,6 +46690,7 @@ void FUN_00d8cf40()
 }
 
 // @f3 0x00d8cbd0
+// Exit code: destroys the setting "fAutoAimScreenPercentage".
 namespace f3m_00d8cbd0 {
 
 struct Target
@@ -44614,6 +46708,7 @@ void __cdecl FUN_00d8cbd0()
 }
 
 // @f3 0x00d90ab0
+// Exit code: destroys the setting "fMagicMedicineSkillMult".
 namespace f3_00d90ab0 {
 struct Obj {
     void FUN_00403170();
@@ -44626,6 +46721,7 @@ void __cdecl FUN_00d90ab0() {
 }
 
 // @f3 0x00d8cfd0
+// Exit code: destroys the setting "fWeaponConditionRateOfFire2".
 namespace Thunk_00d8cfd0
 {
 struct Owner
@@ -44642,6 +46738,7 @@ void FUN_00d8cfd0()
 }
 
 // @f3 0x00d8cbe0
+// Exit code: destroys the setting "fAutoAimMaxDegrees".
 namespace f3m_00d8cbe0 {
 
 struct Target
@@ -44659,6 +46756,7 @@ void __cdecl FUN_00d8cbe0()
 }
 
 // @f3 0x00d8cfe0
+// Exit code: destroys the setting "fWeaponConditionRateOfFire3".
 namespace Thunk_00d8cfe0
 {
 struct Owner
@@ -44675,6 +46773,7 @@ void FUN_00d8cfe0()
 }
 
 // @f3 0x00d8cbf0
+// Exit code: destroys the setting "fAutoAimMaxDegrees3rdPerson".
 namespace f3m_00d8cbf0 {
 
 struct Target
@@ -44692,6 +46791,7 @@ void __cdecl FUN_00d8cbf0()
 }
 
 // @f3 0x00d8cc20
+// Exit code: destroys the setting "fAutoAimMaxDegreesMiss".
 namespace f3m_00d8cc20 {
 
 struct Target
@@ -44709,6 +46809,7 @@ void __cdecl FUN_00d8cc20()
 }
 
 // @f3 0x00d8cc30
+// Exit code: destroys the setting "fAutoAimMeleeChaseMult".
 namespace f3m_00d8cc30 {
 
 struct Target
@@ -44726,6 +46827,7 @@ void __cdecl FUN_00d8cc30()
 }
 
 // @f3 0x00d8cc40
+// Exit code: destroys the setting "fAutoAimMissRatioLow".
 namespace f3m_00d8cc40 {
 
 struct Target
@@ -44743,6 +46845,7 @@ void __cdecl FUN_00d8cc40()
 }
 
 // @f3 0x00d92e10
+// Exit code: destroys the setting "sRSMToneOption25".
 namespace f3_00d92e10 {
 struct Obj {
     void FUN_00403170();
@@ -44755,6 +46858,7 @@ void __cdecl FUN_00d92e10() {
 }
 
 // @f3 0x00d8fac0
+// Exit code: destroys the setting "iNumExplosionDecalCDPoint".
 namespace f3_00d8fac0 {
 struct Obj {
     void FUN_00403170();
@@ -44767,6 +46871,7 @@ void __cdecl FUN_00d8fac0() {
 }
 
 // @f3 0x00d8d000
+// Exit code: destroys the setting "fWeaponConditionRateOfFire5".
 namespace Thunk_00d8d000
 {
 struct Owner
@@ -44783,6 +46888,7 @@ void FUN_00d8d000()
 }
 
 // @f3 0x00d8d030
+// Exit code: destroys the setting "fWeaponConditionRateOfFire8".
 namespace Thunk_00d8d030
 {
 struct Owner
@@ -44799,6 +46905,7 @@ void FUN_00d8d030()
 }
 
 // @f3 0x00d8d050
+// Exit code: destroys the setting "fWeaponConditionRateOfFire10".
 namespace Thunk_00d8d050
 {
 struct Owner
@@ -44815,6 +46922,7 @@ void FUN_00d8d050()
 }
 
 // @f3 0x00d8d090
+// Exit code: destroys the setting "fWeaponConditionReloadJam4".
 namespace Thunk_00d8d090
 {
 struct Owner
@@ -44831,6 +46939,7 @@ void FUN_00d8d090()
 }
 
 // @f3 0x00d8d0c0
+// Exit code: destroys the setting "fWeaponConditionReloadJam7".
 namespace Thunk_00d8d0c0
 {
 struct Owner
@@ -44847,6 +46956,7 @@ void FUN_00d8d0c0()
 }
 
 // @f3 0x00d8d0d0
+// Exit code: destroys the setting "fWeaponConditionReloadJam8".
 namespace Thunk_00d8d0d0
 {
 struct Owner
@@ -44863,6 +46973,7 @@ void FUN_00d8d0d0()
 }
 
 // @f3 0x00d8d120
+// Exit code: destroys the setting "fWeaponConditionSpread2".
 namespace Thunk_00d8d120
 {
 struct Owner
@@ -44879,6 +46990,7 @@ void FUN_00d8d120()
 }
 
 // @f3 0x00d8d130
+// Exit code: destroys the setting "fWeaponConditionSpread3".
 namespace Thunk_00d8d130
 {
 struct Owner
@@ -44895,6 +47007,7 @@ void FUN_00d8d130()
 }
 
 // @f3 0x00d8db00
+// Exit code: destroys the setting "fMinesBlinkMax".
 namespace f3_00d8db00 {
 struct Obj {
     void FUN_00403170();
@@ -44907,6 +47020,7 @@ void __cdecl FUN_00d8db00() {
 }
 
 // @f3 0x00d8d310
+// Exit code: destroys the setting "fCombatDistance".
 namespace Thunk_00d8d310
 {
 struct Owner
@@ -44923,6 +47037,7 @@ void FUN_00d8d310()
 }
 
 // @f3 0x00d8d320
+// Exit code: destroys the setting "fCombatHitConeAngle".
 namespace Thunk_00d8d320
 {
 struct Owner
@@ -44939,6 +47054,7 @@ void FUN_00d8d320()
 }
 
 // @f3 0x00d8d330
+// Exit code: destroys the setting "fCombatDeadActorHitConeMult".
 namespace Thunk_00d8d330
 {
 struct Owner
@@ -44955,6 +47071,7 @@ void FUN_00d8d330()
 }
 
 // @f3 0x00d8d340
+// Exit code: destroys the setting "fCombatStepAdvanceDistance".
 namespace Thunk_00d8d340
 {
 struct Owner
@@ -44971,6 +47088,7 @@ void FUN_00d8d340()
 }
 
 // @f3 0x00d8efc0
+// Exit code: destroys the setting "fSpeechCraftMult".
 namespace f3_00d8efc0 {
 struct Obj {
     void FUN_00403170();
@@ -44983,6 +47101,7 @@ void __cdecl FUN_00d8efc0() {
 }
 
 // @f3 0x00d8d370
+// Exit code: destroys the setting "fCombatSpeakTauntChance".
 namespace Thunk_00d8d370
 {
 struct Owner
@@ -44999,6 +47118,7 @@ void FUN_00d8d370()
 }
 
 // @f3 0x00d8d380
+// Exit code: destroys the setting "fCombatSpeakHitChance".
 namespace Thunk_00d8d380
 {
 struct Owner
@@ -45015,6 +47135,7 @@ void FUN_00d8d380()
 }
 
 // @f3 0x00d8d3b0
+// Exit code: destroys the setting "fCombatAdvanceNormalAttackChance".
 namespace Thunk_00d8d3b0
 {
 struct Owner
@@ -45031,6 +47152,7 @@ void FUN_00d8d3b0()
 }
 
 // @f3 0x00d8d3c0
+// Exit code: destroys the setting "fCombatBetweenAdvanceTimer".
 namespace Thunk_00d8d3c0
 {
 struct Owner
@@ -45047,6 +47169,7 @@ void FUN_00d8d3c0()
 }
 
 // @f3 0x00d92ef0
+// Exit code: destroys the setting "sNoRepairInCombat".
 namespace f3_00d92ef0 {
 struct Obj {
     void FUN_00403170();
@@ -45059,6 +47182,7 @@ void __cdecl FUN_00d92ef0() {
 }
 
 // @f3 0x00d8d510
+// Exit code: destroys the setting "iMarksmanFatigueBurnPerSecondSkill".
 namespace Thunk_00d8d510
 {
 struct Owner
@@ -45075,6 +47199,7 @@ void FUN_00d8d510()
 }
 
 // @f3 0x00d8d520
+// Exit code: destroys the setting "fMarksmanFatigueBurnPerShot".
 namespace Thunk_00d8d520
 {
 struct Owner
@@ -45091,6 +47216,7 @@ void FUN_00d8d520()
 }
 
 // @f3 0x00d8d550
+// Exit code: destroys the setting "fFleeDoneDistanceExterior".
 namespace Thunk_00d8d550
 {
 struct Owner
@@ -45107,6 +47233,7 @@ void FUN_00d8d550()
 }
 
 // @f3 0x00d8e770
+// Exit code: destroys the setting "fJumpFallRiderMult".
 namespace f3_00d8e770 {
 struct Obj {
     void FUN_00403170();
@@ -45119,6 +47246,7 @@ void __cdecl FUN_00d8e770() {
 }
 
 // @f3 0x00d8d560
+// Exit code: destroys the setting "fFleeDoneDistanceInterior".
 namespace Thunk_00d8d560
 {
 struct Owner
@@ -45135,6 +47263,7 @@ void FUN_00d8d560()
 }
 
 // @f3 0x00d8d570
+// Exit code: destroys the setting "fAICombatFleeScoreThreshold".
 namespace Thunk_00d8d570
 {
 struct Owner
@@ -45151,6 +47280,7 @@ void FUN_00d8d570()
 }
 
 // @f3 0x00d8d590
+// Exit code: destroys the setting "fGunSpreadCondMult".
 namespace Thunk_00d8d590
 {
 struct Owner
@@ -45167,6 +47297,7 @@ void FUN_00d8d590()
 }
 
 // @f3 0x00d8d5a0
+// Exit code: destroys the setting "fGunSpreadSkillBase".
 namespace Thunk_00d8d5a0
 {
 struct Owner
@@ -45183,6 +47314,7 @@ void FUN_00d8d5a0()
 }
 
 // @f3 0x00d8d5b0
+// Exit code: destroys the setting "fGunSpreadSkillMult".
 namespace Thunk_00d8d5b0
 {
 struct Owner
@@ -45199,6 +47331,7 @@ void FUN_00d8d5b0()
 }
 
 // @f3 0x00d90640
+// Exit code: destroys the setting "fMagicTelekinesisLiftPowerMult".
 namespace f3_00d90640 {
 struct Obj {
     void FUN_00403170();
@@ -45211,6 +47344,7 @@ void __cdecl FUN_00d90640() {
 }
 
 // @f3 0x00d94850
+// Exit code: destroys the setting "fEyeHeadingMinOffsetEmotionNeutral".
 namespace f3_00d94850 {
 struct Obj {
     void FUN_00403170();
@@ -45223,6 +47357,7 @@ void __cdecl FUN_00d94850() {
 }
 
 // @f3 0x00d90340
+// Exit code: destroys the setting "fMagicCloudFindTargetTime".
 namespace f3_00d90340 {
 struct Obj {
     void FUN_00403170();
@@ -45235,6 +47370,7 @@ void __cdecl FUN_00d90340() {
 }
 
 // @f3 0x00d8db90
+// Exit code: destroys the setting "sBloodParticleDefault".
 namespace f3_00d8db90 {
 struct Obj {
     void FUN_00403170();
@@ -45247,6 +47383,7 @@ void __cdecl FUN_00d8db90() {
 }
 
 // @f3 0x00d91c20
+// Exit code: destroys the setting "sLocalMapTabText".
 namespace f3_00d91c20 {
 struct Obj {
     void FUN_00403170();
@@ -45259,6 +47396,7 @@ void __cdecl FUN_00d91c20() {
 }
 
 // @f3 0x00d8d140
+// Exit code: destroys the setting "fWeaponConditionSpread4".
 namespace f3m_00d8d140 {
 
 struct Target
@@ -45276,6 +47414,7 @@ void __cdecl FUN_00d8d140()
 }
 
 // @f3 0x00d8d150
+// Exit code: destroys the setting "fWeaponConditionSpread5".
 namespace f3m_00d8d150 {
 
 struct Target
@@ -45293,6 +47432,7 @@ void __cdecl FUN_00d8d150()
 }
 
 // @f3 0x00d8d160
+// Exit code: destroys the setting "fWeaponConditionSpread6".
 namespace f3m_00d8d160 {
 
 struct Target
@@ -45310,6 +47450,7 @@ void __cdecl FUN_00d8d160()
 }
 
 // @f3 0x00d8d170
+// Exit code: destroys the setting "fWeaponConditionSpread7".
 namespace f3m_00d8d170 {
 
 struct Target
@@ -45327,6 +47468,7 @@ void __cdecl FUN_00d8d170()
 }
 
 // @f3 0x00d8eda0
+// Exit code: destroys the setting "fPersJokeStre".
 namespace f3_00d8eda0 {
 struct Obj {
     void FUN_00403170();
@@ -45339,6 +47481,7 @@ void __cdecl FUN_00d8eda0() {
 }
 
 // @f3 0x00d8d1a0
+// Exit code: destroys the setting "fWeaponConditionSpread10".
 namespace f3m_00d8d1a0 {
 
 struct Target
@@ -45356,6 +47499,7 @@ void __cdecl FUN_00d8d1a0()
 }
 
 // @f3 0x00d8d1b0
+// Exit code: destroys the setting "fHandDamageSkillBase".
 namespace f3m_00d8d1b0 {
 
 struct Target
@@ -45373,6 +47517,7 @@ void __cdecl FUN_00d8d1b0()
 }
 
 // @f3 0x00d8d1c0
+// Exit code: destroys the setting "fHandDamageSkillMult".
 namespace f3m_00d8d1c0 {
 
 struct Target
@@ -45390,6 +47535,7 @@ void __cdecl FUN_00d8d1c0()
 }
 
 // @f3 0x00d8d1d0
+// Exit code: destroys the setting "fHandDamageStrengthBase".
 namespace f3m_00d8d1d0 {
 
 struct Target
@@ -45407,6 +47553,7 @@ void __cdecl FUN_00d8d1d0()
 }
 
 // @f3 0x00d8d1e0
+// Exit code: destroys the setting "fHandDamageStrengthMult".
 namespace f3m_00d8d1e0 {
 
 struct Target
@@ -45424,6 +47571,7 @@ void __cdecl FUN_00d8d1e0()
 }
 
 // @f3 0x00d8d1f0
+// Exit code: destroys the setting "fHandHealthMin".
 namespace f3m_00d8d1f0 {
 
 struct Target
@@ -45441,6 +47589,7 @@ void __cdecl FUN_00d8d1f0()
 }
 
 // @f3 0x00d8d200
+// Exit code: destroys the setting "fHandHealthMax".
 namespace f3m_00d8d200 {
 
 struct Target
@@ -45458,6 +47607,7 @@ void __cdecl FUN_00d8d200()
 }
 
 // @f3 0x00d8d210
+// Exit code: destroys the setting "fHandFatigueDamageMult".
 namespace f3m_00d8d210 {
 
 struct Target
@@ -45475,6 +47625,7 @@ void __cdecl FUN_00d8d210()
 }
 
 // @f3 0x00d8d220
+// Exit code: destroys the setting "fHandFatigueDamageBase".
 namespace f3m_00d8d220 {
 
 struct Target
@@ -45492,6 +47643,7 @@ void __cdecl FUN_00d8d220()
 }
 
 // @f3 0x00d8d260
+// Exit code: destroys the setting "iArmorDamageHelmChance".
 namespace f3m_00d8d260 {
 
 struct Target
@@ -45509,6 +47661,7 @@ void __cdecl FUN_00d8d260()
 }
 
 // @f3 0x00d8d2b0
+// Exit code: destroys the setting "fBlockSkillMult".
 namespace f3m_00d8d2b0 {
 
 struct Target
@@ -45526,6 +47679,7 @@ void __cdecl FUN_00d8d2b0()
 }
 
 // @f3 0x00d92a00
+// Exit code: destroys the setting "sRSMShapeOption03".
 namespace f3_00d92a00 {
 struct Obj {
     void FUN_00403170();
@@ -45538,6 +47692,7 @@ void __cdecl FUN_00d92a00() {
 }
 
 // @f3 0x00d8d2d0
+// Exit code: destroys the setting "fBlockAmountWeaponMult".
 namespace f3m_00d8d2d0 {
 
 struct Target
@@ -45555,6 +47710,7 @@ void __cdecl FUN_00d8d2d0()
 }
 
 // @f3 0x00d8d2e0
+// Exit code: destroys the setting "fBlockAmountHandToHandMult".
 namespace f3m_00d8d2e0 {
 
 struct Target
@@ -45572,6 +47728,7 @@ void __cdecl FUN_00d8d2e0()
 }
 
 // @f3 0x00d8d3e0
+// Exit code: destroys the setting "fKnockdownAgilBase".
 namespace f3m_00d8d3e0 {
 
 struct Target
@@ -45589,6 +47746,7 @@ void __cdecl FUN_00d8d3e0()
 }
 
 // @f3 0x00d8d400
+// Exit code: destroys the setting "fKnockdownDamageBase".
 namespace f3m_00d8d400 {
 
 struct Target
@@ -45606,6 +47764,7 @@ void __cdecl FUN_00d8d400()
 }
 
 // @f3 0x00d8d410
+// Exit code: destroys the setting "fKnockdownDamageMult".
 namespace f3m_00d8d410 {
 
 struct Target
@@ -45623,6 +47782,7 @@ void __cdecl FUN_00d8d410()
 }
 
 // @f3 0x00d8d420
+// Exit code: destroys the setting "fKnockdownChance".
 namespace f3m_00d8d420 {
 
 struct Target
@@ -45640,6 +47800,7 @@ void __cdecl FUN_00d8d420()
 }
 
 // @f3 0x00d93ef0
+// Exit code: destroys the setting "sDelete".
 namespace f3_00d93ef0 {
 struct Obj {
     void FUN_00403170();
@@ -45652,6 +47813,7 @@ void __cdecl FUN_00d93ef0() {
 }
 
 // @f3 0x00d8d440
+// Exit code: destroys the setting "fKnockbackAgilMult".
 namespace f3m_00d8d440 {
 
 struct Target
@@ -45669,6 +47831,7 @@ void __cdecl FUN_00d8d440()
 }
 
 // @f3 0x00d8d450
+// Exit code: destroys the setting "fKnockbackDamageBase".
 namespace f3m_00d8d450 {
 
 struct Target
@@ -45686,6 +47849,7 @@ void __cdecl FUN_00d8d450()
 }
 
 // @f3 0x00d8d460
+// Exit code: destroys the setting "fKnockbackDamageMult".
 namespace f3m_00d8d460 {
 
 struct Target
@@ -45703,6 +47867,7 @@ void __cdecl FUN_00d8d460()
 }
 
 // @f3 0x00d8d470
+// Exit code: destroys the setting "fKnockbackForceMax".
 namespace f3m_00d8d470 {
 
 struct Target
@@ -45720,6 +47885,7 @@ void __cdecl FUN_00d8d470()
 }
 
 // @f3 0x00d8d480
+// Exit code: destroys the setting "fKnockbackTime".
 namespace f3m_00d8d480 {
 
 struct Target
@@ -45737,6 +47903,7 @@ void __cdecl FUN_00d8d480()
 }
 
 // @f3 0x00d8d4a0
+// Exit code: destroys the setting "fFatigueAttackWeaponMult".
 namespace f3m_00d8d4a0 {
 
 struct Target
@@ -45754,6 +47921,7 @@ void __cdecl FUN_00d8d4a0()
 }
 
 // @f3 0x00d8d4b0
+// Exit code: destroys the setting "fPowerAttackFatiguePenalty".
 namespace f3m_00d8d4b0 {
 
 struct Target
@@ -45771,6 +47939,7 @@ void __cdecl FUN_00d8d4b0()
 }
 
 // @f3 0x00d924f0
+// Exit code: destroys the setting "sBeardgoatee".
 namespace f3_00d924f0 {
 struct Obj {
     void FUN_00403170();
@@ -45783,6 +47952,7 @@ void __cdecl FUN_00d924f0() {
 }
 
 // @f3 0x00d8d4f0
+// Exit code: destroys the setting "fFatigueBlockSkillMult".
 namespace f3m_00d8d4f0 {
 
 struct Target
@@ -45800,6 +47970,7 @@ void __cdecl FUN_00d8d4f0()
 }
 
 // @f3 0x00d8d5c0
+// Exit code: destroys the setting "fGunSpreadArmBase".
 namespace f3m_00d8d5c0 {
 
 struct Target
@@ -45817,6 +47988,7 @@ void __cdecl FUN_00d8d5c0()
 }
 
 // @f3 0x00d8d5e0
+// Exit code: destroys the setting "fGunSpreadNPCArmBase".
 namespace f3m_00d8d5e0 {
 
 struct Target
@@ -45834,6 +48006,7 @@ void __cdecl FUN_00d8d5e0()
 }
 
 // @f3 0x00d8d5f0
+// Exit code: destroys the setting "fGunSpreadNPCArmMult".
 namespace f3m_00d8d5f0 {
 
 struct Target
@@ -45851,6 +48024,7 @@ void __cdecl FUN_00d8d5f0()
 }
 
 // @f3 0x00d8d600
+// Exit code: destroys the setting "fGunSpreadHeadBase".
 namespace f3m_00d8d600 {
 
 struct Target
@@ -45868,6 +48042,7 @@ void __cdecl FUN_00d8d600()
 }
 
 // @f3 0x00d8d610
+// Exit code: destroys the setting "fGunSpreadHeadMult".
 namespace f3m_00d8d610 {
 
 struct Target
@@ -45885,6 +48060,7 @@ void __cdecl FUN_00d8d610()
 }
 
 // @f3 0x00d8d620
+// Exit code: destroys the setting "fGunSpreadDriftBase".
 namespace f3m_00d8d620 {
 
 struct Target
@@ -45902,6 +48078,7 @@ void __cdecl FUN_00d8d620()
 }
 
 // @f3 0x00d8d640
+// Exit code: destroys the setting "fGunSpreadIronSightsBase".
 namespace f3m_00d8d640 {
 
 struct Target
@@ -45919,6 +48096,7 @@ void __cdecl FUN_00d8d640()
 }
 
 // @f3 0x00d8d650
+// Exit code: destroys the setting "fGunSpreadIronSightsMult".
 namespace f3m_00d8d650 {
 
 struct Target
@@ -45936,6 +48114,7 @@ void __cdecl FUN_00d8d650()
 }
 
 // @f3 0x00d8d660
+// Exit code: destroys the setting "fGunSpreadCrouchBase".
 namespace f3m_00d8d660 {
 
 struct Target
@@ -45953,6 +48132,7 @@ void __cdecl FUN_00d8d660()
 }
 
 // @f3 0x00d8d680
+// Exit code: destroys the setting "fGunSpreadWalkBase".
 namespace f3m_00d8d680 {
 
 struct Target
@@ -45970,6 +48150,7 @@ void __cdecl FUN_00d8d680()
 }
 
 // @f3 0x00d8d690
+// Exit code: destroys the setting "fGunSpreadWalkMult".
 namespace f3m_00d8d690 {
 
 struct Target
@@ -45987,6 +48168,7 @@ void __cdecl FUN_00d8d690()
 }
 
 // @f3 0x00d8d6a0
+// Exit code: destroys the setting "fGunSpreadRunBase".
 namespace f3m_00d8d6a0 {
 
 struct Target
@@ -46004,6 +48186,7 @@ void __cdecl FUN_00d8d6a0()
 }
 
 // @f3 0x00d8d6b0
+// Exit code: destroys the setting "fGunSpreadRunMult".
 namespace f3m_00d8d6b0 {
 
 struct Target
@@ -46021,6 +48204,7 @@ void __cdecl FUN_00d8d6b0()
 }
 
 // @f3 0x00d8d7a0
+// Exit code: destroys the setting "fGrenadeAgeMax".
 namespace f3m_00d8d7a0 {
 
 struct Target
@@ -46038,6 +48222,7 @@ void __cdecl FUN_00d8d7a0()
 }
 
 // @f3 0x00d8f320
+// Exit code: destroys the setting "fBuoyancyStone".
 namespace f3_00d8f320 {
 struct Obj {
     void FUN_00403170();
@@ -46050,6 +48235,7 @@ void __cdecl FUN_00d8f320() {
 }
 
 // @f3 0x00d8d7b0
+// Exit code: destroys the setting "fMineAgeMax".
 namespace f3m_00d8d7b0 {
 
 struct Target
@@ -46067,6 +48253,7 @@ void __cdecl FUN_00d8d7b0()
 }
 
 // @f3 0x00d8d7f0
+// Exit code: destroys the setting "fArrowBounceLinearSpeed".
 namespace f3m_00d8d7f0 {
 
 struct Target
@@ -46084,6 +48271,7 @@ void __cdecl FUN_00d8d7f0()
 }
 
 // @f3 0x00d8d810
+// Exit code: destroys the setting "fArrowGravityBase".
 namespace f3m_00d8d810 {
 
 struct Target
@@ -46101,6 +48289,7 @@ void __cdecl FUN_00d8d810()
 }
 
 // @f3 0x00d8d820
+// Exit code: destroys the setting "fArrowGravityMult".
 namespace f3m_00d8d820 {
 
 struct Target
@@ -46118,6 +48307,7 @@ void __cdecl FUN_00d8d820()
 }
 
 // @f3 0x00d8e380
+// Exit code: destroys the setting "fPerkSneakAttackMeleeApprenticeMult".
 namespace f3_00d8e380 {
 struct Obj {
     void FUN_00403170();
@@ -46130,6 +48320,7 @@ void __cdecl FUN_00d8e380() {
 }
 
 // @f3 0x00d92630
+// Exit code: destroys the setting "sNasolabiallines".
 namespace f3_00d92630 {
 struct Obj {
     void FUN_00403170();
@@ -46142,6 +48333,7 @@ void __cdecl FUN_00d92630() {
 }
 
 // @f3 0x00d8d6c0
+// Exit code: destroys the setting "fGunShellRotateSpeed".
 namespace Thunk_00d8d6c0
 {
 struct Owner
@@ -46158,6 +48350,7 @@ void FUN_00d8d6c0()
 }
 
 // @f3 0x00d8d6f0
+// Exit code: destroys the setting "fGunShellDirectionRandomize".
 namespace Thunk_00d8d6f0
 {
 struct Owner
@@ -46174,6 +48367,7 @@ void FUN_00d8d6f0()
 }
 
 // @f3 0x00d8d730
+// Exit code: destroys the setting "fGunParticleCameraDistance".
 namespace Thunk_00d8d730
 {
 struct Owner
@@ -46190,6 +48384,7 @@ void FUN_00d8d730()
 }
 
 // @f3 0x00d8d740
+// Exit code: destroys the setting "fGunReferenceSkill".
 namespace Thunk_00d8d740
 {
 struct Owner
@@ -46206,6 +48401,7 @@ void FUN_00d8d740()
 }
 
 // @f3 0x00d8e240
+// Exit code: destroys the setting "fDamageArmConditionMult".
 namespace f3_00d8e240 {
 struct Obj {
     void FUN_00403170();
@@ -46218,6 +48414,7 @@ void __cdecl FUN_00d8e240() {
 }
 
 // @f3 0x00d8d750
+// Exit code: destroys the setting "fDebrisFadeTime".
 namespace Thunk_00d8d750
 {
 struct Owner
@@ -46234,6 +48431,7 @@ void FUN_00d8d750()
 }
 
 // @f3 0x00d8d760
+// Exit code: destroys the setting "iDebrisMaxCount".
 namespace Thunk_00d8d760
 {
 struct Owner
@@ -46250,6 +48448,7 @@ void FUN_00d8d760()
 }
 
 // @f3 0x00d8d780
+// Exit code: destroys the setting "fGunWobbleMultScope".
 namespace Thunk_00d8d780
 {
 struct Owner
@@ -46266,6 +48465,7 @@ void FUN_00d8d780()
 }
 
 // @f3 0x00d8d790
+// Exit code: destroys the setting "fGunWobbleChaseDriftTime".
 namespace Thunk_00d8d790
 {
 struct Owner
@@ -46282,6 +48482,7 @@ void FUN_00d8d790()
 }
 
 // @f3 0x00d8d840
+// Exit code: destroys the setting "fArrowBowTimerBase".
 namespace Thunk_00d8d840
 {
 struct Owner
@@ -46298,6 +48499,7 @@ void FUN_00d8d840()
 }
 
 // @f3 0x00d8d870
+// Exit code: destroys the setting "fArrowWeakGravity".
 namespace Thunk_00d8d870
 {
 struct Owner
@@ -46314,6 +48516,7 @@ void FUN_00d8d870()
 }
 
 // @f3 0x00d8d890
+// Exit code: destroys the setting "fVATSTargetFOVMultNear".
 namespace Thunk_00d8d890
 {
 struct Owner
@@ -46330,6 +48533,7 @@ void FUN_00d8d890()
 }
 
 // @f3 0x00d8f500
+// Exit code: destroys the setting "fGrabMaxWeightWalking".
 namespace f3_00d8f500 {
 struct Obj {
     void FUN_00403170();
@@ -46342,6 +48546,7 @@ void __cdecl FUN_00d8f500() {
 }
 
 // @f3 0x00d8d8c0
+// Exit code: destroys the setting "fVATSTargetFOVMinDist".
 namespace Thunk_00d8d8c0
 {
 struct Owner
@@ -46358,6 +48563,7 @@ void FUN_00d8d8c0()
 }
 
 // @f3 0x00d8d8e0
+// Exit code: destroys the setting "fVATSTargetRotateMult".
 namespace Thunk_00d8d8e0
 {
 struct Owner
@@ -46374,6 +48580,7 @@ void FUN_00d8d8e0()
 }
 
 // @f3 0x00d8d8f0
+// Exit code: destroys the setting "fVATSTargetScanRotateMult".
 namespace Thunk_00d8d8f0
 {
 struct Owner
@@ -46390,6 +48597,7 @@ void FUN_00d8d8f0()
 }
 
 // @f3 0x00d8d910
+// Exit code: destroys the setting "fVATSTargetActorZMultFar".
 namespace Thunk_00d8d910
 {
 struct Owner
@@ -46406,6 +48614,7 @@ void FUN_00d8d910()
 }
 
 // @f3 0x00d93240
+// Exit code: destroys the setting "sDialogSubtitles".
 namespace f3_00d93240 {
 struct Obj {
     void FUN_00403170();
@@ -46418,6 +48627,7 @@ void __cdecl FUN_00d93240() {
 }
 
 // @f3 0x00d93a20
+// Exit code: destroys the setting "sLostController".
 namespace f3_00d93a20 {
 struct Obj {
     void FUN_00403170();
@@ -46430,6 +48640,7 @@ void __cdecl FUN_00d93a20() {
 }
 
 // @f3 0x00d8df90
+// Exit code: destroys the setting "fPhysicsDamageSpeedMin".
 namespace Thunk_00d8df90
 {
 struct Owner
@@ -46446,6 +48657,7 @@ void FUN_00d8df90()
 }
 
 // @f3 0x00d8dfa0
+// Exit code: destroys the setting "fGetHitPainMult".
 namespace Thunk_00d8dfa0
 {
 struct Owner
@@ -46462,6 +48674,7 @@ void FUN_00d8dfa0()
 }
 
 // @f3 0x00d8dfd0
+// Exit code: destroys the setting "iMessIntactLimbExplodeBonus".
 namespace Thunk_00d8dfd0
 {
 struct Owner
@@ -46478,6 +48691,7 @@ void FUN_00d8dfd0()
 }
 
 // @f3 0x00d8dfe0
+// Exit code: destroys the setting "iMessCrippledLimbExplodeBonus".
 namespace Thunk_00d8dfe0
 {
 struct Owner
@@ -46494,6 +48708,7 @@ void FUN_00d8dfe0()
 }
 
 // @f3 0x00d8e000
+// Exit code: destroys the setting "iMessTorsoExplodeChance".
 namespace Thunk_00d8e000
 {
 struct Owner
@@ -46510,6 +48725,7 @@ void FUN_00d8e000()
 }
 
 // @f3 0x00d8e010
+// Exit code: destroys the setting "iCombatCrippledTorsoHitStaggerChance".
 namespace Thunk_00d8e010
 {
 struct Owner
@@ -46526,6 +48742,7 @@ void FUN_00d8e010()
 }
 
 // @f3 0x00d8e030
+// Exit code: destroys the setting "fExplodeLimbRemovalDelay".
 namespace Thunk_00d8e030
 {
 struct Owner
@@ -46542,6 +48759,7 @@ void FUN_00d8e030()
 }
 
 // @f3 0x00d8e050
+// Exit code: destroys the setting "fBloodSplatterDuration".
 namespace Thunk_00d8e050
 {
 struct Owner
@@ -46558,6 +48776,7 @@ void FUN_00d8e050()
 }
 
 // @f3 0x00d8e060
+// Exit code: destroys the setting "fBloodSplatterFadeStart".
 namespace Thunk_00d8e060
 {
 struct Owner
@@ -46574,6 +48793,7 @@ void FUN_00d8e060()
 }
 
 // @f3 0x00d8e080
+// Exit code: destroys the setting "fBloodSplatterMaxSize".
 namespace Thunk_00d8e080
 {
 struct Owner
@@ -46590,6 +48810,7 @@ void FUN_00d8e080()
 }
 
 // @f3 0x00d8e0a0
+// Exit code: destroys the setting "fBloodSplatterMaxOpacity".
 namespace Thunk_00d8e0a0
 {
 struct Owner
@@ -46606,6 +48827,7 @@ void FUN_00d8e0a0()
 }
 
 // @f3 0x00d8e0b0
+// Exit code: destroys the setting "fBloodSplatterMinOpacity2".
 namespace Thunk_00d8e0b0
 {
 struct Owner
@@ -46622,6 +48844,7 @@ void FUN_00d8e0b0()
 }
 
 // @f3 0x00d935a0
+// Exit code: destroys the setting "sLightFade".
 namespace f3_00d935a0 {
 struct Obj {
     void FUN_00403170();
@@ -46634,6 +48857,7 @@ void __cdecl FUN_00d935a0() {
 }
 
 // @f3 0x00d8e0c0
+// Exit code: destroys the setting "fBloodSplatterMaxOpacity2".
 namespace Thunk_00d8e0c0
 {
 struct Owner
@@ -46650,6 +48874,7 @@ void FUN_00d8e0c0()
 }
 
 // @f3 0x00d8e0d0
+// Exit code: destroys the setting "fBloodSplatterOpacityChance".
 namespace Thunk_00d8e0d0
 {
 struct Owner
@@ -46666,6 +48891,7 @@ void FUN_00d8e0d0()
 }
 
 // @f3 0x00d8e0f0
+// Exit code: destroys the setting "fBloodSplatterFlareSize".
 namespace Thunk_00d8e0f0
 {
 struct Owner
@@ -46682,6 +48908,7 @@ void FUN_00d8e0f0()
 }
 
 // @f3 0x00d91130
+// Exit code: destroys the setting "sHackingIntro02".
 namespace f3_00d91130 {
 struct Obj {
     void FUN_00403170();
@@ -46694,6 +48921,7 @@ void __cdecl FUN_00d91130() {
 }
 
 // @f3 0x00d8ebc0
+// Exit code: destroys the setting "fCrimeDispAttack".
 namespace f3_00d8ebc0 {
 struct Obj {
     void FUN_00403170();
@@ -46706,6 +48934,7 @@ void __cdecl FUN_00d8ebc0() {
 }
 
 // @f3 0x00d8e6e0
+// Exit code: destroys the setting "fMoveSwimRunAthleticsMult".
 namespace f3_00d8e6e0 {
 struct Obj {
     void FUN_00403170();
@@ -46718,6 +48947,7 @@ void __cdecl FUN_00d8e6e0() {
 }
 
 // @f3 0x00d8e2f0
+// Exit code: destroys the setting "fArmorRatingMax".
 namespace Thunk_00d8e2f0
 {
 struct Owner
@@ -46734,6 +48964,7 @@ void FUN_00d8e2f0()
 }
 
 // @f3 0x00d8e300
+// Exit code: destroys the setting "fArmorRatingBase".
 namespace Thunk_00d8e300
 {
 struct Owner
@@ -46750,6 +48981,7 @@ void FUN_00d8e300()
 }
 
 // @f3 0x00d8e330
+// Exit code: destroys the setting "fArmorRatingConditionMult".
 namespace Thunk_00d8e330
 {
 struct Owner
@@ -46766,6 +48998,7 @@ void FUN_00d8e330()
 }
 
 // @f3 0x00d938d0
+// Exit code: destroys the setting "fVATSMaxEngageDistance".
 namespace f3_00d938d0 {
 struct Obj {
     void FUN_00403170();
@@ -46778,6 +49011,7 @@ void __cdecl FUN_00d938d0() {
 }
 
 // @f3 0x00d8e370
+// Exit code: destroys the setting "fPerkSneakAttackMarksmanNoviceMult".
 namespace Thunk_00d8e370
 {
 struct Owner
@@ -46794,6 +49028,7 @@ void FUN_00d8e370()
 }
 
 // @f3 0x00d8e3d0
+// Exit code: destroys the setting "fPerkSneakAttackMarksmanExpertMult".
 namespace Thunk_00d8e3d0
 {
 struct Owner
@@ -46810,6 +49045,7 @@ void FUN_00d8e3d0()
 }
 
 // @f3 0x00d8e3e0
+// Exit code: destroys the setting "fPerkSneakAttackMeleeMasterMult".
 namespace Thunk_00d8e3e0
 {
 struct Owner
@@ -46826,6 +49062,7 @@ void FUN_00d8e3e0()
 }
 
 // @f3 0x00d8e400
+// Exit code: destroys the setting "iCombatDismemberPartChance".
 namespace Thunk_00d8e400
 {
 struct Owner
@@ -46842,6 +49079,7 @@ void FUN_00d8e400()
 }
 
 // @f3 0x00d935e0
+// Exit code: destroys the setting "sPleaseStandBy".
 namespace f3_00d935e0 {
 struct Obj {
     void FUN_00403170();
@@ -46854,6 +49092,7 @@ void __cdecl FUN_00d935e0() {
 }
 
 // @f3 0x00d8d940
+// Exit code: destroys the setting "fVATSMoveCameraXPercent".
 namespace f3m_00d8d940 {
 
 struct Target
@@ -46871,6 +49110,7 @@ void __cdecl FUN_00d8d940()
 }
 
 // @f3 0x00d8d960
+// Exit code: destroys the setting "fVATSMoveCameraMaxSpeed".
 namespace f3m_00d8d960 {
 
 struct Target
@@ -46888,6 +49128,7 @@ void __cdecl FUN_00d8d960()
 }
 
 // @f3 0x00d8d980
+// Exit code: destroys the setting "fVATSMoveCameraLimbMult".
 namespace f3m_00d8d980 {
 
 struct Target
@@ -46905,6 +49146,7 @@ void __cdecl FUN_00d8d980()
 }
 
 // @f3 0x00d8d9b0
+// Exit code: destroys the setting "iArrowInventoryChance".
 namespace f3m_00d8d9b0 {
 
 struct Target
@@ -46922,6 +49164,7 @@ void __cdecl FUN_00d8d9b0()
 }
 
 // @f3 0x00d92670
+// Exit code: destroys the setting "sColor".
 namespace f3_00d92670 {
 struct Obj {
     void FUN_00403170();
@@ -46934,6 +49177,7 @@ void __cdecl FUN_00d92670() {
 }
 
 // @f3 0x00d8d9c0
+// Exit code: destroys the setting "iArrowMaxRefCount".
 namespace f3m_00d8d9c0 {
 
 struct Target
@@ -46951,6 +49195,7 @@ void __cdecl FUN_00d8d9c0()
 }
 
 // @f3 0x00d8d9e0
+// Exit code: destroys the setting "fProjectileCollisionImpulseScale".
 namespace f3m_00d8d9e0 {
 
 struct Target
@@ -46968,6 +49213,7 @@ void __cdecl FUN_00d8d9e0()
 }
 
 // @f3 0x00d8da40
+// Exit code: destroys the setting "fMineExteriorRadiusMult".
 namespace f3m_00d8da40 {
 
 struct Target
@@ -46985,6 +49231,7 @@ void __cdecl FUN_00d8da40()
 }
 
 // @f3 0x00d8da80
+// Exit code: destroys the setting "fGrenadeRestitution".
 namespace f3m_00d8da80 {
 
 struct Target
@@ -47002,6 +49249,7 @@ void __cdecl FUN_00d8da80()
 }
 
 // @f3 0x00d8daa0
+// Exit code: destroys the setting "fProjectileInventoryGrenadeTimer".
 namespace f3m_00d8daa0 {
 
 struct Target
@@ -47019,6 +49267,7 @@ void __cdecl FUN_00d8daa0()
 }
 
 // @f3 0x00d8dac0
+// Exit code: destroys the setting "iProjectileMineShooterCanTrigger".
 namespace f3m_00d8dac0 {
 
 struct Target
@@ -47036,6 +49285,7 @@ void __cdecl FUN_00d8dac0()
 }
 
 // @f3 0x00d92750
+// Exit code: destroys the setting "sHairColor13".
 namespace f3_00d92750 {
 struct Obj {
     void FUN_00403170();
@@ -47048,6 +49298,7 @@ void __cdecl FUN_00d92750() {
 }
 
 // @f3 0x00d8dae0
+// Exit code: destroys the setting "fRockitDamageBonusWeightMin".
 namespace f3m_00d8dae0 {
 
 struct Target
@@ -47065,6 +49316,7 @@ void __cdecl FUN_00d8dae0()
 }
 
 // @f3 0x00d8db20
+// Exit code: destroys the setting "fMinesBlinkFast".
 namespace f3m_00d8db20 {
 
 struct Target
@@ -47082,6 +49334,7 @@ void __cdecl FUN_00d8db20()
 }
 
 // @f3 0x00d8db70
+// Exit code: destroys the setting "fWeaponClutterKnockMinClutterMass".
 namespace f3m_00d8db70 {
 
 struct Target
@@ -47099,6 +49352,7 @@ void __cdecl FUN_00d8db70()
 }
 
 // @f3 0x00d8db80
+// Exit code: destroys the setting "fWeaponClutterKnockBipedScale".
 namespace f3m_00d8db80 {
 
 struct Target
@@ -47116,6 +49370,7 @@ void __cdecl FUN_00d8db80()
 }
 
 // @f3 0x00d8dba0
+// Exit code: destroys the setting "sDismemberParticleDefault".
 namespace f3m_00d8dba0 {
 
 struct Target
@@ -47133,6 +49388,7 @@ void __cdecl FUN_00d8dba0()
 }
 
 // @f3 0x00d8dbc0
+// Exit code: destroys the setting "sBloodTextureDefault".
 namespace f3m_00d8dbc0 {
 
 struct Target
@@ -47150,6 +49406,7 @@ void __cdecl FUN_00d8dbc0()
 }
 
 // @f3 0x00d8dc20
+// Exit code: destroys the setting "fDeathForceForceMax".
 namespace f3m_00d8dc20 {
 
 struct Target
@@ -47167,6 +49424,7 @@ void __cdecl FUN_00d8dc20()
 }
 
 // @f3 0x00d92210
+// Exit code: destroys the setting "sChintall".
 namespace f3_00d92210 {
 struct Obj {
     void FUN_00403170();
@@ -47179,6 +49437,7 @@ void __cdecl FUN_00d92210() {
 }
 
 // @f3 0x00d8dc30
+// Exit code: destroys the setting "fDeathForceDamageMin".
 namespace f3m_00d8dc30 {
 
 struct Target
@@ -47196,6 +49455,7 @@ void __cdecl FUN_00d8dc30()
 }
 
 // @f3 0x00d8dc60
+// Exit code: destroys the setting "fDeathForceRangedForceMax".
 namespace f3m_00d8dc60 {
 
 struct Target
@@ -47213,6 +49473,7 @@ void __cdecl FUN_00d8dc60()
 }
 
 // @f3 0x00d8dc70
+// Exit code: destroys the setting "fDeathForceRangedDamageMin".
 namespace f3m_00d8dc70 {
 
 struct Target
@@ -47230,6 +49491,7 @@ void __cdecl FUN_00d8dc70()
 }
 
 // @f3 0x00d8dc80
+// Exit code: destroys the setting "fDeathForceRangedDamageMax".
 namespace f3m_00d8dc80 {
 
 struct Target
@@ -47247,6 +49509,7 @@ void __cdecl FUN_00d8dc80()
 }
 
 // @f3 0x00d8dca0
+// Exit code: destroys the setting "sNormalWeaponsResisted".
 namespace f3m_00d8dca0 {
 
 struct Target
@@ -47264,6 +49527,7 @@ void __cdecl FUN_00d8dca0()
 }
 
 // @f3 0x00d8dcc0
+// Exit code: destroys the setting "fAICombatUnreachableTargetPriorityMult".
 namespace f3m_00d8dcc0 {
 
 struct Target
@@ -47281,6 +49545,7 @@ void __cdecl FUN_00d8dcc0()
 }
 
 // @f3 0x00d8dcd0
+// Exit code: destroys the setting "fAICombatNoTargetLOSPriorityMult".
 namespace f3m_00d8dcd0 {
 
 struct Target
@@ -47298,6 +49563,7 @@ void __cdecl FUN_00d8dcd0()
 }
 
 // @f3 0x00d8dd40
+// Exit code: destroys the setting "fPerkLightArmorMasterRatingMult".
 namespace f3m_00d8dd40 {
 
 struct Target
@@ -47315,6 +49581,7 @@ void __cdecl FUN_00d8dd40()
 }
 
 // @f3 0x00d8dd50
+// Exit code: destroys the setting "iPerkLightArmorMasterMinSum".
 namespace f3m_00d8dd50 {
 
 struct Target
@@ -47332,6 +49599,7 @@ void __cdecl FUN_00d8dd50()
 }
 
 // @f3 0x00d8ddb0
+// Exit code: destroys the setting "fCombatMonitorBuffsTimer".
 namespace f3m_00d8ddb0 {
 
 struct Target
@@ -47349,6 +49617,7 @@ void __cdecl FUN_00d8ddb0()
 }
 
 // @f3 0x00d8ddc0
+// Exit code: destroys the setting "fCombatInTheWayTimer".
 namespace f3m_00d8ddc0 {
 
 struct Target
@@ -47366,6 +49635,7 @@ void __cdecl FUN_00d8ddc0()
 }
 
 // @f3 0x00d93b70
+// Exit code: destroys the setting "sPick".
 namespace f3_00d93b70 {
 struct Obj {
     void FUN_00403170();
@@ -47378,6 +49648,7 @@ void __cdecl FUN_00d93b70() {
 }
 
 // @f3 0x00d8de00
+// Exit code: destroys the setting "iAICombatMaxAllySummonCount".
 namespace f3m_00d8de00 {
 
 struct Target
@@ -47395,6 +49666,7 @@ void __cdecl FUN_00d8de00()
 }
 
 // @f3 0x00d8de60
+// Exit code: destroys the setting "iAICombatRestoreFatiguePercentage".
 namespace f3m_00d8de60 {
 
 struct Target
@@ -47412,6 +49684,7 @@ void __cdecl FUN_00d8de60()
 }
 
 // @f3 0x00d8de80
+// Exit code: destroys the setting "iAICombatMinDetection".
 namespace f3m_00d8de80 {
 
 struct Target
@@ -47429,6 +49702,7 @@ void __cdecl FUN_00d8de80()
 }
 
 // @f3 0x00d8dec0
+// Exit code: destroys the setting "fCombatRelativeDamageMod".
 namespace f3m_00d8dec0 {
 
 struct Target
@@ -47446,6 +49720,7 @@ void __cdecl FUN_00d8dec0()
 }
 
 // @f3 0x00d8ded0
+// Exit code: destroys the setting "fCombatDamageScale".
 namespace f3m_00d8ded0 {
 
 struct Target
@@ -47463,6 +49738,7 @@ void __cdecl FUN_00d8ded0()
 }
 
 // @f3 0x00d8dee0
+// Exit code: destroys the setting "fCombatDistanceMin".
 namespace f3m_00d8dee0 {
 
 struct Target
@@ -47480,6 +49756,7 @@ void __cdecl FUN_00d8dee0()
 }
 
 // @f3 0x00d8def0
+// Exit code: destroys the setting "fCheckPositionFallDistance".
 namespace f3m_00d8def0 {
 
 struct Target
@@ -47497,6 +49774,7 @@ void __cdecl FUN_00d8def0()
 }
 
 // @f3 0x00d909f0
+// Exit code: destroys the setting "fAbsorbSegmentLength".
 namespace f3_00d909f0 {
 struct Obj {
     void FUN_00403170();
@@ -47509,6 +49787,7 @@ void __cdecl FUN_00d909f0() {
 }
 
 // @f3 0x00d8df00
+// Exit code: destroys the setting "fAICombatSlopeDifference".
 namespace f3m_00d8df00 {
 
 struct Target
@@ -47526,6 +49805,7 @@ void __cdecl FUN_00d8df00()
 }
 
 // @f3 0x00d8df30
+// Exit code: destroys the setting "fPhysicsDamage3Mass".
 namespace f3m_00d8df30 {
 
 struct Target
@@ -47543,6 +49823,7 @@ void __cdecl FUN_00d8df30()
 }
 
 // @f3 0x00d8df70
+// Exit code: destroys the setting "fPhysicsDamageSpeedBase".
 namespace f3m_00d8df70 {
 
 struct Target
@@ -47560,6 +49841,7 @@ void __cdecl FUN_00d8df70()
 }
 
 // @f3 0x00d8df80
+// Exit code: destroys the setting "fPhysicsDamageSpeedMult".
 namespace f3m_00d8df80 {
 
 struct Target
@@ -47577,6 +49859,7 @@ void __cdecl FUN_00d8df80()
 }
 
 // @f3 0x00d8e100
+// Exit code: destroys the setting "fBloodSplatterFlareMult".
 namespace f3m_00d8e100 {
 
 struct Target
@@ -47594,6 +49877,7 @@ void __cdecl FUN_00d8e100()
 }
 
 // @f3 0x00d8e110
+// Exit code: destroys the setting "iBloodSplatterMaxCount".
 namespace f3m_00d8e110 {
 
 struct Target
@@ -47611,6 +49895,7 @@ void __cdecl FUN_00d8e110()
 }
 
 // @f3 0x00d91630
+// Exit code: destroys the setting "sKarmaMinorGained".
 namespace f3_00d91630 {
 struct Obj {
     void FUN_00403170();
@@ -47623,6 +49908,7 @@ void __cdecl FUN_00d91630() {
 }
 
 // @f3 0x00d8e130
+// Exit code: destroys the setting "sBloodSplatterColor01OPTFilename".
 namespace f3m_00d8e130 {
 
 struct Target
@@ -47640,6 +49926,7 @@ void __cdecl FUN_00d8e130()
 }
 
 // @f3 0x00d8e140
+// Exit code: destroys the setting "sBloodSplatterFlare01Filename".
 namespace f3m_00d8e140 {
 
 struct Target
@@ -47657,6 +49944,7 @@ void __cdecl FUN_00d8e140()
 }
 
 // @f3 0x00d8e150
+// Exit code: destroys the setting "fBloodSplatterCountBase".
 namespace f3m_00d8e150 {
 
 struct Target
@@ -47674,6 +49962,7 @@ void __cdecl FUN_00d8e150()
 }
 
 // @f3 0x00d8e160
+// Exit code: destroys the setting "fBloodSplatterCountDamageBase".
 namespace f3m_00d8e160 {
 
 struct Target
@@ -47691,6 +49980,7 @@ void __cdecl FUN_00d8e160()
 }
 
 // @f3 0x00d8e170
+// Exit code: destroys the setting "fBloodSplatterCountDamageMult".
 namespace f3m_00d8e170 {
 
 struct Target
@@ -47708,6 +49998,7 @@ void __cdecl FUN_00d8e170()
 }
 
 // @f3 0x00d8e180
+// Exit code: destroys the setting "fBloodSplatterCountRandomMargin".
 namespace f3m_00d8e180 {
 
 struct Target
@@ -47725,6 +50016,7 @@ void __cdecl FUN_00d8e180()
 }
 
 // @f3 0x00d8e190
+// Exit code: destroys the setting "fCombatEnvironmentBloodChance".
 namespace f3m_00d8e190 {
 
 struct Target
@@ -47742,6 +50034,7 @@ void __cdecl FUN_00d8e190()
 }
 
 // @f3 0x00d8e1c0
+// Exit code: destroys the setting "fCombatDamageBonusMeleeSneakingMult".
 namespace f3m_00d8e1c0 {
 
 struct Target
@@ -47759,6 +50052,7 @@ void __cdecl FUN_00d8e1c0()
 }
 
 // @f3 0x00d8e1d0
+// Exit code: destroys the setting "fMinimumFatigue".
 namespace f3m_00d8e1d0 {
 
 struct Target
@@ -47776,6 +50070,7 @@ void __cdecl FUN_00d8e1d0()
 }
 
 // @f3 0x00d8e200
+// Exit code: destroys the setting "fCombatDismemberedLimbVelocity".
 namespace f3m_00d8e200 {
 
 struct Target
@@ -47793,6 +50088,7 @@ void __cdecl FUN_00d8e200()
 }
 
 // @f3 0x00d8e210
+// Exit code: destroys the setting "fCombatUnarmedCritDamageMult".
 namespace f3m_00d8e210 {
 
 struct Target
@@ -47810,6 +50106,7 @@ void __cdecl FUN_00d8e210()
 }
 
 // @f3 0x00d90c80
+// Exit code: destroys the setting "sCursorFilename".
 namespace f3_00d90c80 {
 struct Obj {
     void FUN_00403170();
@@ -47822,6 +50119,7 @@ void __cdecl FUN_00d90c80() {
 }
 
 // @f3 0x00d8e220
+// Exit code: destroys the setting "fAIExplosiveWeaponDamageMult".
 namespace f3m_00d8e220 {
 
 struct Target
@@ -47839,6 +50137,7 @@ void __cdecl FUN_00d8e220()
 }
 
 // @f3 0x00d8e230
+// Exit code: destroys the setting "fAIExplosiveWeaponRangeMult".
 namespace f3m_00d8e230 {
 
 struct Target
@@ -47856,6 +50155,7 @@ void __cdecl FUN_00d8e230()
 }
 
 // @f3 0x00d8e290
+// Exit code: destroys the setting "fUnarmedDamageMult".
 namespace f3m_00d8e290 {
 
 struct Target
@@ -47873,6 +50173,7 @@ void __cdecl FUN_00d8e290()
 }
 
 // @f3 0x00d8e2a0
+// Exit code: destroys the setting "fVATSDamageToWeaponMult".
 namespace f3m_00d8e2a0 {
 
 struct Target
@@ -47890,6 +50191,7 @@ void __cdecl FUN_00d8e2a0()
 }
 
 // @f3 0x00d8e2b0
+// Exit code: destroys the setting "fDamageToWeaponGunMult".
 namespace f3m_00d8e2b0 {
 
 struct Target
@@ -47907,6 +50209,7 @@ void __cdecl FUN_00d8e2b0()
 }
 
 // @f3 0x00d8e2c0
+// Exit code: destroys the setting "fDamageToWeaponEnergyMult".
 namespace f3m_00d8e2c0 {
 
 struct Target
@@ -47924,6 +50227,7 @@ void __cdecl FUN_00d8e2c0()
 }
 
 // @f3 0x00d8e2d0
+// Exit code: destroys the setting "fDamageToWeaponLauncherMult".
 namespace f3m_00d8e2d0 {
 
 struct Target
@@ -47941,6 +50245,7 @@ void __cdecl FUN_00d8e2d0()
 }
 
 // @f3 0x00d950b0
+// Exit code: destroys the setting "iXPDeathRewardHealthThreshold".
 namespace f3_00d950b0 {
 struct Obj {
     void FUN_00403170();
@@ -47953,6 +50258,7 @@ void __cdecl FUN_00d950b0() {
 }
 
 // @f3 0x00d8f490
+// Exit code: destroys the setting "fSplashSoundTimer".
 namespace f3_00d8f490 {
 struct Obj {
     void FUN_00403170();
@@ -47965,6 +50271,7 @@ void __cdecl FUN_00d8f490() {
 }
 
 // @f3 0x00d940e0
+// Exit code: destroys the setting "sChemsWornOff".
 namespace f3_00d940e0 {
 struct Obj {
     void FUN_00403170();
@@ -47977,6 +50284,7 @@ void __cdecl FUN_00d940e0() {
 }
 
 // @f3 0x00d93210
+// Exit code: destroys the setting "sSaveOnRest".
 namespace f3_00d93210 {
 struct Obj {
     void FUN_00403170();
@@ -47989,6 +50297,7 @@ void __cdecl FUN_00d93210() {
 }
 
 // @f3 0x00d944f0
+// Exit code: destroys the setting "sRightArmDamagedMessage".
 namespace f3_00d944f0 {
 struct Obj {
     void FUN_00403170();
@@ -48001,6 +50310,7 @@ void __cdecl FUN_00d944f0() {
 }
 
 // @f3 0x00d8e410
+// Exit code: destroys the setting "iCombatExplodePartChance".
 namespace Thunk_00d8e410
 {
 struct Owner
@@ -48017,6 +50327,7 @@ void FUN_00d8e410()
 }
 
 // @f3 0x00d8e450
+// Exit code: destroys the setting "fVATSHitChanceMult".
 namespace Thunk_00d8e450
 {
 struct Owner
@@ -48033,6 +50344,7 @@ void FUN_00d8e450()
 }
 
 // @f3 0x00d8e480
+// Exit code: destroys the setting "fVATSScreenPercentFactor".
 namespace Thunk_00d8e480
 {
 struct Owner
@@ -48049,6 +50361,7 @@ void FUN_00d8e480()
 }
 
 // @f3 0x00d8e490
+// Exit code: destroys the setting "fVATSMeleeChanceMult".
 namespace Thunk_00d8e490
 {
 struct Owner
@@ -48065,6 +50378,7 @@ void FUN_00d8e490()
 }
 
 // @f3 0x00d8e4a0
+// Exit code: destroys the setting "fVATSSkillFactor".
 namespace Thunk_00d8e4a0
 {
 struct Owner
@@ -48081,6 +50395,7 @@ void FUN_00d8e4a0()
 }
 
 // @f3 0x00d8e4b0
+// Exit code: destroys the setting "fVATSMeleeArmConditionMult".
 namespace Thunk_00d8e4b0
 {
 struct Owner
@@ -48097,6 +50412,7 @@ void FUN_00d8e4b0()
 }
 
 // @f3 0x00d8e4e0
+// Exit code: destroys the setting "fVATSGrenadeTargetArea".
 namespace Thunk_00d8e4e0
 {
 struct Owner
@@ -48113,6 +50429,7 @@ void FUN_00d8e4e0()
 }
 
 // @f3 0x00d8e4f0
+// Exit code: destroys the setting "fVATSGrenadeTargetMelee".
 namespace Thunk_00d8e4f0
 {
 struct Owner
@@ -48129,6 +50446,7 @@ void FUN_00d8e4f0()
 }
 
 // @f3 0x00d919c0
+// Exit code: destroys the setting "sInventoryRepair".
 namespace f3_00d919c0 {
 struct Obj {
     void FUN_00403170();
@@ -48141,6 +50459,7 @@ void __cdecl FUN_00d919c0() {
 }
 
 // @f3 0x00d931d0
+// Exit code: destroys the setting "sMakeDefaults".
 namespace f3_00d931d0 {
 struct Obj {
     void FUN_00403170();
@@ -48153,6 +50472,7 @@ void __cdecl FUN_00d931d0() {
 }
 
 // @f3 0x00d91590
+// Exit code: destroys the setting "sHUDQuestCompleted".
 namespace f3_00d91590 {
 struct Obj {
     void FUN_00403170();
@@ -48165,6 +50485,7 @@ void __cdecl FUN_00d91590() {
 }
 
 // @f3 0x00d90250
+// Exit code: destroys the setting "fMagicExplosionPowerBase".
 namespace f3_00d90250 {
 struct Obj {
     void FUN_00403170();
@@ -48177,6 +50498,7 @@ void __cdecl FUN_00d90250() {
 }
 
 // @f3 0x00d914d0
+// Exit code: destroys the setting "fHotKeyShowTimer".
 namespace f3_00d914d0 {
 struct Obj {
     void FUN_00403170();
@@ -48189,6 +50511,7 @@ void __cdecl FUN_00d914d0() {
 }
 
 // @f3 0x00d8f010
+// Exit code: destroys the setting "fPersuasionShape".
 namespace f3_00d8f010 {
 struct Obj {
     void FUN_00403170();
@@ -48201,6 +50524,7 @@ void __cdecl FUN_00d8f010() {
 }
 
 // @f3 0x00d8e510
+// Exit code: destroys the setting "fVATSGrenadeChanceMult".
 namespace f3m_00d8e510 {
 
 struct Target
@@ -48218,6 +50542,7 @@ void __cdecl FUN_00d8e510()
 }
 
 // @f3 0x00d8e520
+// Exit code: destroys the setting "fVATSGrenadeRangeMult".
 namespace f3m_00d8e520 {
 
 struct Target
@@ -48235,6 +50560,7 @@ void __cdecl FUN_00d8e520()
 }
 
 // @f3 0x00d8e570
+// Exit code: destroys the setting "fCombatGrenadeBounceTimeMax".
 namespace f3m_00d8e570 {
 
 struct Target
@@ -48252,6 +50578,7 @@ void __cdecl FUN_00d8e570()
 }
 
 // @f3 0x00d915b0
+// Exit code: destroys the setting "sActionPointsShort".
 namespace f3_00d915b0 {
 struct Obj {
     void FUN_00403170();
@@ -48264,6 +50591,7 @@ void __cdecl FUN_00d915b0() {
 }
 
 // @f3 0x00d8e580
+// Exit code: destroys the setting "fBSUnitsPerFoot".
 namespace f3m_00d8e580 {
 
 struct Target
@@ -48281,6 +50609,7 @@ void __cdecl FUN_00d8e580()
 }
 
 // @f3 0x00d8e5c0
+// Exit code: destroys the setting "iArmorBaseSkill".
 namespace f3m_00d8e5c0 {
 
 struct Target
@@ -48298,6 +50627,7 @@ void __cdecl FUN_00d8e5c0()
 }
 
 // @f3 0x00d8e5f0
+// Exit code: destroys the setting "fActorArmorDesirabilityDamageMult".
 namespace f3m_00d8e5f0 {
 
 struct Target
@@ -48315,6 +50645,7 @@ void __cdecl FUN_00d8e5f0()
 }
 
 // @f3 0x00d8e600
+// Exit code: destroys the setting "fActorArmorDesirabilitySkillMult".
 namespace f3m_00d8e600 {
 
 struct Target
@@ -48332,6 +50663,7 @@ void __cdecl FUN_00d8e600()
 }
 
 // @f3 0x00d8e650
+// Exit code: destroys the setting "fMoveWeightMin".
 namespace f3m_00d8e650 {
 
 struct Target
@@ -48349,6 +50681,7 @@ void __cdecl FUN_00d8e650()
 }
 
 // @f3 0x00d8e660
+// Exit code: destroys the setting "fMoveWeightMax".
 namespace f3m_00d8e660 {
 
 struct Target
@@ -48366,6 +50699,7 @@ void __cdecl FUN_00d8e660()
 }
 
 // @f3 0x00d8e670
+// Exit code: destroys the setting "fMoveNoWeaponMult".
 namespace f3m_00d8e670 {
 
 struct Target
@@ -48383,6 +50717,7 @@ void __cdecl FUN_00d8e670()
 }
 
 // @f3 0x00d8e6a0
+// Exit code: destroys the setting "fMoveLegConditionMult".
 namespace f3m_00d8e6a0 {
 
 struct Target
@@ -48400,6 +50735,7 @@ void __cdecl FUN_00d8e6a0()
 }
 
 // @f3 0x00d8e6d0
+// Exit code: destroys the setting "fMoveSwimRunBase".
 namespace f3m_00d8e6d0 {
 
 struct Target
@@ -48417,6 +50753,7 @@ void __cdecl FUN_00d8e6d0()
 }
 
 // @f3 0x00d8e6f0
+// Exit code: destroys the setting "fMoveMinFlySpeed".
 namespace f3m_00d8e6f0 {
 
 struct Target
@@ -48434,6 +50771,7 @@ void __cdecl FUN_00d8e6f0()
 }
 
 // @f3 0x00d8e720
+// Exit code: destroys the setting "fJumpFallHeightExponent".
 namespace f3m_00d8e720 {
 
 struct Target
@@ -48451,6 +50789,7 @@ void __cdecl FUN_00d8e720()
 }
 
 // @f3 0x00d8e750
+// Exit code: destroys the setting "fJumpFallSkillBase".
 namespace f3m_00d8e750 {
 
 struct Target
@@ -48468,6 +50807,7 @@ void __cdecl FUN_00d8e750()
 }
 
 // @f3 0x00d90270
+// Exit code: destroys the setting "fMagicExplosionAgilityMult".
 namespace f3_00d90270 {
 struct Obj {
     void FUN_00403170();
@@ -48480,6 +50820,7 @@ void __cdecl FUN_00d90270() {
 }
 
 // @f3 0x00d8e760
+// Exit code: destroys the setting "fJumpFallSkillMult".
 namespace f3m_00d8e760 {
 
 struct Target
@@ -48497,6 +50838,7 @@ void __cdecl FUN_00d8e760()
 }
 
 // @f3 0x00d8e780
+// Exit code: destroys the setting "fJumpHeightMin".
 namespace f3m_00d8e780 {
 
 struct Target
@@ -48514,6 +50856,7 @@ void __cdecl FUN_00d8e780()
 }
 
 // @f3 0x00d8e790
+// Exit code: destroys the setting "fJumpSwimmingMult".
 namespace f3m_00d8e790 {
 
 struct Target
@@ -48531,6 +50874,7 @@ void __cdecl FUN_00d8e790()
 }
 
 // @f3 0x00d8e7b0
+// Exit code: destroys the setting "fJumpMoveBase".
 namespace f3m_00d8e7b0 {
 
 struct Target
@@ -48548,6 +50892,7 @@ void __cdecl FUN_00d8e7b0()
 }
 
 // @f3 0x00d8e7e0
+// Exit code: destroys the setting "iPerkHeavyArmorSinkSum".
 namespace f3m_00d8e7e0 {
 
 struct Target
@@ -48565,6 +50910,7 @@ void __cdecl FUN_00d8e7e0()
 }
 
 // @f3 0x00d8e870
+// Exit code: destroys the setting "fPerkJumpFatigueExpertMult".
 namespace f3m_00d8e870 {
 
 struct Target
@@ -48582,6 +50928,7 @@ void __cdecl FUN_00d8e870()
 }
 
 // @f3 0x00d8e8a0
+// Exit code: destroys the setting "fMinDistanceUseHorse".
 namespace f3m_00d8e8a0 {
 
 struct Target
@@ -48599,6 +50946,7 @@ void __cdecl FUN_00d8e8a0()
 }
 
 // @f3 0x00d8e8b0
+// Exit code: destroys the setting "fFallLegDamageMult".
 namespace f3m_00d8e8b0 {
 
 struct Target
@@ -48616,6 +50964,7 @@ void __cdecl FUN_00d8e8b0()
 }
 
 // @f3 0x00d8e8f0
+// Exit code: destroys the setting "fActorStrengthEncumbranceMult".
 namespace f3m_00d8e8f0 {
 
 struct Target
@@ -48633,6 +50982,7 @@ void __cdecl FUN_00d8e8f0()
 }
 
 // @f3 0x00d91720
+// Exit code: destroys the setting "fQuestCinematicCharacterFadeInDelay".
 namespace f3_00d91720 {
 struct Obj {
     void FUN_00403170();
@@ -48645,6 +50995,7 @@ void __cdecl FUN_00d91720() {
 }
 
 // @f3 0x00d8e900
+// Exit code: destroys the setting "fActorSwimBreathBase".
 namespace f3m_00d8e900 {
 
 struct Target
@@ -48662,6 +51013,7 @@ void __cdecl FUN_00d8e900()
 }
 
 // @f3 0x00d8e940
+// Exit code: destroys the setting "fBarterSellBase".
 namespace f3m_00d8e940 {
 
 struct Target
@@ -48679,6 +51031,7 @@ void __cdecl FUN_00d8e940()
 }
 
 // @f3 0x00d8e960
+// Exit code: destroys the setting "fBarterSellMult".
 namespace f3m_00d8e960 {
 
 struct Target
@@ -48696,6 +51049,7 @@ void __cdecl FUN_00d8e960()
 }
 
 // @f3 0x00d8e970
+// Exit code: destroys the setting "fItemConditionValueMult".
 namespace f3m_00d8e970 {
 
 struct Target
@@ -48713,6 +51067,7 @@ void __cdecl FUN_00d8e970()
 }
 
 // @f3 0x00d8e980
+// Exit code: destroys the setting "fItemConditionValueExp".
 namespace f3m_00d8e980 {
 
 struct Target
@@ -48730,6 +51085,7 @@ void __cdecl FUN_00d8e980()
 }
 
 // @f3 0x00d8e990
+// Exit code: destroys the setting "fItemConditionValueBase".
 namespace f3m_00d8e990 {
 
 struct Target
@@ -48747,6 +51103,7 @@ void __cdecl FUN_00d8e990()
 }
 
 // @f3 0x00d8e9a0
+// Exit code: destroys the setting "fBarterDispBase".
 namespace f3m_00d8e9a0 {
 
 struct Target
@@ -48764,6 +51121,7 @@ void __cdecl FUN_00d8e9a0()
 }
 
 // @f3 0x00d8e9b0
+// Exit code: destroys the setting "fBarterHaggleDispMult".
 namespace f3m_00d8e9b0 {
 
 struct Target
@@ -48781,6 +51139,7 @@ void __cdecl FUN_00d8e9b0()
 }
 
 // @f3 0x00d90df0
+// Exit code: destroys the setting "sPluralPlain".
 namespace f3_00d90df0 {
 struct Obj {
     void FUN_00403170();
@@ -48793,6 +51152,7 @@ void __cdecl FUN_00d90df0() {
 }
 
 // @f3 0x00d8e9e0
+// Exit code: destroys the setting "fBarterHaggleCurve".
 namespace f3m_00d8e9e0 {
 
 struct Target
@@ -48810,6 +51170,7 @@ void __cdecl FUN_00d8e9e0()
 }
 
 // @f3 0x00d8ea10
+// Exit code: destroys the setting "iPerkExtraBarterGoldMaster".
 namespace f3m_00d8ea10 {
 
 struct Target
@@ -48827,6 +51188,7 @@ void __cdecl FUN_00d8ea10()
 }
 
 // @f3 0x00d8ea20
+// Exit code: destroys the setting "fPerkAthleticsNoviceFatigueMult".
 namespace f3m_00d8ea20 {
 
 struct Target
@@ -48844,6 +51206,7 @@ void __cdecl FUN_00d8ea20()
 }
 
 // @f3 0x00d8ea30
+// Exit code: destroys the setting "fPerkAthleticsApprenticeFatigueMult".
 namespace f3m_00d8ea30 {
 
 struct Target
@@ -48861,6 +51224,7 @@ void __cdecl FUN_00d8ea30()
 }
 
 // @f3 0x00d8ea40
+// Exit code: destroys the setting "fPerkAthleticsJourneymanFatigueMult".
 namespace f3m_00d8ea40 {
 
 struct Target
@@ -48878,6 +51242,7 @@ void __cdecl FUN_00d8ea40()
 }
 
 // @f3 0x00d8ea60
+// Exit code: destroys the setting "fPerkAthleticsMasterFatigueMult".
 namespace f3m_00d8ea60 {
 
 struct Target
@@ -48895,6 +51260,7 @@ void __cdecl FUN_00d8ea60()
 }
 
 // @f3 0x00d8ea70
+// Exit code: destroys the setting "iLevelUpSkillCount".
 namespace f3m_00d8ea70 {
 
 struct Target
@@ -48912,6 +51278,7 @@ void __cdecl FUN_00d8ea70()
 }
 
 // @f3 0x00d8eab0
+// Exit code: destroys the setting "iLevelUp04Mult".
 namespace f3m_00d8eab0 {
 
 struct Target
@@ -48929,6 +51296,7 @@ void __cdecl FUN_00d8eab0()
 }
 
 // @f3 0x00d8eae0
+// Exit code: destroys the setting "iLevelUp07Mult".
 namespace f3m_00d8eae0 {
 
 struct Target
@@ -48946,6 +51314,7 @@ void __cdecl FUN_00d8eae0()
 }
 
 // @f3 0x00d8eb00
+// Exit code: destroys the setting "iLevelUp09Mult".
 namespace f3m_00d8eb00 {
 
 struct Target
@@ -48963,6 +51332,7 @@ void __cdecl FUN_00d8eb00()
 }
 
 // @f3 0x00d926c0
+// Exit code: destroys the setting "sHairColor4".
 namespace f3_00d926c0 {
 struct Obj {
     void FUN_00403170();
@@ -48975,6 +51345,7 @@ void __cdecl FUN_00d926c0() {
 }
 
 // @f3 0x00d8eb10
+// Exit code: destroys the setting "iLevelUp10Mult".
 namespace f3m_00d8eb10 {
 
 struct Target
@@ -48992,6 +51363,7 @@ void __cdecl FUN_00d8eb10()
 }
 
 // @f3 0x00d8eb20
+// Exit code: destroys the setting "fSkillUseSpecMult".
 namespace f3m_00d8eb20 {
 
 struct Target
@@ -49009,6 +51381,7 @@ void __cdecl FUN_00d8eb20()
 }
 
 // @f3 0x00d8eb40
+// Exit code: destroys the setting "fSkillUseMinorMult".
 namespace f3m_00d8eb40 {
 
 struct Target
@@ -49026,6 +51399,7 @@ void __cdecl FUN_00d8eb40()
 }
 
 // @f3 0x00d8ebb0
+// Exit code: destroys the setting "iCrimeGoldMinValue".
 namespace f3m_00d8ebb0 {
 
 struct Target
@@ -49043,6 +51417,7 @@ void __cdecl FUN_00d8ebb0()
 }
 
 // @f3 0x00d8ebe0
+// Exit code: destroys the setting "fCrimeDispSteal".
 namespace f3m_00d8ebe0 {
 
 struct Target
@@ -49060,6 +51435,7 @@ void __cdecl FUN_00d8ebe0()
 }
 
 // @f3 0x00d8ec10
+// Exit code: destroys the setting "fCrimeDispPersonal".
 namespace f3m_00d8ec10 {
 
 struct Target
@@ -49077,6 +51453,7 @@ void __cdecl FUN_00d8ec10()
 }
 
 // @f3 0x00d8ec30
+// Exit code: destroys the setting "fMaximumWind".
 namespace f3m_00d8ec30 {
 
 struct Target
@@ -49094,6 +51471,7 @@ void __cdecl FUN_00d8ec30()
 }
 
 // @f3 0x00d8ec40
+// Exit code: destroys the setting "fStatsHealthStartMult".
 namespace f3m_00d8ec40 {
 
 struct Target
@@ -49111,6 +51489,7 @@ void __cdecl FUN_00d8ec40()
 }
 
 // @f3 0x00d91b90
+// Exit code: destroys the setting "sLeaveMarker".
 namespace f3_00d91b90 {
 struct Obj {
     void FUN_00403170();
@@ -49123,6 +51502,7 @@ void __cdecl FUN_00d91b90() {
 }
 
 // @f3 0x00d8ec50
+// Exit code: destroys the setting "fStatsHealthLevelMult".
 namespace f3m_00d8ec50 {
 
 struct Target
@@ -49140,6 +51520,7 @@ void __cdecl FUN_00d8ec50()
 }
 
 // @f3 0x00d8ec60
+// Exit code: destroys the setting "fPCBaseMagickaMult".
 namespace f3m_00d8ec60 {
 
 struct Target
@@ -49157,6 +51538,7 @@ void __cdecl FUN_00d8ec60()
 }
 
 // @f3 0x00d8ec80
+// Exit code: destroys the setting "fPCBaseHealthMult".
 namespace f3m_00d8ec80 {
 
 struct Target
@@ -49174,6 +51556,7 @@ void __cdecl FUN_00d8ec80()
 }
 
 // @f3 0x00d8eca0
+// Exit code: destroys the setting "fTorchLightLevelMorning".
 namespace f3m_00d8eca0 {
 
 struct Target
@@ -49191,6 +51574,7 @@ void __cdecl FUN_00d8eca0()
 }
 
 // @f3 0x00d8ecb0
+// Exit code: destroys the setting "fTorchLightLevelNight".
 namespace f3m_00d8ecb0 {
 
 struct Target
@@ -49208,6 +51592,7 @@ void __cdecl FUN_00d8ecb0()
 }
 
 // @f3 0x00d8ecd0
+// Exit code: destroys the setting "fTrainingCostMult".
 namespace f3m_00d8ecd0 {
 
 struct Target
@@ -49225,6 +51610,7 @@ void __cdecl FUN_00d8ecd0()
 }
 
 // @f3 0x00d8ece0
+// Exit code: destroys the setting "fPersAdmireAggr".
 namespace f3m_00d8ece0 {
 
 struct Target
@@ -49242,6 +51628,7 @@ void __cdecl FUN_00d8ece0()
 }
 
 // @f3 0x00d8ed00
+// Exit code: destroys the setting "fPersAdmireEner".
 namespace f3m_00d8ed00 {
 
 struct Target
@@ -49259,6 +51646,7 @@ void __cdecl FUN_00d8ed00()
 }
 
 // @f3 0x00d8ed30
+// Exit code: destroys the setting "fPersAdmireIntel".
 namespace f3m_00d8ed30 {
 
 struct Target
@@ -49276,6 +51664,7 @@ void __cdecl FUN_00d8ed30()
 }
 
 // @f3 0x00d8ed50
+// Exit code: destroys the setting "fPersAdmirePers".
 namespace f3m_00d8ed50 {
 
 struct Target
@@ -49293,6 +51682,7 @@ void __cdecl FUN_00d8ed50()
 }
 
 // @f3 0x00d8ed70
+// Exit code: destroys the setting "fPersJokeConf".
 namespace f3m_00d8ed70 {
 
 struct Target
@@ -49310,6 +51700,7 @@ void __cdecl FUN_00d8ed70()
 }
 
 // @f3 0x00d8ed90
+// Exit code: destroys the setting "fPersJokeResp".
 namespace f3m_00d8ed90 {
 
 struct Target
@@ -49327,6 +51718,7 @@ void __cdecl FUN_00d8ed90()
 }
 
 // @f3 0x00d8edb0
+// Exit code: destroys the setting "fPersJokeIntel".
 namespace f3m_00d8edb0 {
 
 struct Target
@@ -49344,6 +51736,7 @@ void __cdecl FUN_00d8edb0()
 }
 
 // @f3 0x00d8edf0
+// Exit code: destroys the setting "fPersBullyConf".
 namespace f3m_00d8edf0 {
 
 struct Target
@@ -49361,6 +51754,7 @@ void __cdecl FUN_00d8edf0()
 }
 
 // @f3 0x00d8ee30
+// Exit code: destroys the setting "fPersBullyIntel".
 namespace f3m_00d8ee30 {
 
 struct Target
@@ -49378,6 +51772,7 @@ void __cdecl FUN_00d8ee30()
 }
 
 // @f3 0x00d8ee50
+// Exit code: destroys the setting "fPersBullyPers".
 namespace f3m_00d8ee50 {
 
 struct Target
@@ -49395,6 +51790,7 @@ void __cdecl FUN_00d8ee50()
 }
 
 // @f3 0x00d8ee70
+// Exit code: destroys the setting "fPersBoastConf".
 namespace f3m_00d8ee70 {
 
 struct Target
@@ -49412,6 +51808,7 @@ void __cdecl FUN_00d8ee70()
 }
 
 // @f3 0x00d8eec0
+// Exit code: destroys the setting "fPersBoastWillp".
 namespace f3m_00d8eec0 {
 
 struct Target
@@ -49429,6 +51826,7 @@ void __cdecl FUN_00d8eec0()
 }
 
 // @f3 0x00d8eee0
+// Exit code: destroys the setting "iPersuasionPower1".
 namespace f3m_00d8eee0 {
 
 struct Target
@@ -49446,6 +51844,7 @@ void __cdecl FUN_00d8eee0()
 }
 
 // @f3 0x00d8eef0
+// Exit code: destroys the setting "iPersuasionPower2".
 namespace f3m_00d8eef0 {
 
 struct Target
@@ -49463,6 +51862,7 @@ void __cdecl FUN_00d8eef0()
 }
 
 // @f3 0x00d8ef20
+// Exit code: destroys the setting "iPersuasionAngleMax".
 namespace f3m_00d8ef20 {
 
 struct Target
@@ -49480,6 +51880,7 @@ void __cdecl FUN_00d8ef20()
 }
 
 // @f3 0x00d8ef40
+// Exit code: destroys the setting "iPersuasionDemandGold".
 namespace f3m_00d8ef40 {
 
 struct Target
@@ -49497,6 +51898,7 @@ void __cdecl FUN_00d8ef40()
 }
 
 // @f3 0x00d8ef50
+// Exit code: destroys the setting "iPersuasionOuter".
 namespace f3m_00d8ef50 {
 
 struct Target
@@ -49514,6 +51916,7 @@ void __cdecl FUN_00d8ef50()
 }
 
 // @f3 0x00d8ef60
+// Exit code: destroys the setting "iPersuasionMiddle".
 namespace f3m_00d8ef60 {
 
 struct Target
@@ -49531,6 +51934,7 @@ void __cdecl FUN_00d8ef60()
 }
 
 // @f3 0x00d8ef80
+// Exit code: destroys the setting "iPersuasionDemandDisposition".
 namespace f3m_00d8ef80 {
 
 struct Target
@@ -49548,6 +51952,7 @@ void __cdecl FUN_00d8ef80()
 }
 
 // @f3 0x00d8ef90
+// Exit code: destroys the setting "fDetectionTimerSetting".
 namespace f3m_00d8ef90 {
 
 struct Target
@@ -49565,6 +51970,7 @@ void __cdecl FUN_00d8ef90()
 }
 
 // @f3 0x00d8efe0
+// Exit code: destroys the setting "fBribeMult".
 namespace f3m_00d8efe0 {
 
 struct Target
@@ -49582,6 +51988,7 @@ void __cdecl FUN_00d8efe0()
 }
 
 // @f3 0x00d8eff0
+// Exit code: destroys the setting "fDemandBase".
 namespace f3m_00d8eff0 {
 
 struct Target
@@ -49599,6 +52006,7 @@ void __cdecl FUN_00d8eff0()
 }
 
 // @f3 0x00d8f000
+// Exit code: destroys the setting "fDemandMult".
 namespace f3m_00d8f000 {
 
 struct Target
@@ -49616,6 +52024,7 @@ void __cdecl FUN_00d8f000()
 }
 
 // @f3 0x00d8f020
+// Exit code: destroys the setting "fPersuasionMinDispostion".
 namespace f3m_00d8f020 {
 
 struct Target
@@ -49633,6 +52042,7 @@ void __cdecl FUN_00d8f020()
 }
 
 // @f3 0x00d8f030
+// Exit code: destroys the setting "fPersuasionMaxDisposition".
 namespace f3m_00d8f030 {
 
 struct Target
@@ -49650,6 +52060,7 @@ void __cdecl FUN_00d8f030()
 }
 
 // @f3 0x00d8f040
+// Exit code: destroys the setting "fPersuasionBaseValueShape".
 namespace f3m_00d8f040 {
 
 struct Target
@@ -49667,6 +52078,7 @@ void __cdecl FUN_00d8f040()
 }
 
 // @f3 0x00d8f050
+// Exit code: destroys the setting "fPersuasionBaseValueMinDispostion".
 namespace f3m_00d8f050 {
 
 struct Target
@@ -49684,6 +52096,7 @@ void __cdecl FUN_00d8f050()
 }
 
 // @f3 0x00d8f080
+// Exit code: destroys the setting "fPersuasionAccuracyMaxDisposition".
 namespace f3m_00d8f080 {
 
 struct Target
@@ -49701,6 +52114,7 @@ void __cdecl FUN_00d8f080()
 }
 
 // @f3 0x00d8f0b0
+// Exit code: destroys the setting "fPersuasionBaseValueMinSelect".
 namespace f3m_00d8f0b0 {
 
 struct Target
@@ -49718,6 +52132,7 @@ void __cdecl FUN_00d8f0b0()
 }
 
 // @f3 0x00d8f0d0
+// Exit code: destroys the setting "fPersuasionMinSelect".
 namespace f3m_00d8f0d0 {
 
 struct Target
@@ -49735,6 +52150,7 @@ void __cdecl FUN_00d8f0d0()
 }
 
 // @f3 0x00d8f110
+// Exit code: destroys the setting "iPersuasionBribeCrime".
 namespace f3m_00d8f110 {
 
 struct Target
@@ -49752,6 +52168,7 @@ void __cdecl FUN_00d8f110()
 }
 
 // @f3 0x00d8f130
+// Exit code: destroys the setting "iPersuasionDemandRefuse".
 namespace f3m_00d8f130 {
 
 struct Target
@@ -49769,6 +52186,7 @@ void __cdecl FUN_00d8f130()
 }
 
 // @f3 0x00d8f160
+// Exit code: destroys the setting "fPersuasionMinPercentCircle".
 namespace f3m_00d8f160 {
 
 struct Target
@@ -49786,6 +52204,7 @@ void __cdecl FUN_00d8f160()
 }
 
 // @f3 0x00d8f190
+// Exit code: destroys the setting "fRepairScavengeMult".
 namespace f3m_00d8f190 {
 
 struct Target
@@ -49803,6 +52222,7 @@ void __cdecl FUN_00d8f190()
 }
 
 // @f3 0x00d8f1b0
+// Exit code: destroys the setting "fRepairSkillMax".
 namespace f3m_00d8f1b0 {
 
 struct Target
@@ -49820,6 +52240,7 @@ void __cdecl FUN_00d8f1b0()
 }
 
 // @f3 0x00d8f1c0
+// Exit code: destroys the setting "fItemRepairCostMult".
 namespace f3m_00d8f1c0 {
 
 struct Target
@@ -49837,6 +52258,7 @@ void __cdecl FUN_00d8f1c0()
 }
 
 // @f3 0x00d8f1f0
+// Exit code: destroys the setting "fPotionT1MagMult".
 namespace f3m_00d8f1f0 {
 
 struct Target
@@ -49854,6 +52276,7 @@ void __cdecl FUN_00d8f1f0()
 }
 
 // @f3 0x00d8f210
+// Exit code: destroys the setting "fPotionT1RetDurMult".
 namespace f3m_00d8f210 {
 
 struct Target
@@ -49871,6 +52294,7 @@ void __cdecl FUN_00d8f210()
 }
 
 // @f3 0x00d8f250
+// Exit code: destroys the setting "fPotionT1AleDurMult".
 namespace f3m_00d8f250 {
 
 struct Target
@@ -49888,6 +52312,7 @@ void __cdecl FUN_00d8f250()
 }
 
 // @f3 0x00d8f280
+// Exit code: destroys the setting "fPotionT2AleDurMult".
 namespace f3m_00d8f280 {
 
 struct Target
@@ -49905,6 +52330,7 @@ void __cdecl FUN_00d8f280()
 }
 
 // @f3 0x00d8f290
+// Exit code: destroys the setting "fPotionT3RetMagMult".
 namespace f3m_00d8f290 {
 
 struct Target
@@ -49922,6 +52348,7 @@ void __cdecl FUN_00d8f290()
 }
 
 // @f3 0x00d8f2a0
+// Exit code: destroys the setting "fPotionT3CalMagMult".
 namespace f3m_00d8f2a0 {
 
 struct Target
@@ -49939,6 +52366,7 @@ void __cdecl FUN_00d8f2a0()
 }
 
 // @f3 0x00d8f2b0
+// Exit code: destroys the setting "fPotionT3AleMagMult".
 namespace f3m_00d8f2b0 {
 
 struct Target
@@ -49956,6 +52384,7 @@ void __cdecl FUN_00d8f2b0()
 }
 
 // @f3 0x00d8f2c0
+// Exit code: destroys the setting "fPotionGoldValueMult".
 namespace f3m_00d8f2c0 {
 
 struct Target
@@ -49973,6 +52402,7 @@ void __cdecl FUN_00d8f2c0()
 }
 
 // @f3 0x00d8f2d0
+// Exit code: destroys the setting "fDetectionNightEyeBonus".
 namespace f3m_00d8f2d0 {
 
 struct Target
@@ -49990,6 +52420,7 @@ void __cdecl FUN_00d8f2d0()
 }
 
 // @f3 0x00d8f2f0
+// Exit code: destroys the setting "fEnchantmentPointsMult".
 namespace f3m_00d8f2f0 {
 
 struct Target
@@ -50007,6 +52438,7 @@ void __cdecl FUN_00d8f2f0()
 }
 
 // @f3 0x00d8f350
+// Exit code: destroys the setting "fBuoyancyCloth".
 namespace f3m_00d8f350 {
 
 struct Target
@@ -50024,6 +52456,7 @@ void __cdecl FUN_00d8f350()
 }
 
 // @f3 0x00d8f360
+// Exit code: destroys the setting "fBuoyancyDirt".
 namespace f3m_00d8f360 {
 
 struct Target
@@ -50041,6 +52474,7 @@ void __cdecl FUN_00d8f360()
 }
 
 // @f3 0x00d8f380
+// Exit code: destroys the setting "fBuoyancyGrass".
 namespace f3m_00d8f380 {
 
 struct Target
@@ -50058,6 +52492,7 @@ void __cdecl FUN_00d8f380()
 }
 
 // @f3 0x00d8f3a0
+// Exit code: destroys the setting "fBuoyancyOrganic".
 namespace f3m_00d8f3a0 {
 
 struct Target
@@ -50075,6 +52510,7 @@ void __cdecl FUN_00d8f3a0()
 }
 
 // @f3 0x00d8f3b0
+// Exit code: destroys the setting "fBuoyancySkin".
 namespace f3m_00d8f3b0 {
 
 struct Target
@@ -50092,6 +52528,7 @@ void __cdecl FUN_00d8f3b0()
 }
 
 // @f3 0x00d8f3c0
+// Exit code: destroys the setting "fBuoyancyWater".
 namespace f3m_00d8f3c0 {
 
 struct Target
@@ -50109,6 +52546,7 @@ void __cdecl FUN_00d8f3c0()
 }
 
 // @f3 0x00d8f400
+// Exit code: destroys the setting "fSubmergedMaxSpeed".
 namespace f3m_00d8f400 {
 
 struct Target
@@ -50126,6 +52564,7 @@ void __cdecl FUN_00d8f400()
 }
 
 // @f3 0x00d8f410
+// Exit code: destroys the setting "fSubmergedLODDistance".
 namespace f3m_00d8f410 {
 
 struct Target
@@ -50143,6 +52582,7 @@ void __cdecl FUN_00d8f410()
 }
 
 // @f3 0x00d8f450
+// Exit code: destroys the setting "fSubmergedAngularDamping".
 namespace f3m_00d8f450 {
 
 struct Target
@@ -50160,6 +52600,7 @@ void __cdecl FUN_00d8f450()
 }
 
 // @f3 0x00d8f460
+// Exit code: destroys the setting "fSplashSoundHeavy".
 namespace f3m_00d8f460 {
 
 struct Target
@@ -50177,6 +52618,7 @@ void __cdecl FUN_00d8f460()
 }
 
 // @f3 0x00d8f4a0
+// Exit code: destroys the setting "fSplashSoundVelocityMult".
 namespace f3m_00d8f4a0 {
 
 struct Target
@@ -50194,6 +52636,7 @@ void __cdecl FUN_00d8f4a0()
 }
 
 // @f3 0x00d8f4c0
+// Exit code: destroys the setting "sSplashParticles".
 namespace f3m_00d8f4c0 {
 
 struct Target
@@ -50211,6 +52654,7 @@ void __cdecl FUN_00d8f4c0()
 }
 
 // @f3 0x00d8f4d0
+// Exit code: destroys the setting "fSplashScale1".
 namespace f3m_00d8f4d0 {
 
 struct Target
@@ -50228,6 +52672,7 @@ void __cdecl FUN_00d8f4d0()
 }
 
 // @f3 0x00d8f4f0
+// Exit code: destroys the setting "fSplashScale3".
 namespace f3m_00d8f4f0 {
 
 struct Target
@@ -50245,6 +52690,7 @@ void __cdecl FUN_00d8f4f0()
 }
 
 // @f3 0x00d8f510
+// Exit code: destroys the setting "fGrabMaxWeightRunning".
 namespace f3m_00d8f510 {
 
 struct Target
@@ -50262,6 +52708,7 @@ void __cdecl FUN_00d8f510()
 }
 
 // @f3 0x00d8f540
+// Exit code: destroys the setting "fDifficultyMinValue".
 namespace f3m_00d8f540 {
 
 struct Target
@@ -50279,6 +52726,7 @@ void __cdecl FUN_00d8f540()
 }
 
 // @f3 0x00d8f570
+// Exit code: destroys the setting "fDifficultyDamageMultiplier".
 namespace f3m_00d8f570 {
 
 struct Target
@@ -50296,6 +52744,7 @@ void __cdecl FUN_00d8f570()
 }
 
 // @f3 0x00d8f580
+// Exit code: destroys the setting "fClothingJewelryBase".
 namespace f3m_00d8f580 {
 
 struct Target
@@ -50313,6 +52762,7 @@ void __cdecl FUN_00d8f580()
 }
 
 // @f3 0x00d93960
+// Exit code: destroys the setting "sNotEnoughRoomWarning".
 namespace f3_00d93960 {
 struct Obj {
     void FUN_00403170();
@@ -50325,6 +52775,7 @@ void __cdecl FUN_00d93960() {
 }
 
 // @f3 0x00d945d0
+// Exit code: destroys the setting "sRightArmDamagedByPlayerIcon".
 namespace f3_00d945d0 {
 struct Obj {
     void FUN_00403170();
@@ -50337,6 +52788,7 @@ void __cdecl FUN_00d945d0() {
 }
 
 // @f3 0x00d90510
+// Exit code: destroys the setting "fMagicPlayerMinimumInvisibility".
 namespace f3_00d90510 {
 struct Obj {
     void FUN_00403170();
@@ -50349,6 +52801,7 @@ void __cdecl FUN_00d90510() {
 }
 
 // @f3 0x00d90a50
+// Exit code: destroys the setting "fActiveEffectConditionUpdateInterval".
 namespace f3_00d90a50 {
 struct Obj {
     void FUN_00403170();
@@ -50361,6 +52814,7 @@ void __cdecl FUN_00d90a50() {
 }
 
 // @f3 0x00d952a0
+// Exit code: destroys the setting "fPathingLargeActorRadius".
 namespace f3_00d952a0 {
 struct Obj {
     void FUN_00403170();
@@ -50373,6 +52827,7 @@ void __cdecl FUN_00d952a0() {
 }
 
 // @f3 0x00d93e60
+// Exit code: destroys the setting "sRestartBecauseContentRemoved".
 namespace f3_00d93e60 {
 struct Obj {
     void FUN_00403170();
@@ -50385,6 +52840,7 @@ void __cdecl FUN_00d93e60() {
 }
 
 // @f3 0x00d93330
+// Exit code: destroys the setting "sXSensitivity".
 namespace f3_00d93330 {
 struct Obj {
     void FUN_00403170();
@@ -50397,6 +52853,7 @@ void __cdecl FUN_00d93330() {
 }
 
 // @f3 0x00d902d0
+// Exit code: destroys the setting "fMagicAreaScaleMin".
 namespace f3_00d902d0 {
 struct Obj {
     void FUN_00403170();
@@ -50409,6 +52866,7 @@ void __cdecl FUN_00d902d0() {
 }
 
 // @f3 0x00d90f30
+// Exit code: destroys the setting "sObjectInUse".
 namespace f3_00d90f30 {
 struct Obj {
     void FUN_00403170();
@@ -50421,6 +52879,7 @@ void __cdecl FUN_00d90f30() {
 }
 
 // @f3 0x00d92da0
+// Exit code: destroys the setting "sRSMToneOption18".
 namespace f3_00d92da0 {
 struct Obj {
     void FUN_00403170();
@@ -50433,6 +52892,7 @@ void __cdecl FUN_00d92da0() {
 }
 
 // @f3 0x00d91b70
+// Exit code: destroys the setting "sMoveMarkerQuestion".
 namespace f3_00d91b70 {
 struct Obj {
     void FUN_00403170();
@@ -50445,6 +52905,7 @@ void __cdecl FUN_00d91b70() {
 }
 
 // @f3 0x00d98030
+// Exit code: destroys the setting "fPathPointTurningSpeed".
 namespace f3_00d98030 {
 struct Obj {
     void FUN_00403170();
@@ -50457,6 +52918,7 @@ void __cdecl FUN_00d98030() {
 }
 
 // @f3 0x00d8f590
+// Exit code: destroys the setting "fClothingJewelryScale".
 namespace f3m_00d8f590 {
 
 struct Target
@@ -50474,6 +52936,7 @@ void __cdecl FUN_00d8f590()
 }
 
 // @f3 0x00d8f5b0
+// Exit code: destroys the setting "fClothingClassScale".
 namespace f3m_00d8f5b0 {
 
 struct Target
@@ -50491,6 +52954,7 @@ void __cdecl FUN_00d8f5b0()
 }
 
 // @f3 0x00d8f5d0
+// Exit code: destroys the setting "fClothingArmorBase".
 namespace f3m_00d8f5d0 {
 
 struct Target
@@ -50508,6 +52972,7 @@ void __cdecl FUN_00d8f5d0()
 }
 
 // @f3 0x00d8f5f0
+// Exit code: destroys the setting "iMapMarkerVisibleDistance".
 namespace f3m_00d8f5f0 {
 
 struct Target
@@ -50525,6 +52990,7 @@ void __cdecl FUN_00d8f5f0()
 }
 
 // @f3 0x00d8f600
+// Exit code: destroys the setting "fLowLevelNPCBaseHealthMult".
 namespace f3m_00d8f600 {
 
 struct Target
@@ -50542,6 +53008,7 @@ void __cdecl FUN_00d8f600()
 }
 
 // @f3 0x00d8f620
+// Exit code: destroys the setting "iNPCBasePerLevelHealthMult".
 namespace f3m_00d8f620 {
 
 struct Target
@@ -50559,6 +53026,7 @@ void __cdecl FUN_00d8f620()
 }
 
 // @f3 0x00d8f640
+// Exit code: destroys the setting "fPlayerHealthHeartbeatSlow".
 namespace f3m_00d8f640 {
 
 struct Target
@@ -50576,6 +53044,7 @@ void __cdecl FUN_00d8f640()
 }
 
 // @f3 0x00d8f680
+// Exit code: destroys the setting "fRumblePainStrength".
 namespace f3m_00d8f680 {
 
 struct Target
@@ -50593,6 +53062,7 @@ void __cdecl FUN_00d8f680()
 }
 
 // @f3 0x00d8f6a0
+// Exit code: destroys the setting "fRumbleStruckStrength".
 namespace f3m_00d8f6a0 {
 
 struct Target
@@ -50610,6 +53080,7 @@ void __cdecl FUN_00d8f6a0()
 }
 
 // @f3 0x00d8f6b0
+// Exit code: destroys the setting "fRumbleBlockTime".
 namespace f3m_00d8f6b0 {
 
 struct Target
@@ -50627,6 +53098,7 @@ void __cdecl FUN_00d8f6b0()
 }
 
 // @f3 0x00d8f6c0
+// Exit code: destroys the setting "fRumbleBlockStrength".
 namespace f3m_00d8f6c0 {
 
 struct Target
@@ -50644,6 +53116,7 @@ void __cdecl FUN_00d8f6c0()
 }
 
 // @f3 0x00d8f6d0
+// Exit code: destroys the setting "fRumbleHitBlockedTime".
 namespace f3m_00d8f6d0 {
 
 struct Target
@@ -50661,6 +53134,7 @@ void __cdecl FUN_00d8f6d0()
 }
 
 // @f3 0x00d8f6f0
+// Exit code: destroys the setting "fRumbleHitTime".
 namespace f3m_00d8f6f0 {
 
 struct Target
@@ -50678,6 +53152,7 @@ void __cdecl FUN_00d8f6f0()
 }
 
 // @f3 0x00d8f700
+// Exit code: destroys the setting "fRumbleHitStrength".
 namespace f3m_00d8f700 {
 
 struct Target
@@ -50695,6 +53170,7 @@ void __cdecl FUN_00d8f700()
 }
 
 // @f3 0x00d8f710
+// Exit code: destroys the setting "fRumbleShakeRadiusMult".
 namespace f3m_00d8f710 {
 
 struct Target
@@ -50712,6 +53188,7 @@ void __cdecl FUN_00d8f710()
 }
 
 // @f3 0x00d8f730
+// Exit code: destroys the setting "iClassAcrobat".
 namespace f3m_00d8f730 {
 
 struct Target
@@ -50729,6 +53206,7 @@ void __cdecl FUN_00d8f730()
 }
 
 // @f3 0x00d8f740
+// Exit code: destroys the setting "iClassAgent".
 namespace f3m_00d8f740 {
 
 struct Target
@@ -50746,6 +53224,7 @@ void __cdecl FUN_00d8f740()
 }
 
 // @f3 0x00d8f750
+// Exit code: destroys the setting "iClassAssassin".
 namespace f3m_00d8f750 {
 
 struct Target
@@ -50763,6 +53242,7 @@ void __cdecl FUN_00d8f750()
 }
 
 // @f3 0x00d8f760
+// Exit code: destroys the setting "iClassPilgrim".
 namespace f3m_00d8f760 {
 
 struct Target
@@ -50780,6 +53260,7 @@ void __cdecl FUN_00d8f760()
 }
 
 // @f3 0x00d8f770
+// Exit code: destroys the setting "iClassKnight".
 namespace f3m_00d8f770 {
 
 struct Target
@@ -50797,6 +53278,7 @@ void __cdecl FUN_00d8f770()
 }
 
 // @f3 0x00d93150
+// Exit code: destroys the setting "sDownloads".
 namespace f3_00d93150 {
 struct Obj {
     void FUN_00403170();
@@ -50809,6 +53291,7 @@ void __cdecl FUN_00d93150() {
 }
 
 // @f3 0x00d8f790
+// Exit code: destroys the setting "iClassMage".
 namespace f3m_00d8f790 {
 
 struct Target
@@ -50826,6 +53309,7 @@ void __cdecl FUN_00d8f790()
 }
 
 // @f3 0x00d8f7a0
+// Exit code: destroys the setting "iClassBard".
 namespace f3m_00d8f7a0 {
 
 struct Target
@@ -50843,6 +53327,7 @@ void __cdecl FUN_00d8f7a0()
 }
 
 // @f3 0x00d8f7b0
+// Exit code: destroys the setting "iPlayerCustomClass".
 namespace f3m_00d8f7b0 {
 
 struct Target
@@ -50860,6 +53345,7 @@ void __cdecl FUN_00d8f7b0()
 }
 
 // @f3 0x00d8f7d0
+// Exit code: destroys the setting "iClassWarrior".
 namespace f3m_00d8f7d0 {
 
 struct Target
@@ -50877,6 +53363,7 @@ void __cdecl FUN_00d8f7d0()
 }
 
 // @f3 0x00d8f8d0
+// Exit code: destroys the setting "iNumberActorsGoThroughLoadDoorInCombat".
 namespace f3m_00d8f8d0 {
 
 struct Target
@@ -50894,6 +53381,7 @@ void __cdecl FUN_00d8f8d0()
 }
 
 // @f3 0x00d8f8f0
+// Exit code: destroys the setting "fPlayerMaxResistance".
 namespace f3m_00d8f8f0 {
 
 struct Target
@@ -50911,6 +53399,7 @@ void __cdecl FUN_00d8f8f0()
 }
 
 // @f3 0x00d8f900
+// Exit code: destroys the setting "fPlayerDropDistance".
 namespace f3m_00d8f900 {
 
 struct Target
@@ -50928,6 +53417,7 @@ void __cdecl FUN_00d8f900()
 }
 
 // @f3 0x00d91cd0
+// Exit code: destroys the setting "sShowActiveNotes".
 namespace f3_00d91cd0 {
 struct Obj {
     void FUN_00403170();
@@ -50940,6 +53430,7 @@ void __cdecl FUN_00d91cd0() {
 }
 
 // @f3 0x00d8f910
+// Exit code: destroys the setting "iActivatePickLength".
 namespace f3m_00d8f910 {
 
 struct Target
@@ -50957,6 +53448,7 @@ void __cdecl FUN_00d8f910()
 }
 
 // @f3 0x00d8f930
+// Exit code: destroys the setting "fObjectHitH2HReach".
 namespace f3m_00d8f930 {
 
 struct Target
@@ -50974,6 +53466,7 @@ void __cdecl FUN_00d8f930()
 }
 
 // @f3 0x00d8f970
+// Exit code: destroys the setting "iRemoveExcessDeadCount".
 namespace f3m_00d8f970 {
 
 struct Target
@@ -50991,6 +53484,7 @@ void __cdecl FUN_00d8f970()
 }
 
 // @f3 0x00d8f9b0
+// Exit code: destroys the setting "iRemoveExcessDeadComplexTotalActorCount".
 namespace f3m_00d8f9b0 {
 
 struct Target
@@ -51008,6 +53502,7 @@ void __cdecl FUN_00d8f9b0()
 }
 
 // @f3 0x00d8f9f0
+// Exit code: destroys the setting "iMerchantRespawnDay2".
 namespace f3m_00d8f9f0 {
 
 struct Target
@@ -51025,6 +53520,7 @@ void __cdecl FUN_00d8f9f0()
 }
 
 // @f3 0x00d8fa00
+// Exit code: destroys the setting "fExplosionForceKnockdownMinimum".
 namespace f3m_00d8fa00 {
 
 struct Target
@@ -51042,6 +53538,7 @@ void __cdecl FUN_00d8fa00()
 }
 
 // @f3 0x00d8fa10
+// Exit code: destroys the setting "fExplosionForceClutterUpBias".
 namespace f3m_00d8fa10 {
 
 struct Target
@@ -51059,6 +53556,7 @@ void __cdecl FUN_00d8fa10()
 }
 
 // @f3 0x00d8fa30
+// Exit code: destroys the setting "fExplosionForceMultAngular".
 namespace f3m_00d8fa30 {
 
 struct Target
@@ -51076,6 +53574,7 @@ void __cdecl FUN_00d8fa30()
 }
 
 // @f3 0x00d8fa40
+// Exit code: destroys the setting "fExplosionLOSBuffer".
 namespace f3m_00d8fa40 {
 
 struct Target
@@ -51093,6 +53592,7 @@ void __cdecl FUN_00d8fa40()
 }
 
 // @f3 0x00d8fa50
+// Exit code: destroys the setting "fExplosionImageSpaceSwapPower".
 namespace f3m_00d8fa50 {
 
 struct Target
@@ -51110,6 +53610,7 @@ void __cdecl FUN_00d8fa50()
 }
 
 // @f3 0x00d8fa80
+// Exit code: destroys the setting "fExplosionMaxImpulse".
 namespace f3m_00d8fa80 {
 
 struct Target
@@ -51127,6 +53628,7 @@ void __cdecl FUN_00d8fa80()
 }
 
 // @f3 0x00d91d50
+// Exit code: destroys the setting "fWorldMapMarkerMinSize".
 namespace f3_00d91d50 {
 struct Obj {
     void FUN_00403170();
@@ -51139,6 +53641,7 @@ void __cdecl FUN_00d91d50() {
 }
 
 // @f3 0x00d8fa90
+// Exit code: destroys the setting "fExplosionLOSBufferDistance".
 namespace f3m_00d8fa90 {
 
 struct Target
@@ -51156,6 +53659,7 @@ void __cdecl FUN_00d8fa90()
 }
 
 // @f3 0x00d8fab0
+// Exit code: destroys the setting "fExplosionSourceRefMult".
 namespace f3m_00d8fab0 {
 
 struct Target
@@ -51173,6 +53677,7 @@ void __cdecl FUN_00d8fab0()
 }
 
 // @f3 0x00d8fb00
+// Exit code: destroys the setting "fGameplayImpulseMultProp".
 namespace f3m_00d8fb00 {
 
 struct Target
@@ -51190,6 +53695,7 @@ void __cdecl FUN_00d8fb00()
 }
 
 // @f3 0x00d8fb20
+// Exit code: destroys the setting "fGameplayImpulseMinMass".
 namespace f3m_00d8fb20 {
 
 struct Target
@@ -51207,6 +53713,7 @@ void __cdecl FUN_00d8fb20()
 }
 
 // @f3 0x00d8fb30
+// Exit code: destroys the setting "fGameplayImpulseMultDebrisLarge".
 namespace f3m_00d8fb30 {
 
 struct Target
@@ -51224,6 +53731,7 @@ void __cdecl FUN_00d8fb30()
 }
 
 // @f3 0x00d8fb40
+// Exit code: destroys the setting "fExplosionShudderPowerMin".
 namespace f3m_00d8fb40 {
 
 struct Target
@@ -51241,6 +53749,7 @@ void __cdecl FUN_00d8fb40()
 }
 
 // @f3 0x00d8fb80
+// Exit code: destroys the setting "fExplosionShudderIntensityY".
 namespace f3m_00d8fb80 {
 
 struct Target
@@ -51258,6 +53767,7 @@ void __cdecl FUN_00d8fb80()
 }
 
 // @f3 0x00d91d60
+// Exit code: destroys the setting "fWorldMapMarkerMaxSize".
 namespace f3_00d91d60 {
 struct Obj {
     void FUN_00403170();
@@ -51270,6 +53780,7 @@ void __cdecl FUN_00d91d60() {
 }
 
 // @f3 0x00d8fb90
+// Exit code: destroys the setting "fExplosionShudderFrequencyX".
 namespace f3m_00d8fb90 {
 
 struct Target
@@ -51287,6 +53798,7 @@ void __cdecl FUN_00d8fb90()
 }
 
 // @f3 0x00d8fbb0
+// Exit code: destroys the setting "fRadiationReevaluationRate".
 namespace f3m_00d8fbb0 {
 
 struct Target
@@ -51304,6 +53816,7 @@ void __cdecl FUN_00d8fbb0()
 }
 
 // @f3 0x00d8fc40
+// Exit code: destroys the setting "iXPRewardDiscoverSecretArea".
 namespace f3m_00d8fc40 {
 
 struct Target
@@ -51321,6 +53834,7 @@ void __cdecl FUN_00d8fc40()
 }
 
 // @f3 0x00d8fc70
+// Exit code: destroys the setting "fZKeySpringElasticity".
 namespace f3m_00d8fc70 {
 
 struct Target
@@ -51338,6 +53852,7 @@ void __cdecl FUN_00d8fc70()
 }
 
 // @f3 0x00d8fc80
+// Exit code: destroys the setting "fZKeyObjectDamping".
 namespace f3m_00d8fc80 {
 
 struct Target
@@ -51355,6 +53870,7 @@ void __cdecl FUN_00d8fc80()
 }
 
 // @f3 0x00d8fca0
+// Exit code: destroys the setting "fZKeyMaxForceScaleHigh".
 namespace f3m_00d8fca0 {
 
 struct Target
@@ -51372,6 +53888,7 @@ void __cdecl FUN_00d8fca0()
 }
 
 // @f3 0x00d8fcb0
+// Exit code: destroys the setting "fZKeyMaxForceScaleLow".
 namespace f3m_00d8fcb0 {
 
 struct Target
@@ -51389,6 +53906,7 @@ void __cdecl FUN_00d8fcb0()
 }
 
 // @f3 0x00d923a0
+// Exit code: destroys the setting "sNosedown".
 namespace f3_00d923a0 {
 struct Obj {
     void FUN_00403170();
@@ -51401,6 +53919,7 @@ void __cdecl FUN_00d923a0() {
 }
 
 // @f3 0x00d8fcc0
+// Exit code: destroys the setting "fZKeyMaxForceWeightHigh".
 namespace f3m_00d8fcc0 {
 
 struct Target
@@ -51418,6 +53937,7 @@ void __cdecl FUN_00d8fcc0()
 }
 
 // @f3 0x00d8fce0
+// Exit code: destroys the setting "fZKeyMaxContactMassRatio".
 namespace f3m_00d8fce0 {
 
 struct Target
@@ -51435,6 +53955,7 @@ void __cdecl FUN_00d8fce0()
 }
 
 // @f3 0x00d8fd00
+// Exit code: destroys the setting "fZKeyComplexHelperMinDistance".
 namespace f3m_00d8fd00 {
 
 struct Target
@@ -51452,6 +53973,7 @@ void __cdecl FUN_00d8fd00()
 }
 
 // @f3 0x00d8fd10
+// Exit code: destroys the setting "fZKeyComplexHelperScale".
 namespace f3m_00d8fd10 {
 
 struct Target
@@ -51469,6 +53991,7 @@ void __cdecl FUN_00d8fd10()
 }
 
 // @f3 0x00d8fd40
+// Exit code: destroys the setting "fCommentOnPlayerActionsTimer".
 namespace f3m_00d8fd40 {
 
 struct Target
@@ -51486,6 +54009,7 @@ void __cdecl FUN_00d8fd40()
 }
 
 // @f3 0x00d8fd60
+// Exit code: destroys the setting "fCommentOnPlayerKnockingThings".
 namespace f3m_00d8fd60 {
 
 struct Target
@@ -51503,6 +54027,7 @@ void __cdecl FUN_00d8fd60()
 }
 
 // @f3 0x00d8ff60
+// Exit code: destroys the setting "fDiffMultHPToPCVH".
 namespace f3_00d8ff60 {
 struct Obj {
     void FUN_00403170();
@@ -51515,6 +54040,7 @@ void __cdecl FUN_00d8ff60() {
 }
 
 // @f3 0x00d8fd90
+// Exit code: destroys the setting "fCameraShakeFadeTime".
 namespace f3m_00d8fd90 {
 
 struct Target
@@ -51532,6 +54058,7 @@ void __cdecl FUN_00d8fd90()
 }
 
 // @f3 0x00d8fdc0
+// Exit code: destroys the setting "fCameraShakeDistFadeStart".
 namespace f3m_00d8fdc0 {
 
 struct Target
@@ -51549,6 +54076,7 @@ void __cdecl FUN_00d8fdc0()
 }
 
 // @f3 0x00d91090
+// Exit code: destroys the setting "sComputersHeader1".
 namespace f3_00d91090 {
 struct Obj {
     void FUN_00403170();
@@ -51561,6 +54089,7 @@ void __cdecl FUN_00d91090() {
 }
 
 // @f3 0x00d94590
+// Exit code: destroys the setting "sChestDamagedByPlayerIcon".
 namespace f3_00d94590 {
 struct Obj {
     void FUN_00403170();
@@ -51573,6 +54102,7 @@ void __cdecl FUN_00d94590() {
 }
 
 // @f3 0x00d8ffb0
+// Exit code: destroys the setting "fDiffMultHPByPCVH".
 namespace f3_00d8ffb0 {
 struct Obj {
     void FUN_00403170();
@@ -51585,6 +54115,7 @@ void __cdecl FUN_00d8ffb0() {
 }
 
 // @f3 0x00d945c0
+// Exit code: destroys the setting "sLeftArmDamagedByPlayerIcon".
 namespace f3_00d945c0 {
 struct Obj {
     void FUN_00403170();
@@ -51597,6 +54128,7 @@ void __cdecl FUN_00d945c0() {
 }
 
 // @f3 0x00d940a0
+// Exit code: destroys the setting "sEffectAlreadyAdded".
 namespace f3_00d940a0 {
 struct Obj {
     void FUN_00403170();
@@ -51609,6 +54141,7 @@ void __cdecl FUN_00d940a0() {
 }
 
 // @f3 0x00d94ba0
+// Exit code: destroys the setting "fActionPointsAttackHandle".
 namespace f3_00d94ba0 {
 struct Obj {
     void FUN_00403170();
@@ -51621,6 +54154,7 @@ void __cdecl FUN_00d94ba0() {
 }
 
 // @f3 0x00d93bb0
+// Exit code: destroys the setting "sSaveGameDeviceError".
 namespace f3_00d93bb0 {
 struct Obj {
     void FUN_00403170();
@@ -51633,6 +54167,7 @@ void __cdecl FUN_00d93bb0() {
 }
 
 // @f3 0x00d94d30
+// Exit code: destroys the setting "fActionPointsRunAndGunMult".
 namespace f3_00d94d30 {
 struct Obj {
     void FUN_00403170();
@@ -51645,6 +54180,7 @@ void __cdecl FUN_00d94d30() {
 }
 
 // @f3 0x00d94b90
+// Exit code: destroys the setting "fActionPointsAttackRifle".
 namespace f3_00d94b90 {
 struct Obj {
     void FUN_00403170();
@@ -51657,6 +54193,7 @@ void __cdecl FUN_00d94b90() {
 }
 
 // @f3 0x00d8fdd0
+// Exit code: destroys the setting "fCameraShakeDistFadeDelta".
 namespace f3m_00d8fdd0 {
 
 struct Target
@@ -51674,6 +54211,7 @@ void __cdecl FUN_00d8fdd0()
 }
 
 // @f3 0x00d8fe00
+// Exit code: destroys the setting "fVATSSmartCameraCheckStepDistance".
 namespace f3m_00d8fe00 {
 
 struct Target
@@ -51691,6 +54229,7 @@ void __cdecl FUN_00d8fe00()
 }
 
 // @f3 0x00d8fe40
+// Exit code: destroys the setting "fMoveOneCrippledLegSpeedMult".
 namespace f3m_00d8fe40 {
 
 struct Target
@@ -51708,6 +54247,7 @@ void __cdecl FUN_00d8fe40()
 }
 
 // @f3 0x00d92d70
+// Exit code: destroys the setting "sRSMToneOption15".
 namespace f3_00d92d70 {
 struct Obj {
     void FUN_00403170();
@@ -51720,6 +54260,7 @@ void __cdecl FUN_00d92d70() {
 }
 
 // @f3 0x00d8fe50
+// Exit code: destroys the setting "fMoveTwoCrippledLegsSpeedMult".
 namespace f3m_00d8fe50 {
 
 struct Target
@@ -51737,6 +54278,7 @@ void __cdecl FUN_00d8fe50()
 }
 
 // @f3 0x00d8fe90
+// Exit code: destroys the setting "fImpactShaderMinMagnitude".
 namespace f3m_00d8fe90 {
 
 struct Target
@@ -51754,6 +54296,7 @@ void __cdecl FUN_00d8fe90()
 }
 
 // @f3 0x00d8fee0
+// Exit code: destroys the setting "iXPBase".
 namespace f3m_00d8fee0 {
 
 struct Target
@@ -51771,6 +54314,7 @@ void __cdecl FUN_00d8fee0()
 }
 
 // @f3 0x00d8ff20
+// Exit code: destroys the setting "fDiffMultHPToPCVE".
 namespace f3m_00d8ff20 {
 
 struct Target
@@ -51788,6 +54332,7 @@ void __cdecl FUN_00d8ff20()
 }
 
 // @f3 0x00d8ff30
+// Exit code: destroys the setting "fDiffMultHPToPCE".
 namespace f3m_00d8ff30 {
 
 struct Target
@@ -51805,6 +54350,7 @@ void __cdecl FUN_00d8ff30()
 }
 
 // @f3 0x00d8ff40
+// Exit code: destroys the setting "fDiffMultHPToPCN".
 namespace f3m_00d8ff40 {
 
 struct Target
@@ -51822,6 +54368,7 @@ void __cdecl FUN_00d8ff40()
 }
 
 // @f3 0x00d8ff90
+// Exit code: destroys the setting "fDiffMultHPByPCN".
 namespace f3m_00d8ff90 {
 
 struct Target
@@ -51839,6 +54386,7 @@ void __cdecl FUN_00d8ff90()
 }
 
 // @f3 0x00d93f80
+// Exit code: destroys the setting "iAllowAlchemyDuringCombat".
 namespace f3_00d93f80 {
 struct Obj {
     void FUN_00403170();
@@ -51851,6 +54399,7 @@ void __cdecl FUN_00d93f80() {
 }
 
 // @f3 0x00d8ffa0
+// Exit code: destroys the setting "fDiffMultHPByPCH".
 namespace f3m_00d8ffa0 {
 
 struct Target
@@ -51868,6 +54417,7 @@ void __cdecl FUN_00d8ffa0()
 }
 
 // @f3 0x00d8ffd0
+// Exit code: destroys the setting "fDiffMultXPE".
 namespace f3m_00d8ffd0 {
 
 struct Target
@@ -51885,6 +54435,7 @@ void __cdecl FUN_00d8ffd0()
 }
 
 // @f3 0x00d8ffe0
+// Exit code: destroys the setting "fDiffMultXPN".
 namespace f3m_00d8ffe0 {
 
 struct Target
@@ -51902,6 +54453,7 @@ void __cdecl FUN_00d8ffe0()
 }
 
 // @f3 0x00d8fff0
+// Exit code: destroys the setting "fDiffMultXPH".
 namespace f3m_00d8fff0 {
 
 struct Target
@@ -51919,6 +54471,7 @@ void __cdecl FUN_00d8fff0()
 }
 
 // @f3 0x00d90010
+// Exit code: destroys the setting "fSpeechAutoSuccessThreshold".
 namespace f3m_00d90010 {
 
 struct Target
@@ -51936,6 +54489,7 @@ void __cdecl FUN_00d90010()
 }
 
 // @f3 0x00d90020
+// Exit code: destroys the setting "fSpeechChallengeMultiplier".
 namespace f3m_00d90020 {
 
 struct Target
@@ -51953,6 +54507,7 @@ void __cdecl FUN_00d90020()
 }
 
 // @f3 0x00d90030
+// Exit code: destroys the setting "fSpeechChallengeDispositionMultiplier".
 namespace f3m_00d90030 {
 
 struct Target
@@ -51970,6 +54525,7 @@ void __cdecl FUN_00d90030()
 }
 
 // @f3 0x00d91110
+// Exit code: destroys the setting "sComputersLogon".
 namespace f3_00d91110 {
 struct Obj {
     void FUN_00403170();
@@ -51982,6 +54538,7 @@ void __cdecl FUN_00d91110() {
 }
 
 // @f3 0x00d90050
+// Exit code: destroys the setting "fSpeechChallengeDispositionBase".
 namespace f3m_00d90050 {
 
 struct Target
@@ -51999,6 +54556,7 @@ void __cdecl FUN_00d90050()
 }
 
 // @f3 0x00d90060
+// Exit code: destroys the setting "fSpeechChallengeFailureBase".
 namespace f3m_00d90060 {
 
 struct Target
@@ -52016,6 +54574,7 @@ void __cdecl FUN_00d90060()
 }
 
 // @f3 0x00d90070
+// Exit code: destroys the setting "fSpeechChallengeFailureMultiplier".
 namespace f3m_00d90070 {
 
 struct Target
@@ -52033,6 +54592,7 @@ void __cdecl FUN_00d90070()
 }
 
 // @f3 0x00d90080
+// Exit code: destroys the setting "fMagicUnitsPerFoot".
 namespace f3m_00d90080 {
 
 struct Target
@@ -52050,6 +54610,7 @@ void __cdecl FUN_00d90080()
 }
 
 // @f3 0x00d90090
+// Exit code: destroys the setting "fMagicFatigueDrainBase".
 namespace f3m_00d90090 {
 
 struct Target
@@ -52067,6 +54628,7 @@ void __cdecl FUN_00d90090()
 }
 
 // @f3 0x00d900a0
+// Exit code: destroys the setting "fMagicFatigueDrainMult".
 namespace f3m_00d900a0 {
 
 struct Target
@@ -52084,6 +54646,7 @@ void __cdecl FUN_00d900a0()
 }
 
 // @f3 0x00d900c0
+// Exit code: destroys the setting "fMagicDurMagBaseCostMult".
 namespace f3m_00d900c0 {
 
 struct Target
@@ -52101,6 +54664,7 @@ void __cdecl FUN_00d900c0()
 }
 
 // @f3 0x00d94dd0
+// Exit code: destroys the setting "iXPLevelKillCreatureVeryHard".
 namespace f3_00d94dd0 {
 struct Obj {
     void FUN_00403170();
@@ -52113,6 +54677,7 @@ void __cdecl FUN_00d94dd0() {
 }
 
 // @f3 0x00d900d0
+// Exit code: destroys the setting "fMagicRangeTargetCostMult".
 namespace f3m_00d900d0 {
 
 struct Target
@@ -52130,6 +54695,7 @@ void __cdecl FUN_00d900d0()
 }
 
 // @f3 0x00d900e0
+// Exit code: destroys the setting "fMagicCasterSkillCostBase".
 namespace f3m_00d900e0 {
 
 struct Target
@@ -52147,6 +54713,7 @@ void __cdecl FUN_00d900e0()
 }
 
 // @f3 0x00d90130
+// Exit code: destroys the setting "fMagicSpellLevelJourneymanMin".
 namespace f3m_00d90130 {
 
 struct Target
@@ -52164,6 +54731,7 @@ void __cdecl FUN_00d90130()
 }
 
 // @f3 0x00d90140
+// Exit code: destroys the setting "fMagicSpellLevelExpertMin".
 namespace f3m_00d90140 {
 
 struct Target
@@ -52181,6 +54749,7 @@ void __cdecl FUN_00d90140()
 }
 
 // @f3 0x00d90150
+// Exit code: destroys the setting "fMagicSpellLevelMasterMin".
 namespace f3m_00d90150 {
 
 struct Target
@@ -52198,6 +54767,7 @@ void __cdecl FUN_00d90150()
 }
 
 // @f3 0x00d90160
+// Exit code: destroys the setting "fMagicEnchantmentChargeBase".
 namespace f3m_00d90160 {
 
 struct Target
@@ -52215,6 +54785,7 @@ void __cdecl FUN_00d90160()
 }
 
 // @f3 0x00d90170
+// Exit code: destroys the setting "fMagicEnchantmentChargeMult".
 namespace f3m_00d90170 {
 
 struct Target
@@ -52232,6 +54803,7 @@ void __cdecl FUN_00d90170()
 }
 
 // @f3 0x00d901a0
+// Exit code: destroys the setting "fMagicResistActorSkillBase".
 namespace f3m_00d901a0 {
 
 struct Target
@@ -52249,6 +54821,7 @@ void __cdecl FUN_00d901a0()
 }
 
 // @f3 0x00d901d0
+// Exit code: destroys the setting "fMagicResistTargetWillpowerMult".
 namespace f3m_00d901d0 {
 
 struct Target
@@ -52266,6 +54839,7 @@ void __cdecl FUN_00d901d0()
 }
 
 // @f3 0x00d901f0
+// Exit code: destroys the setting "fMagicAbsorbDistanceReachMult".
 namespace f3m_00d901f0 {
 
 struct Target
@@ -52283,6 +54857,7 @@ void __cdecl FUN_00d901f0()
 }
 
 // @f3 0x00d90200
+// Exit code: destroys the setting "fMagicBoltSegmentLength".
 namespace f3m_00d90200 {
 
 struct Target
@@ -52300,6 +54875,7 @@ void __cdecl FUN_00d90200()
 }
 
 // @f3 0x00d90220
+// Exit code: destroys the setting "fMagicProjectileMaxDistance".
 namespace f3m_00d90220 {
 
 struct Target
@@ -52317,6 +54893,7 @@ void __cdecl FUN_00d90220()
 }
 
 // @f3 0x00d92fe0
+// Exit code: destroys the setting "sNoWaitInCell".
 namespace f3_00d92fe0 {
 struct Obj {
     void FUN_00403170();
@@ -52329,6 +54906,7 @@ void __cdecl FUN_00d92fe0() {
 }
 
 // @f3 0x00d90240
+// Exit code: destroys the setting "fMagicExplosionPowerMax".
 namespace f3m_00d90240 {
 
 struct Target
@@ -52346,6 +54924,7 @@ void __cdecl FUN_00d90240()
 }
 
 // @f3 0x00d902a0
+// Exit code: destroys the setting "fMagicExplosionClutterMult".
 namespace f3m_00d902a0 {
 
 struct Target
@@ -52363,6 +54942,7 @@ void __cdecl FUN_00d902a0()
 }
 
 // @f3 0x00d902b0
+// Exit code: destroys the setting "fMagicAreaScale".
 namespace f3m_00d902b0 {
 
 struct Target
@@ -52380,6 +54960,7 @@ void __cdecl FUN_00d902b0()
 }
 
 // @f3 0x00d902e0
+// Exit code: destroys the setting "fMagicProjectileBaseSpeed".
 namespace f3m_00d902e0 {
 
 struct Target
@@ -52397,6 +54978,7 @@ void __cdecl FUN_00d902e0()
 }
 
 // @f3 0x00d90330
+// Exit code: destroys the setting "fMagicCloudSlowdownRate".
 namespace f3m_00d90330 {
 
 struct Target
@@ -52414,6 +54996,7 @@ void __cdecl FUN_00d90330()
 }
 
 // @f3 0x00d90360
+// Exit code: destroys the setting "fMagicCloudAreaMin".
 namespace f3m_00d90360 {
 
 struct Target
@@ -52431,6 +55014,7 @@ void __cdecl FUN_00d90360()
 }
 
 // @f3 0x00d90380
+// Exit code: destroys the setting "fMagickaReturnMult".
 namespace f3m_00d90380 {
 
 struct Target
@@ -52448,6 +55032,7 @@ void __cdecl FUN_00d90380()
 }
 
 // @f3 0x00d94520
+// Exit code: destroys the setting "sLeftLegDamagedIcon".
 namespace f3_00d94520 {
 struct Obj {
     void FUN_00403170();
@@ -52460,6 +55045,7 @@ void __cdecl FUN_00d94520() {
 }
 
 // @f3 0x00d90390
+// Exit code: destroys the setting "fFatigueCastBase".
 namespace f3m_00d90390 {
 
 struct Target
@@ -52477,6 +55063,7 @@ void __cdecl FUN_00d90390()
 }
 
 // @f3 0x00d903a0
+// Exit code: destroys the setting "fFatigueCastMult".
 namespace f3m_00d903a0 {
 
 struct Target
@@ -52494,6 +55081,7 @@ void __cdecl FUN_00d903a0()
 }
 
 // @f3 0x00d903c0
+// Exit code: destroys the setting "fMagicArmorPenaltyMax".
 namespace f3m_00d903c0 {
 
 struct Target
@@ -52511,6 +55099,7 @@ void __cdecl FUN_00d903c0()
 }
 
 // @f3 0x00d90400
+// Exit code: destroys the setting "fWortcraftStrCostDenom".
 namespace f3m_00d90400 {
 
 struct Target
@@ -52528,6 +55117,7 @@ void __cdecl FUN_00d90400()
 }
 
 // @f3 0x00d90450
+// Exit code: destroys the setting "fMagicSunDamageWaterScale".
 namespace f3m_00d90450 {
 
 struct Target
@@ -52545,6 +55135,7 @@ void __cdecl FUN_00d90450()
 }
 
 // @f3 0x00d904d0
+// Exit code: destroys the setting "fSpellmakingGoldMult".
 namespace f3m_00d904d0 {
 
 struct Target
@@ -52562,6 +55153,7 @@ void __cdecl FUN_00d904d0()
 }
 
 // @f3 0x00d904e0
+// Exit code: destroys the setting "fEnchantmentGoldMult".
 namespace f3m_00d904e0 {
 
 struct Target
@@ -52579,6 +55171,7 @@ void __cdecl FUN_00d904e0()
 }
 
 // @f3 0x00d92d10
+// Exit code: destroys the setting "sRSMToneOption09".
 namespace f3_00d92d10 {
 struct Obj {
     void FUN_00403170();
@@ -52591,6 +55184,7 @@ void __cdecl FUN_00d92d10() {
 }
 
 // @f3 0x00d90530
+// Exit code: destroys the setting "fMagicLightForwardOffset".
 namespace f3m_00d90530 {
 
 struct Target
@@ -52608,6 +55202,7 @@ void __cdecl FUN_00d90530()
 }
 
 // @f3 0x00d90540
+// Exit code: destroys the setting "fMagicLightHeightOffset".
 namespace f3m_00d90540 {
 
 struct Target
@@ -52625,6 +55220,7 @@ void __cdecl FUN_00d90540()
 }
 
 // @f3 0x00d90550
+// Exit code: destroys the setting "fMagicLightSideOffset".
 namespace f3m_00d90550 {
 
 struct Target
@@ -52642,6 +55238,7 @@ void __cdecl FUN_00d90550()
 }
 
 // @f3 0x00d90570
+// Exit code: destroys the setting "fMagicTelekinesisMoveBase".
 namespace f3m_00d90570 {
 
 struct Target
@@ -52659,6 +55256,7 @@ void __cdecl FUN_00d90570()
 }
 
 // @f3 0x00d90580
+// Exit code: destroys the setting "fMagicTelekinesisMoveAccelerate".
 namespace f3m_00d90580 {
 
 struct Target
@@ -52676,6 +55274,7 @@ void __cdecl FUN_00d90580()
 }
 
 // @f3 0x00d905a0
+// Exit code: destroys the setting "fMagicTelekinesisDistanceMin".
 namespace f3m_00d905a0 {
 
 struct Target
@@ -52693,6 +55292,7 @@ void __cdecl FUN_00d905a0()
 }
 
 // @f3 0x00d90d50
+// Exit code: destroys the setting "sSmall".
 namespace f3_00d90d50 {
 struct Obj {
     void FUN_00403170();
@@ -52705,6 +55305,7 @@ void __cdecl FUN_00d90d50() {
 }
 
 // @f3 0x00d905f0
+// Exit code: destroys the setting "fMagicTelekinesisMaxForce".
 namespace f3m_00d905f0 {
 
 struct Target
@@ -52722,6 +55323,7 @@ void __cdecl FUN_00d905f0()
 }
 
 // @f3 0x00d90620
+// Exit code: destroys the setting "fMagicTelekinesisComplexObjectDamping".
 namespace f3m_00d90620 {
 
 struct Target
@@ -52739,6 +55341,7 @@ void __cdecl FUN_00d90620()
 }
 
 // @f3 0x00d90660
+// Exit code: destroys the setting "fMagicNightEyeAmbient".
 namespace f3m_00d90660 {
 
 struct Target
@@ -52756,6 +55359,7 @@ void __cdecl FUN_00d90660()
 }
 
 // @f3 0x00d90670
+// Exit code: destroys the setting "iMagicMaxPotionsNovice".
 namespace f3m_00d90670 {
 
 struct Target
@@ -52773,6 +55377,7 @@ void __cdecl FUN_00d90670()
 }
 
 // @f3 0x00d92930
+// Exit code: destroys the setting "sRSMRandomize".
 namespace f3_00d92930 {
 struct Obj {
     void FUN_00403170();
@@ -52785,6 +55390,7 @@ void __cdecl FUN_00d92930() {
 }
 
 // @f3 0x00d92870
+// Exit code: destroys the setting "iHairColor15".
 namespace f3_00d92870 {
 struct Obj {
     void FUN_00403170();
@@ -52797,6 +55403,7 @@ void __cdecl FUN_00d92870() {
 }
 
 // @f3 0x00d92120
+// Exit code: destroys the setting "sFaceround".
 namespace f3_00d92120 {
 struct Obj {
     void FUN_00403170();
@@ -52809,6 +55416,7 @@ void __cdecl FUN_00d92120() {
 }
 
 // @f3 0x00d91910
+// Exit code: destroys the setting "sInventoryDamage".
 namespace f3_00d91910 {
 struct Obj {
     void FUN_00403170();
@@ -52821,6 +55429,7 @@ void __cdecl FUN_00d91910() {
 }
 
 // @f3 0x00d94180
+// Exit code: destroys the setting "sInvalidPickpocket".
 namespace f3_00d94180 {
 struct Obj {
     void FUN_00403170();
@@ -52833,6 +55442,7 @@ void __cdecl FUN_00d94180() {
 }
 
 // @f3 0x00d92ff0
+// Exit code: destroys the setting "sNoWaitInRadiation".
 namespace f3_00d92ff0 {
 struct Obj {
     void FUN_00403170();
@@ -52845,6 +55455,7 @@ void __cdecl FUN_00d92ff0() {
 }
 
 // @f3 0x00d92d80
+// Exit code: destroys the setting "sRSMToneOption16".
 namespace f3_00d92d80 {
 struct Obj {
     void FUN_00403170();
@@ -52857,6 +55468,7 @@ void __cdecl FUN_00d92d80() {
 }
 
 // @f3 0x00d94ff0
+// Exit code: destroys the setting "iXPRewardPickLockHard".
 namespace f3_00d94ff0 {
 struct Obj {
     void FUN_00403170();
@@ -52869,6 +55481,7 @@ void __cdecl FUN_00d94ff0() {
 }
 
 // @f3 0x00d93320
+// Exit code: destroys the setting "sMouseSensitivity".
 namespace f3_00d93320 {
 struct Obj {
     void FUN_00403170();
@@ -52881,6 +55494,7 @@ void __cdecl FUN_00d93320() {
 }
 
 // @f3 0x00d93cb0
+// Exit code: destroys the setting "sSaveGameCorrupt".
 namespace f3_00d93cb0 {
 struct Obj {
     void FUN_00403170();
@@ -52893,6 +55507,7 @@ void __cdecl FUN_00d93cb0() {
 }
 
 // @f3 0x00d91a20
+// Exit code: destroys the setting "sInventoryUse".
 namespace f3_00d91a20 {
 struct Obj {
     void FUN_00403170();
@@ -52905,6 +55520,7 @@ void __cdecl FUN_00d91a20() {
 }
 
 // @f3 0x00d92f10
+// Exit code: destroys the setting "sWait".
 namespace f3_00d92f10 {
 struct Obj {
     void FUN_00403170();
@@ -52917,6 +55533,7 @@ void __cdecl FUN_00d92f10() {
 }
 
 // @f3 0x00d90930
+// Exit code: destroys the setting "fAbsorbSegmentVariance".
 namespace f3m_00d90930 {
 
 struct Target
@@ -52934,6 +55551,7 @@ void __cdecl FUN_00d90930()
 }
 
 // @f3 0x00d90940
+// Exit code: destroys the setting "fAbsorbTortuosityVariance".
 namespace f3m_00d90940 {
 
 struct Target
@@ -52951,6 +55569,7 @@ void __cdecl FUN_00d90940()
 }
 
 // @f3 0x00d90950
+// Exit code: destroys the setting "fAbsorbBoltSmallWidth".
 namespace f3m_00d90950 {
 
 struct Target
@@ -52968,6 +55587,7 @@ void __cdecl FUN_00d90950()
 }
 
 // @f3 0x00d90960
+// Exit code: destroys the setting "fAbsorbBoltGrowWidth".
 namespace f3m_00d90960 {
 
 struct Target
@@ -52985,6 +55605,7 @@ void __cdecl FUN_00d90960()
 }
 
 // @f3 0x00d90970
+// Exit code: destroys the setting "iAbsorbNumBolts".
 namespace f3m_00d90970 {
 
 struct Target
@@ -53002,6 +55623,7 @@ void __cdecl FUN_00d90970()
 }
 
 // @f3 0x00d90990
+// Exit code: destroys the setting "fAbsorbCoreColorG".
 namespace f3m_00d90990 {
 
 struct Target
@@ -53019,6 +55641,7 @@ void __cdecl FUN_00d90990()
 }
 
 // @f3 0x00d909b0
+// Exit code: destroys the setting "fAbsorbGlowColorR".
 namespace f3m_00d909b0 {
 
 struct Target
@@ -53036,6 +55659,7 @@ void __cdecl FUN_00d909b0()
 }
 
 // @f3 0x00d909c0
+// Exit code: destroys the setting "fAbsorbGlowColorG".
 namespace f3m_00d909c0 {
 
 struct Target
@@ -53053,6 +55677,7 @@ void __cdecl FUN_00d909c0()
 }
 
 // @f3 0x00d90a10
+// Exit code: destroys the setting "fScrollCostMult".
 namespace f3m_00d90a10 {
 
 struct Target
@@ -53070,6 +55695,7 @@ void __cdecl FUN_00d90a10()
 }
 
 // @f3 0x00d93ac0
+// Exit code: destroys the setting "sLockpickSkillTooLow".
 namespace f3_00d93ac0 {
 struct Obj {
     void FUN_00403170();
@@ -53082,6 +55708,7 @@ void __cdecl FUN_00d93ac0() {
 }
 
 // @f3 0x00d90a20
+// Exit code: destroys the setting "iMaxPlayerSummonedCreatures".
 namespace f3m_00d90a20 {
 
 struct Target
@@ -53099,6 +55726,7 @@ void __cdecl FUN_00d90a20()
 }
 
 // @f3 0x00d90a40
+// Exit code: destroys the setting "fReflectedAbsorbChanceReduction".
 namespace f3m_00d90a40 {
 
 struct Target
@@ -53116,6 +55744,7 @@ void __cdecl FUN_00d90a40()
 }
 
 // @f3 0x00d90a70
+// Exit code: destroys the setting "fMagicVACPartTargetedMult".
 namespace f3m_00d90a70 {
 
 struct Target
@@ -53133,6 +55762,7 @@ void __cdecl FUN_00d90a70()
 }
 
 // @f3 0x00d90a80
+// Exit code: destroys the setting "fMagicVACNoPartTargetedMult".
 namespace f3m_00d90a80 {
 
 struct Target
@@ -53150,6 +55780,7 @@ void __cdecl FUN_00d90a80()
 }
 
 // @f3 0x00d90c50
+// Exit code: destroys the setting "sSexFemalePossessive".
 namespace f3m_00d90c50 {
 
 struct Target
@@ -53167,6 +55798,7 @@ void __cdecl FUN_00d90c50()
 }
 
 // @f3 0x00d90ce0
+// Exit code: destroys the setting "sAccept".
 namespace f3m_00d90ce0 {
 
 struct Target
@@ -53184,6 +55816,7 @@ void __cdecl FUN_00d90ce0()
 }
 
 // @f3 0x00d90cf0
+// Exit code: destroys the setting "sNext".
 namespace f3m_00d90cf0 {
 
 struct Target
@@ -53201,6 +55834,7 @@ void __cdecl FUN_00d90cf0()
 }
 
 // @f3 0x00d92690
+// Exit code: destroys the setting "sHairColor1".
 namespace f3_00d92690 {
 struct Obj {
     void FUN_00403170();
@@ -53213,6 +55847,7 @@ void __cdecl FUN_00d92690() {
 }
 
 // @f3 0x00d90d60
+// Exit code: destroys the setting "sMedium".
 namespace f3m_00d90d60 {
 
 struct Target
@@ -53230,6 +55865,7 @@ void __cdecl FUN_00d90d60()
 }
 
 // @f3 0x00d90d70
+// Exit code: destroys the setting "sLarge".
 namespace f3m_00d90d70 {
 
 struct Target
@@ -53247,6 +55883,7 @@ void __cdecl FUN_00d90d70()
 }
 
 // @f3 0x00d90d80
+// Exit code: destroys the setting "sChoose".
 namespace f3m_00d90d80 {
 
 struct Target
@@ -53264,6 +55901,7 @@ void __cdecl FUN_00d90d80()
 }
 
 // @f3 0x00d90d90
+// Exit code: destroys the setting "sDone".
 namespace f3m_00d90d90 {
 
 struct Target
@@ -53281,6 +55919,7 @@ void __cdecl FUN_00d90d90()
 }
 
 // @f3 0x00d90de0
+// Exit code: destroys the setting "sPlural".
 namespace f3m_00d90de0 {
 
 struct Target
@@ -53298,6 +55937,7 @@ void __cdecl FUN_00d90de0()
 }
 
 // @f3 0x00d90e40
+// Exit code: destroys the setting "sScrollEquipped".
 namespace f3m_00d90e40 {
 
 struct Target
@@ -53315,6 +55955,7 @@ void __cdecl FUN_00d90e40()
 }
 
 // @f3 0x00d90e50
+// Exit code: destroys the setting "sUnequipItemOnPlayer".
 namespace f3m_00d90e50 {
 
 struct Target
@@ -53332,6 +55973,7 @@ void __cdecl FUN_00d90e50()
 }
 
 // @f3 0x00d90e90
+// Exit code: destroys the setting "sQuestFailed".
 namespace f3m_00d90e90 {
 
 struct Target
@@ -53349,6 +55991,7 @@ void __cdecl FUN_00d90e90()
 }
 
 // @f3 0x00d90ea0
+// Exit code: destroys the setting "sContinue".
 namespace f3m_00d90ea0 {
 
 struct Target
@@ -53366,6 +56009,7 @@ void __cdecl FUN_00d90ea0()
 }
 
 // @f3 0x00d90eb0
+// Exit code: destroys the setting "sMissingName".
 namespace f3m_00d90eb0 {
 
 struct Target
@@ -53383,6 +56027,7 @@ void __cdecl FUN_00d90eb0()
 }
 
 // @f3 0x00d90ee0
+// Exit code: destroys the setting "sLow".
 namespace f3m_00d90ee0 {
 
 struct Target
@@ -53400,6 +56045,7 @@ void __cdecl FUN_00d90ee0()
 }
 
 // @f3 0x00d90ef0
+// Exit code: destroys the setting "sHigh".
 namespace f3m_00d90ef0 {
 
 struct Target
@@ -53417,6 +56063,7 @@ void __cdecl FUN_00d90ef0()
 }
 
 // @f3 0x00d90f20
+// Exit code: destroys the setting "sNoSleepInOwnedBed".
 namespace f3m_00d90f20 {
 
 struct Target
@@ -53434,6 +56081,7 @@ void __cdecl FUN_00d90f20()
 }
 
 // @f3 0x00d90f70
+// Exit code: destroys the setting "sTransact".
 namespace f3m_00d90f70 {
 
 struct Target
@@ -53451,6 +56099,7 @@ void __cdecl FUN_00d90f70()
 }
 
 // @f3 0x00d90f80
+// Exit code: destroys the setting "sGiveAway".
 namespace f3m_00d90f80 {
 
 struct Target
@@ -53468,6 +56117,7 @@ void __cdecl FUN_00d90f80()
 }
 
 // @f3 0x00d90fb0
+// Exit code: destroys the setting "sOfferRefused".
 namespace f3m_00d90fb0 {
 
 struct Target
@@ -53485,6 +56135,7 @@ void __cdecl FUN_00d90fb0()
 }
 
 // @f3 0x00d90fd0
+// Exit code: destroys the setting "sCancelBarter".
 namespace f3m_00d90fd0 {
 
 struct Target
@@ -53502,6 +56153,7 @@ void __cdecl FUN_00d90fd0()
 }
 
 // @f3 0x00d928e0
+// Exit code: destroys the setting "sRSMHairStyle".
 namespace f3_00d928e0 {
 struct Obj {
     void FUN_00403170();
@@ -53514,6 +56166,7 @@ void __cdecl FUN_00d928e0() {
 }
 
 // @f3 0x00d90ff0
+// Exit code: destroys the setting "sTraitsTitle".
 namespace f3m_00d90ff0 {
 
 struct Target
@@ -53531,6 +56184,7 @@ void __cdecl FUN_00d90ff0()
 }
 
 // @f3 0x00d91000
+// Exit code: destroys the setting "sSkillsTitle".
 namespace f3m_00d91000 {
 
 struct Target
@@ -53548,6 +56202,7 @@ void __cdecl FUN_00d91000()
 }
 
 // @f3 0x00d91040
+// Exit code: destroys the setting "fLoadingWheelScale".
 namespace f3m_00d91040 {
 
 struct Target
@@ -53565,6 +56220,7 @@ void __cdecl FUN_00d91040()
 }
 
 // @f3 0x00d91050
+// Exit code: destroys the setting "sCurrentObjective".
 namespace f3m_00d91050 {
 
 struct Target
@@ -53582,6 +56238,7 @@ void __cdecl FUN_00d91050()
 }
 
 // @f3 0x00d91060
+// Exit code: destroys the setting "sLevelProgress".
 namespace f3m_00d91060 {
 
 struct Target
@@ -53599,6 +56256,7 @@ void __cdecl FUN_00d91060()
 }
 
 // @f3 0x00d91070
+// Exit code: destroys the setting "sVDSGPlate".
 namespace f3m_00d91070 {
 
 struct Target
@@ -53616,6 +56274,7 @@ void __cdecl FUN_00d91070()
 }
 
 // @f3 0x00d910a0
+// Exit code: destroys the setting "sComputersHeader2".
 namespace f3m_00d910a0 {
 
 struct Target
@@ -53633,6 +56292,7 @@ void __cdecl FUN_00d910a0()
 }
 
 // @f3 0x00d91100
+// Exit code: destroys the setting "iComputersResultDisplayTimeout".
 namespace f3m_00d91100 {
 
 struct Target
@@ -53650,6 +56310,7 @@ void __cdecl FUN_00d91100()
 }
 
 // @f3 0x00d91140
+// Exit code: destroys the setting "sHackingIntro03".
 namespace f3m_00d91140 {
 
 struct Target
@@ -53667,6 +56328,7 @@ void __cdecl FUN_00d91140()
 }
 
 // @f3 0x00d91160
+// Exit code: destroys the setting "sHackingIntro05".
 namespace f3m_00d91160 {
 
 struct Target
@@ -53684,6 +56346,7 @@ void __cdecl FUN_00d91160()
 }
 
 // @f3 0x00d911a0
+// Exit code: destroys the setting "sHackingIntro09".
 namespace f3m_00d911a0 {
 
 struct Target
@@ -53701,6 +56364,7 @@ void __cdecl FUN_00d911a0()
 }
 
 // @f3 0x00d911c0
+// Exit code: destroys the setting "sHackingIntro11".
 namespace f3m_00d911c0 {
 
 struct Target
@@ -53718,6 +56382,7 @@ void __cdecl FUN_00d911c0()
 }
 
 // @f3 0x00d911d0
+// Exit code: destroys the setting "sHackingIntro12".
 namespace f3m_00d911d0 {
 
 struct Target
@@ -53735,6 +56400,7 @@ void __cdecl FUN_00d911d0()
 }
 
 // @f3 0x00d911e0
+// Exit code: destroys the setting "sHackingIntro13".
 namespace f3m_00d911e0 {
 
 struct Target
@@ -53752,6 +56418,7 @@ void __cdecl FUN_00d911e0()
 }
 
 // @f3 0x00d911f0
+// Exit code: destroys the setting "sHackingHeader".
 namespace f3m_00d911f0 {
 
 struct Target
@@ -53769,6 +56436,7 @@ void __cdecl FUN_00d911f0()
 }
 
 // @f3 0x00d91200
+// Exit code: destroys the setting "sHackingHeader2".
 namespace f3m_00d91200 {
 
 struct Target
@@ -53786,6 +56454,7 @@ void __cdecl FUN_00d91200()
 }
 
 // @f3 0x00d937f0
+// Exit code: destroys the setting "sStimpak".
 namespace f3_00d937f0 {
 struct Obj {
     void FUN_00403170();
@@ -53798,6 +56467,7 @@ void __cdecl FUN_00d937f0() {
 }
 
 // @f3 0x00d91220
+// Exit code: destroys the setting "sHackingWarning".
 namespace f3m_00d91220 {
 
 struct Target
@@ -53815,6 +56485,7 @@ void __cdecl FUN_00d91220()
 }
 
 // @f3 0x00d91240
+// Exit code: destroys the setting "sHackingGranted".
 namespace f3m_00d91240 {
 
 struct Target
@@ -53832,6 +56503,7 @@ void __cdecl FUN_00d91240()
 }
 
 // @f3 0x00d91260
+// Exit code: destroys the setting "sHackingLockout1".
 namespace f3m_00d91260 {
 
 struct Target
@@ -53849,6 +56521,7 @@ void __cdecl FUN_00d91260()
 }
 
 // @f3 0x00d91270
+// Exit code: destroys the setting "sHackingLockout2".
 namespace f3m_00d91270 {
 
 struct Target
@@ -53866,6 +56539,7 @@ void __cdecl FUN_00d91270()
 }
 
 // @f3 0x00d912b0
+// Exit code: destroys the setting "sHackingToleranceReset1".
 namespace f3m_00d912b0 {
 
 struct Target
@@ -53883,6 +56557,7 @@ void __cdecl FUN_00d912b0()
 }
 
 // @f3 0x00d912c0
+// Exit code: destroys the setting "sHackingToleranceReset2".
 namespace f3m_00d912c0 {
 
 struct Target
@@ -53900,6 +56575,7 @@ void __cdecl FUN_00d912c0()
 }
 
 // @f3 0x00d912d0
+// Exit code: destroys the setting "sHackingAccessing1".
 namespace f3m_00d912d0 {
 
 struct Target
@@ -53917,6 +56593,7 @@ void __cdecl FUN_00d912d0()
 }
 
 // @f3 0x00d912e0
+// Exit code: destroys the setting "sHackingAccessing2".
 namespace f3m_00d912e0 {
 
 struct Target
@@ -53934,6 +56611,7 @@ void __cdecl FUN_00d912e0()
 }
 
 // @f3 0x00d91320
+// Exit code: destroys the setting "iHackingDumpRate".
 namespace f3m_00d91320 {
 
 struct Target
@@ -53951,6 +56629,7 @@ void __cdecl FUN_00d91320()
 }
 
 // @f3 0x00d93cf0
+// Exit code: destroys the setting "sDeleteSaveGame".
 namespace f3_00d93cf0 {
 struct Obj {
     void FUN_00403170();
@@ -53963,6 +56642,7 @@ void __cdecl FUN_00d93cf0() {
 }
 
 // @f3 0x00d91340
+// Exit code: destroys the setting "iHackingFlashOffDuration".
 namespace f3m_00d91340 {
 
 struct Target
@@ -53980,6 +56660,7 @@ void __cdecl FUN_00d91340()
 }
 
 // @f3 0x00d91360
+// Exit code: destroys the setting "iHackingMaxWords".
 namespace f3m_00d91360 {
 
 struct Target
@@ -53997,6 +56678,7 @@ void __cdecl FUN_00d91360()
 }
 
 // @f3 0x00d91d20
+// Exit code: destroys the setting "fNoteGreyOutTime".
 namespace f3_00d91d20 {
 struct Obj {
     void FUN_00403170();
@@ -54009,6 +56691,7 @@ void __cdecl FUN_00d91d20() {
 }
 
 // @f3 0x00d91c30
+// Exit code: destroys the setting "sWorldMapTabText".
 namespace f3_00d91c30 {
 struct Obj {
     void FUN_00403170();
@@ -54033,6 +56716,7 @@ void __cdecl FUN_00d98d80() {
 }
 
 // @f3 0x00d93dd0
+// Exit code: destroys the setting "sSaveFailed".
 namespace f3_00d93dd0 {
 struct Obj {
     void FUN_00403170();
@@ -54045,6 +56729,7 @@ void __cdecl FUN_00d93dd0() {
 }
 
 // @f3 0x00d93b10
+// Exit code: destroys the setting "sLockLevelText".
 namespace f3_00d93b10 {
 struct Obj {
     void FUN_00403170();
@@ -54057,6 +56742,7 @@ void __cdecl FUN_00d93b10() {
 }
 
 // @f3 0x00d93f70
+// Exit code: destroys the setting "iAllowRepairDuringCombat".
 namespace f3_00d93f70 {
 struct Obj {
     void FUN_00403170();
@@ -54069,6 +56755,7 @@ void __cdecl FUN_00d93f70() {
 }
 
 // @f3 0x00d921c0
+// Exit code: destroys the setting "sChinforward".
 namespace f3_00d921c0 {
 struct Obj {
     void FUN_00403170();
@@ -54081,6 +56768,7 @@ void __cdecl FUN_00d921c0() {
 }
 
 // @f3 0x00d93e20
+// Exit code: destroys the setting "sYesRestart".
 namespace f3_00d93e20 {
 struct Obj {
     void FUN_00403170();
@@ -54093,6 +56781,7 @@ void __cdecl FUN_00d93e20() {
 }
 
 // @f3 0x00d93ae0
+// Exit code: destroys the setting "sNoLockPick".
 namespace f3_00d93ae0 {
 struct Obj {
     void FUN_00403170();
@@ -54105,6 +56794,7 @@ void __cdecl FUN_00d93ae0() {
 }
 
 // @f3 0x00d91370
+// Exit code: destroys the setting "sContainerItemsTitle".
 namespace f3m_00d91370 {
 
 struct Target
@@ -54122,6 +56812,7 @@ void __cdecl FUN_00d91370()
 }
 
 // @f3 0x00d91380
+// Exit code: destroys the setting "sSortMethod".
 namespace f3m_00d91380 {
 
 struct Target
@@ -54139,6 +56830,7 @@ void __cdecl FUN_00d91380()
 }
 
 // @f3 0x00d93910
+// Exit code: destroys the setting "sCantEquipBrokenItem".
 namespace f3_00d93910 {
 struct Obj {
     void FUN_00403170();
@@ -54151,6 +56843,7 @@ void __cdecl FUN_00d93910() {
 }
 
 // @f3 0x00d913a0
+// Exit code: destroys the setting "sQuantity".
 namespace f3m_00d913a0 {
 
 struct Target
@@ -54168,6 +56861,7 @@ void __cdecl FUN_00d913a0()
 }
 
 // @f3 0x00d913c0
+// Exit code: destroys the setting "sWeight".
 namespace f3m_00d913c0 {
 
 struct Target
@@ -54185,6 +56879,7 @@ void __cdecl FUN_00d913c0()
 }
 
 // @f3 0x00d913e0
+// Exit code: destroys the setting "sTakeAll".
 namespace f3m_00d913e0 {
 
 struct Target
@@ -54202,6 +56897,7 @@ void __cdecl FUN_00d913e0()
 }
 
 // @f3 0x00d913f0
+// Exit code: destroys the setting "sSelect".
 namespace f3m_00d913f0 {
 
 struct Target
@@ -54219,6 +56915,7 @@ void __cdecl FUN_00d913f0()
 }
 
 // @f3 0x00d91410
+// Exit code: destroys the setting "sAlreadyPlacedMine".
 namespace f3m_00d91410 {
 
 struct Target
@@ -54236,6 +56933,7 @@ void __cdecl FUN_00d91410()
 }
 
 // @f3 0x00d91430
+// Exit code: destroys the setting "sPickpocketFail".
 namespace f3m_00d91430 {
 
 struct Target
@@ -54253,6 +56951,7 @@ void __cdecl FUN_00d91430()
 }
 
 // @f3 0x00d91460
+// Exit code: destroys the setting "fDialogZoomOutSeconds".
 namespace f3m_00d91460 {
 
 struct Target
@@ -54270,6 +56969,7 @@ void __cdecl FUN_00d91460()
 }
 
 // @f3 0x00d91470
+// Exit code: destroys the setting "fDialogSpeechDelaySeconds".
 namespace f3m_00d91470 {
 
 struct Target
@@ -54287,6 +56987,7 @@ void __cdecl FUN_00d91470()
 }
 
 // @f3 0x00d91480
+// Exit code: destroys the setting "fDialogFocalDepthRange".
 namespace f3m_00d91480 {
 
 struct Target
@@ -54304,6 +57005,7 @@ void __cdecl FUN_00d91480()
 }
 
 // @f3 0x00d91490
+// Exit code: destroys the setting "fDialogFocalDepthStrength".
 namespace f3m_00d91490 {
 
 struct Target
@@ -54321,6 +57023,7 @@ void __cdecl FUN_00d91490()
 }
 
 // @f3 0x00d914a0
+// Exit code: destroys the setting "sSpeechChallengeSuccess".
 namespace f3m_00d914a0 {
 
 struct Target
@@ -54338,6 +57041,7 @@ void __cdecl FUN_00d914a0()
 }
 
 // @f3 0x00d914e0
+// Exit code: destroys the setting "fHotKeyDownTimer".
 namespace f3m_00d914e0 {
 
 struct Target
@@ -54355,6 +57059,7 @@ void __cdecl FUN_00d914e0()
 }
 
 // @f3 0x00d914f0
+// Exit code: destroys the setting "sCantHotkeyItem".
 namespace f3m_00d914f0 {
 
 struct Target
@@ -54372,6 +57077,7 @@ void __cdecl FUN_00d914f0()
 }
 
 // @f3 0x00d91500
+// Exit code: destroys the setting "sCantHotkeyBrokenItem".
 namespace f3m_00d91500 {
 
 struct Target
@@ -54389,6 +57095,7 @@ void __cdecl FUN_00d91500()
 }
 
 // @f3 0x00d91520
+// Exit code: destroys the setting "iQuestReminderTimer".
 namespace f3m_00d91520 {
 
 struct Target
@@ -54406,6 +57113,7 @@ void __cdecl FUN_00d91520()
 }
 
 // @f3 0x00d91550
+// Exit code: destroys the setting "fDefaultNoticeTextDisplayTime".
 namespace f3m_00d91550 {
 
 struct Target
@@ -54423,6 +57131,7 @@ void __cdecl FUN_00d91550()
 }
 
 // @f3 0x00d91560
+// Exit code: destroys the setting "fNoticeTextTimePerCharacter".
 namespace f3m_00d91560 {
 
 struct Target
@@ -54440,6 +57149,7 @@ void __cdecl FUN_00d91560()
 }
 
 // @f3 0x00d91570
+// Exit code: destroys the setting "sHUDRads".
 namespace f3m_00d91570 {
 
 struct Target
@@ -54457,6 +57167,7 @@ void __cdecl FUN_00d91570()
 }
 
 // @f3 0x00d915d0
+// Exit code: destroys the setting "sEmpty".
 namespace f3m_00d915d0 {
 
 struct Target
@@ -54474,6 +57185,7 @@ void __cdecl FUN_00d915d0()
 }
 
 // @f3 0x00d915f0
+// Exit code: destroys the setting "sDisarmMine".
 namespace f3m_00d915f0 {
 
 struct Target
@@ -54491,6 +57203,7 @@ void __cdecl FUN_00d915f0()
 }
 
 // @f3 0x00d91600
+// Exit code: destroys the setting "sLevelUp".
 namespace f3m_00d91600 {
 
 struct Target
@@ -54508,6 +57221,7 @@ void __cdecl FUN_00d91600()
 }
 
 // @f3 0x00d91620
+// Exit code: destroys the setting "sKarmaMajorGained".
 namespace f3m_00d91620 {
 
 struct Target
@@ -54525,6 +57239,7 @@ void __cdecl FUN_00d91620()
 }
 
 // @f3 0x00d91650
+// Exit code: destroys the setting "sKarmaMinorLost".
 namespace f3m_00d91650 {
 
 struct Target
@@ -54542,6 +57257,7 @@ void __cdecl FUN_00d91650()
 }
 
 // @f3 0x00d91670
+// Exit code: destroys the setting "sKarmaMinorGainedImage".
 namespace f3m_00d91670 {
 
 struct Target
@@ -54559,6 +57275,7 @@ void __cdecl FUN_00d91670()
 }
 
 // @f3 0x00d91680
+// Exit code: destroys the setting "sKarmaMajorLostImage".
 namespace f3m_00d91680 {
 
 struct Target
@@ -54576,6 +57293,7 @@ void __cdecl FUN_00d91680()
 }
 
 // @f3 0x00d91690
+// Exit code: destroys the setting "sKarmaMinorLostImage".
 namespace f3m_00d91690 {
 
 struct Target
@@ -54593,6 +57311,7 @@ void __cdecl FUN_00d91690()
 }
 
 // @f3 0x00d916a0
+// Exit code: destroys the setting "iHUDMaxCompassNPCTicks".
 namespace f3m_00d916a0 {
 
 struct Target
@@ -54610,6 +57329,7 @@ void __cdecl FUN_00d916a0()
 }
 
 // @f3 0x00d916b0
+// Exit code: destroys the setting "fEffectTimerBeginsCountdown".
 namespace f3m_00d916b0 {
 
 struct Target
@@ -54627,6 +57347,7 @@ void __cdecl FUN_00d916b0()
 }
 
 // @f3 0x00d916c0
+// Exit code: destroys the setting "fSubtitleSpeechDelay".
 namespace f3m_00d916c0 {
 
 struct Target
@@ -54644,6 +57365,7 @@ void __cdecl FUN_00d916c0()
 }
 
 // @f3 0x00d916d0
+// Exit code: destroys the setting "fExplosiveIndicatorDistance".
 namespace f3m_00d916d0 {
 
 struct Target
@@ -54661,6 +57383,7 @@ void __cdecl FUN_00d916d0()
 }
 
 // @f3 0x00d916e0
+// Exit code: destroys the setting "sHUDUseKey".
 namespace f3m_00d916e0 {
 
 struct Target
@@ -54678,6 +57401,7 @@ void __cdecl FUN_00d916e0()
 }
 
 // @f3 0x00d91700
+// Exit code: destroys the setting "fQuestCinematicCharacterFadeOut".
 namespace f3m_00d91700 {
 
 struct Target
@@ -54695,6 +57419,7 @@ void __cdecl FUN_00d91700()
 }
 
 // @f3 0x00d91740
+// Exit code: destroys the setting "fQuestCinematicObjectiveFadeOut".
 namespace f3m_00d91740 {
 
 struct Target
@@ -54712,6 +57437,7 @@ void __cdecl FUN_00d91740()
 }
 
 // @f3 0x00d91760
+// Exit code: destroys the setting "fQuestCinematicObjectiveScrollTime".
 namespace f3m_00d91760 {
 
 struct Target
@@ -54729,6 +57455,7 @@ void __cdecl FUN_00d91760()
 }
 
 // @f3 0x00d91770
+// Exit code: destroys the setting "fQuestCinematicObjectivePauseTime".
 namespace f3m_00d91770 {
 
 struct Target
@@ -54746,6 +57473,7 @@ void __cdecl FUN_00d91770()
 }
 
 // @f3 0x00d91790
+// Exit code: destroys the setting "fSneakNoticeMin".
 namespace f3m_00d91790 {
 
 struct Target
@@ -54763,6 +57491,7 @@ void __cdecl FUN_00d91790()
 }
 
 // @f3 0x00d917c0
+// Exit code: destroys the setting "sSneakCaution".
 namespace f3m_00d917c0 {
 
 struct Target
@@ -54780,6 +57509,7 @@ void __cdecl FUN_00d917c0()
 }
 
 // @f3 0x00d917f0
+// Exit code: destroys the setting "sBroken".
 namespace f3m_00d917f0 {
 
 struct Target
@@ -54797,6 +57527,7 @@ void __cdecl FUN_00d917f0()
 }
 
 // @f3 0x00d91810
+// Exit code: destroys the setting "iHUDCompassIconBlinkMinDist".
 namespace f3m_00d91810 {
 
 struct Target
@@ -54814,6 +57545,7 @@ void __cdecl FUN_00d91810()
 }
 
 // @f3 0x00d91830
+// Exit code: destroys the setting "iHUDCompassIconBlinkSlowestBlinkTime".
 namespace f3m_00d91830 {
 
 struct Target
@@ -54831,6 +57563,7 @@ void __cdecl FUN_00d91830()
 }
 
 // @f3 0x00d91870
+// Exit code: destroys the setting "iHUDCompassIconBlinkShortestPause".
 namespace f3m_00d91870 {
 
 struct Target
@@ -54848,6 +57581,7 @@ void __cdecl FUN_00d91870()
 }
 
 // @f3 0x00d91880
+// Exit code: destroys the setting "iHUDCompassIconBlinkThresholdPause".
 namespace f3m_00d91880 {
 
 struct Target
@@ -54865,6 +57599,7 @@ void __cdecl FUN_00d91880()
 }
 
 // @f3 0x00d91890
+// Exit code: destroys the setting "sPrevious".
 namespace f3m_00d91890 {
 
 struct Target
@@ -54882,6 +57617,7 @@ void __cdecl FUN_00d91890()
 }
 
 // @f3 0x00d918c0
+// Exit code: destroys the setting "sVDSGManual".
 namespace f3m_00d918c0 {
 
 struct Target
@@ -54899,6 +57635,7 @@ void __cdecl FUN_00d918c0()
 }
 
 // @f3 0x00d918e0
+// Exit code: destroys the setting "sInventoryCaps".
 namespace f3m_00d918e0 {
 
 struct Target
@@ -54916,6 +57653,7 @@ void __cdecl FUN_00d918e0()
 }
 
 // @f3 0x00d918f0
+// Exit code: destroys the setting "sInventoryWeight".
 namespace f3m_00d918f0 {
 
 struct Target
@@ -54933,6 +57671,7 @@ void __cdecl FUN_00d918f0()
 }
 
 // @f3 0x00d91920
+// Exit code: destroys the setting "sInventoryDamageResistance".
 namespace f3m_00d91920 {
 
 struct Target
@@ -54950,6 +57689,7 @@ void __cdecl FUN_00d91920()
 }
 
 // @f3 0x00d91940
+// Exit code: destroys the setting "sInventoryAmmo".
 namespace f3m_00d91940 {
 
 struct Target
@@ -54967,6 +57707,7 @@ void __cdecl FUN_00d91940()
 }
 
 // @f3 0x00d91950
+// Exit code: destroys the setting "sInventoryValue".
 namespace f3m_00d91950 {
 
 struct Target
@@ -54984,6 +57725,7 @@ void __cdecl FUN_00d91950()
 }
 
 // @f3 0x00d91960
+// Exit code: destroys the setting "sInventoryEffects".
 namespace f3m_00d91960 {
 
 struct Target
@@ -55001,6 +57743,7 @@ void __cdecl FUN_00d91960()
 }
 
 // @f3 0x00d919a0
+// Exit code: destroys the setting "sInventoryWeapons".
 namespace f3m_00d919a0 {
 
 struct Target
@@ -55018,6 +57761,7 @@ void __cdecl FUN_00d919a0()
 }
 
 // @f3 0x00d919d0
+// Exit code: destroys the setting "sInventoryAid".
 namespace f3m_00d919d0 {
 
 struct Target
@@ -55035,6 +57779,7 @@ void __cdecl FUN_00d919d0()
 }
 
 // @f3 0x00d91a00
+// Exit code: destroys the setting "sInventoryUnequip".
 namespace f3m_00d91a00 {
 
 struct Target
@@ -55052,6 +57797,7 @@ void __cdecl FUN_00d91a00()
 }
 
 // @f3 0x00d91a10
+// Exit code: destroys the setting "sInventoryEquip".
 namespace f3m_00d91a10 {
 
 struct Target
@@ -55069,6 +57815,7 @@ void __cdecl FUN_00d91a10()
 }
 
 // @f3 0x00d91a50
+// Exit code: destroys the setting "sKeyring".
 namespace f3m_00d91a50 {
 
 struct Target
@@ -55086,6 +57833,7 @@ void __cdecl FUN_00d91a50()
 }
 
 // @f3 0x00d91a70
+// Exit code: destroys the setting "sLevelUpTitleText".
 namespace f3m_00d91a70 {
 
 struct Target
@@ -55103,6 +57851,7 @@ void __cdecl FUN_00d91a70()
 }
 
 // @f3 0x00d91a80
+// Exit code: destroys the setting "sLevelUpSkillCounter".
 namespace f3m_00d91a80 {
 
 struct Target
@@ -55120,6 +57869,7 @@ void __cdecl FUN_00d91a80()
 }
 
 // @f3 0x00d91aa0
+// Exit code: destroys the setting "sLevelUpSkillCounterPl".
 namespace f3m_00d91aa0 {
 
 struct Target
@@ -55137,6 +57887,7 @@ void __cdecl FUN_00d91aa0()
 }
 
 // @f3 0x00d946e0
+// Exit code: destroys the setting "fTrackFudgeXY".
 namespace f3_00d946e0 {
 struct Obj {
     void FUN_00403170();
@@ -55149,6 +57900,7 @@ void __cdecl FUN_00d946e0() {
 }
 
 // @f3 0x00d929b0
+// Exit code: destroys the setting "sRSMConfirmDone".
 namespace f3_00d929b0 {
 struct Obj {
     void FUN_00403170();
@@ -55161,6 +57913,7 @@ void __cdecl FUN_00d929b0() {
 }
 
 // @f3 0x00d940d0
+// Exit code: destroys the setting "sIngredientFail".
 namespace f3_00d940d0 {
 struct Obj {
     void FUN_00403170();
@@ -55173,6 +57926,7 @@ void __cdecl FUN_00d940d0() {
 }
 
 // @f3 0x00d93820
+// Exit code: destroys the setting "sSwitchLimbs".
 namespace f3_00d93820 {
 struct Obj {
     void FUN_00403170();
@@ -55185,6 +57939,7 @@ void __cdecl FUN_00d93820() {
 }
 
 // @f3 0x00d928b0
+// Exit code: destroys the setting "sRSMFace".
 namespace f3_00d928b0 {
 struct Obj {
     void FUN_00403170();
@@ -55197,6 +57952,7 @@ void __cdecl FUN_00d928b0() {
 }
 
 // @f3 0x00d91ac0
+// Exit code: destroys the setting "sSkillIncreased".
 namespace f3m_00d91ac0 {
 
 struct Target
@@ -55214,6 +57970,7 @@ void __cdecl FUN_00d91ac0()
 }
 
 // @f3 0x00d91ad0
+// Exit code: destroys the setting "sSkillIncreasedNum".
 namespace f3m_00d91ad0 {
 
 struct Target
@@ -55231,6 +57988,7 @@ void __cdecl FUN_00d91ad0()
 }
 
 // @f3 0x00d91ae0
+// Exit code: destroys the setting "sSkillDecreased".
 namespace f3m_00d91ae0 {
 
 struct Target
@@ -55248,6 +58006,7 @@ void __cdecl FUN_00d91ae0()
 }
 
 // @f3 0x00d91af0
+// Exit code: destroys the setting "sRequirementsText".
 namespace f3m_00d91af0 {
 
 struct Target
@@ -55265,6 +58024,7 @@ void __cdecl FUN_00d91af0()
 }
 
 // @f3 0x00d91b20
+// Exit code: destroys the setting "sData".
 namespace f3m_00d91b20 {
 
 struct Target
@@ -55282,6 +58042,7 @@ void __cdecl FUN_00d91b20()
 }
 
 // @f3 0x00d91b40
+// Exit code: destroys the setting "sPlaceMarker".
 namespace f3m_00d91b40 {
 
 struct Target
@@ -55299,6 +58060,7 @@ void __cdecl FUN_00d91b40()
 }
 
 // @f3 0x00d91b50
+// Exit code: destroys the setting "sTravelQuestion".
 namespace f3m_00d91b50 {
 
 struct Target
@@ -55316,6 +58078,7 @@ void __cdecl FUN_00d91b50()
 }
 
 // @f3 0x00d94dc0
+// Exit code: destroys the setting "iXPLevelKillCreatureHard".
 struct Obj00f66540
 {
     void FUN_00403170();
@@ -55329,6 +58092,7 @@ void FUN_00d94dc0()
 }
 
 // @f3 0x00d94bc0
+// Exit code: destroys the setting "fActionPointsAttackGrenade".
 namespace f3_00d94bc0 {
 struct Obj {
     void FUN_00403170();
@@ -55341,6 +58105,7 @@ void __cdecl FUN_00d94bc0() {
 }
 
 // @f3 0x00d91b60
+// Exit code: destroys the setting "sSetMarkerQuestion".
 namespace f3m_00d91b60 {
 
 struct Target
@@ -55358,6 +58123,7 @@ void __cdecl FUN_00d91b60()
 }
 
 // @f3 0x00d91bd0
+// Exit code: destroys the setting "sJournalTitleActive".
 namespace f3m_00d91bd0 {
 
 struct Target
@@ -55375,6 +58141,7 @@ void __cdecl FUN_00d91bd0()
 }
 
 // @f3 0x00d94da0
+// Exit code: destroys the setting "iXPLevelKillCreatureEasy".
 struct Obj00f66528
 {
     void FUN_00403170();
@@ -55388,6 +58155,7 @@ void FUN_00d94da0()
 }
 
 // @f3 0x00d91bf0
+// Exit code: destroys the setting "sJournalTitleCompleted".
 namespace f3m_00d91bf0 {
 
 struct Target
@@ -55405,6 +58173,7 @@ void __cdecl FUN_00d91bf0()
 }
 
 // @f3 0x00d91c00
+// Exit code: destroys the setting "sJournalTitleCompletedDetails".
 namespace f3m_00d91c00 {
 
 struct Target
@@ -55422,6 +58191,7 @@ void __cdecl FUN_00d91c00()
 }
 
 // @f3 0x00d91c40
+// Exit code: destroys the setting "sQuestsTabText".
 namespace f3m_00d91c40 {
 
 struct Target
@@ -55439,6 +58209,7 @@ void __cdecl FUN_00d91c40()
 }
 
 // @f3 0x00d91c50
+// Exit code: destroys the setting "sNotesTabText".
 namespace f3m_00d91c50 {
 
 struct Target
@@ -55456,6 +58227,7 @@ void __cdecl FUN_00d91c50()
 }
 
 // @f3 0x00d94d90
+// Exit code: destroys the setting "iXPLevelKillCreatureVeryEasy".
 struct Obj00f6651c
 {
     void FUN_00403170();
@@ -55469,6 +58241,7 @@ void FUN_00d94d90()
 }
 
 // @f3 0x00d91c90
+// Exit code: destroys the setting "sAudioNote".
 namespace f3m_00d91c90 {
 
 struct Target
@@ -55486,6 +58259,7 @@ void __cdecl FUN_00d91c90()
 }
 
 // @f3 0x00d94600
+// Exit code: destroys the setting "fExpressionStrengthAdd".
 namespace f3_00d94600 {
 struct Obj {
     void FUN_00403170();
@@ -55498,6 +58272,7 @@ void __cdecl FUN_00d94600() {
 }
 
 // @f3 0x00d91ce0
+// Exit code: destroys the setting "sShowAllNotes".
 namespace f3m_00d91ce0 {
 
 struct Target
@@ -55515,6 +58290,7 @@ void __cdecl FUN_00d91ce0()
 }
 
 // @f3 0x00d91d00
+// Exit code: destroys the setting "sShowLocation".
 namespace f3m_00d91d00 {
 
 struct Target
@@ -55532,6 +58308,7 @@ void __cdecl FUN_00d91d00()
 }
 
 // @f3 0x00d91d30
+// Exit code: destroys the setting "fWorldMapMinZoom".
 namespace f3m_00d91d30 {
 
 struct Target
@@ -55549,6 +58326,7 @@ void __cdecl FUN_00d91d30()
 }
 
 // @f3 0x00d94d50
+// Exit code: destroys the setting "fActionPointsVATSMeleeMult".
 struct Obj00f66400
 {
     void FUN_00403170();
@@ -55562,6 +58340,7 @@ void FUN_00d94d50()
 }
 
 // @f3 0x00d91d40
+// Exit code: destroys the setting "fWorldMapMaxZoom".
 namespace f3m_00d91d40 {
 
 struct Target
@@ -55579,6 +58358,7 @@ void __cdecl FUN_00d91d40()
 }
 
 // @f3 0x00d91d70
+// Exit code: destroys the setting "fWorldQuestMarkerMinSize".
 namespace f3m_00d91d70 {
 
 struct Target
@@ -55596,6 +58376,7 @@ void __cdecl FUN_00d91d70()
 }
 
 // @f3 0x00d91db0
+// Exit code: destroys the setting "fLocalMapMinZoom".
 namespace f3m_00d91db0 {
 
 struct Target
@@ -55613,6 +58394,7 @@ void __cdecl FUN_00d91db0()
 }
 
 // @f3 0x00d94d40
+// Exit code: destroys the setting "fActionPointsSustainedFireMult".
 struct Obj00f663f4
 {
     void FUN_00403170();
@@ -55626,6 +58408,7 @@ void FUN_00d94d40()
 }
 
 // @f3 0x00d91dc0
+// Exit code: destroys the setting "fLocalMapMaxZoom".
 namespace f3m_00d91dc0 {
 
 struct Target
@@ -55643,6 +58426,7 @@ void __cdecl FUN_00d91dc0()
 }
 
 // @f3 0x00d91df0
+// Exit code: destroys the setting "fLocalQuestMarkerMinSize".
 namespace f3m_00d91df0 {
 
 struct Target
@@ -55660,6 +58444,7 @@ void __cdecl FUN_00d91df0()
 }
 
 // @f3 0x00d91e00
+// Exit code: destroys the setting "fLocalQuestMarkerMaxSize".
 namespace f3m_00d91e00 {
 
 struct Target
@@ -55677,6 +58462,7 @@ void __cdecl FUN_00d91e00()
 }
 
 // @f3 0x00d91e10
+// Exit code: destroys the setting "fLocalfPlayerCursorMinSize".
 namespace f3m_00d91e10 {
 
 struct Target
@@ -55694,6 +58480,7 @@ void __cdecl FUN_00d91e10()
 }
 
 // @f3 0x00d94d00
+// Exit code: destroys the setting "fActionPointsFOVBase".
 struct Obj00f663c4
 {
     void FUN_00403170();
@@ -55707,6 +58494,7 @@ void FUN_00d94d00()
 }
 
 // @f3 0x00d91e30
+// Exit code: destroys the setting "sMale".
 namespace f3m_00d91e30 {
 
 struct Target
@@ -55724,6 +58512,7 @@ void __cdecl FUN_00d91e30()
 }
 
 // @f3 0x00d91e40
+// Exit code: destroys the setting "sFemale".
 namespace f3m_00d91e40 {
 
 struct Target
@@ -55741,6 +58530,7 @@ void __cdecl FUN_00d91e40()
 }
 
 // @f3 0x00d91e90
+// Exit code: destroys the setting "sNPCModelMale".
 namespace f3m_00d91e90 {
 
 struct Target
@@ -55758,6 +58548,7 @@ void __cdecl FUN_00d91e90()
 }
 
 // @f3 0x00d94ce0
+// Exit code: destroys the setting "sActionPointsHeal".
 struct Obj00f663ac
 {
     void FUN_00403170();
@@ -55771,6 +58562,7 @@ void FUN_00d94ce0()
 }
 
 // @f3 0x00d91ea0
+// Exit code: destroys the setting "sNPCModelFemale".
 namespace f3m_00d91ea0 {
 
 struct Target
@@ -55788,6 +58580,7 @@ void __cdecl FUN_00d91ea0()
 }
 
 // @f3 0x00d91eb0
+// Exit code: destroys the setting "sNoRace".
 namespace f3m_00d91eb0 {
 
 struct Target
@@ -55805,6 +58598,7 @@ void __cdecl FUN_00d91eb0()
 }
 
 // @f3 0x00d91ed0
+// Exit code: destroys the setting "sEntryInstructions1".
 namespace f3m_00d91ed0 {
 
 struct Target
@@ -55822,6 +58616,7 @@ void __cdecl FUN_00d91ed0()
 }
 
 // @f3 0x00d93ff0
+// Exit code: destroys the setting "sKnownEffects".
 namespace f3_00d93ff0 {
 struct Obj {
     void FUN_00403170();
@@ -55834,6 +58629,7 @@ void __cdecl FUN_00d93ff0() {
 }
 
 // @f3 0x00d91ee0
+// Exit code: destroys the setting "sEntryInstructions2".
 namespace f3m_00d91ee0 {
 
 struct Target
@@ -55851,6 +58647,7 @@ void __cdecl FUN_00d91ee0()
 }
 
 // @f3 0x00d94cd0
+// Exit code: destroys the setting "sActionPointsToggleWeaponDrawn".
 struct Obj00f663a0
 {
     void FUN_00403170();
@@ -55864,6 +58661,7 @@ void FUN_00d94cd0()
 }
 
 // @f3 0x00d91f00
+// Exit code: destroys the setting "sRace".
 namespace f3m_00d91f00 {
 
 struct Target
@@ -55881,6 +58679,7 @@ void __cdecl FUN_00d91f00()
 }
 
 // @f3 0x00d91f40
+// Exit code: destroys the setting "sAge".
 namespace f3m_00d91f40 {
 
 struct Target
@@ -55898,6 +58697,7 @@ void __cdecl FUN_00d91f40()
 }
 
 // @f3 0x00d91f50
+// Exit code: destroys the setting "sComplexion".
 namespace f3m_00d91f50 {
 
 struct Target
@@ -55915,6 +58715,7 @@ void __cdecl FUN_00d91f50()
 }
 
 // @f3 0x00d94c50
+// Exit code: destroys the setting "sActionPointsShoot".
 struct Obj00f66340
 {
     void FUN_00403170();
@@ -55928,6 +58729,7 @@ void FUN_00d94c50()
 }
 
 // @f3 0x00d91f60
+// Exit code: destroys the setting "sGender".
 namespace f3m_00d91f60 {
 
 struct Target
@@ -55945,6 +58747,7 @@ void __cdecl FUN_00d91f60()
 }
 
 // @f3 0x00d91f70
+// Exit code: destroys the setting "sRaceDescription".
 namespace f3m_00d91f70 {
 
 struct Target
@@ -55962,6 +58765,7 @@ void __cdecl FUN_00d91f70()
 }
 
 // @f3 0x00d91fa0
+// Exit code: destroys the setting "sGreen".
 namespace f3m_00d91fa0 {
 
 struct Target
@@ -55979,6 +58783,7 @@ void __cdecl FUN_00d91fa0()
 }
 
 // @f3 0x00d925c0
+// Exit code: destroys the setting "sEyebrowsvery".
 namespace f3_00d925c0 {
 struct Obj {
     void FUN_00403170();
@@ -55991,6 +58796,7 @@ void __cdecl FUN_00d925c0() {
 }
 
 // @f3 0x00d94c40
+// Exit code: destroys the setting "sActionPointsPunch".
 struct Obj00f66334
 {
     void FUN_00403170();
@@ -56004,6 +58810,7 @@ void FUN_00d94c40()
 }
 
 // @f3 0x00d91fc0
+// Exit code: destroys the setting "sLength".
 namespace f3m_00d91fc0 {
 
 struct Target
@@ -56021,6 +58828,7 @@ void __cdecl FUN_00d91fc0()
 }
 
 // @f3 0x00d91fd0
+// Exit code: destroys the setting "sShape".
 namespace f3m_00d91fd0 {
 
 struct Target
@@ -56038,6 +58846,7 @@ void __cdecl FUN_00d91fd0()
 }
 
 // @f3 0x00d91fe0
+// Exit code: destroys the setting "sTone".
 namespace f3m_00d91fe0 {
 
 struct Target
@@ -56055,6 +58864,7 @@ void __cdecl FUN_00d91fe0()
 }
 
 // @f3 0x00d94c10
+// Exit code: destroys the setting "fActionPointsSwitchWeapon".
 struct Obj00f66310
 {
     void FUN_00403170();
@@ -56068,6 +58878,7 @@ void FUN_00d94c10()
 }
 
 // @f3 0x00d91ff0
+// Exit code: destroys the setting "sRandom".
 namespace f3m_00d91ff0 {
 
 struct Target
@@ -56085,6 +58896,7 @@ void __cdecl FUN_00d91ff0()
 }
 
 // @f3 0x00d92010
+// Exit code: destroys the setting "sGeneralFace".
 namespace f3m_00d92010 {
 
 struct Target
@@ -56102,6 +58914,7 @@ void __cdecl FUN_00d92010()
 }
 
 // @f3 0x00d92020
+// Exit code: destroys the setting "sBrow".
 namespace f3m_00d92020 {
 
 struct Target
@@ -56119,6 +58932,7 @@ void __cdecl FUN_00d92020()
 }
 
 // @f3 0x00d94bd0
+// Exit code: destroys the setting "fActionPointsAttackMine".
 struct Obj00f662e0
 {
     void FUN_00403170();
@@ -56132,6 +58946,7 @@ void FUN_00d94bd0()
 }
 
 // @f3 0x00d92030
+// Exit code: destroys the setting "sCheeks".
 namespace f3m_00d92030 {
 
 struct Target
@@ -56149,6 +58964,7 @@ void __cdecl FUN_00d92030()
 }
 
 // @f3 0x00d931a0
+// Exit code: destroys the setting "sOldDownloadsAvailable".
 namespace f3_00d931a0 {
 struct Obj {
     void FUN_00403170();
@@ -56161,6 +58977,7 @@ void __cdecl FUN_00d931a0() {
 }
 
 // @f3 0x00d92060
+// Exit code: destroys the setting "sJaw".
 namespace f3m_00d92060 {
 
 struct Target
@@ -56178,6 +58995,7 @@ void __cdecl FUN_00d92060()
 }
 
 // @f3 0x00d920e0
+// Exit code: destroys the setting "sLips".
 namespace f3m_00d920e0 {
 
 struct Target
@@ -56195,6 +59013,7 @@ void __cdecl FUN_00d920e0()
 }
 
 // @f3 0x00d920f0
+// Exit code: destroys the setting "sFacebrow".
 namespace f3m_00d920f0 {
 
 struct Target
@@ -56212,6 +59031,7 @@ void __cdecl FUN_00d920f0()
 }
 
 // @f3 0x00d92140
+// Exit code: destroys the setting "sBrowRidge".
 namespace f3m_00d92140 {
 
 struct Target
@@ -56229,6 +59049,7 @@ void __cdecl FUN_00d92140()
 }
 
 // @f3 0x00d94b70
+// Exit code: destroys the setting "fActionPointsAttackTwoHandMelee".
 struct Obj00f66298
 {
     void FUN_00403170();
@@ -56242,6 +59063,7 @@ void FUN_00d94b70()
 }
 
 // @f3 0x00d92160
+// Exit code: destroys the setting "sBrowRidgeOuter".
 namespace f3m_00d92160 {
 
 struct Target
@@ -56259,6 +59081,7 @@ void __cdecl FUN_00d92160()
 }
 
 // @f3 0x00d92180
+// Exit code: destroys the setting "sCheekbonesshallow".
 namespace f3m_00d92180 {
 
 struct Target
@@ -56276,6 +59099,7 @@ void __cdecl FUN_00d92180()
 }
 
 // @f3 0x00d921d0
+// Exit code: destroys the setting "sChinpronounced".
 namespace f3m_00d921d0 {
 
 struct Target
@@ -56293,6 +59117,7 @@ void __cdecl FUN_00d921d0()
 }
 
 // @f3 0x00d94b60
+// Exit code: destroys the setting "fActionPointsAttackOneHandMelee".
 struct Obj00f6628c
 {
     void FUN_00403170();
@@ -56306,6 +59131,7 @@ void FUN_00d94b60()
 }
 
 // @f3 0x00d92200
+// Exit code: destroys the setting "sChinsmall".
 namespace f3m_00d92200 {
 
 struct Target
@@ -56323,6 +59149,7 @@ void __cdecl FUN_00d92200()
 }
 
 // @f3 0x00d92230
+// Exit code: destroys the setting "sEyesdown".
 namespace f3m_00d92230 {
 
 struct Target
@@ -56340,6 +59167,7 @@ void __cdecl FUN_00d92230()
 }
 
 // @f3 0x00d92260
+// Exit code: destroys the setting "sEyestogether".
 namespace f3m_00d92260 {
 
 struct Target
@@ -56357,6 +59185,7 @@ void __cdecl FUN_00d92260()
 }
 
 // @f3 0x00d94b50
+// Exit code: destroys the setting "fActionPointsAttackUnarmed".
 struct Obj00f66280
 {
     void FUN_00403170();
@@ -56370,6 +59199,7 @@ void FUN_00d94b50()
 }
 
 // @f3 0x00d92280
+// Exit code: destroys the setting "sForeheadtall".
 namespace f3m_00d92280 {
 
 struct Target
@@ -56387,6 +59217,7 @@ void __cdecl FUN_00d92280()
 }
 
 // @f3 0x00d92fd0
+// Exit code: destroys the setting "sNoWaitInAir".
 namespace f3_00d92fd0 {
 struct Obj {
     void FUN_00403170();
@@ -56399,6 +59230,7 @@ void __cdecl FUN_00d92fd0() {
 }
 
 // @f3 0x00d92290
+// Exit code: destroys the setting "sForeheadtilt".
 namespace f3m_00d92290 {
 
 struct Target
@@ -56416,6 +59248,7 @@ void __cdecl FUN_00d92290()
 }
 
 // @f3 0x00d92310
+// Exit code: destroys the setting "sMouthlipsdeflated".
 namespace f3m_00d92310 {
 
 struct Target
@@ -56433,6 +59266,7 @@ void __cdecl FUN_00d92310()
 }
 
 // @f3 0x00d94b20
+// Exit code: destroys the setting "iHighDamp".
 struct Obj00f660e8
 {
     void FUN_00403170();
@@ -56446,6 +59280,7 @@ void FUN_00d94b20()
 }
 
 // @f3 0x00d92330
+// Exit code: destroys the setting "sMouthlipspuckered".
 namespace f3m_00d92330 {
 
 struct Target
@@ -56463,6 +59298,7 @@ void __cdecl FUN_00d92330()
 }
 
 // @f3 0x00d923b0
+// Exit code: destroys the setting "sNoseflat".
 namespace f3m_00d923b0 {
 
 struct Target
@@ -56480,6 +59316,7 @@ void __cdecl FUN_00d923b0()
 }
 
 // @f3 0x00d923d0
+// Exit code: destroys the setting "sNosenostrilssmall".
 namespace f3m_00d923d0 {
 
 struct Target
@@ -56497,6 +59334,7 @@ void __cdecl FUN_00d923d0()
 }
 
 // @f3 0x00d94b10
+// Exit code: destroys the setting "iLowDamp".
 struct Obj00f660dc
 {
     void FUN_00403170();
@@ -56510,6 +59348,7 @@ void FUN_00d94b10()
 }
 
 // @f3 0x00d93c20
+// Exit code: destroys the setting "sMenuDisplayNoSaves".
 namespace f3_00d93c20 {
 struct Obj {
     void FUN_00403170();
@@ -56522,6 +59361,7 @@ void __cdecl FUN_00d93c20() {
 }
 
 // @f3 0x00d94b00
+// Exit code: destroys the setting "iCollFreq".
 struct Obj00f660d0
 {
     void FUN_00403170();
@@ -56535,6 +59375,7 @@ void FUN_00d94b00()
 }
 
 // @f3 0x00d94ad0
+// Exit code: destroys the setting "fLeafRustleAmountSwayInfluence".
 struct Obj00f65f68
 {
     void FUN_00403170();
@@ -56548,6 +59389,7 @@ void FUN_00d94ad0()
 }
 
 // @f3 0x00d947e0
+// Exit code: destroys the setting "fEyePitchMaxOffsetEmotionFear".
 namespace f3_00d947e0 {
 struct Obj {
     void FUN_00403170();
@@ -56560,6 +59402,7 @@ void __cdecl FUN_00d947e0() {
 }
 
 // @f3 0x00d94ab0
+// Exit code: destroys the setting "fLeafRustleSpeedSwayInfluence".
 struct Obj00f65f50
 {
     void FUN_00403170();
@@ -56573,6 +59416,7 @@ void FUN_00d94ab0()
 }
 
 // @f3 0x00d94170
+// Exit code: destroys the setting "sOpenedContainer".
 namespace f3_00d94170 {
 struct Obj {
     void FUN_00403170();
@@ -56585,6 +59429,7 @@ void __cdecl FUN_00d94170() {
 }
 
 // @f3 0x00d94a90
+// Exit code: destroys the setting "fLeafRustleTimeScale".
 struct Obj00f65f38
 {
     void FUN_00403170();
@@ -56598,6 +59443,7 @@ void FUN_00d94a90()
 }
 
 // @f3 0x00d94a70
+// Exit code: destroys the setting "fTreeWindVariance".
 struct Obj00f65f20
 {
     void FUN_00403170();
@@ -56611,6 +59457,7 @@ void FUN_00d94a70()
 }
 
 // @f3 0x00d94a50
+// Exit code: destroys the setting "fTreeFarDistanceBase".
 struct Obj00f65f08
 {
     void FUN_00403170();
@@ -56624,6 +59471,7 @@ void FUN_00d94a50()
 }
 
 // @f3 0x00d92890
+// Exit code: destroys the setting "sRSMSex".
 namespace f3_00d92890 {
 struct Obj {
     void FUN_00403170();
@@ -56636,6 +59484,7 @@ void __cdecl FUN_00d92890() {
 }
 
 // @f3 0x00d94810
+// Exit code: destroys the setting "fEyeHeadingMinOffsetEmotionFear".
 struct Obj00f65924
 {
     void FUN_00403170();
@@ -56649,6 +59498,7 @@ void FUN_00d94810()
 }
 
 // @f3 0x00d947f0
+// Exit code: destroys the setting "fEyePitchMinOffsetEmotionFear".
 struct Obj00f6590c
 {
     void FUN_00403170();
@@ -56662,6 +59512,7 @@ void FUN_00d947f0()
 }
 
 // @f3 0x00d93430
+// Exit code: destroys the setting "sConfirmSave".
 namespace f3_00d93430 {
 struct Obj {
     void FUN_00403170();
@@ -56674,6 +59525,7 @@ void __cdecl FUN_00d93430() {
 }
 
 // @f3 0x00d947c0
+// Exit code: destroys the setting "fEyeHeadingMaxOffsetEmotionAngry".
 struct Obj00f658e8
 {
     void FUN_00403170();
@@ -56687,6 +59539,7 @@ void FUN_00d947c0()
 }
 
 // @f3 0x00d947a0
+// Exit code: destroys the setting "fEyePitchMaxOffsetEmotionAngry".
 struct Obj00f658d0
 {
     void FUN_00403170();
@@ -56700,6 +59553,7 @@ void FUN_00d947a0()
 }
 
 // @f3 0x00d92920
+// Exit code: destroys the setting "sRSMPreset".
 namespace f3_00d92920 {
 struct Obj {
     void FUN_00403170();
@@ -56712,6 +59566,7 @@ void __cdecl FUN_00d92920() {
 }
 
 // @f3 0x00d94790
+// Exit code: destroys the setting "fEyeHeadingMinOffsetEmotionSad".
 struct Obj00f658c4
 {
     void FUN_00403170();
@@ -56725,6 +59580,7 @@ void FUN_00d94790()
 }
 
 // @f3 0x00d92b60
+// Exit code: destroys the setting "sRSMShapeOption33".
 namespace f3_00d92b60 {
 struct Obj {
     void FUN_00403170();
@@ -56737,6 +59593,7 @@ void __cdecl FUN_00d92b60() {
 }
 
 // @f3 0x00d94780
+// Exit code: destroys the setting "fEyeHeadingMaxOffsetEmotionSad".
 struct Obj00f658b8
 {
     void FUN_00403170();
@@ -56750,6 +59607,7 @@ void FUN_00d94780()
 }
 
 // @f3 0x00d94720
+// Exit code: destroys the setting "fEyePitchMaxOffsetEmotionHappy".
 struct Obj00f65870
 {
     void FUN_00403170();
@@ -56763,6 +59621,7 @@ void FUN_00d94720()
 }
 
 // @f3 0x00d94700
+// Exit code: destroys the setting "fTrackJustAcquiredDuration".
 struct Obj00f65858
 {
     void FUN_00403170();
@@ -56776,6 +59635,7 @@ void FUN_00d94700()
 }
 
 // @f3 0x00d946f0
+// Exit code: destroys the setting "fTrackFudgeZ".
 struct Obj00f6584c
 {
     void FUN_00403170();
@@ -56789,6 +59649,7 @@ void FUN_00d946f0()
 }
 
 // @f3 0x00d946a0
+// Exit code: destroys the setting "fTrackEyeXY".
 struct Obj00f65810
 {
     void FUN_00403170();
@@ -56802,6 +59663,7 @@ void FUN_00d946a0()
 }
 
 // @f3 0x00d94570
+// Exit code: destroys the setting "sFrenziedByPlayerMessage".
 namespace f3_00d94570 {
 struct Obj {
     void FUN_00403170();
@@ -56814,6 +59676,7 @@ void __cdecl FUN_00d94570() {
 }
 
 // @f3 0x00d94640
+// Exit code: destroys the setting "fBlinkDelayMin".
 struct Obj00f657c8
 {
     void FUN_00403170();
@@ -56827,6 +59690,7 @@ void FUN_00d94640()
 }
 
 // @f3 0x00d94620
+// Exit code: destroys the setting "fBlinkDownTime".
 struct Obj00f657b0
 {
     void FUN_00403170();
@@ -56840,6 +59704,7 @@ void FUN_00d94620()
 }
 
 // @f3 0x00d93b60
+// Exit code: destroys the setting "sLocked".
 namespace f3_00d93b60 {
 struct Obj {
     void FUN_00403170();
@@ -56852,6 +59717,7 @@ void __cdecl FUN_00d93b60() {
 }
 
 // @f3 0x00d94610
+// Exit code: destroys the setting "fSpeechDelay".
 struct Obj00f657a4
 {
     void FUN_00403170();
@@ -56865,6 +59731,7 @@ void FUN_00d94610()
 }
 
 // @f3 0x00d945f0
+// Exit code: destroys the setting "fExpressionChangePerSec".
 struct Obj00f6578c
 {
     void FUN_00403170();
@@ -56878,6 +59745,7 @@ void FUN_00d945f0()
 }
 
 // @f3 0x00d93940
+// Exit code: destroys the setting "sDropQuestItemWarning".
 namespace f3_00d93940 {
 struct Obj {
     void FUN_00403170();
@@ -56890,6 +59758,7 @@ void __cdecl FUN_00d93940() {
 }
 
 // @f3 0x00d941c0
+// Exit code: destroys the setting "sNoEatQuestItem".
 struct Obj00f6545c
 {
     void FUN_00403170();
@@ -56903,6 +59772,7 @@ void FUN_00d941c0()
 }
 
 // @f3 0x00d941b0
+// Exit code: destroys the setting "sVampireFeedQuestion".
 struct Obj00f65450
 {
     void FUN_00403170();
@@ -56916,6 +59786,7 @@ void FUN_00d941b0()
 }
 
 // @f3 0x00d941a0
+// Exit code: destroys the setting "sGotAwayWithStealing".
 struct Obj00f65444
 {
     void FUN_00403170();
@@ -56929,6 +59800,7 @@ void FUN_00d941a0()
 }
 
 // @f3 0x00d93a30
+// Exit code: destroys the setting "sControllerOption".
 namespace f3_00d93a30 {
 struct Obj {
     void FUN_00403170();
@@ -56941,6 +59813,7 @@ void __cdecl FUN_00d93a30() {
 }
 
 // @f3 0x00d923e0
+// Exit code: destroys the setting "sNosenostrilswide".
 namespace f3m_00d923e0 {
 
 struct Target
@@ -56958,6 +59831,7 @@ void __cdecl FUN_00d923e0()
 }
 
 // @f3 0x00d923f0
+// Exit code: destroys the setting "sNoseregion".
 namespace f3m_00d923f0 {
 
 struct Target
@@ -56975,6 +59849,7 @@ void __cdecl FUN_00d923f0()
 }
 
 // @f3 0x00d94190
+// Exit code: destroys the setting "sStealHorse".
 struct Obj00f65438
 {
     void FUN_00403170();
@@ -56988,6 +59863,7 @@ void FUN_00d94190()
 }
 
 // @f3 0x00d92420
+// Exit code: destroys the setting "sNosesellionlower".
 namespace f3m_00d92420 {
 
 struct Target
@@ -57005,6 +59881,7 @@ void __cdecl FUN_00d92420()
 }
 
 // @f3 0x00d924a0
+// Exit code: destroys the setting "sCheekblush".
 namespace f3m_00d924a0 {
 
 struct Target
@@ -57022,6 +59899,7 @@ void __cdecl FUN_00d924a0()
 }
 
 // @f3 0x00d92540
+// Exit code: destroys the setting "sEyelidspale".
 namespace f3m_00d92540 {
 
 struct Target
@@ -57039,6 +59917,7 @@ void __cdecl FUN_00d92540()
 }
 
 // @f3 0x00d92550
+// Exit code: destroys the setting "sEyeliner".
 namespace f3m_00d92550 {
 
 struct Target
@@ -57056,6 +59935,7 @@ void __cdecl FUN_00d92550()
 }
 
 // @f3 0x00d97430
+// Exit code: destroys the setting "fHavokTauRatio".
 namespace f3_00d97430 {
 struct Obj {
     void FUN_00403170();
@@ -57068,6 +59948,7 @@ void __cdecl FUN_00d97430() {
 }
 
 // @f3 0x00d94160
+// Exit code: destroys the setting "sServeTimeQuestion".
 struct Obj00f65414
 {
     void FUN_00403170();
@@ -57081,6 +59962,7 @@ void FUN_00d94160()
 }
 
 // @f3 0x00d92560
+// Exit code: destroys the setting "sEyeshadow".
 namespace f3m_00d92560 {
 
 struct Target
@@ -57098,6 +59980,7 @@ void __cdecl FUN_00d92560()
 }
 
 // @f3 0x00d925b0
+// Exit code: destroys the setting "sEyebrowsthick".
 namespace f3m_00d925b0 {
 
 struct Target
@@ -57115,6 +59998,7 @@ void __cdecl FUN_00d925b0()
 }
 
 // @f3 0x00d92620
+// Exit code: destroys the setting "sLipstickdarkblue".
 namespace f3m_00d92620 {
 
 struct Target
@@ -57132,6 +60016,7 @@ void __cdecl FUN_00d92620()
 }
 
 // @f3 0x00d92640
+// Exit code: destroys the setting "sNares".
 namespace f3m_00d92640 {
 
 struct Target
@@ -57149,6 +60034,7 @@ void __cdecl FUN_00d92640()
 }
 
 // @f3 0x00d94150
+// Exit code: destroys the setting "sNoSitOnOwnedFurniture".
 struct Obj00f65408
 {
     void FUN_00403170();
@@ -57162,6 +60048,7 @@ void FUN_00d94150()
 }
 
 // @f3 0x00d92650
+// Exit code: destroys the setting "sEyesTex".
 namespace f3m_00d92650 {
 
 struct Target
@@ -57179,6 +60066,7 @@ void __cdecl FUN_00d92650()
 }
 
 // @f3 0x00d92660
+// Exit code: destroys the setting "sNoseTex".
 namespace f3m_00d92660 {
 
 struct Target
@@ -57196,6 +60084,7 @@ void __cdecl FUN_00d92660()
 }
 
 // @f3 0x00d926a0
+// Exit code: destroys the setting "sHairColor2".
 namespace f3m_00d926a0 {
 
 struct Target
@@ -57213,6 +60102,7 @@ void __cdecl FUN_00d926a0()
 }
 
 // @f3 0x00d92fb0
+// Exit code: destroys the setting "sNoWaitUnderWater".
 namespace f3_00d92fb0 {
 struct Obj {
     void FUN_00403170();
@@ -57225,6 +60115,7 @@ void __cdecl FUN_00d92fb0() {
 }
 
 // @f3 0x00d926b0
+// Exit code: destroys the setting "sHairColor3".
 namespace f3m_00d926b0 {
 
 struct Target
@@ -57242,6 +60133,7 @@ void __cdecl FUN_00d926b0()
 }
 
 // @f3 0x00d94140
+// Exit code: destroys the setting "sNoChildUse".
 struct Obj00f653fc
 {
     void FUN_00403170();
@@ -57255,6 +60147,7 @@ void FUN_00d94140()
 }
 
 // @f3 0x00d926d0
+// Exit code: destroys the setting "sHairColor5".
 namespace f3m_00d926d0 {
 
 struct Target
@@ -57272,6 +60165,7 @@ void __cdecl FUN_00d926d0()
 }
 
 // @f3 0x00d926e0
+// Exit code: destroys the setting "sHairColor6".
 namespace f3m_00d926e0 {
 
 struct Target
@@ -57289,6 +60183,7 @@ void __cdecl FUN_00d926e0()
 }
 
 // @f3 0x00d926f0
+// Exit code: destroys the setting "sHairColor7".
 namespace f3m_00d926f0 {
 
 struct Target
@@ -57306,6 +60201,7 @@ void __cdecl FUN_00d926f0()
 }
 
 // @f3 0x00d94050
+// Exit code: destroys the setting "sRangeText".
 struct Obj00f65348
 {
     void FUN_00403170();
@@ -57319,6 +60215,7 @@ void FUN_00d94050()
 }
 
 // @f3 0x00d92720
+// Exit code: destroys the setting "sHairColor10".
 namespace f3m_00d92720 {
 
 struct Target
@@ -57336,6 +60233,7 @@ void __cdecl FUN_00d92720()
 }
 
 // @f3 0x00d92780
+// Exit code: destroys the setting "iHairColor00".
 namespace f3m_00d92780 {
 
 struct Target
@@ -57353,6 +60251,7 @@ void __cdecl FUN_00d92780()
 }
 
 // @f3 0x00d927a0
+// Exit code: destroys the setting "iHairColor02".
 namespace f3m_00d927a0 {
 
 struct Target
@@ -57370,6 +60269,7 @@ void __cdecl FUN_00d927a0()
 }
 
 // @f3 0x00d92820
+// Exit code: destroys the setting "iHairColor10".
 namespace f3m_00d92820 {
 
 struct Target
@@ -57387,6 +60287,7 @@ void __cdecl FUN_00d92820()
 }
 
 // @f3 0x00d93fe0
+// Exit code: destroys the setting "sSneakAttackCriticalStrikeIcon".
 struct Obj00f652f4
 {
     void FUN_00403170();
@@ -57400,6 +60301,7 @@ void FUN_00d93fe0()
 }
 
 // @f3 0x00d92830
+// Exit code: destroys the setting "iHairColor11".
 namespace f3m_00d92830 {
 
 struct Target
@@ -57417,6 +60319,7 @@ void __cdecl FUN_00d92830()
 }
 
 // @f3 0x00d92840
+// Exit code: destroys the setting "iHairColor12".
 namespace f3m_00d92840 {
 
 struct Target
@@ -57434,6 +60337,7 @@ void __cdecl FUN_00d92840()
 }
 
 // @f3 0x00d92860
+// Exit code: destroys the setting "iHairColor14".
 namespace f3m_00d92860 {
 
 struct Target
@@ -57451,6 +60355,7 @@ void __cdecl FUN_00d92860()
 }
 
 // @f3 0x00d93fd0
+// Exit code: destroys the setting "sCriticalStrikeIcon".
 struct Obj00f652e8
 {
     void FUN_00403170();
@@ -57464,6 +60369,7 @@ void FUN_00d93fd0()
 }
 
 // @f3 0x00d92880
+// Exit code: destroys the setting "sRSMCustom".
 namespace f3m_00d92880 {
 
 struct Target
@@ -57481,6 +60387,7 @@ void __cdecl FUN_00d92880()
 }
 
 // @f3 0x00d928a0
+// Exit code: destroys the setting "sRSMRace".
 namespace f3m_00d928a0 {
 
 struct Target
@@ -57498,6 +60405,7 @@ void __cdecl FUN_00d928a0()
 }
 
 // @f3 0x00d928f0
+// Exit code: destroys the setting "sRSMHairColor".
 namespace f3m_00d928f0 {
 
 struct Target
@@ -57515,6 +60423,7 @@ void __cdecl FUN_00d928f0()
 }
 
 // @f3 0x00d92940
+// Exit code: destroys the setting "sRSMRedAbbrev".
 namespace f3m_00d92940 {
 
 struct Target
@@ -57532,6 +60441,7 @@ void __cdecl FUN_00d92940()
 }
 
 // @f3 0x00d92950
+// Exit code: destroys the setting "sRSMGreenAbbrev".
 namespace f3m_00d92950 {
 
 struct Target
@@ -57549,6 +60459,7 @@ void __cdecl FUN_00d92950()
 }
 
 // @f3 0x00d929a0
+// Exit code: destroys the setting "sRSMMisc".
 namespace f3m_00d929a0 {
 
 struct Target
@@ -57566,6 +60477,7 @@ void __cdecl FUN_00d929a0()
 }
 
 // @f3 0x00d929e0
+// Exit code: destroys the setting "sRSMShapeOption01".
 namespace f3m_00d929e0 {
 
 struct Target
@@ -57583,6 +60495,7 @@ void __cdecl FUN_00d929e0()
 }
 
 // @f3 0x00d929f0
+// Exit code: destroys the setting "sRSMShapeOption02".
 namespace f3m_00d929f0 {
 
 struct Target
@@ -57600,6 +60513,7 @@ void __cdecl FUN_00d929f0()
 }
 
 // @f3 0x00d92a10
+// Exit code: destroys the setting "sRSMShapeOption04".
 namespace f3m_00d92a10 {
 
 struct Target
@@ -57617,6 +60531,7 @@ void __cdecl FUN_00d92a10()
 }
 
 // @f3 0x00d92a30
+// Exit code: destroys the setting "sRSMShapeOption06".
 namespace f3m_00d92a30 {
 
 struct Target
@@ -57634,6 +60549,7 @@ void __cdecl FUN_00d92a30()
 }
 
 // @f3 0x00d94580
+// Exit code: destroys the setting "sHeadDamagedByPlayerIcon".
 struct Obj00f6572c
 {
     void FUN_00403170();
@@ -57647,6 +60563,7 @@ void FUN_00d94580()
 }
 
 // @f3 0x00d92a50
+// Exit code: destroys the setting "sRSMShapeOption08".
 namespace f3m_00d92a50 {
 
 struct Target
@@ -57664,6 +60581,7 @@ void __cdecl FUN_00d92a50()
 }
 
 // @f3 0x00d92a60
+// Exit code: destroys the setting "sRSMShapeOption09".
 namespace f3m_00d92a60 {
 
 struct Target
@@ -57681,6 +60599,7 @@ void __cdecl FUN_00d92a60()
 }
 
 // @f3 0x00d92ad0
+// Exit code: destroys the setting "sRSMShapeOption16".
 namespace f3m_00d92ad0 {
 
 struct Target
@@ -57698,6 +60617,7 @@ void __cdecl FUN_00d92ad0()
 }
 
 // @f3 0x00d92ae0
+// Exit code: destroys the setting "sRSMShapeOption18".
 namespace f3m_00d92ae0 {
 
 struct Target
@@ -57715,6 +60635,7 @@ void __cdecl FUN_00d92ae0()
 }
 
 // @f3 0x00d937d0
+// Exit code: destroys the setting "sMedicineSkill".
 namespace f3_00d937d0 {
 struct Obj {
     void FUN_00403170();
@@ -57727,6 +60648,7 @@ void __cdecl FUN_00d937d0() {
 }
 
 // @f3 0x00d92b00
+// Exit code: destroys the setting "sRSMShapeOption20".
 namespace f3m_00d92b00 {
 
 struct Target
@@ -57744,6 +60666,7 @@ void __cdecl FUN_00d92b00()
 }
 
 // @f3 0x00d94550
+// Exit code: destroys the setting "sRightArmDamagedIcon".
 struct Obj00f65708
 {
     void FUN_00403170();
@@ -57757,6 +60680,7 @@ void FUN_00d94550()
 }
 
 // @f3 0x00d92b40
+// Exit code: destroys the setting "sRSMShapeOption30".
 namespace f3m_00d92b40 {
 
 struct Target
@@ -57774,6 +60698,7 @@ void __cdecl FUN_00d92b40()
 }
 
 // @f3 0x00d92ba0
+// Exit code: destroys the setting "sRSMShapeOption38".
 namespace f3m_00d92ba0 {
 
 struct Target
@@ -57791,6 +60716,7 @@ void __cdecl FUN_00d92ba0()
 }
 
 // @f3 0x00d94500
+// Exit code: destroys the setting "sHeadDamagedIcon".
 struct Obj00f656cc
 {
     void FUN_00403170();
@@ -57804,6 +60730,7 @@ void FUN_00d94500()
 }
 
 // @f3 0x00d92bb0
+// Exit code: destroys the setting "sRSMShapeOption39".
 namespace f3m_00d92bb0 {
 
 struct Target
@@ -57821,6 +60748,7 @@ void __cdecl FUN_00d92bb0()
 }
 
 // @f3 0x00d92bc0
+// Exit code: destroys the setting "sRSMShapeOption40".
 namespace f3m_00d92bc0 {
 
 struct Target
@@ -57838,6 +60766,7 @@ void __cdecl FUN_00d92bc0()
 }
 
 // @f3 0x00d92bd0
+// Exit code: destroys the setting "sRSMShapeOption41".
 namespace f3m_00d92bd0 {
 
 struct Target
@@ -57855,6 +60784,7 @@ void __cdecl FUN_00d92bd0()
 }
 
 // @f3 0x00d944e0
+// Exit code: destroys the setting "sLeftArmDamagedMessage".
 struct Obj00f656b4
 {
     void FUN_00403170();
@@ -57868,6 +60798,7 @@ void FUN_00d944e0()
 }
 
 // @f3 0x00d92bf0
+// Exit code: destroys the setting "sRSMShapeOption43".
 namespace f3m_00d92bf0 {
 
 struct Target
@@ -57885,6 +60816,7 @@ void __cdecl FUN_00d92bf0()
 }
 
 // @f3 0x00d92c00
+// Exit code: destroys the setting "sRSMShapeOption45".
 namespace f3m_00d92c00 {
 
 struct Target
@@ -57902,6 +60834,7 @@ void __cdecl FUN_00d92c00()
 }
 
 // @f3 0x00d92c10
+// Exit code: destroys the setting "sRSMShapeOption46".
 namespace f3m_00d92c10 {
 
 struct Target
@@ -57919,6 +60852,7 @@ void __cdecl FUN_00d92c10()
 }
 
 // @f3 0x00d92c20
+// Exit code: destroys the setting "sRSMShapeOption47".
 namespace f3m_00d92c20 {
 
 struct Target
@@ -57936,6 +60870,7 @@ void __cdecl FUN_00d92c20()
 }
 
 // @f3 0x00d944c0
+// Exit code: destroys the setting "sLeftLegDamagedMessage".
 struct Obj00f6569c
 {
     void FUN_00403170();
@@ -57949,6 +60884,7 @@ void FUN_00d944c0()
 }
 
 // @f3 0x00d92c50
+// Exit code: destroys the setting "sRSMShapeOption51".
 namespace f3m_00d92c50 {
 
 struct Target
@@ -57966,6 +60902,7 @@ void __cdecl FUN_00d92c50()
 }
 
 // @f3 0x00d92cd0
+// Exit code: destroys the setting "sRSMToneOption05".
 namespace f3m_00d92cd0 {
 
 struct Target
@@ -57983,6 +60920,7 @@ void __cdecl FUN_00d92cd0()
 }
 
 // @f3 0x00d92ce0
+// Exit code: destroys the setting "sRSMToneOption06".
 namespace f3m_00d92ce0 {
 
 struct Target
@@ -58000,6 +60938,7 @@ void __cdecl FUN_00d92ce0()
 }
 
 // @f3 0x00d92cf0
+// Exit code: destroys the setting "sRSMToneOption07".
 namespace f3m_00d92cf0 {
 
 struct Target
@@ -58017,6 +60956,7 @@ void __cdecl FUN_00d92cf0()
 }
 
 // @f3 0x00d92d00
+// Exit code: destroys the setting "sRSMToneOption08".
 namespace f3m_00d92d00 {
 
 struct Target
@@ -58034,6 +60974,7 @@ void __cdecl FUN_00d92d00()
 }
 
 // @f3 0x00d944a0
+// Exit code: destroys the setting "sHeadDamagedMessage".
 struct Obj00f65684
 {
     void FUN_00403170();
@@ -58047,6 +60988,7 @@ void FUN_00d944a0()
 }
 
 // @f3 0x00d92d60
+// Exit code: destroys the setting "sRSMToneOption14".
 namespace f3m_00d92d60 {
 
 struct Target
@@ -58064,6 +61006,7 @@ void __cdecl FUN_00d92d60()
 }
 
 // @f3 0x00d92d90
+// Exit code: destroys the setting "sRSMToneOption17".
 namespace f3m_00d92d90 {
 
 struct Target
@@ -58081,6 +61024,7 @@ void __cdecl FUN_00d92d90()
 }
 
 // @f3 0x00d92e00
+// Exit code: destroys the setting "sRSMToneOption24".
 namespace f3m_00d92e00 {
 
 struct Target
@@ -58098,6 +61042,7 @@ void __cdecl FUN_00d92e00()
 }
 
 // @f3 0x00d92e80
+// Exit code: destroys the setting "sRepairCost".
 namespace f3m_00d92e80 {
 
 struct Target
@@ -58115,6 +61060,7 @@ void __cdecl FUN_00d92e80()
 }
 
 // @f3 0x00d94480
+// Exit code: destroys the setting "sPCMenuHintW".
 struct Obj00f6566c
 {
     void FUN_00403170();
@@ -58128,6 +61074,7 @@ void FUN_00d94480()
 }
 
 // @f3 0x00d92eb0
+// Exit code: destroys the setting "sNoItemsToRepair".
 namespace f3m_00d92eb0 {
 
 struct Target
@@ -58145,6 +61092,7 @@ void __cdecl FUN_00d92eb0()
 }
 
 // @f3 0x00d92ee0
+// Exit code: destroys the setting "sCantRepairPastMax".
 namespace f3m_00d92ee0 {
 
 struct Target
@@ -58162,6 +61110,7 @@ void __cdecl FUN_00d92ee0()
 }
 
 // @f3 0x00d92f20
+// Exit code: destroys the setting "sSleep".
 namespace f3m_00d92f20 {
 
 struct Target
@@ -58179,6 +61128,7 @@ void __cdecl FUN_00d92f20()
 }
 
 // @f3 0x00d93110
+// Exit code: destroys the setting "sAudio".
 namespace f3_00d93110 {
 struct Obj {
     void FUN_00403170();
@@ -58191,6 +61141,7 @@ void __cdecl FUN_00d93110() {
 }
 
 // @f3 0x00d94440
+// Exit code: destroys the setting "sPCMenuHintE".
 struct Obj00f6563c
 {
     void FUN_00403170();
@@ -58204,6 +61155,7 @@ void FUN_00d94440()
 }
 
 // @f3 0x00d94430
+// Exit code: destroys the setting "sPCMenuHintA".
 struct Obj00f65630
 {
     void FUN_00403170();
@@ -58217,6 +61169,7 @@ void FUN_00d94430()
 }
 
 // @f3 0x00d93020
+// Exit code: destroys the setting "sNoSleepCombat".
 namespace f3_00d93020 {
 struct Obj {
     void FUN_00403170();
@@ -58229,6 +61182,7 @@ void __cdecl FUN_00d93020() {
 }
 
 // @f3 0x00d94420
+// Exit code: destroys the setting "sPCMenuHintR".
 struct Obj00f65624
 {
     void FUN_00403170();
@@ -58242,6 +61196,7 @@ void FUN_00d94420()
 }
 
 // @f3 0x00d943f0
+// Exit code: destroys the setting "sPCControlsTextPrefix".
 struct Obj00f65600
 {
     void FUN_00403170();
@@ -58255,6 +61210,7 @@ void FUN_00d943f0()
 }
 
 // @f3 0x00d943d0
+// Exit code: destroys the setting "sRewardXP".
 struct Obj00f655e8
 {
     void FUN_00403170();
@@ -58268,6 +61224,7 @@ void FUN_00d943d0()
 }
 
 // @f3 0x00d94390
+// Exit code: destroys the setting "sRadiationDecrease".
 struct Obj00f655b8
 {
     void FUN_00403170();
@@ -58281,6 +61238,7 @@ void FUN_00d94390()
 }
 
 // @f3 0x00d94370
+// Exit code: destroys the setting "sContractedDisease".
 struct Obj00f655a0
 {
     void FUN_00403170();
@@ -58294,6 +61252,7 @@ void FUN_00d94370()
 }
 
 // @f3 0x00d96230
+// Exit code: destroys the setting "iVatsTargetAngle".
 namespace f3_00d96230 {
 struct Obj {
     void FUN_00403170();
@@ -58306,6 +61265,7 @@ void __cdecl FUN_00d96230() {
 }
 
 // @f3 0x00d94360
+// Exit code: destroys the setting "sAttributeDrained".
 struct Obj00f65594
 {
     void FUN_00403170();
@@ -58319,6 +61279,7 @@ void FUN_00d94360()
 }
 
 // @f3 0x00d94340
+// Exit code: destroys the setting "sMiscPlayerDeadMenuOption".
 struct Obj00f6557c
 {
     void FUN_00403170();
@@ -58332,6 +61293,7 @@ void FUN_00d94340()
 }
 
 // @f3 0x00d93c30
+// Exit code: destroys the setting "sMenuDisplayNewSave".
 namespace f3_00d93c30 {
 struct Obj {
     void FUN_00403170();
@@ -58344,6 +61306,7 @@ void __cdecl FUN_00d93c30() {
 }
 
 // @f3 0x00d942c0
+// Exit code: destroys the setting "sNoFastTravelInAir".
 struct Obj00f6551c
 {
     void FUN_00403170();
@@ -58357,6 +61320,7 @@ void FUN_00d942c0()
 }
 
 // @f3 0x00d94290
+// Exit code: destroys the setting "sFastTravelNoTravelHealthDamage".
 struct Obj00f654f8
 {
     void FUN_00403170();
@@ -58370,6 +61334,7 @@ void FUN_00d94290()
 }
 
 // @f3 0x00d94280
+// Exit code: destroys the setting "sNoFastTravelOverencumbered".
 struct Obj00f654ec
 {
     void FUN_00403170();
@@ -58383,6 +61348,7 @@ void FUN_00d94280()
 }
 
 // @f3 0x00d936f0
+// Exit code: destroys the setting "sStatsLVLAbbrev".
 namespace f3_00d936f0 {
 struct Obj {
     void FUN_00403170();
@@ -58395,6 +61361,7 @@ void __cdecl FUN_00d936f0() {
 }
 
 // @f3 0x00d94260
+// Exit code: destroys the setting "sNoFastTravelCell".
 struct Obj00f654d4
 {
     void FUN_00403170();
@@ -58408,6 +61375,7 @@ void FUN_00d94260()
 }
 
 // @f3 0x00d94230
+// Exit code: destroys the setting "sActivationChoiceMessage".
 struct Obj00f654b0
 {
     void FUN_00403170();
@@ -58421,6 +61389,7 @@ void FUN_00d94230()
 }
 
 // @f3 0x00d90230
+// Exit code: destroys the setting "fMagicExplosionPowerMin".
 namespace Thunk_00d90230
 {
 struct Owner
@@ -58437,6 +61406,7 @@ void FUN_00d90230()
 }
 
 // @f3 0x00d906a0
+// Exit code: destroys the setting "iMagicMaxPotionsExpert".
 namespace Thunk_00d906a0
 {
 struct Owner
@@ -58453,6 +61423,7 @@ void FUN_00d906a0()
 }
 
 // @f3 0x00d906b0
+// Exit code: destroys the setting "iMagicMaxPotionsMaster".
 namespace Thunk_00d906b0
 {
 struct Owner
@@ -58469,6 +61440,7 @@ void FUN_00d906b0()
 }
 
 // @f3 0x00d94200
+// Exit code: destroys the setting "sSteal".
 struct Obj00f6548c
 {
     void FUN_00403170();
@@ -58482,6 +61454,7 @@ void FUN_00d94200()
 }
 
 // @f3 0x00d906d0
+// Exit code: destroys the setting "fMagicDispelMagnitudeMult".
 namespace Thunk_00d906d0
 {
 struct Owner
@@ -58498,6 +61471,7 @@ void FUN_00d906d0()
 }
 
 // @f3 0x00d93e50
+// Exit code: destroys the setting "sRestartToUseProfileContent".
 namespace f3_00d93e50 {
 struct Obj {
     void FUN_00403170();
@@ -58510,6 +61484,7 @@ void __cdecl FUN_00d93e50() {
 }
 
 // @f3 0x00d90710
+// Exit code: destroys the setting "fMagicTrackingLimit".
 namespace Thunk_00d90710
 {
 struct Owner
@@ -58526,6 +61501,7 @@ void FUN_00d90710()
 }
 
 // @f3 0x00d90730
+// Exit code: destroys the setting "fMagicTrackingMultBall".
 namespace Thunk_00d90730
 {
 struct Owner
@@ -58542,6 +61518,7 @@ void FUN_00d90730()
 }
 
 // @f3 0x00d90780
+// Exit code: destroys the setting "fShockBoltsRadiusStrength".
 namespace Thunk_00d90780
 {
 struct Owner
@@ -58558,6 +61535,7 @@ void FUN_00d90780()
 }
 
 // @f3 0x00d941e0
+// Exit code: destroys the setting "sVampireFeed".
 struct Obj00f65474
 {
     void FUN_00403170();
@@ -58571,6 +61549,7 @@ void FUN_00d941e0()
 }
 
 // @f3 0x00d90790
+// Exit code: destroys the setting "fShockBoltSmallWidth".
 namespace Thunk_00d90790
 {
 struct Owner
@@ -58587,6 +61566,7 @@ void FUN_00d90790()
 }
 
 // @f3 0x00d907b0
+// Exit code: destroys the setting "iShockNumBolts".
 namespace Thunk_00d907b0
 {
 struct Owner
@@ -58603,6 +61583,7 @@ void FUN_00d907b0()
 }
 
 // @f3 0x00d90820
+// Exit code: destroys the setting "fShockGlowColorB".
 namespace Thunk_00d90820
 {
 struct Owner
@@ -58619,6 +61600,7 @@ void FUN_00d90820()
 }
 
 // @f3 0x00d90840
+// Exit code: destroys the setting "fShockSegmentLength".
 namespace Thunk_00d90840
 {
 struct Owner
@@ -58635,6 +61617,7 @@ void FUN_00d90840()
 }
 
 // @f3 0x00d93fc0
+// Exit code: destroys the setting "sSneakAttackCriticalStrike".
 struct Obj00f652dc
 {
     void FUN_00403170();
@@ -58648,6 +61631,7 @@ void FUN_00d93fc0()
 }
 
 // @f3 0x00d90890
+// Exit code: destroys the setting "fShockBranchBoltsRadius".
 namespace Thunk_00d90890
 {
 struct Owner
@@ -58664,6 +61648,7 @@ void FUN_00d90890()
 }
 
 // @f3 0x00d908a0
+// Exit code: destroys the setting "fShockBranchBoltsRadiusStrength".
 namespace Thunk_00d908a0
 {
 struct Owner
@@ -58680,6 +61665,7 @@ void FUN_00d908a0()
 }
 
 // @f3 0x00d908e0
+// Exit code: destroys the setting "fSubSegmentVariance".
 namespace Thunk_00d908e0
 {
 struct Owner
@@ -58696,6 +61682,7 @@ void FUN_00d908e0()
 }
 
 // @f3 0x00d908f0
+// Exit code: destroys the setting "fShockBranchLifetime".
 namespace Thunk_00d908f0
 {
 struct Owner
@@ -58712,6 +61699,7 @@ void FUN_00d908f0()
 }
 
 // @f3 0x00d93f60
+// Exit code: destroys the setting "iAllowRechargeDuringCombat".
 struct Obj00f65294
 {
     void FUN_00403170();
@@ -58725,6 +61713,7 @@ void FUN_00d93f60()
 }
 
 // @f3 0x00d90920
+// Exit code: destroys the setting "fAbsorbBoltsRadiusStrength".
 namespace Thunk_00d90920
 {
 struct Owner
@@ -58741,6 +61730,7 @@ void FUN_00d90920()
 }
 
 // @f3 0x00d94fb0
+// Exit code: destroys the setting "iXPLevelPickLockVeryHard".
 namespace f3_00d94fb0 {
 struct Obj {
     void FUN_00403170();
@@ -58753,6 +61743,7 @@ void __cdecl FUN_00d94fb0() {
 }
 
 // @f3 0x00d93f20
+// Exit code: destroys the setting "sPoisonConfirmMessage".
 struct Obj00f65264
 {
     void FUN_00403170();
@@ -58766,6 +61757,7 @@ void FUN_00d93f20()
 }
 
 // @f3 0x00d97480
+// Exit code: destroys the setting "sRetryText".
 namespace f3_00d97480 {
 struct Obj {
     void FUN_00403170();
@@ -58778,6 +61770,7 @@ void __cdecl FUN_00d97480() {
 }
 
 // @f3 0x00d93ec0
+// Exit code: destroys the setting "sSaveGame".
 struct Obj00f6521c
 {
     void FUN_00403170();
@@ -58791,6 +61784,7 @@ void FUN_00d93ec0()
 }
 
 // @f3 0x00d93d50
+// Exit code: destroys the setting "sCantQuickSave".
 namespace Thunk_00d93d50
 {
 struct Owner
@@ -58807,6 +61801,7 @@ void FUN_00d93d50()
 }
 
 // @f3 0x00d93d60
+// Exit code: destroys the setting "sCantQuickLoad".
 namespace Thunk_00d93d60
 {
 struct Owner
@@ -58823,6 +61818,7 @@ void FUN_00d93d60()
 }
 
 // @f3 0x00d93d70
+// Exit code: destroys the setting "sFileNotFound".
 namespace Thunk_00d93d70
 {
 struct Owner
@@ -58839,6 +61835,7 @@ void FUN_00d93d70()
 }
 
 // @f3 0x00d93d80
+// Exit code: destroys the setting "sAutoSaving".
 namespace Thunk_00d93d80
 {
 struct Owner
@@ -58855,6 +61852,7 @@ void FUN_00d93d80()
 }
 
 // @f3 0x00d93da0
+// Exit code: destroys the setting "sLoading".
 namespace Thunk_00d93da0
 {
 struct Owner
@@ -58871,6 +61869,7 @@ void FUN_00d93da0()
 }
 
 // @f3 0x00d93eb0
+// Exit code: destroys the setting "sLoadSavedGame".
 struct Obj00f65210
 {
     void FUN_00403170();
@@ -58884,6 +61883,7 @@ void FUN_00d93eb0()
 }
 
 // @f3 0x00d93db0
+// Exit code: destroys the setting "sNewGame".
 namespace Thunk_00d93db0
 {
 struct Owner
@@ -58900,6 +61900,7 @@ void FUN_00d93db0()
 }
 
 // @f3 0x00d93e40
+// Exit code: destroys the setting "sCorruptContentMessage".
 namespace Thunk_00d93e40
 {
 struct Owner
@@ -58916,6 +61917,7 @@ void FUN_00d93e40()
 }
 
 // @f3 0x00d93e70
+// Exit code: destroys the setting "sRestartSignedOut".
 namespace Thunk_00d93e70
 {
 struct Owner
@@ -58932,6 +61934,7 @@ void FUN_00d93e70()
 }
 
 // @f3 0x00d94de0
+// Exit code: destroys the setting "iXPLevelKillNPCVeryEasy".
 namespace Thunk_00d94de0
 {
 struct Owner
@@ -58948,6 +61951,7 @@ void FUN_00d94de0()
 }
 
 // @f3 0x00d94e00
+// Exit code: destroys the setting "iXPLevelKillNPCAverage".
 namespace Thunk_00d94e00
 {
 struct Owner
@@ -58964,6 +61968,7 @@ void FUN_00d94e00()
 }
 
 // @f3 0x00d95160
+// Exit code: destroys the setting "sSkillLevelMaster".
 namespace f3_00d95160 {
 struct Obj {
     void FUN_00403170();
@@ -58976,6 +61981,7 @@ void __cdecl FUN_00d95160() {
 }
 
 // @f3 0x00d94e40
+// Exit code: destroys the setting "iXPRewardKillOpponentEasy".
 namespace Thunk_00d94e40
 {
 struct Owner
@@ -58992,6 +61998,7 @@ void FUN_00d94e40()
 }
 
 // @f3 0x00d93df0
+// Exit code: destroys the setting "sDeviceRemoved".
 struct Obj00f65180
 {
     void FUN_00403170();
@@ -59005,6 +62012,7 @@ void FUN_00d93df0()
 }
 
 // @f3 0x00d94e50
+// Exit code: destroys the setting "iXPRewardKillOpponentAverage".
 namespace Thunk_00d94e50
 {
 struct Owner
@@ -59021,6 +62029,7 @@ void FUN_00d94e50()
 }
 
 // @f3 0x00d94e70
+// Exit code: destroys the setting "iXPRewardKillOpponentVeryHard".
 namespace Thunk_00d94e70
 {
 struct Owner
@@ -59037,6 +62046,7 @@ void FUN_00d94e70()
 }
 
 // @f3 0x00d94e80
+// Exit code: destroys the setting "iXPRewardKillNPCVeryEasy".
 namespace Thunk_00d94e80
 {
 struct Owner
@@ -59053,6 +62063,7 @@ void FUN_00d94e80()
 }
 
 // @f3 0x00d94eb0
+// Exit code: destroys the setting "iXPRewardKillNPCHard".
 namespace Thunk_00d94eb0
 {
 struct Owner
@@ -59069,6 +62080,7 @@ void FUN_00d94eb0()
 }
 
 // @f3 0x00d93d30
+// Exit code: destroys the setting "sQuickSaving".
 struct Obj00f650f0
 {
     void FUN_00403170();
@@ -59082,6 +62094,7 @@ void FUN_00d93d30()
 }
 
 // @f3 0x00d93d20
+// Exit code: destroys the setting "sCantSaveNow".
 struct Obj00f650e4
 {
     void FUN_00403170();
@@ -59095,6 +62108,7 @@ void FUN_00d93d20()
 }
 
 // @f3 0x00d93c50
+// Exit code: destroys the setting "sMenuDisplayAutosaveName".
 struct Obj00f65048
 {
     void FUN_00403170();
@@ -59108,6 +62122,7 @@ void FUN_00d93c50()
 }
 
 // @f3 0x00d92f80
+// Exit code: destroys the setting "sNoWaitWhileAlarmSounding".
 namespace f3m_00d92f80 {
 
 struct Target
@@ -59125,6 +62140,7 @@ void __cdecl FUN_00d92f80()
 }
 
 // @f3 0x00d92f90
+// Exit code: destroys the setting "sNoWaitInCombat".
 namespace f3m_00d92f90 {
 
 struct Target
@@ -59142,6 +62158,7 @@ void __cdecl FUN_00d92f90()
 }
 
 // @f3 0x00d93c40
+// Exit code: destroys the setting "sMenuDisplayQuicksaveName".
 struct Obj00f6503c
 {
     void FUN_00403170();
@@ -59155,6 +62172,7 @@ void FUN_00d93c40()
 }
 
 // @f3 0x00d92fc0
+// Exit code: destroys the setting "sNoWaitHostilActorsNear".
 namespace f3m_00d92fc0 {
 
 struct Target
@@ -59172,6 +62190,7 @@ void __cdecl FUN_00d92fc0()
 }
 
 // @f3 0x00d93030
+// Exit code: destroys the setting "sNoSleepHostileActorsNear".
 namespace f3m_00d93030 {
 
 struct Target
@@ -59189,6 +62208,7 @@ void __cdecl FUN_00d93030()
 }
 
 // @f3 0x00d93080
+// Exit code: destroys the setting "sPressStart".
 namespace f3m_00d93080 {
 
 struct Target
@@ -59206,6 +62226,7 @@ void __cdecl FUN_00d93080()
 }
 
 // @f3 0x00d93090
+// Exit code: destroys the setting "sSave".
 namespace f3m_00d93090 {
 
 struct Target
@@ -59223,6 +62244,7 @@ void __cdecl FUN_00d93090()
 }
 
 // @f3 0x00d93c10
+// Exit code: destroys the setting "sMenuDisplayPlayTime".
 struct Obj00f65018
 {
     void FUN_00403170();
@@ -59236,6 +62258,7 @@ void FUN_00d93c10()
 }
 
 // @f3 0x00d930a0
+// Exit code: destroys the setting "sLoad".
 namespace f3m_00d930a0 {
 
 struct Target
@@ -59253,6 +62276,7 @@ void __cdecl FUN_00d930a0()
 }
 
 // @f3 0x00d930e0
+// Exit code: destroys the setting "sQuit".
 namespace f3m_00d930e0 {
 
 struct Target
@@ -59270,6 +62294,7 @@ void __cdecl FUN_00d930e0()
 }
 
 // @f3 0x00d930f0
+// Exit code: destroys the setting "sGameplay".
 namespace f3m_00d930f0 {
 
 struct Target
@@ -59287,6 +62312,7 @@ void __cdecl FUN_00d930f0()
 }
 
 // @f3 0x00d93c00
+// Exit code: destroys the setting "sMenuDisplaySave".
 struct Obj00f6500c
 {
     void FUN_00403170();
@@ -59300,6 +62326,7 @@ void FUN_00d93c00()
 }
 
 // @f3 0x00d93140
+// Exit code: destroys the setting "sVideo".
 namespace f3m_00d93140 {
 
 struct Target
@@ -59317,6 +62344,7 @@ void __cdecl FUN_00d93140()
 }
 
 // @f3 0x00d93220
+// Exit code: destroys the setting "sSaveOnWait".
 namespace f3m_00d93220 {
 
 struct Target
@@ -59334,6 +62362,7 @@ void __cdecl FUN_00d93220()
 }
 
 // @f3 0x00d93280
+// Exit code: destroys the setting "sHUDOpacity".
 namespace f3m_00d93280 {
 
 struct Target
@@ -59351,6 +62380,7 @@ void __cdecl FUN_00d93280()
 }
 
 // @f3 0x00d93bf0
+// Exit code: destroys the setting "sMenuDisplayShortXBoxSaveMessage".
 struct Obj00f65000
 {
     void FUN_00403170();
@@ -59364,6 +62394,7 @@ void FUN_00d93bf0()
 }
 
 // @f3 0x00d93290
+// Exit code: destroys the setting "sPipboyColor".
 namespace f3m_00d93290 {
 
 struct Target
@@ -59381,6 +62412,7 @@ void __cdecl FUN_00d93290()
 }
 
 // @f3 0x00d932b0
+// Exit code: destroys the setting "sViewDistance".
 namespace f3m_00d932b0 {
 
 struct Target
@@ -59398,6 +62430,7 @@ void __cdecl FUN_00d932b0()
 }
 
 // @f3 0x00d932d0
+// Exit code: destroys the setting "sItemFade".
 namespace f3m_00d932d0 {
 
 struct Target
@@ -59415,6 +62448,7 @@ void __cdecl FUN_00d932d0()
 }
 
 // @f3 0x00d93360
+// Exit code: destroys the setting "sRumble".
 namespace f3m_00d93360 {
 
 struct Target
@@ -59432,6 +62466,7 @@ void __cdecl FUN_00d93360()
 }
 
 // @f3 0x00d93bd0
+// Exit code: destroys the setting "sSaveNotAvailable".
 struct Obj00f64fe8
 {
     void FUN_00403170();
@@ -59445,6 +62480,7 @@ void FUN_00d93bd0()
 }
 
 // @f3 0x00d93370
+// Exit code: destroys the setting "sMasterVolume".
 namespace f3m_00d93370 {
 
 struct Target
@@ -59462,6 +62498,7 @@ void __cdecl FUN_00d93370()
 }
 
 // @f3 0x00d933c0
+// Exit code: destroys the setting "sRadioVolume".
 namespace f3m_00d933c0 {
 
 struct Target
@@ -59479,6 +62516,7 @@ void __cdecl FUN_00d933c0()
 }
 
 // @f3 0x00d93440
+// Exit code: destroys the setting "sConfirmDelete".
 namespace f3m_00d93440 {
 
 struct Target
@@ -59496,6 +62534,7 @@ void __cdecl FUN_00d93440()
 }
 
 // @f3 0x00d97730
+// Exit code: destroys the setting "fActorLookForce".
 namespace f3_00d97730 {
 struct Obj {
     void FUN_00403170();
@@ -59508,6 +62547,7 @@ void __cdecl FUN_00d97730() {
 }
 
 // @f3 0x00d93450
+// Exit code: destroys the setting "sConfirmWarning".
 namespace f3m_00d93450 {
 
 struct Target
@@ -59525,6 +62565,7 @@ void __cdecl FUN_00d93450()
 }
 
 // @f3 0x00d93b90
+// Exit code: destroys the setting "sAutoSaveDisabledDueToLackOfSpace".
 struct Obj00f64fb8
 {
     void FUN_00403170();
@@ -59538,6 +62579,7 @@ void FUN_00d93b90()
 }
 
 // @f3 0x00d93470
+// Exit code: destroys the setting "sNoSaves".
 namespace f3m_00d93470 {
 
 struct Target
@@ -59555,6 +62597,7 @@ void __cdecl FUN_00d93470()
 }
 
 // @f3 0x00d93490
+// Exit code: destroys the setting "sDefaultPlayerName".
 namespace f3m_00d93490 {
 
 struct Target
@@ -59572,6 +62615,7 @@ void __cdecl FUN_00d93490()
 }
 
 // @f3 0x00d934f0
+// Exit code: destroys the setting "sButtonLocked".
 namespace f3m_00d934f0 {
 
 struct Target
@@ -59589,6 +62633,7 @@ void __cdecl FUN_00d934f0()
 }
 
 // @f3 0x00d93b80
+// Exit code: destroys the setting "fPickBreakSecs".
 struct Obj00f64fac
 {
     void FUN_00403170();
@@ -59602,6 +62647,7 @@ void FUN_00d93b80()
 }
 
 // @f3 0x00d93510
+// Exit code: destroys the setting "sAutosaveAbbrev".
 namespace f3m_00d93510 {
 
 struct Target
@@ -59619,6 +62665,7 @@ void __cdecl FUN_00d93510()
 }
 
 // @f3 0x00d93520
+// Exit code: destroys the setting "sQuicksaveAbbrev".
 namespace f3m_00d93520 {
 
 struct Target
@@ -59636,6 +62683,7 @@ void __cdecl FUN_00d93520()
 }
 
 // @f3 0x00d93570
+// Exit code: destroys the setting "sGFWLive".
 namespace f3m_00d93570 {
 
 struct Target
@@ -59653,6 +62701,7 @@ void __cdecl FUN_00d93570()
 }
 
 // @f3 0x00d935d0
+// Exit code: destroys the setting "sTreeLODFade".
 namespace f3m_00d935d0 {
 
 struct Target
@@ -59670,6 +62719,7 @@ void __cdecl FUN_00d935d0()
 }
 
 // @f3 0x00d93ad0
+// Exit code: destroys the setting "sOpenWithKey".
 struct Obj00f64f28
 {
     void FUN_00403170();
@@ -59683,6 +62733,7 @@ void FUN_00d93ad0()
 }
 
 // @f3 0x00d935f0
+// Exit code: destroys the setting "sStats".
 namespace f3m_00d935f0 {
 
 struct Target
@@ -59700,6 +62751,7 @@ void __cdecl FUN_00d935f0()
 }
 
 // @f3 0x00d93620
+// Exit code: destroys the setting "sStatsXP".
 namespace f3m_00d93620 {
 
 struct Target
@@ -59717,6 +62769,7 @@ void __cdecl FUN_00d93620()
 }
 
 // @f3 0x00d93640
+// Exit code: destroys the setting "sStatsSpecial".
 namespace f3m_00d93640 {
 
 struct Target
@@ -59734,6 +62787,7 @@ void __cdecl FUN_00d93640()
 }
 
 // @f3 0x00d93660
+// Exit code: destroys the setting "sStatsPerks".
 namespace f3m_00d93660 {
 
 struct Target
@@ -59751,6 +62805,7 @@ void __cdecl FUN_00d93660()
 }
 
 // @f3 0x00d93a90
+// Exit code: destroys the setting "sDecrease".
 struct Obj00f64ef8
 {
     void FUN_00403170();
@@ -59764,6 +62819,7 @@ void FUN_00d93a90()
 }
 
 // @f3 0x00d93680
+// Exit code: destroys the setting "sStatsCondition".
 namespace f3m_00d93680 {
 
 struct Target
@@ -59781,6 +62837,7 @@ void __cdecl FUN_00d93680()
 }
 
 // @f3 0x00d936e0
+// Exit code: destroys the setting "sStatsEFFAbbrev".
 namespace f3m_00d936e0 {
 
 struct Target
@@ -59798,6 +62855,7 @@ void __cdecl FUN_00d936e0()
 }
 
 // @f3 0x00d93720
+// Exit code: destroys the setting "sAlignGood".
 namespace f3m_00d93720 {
 
 struct Target
@@ -59815,6 +62873,7 @@ void __cdecl FUN_00d93720()
 }
 
 // @f3 0x00d94ed0
+// Exit code: destroys the setting "iXPLevelHackComputerVeryEasy".
 namespace Thunk_00d94ed0
 {
 struct Owner
@@ -59831,6 +62890,7 @@ void FUN_00d94ed0()
 }
 
 // @f3 0x00d93750
+// Exit code: destroys the setting "sAlignVeryGood".
 namespace f3m_00d93750 {
 
 struct Target
@@ -59848,6 +62908,7 @@ void __cdecl FUN_00d93750()
 }
 
 // @f3 0x00d94ee0
+// Exit code: destroys the setting "iXPLevelHackComputerEasy".
 namespace Thunk_00d94ee0
 {
 struct Owner
@@ -59864,6 +62925,7 @@ void FUN_00d94ee0()
 }
 
 // @f3 0x00d93a80
+// Exit code: destroys the setting "sIncrease".
 struct Obj00f64eec
 {
     void FUN_00403170();
@@ -59877,6 +62939,7 @@ void FUN_00d93a80()
 }
 
 // @f3 0x00d93770
+// Exit code: destroys the setting "sStatsLimbs".
 namespace f3m_00d93770 {
 
 struct Target
@@ -59894,6 +62957,7 @@ void __cdecl FUN_00d93770()
 }
 
 // @f3 0x00d94ef0
+// Exit code: destroys the setting "iXPLevelHackComputerAverage".
 namespace Thunk_00d94ef0
 {
 struct Owner
@@ -59910,6 +62974,7 @@ void FUN_00d94ef0()
 }
 
 // @f3 0x00d937c0
+// Exit code: destroys the setting "iBurnMinimumMillis".
 namespace f3m_00d937c0 {
 
 struct Target
@@ -59927,6 +62992,7 @@ void __cdecl FUN_00d937c0()
 }
 
 // @f3 0x00d94f20
+// Exit code: destroys the setting "iXPRewardHackComputerVeryEasy".
 namespace Thunk_00d94f20
 {
 struct Owner
@@ -59943,6 +63009,7 @@ void FUN_00d94f20()
 }
 
 // @f3 0x00d937e0
+// Exit code: destroys the setting "sMorphine".
 namespace f3m_00d937e0 {
 
 struct Target
@@ -59960,6 +63027,7 @@ void __cdecl FUN_00d937e0()
 }
 
 // @f3 0x00d94f60
+// Exit code: destroys the setting "iXPRewardHackComputerVeryHard".
 namespace Thunk_00d94f60
 {
 struct Owner
@@ -59976,6 +63044,7 @@ void FUN_00d94f60()
 }
 
 // @f3 0x00d93810
+// Exit code: destroys the setting "sCauterize".
 namespace f3m_00d93810 {
 
 struct Target
@@ -59993,6 +63062,7 @@ void __cdecl FUN_00d93810()
 }
 
 // @f3 0x00d94f70
+// Exit code: destroys the setting "iXPLevelPickLockVeryEasy".
 namespace Thunk_00d94f70
 {
 struct Owner
@@ -60009,6 +63079,7 @@ void FUN_00d94f70()
 }
 
 // @f3 0x00d93830
+// Exit code: destroys the setting "sAutoAttempt".
 namespace f3m_00d93830 {
 
 struct Target
@@ -60026,6 +63097,7 @@ void __cdecl FUN_00d93830()
 }
 
 // @f3 0x00d93a70
+// Exit code: destroys the setting "sLockpickingTitle".
 struct Obj00f64ee0
 {
     void FUN_00403170();
@@ -60039,6 +63111,7 @@ void FUN_00d93a70()
 }
 
 // @f3 0x00d94f90
+// Exit code: destroys the setting "iXPLevelPickLockAverage".
 namespace Thunk_00d94f90
 {
 struct Owner
@@ -60055,6 +63128,7 @@ void FUN_00d94f90()
 }
 
 // @f3 0x00d93870
+// Exit code: destroys the setting "sVatsTarget".
 namespace f3m_00d93870 {
 
 struct Target
@@ -60072,6 +63146,7 @@ void __cdecl FUN_00d93870()
 }
 
 // @f3 0x00d94fd0
+// Exit code: destroys the setting "iXPRewardPickLockEasy".
 namespace Thunk_00d94fd0
 {
 struct Owner
@@ -60088,6 +63163,7 @@ void FUN_00d94fd0()
 }
 
 // @f3 0x00d93880
+// Exit code: destroys the setting "sVatsSelect".
 namespace f3m_00d93880 {
 
 struct Target
@@ -60105,6 +63181,7 @@ void __cdecl FUN_00d93880()
 }
 
 // @f3 0x00d94fe0
+// Exit code: destroys the setting "iXPRewardPickLockAverage".
 namespace Thunk_00d94fe0
 {
 struct Owner
@@ -60121,6 +63198,7 @@ void FUN_00d94fe0()
 }
 
 // @f3 0x00d938b0
+// Exit code: destroys the setting "fVATSCamZoomInTime".
 namespace f3m_00d938b0 {
 
 struct Target
@@ -60138,6 +63216,7 @@ void __cdecl FUN_00d938b0()
 }
 
 // @f3 0x00d95020
+// Exit code: destroys the setting "iXPLevelSpeechChallengeEasy".
 namespace Thunk_00d95020
 {
 struct Owner
@@ -60154,6 +63233,7 @@ void FUN_00d95020()
 }
 
 // @f3 0x00d938c0
+// Exit code: destroys the setting "fVATSLimbSelectCamPanTime".
 namespace f3m_00d938c0 {
 
 struct Target
@@ -60171,6 +63251,7 @@ void __cdecl FUN_00d938c0()
 }
 
 // @f3 0x00d939e0
+// Exit code: destroys the setting "sCanNotEquipWornEnchantment".
 struct Obj00f64e74
 {
     void FUN_00403170();
@@ -60184,6 +63265,7 @@ void FUN_00d939e0()
 }
 
 // @f3 0x00d95040
+// Exit code: destroys the setting "iXPLevelSpeechChallengeHard".
 namespace Thunk_00d95040
 {
 struct Owner
@@ -60200,6 +63282,7 @@ void FUN_00d95040()
 }
 
 // @f3 0x00d938e0
+// Exit code: destroys the setting "sVATSMessageLowAP".
 namespace f3m_00d938e0 {
 
 struct Target
@@ -60217,6 +63300,7 @@ void __cdecl FUN_00d938e0()
 }
 
 // @f3 0x00d95060
+// Exit code: destroys the setting "iXPRewardSpeechChallengeVeryEasy".
 namespace Thunk_00d95060
 {
 struct Owner
@@ -60233,6 +63317,7 @@ void FUN_00d95060()
 }
 
 // @f3 0x00d93970
+// Exit code: destroys the setting "sNoJumpWarning".
 namespace f3m_00d93970 {
 
 struct Target
@@ -60250,6 +63335,7 @@ void __cdecl FUN_00d93970()
 }
 
 // @f3 0x00d95070
+// Exit code: destroys the setting "iXPRewardSpeechChallengeEasy".
 namespace Thunk_00d95070
 {
 struct Owner
@@ -60266,6 +63352,7 @@ void FUN_00d95070()
 }
 
 // @f3 0x00d939c0
+// Exit code: destroys the setting "sAnimationCanNotUnequip".
 struct Obj00f64e5c
 {
     void FUN_00403170();
@@ -60279,6 +63366,7 @@ void FUN_00d939c0()
 }
 
 // @f3 0x00d950c0
+// Exit code: destroys the setting "fTargetSearchRadius".
 namespace Thunk_00d950c0
 {
 struct Owner
@@ -60295,6 +63383,7 @@ void FUN_00d950c0()
 }
 
 // @f3 0x00d950d0
+// Exit code: destroys the setting "sCrimeTypeSteal".
 namespace Thunk_00d950d0
 {
 struct Owner
@@ -60311,6 +63400,7 @@ void FUN_00d950d0()
 }
 
 // @f3 0x00d950e0
+// Exit code: destroys the setting "sCrimeTypePickpocket".
 namespace Thunk_00d950e0
 {
 struct Owner
@@ -60327,6 +63417,7 @@ void FUN_00d950e0()
 }
 
 // @f3 0x00d86a00
+// Exit code: destroys the setting "fMagicBoltOptimalDistance".
 namespace Thunk_00d86a00
 {
 struct Owner
@@ -60359,6 +63450,7 @@ void FUN_00d87010()
 }
 
 // @f3 0x00d89aa0
+// Exit code: destroys the setting "iArmorWeightGauntlets".
 namespace Thunk_00d89aa0
 {
 struct Owner
@@ -60375,6 +63467,7 @@ void FUN_00d89aa0()
 }
 
 // @f3 0x00d8ac30
+// Exit code: destroys the setting "fPlayerTeleportFadeSeconds".
 namespace Thunk_00d8ac30
 {
 struct Owner
@@ -60391,6 +63484,7 @@ void FUN_00d8ac30()
 }
 
 // @f3 0x00d8ae60
+// Exit code: destroys the setting "fFriendMinimumLastHitTime".
 namespace Thunk_00d8ae60
 {
 struct Owner
@@ -60407,6 +63501,7 @@ void FUN_00d8ae60()
 }
 
 // @f3 0x00d8c050
+// Exit code: destroys the setting "fExplosiveProjectileBlockedWaitTime".
 namespace Thunk_00d8c050
 {
 struct Owner
@@ -60423,6 +63518,7 @@ void FUN_00d8c050()
 }
 
 // @f3 0x00d8c5e0
+// Exit code: destroys the setting "fCombatFleeTargetGatherRadius".
 namespace Thunk_00d8c5e0
 {
 struct Owner
@@ -60439,6 +63535,7 @@ void FUN_00d8c5e0()
 }
 
 // @f3 0x00d8cd40
+// Exit code: destroys the setting "fObjectMotionBlur".
 namespace Thunk_00d8cd40
 {
 struct Owner
@@ -60455,6 +63552,7 @@ void FUN_00d8cd40()
 }
 
 // @f3 0x00d8db40
+// Exit code: destroys the setting "fCombatMaxHoldScore".
 namespace Thunk_00d8db40
 {
 struct Owner
@@ -60471,6 +63569,7 @@ void FUN_00d8db40()
 }
 
 // @f3 0x00d945b0
+// Exit code: destroys the setting "sRightLegDamagedByPlayerIcon".
 struct Obj00f65750
 {
     void FUN_00403170();
@@ -60484,6 +63583,7 @@ void FUN_00d945b0()
 }
 
 // @f3 0x00d8dc00
+// Exit code: destroys the setting "sImpactParticleWoodDefault".
 namespace Thunk_00d8dc00
 {
 struct Owner
@@ -60500,6 +63600,7 @@ void FUN_00d8dc00()
 }
 
 // @f3 0x00d8e860
+// Exit code: destroys the setting "fPerkLightArmorJourneymanDamageMult".
 namespace Thunk_00d8e860
 {
 struct Owner
@@ -60516,6 +63617,7 @@ void FUN_00d8e860()
 }
 
 // @f3 0x00d8edc0
+// Exit code: destroys the setting "fPersJokeWillp".
 namespace Thunk_00d8edc0
 {
 struct Owner
@@ -60532,6 +63634,7 @@ void FUN_00d8edc0()
 }
 
 // @f3 0x00d8f0a0
+// Exit code: destroys the setting "fPersuasionAccuracyMaxSelect".
 namespace Thunk_00d8f0a0
 {
 struct Owner
@@ -60548,6 +63651,7 @@ void FUN_00d8f0a0()
 }
 
 // @f3 0x00d8f610
+// Exit code: destroys the setting "iLowLevelNPCMaxLevel".
 namespace Thunk_00d8f610
 {
 struct Owner
@@ -60564,6 +63668,7 @@ void FUN_00d8f610()
 }
 
 // @f3 0x00d8f810
+// Exit code: destroys the setting "iClassArcher".
 namespace Thunk_00d8f810
 {
 struct Owner
@@ -60580,6 +63685,7 @@ void FUN_00d8f810()
 }
 
 // @f3 0x00d90c40
+// Exit code: destroys the setting "sSexMalePossessive".
 namespace Thunk_00d90c40
 {
 struct Owner
@@ -60596,6 +63702,7 @@ void FUN_00d90c40()
 }
 
 // @f3 0x00d950f0
+// Exit code: destroys the setting "sCrimeTypeTrespass".
 namespace f3m_00d950f0 {
 
 struct Target
@@ -60613,6 +63720,7 @@ void __cdecl FUN_00d950f0()
 }
 
 // @f3 0x00d95100
+// Exit code: destroys the setting "sCrimeTypeAttack".
 namespace f3m_00d95100 {
 
 struct Target
@@ -60630,6 +63738,7 @@ void __cdecl FUN_00d95100()
 }
 
 // @f3 0x00d95110
+// Exit code: destroys the setting "sCrimeTypeMurder".
 namespace f3m_00d95110 {
 
 struct Target
@@ -60647,6 +63756,7 @@ void __cdecl FUN_00d95110()
 }
 
 // @f3 0x00d95120
+// Exit code: destroys the setting "sSkillLevelNovice".
 namespace f3m_00d95120 {
 
 struct Target
@@ -60664,6 +63774,7 @@ void __cdecl FUN_00d95120()
 }
 
 // @f3 0x00d95140
+// Exit code: destroys the setting "sSkillLevelJourneyman".
 namespace f3m_00d95140 {
 
 struct Target
@@ -60681,6 +63792,7 @@ void __cdecl FUN_00d95140()
 }
 
 // @f3 0x00d95180
+// Exit code: destroys the setting "iSkillJourneymanMin".
 namespace f3m_00d95180 {
 
 struct Target
@@ -60698,6 +63810,7 @@ void __cdecl FUN_00d95180()
 }
 
 // @f3 0x00d95190
+// Exit code: destroys the setting "iSkillExpertMin".
 namespace f3m_00d95190 {
 
 struct Target
@@ -60732,6 +63845,7 @@ void __cdecl FUN_00d951c0()
 }
 
 // @f3 0x00d90e30
+// Exit code: destroys the setting "sEquipItemOnPlayer".
 namespace Thunk_00d90e30
 {
 struct Owner
@@ -60765,6 +63879,7 @@ void __cdecl FUN_00d951e0()
 }
 
 // @f3 0x00d90f50
+// Exit code: destroys the setting "sBuy".
 namespace Thunk_00d90f50
 {
 struct Owner
@@ -60781,6 +63896,7 @@ void FUN_00d90f50()
 }
 
 // @f3 0x00d97460
+// Exit code: destroys the setting "sYesToAllText".
 namespace f3m_00d97460 {
 
 struct Target
@@ -60798,6 +63914,7 @@ void __cdecl FUN_00d97460()
 }
 
 // @f3 0x00d910b0
+// Exit code: destroys the setting "sComputersWelcome".
 namespace Thunk_00d910b0
 {
 struct Owner
@@ -60831,6 +63948,7 @@ void __cdecl FUN_00d978c0()
 }
 
 // @f3 0x00d91290
+// Exit code: destroys the setting "sHackingLockout4".
 namespace Thunk_00d91290
 {
 struct Owner
@@ -60847,6 +63965,7 @@ void FUN_00d91290()
 }
 
 // @f3 0x00d97f30
+// Exit code: destroys the setting "iExplosionDebug".
 namespace f3m_00d97f30 {
 
 struct Target
@@ -60864,6 +63983,7 @@ void __cdecl FUN_00d97f30()
 }
 
 // @f3 0x00d91f20
+// Exit code: destroys the setting "sHair".
 namespace Thunk_00d91f20
 {
 struct Owner
@@ -60880,6 +64000,7 @@ void FUN_00d91f20()
 }
 
 // @f3 0x00d93780
+// Exit code: destroys the setting "sStatsBody".
 struct Obj00f64cac
 {
     void FUN_00403170();
@@ -60893,6 +64014,7 @@ void FUN_00d93780()
 }
 
 // @f3 0x00d92590
+// Exit code: destroys the setting "sEyebrowsdark".
 namespace Thunk_00d92590
 {
 struct Owner
@@ -60909,6 +64031,7 @@ void FUN_00d92590()
 }
 
 // @f3 0x00d927c0
+// Exit code: destroys the setting "iHairColor04".
 namespace Thunk_00d927c0
 {
 struct Owner
@@ -60925,6 +64048,7 @@ void FUN_00d927c0()
 }
 
 // @f3 0x00d929d0
+// Exit code: destroys the setting "sRSMConfirmRandomize".
 namespace Thunk_00d929d0
 {
 struct Owner
@@ -60941,6 +64065,7 @@ void FUN_00d929d0()
 }
 
 // @f3 0x00d92a20
+// Exit code: destroys the setting "sRSMShapeOption05".
 namespace Thunk_00d92a20
 {
 struct Owner
@@ -60957,6 +64082,7 @@ void FUN_00d92a20()
 }
 
 // @f3 0x00d92b90
+// Exit code: destroys the setting "sRSMShapeOption37".
 namespace Thunk_00d92b90
 {
 struct Owner
@@ -60973,6 +64099,7 @@ void FUN_00d92b90()
 }
 
 // @f3 0x00d92be0
+// Exit code: destroys the setting "sRSMShapeOption42".
 namespace Thunk_00d92be0
 {
 struct Owner
@@ -60989,6 +64116,7 @@ void FUN_00d92be0()
 }
 
 // @f3 0x00d93160
+// Exit code: destroys the setting "sVideoChange".
 namespace Thunk_00d93160
 {
 struct Owner
@@ -61005,6 +64133,7 @@ void FUN_00d93160()
 }
 
 // @f3 0x00d933d0
+// Exit code: destroys the setting "sMainMenu".
 namespace Thunk_00d933d0
 {
 struct Owner
@@ -61021,6 +64150,7 @@ void FUN_00d933d0()
 }
 
 // @f3 0x00d933e0
+// Exit code: destroys the setting "sExitGameAffirm".
 namespace Thunk_00d933e0
 {
 struct Owner
@@ -61037,6 +64167,7 @@ void FUN_00d933e0()
 }
 
 // @f3 0x00d934b0
+// Exit code: destroys the setting "sButton".
 namespace Thunk_00d934b0
 {
 struct Owner
@@ -61053,6 +64184,7 @@ void FUN_00d934b0()
 }
 
 // @f3 0x00d93730
+// Exit code: destroys the setting "sAlignNeutral".
 namespace Thunk_00d93730
 {
 struct Owner
@@ -61069,6 +64201,7 @@ void FUN_00d93730()
 }
 
 // @f3 0x00d93800
+// Exit code: destroys the setting "sSurgery".
 namespace Thunk_00d93800
 {
 struct Owner
@@ -61085,6 +64218,7 @@ void FUN_00d93800()
 }
 
 // @f3 0x00d93f10
+// Exit code: destroys the setting "sPoisonAlreadyPoisonedMessage".
 namespace Thunk_00d93f10
 {
 struct Owner
@@ -61101,6 +64235,7 @@ void FUN_00d93f10()
 }
 
 // @f3 0x00d94010
+// Exit code: destroys the setting "sMagnitudeText".
 namespace Thunk_00d94010
 {
 struct Owner
@@ -61117,6 +64252,7 @@ void FUN_00d94010()
 }
 
 // @f3 0x00d94410
+// Exit code: destroys the setting "sPCControlsTextNone".
 namespace Thunk_00d94410
 {
 struct Owner
@@ -61133,6 +64269,7 @@ void FUN_00d94410()
 }
 
 // @f3 0x00d94bf0
+// Exit code: destroys the setting "fActionPointsCrouch".
 namespace Thunk_00d94bf0
 {
 struct Owner
@@ -61149,6 +64286,7 @@ void FUN_00d94bf0()
 }
 
 // @f3 0x00d94db0
+// Exit code: destroys the setting "iXPLevelKillCreatureAverage".
 namespace Thunk_00d94db0
 {
 struct Owner
@@ -61165,6 +64303,7 @@ void FUN_00d94db0()
 }
 
 // @f3 0x00d94e10
+// Exit code: destroys the setting "iXPLevelKillNPCHard".
 namespace Thunk_00d94e10
 {
 struct Owner
@@ -61197,6 +64336,7 @@ void FUN_00d95740()
 }
 
 // @f3 0x00d97450
+// Exit code: destroys the setting "sNoText".
 namespace Thunk_00d97450
 {
 struct Owner
@@ -61274,6 +64414,7 @@ void FUN_00d82170()
 }
 
 // @f3 0x00d82380
+// Start-up code: builds Havok's type description (hkClass) of hkxMeshUserChannelInfo.
 extern char DAT_00e31b70[];
 extern char DAT_0116cf50[];
 extern char DAT_00e87a08[];
@@ -61301,6 +64442,7 @@ void __cdecl FUN_00d800b0()
 }
 
 // @f3 0x00d824b0
+// Start-up code: builds Havok's type description (hkClass) of hkBaseObject.
 namespace f3m_00d824b0 {
 struct InitObj_0116cb98 {
     void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -61610,6 +64752,7 @@ void __cdecl FUN_00d82090()
 }   // namespace f3m_00d82090
 
 // @f3 0x00d828a0
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterial.
 namespace f3m_00d828a0 {
 namespace f3m_00d828a0 {
 struct EnumInfo;
@@ -61653,6 +64796,7 @@ void FUN_00d82260()
 }
 
 // @f3 0x00d82910
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexBuffer.
 namespace f3m_00d82910 {
 
 struct Registry
@@ -61705,6 +64849,7 @@ void __cdecl FUN_00d80880() {
 }
 
 // @f3 0x00d829a0
+// Start-up code: builds Havok's type description (hkClass) of hkxAttribute.
 namespace f3_00d829a0 {
 struct Obj_0116d0d4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61719,6 +64864,7 @@ void __cdecl FUN_00d829a0() {
 }
 
 // @f3 0x00d82970
+// Start-up code: builds Havok's type description (hkClass) of hkxVertexFormat.
 namespace f3_00d82970 {
 struct Obj_0116d0a4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61732,6 +64878,7 @@ void __cdecl FUN_00d82970() {
 }
 
 // @f3 0x00d82940
+// Start-up code: builds Havok's type description (hkClass) of hkxAttributeGroup.
 namespace f3_00d82940 {
 struct Obj_0116d070 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61745,6 +64892,7 @@ void __cdecl FUN_00d82940() {
 }
 
 // @f3 0x00d828e0
+// Start-up code: builds Havok's type description (hkClass) of hkxIndexBuffer.
 namespace f3_00d828e0 {
 struct Obj_0116d010 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61759,6 +64907,7 @@ void __cdecl FUN_00d828e0() {
 }
 
 // @f3 0x00d82870
+// Start-up code: builds Havok's type description (hkClass) of hkxMaterialTextureStage.
 namespace f3_00d82870 {
 struct Obj_0116cfb0 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61772,6 +64921,7 @@ void __cdecl FUN_00d82870() {
 }
 
 // @f3 0x00d82840
+// Start-up code: builds Havok's type description (hkClass) of hkSweptTransform.
 namespace f3_00d82840 {
 struct Obj_0116cf80 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61785,6 +64935,7 @@ void __cdecl FUN_00d82840() {
 }
 
 // @f3 0x00d82810
+// Start-up code: builds Havok's type description (hkClass) of hkxAttributeHolder.
 namespace f3_00d82810 {
 struct Obj_0116cf50 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61798,6 +64949,7 @@ void __cdecl FUN_00d82810() {
 }
 
 // @f3 0x00d827e0
+// Start-up code: builds Havok's type description (hkClass) of hkxMeshSection.
 namespace f3_00d827e0 {
 struct Obj_0116cf20 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61824,6 +64976,7 @@ void __cdecl FUN_00d827b0() {
 }
 
 // @f3 0x00d82780
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamFrameInfo.
 namespace f3_00d82780 {
 struct Obj_0116cec0 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61838,6 +64991,7 @@ void __cdecl FUN_00d82780() {
 }
 
 // @f3 0x00d82740
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMap.
 namespace f3_00d82740 {
 struct Obj_0116ce90 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61851,6 +65005,7 @@ void __cdecl FUN_00d82740() {
 }
 
 // @f3 0x00d82710
+// Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMapStringMap.
 namespace f3_00d82710 {
 struct Obj_0116ce60 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61864,6 +65019,7 @@ void __cdecl FUN_00d82710() {
 }
 
 // @f3 0x00d826e0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace f3_00d826e0 {
 struct Obj_0116cc88 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61877,6 +65033,7 @@ void __cdecl FUN_00d826e0() {
 }
 
 // @f3 0x00d826b0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace f3_00d826b0 {
 struct Obj_0116cc58 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61890,6 +65047,7 @@ void __cdecl FUN_00d826b0() {
 }
 
 // @f3 0x00d82680
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 namespace f3_00d82680 {
 struct Obj_0116cc28 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61904,6 +65062,7 @@ void __cdecl FUN_00d82680() {
 }
 
 // @f3 0x00d82510
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3_00d82510 {
 struct Obj_0116cbf8 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61917,6 +65076,7 @@ void __cdecl FUN_00d82510() {
 }
 
 // @f3 0x00d824e0
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3_00d824e0 {
 struct Obj_0116cbc8 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61930,6 +65090,7 @@ void __cdecl FUN_00d824e0() {
 }
 
 // @f3 0x00d82470
+// Start-up code: builds Havok's type description (hkClass) of hkMotionState.
 namespace f3_00d82470 {
 struct Obj_0116cb68 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61970,6 +65131,7 @@ void __cdecl FUN_00d82410() {
 }
 
 // @f3 0x00d823e0
+// Start-up code: builds Havok's type description (hkClass) of hkAabb.
 namespace f3_00d823e0 {
 struct Obj_0116cad8 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61983,6 +65145,7 @@ void __cdecl FUN_00d823e0() {
 }
 
 // @f3 0x00d823b0
+// Start-up code: builds Havok's type description (hkClass) of hkxMesh.
 namespace f3_00d823b0 {
 struct Obj_0116caa8 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -61996,6 +65159,7 @@ void __cdecl FUN_00d823b0() {
 }
 
 // @f3 0x00d82350
+// Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
 namespace f3_00d82350 {
 struct Obj_0116ca48 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -62327,6 +65491,7 @@ void __cdecl FUN_00d81d90() {
 }
 
 // @f3 0x00d81cd0
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileSectionHeader.
 namespace f3_00d81cd0 {
 struct Obj_0116c44c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -62340,6 +65505,7 @@ void __cdecl FUN_00d81cd0() {
 }
 
 // @f3 0x00d81ca0
+// Start-up code: builds Havok's type description (hkClass) of hkPackfileHeader.
 namespace f3_00d81ca0 {
 struct Obj_0116c41c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -62353,6 +65519,7 @@ void __cdecl FUN_00d81ca0() {
 }
 
 // @f3 0x00d81c70
+// Start-up code: builds Havok's type description (hkClass) of hkReferencedObject.
 namespace f3_00d81c70 {
 struct Obj_0116c3c0 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -62393,6 +65560,7 @@ void __cdecl FUN_00d81be0() {
 }
 
 // @f3 0x00d81bb0
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnum.
 namespace f3_00d81bb0 {
 struct Obj_0116c31c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -62406,6 +65574,7 @@ void __cdecl FUN_00d81bb0() {
 }
 
 // @f3 0x00d81b80
+// Start-up code: builds Havok's type description (hkClass) of hkClassEnumItem.
 namespace f3_00d81b80 {
 struct Obj_0116c2ec {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -62419,6 +65588,7 @@ void __cdecl FUN_00d81b80() {
 }
 
 // @f3 0x00d81b50
+// Start-up code: builds Havok's type description (hkClass) of hkClassMember.
 namespace f3_00d81b50 {
 struct Obj_0116c2bc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -62433,6 +65603,7 @@ void __cdecl FUN_00d81b50() {
 }
 
 // @f3 0x00d81a20
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3_00d81a20 {
 struct Obj_0116c28c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -62446,6 +65617,7 @@ void __cdecl FUN_00d81a20() {
 }
 
 // @f3 0x00d819f0
+// Start-up code: builds Havok's type description (hkClass) of hkClass.
 namespace f3_00d819f0 {
 struct Obj_0116c25c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -62459,6 +65631,7 @@ void __cdecl FUN_00d819f0() {
 }
 
 // @f3 0x00d81960
+// Start-up code: builds Havok's type description (hkClass) of hkpBoxShape.
 namespace f3_00d81960 {
 struct Obj_0116bf04 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -62960,6 +66133,7 @@ void __cdecl FUN_00d80940() {
 }
 
 // @f3 0x00d808e0
+// Start-up code: builds Havok's type description (hkClass) of hkpStabilizedBoxMotion.
 namespace f3_00d808e0 {
 struct Obj_0116b444 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -63086,6 +66260,7 @@ void __cdecl FUN_00d80470() {
 }
 
 // @f3 0x00d80410
+// Start-up code: builds Havok's type description (hkClass) of hkpMouseSpringAction.
 namespace f3_00d80410 {
 struct Obj_0116b134 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);

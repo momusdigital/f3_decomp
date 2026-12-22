@@ -35,6 +35,7 @@ struct FUN_00cbbfe0_This
 };
 
 // @fnv 0x00cbbfe0
+// Proposed name (inferred, low confidence): LockFreeMapIterator::~LockFreeMapIterator
 void FUN_00cbbfe0_This::FUN_00cbbfe0()
 {
     this->unk00 = reinterpret_cast<int>(&DAT_010c8efc);

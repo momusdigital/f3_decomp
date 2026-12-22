@@ -5,6 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008d2ea0
+// Proposed name (inferred, low confidence): updateFootIkGains
 extern const char str_00e31f50[],str_00e31f48[],str_00e31f34[],str_00e31f18[];
 namespace f3m_008d2ea0 {
 namespace nested_reflected_float_copy {

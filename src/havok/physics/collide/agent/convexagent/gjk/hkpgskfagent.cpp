@@ -66,6 +66,7 @@ struct hkpGskfAgent
 
 // Scans up to count entries at this+0x36 for a matching id and, if found, calls FUN_00dae340 with this+0x30 and the entry index.
 // @fnv 0x00dacb20
+// Proposed name (inferred, medium confidence): hkpGskfAgent::removePoint
 void hkpGskfAgent::FUN_00dacb20(unsigned short id)
 {
     int count = *(unsigned char*)((char*)this + 0x32);

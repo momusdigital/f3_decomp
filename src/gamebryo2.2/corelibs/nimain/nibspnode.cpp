@@ -479,6 +479,7 @@ struct Plane_a9a760
 };
 // Transforms modelNormal and modelConstant into world space using rotation, translation, and scale.
 // @fnv 0x00a9a760
+// Proposed name (inferred, low confidence): NiBSPNode::UpdateWorldPlane
 void Plane_a9a760::FUN_00a9a760()
 {
     Vec_a9a760 normal = rotation * modelNormal;

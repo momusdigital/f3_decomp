@@ -85,6 +85,7 @@ struct FUN_00a96600_data : NiGeometryData_SetConsistency_View
 };
 
 // @fnv 0x00a96600
+// Proposed name (inferred, medium confidence): NiParticlesData::CreateObject
 void* FUN_00a96600()
 {
     FUN_00a96600_data* p = (FUN_00a96600_data*)BSFadeNode::operator new(sizeof(FUN_00a96600_data));

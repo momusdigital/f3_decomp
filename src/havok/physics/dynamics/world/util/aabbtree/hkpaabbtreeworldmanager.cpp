@@ -28,6 +28,8 @@ struct FUN_00d08350 {
 
 // Stores the address of DAT_010ccf8c into m_p and, if arg's low bit is set, deallocates self before returning it.
 // @fnv 0x00d08350
+// Proposed name (inferred, medium confidence): NameFromAddress::ScalarDeletingDestructor
+// Proposed name (inferred, medium confidence): hkProcess::ScalarDeletingDestructor
 void* __thiscall FUN_00d08350::Set(void* arg)
 {
     void* self = this;

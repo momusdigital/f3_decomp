@@ -97,6 +97,7 @@ struct C_00c1b9b0
 };
 // Clears the list at offset 0xC8, calls FUN_00a80580, and if f has bit 0 set, deletes this with size 0x110; returns this.
 // @fnv 0x00c1b9b0
+// Proposed name (inferred, medium confidence): NiParticleSystem::ScalarDeletingDestructor
 void* __thiscall C_00c1b9b0::Destroy(unsigned int auiFlags)
 {
     ((NiTPointerListBase*)((char*)this + 0xC8))->RemoveAll();
@@ -498,6 +499,7 @@ struct Object
 };
 void* __cdecl FUN_00aa13e0(unsigned int);
 // @fnv 0x00c1b7f0
+// Proposed name (inferred, low confidence): NiParticleSystem::CreateObject
 Object* __cdecl FUN_00c1b7f0()
 {
     Object* p = (Object*)FUN_00aa13e0(0x110);
@@ -1761,6 +1763,7 @@ class B1D0Node3D : public B1D0Base
 
 // Compares base data, m_ucType and m_ucMode with pkOther, then checks each bound in m_pkBounds has an equal match in pkOther's bounds.
 // @fnv 0x00c1b1d0
+// Proposed name (inferred, medium confidence): NiParticleSystem::IsEqual
 bool B1D0Node3D::FUN_00c1b1d0(B1D0Node3D* pkOther)
 {
     if (!B1D0Base::IsEqual(pkOther))
@@ -2939,6 +2942,7 @@ struct FUN_00c1b0b0_cls : S_00c1b0b0_Base
 
 // Calls the base routine, then invokes v21 on each linked element with kStream, and returns true if the base routine succeeds.
 // @fnv 0x00c1b0b0
+// Proposed name (inferred, medium confidence): NiParticleSystem::RegisterStreamables
 bool __thiscall FUN_00c1b0b0_cls::FUN_00c1b0b0(S_00c1b0b0_Stream* kStream)
 {
     if (!FUN_00a9b190(kStream))

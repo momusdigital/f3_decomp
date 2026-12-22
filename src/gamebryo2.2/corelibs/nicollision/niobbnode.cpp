@@ -10,6 +10,7 @@ struct NiOBBNode
 };
 
 // @fnv 0x00eb6b70
+// Proposed name (inferred, low confidence): NiOBBNode::HasChildren
 bool NiOBBNode::FUN_00eb6b70()
 {
     return m_0x80 || m_0x84;

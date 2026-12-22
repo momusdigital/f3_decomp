@@ -65,6 +65,7 @@ struct NiShaderFactory
 };
 // Walks the shader factory's library list, summing the material count reported by each library's descriptor, and returns the total.
 // @fnv 0x00a8fc70
+// Proposed name (inferred, medium confidence): NiSingleShaderMaterialLibrary::GetMaterialCount
 unsigned int FUN_00a8fc70()
 {
     RefCountedNamedObject* pkLib;
@@ -157,6 +158,7 @@ struct FUN_00a8fac0_shell : NiSingleShaderMaterialLibrary
     void* FUN_00a8fac0();
 };
 // @fnv 0x00a8fac0
+// Proposed name (inferred, low confidence): NiSingleShaderMaterialLibrary::GetFirstMaterialName
 void* FUN_00a8fac0_shell::FUN_00a8fac0()
 {
     NiShaderFactory* pkFactory = NiShaderFactory::GetInstance();
@@ -241,6 +243,7 @@ struct FUN_00a8fb50_cls
 };
 
 // @fnv 0x00a8fb50
+// Proposed name (inferred, low confidence): NiSingleShaderMaterialLibrary::GetNextMaterialName
 void* FUN_00a8fb50_cls::FUN_00a8fb50()
 {
     NiShaderFactory* factory = reinterpret_cast<NiShaderFactory*>(FUN_00a9fff0());

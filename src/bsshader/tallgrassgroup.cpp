@@ -25,6 +25,7 @@ struct FUN_00bd8a70_cls
 
 // Clears the two buffers sized by m_10, sets each entry's float at offset 8 to -10.0, subtracts m_12 from DAT_011f9ef8, zeroes m_12, then calls UpdateBounds.
 // @fnv 0x00bd8a70
+// Proposed name (inferred, low confidence): TallGrassGroup::ClearInstances
 void FUN_00bd8a70_cls::FUN_00bd8a70()
 {
     fnv_zlib_memset(m_18, 0, (unsigned int)m_10 * 4);

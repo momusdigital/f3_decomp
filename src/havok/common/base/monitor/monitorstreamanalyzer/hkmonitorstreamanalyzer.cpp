@@ -1180,6 +1180,7 @@ extern volatile int g_e0c1c0_stride;
 extern unsigned int* volatile g_e0c1c0_out;
 
 // @fnv 0x00e0c1c0
+// Proposed name (inferred, low confidence): drawDigit
 static void FUN_00e0c1c0(unsigned int aiIndex, int stride, unsigned int* out)
 {
     unsigned int* entry = (unsigned int*)((unsigned int* volatile*)DAT_011bdea0)[aiIndex];

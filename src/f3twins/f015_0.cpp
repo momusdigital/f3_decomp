@@ -114,12 +114,14 @@ struct C_0056a320 { void FUN_0056a320(); };
 void C_0056a320::FUN_0056a320() { *(void**)this = (void*)&DAT_00de70e8; }
 
 struct C_0056b330 { void FUN_0056b330(); };
+// Proposed name (inferred, low confidence): hkBaseObject::~hkBaseObject
 void C_0056b330::FUN_0056b330() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00570c20 { void FUN_00570c20(); };
 void C_00570c20::FUN_00570c20() { *(void**)this = (void*)&DAT_00de744c; }
 
 struct C_00570db0 { void FUN_00570db0(); };
+// Proposed name (inferred, low confidence): BSListBase::~BSListBase
 void C_00570db0::FUN_00570db0() { *(void**)this = (void*)&DAT_00de7458; }
 
 struct C_00589a10 { void FUN_00589a10(); };
@@ -132,6 +134,7 @@ struct C_005a9d40 { void FUN_005a9d40(); };
 void C_005a9d40::FUN_005a9d40() { *(void**)this = (void*)&DAT_00dfe930; }
 
 struct C_005af640 { void FUN_005af640(); };
+// Proposed name (inferred, low confidence): BSListBase::~BSListBase
 void C_005af640::FUN_005af640() { *(void**)this = (void*)&DAT_00dff7a0; }
 
 struct C_005e2f80 { void FUN_005e2f80(); };
@@ -144,15 +147,18 @@ struct C_005f1130 { void FUN_005f1130(); };
 void C_005f1130::FUN_005f1130() { *(void**)this = (void*)&DAT_00dc4dc0; }
 
 struct C_00606e70 { void FUN_00606e70(); };
+// Proposed name (inferred, low confidence): BSTFreeList::~BSTFreeList
 void C_00606e70::FUN_00606e70() { *(void**)this = (void*)&DAT_00e0276c; }
 
 struct C_00606e80 { void FUN_00606e80(); };
 void C_00606e80::FUN_00606e80() { *(void**)this = (void*)&DAT_00e027a4; }
 
 struct C_00607650 { void FUN_00607650(); };
+// Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
 void C_00607650::FUN_00607650() { *(void**)this = (void*)&DAT_00e02774; }
 
 struct C_00607830 { void FUN_00607830(); };
+// Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
 void C_00607830::FUN_00607830() { *(void**)this = (void*)&DAT_00e0278c; }
 
 struct C_00679680 { void FUN_00679680(); };
@@ -169,12 +175,15 @@ struct C_006f0180 { void FUN_006f0180(); };
 void C_006f0180::FUN_006f0180() { *(void**)this = (void*)&DAT_00e12534; }
 
 struct C_00724ff0 { void FUN_00724ff0(); };
+// Proposed name (inferred, low confidence): BSTFreeList::~BSTFreeList
 void C_00724ff0::FUN_00724ff0() { *(void**)this = (void*)&DAT_00e1389c; }
 
 struct C_00725c20 { void FUN_00725c20(); };
+// Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
 void C_00725c20::FUN_00725c20() { *(void**)this = (void*)&DAT_00e13884; }
 
 struct C_0073a4c0 { void FUN_0073a4c0(); };
+// Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
 void C_0073a4c0::FUN_0073a4c0() { *(void**)this = (void*)&DAT_00e150f0; }
 
 struct C_00748e20 { void FUN_00748e20(); };
@@ -266,6 +275,7 @@ struct C_00a28300 { void FUN_00a28300(); };
 void C_00a28300::FUN_00a28300() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00a86200 { void FUN_00a86200(); };
+// Proposed name (inferred, low confidence): hkpMoppDefaultAssembler::~hkpMoppDefaultAssembler
 void C_00a86200::FUN_00a86200() { *(void**)this = (void*)&DAT_00dcc494; }
 
 struct C_00a89190 { void FUN_00a89190(); };

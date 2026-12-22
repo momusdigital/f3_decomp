@@ -417,6 +417,7 @@ struct Self
 };
 // Stores the result of p->s45() into the first slot, and for k in 0x284..0x287 also stores a texture from DAT_011f91e0[3] into the second slot, then calls s66().
 // @fnv 0x00bac950
+// Proposed name (inferred, low confidence): TallGrassShader::SetupTextureStages
 int Self::FUN_00bac950(Arg* arg)
 {
     unsigned int k = DAT_011f91e4;

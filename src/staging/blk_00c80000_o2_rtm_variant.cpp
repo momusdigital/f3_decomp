@@ -9092,6 +9092,7 @@ struct Wrapper482 : WrapperInterface482
 };
 
 // @f3 0x008fe7a0
+// Proposed name (inferred, medium confidence): bhkRigidBody::CopyCinfo
 struct W482View
 {
     void FUN_00c24b70();

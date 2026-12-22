@@ -526,6 +526,7 @@ struct FUN_00e81d70_t
 };
 
 // @fnv 0x00e81d70
+// Proposed name (inferred, medium confidence): NiD3DShaderConstantMap::AddEntry
 unsigned int FUN_00e81d70_t::FUN_00e81d70(const char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
                                           unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                           const char* pszVariableName, unsigned int uiConstantDataSize,
@@ -632,6 +633,7 @@ struct EntryLayout
 
 // Allocates and fills an entry, copies or references constant data, then passes it to a virtual call and conditionally another.
 // @fnv 0x00e81f10
+// Proposed name (inferred, low confidence): NiD3DShaderConstantMap::AddPredefinedEntry
 unsigned int FUN_00e81f10_shell::FUN_00e81f10(char* pszKey, unsigned int uiExtra, unsigned int uiShaderRegister,
                                               char* pszVariableName, unsigned int uiConstantDataSize,
                                               unsigned int uiDataStride, void* pvDataSource, bool bCopyData)
@@ -786,6 +788,7 @@ static __forceinline void AssignFixedStr(char*& dst, const char* s)
 
 // Creates and populates an entry, optionally sets its buffer, then passes it to ReadEntryData.
 // @fnv 0x00e82090
+// Proposed name (inferred, low confidence): NiD3DShaderConstantMap::AddAttributeEntry
 unsigned int FUN_00e82090_shell::FUN_00e82090(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
                                               unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                               char* pszVariableName, unsigned int uiConstantDataSize,
@@ -923,6 +926,7 @@ struct ScmMapS
 
 // Creates a ScmEntryS from the given key, flags, register and data, reads its entry data, and on success acquires a global constant entry.
 // @fnv 0x00e821e0
+// Proposed name (inferred, medium confidence): NiD3DShaderConstantMap::AddGlobalEntry
 unsigned int FUN_00e821e0_shell::FUN_00e821e0(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
                                               unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                               char* pszVariableName, unsigned int uiConstantDataSize,
@@ -958,6 +962,7 @@ struct FUN_00e823d0_shell : public NiD3DShaderConstantMap
 
 // Creates a ScmEntryS from the given parameters, passes it to ReadEntryData, and returns the resulting error code.
 // @fnv 0x00e823d0
+// Proposed name (inferred, low confidence): NiD3DShaderConstantMap::AddOperatorEntry
 unsigned int FUN_00e823d0_shell::FUN_00e823d0(char* pszControlPoint, unsigned int uiFlags, unsigned int uiExtra,
                                               unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                               char* pszVariableName)
@@ -1500,6 +1505,7 @@ struct ShaderConstantMap_83650
 
 // Creates a shader constant entry, copies data if requested, passes it to vfn_80, and returns the error code.
 // @fnv 0x00e83650
+// Proposed name (inferred, low confidence): NiD3DShaderConstantMap::AddConstantEntry
 unsigned int ShaderConstantMap_83650::FUN_00e83650(const char* shader, unsigned int flags, unsigned int parameter,
                                                    unsigned int additionalValue, unsigned int registerType,
                                                    const char* property, unsigned int elementSize, int elementType,
@@ -2037,6 +2043,7 @@ extern float DAT_0126f7e0[12];
 
 // For supported uiType values, copies or passes pkEntry->data to SetConstant, returning 0x50 if that call fails.
 // @fnv 0x00e84d00
+// Proposed name (inferred, low confidence): NiD3DShaderConstantMap::SetGlobalConstant
 unsigned int __stdcall FUN_00e84d00(FUN_00e84b60_prog* pkProgram, NiShaderConstantMapEntry* pkEntry,
                                     unsigned int uiPass)
 {

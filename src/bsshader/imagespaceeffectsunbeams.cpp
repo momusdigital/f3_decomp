@@ -326,6 +326,7 @@ struct FUN_00c04b90_class
 
 // Sets shader constants from the camera matrix and render target width, then returns true.
 // @fnv 0x00c04b90
+// Proposed name (inferred, low confidence): UpdateCameraShaderConstants
 bool FUN_00c04b90_class::UpdateCameraConstants(void* apUnused)
 {
     float fVar1 = 0.0f;

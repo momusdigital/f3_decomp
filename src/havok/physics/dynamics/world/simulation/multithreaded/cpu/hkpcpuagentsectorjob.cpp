@@ -24,6 +24,7 @@ struct FUN_00d93340_StandIn : FUN_00d93330 {
 };
 
 // @fnv 0x00d93340
+// Proposed name (inferred, low confidence): hkpDeferredConstraintOwner::removeConstraintFromCriticalLockedIsland
 void __thiscall FUN_00d93340_StandIn::FUN_00d93340(int a)
 {
     m_constraintAddRemoveCounter = m_constraintAddRemoveCounter - 1;

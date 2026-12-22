@@ -368,6 +368,7 @@ struct FUN_00c06f30_class
 
 // Assigns p to m_sp48, releasing the previous reference and incrementing the new one's ref count when it differs.
 // @fnv 0x00c06f30
+// Proposed name (inferred, medium confidence): NiD3DPass::SetVertexShaderConstantMap
 void __thiscall FUN_00c06f30_class::FUN_00c06f30(RefObject* apRefObject)
 {
     if (m_sp48 != apRefObject)
@@ -1053,6 +1054,7 @@ struct FUN_00c1a680_class
     void __thiscall FUN_00c1a680();
 };
 // @fnv 0x00c1a680
+// Proposed name (inferred, low confidence): UpdateWorldBound
 void __thiscall FUN_00c1a680_class::FUN_00c1a680()
 {
     ((NiBound*)(*(void**)((char*)this + 0x20)))
@@ -4107,6 +4109,7 @@ struct BeamShader
 };
 
 // @fnv 0x00c11790
+// Proposed name (inferred, low confidence): BeamShader::SetupShaderPass
 void BeamShader::ApplyShaderPass()
 {
     BeamPassPtr spRenderPass;
@@ -4152,6 +4155,7 @@ struct RefHandle
 };
 extern RefHandle DAT_011fda48[208];
 // @fnv 0x00c163a0
+// Proposed name (inferred, low confidence): GetVertexShaderByIndex
 RefObject* __cdecl FUN_00c163a0(unsigned int index)
 {
     return index <= 207 ? DAT_011fda48[index] : static_cast<const RefHandle&>(RefHandle());
@@ -5849,6 +5853,7 @@ struct FUN_00c05730_class
 };
 
 // @fnv 0x00c05730
+// Proposed name (inferred, low confidence): SetColorShaderConstant
 bool FUN_00c05730_class::SetColor(int)
 {
     m_pHolder->m_pParam->SetShaderConstantVector4(0, m_fRed, m_fGreen, m_fBlue, 1.0f);
@@ -10770,6 +10775,7 @@ struct Shader
 };
 // Selects a DAT_01200xxx value and a Shader field by pass index, calls binding.FUN_00a5f860 on that field, and returns the DAT value.
 // @fnv 0x00c0abd0
+// Proposed name (inferred, medium confidence): Lighting30Shader::GetRenderPass
 void* Shader::FUN_00c0abd0(unsigned int pass)
 {
     void* result = 0;

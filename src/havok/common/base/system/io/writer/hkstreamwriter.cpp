@@ -17,6 +17,7 @@ void __stdcall hkStreamReader_seekTellSupported(unsigned char* flag)
 }
 
 // @fnv 0x00cb15e0
+// Proposed name (inferred, low confidence): hkStreamWriter::tell
 int __cdecl FUN_00cb15e0()
 {
     return -1;

@@ -405,6 +405,7 @@ bool S_00a50610_Obj::FUN_00a50610(unsigned short flag)
 extern "C++" unsigned char __stdcall LoadNiBSplineInterpolator(int value);
 
 // @fnv 0x00a50b10
+// Proposed name (inferred, medium confidence): NiBackToFrontAccumulator::IsEqual
 unsigned char __stdcall FUN_00a50b10(int value)
 {
     return LoadNiBSplineInterpolator(value) != 0;

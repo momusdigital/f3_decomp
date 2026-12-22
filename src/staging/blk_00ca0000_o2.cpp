@@ -141,6 +141,7 @@ struct NiTMapBase
 };
 
 // @fnv 0x00cbc720
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void NiTMapBase::FUN_00cbc720()
 {
     m_data = (int)&DAT_010c91a8;
@@ -576,6 +577,7 @@ float __cdecl FUN_00ca98e0()
 
 extern int DAT_0102e388;
 // @fnv 0x00ca9900
+// Proposed name (inferred, low confidence): LockFreeMapIterator::~LockFreeMapIterator
 void __fastcall FUN_00ca9900(int* p)
 {
     *p = (int)&DAT_0102e388;
@@ -680,6 +682,7 @@ struct bhkConstraint : public S_00cb79d0_Base
 
 // Allocates and constructs a new bhkConstraint object, returning the pointer.
 // @fnv 0x00caa1c0
+// Proposed name (inferred, low confidence): bhkLimitedHingeConstraint::CreateObject
 bhkConstraint* __cdecl FUN_00caa1c0()
 {
     return new bhkConstraint();
@@ -1032,6 +1035,7 @@ void* FUN_00cb9cc0_class::ReallocateArray(void* pBuffer, unsigned int count)
 
 // Sets each of the n ints pointed to by p to 0, skipping null p and advancing the pointer.
 // @fnv 0x00cb9d50
+// Proposed name (inferred, low confidence): BSSimpleArray::ConstructItems
 void __stdcall FUN_00cb9d50(int* paiValues, unsigned int n)
 {
     while (n > 0)
@@ -1953,6 +1957,7 @@ struct FUN_00ca4780_cls
 };
 
 // @fnv 0x00ca4780
+// Proposed name (inferred, low confidence): hkNiTriStripsShape::getCollisionFilterInfo
 void* FUN_00ca4780_cls::FUN_00ca4780(unsigned int a1)
 {
     FUN_00ca4780_tableEntry* pSearchEntries = m_pTable;
@@ -3308,6 +3313,7 @@ class FUN_00ca68d0_cls
 };
 
 // @fnv 0x00ca68d0
+// Proposed name (inferred, low confidence): bhkNiTriStripsShape::GetMaterialType
 unsigned int FUN_00ca68d0_cls::GetFieldValue(unsigned int auiIndex)
 {
     if (auiIndex == 0xffffffff)
@@ -3411,6 +3417,7 @@ struct S_00ca6920_Cls
 };
 
 // @fnv 0x00ca6920
+// Proposed name (inferred, low confidence): bhkNiTriStripsShape::HasMaterialFlag
 unsigned char S_00ca6920_Cls::GetFlag(unsigned id, unsigned mask)
 {
     if (id == 0xffffffff)
@@ -4881,6 +4888,7 @@ class FUN_00caa140_cls : public PolyBase
 };
 
 // @fnv 0x00caa140
+// Proposed name (inferred, medium confidence): bhkMalleableConstraint::~bhkMalleableConstraint
 FUN_00caa140_cls::~FUN_00caa140_cls()
 {
     FUN_00c876a0();
@@ -5780,6 +5788,7 @@ class GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610 g_0126864c;
 
 // @fnv 0x00cb9b50
+// Returns the NiRTTI object of bhkWorldM.
 GlobalObjectO2_00a7b610* __cdecl FUN_00cb9b50()
 {
     return &g_0126864c;
@@ -6307,6 +6316,7 @@ class FUN_00cba110 : public CBaseOwner
 };
 
 // @fnv 0x00cba110
+// Proposed name (inferred, low confidence): bhkRagdollTemplateData::bhkRagdollTemplateData
 FUN_00cba110::FUN_00cba110() : m_08(DAT_0109b220)
 {
     void* p = m_08.p;
@@ -6323,6 +6333,7 @@ FUN_00cba110::FUN_00cba110() : m_08(DAT_0109b220)
 extern int DAT_01268400;
 
 // @fnv 0x00cba1c0
+// Returns the NiRTTI object of bhkPackedNiTriStripsShape.
 void* __cdecl FUN_00cba1c0()
 {
     return &DAT_01268400;
@@ -9854,6 +9865,7 @@ FUN_00cb83f0::~FUN_00cb83f0()
 struct CpuOpaque;
 extern CpuOpaque DAT_012683ec;
 // @fnv 0x00cb8460
+// Returns the NiRTTI object of bhkBlendCollisionObjectAddRotation.
 CpuOpaque* __cdecl FUN_00cb8460()
 {
     return &DAT_012683ec;
@@ -10856,6 +10868,7 @@ struct S00cb84f0_Obj : FUN_00c87c30
 
 // Allocates a new S00cb84f0_Obj instance and returns its pointer, or null if allocation fails.
 // @fnv 0x00cb84f0
+// Proposed name (inferred, low confidence): bhkOrientHingedBodyAction::CreateObject
 void* __cdecl FUN_00cb84f0()
 {
     S00cb84f0_Obj* p = new S00cb84f0_Obj;
@@ -10877,6 +10890,7 @@ struct FUN_00cb9260_Class
 };
 // Calls FUN_00a6d290, then if flags bit 0 is set and this is non-null passes the block before this to FUN_00aa4060; returns this.
 // @fnv 0x00cb9260
+// Proposed name (inferred, medium confidence): bhkAvoidBox::ScalarDeletingDestructor
 int __thiscall FUN_00cb9260_Class::FUN_00cb9260(unsigned char flags)
 {
     unsigned char* object = reinterpret_cast<unsigned char*>(this);
@@ -10924,6 +10938,7 @@ struct FUN_00cbadb0_Obj
 };
 // Destructor that releases the m_items array via ReleaseItems and releaseItem, then nulls m_items and the two counters.
 // @fnv 0x00cbadb0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 FUN_00cbadb0_Obj::~FUN_00cbadb0_Obj()
 {
     if (m_items)
@@ -11062,6 +11077,7 @@ struct FUN_00cbaf20_class
 
 // Allocates a FUN_00cbaf20_class instance and assigns it the fixed string stored at DAT_011f49e0.
 // @fnv 0x00cbb0c0
+// Proposed name (inferred, low confidence): bhkRagdollTemplate::CreateObject
 FUN_00cbaf20_class* CreateNamedObject()
 {
     FUN_00cbaf20_class* obj = new FUN_00cbaf20_class();
@@ -11862,6 +11878,7 @@ class FUN_00cba1d0 : public CbaBase
 
 // Deletes each CbaItem* in m_kUnsortedGeometryList and then releases the array's storage via RemoveAll.
 // @fnv 0x00cba1d0
+// Proposed name (inferred, medium confidence): bhkRagdollTemplateData::~bhkRagdollTemplateData
 FUN_00cba1d0::~FUN_00cba1d0()
 {
     for (unsigned int i = 0; i < m_kUnsortedGeometryList.GetSize(); i++)
@@ -12189,6 +12206,7 @@ struct OwnerGuard_cls
 
 // Sets a guard on this (sets the vtable pointer, calls FUN_00cd2de0 on exit), calls FUN_00c876a0, and decrements g_fnvDecompCounter.
 // @fnv 0x00ca6590
+// Proposed name (inferred, medium confidence): bhkNiTriStripsShape::~bhkNiTriStripsShape
 void ScopeHost_cls::FUN_00ca6590()
 {
     OwnerGuard_cls guard(this);
@@ -13601,6 +13619,7 @@ struct CA3F10Data
 
 // Reads triangle, vertex, and normal data from a CA3F10Stream, handling format version differences for triangle and vertex reading.
 // @fnv 0x00ca3f10
+// Proposed name (inferred, medium confidence): hkPackedNiTriStripsData::LoadBinary
 void CA3F10Data::FUN_00ca3f10(CA3F10Stream* pkStream)
 {
     CA3F10LoadBinary(*pkStream->m_pUnderlyingStream, m_uiTriangles);

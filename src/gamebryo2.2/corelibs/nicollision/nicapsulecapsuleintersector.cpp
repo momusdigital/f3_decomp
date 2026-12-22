@@ -68,6 +68,7 @@ struct S_00eaee50
 };
 
 // @fnv 0x00eaee50
+// Proposed name (inferred, low confidence): NiCapsuleCapsuleIntersector::Evaluate
 float S_00eaee50::FUN_00eaee50(const S_00eaee50_Point3& kOffsetA, const S_00eaee50_Point3& kOffsetB, float fTime)
 {
     S_00eaee50_Line kA = m_pkShapeA->m_kLine;
@@ -163,6 +164,7 @@ struct S_00eaef80
 };
 
 // @fnv 0x00eaef80
+// Proposed name (inferred, medium confidence): NiCapsuleCapsuleIntersector::ComputeContactInformation
 void S_00eaef80::UpdatePoints(const S_00eaee50_Point3& kOffsetA, const S_00eaee50_Point3& kOffsetB)
 {
     NiPoint3 kPointA;

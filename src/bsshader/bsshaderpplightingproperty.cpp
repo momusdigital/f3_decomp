@@ -127,6 +127,7 @@ struct Container_00b67200
 
 // Assigns pObject into the smart-pointer array slot at [index1][index2], updating the reference count via SmartPtr assignment.
 // @fnv 0x00b67200
+// Proposed name (inferred, low confidence): BSShaderPPLightingProperty::SetTexture
 void __fastcall SetArrayElement(Container_00b67200* this_ptr, int unused_edx, unsigned int index1, unsigned int index2,
                                 RefObject_00b67200* pObject)
 {
@@ -134,6 +135,7 @@ void __fastcall SetArrayElement(Container_00b67200* this_ptr, int unused_edx, un
 }
 
 // @fnv 0x00b67280
+// Proposed name (inferred, low confidence): BSShaderPPLightingProperty::GetDiffuseTexture
 int __fastcall FUN_00b67280(char* self, int)
 {
     return **reinterpret_cast<int**>(self + 0xac);
@@ -179,6 +181,7 @@ extern int(__stdcall* DAT_00fdf1c4)(int*);
 extern void(__stdcall* DAT_00fdf1c0)(int*);
 
 // @fnv 0x00b672e0
+// Proposed name (inferred, low confidence): BSShaderPPLightingProperty::SetNormalMap
 void __fastcall ReplaceArrayElement(void* pThis, int, int index, void* value)
 {
     void** arr = *(void***)((char*)pThis + 0xb0);

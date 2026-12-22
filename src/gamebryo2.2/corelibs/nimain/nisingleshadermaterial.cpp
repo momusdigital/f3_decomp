@@ -61,6 +61,7 @@ struct FUN_00aa0770_shell : NiSingleShaderMaterial
 
 // Returns true if pkShader is non-null and its filename string equals the string stored at this+0x0C; otherwise false.
 // @fnv 0x00aa0770
+// Proposed name (inferred, medium confidence): NiSingleShaderMaterial::IsShaderCurrent
 bool __thiscall FUN_00aa0770_shell::MatchesShaderFilename(NiShader* pkShader, const NiGeometry* pkGeometry,
                                                           const NiSkinInstance* pkSkinInstance,
                                                           const NiPropertyState* pkPropertyState,
@@ -230,6 +231,7 @@ struct S_00aa07a0_Class
 };
 // Returns unk10 if its FUN_00cc0760 matches key (or key is -1 and mgr->v24 accepts it), otherwise asks mgr->v08 for an object and returns it if v48 or v4c holds.
 // @fnv 0x00aa07a0
+// Proposed name (inferred, medium confidence): NiSingleShaderMaterial::GetCurrentShader
 S_00aa07a0_Obj* S_00aa07a0_Class::FUN_00aa07a0(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int key)
 {
     S_00aa07a0_Mgr* pManager = FUN_00a9fff0();
@@ -279,6 +281,7 @@ struct FUN_00aa0870_cls
 
 // Releases the shader reference and string buffer, runs base cleanup, and optionally frees the 0x18-byte object.
 // @fnv 0x00aa0870
+// Proposed name (inferred, medium confidence): NiSingleShaderMaterial::ScalarDeletingDestructor
 FUN_00aa0870_cls* FUN_00aa0870_cls::Destroy(unsigned char acFlags)
 {
     long(__stdcall * pfnRelease)(long volatile*) = InterlockedDecrement;

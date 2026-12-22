@@ -122,6 +122,7 @@ f3m_00ba1140::Vec3 f3m_00ba1140::Vec3::FUN_00ba1140(const Matrix& t) const
 }   // namespace f3m_00ba1140
 
 // @f3 0x00ba8140
+// Proposed name (inferred, medium confidence): std::vector<CSpeedTreeRT*>::push_back
 #include <vector>
 namespace f3m_00ba8140 {
 
@@ -323,6 +324,7 @@ void Vec::FUN_00bb9dd0(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00bb9dd0
 
 // @f3 0x00bb8f50
+// Proposed name (inferred, medium confidence): std::_Uninit_move
 #include <vector>
 #include <string>
 #include <memory>
@@ -353,6 +355,7 @@ Elem* __cdecl FUN_00bb8f50(Elem* _First, Elem* _Last, Elem* _Dest, std::allocato
 }   // namespace f3m_00bb8f50
 
 // @f3 0x00bb5880
+// Proposed name (inferred, medium confidence): std::vector::vector
 #include <vector>
 #include <stdexcept>
 namespace f3m_00bb5880 {

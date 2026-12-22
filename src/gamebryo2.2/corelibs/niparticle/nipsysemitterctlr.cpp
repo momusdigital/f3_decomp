@@ -688,6 +688,7 @@ struct S_00a56be0
 };
 
 // @fnv 0x00a56be0
+// Proposed name (inferred, low confidence): NiGeomMorpherUpdateTask::NiGeomMorpherUpdateTask
 S_00a56be0* S_00a56be0::Initialize()
 {
     this->FUN_00a5d3a0();

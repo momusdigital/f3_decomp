@@ -91,6 +91,7 @@ void FUN_0089ec10(void*, int);
 extern char DAT_00e251f4;
 
 struct C_0085c000 { void* FUN_0085c000(unsigned char); };
+// Proposed name (inferred, medium confidence): NiScreenGeometry::ScalarDeletingDestructor
 void* C_0085c000::FUN_0085c000(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e251f4;

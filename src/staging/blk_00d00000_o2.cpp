@@ -198,6 +198,7 @@ void FUN_00d1f150(D1F150Object* pkObject)
 
 extern int DAT_012688c8;
 // @fnv 0x00d1f160
+// Proposed name (inferred, low confidence): getVtablehkpStorageSampledHeightFieldShape
 int* __cdecl FUN_00d1f160()
 {
     return &DAT_012688c8;
@@ -209,6 +210,7 @@ struct FUN_00d1f1c0_target
 };
 
 // @fnv 0x00d1f1c0
+// Only jumps to 0x009e45a0.
 void __cdecl FUN_00d1f1c0(FUN_00d1f1c0_target* pTarget)
 {
     pTarget->Run();
@@ -364,6 +366,7 @@ struct FnvCpu_FUN_00d081d0_CpuObject
     char* FUN_00d081d0();
 };
 // @fnv 0x00d081d0
+// Proposed name (inferred, low confidence): hkpConvexVerticesShape::getPlaneEquations
 char* FnvCpu_FUN_00d081d0_CpuObject::FUN_00d081d0()
 {
     return reinterpret_cast<char*>(this) + 80;
@@ -604,6 +607,7 @@ union __declspec(intrin_type) __declspec(align(16)) __m128
 extern "C" __m128 _mm_sub_ps(__m128 a, __m128 b);
 
 // @fnv 0x00d043e0
+// Proposed name (inferred, low confidence): hkpFakeRigidBodyDeactivator::getRigidBodyDeactivatorType
 int FUN_00d043e0()
 {
     return 1;

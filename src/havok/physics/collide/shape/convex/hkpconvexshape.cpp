@@ -103,6 +103,7 @@ struct S00c9e1f0_Obj
 
 // Returns the radius (m_10) plus the projection of the supporting vertex in the direction onto that direction.
 // @f3 0x00916f60
+// Proposed name (inferred, medium confidence): hkpConvexShape::getMaximumProjection
 float S00c9e1f0_Obj::GetDotProductOffset(int arg)
 {
     __declspec(align(16)) float v[4];

@@ -49,6 +49,7 @@ D_007e96f0::~D_007e96f0() { FUN_007e94e0(this); }
 
 struct B_00952000 { void* pad; virtual ~B_00952000(); };
 struct D_00952000 : B_00952000 { virtual ~D_00952000(); };
+// Proposed name (inferred, medium confidence): bhkConvexSweepShape::~bhkConvexSweepShape
 D_00952000::~D_00952000() { FUN_008f7ef0(this); }
 
 struct B_00bdc4b0 { void* pad; virtual ~B_00bdc4b0(); };
@@ -70,6 +71,7 @@ void __fastcall FUN_0094f0b0(void*);
 void __fastcall FUN_00a9f270(void*);
 
 struct C_00949260 { void* FUN_00949260(unsigned char f); };
+// Proposed name (inferred, medium confidence): bhkRagdollLimitsConstraint::ScalarDeletingDestructor
 void* C_00949260::FUN_00949260(unsigned char f)
 {
     FUN_009491e0(this);
@@ -96,6 +98,7 @@ void* C_0094b7e0::FUN_0094b7e0(unsigned char f)
 }
 
 struct C_0094b8a0 { void* FUN_0094b8a0(unsigned char f); };
+// Proposed name (inferred, medium confidence): bhkFixedConstraint::ScalarDeletingDestructor
 void* C_0094b8a0::FUN_0094b8a0(unsigned char f)
 {
     FUN_0094b760(this);
@@ -104,6 +107,7 @@ void* C_0094b8a0::FUN_0094b8a0(unsigned char f)
 }
 
 struct C_0094be70 { void* FUN_0094be70(unsigned char f); };
+// Proposed name (inferred, medium confidence): bhkHingeLimitsConstraint::ScalarDeletingDestructor
 void* C_0094be70::FUN_0094be70(unsigned char f)
 {
     FUN_0094bdf0(this);
@@ -121,6 +125,7 @@ void* C_0094c610::FUN_0094c610(unsigned char f)
 }
 
 struct C_0094c650 { void* FUN_0094c650(unsigned char f); };
+// Proposed name (inferred, medium confidence): bhkBallSocketConstraintChain::ScalarDeletingDestructor
 void* C_0094c650::FUN_0094c650(unsigned char f)
 {
     FUN_0094c590(this);
@@ -129,6 +134,7 @@ void* C_0094c650::FUN_0094c650(unsigned char f)
 }
 
 struct C_0094f6b0 { void* FUN_0094f6b0(unsigned char f); };
+// Proposed name (inferred, medium confidence): bhkExtendedMeshShapeData::ScalarDeletingDestructor
 void* C_0094f6b0::FUN_0094f6b0(unsigned char f)
 {
     FUN_0094f0b0(this);
@@ -185,6 +191,7 @@ C_00ba3f80::C_00ba3f80(void* a) : B_00ba3f80(a) {}
 
 struct B_00bbda00 { B_00bbda00(void*); virtual void w(); };
 struct C_00bbda00 : B_00bbda00 { C_00bbda00(void*); virtual void v(); };
+// Proposed name (inferred, medium confidence): failure::failure
 C_00bbda00::C_00bbda00(void* a) : B_00bbda00(a) {}
 
 struct B_00bc2e00 { B_00bc2e00(void*); virtual void w(); };
@@ -210,6 +217,7 @@ extern void* DAT_0116c490;
 void __fastcall FUN_00b11470(void*);
 extern void* DAT_0116ef9c;
 
+// Only jumps to 0x00429db0.
 void FUN_00429ea0()
 {
     FUN_00429db0(DAT_0106ca70);
@@ -432,6 +440,7 @@ D_005ae1d0::~D_005ae1d0() { FUN_005ae160(); }
 
 struct B_00640b20 { ~B_00640b20(); };
 struct D_00640b20 : B_00640b20 { ~D_00640b20(); void FUN_00640ac0(); };
+// Proposed name (inferred, medium confidence): HackingMenu::WordList::~WordList
 D_00640b20::~D_00640b20() { FUN_00640ac0(); }
 
 struct B_006c6e80 { ~B_006c6e80(); };

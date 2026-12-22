@@ -474,6 +474,7 @@ struct FUN_00c61f60_class
 };
 
 // @fnv 0x00c2f4f0
+// Only jumps to 0x0089feb0.
 unsigned char __thiscall FUN_00c61f60_class::FUN_00c2f4f0(int param)
 {
     return FUN_00c28b60(param);

@@ -673,6 +673,7 @@ struct FUN_00bc6fa0_shell
 
 // Copies count 16-byte entries from the object at a1+0xb8 into DAT_01202048 and stores count at this+0x170+0x20.
 // @fnv 0x00bc6fa0
+// Proposed name (inferred, medium confidence): BSShaderNoLighting::UpdateSubTextureOffsets
 void __thiscall FUN_00bc6fa0_shell::CopyEntriesToGlobalBuffer(int apSource, int aiUnused)
 {
     int pContainer = *(int*)(apSource + 0xb8);

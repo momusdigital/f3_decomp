@@ -47,6 +47,7 @@ struct FUN_00d04370_cls
 };
 
 // @fnv 0x00d04370
+// Proposed name (inferred, low confidence): CAMEvent::~CAMEvent
 void FUN_00d04370_cls::FUN_00d04370()
 {
     CloseHandle(m_hHandle);

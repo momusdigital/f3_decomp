@@ -179,6 +179,7 @@ void FUN_00981430_Dst::FUN_00981430(const FUN_00981430_Src* src, const FUN_00981
 }
 
 // @f3 0x00989ec0
+// Proposed name (inferred, low confidence): RemoveReferenceAt
 class FUN_00c903b0_class {
 public:
     void ReleaseReference();
@@ -674,6 +675,7 @@ Obj* Obj::FUN_0099ea40()
 }   // namespace f3m_0099ea40
 
 // @f3 0x00991b60
+// Proposed name (inferred, low confidence): hkp3AxisSweep::hkpBpAxis::removeBatch
 extern unsigned short* DAT_01060de4[];
 namespace f3m_00991b60 {
 struct Entry991b60 { unsigned char type; unsigned char unk01; unsigned short index; };
@@ -3557,6 +3559,7 @@ void O_98b600::FUN_0098b600() { if (v == -0x2f) { v = -15; w4 = 0; } }
 }   // namespace f3m_0098b600
 
 // @f3 0x0098b6f0
+// Proposed name (inferred, low confidence): hkMultiThreadCheck::markForWrite
 namespace n98b6f0 {
 struct Lock {
     int cs[6];
@@ -4597,6 +4600,7 @@ void* Make99ef50() { return new FUN_0099ef50; }
 }   // namespace f3m_0099ef50
 
 // @f3 0x0098b740
+// Proposed name (inferred, low confidence): hkMultiThreadCheck::isMarkedForWrite
 namespace f3m_0098b740 {
 namespace n98b740 {
 struct Lock {
@@ -4647,6 +4651,7 @@ hkpPhysicsSystem::hkpPhysicsSystem() throw() { name=0;userData=0;active=true; }
 }   // namespace f3m_0098a090
 
 // @f3 0x00984160
+// Proposed name (inferred, medium confidence): hkpNullCollisionFilter::~hkpNullCollisionFilter
 namespace f3m_00984160 {
 namespace null_collision_filter_dtor {
 struct hkBaseObject { virtual ~hkBaseObject() throw(); };
@@ -4795,6 +4800,7 @@ void Owner9855::hkpContinuousSimulation_calcContentStatistics(Tracker9855* t,int
 }   // namespace f3m_0098c550
 
 // @f3 0x00981a30
+// Proposed name (inferred, low confidence): hkpMultiThreadedSimulation::stepProcessMt
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d300[],DAT_00e32798[];
 namespace f3m_00981a30 {
@@ -5390,6 +5396,7 @@ unsigned short Owner::FUN_00986ce0(){if(!valid)return (unsigned short)-1;Storage
 }   // namespace f3m_00986ce0
 
 // @f3 0x0098b630
+// Proposed name (inferred, low confidence): hkMultiThreadCheck::markForRead
 namespace f3m_0098b630 {
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
@@ -6194,6 +6201,7 @@ void Obj::FUN_0099eed0()
 }   // namespace f3m_0099eed0
 
 // @f3 0x0098c2b0
+// Proposed name (inferred, low confidence): hkLs_updateVelocityAccumulators
 namespace f3m_0098c2b0 {
 struct ItemC2b0
 {
@@ -6276,6 +6284,7 @@ void FUN_0098c2b0(CtxC2b0* ctx, ArrC2b0* arr)
 }   // namespace f3m_0098c2b0
 
 // @f3 0x00990de0
+// Proposed name (inferred, low confidence): hkp3AxisSweep::getExtents
 namespace f3m_00990de0 {
 struct FUN_00990de0_Obj {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
@@ -6678,6 +6687,7 @@ FUN_0099d2a0::FUN_0099d2a0(const Position& position, const Rotation& rotation)
 }
 
 // @f3 0x0099fc60
+// Proposed name (inferred, low confidence): hkpTriangleShape::getCollisionSpheres
 namespace f3m_0099fc60 {
 namespace f3m_0099fc60 {
 
@@ -7468,6 +7478,7 @@ void __cdecl sortPairList(Array* array)
 }   // namespace f3m_00981db0
 
 // @f3 0x0099d650
+// Proposed name (inferred, medium confidence): hkpSphereMotion::getInertiaInvWorld
 namespace f3m_0099d650 {
 struct V4d650 { float x, y, z, w; };
 struct M34d650 { V4d650 r0; V4d650 r1; V4d650 r2; };
@@ -7603,6 +7614,7 @@ void caller_of_FUN_009897a0() { hkpPhantom_removeNullOverlapListeners(g_list_989
 }   // namespace f3m_009897a0
 
 // @f3 0x0099e370
+// Proposed name (inferred, medium confidence): hkpCharacterMotion::getInertiaInvLocal
 namespace f3m_0099e370 {
 struct __declspec(align(16)) VXe370
 {
@@ -7644,6 +7656,7 @@ void Ce370::FUN_0099e370(MXe370& out)
 }   // namespace f3m_0099e370
 
 // @f3 0x0099e1b0
+// Proposed name (inferred, medium confidence): hkpCharacterMotion::getInertiaLocal
 namespace f3m_0099e1b0 {
 struct __declspec(align(16)) VXe1b0
 {
@@ -7939,6 +7952,7 @@ void Group98a::hkpSimulationIsland_calcContentStatistics(Writer98a* writer)
 }   // namespace f3m_0098aef0
 
 // @f3 0x0099d3c0
+// Proposed name (inferred, medium confidence): hkpKeyframedRigidMotion::getInertiaInvLocal
 namespace f3m_0099d3c0 {
 struct M99d3c0 { float m[12]; };
 void __stdcall FUN_0099d3c0(M99d3c0* p)
@@ -8167,6 +8181,7 @@ FUN_009824b0::~FUN_009824b0() throw()
 }
 
 // @f3 0x0098a280
+// Proposed name (inferred, low confidence): hkpPhysicsSystem::copy
 extern unsigned long DAT_010f3170;
 namespace f3m_0098a280 {
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long);
@@ -8494,6 +8509,7 @@ void Shape::FUN_0099f850(const Transform* transform,float tolerance,Bounds* out)
 }   // namespace f3m_0099f850
 
 // @f3 0x00984aa0
+// Proposed name (inferred, medium confidence): hkThread::startThread
 namespace f3m_00984aa0 {
 typedef unsigned long (__stdcall *ThreadEntry984)(void*);
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void*,unsigned long,ThreadEntry984,void*,unsigned long,unsigned long*);
@@ -9653,6 +9669,7 @@ void Cdb60::hkpBoxMotion_getInertiaInvWorld(Mdb60& out){ Sdb60 v; v(0)=m_c0;v(1)
 }   // namespace f3m_0099db60
 
 // @f3 0x00991450
+// Proposed name (inferred, medium confidence): hkp3AxisSweep::updateAabb
 namespace f3m_00991450 {
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -10734,6 +10751,7 @@ void n_009874f0::Mgr::FUN_009874f0(const hkpCollidable& a, const hkpCollidable& 
 }   // namespace f3m_009874f0
 
 // @f3 0x009817a0
+// Proposed name (inferred, low confidence): hkpMultiThreadedSimulation::processNextJob
 namespace f3m_009817a0 {
 // FUN_009817a0 - job dispatch loop (twin: FNV DispatchNodeByKind 0x00d01e50)
 extern unsigned int DAT_010f3170;
@@ -11392,6 +11410,7 @@ void hkp3AxisSweep::FUN_00997830(const hkArray<hkpBroadPhaseHandle*>& removeObje
 }   // namespace f3m_00997830
 
 // @f3 0x0099f710
+// Proposed name (inferred, low confidence): CalculateTriangleNormal
 #include <math.h>
 namespace f3m_0099f710 {
 
@@ -12878,6 +12897,7 @@ void hkpContinuousSimulation::FUN_0098fce0(hkpWorld* world, hkpToiEvent* pair, f
 } // namespace N98fce0
 
 // @f3 0x00990930
+// Proposed name (inferred, low confidence): hkp3AxisSweep::set32BitOffsetAndScale
 namespace f3m_00990930 {
 struct __declspec(align(16)) V0930
 {
@@ -13086,6 +13106,7 @@ Obj* __cdecl hkAgentNnMachine_CreateAgent(Track* track,Body* first,Body* second,
 }
 
 // @f3 0x0099d340
+// Proposed name (inferred, medium confidence): hkpKeyframedRigidMotion::getInertiaLocal
 namespace f3m_0099d340 {
 namespace c_0099d340 {
 struct __declspec(align(16)) Vec4 {
@@ -13106,6 +13127,7 @@ void __stdcall FUN_0099d340(Matrix3* m)
 }   // namespace f3m_0099d340
 
 // @f3 0x0099d380
+// Proposed name (inferred, medium confidence): hkpKeyframedRigidMotion::getInertiaWorld
 namespace f3m_0099d380 {
 namespace c_0099d380 {
 struct __declspec(align(16)) Vec4 {
@@ -13126,6 +13148,7 @@ void __stdcall FUN_0099d380(Matrix3* m)
 }   // namespace f3m_0099d380
 
 // @f3 0x0099d400
+// Proposed name (inferred, medium confidence): hkpKeyframedRigidMotion::getInertiaInvWorld
 namespace f3m_0099d400 {
 namespace c_0099d400 {
 struct __declspec(align(16)) Vec4 {
@@ -13341,6 +13364,7 @@ void Owner::FUN_0099dd80(float scale,Vec* in) { Vec out; out.x=in->x*scale; out.
 }   // namespace f3m_0099dd80
 
 // @f3 0x0099e210
+// Proposed name (inferred, medium confidence): hkpCharacterMotion::getInertiaWorld
 namespace f3m_0099e210 {
 namespace c_0099e210 {
 struct __declspec(align(16)) Vec4 {
@@ -13368,6 +13392,7 @@ void Motion::FUN_0099e210(Matrix3* out)
 }   // namespace f3m_0099e210
 
 // @f3 0x0099e3c0
+// Proposed name (inferred, medium confidence): hkpCharacterMotion::getInertiaInvWorld
 namespace f3m_0099e3c0 {
 namespace c_0099e3c0 {
 struct __declspec(align(16)) Vec4 {
@@ -14167,6 +14192,7 @@ hkp3AxisSweep* hkp3AxisSweep::FUN_009984f0(unsigned int flags)
 }   // namespace f3m_009984f0
 
 // @f3 0x00983040
+// Proposed name (inferred, low confidence): hkReferencedObject::addReference
 namespace f3m_00983040 {
 namespace f3m_00983040 {
 namespace n983040 {

@@ -3414,16 +3414,19 @@ bool __cdecl FUN_005238c0(unsigned int a1, unsigned int a2, unsigned int a3,
 }   // namespace f3m_005238c0
 
 // @f3 0x005224d0
+// Proposed name (inferred, low confidence): Script::DumpMenuPackingInfoFunction
 namespace f3m_005224d0 {
 void __cdecl FUN_00619ed0();bool __cdecl FUN_005224d0(){FUN_00619ed0();return true;}
 }   // namespace f3m_005224d0
 
 // @f3 0x0052e4e0
+// Proposed name (inferred, low confidence): Script::ClearScreenBloodFunction
 namespace f3m_0052e4e0 {
 void __cdecl FUN_00491eb0();bool __cdecl FUN_0052e4e0(){FUN_00491eb0();return true;}
 }   // namespace f3m_0052e4e0
 
 // @f3 0x0052e620
+// Proposed name (inferred, low confidence): Script::CloseAllMenusFunction
 namespace f3m_0052e620 {
 void __cdecl FUN_006194f0();bool __cdecl FUN_0052e620(){FUN_006194f0();return true;}
 }   // namespace f3m_0052e620
@@ -6965,6 +6968,7 @@ bool FUN_005250a0(int a,int b,int c,int d,int e,int f,int g,int h){Target5250* t
 }   // namespace f3m_005250a0
 
 // @f3 0x0053a140
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern void* DAT_00dd900c[];
 namespace f3m_0053a140 {
 extern void (__stdcall* DAT_00dd9014)(void*);
@@ -11858,6 +11862,7 @@ bool FUN_0052b360(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, TES
 }   // namespace f3m_0052b360
 
 // @f3 0x0053a110
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 class Tile {public:struct Value;};
 template<>class BSSimpleArray<Tile::Value*,8>;typedef BSSimpleArray<Tile::Value*,8> Array53a1;
 extern void(__thiscall*DAT_00dd9000)(Array53a1*,void*);
@@ -44724,6 +44729,7 @@ bool __cdecl Script_GetActorValueInfoFunction(const ScriptParameter* paramInfo, 
 }   // namespace f3m_00521820
 
 // @f3 0x00530b30
+// Proposed name (inferred, low confidence): bhkPickData::GetHitPosition
 extern double dbl_00db88e8;
 namespace f3m_00530b30 {
 // 0x00530b30 -- lerp two vec3 members by this->t and scale the result by a

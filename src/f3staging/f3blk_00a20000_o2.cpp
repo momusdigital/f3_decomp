@@ -186,6 +186,7 @@ void __cdecl hkCpuSplitSimulationIslandJob(Env20* env, Target20* target, Arg20* 
 }   // namespace f3m_00a23370
 
 // @f3 0x00a2a180
+// Proposed name (inferred, low confidence): hkSerializeMultiMap::allocateNode
 namespace f3m_00a2a180 {
 struct S_00dbe710_Element
 {
@@ -1221,6 +1222,7 @@ void __cdecl hkCpuSolveConstraintBatchJob(hkpSimulationIslandA235* island, hkpSi
 }   // namespace f3m_00a235a0
 
 // @f3 0x00a21500
+// Proposed name (inferred, low confidence): hkJobQueue::setQueueCapacity
 namespace f3m_00a21500 {
 struct FUN_00a21500_Sub {
     int unk00;
@@ -1306,6 +1308,7 @@ void FUN_00a21500_cls::FUN_00a21500(void* p)
 }   // namespace f3m_00a21500
 
 // @f3 0x00a2ec10
+// Proposed name (inferred, low confidence): CalcPointPlaneDistance
 namespace f3m_00a2ec10 {
 // 0x00a2ec10, 98 bytes, byte-exact under /MT /O2 /GS /EHsc /Gy (NOT under the
 // pack's listed /MT /Od /Oy- /GS /EHsc /Gy).
@@ -1354,6 +1357,7 @@ void probe_caller_00a2ec10(void)
 }   // namespace f3m_00a2ec10
 
 // @f3 0x00a30190
+// Proposed name (inferred, low confidence): hkpGsk::processEdgeVertex
 #include <math.h>
 namespace f3m_00a30190 {
 
@@ -1491,6 +1495,7 @@ void caller_00a30190()
 }   // namespace f3m_00a30190
 
 // @f3 0x00a2f720
+// Proposed name (inferred, low confidence): hkpGsk::processEdgeEdge
 extern "C" double __cdecl sqrt(double);
 
 static __forceinline float mathSqrt(float r)
@@ -1834,6 +1839,7 @@ int Simplex::FUN_00a2ee70(const hkVector4* point, hkVector4* vertices, int orien
 }   // namespace f3m_00a2ee70
 
 // @f3 0x00a297f0
+// Proposed name (inferred, low confidence): cloneClassMembers
 extern unsigned long DAT_010f3170;
 namespace f3m_00a297f0 {
 
@@ -2066,6 +2072,7 @@ void caller_of_FUN_00a25680()
 }   // namespace f3m_00a25680
 
 // @f3 0x00a36870
+// Proposed name (inferred, low confidence): hkGskManifold_convertPointPoint
 namespace f3m_00a36870 {
 namespace f3m_00a36870 {
 struct __declspec(align(16)) Vec4 {
@@ -2398,6 +2405,7 @@ Data* LockedData::FUN_00a214a0(Context*)
 }   // namespace f3m_00a214a0
 
 // @f3 0x00a29c30
+// Proposed name (inferred, low confidence): destroyClonedClass
 extern unsigned long DAT_010f3170;
 namespace f3m_00a29c30 {
 namespace f3m_00a29c30 {
@@ -2469,6 +2477,7 @@ void A2936Owner::FUN_00a29360(int value)
 }   // namespace f3m_00a29360
 
 // @f3 0x00a213f0
+// Proposed name (inferred, medium confidence): hkJobQueue::unlockQueue
 namespace f3m_00a213f0 {
 namespace f3m_00a213f0 {
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
@@ -2506,6 +2515,7 @@ void A348Obj::hkpGskBaseAgent_invalidateTim(int)
 }
 
 // @f3 0x00a22250
+// Proposed name (inferred, low confidence): hkJobQueue::finishJobAndGetNextJob
 namespace f3m_00a22250 {
 namespace f3m_00a22250 {
 struct A2225Obj {
@@ -2690,6 +2700,7 @@ A25e5Obj* FUN_00a25e50()
 }   // namespace f3m_00a25e50
 
 // @f3 0x00a21410
+// Proposed name (inferred, low confidence): hkJobQueue::releaseWaitingThreads
 namespace f3m_00a21410 {
 namespace f3m_00a21410 {
 void FUN_009b4a80(void* sem, int count);
@@ -2717,6 +2728,7 @@ void A2141Obj::FUN_00a21410(A2141State* s)
 }   // namespace f3m_00a21410
 
 // @f3 0x00a295f0
+// Proposed name (inferred, low confidence): cloneClassDefaults
 extern unsigned long DAT_010f3170;
 namespace f3m_00a295f0 {
 namespace f3m_00a295f0 {
@@ -2854,6 +2866,7 @@ FUN_00a25e90_obj* FUN_00a25e90_obj::FUN_00a25e90(unsigned int flags) {
 }
 
 // @f3 0x00a29d30
+// Proposed name (inferred, low confidence): hkSerializeMultiMap::hkSerializeMultiMap
 namespace f3m_00a29d30 {
 struct Sub29d30 {
     int unk00;
@@ -3019,6 +3032,7 @@ void FUN_00a30be0_Obj::hkpGsk_convertFeatureToClosestDistance(int* param_1, floa
 }   // namespace f3m_00a30be0
 
 // @f3 0x00a29380
+// Proposed name (inferred, low confidence): hkBindingClassNameRegistry::registerNamePairs
 namespace f3m_00a29380 {
 
 namespace f3m_00a29380 {
@@ -3069,6 +3083,7 @@ namespace f3m_00a29380 {
 }   // namespace f3m_00a29380
 
 // @f3 0x00a28480
+// Proposed name (inferred, medium confidence): hkString::strChr
 namespace f3m_00a28480 {
 static char* FUN_00a28480(char* p, int c)
 {
@@ -3192,6 +3207,7 @@ FUN_00a28830::~FUN_00a28830()
 }   // namespace f3m_00a28830
 
 // @f3 0x00a22420
+// Proposed name (inferred, low confidence): hkJobQueue::DynamicData::ScalarDeletingDestructor
 extern unsigned long DAT_010f3170;
 namespace f3m_00a22420 {
 namespace f3m_00a22420 {
@@ -3433,6 +3449,7 @@ int f3m_00a28390_Obj::hkpDefaultToiResourceMgr_beginToiAndSetupResources(int val
 }
 
 // @f3 0x00a221b0
+// Proposed name (inferred, medium confidence): hkJobQueue::~hkJobQueue
 namespace f3m_00a221b0 {
 extern unsigned long DAT_010f3170;
 struct FreeElem { FreeElem* m_pNext; };
@@ -3614,6 +3631,7 @@ FUN_00a29fb0::FUN_00a29fb0(const f3m_00a29fb0::Pair* pairs, int value)
 }   // namespace f3m_00a29fb0
 
 // @f3 0x00a29500
+// Proposed name (inferred, low confidence): cloneClassEnums
 extern unsigned long DAT_010f3170;
 namespace f3m_00a29500 {
 namespace f3m_00a29500 {
@@ -3928,6 +3946,7 @@ void caller_of_FUN_00a22dc0()
 }
 
 // @f3 0x00a21550
+// Proposed name (inferred, medium confidence): hkJobQueue::hkJobQueue
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinCount(void*, unsigned long);
 namespace na21550 {
@@ -4418,6 +4437,7 @@ void* __cdecl hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(Owner* owner,Output
 }   // namespace f3m_00a22ec0
 
 // @f3 0x00a293d0
+// Proposed name (inferred, low confidence): hkBindingClassNameRegistry::mergeNameMap
 namespace f3m_00a293d0 {
 struct FUN_00a293d0_Arg {
     int Probe();
@@ -4510,6 +4530,7 @@ void f3m_00a29760_Table::FUN_00a29760(int value, int* slot)
 }   // namespace f3m_00a29760
 
 // @f3 0x00a29670
+// Proposed name (inferred, low confidence): freeClassEnums
 namespace f3m_00a29670 {
 struct f3m_00a29670_ThreadMemory {
     void FUN_008f6f90(void* p);
@@ -4624,6 +4645,7 @@ FUN_00a25600::FUN_00a25600(f3m_00a25600::Source* source, int b, int c)
 }   // namespace f3m_00a25600
 
 // @f3 0x00a2a090
+// Proposed name (inferred, medium confidence): hkBindingClassNameRegistry::getClassByName
 namespace f3m_00a2a090 {
 namespace work_a2a090 {
 struct Tag { char value; Tag() throw() : value(0) {} };
@@ -5721,6 +5743,7 @@ void clm_f39c9da5b9f74e4f8b95_call() {
 }   // namespace f3m_00a3bb90
 
 // @f3 0x00a27c00
+// Proposed name (inferred, low confidence): ComputeSchemaRowViolations
 extern const unsigned char DAT_01065c10[];
 namespace f3m_00a27c00 {
 
@@ -5975,6 +5998,7 @@ void caller_of_FUN_00a3ba50()
 }   // namespace f3m_00a3ba50
 
 // @f3 0x00a21710
+// Proposed name (inferred, low confidence): hkJobQueue::addJobBatch
 namespace f3m_00a21710 {
 // 0x00a21710 -- D057A0 node-queue filler.
 // Copies every node of a list into one of a node owner's D057A0Queues,
@@ -8549,6 +8573,7 @@ int hkGskManifoldCallerStandIn(const hkpGskManifoldWork& w, const hkpGskManifold
 }   // namespace f3m_00a36bd0
 
 // @f3 0x00a36310
+// Proposed name (inferred, low confidence): hkGskManifold_convertEdgeEdge
 namespace f3m_00a36310 {
 struct __declspec(align(16)) hkQuadReal
 {

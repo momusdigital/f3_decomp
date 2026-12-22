@@ -36,6 +36,7 @@ struct D2B3D0Owner
 };
 
 // @fnv 0x00d2b3d0
+// Compiler-made: moves this by +8 and jumps to BSSimpleArray<PathingLocation,1024>::~BSSimpleArray<PathingLocation,1024> (0x005d0d90).
 void D2B3D0Owner::FUN_00d2b3d0()
 {
     m_map.clear();

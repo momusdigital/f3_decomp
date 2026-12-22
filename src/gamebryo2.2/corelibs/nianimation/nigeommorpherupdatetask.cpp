@@ -251,6 +251,7 @@ struct FUN_00a56d40_cls
 };
 
 // @fnv 0x00a56d40
+// Proposed name (inferred, medium confidence): NiGeomMorpherUpdateTask::ScalarDeletingDestructor
 FUN_00a56d40_cls* FUN_00a56d40_cls::Destroy(unsigned char acFlags)
 {
     if (acFlags & 2)

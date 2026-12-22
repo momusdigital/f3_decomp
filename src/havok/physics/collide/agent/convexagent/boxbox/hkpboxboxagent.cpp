@@ -18,6 +18,7 @@ struct FUN_00d408e0_1
 
 // Fills the struct with four function pointers and clears two byte flags.
 // @fnv 0x00d408e0
+// Proposed name (inferred, low confidence): hkpBoxBoxAgent::initAgentFunc
 void __cdecl FUN_00d408e0(FUN_00d408e0_1* a)
 {
     a->p1 = (void*)&hkpBoxBoxAgent_createBoxBoxAgent;

@@ -357,6 +357,7 @@ void __cdecl FUN_00519040(void* item){if(item){EnterCriticalSection(&DAT_01071c0
 }   // namespace f3m_00519040
 
 // @f3 0x00518e30
+// Proposed name (inferred, low confidence): SCRIPT_REFERENCED_OBJECT::SCRIPT_REFERENCED_OBJECT
 namespace f3m_00518e30 {
 class BStr {
 public:

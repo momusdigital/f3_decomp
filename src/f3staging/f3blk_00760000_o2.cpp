@@ -3141,6 +3141,7 @@ void __stdcall PlayerCharacter_CheckForClosesConversation(ActorX* a, ActorX* b, 
 }
 
 // @f3 0x0076c6e0
+// Proposed name (inferred, low confidence): PlayerCharacter::ModActorValueModifier
 namespace f3m_0076c6e0 {
 namespace f3_0076c6e0 {
 class Actor;
@@ -6442,6 +6443,7 @@ FUN_007637f0::~FUN_007637f0()
 }   // namespace f3m_007637f0
 
 // @f3 0x0076ced0
+// Proposed name (inferred, low confidence): PlayerCharacter::CanModActorValue
 namespace f3m_0076ced0 {
 struct Sub76ced0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual bool v4(); };
 struct Obj76ced0 {
@@ -38074,6 +38076,7 @@ void Target::FUN_0077fdb0(Node* items)
 }
 
 // @f3 0x0076dcb0
+// Proposed name (inferred, low confidence): PlayerCharacter::SetMoveMode
 namespace f3m_0076dcb0 {
 // stand-ins for FUN_0076dcb0 (0x0076dcb0)
 struct SubMgr_76dcb0 { void FUN_007e8d90(int mask, bool on); };
@@ -41824,6 +41827,7 @@ float QObj::MobileObject_GetActualHeading()
 }   // namespace f3m_00767dd0
 
 // @f3 0x0076b630
+// Proposed name (inferred, low confidence): NonLinearInterpolator::AdvanceTime
 namespace f3m_0076b630 {
 namespace Countdown2057 {
 struct State {
@@ -44802,6 +44806,7 @@ void List_adc0::FUN_0076adc0(Item_adc0* item)
 }   // namespace f3m_0076adc0
 
 // @f3 0x0076be20
+// Proposed name (inferred, low confidence): PlayerCharacter::SaveLastKnownGoodPosition
 namespace f3m_0076be20 {
 struct Point76be20 { float x; float y; float z; };
 struct Ptr_004d3780 { Ptr_004d3780* FUN_004d3780(); };
@@ -64275,6 +64280,7 @@ void PChar::FUN_0076e350(int index, int value, AvActor* actor)
 }   // namespace f3m_0076e350
 
 // @f3 0x0076e570
+// Proposed name (inferred, medium confidence): PlayerCharacter::PermanentModActorValue
 extern AvInfo* DAT_01073eb8[73];
 namespace f3m_0076e570 {
 namespace f3m_0076e570 {
@@ -107006,6 +107012,7 @@ Obj* Obj::FUN_0077a770(unsigned flags) {
 }
 
 // @f3 0x0077a790
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e17f64;
 namespace f3m_0077a790 {
 namespace f3m_0077a790 {

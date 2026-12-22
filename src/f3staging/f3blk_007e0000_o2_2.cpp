@@ -491,6 +491,7 @@ void Cls_007f1040::FUN_007f1040()
 }   // namespace f3m_007f1040
 
 // @f3 0x007f9990
+// Proposed name (inferred, low confidence): RoundUpToPowerOfTwo
 namespace f3m_007f9990 {
 namespace f3m_007f9990 {
 static unsigned int FUN_007f9990(unsigned int value)

@@ -470,6 +470,7 @@ class FUN_00a93040_cls
 };
 // Returns true when FUN_00a68d80 succeeds, the unk_0c4 subobjects match, the unk_0e8 and unk_13c subobjects differ, and m_128 through m_138 are equal.
 // @fnv 0x00a93040
+// Proposed name (inferred, medium confidence): NiTextureEffect::IsEqual
 bool FUN_00a93040_cls::FUN_00a93040(FUN_00a93040_cls* other)
 {
     if (FUN_00a68d80(other) != 0 && reinterpret_cast<SubCmpA*>(&other->unk_0c4)->Equal(&unk_0c4) != 0 &&

@@ -43,6 +43,7 @@ public:
 // @fnv 0x00d3e2b0
 inline void FUN_00d3e2b0_cls::v0(int aiValue) { aiValue; }
 
+// Proposed name (inferred, medium confidence): hkpSphereCapsuleAgent::cleanup
 void FUN_00d3e2b0_cls::FUN_00d3e2b0(int a1)
 {
     if (m_w0c != 0xffff) {

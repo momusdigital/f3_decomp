@@ -97,6 +97,7 @@ extern char DAT_00eaa858;
 extern char DAT_00eaa878;
 
 struct C_00402400 { void* vt; int f4; void* f8; void FUN_00402400(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00402400::FUN_00402400()
 {
     vt = &DAT_00db395c;
@@ -105,6 +106,7 @@ void C_00402400::FUN_00402400()
 }
 
 struct C_004478e0 { void* vt; int f4; void* f8; void FUN_004478e0(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_004478e0::FUN_004478e0()
 {
     vt = &DAT_00dbab5c;
@@ -113,6 +115,7 @@ void C_004478e0::FUN_004478e0()
 }
 
 struct C_0044bb00 { void* vt; int f4; void* f8; void FUN_0044bb00(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0044bb00::FUN_0044bb00()
 {
     vt = &DAT_00dbb458;
@@ -121,6 +124,7 @@ void C_0044bb00::FUN_0044bb00()
 }
 
 struct C_00455870 { void* vt; int f4; void* f8; void FUN_00455870(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00455870::FUN_00455870()
 {
     vt = &DAT_00dbd110;
@@ -129,6 +133,7 @@ void C_00455870::FUN_00455870()
 }
 
 struct C_00455890 { void* vt; int f4; void* f8; void FUN_00455890(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00455890::FUN_00455890()
 {
     vt = &DAT_00dbd130;
@@ -137,6 +142,7 @@ void C_00455890::FUN_00455890()
 }
 
 struct C_0046e990 { void* vt; int f4; void* f8; void FUN_0046e990(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0046e990::FUN_0046e990()
 {
     vt = &DAT_00dbf220;
@@ -145,6 +151,7 @@ void C_0046e990::FUN_0046e990()
 }
 
 struct C_0046ea20 { void* vt; int f4; void* f8; void FUN_0046ea20(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0046ea20::FUN_0046ea20()
 {
     vt = &DAT_00dbf240;
@@ -153,6 +160,7 @@ void C_0046ea20::FUN_0046ea20()
 }
 
 struct C_0046eaf0 { void* vt; int f4; void* f8; void FUN_0046eaf0(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0046eaf0::FUN_0046eaf0()
 {
     vt = &DAT_00dbf260;
@@ -161,6 +169,7 @@ void C_0046eaf0::FUN_0046eaf0()
 }
 
 struct C_0046eb80 { void* vt; int f4; void* f8; void FUN_0046eb80(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0046eb80::FUN_0046eb80()
 {
     vt = &DAT_00dbf280;
@@ -169,6 +178,7 @@ void C_0046eb80::FUN_0046eb80()
 }
 
 struct C_0046ec10 { void* vt; int f4; void* f8; void FUN_0046ec10(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0046ec10::FUN_0046ec10()
 {
     vt = &DAT_00dbf2a0;
@@ -177,6 +187,7 @@ void C_0046ec10::FUN_0046ec10()
 }
 
 struct C_0046eca0 { void* vt; int f4; void* f8; void FUN_0046eca0(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0046eca0::FUN_0046eca0()
 {
     vt = &DAT_00dbf2c0;
@@ -185,6 +196,7 @@ void C_0046eca0::FUN_0046eca0()
 }
 
 struct C_00470e50 { void* vt; int f4; void* f8; void FUN_00470e50(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00470e50::FUN_00470e50()
 {
     vt = &DAT_00dbfc48;
@@ -193,6 +205,7 @@ void C_00470e50::FUN_00470e50()
 }
 
 struct C_00470e70 { void* vt; int f4; void* f8; void FUN_00470e70(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00470e70::FUN_00470e70()
 {
     vt = &DAT_00dbfc68;
@@ -201,6 +214,7 @@ void C_00470e70::FUN_00470e70()
 }
 
 struct C_00479a70 { void* vt; int f4; void* f8; void FUN_00479a70(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00479a70::FUN_00479a70()
 {
     vt = &DAT_00dc0a68;
@@ -209,6 +223,7 @@ void C_00479a70::FUN_00479a70()
 }
 
 struct C_0047fc60 { void* vt; int f4; void* f8; void FUN_0047fc60(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0047fc60::FUN_0047fc60()
 {
     vt = &DAT_00dc0bac;
@@ -217,6 +232,7 @@ void C_0047fc60::FUN_0047fc60()
 }
 
 struct C_0048ccd0 { void* vt; int f4; void* f8; void FUN_0048ccd0(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0048ccd0::FUN_0048ccd0()
 {
     vt = &DAT_00dc0fd4;
@@ -225,6 +241,7 @@ void C_0048ccd0::FUN_0048ccd0()
 }
 
 struct C_00494d30 { void* vt; int f4; void* f8; void FUN_00494d30(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00494d30::FUN_00494d30()
 {
     vt = &DAT_00dc2d1c;
@@ -233,6 +250,7 @@ void C_00494d30::FUN_00494d30()
 }
 
 struct C_00494dc0 { void* vt; int f4; void* f8; void FUN_00494dc0(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00494dc0::FUN_00494dc0()
 {
     vt = &DAT_00dc2d3c;
@@ -241,6 +259,7 @@ void C_00494dc0::FUN_00494dc0()
 }
 
 struct C_00494e50 { void* vt; int f4; void* f8; void FUN_00494e50(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00494e50::FUN_00494e50()
 {
     vt = &DAT_00dc2d5c;
@@ -249,6 +268,7 @@ void C_00494e50::FUN_00494e50()
 }
 
 struct C_004b8460 { void* vt; int f4; void* f8; void FUN_004b8460(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_004b8460::FUN_004b8460()
 {
     vt = &DAT_00dca14c;
@@ -257,6 +277,7 @@ void C_004b8460::FUN_004b8460()
 }
 
 struct C_004cde70 { void* vt; int f4; void* f8; void FUN_004cde70(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_004cde70::FUN_004cde70()
 {
     vt = &DAT_00dcc4cc;
@@ -265,6 +286,7 @@ void C_004cde70::FUN_004cde70()
 }
 
 struct C_004d8be0 { void* vt; int f4; void* f8; void FUN_004d8be0(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_004d8be0::FUN_004d8be0()
 {
     vt = &DAT_00dcd1a4;
@@ -273,6 +295,7 @@ void C_004d8be0::FUN_004d8be0()
 }
 
 struct C_004d8c70 { void* vt; int f4; void* f8; void FUN_004d8c70(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_004d8c70::FUN_004d8c70()
 {
     vt = &DAT_00dcd1c4;
@@ -281,6 +304,7 @@ void C_004d8c70::FUN_004d8c70()
 }
 
 struct C_004d8d20 { void* vt; int f4; void* f8; void FUN_004d8d20(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_004d8d20::FUN_004d8d20()
 {
     vt = &DAT_00dcd1e4;
@@ -289,6 +313,7 @@ void C_004d8d20::FUN_004d8d20()
 }
 
 struct C_004d8db0 { void* vt; int f4; void* f8; void FUN_004d8db0(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_004d8db0::FUN_004d8db0()
 {
     vt = &DAT_00dcd204;
@@ -297,6 +322,7 @@ void C_004d8db0::FUN_004d8db0()
 }
 
 struct C_004d8e40 { void* vt; int f4; void* f8; void FUN_004d8e40(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_004d8e40::FUN_004d8e40()
 {
     vt = &DAT_00dcd224;
@@ -325,6 +351,7 @@ void C_00502bd0::FUN_00502bd0()
 }
 
 struct C_00502c60 { void* vt; int f4; void* f8; void FUN_00502c60(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00502c60::FUN_00502c60()
 {
     vt = &DAT_00dcfca8;
@@ -333,6 +360,7 @@ void C_00502c60::FUN_00502c60()
 }
 
 struct C_00553e80 { void* vt; int f4; void* f8; void FUN_00553e80(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00553e80::FUN_00553e80()
 {
     vt = &DAT_00de4780;
@@ -350,6 +378,7 @@ void C_00567b00::FUN_00567b00()
 }
 
 struct C_00572c80 { void* vt; int f4; void* f8; void FUN_00572c80(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_00572c80::FUN_00572c80()
 {
     vt = &DAT_00de7574;
@@ -358,6 +387,7 @@ void C_00572c80::FUN_00572c80()
 }
 
 struct C_0058b7e0 { void* vt; int f4; void* f8; void FUN_0058b7e0(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0058b7e0::FUN_0058b7e0()
 {
     vt = &DAT_00dfbde4;
@@ -366,6 +396,7 @@ void C_0058b7e0::FUN_0058b7e0()
 }
 
 struct C_0059afa0 { void* vt; int f4; void* f8; void FUN_0059afa0(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0059afa0::FUN_0059afa0()
 {
     vt = &DAT_00dfc954;
@@ -374,6 +405,7 @@ void C_0059afa0::FUN_0059afa0()
 }
 
 struct C_005b8ea0 { void* vt; int f4; void* f8; void FUN_005b8ea0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005b8ea0::FUN_005b8ea0()
 {
     vt = &DAT_00dffe10;
@@ -382,6 +414,7 @@ void C_005b8ea0::FUN_005b8ea0()
 }
 
 struct C_005b8f70 { void* vt; int f4; void* f8; void FUN_005b8f70(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005b8f70::FUN_005b8f70()
 {
     vt = &DAT_00dffe30;
@@ -390,6 +423,7 @@ void C_005b8f70::FUN_005b8f70()
 }
 
 struct C_005be740 { void* vt; int f4; void* f8; void FUN_005be740(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005be740::FUN_005be740()
 {
     vt = &DAT_00e00d00;
@@ -398,6 +432,7 @@ void C_005be740::FUN_005be740()
 }
 
 struct C_005c8a50 { void* vt; int f4; void* f8; void FUN_005c8a50(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005c8a50::FUN_005c8a50()
 {
     vt = &DAT_00e00f74;
@@ -406,6 +441,7 @@ void C_005c8a50::FUN_005c8a50()
 }
 
 struct C_005c8ae0 { void* vt; int f4; void* f8; void FUN_005c8ae0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005c8ae0::FUN_005c8ae0()
 {
     vt = &DAT_00e00f94;
@@ -414,6 +450,7 @@ void C_005c8ae0::FUN_005c8ae0()
 }
 
 struct C_005d9c90 { void* vt; int f4; void* f8; void FUN_005d9c90(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005d9c90::FUN_005d9c90()
 {
     vt = &DAT_00e013dc;
@@ -422,6 +459,7 @@ void C_005d9c90::FUN_005d9c90()
 }
 
 struct C_005d9d20 { void* vt; int f4; void* f8; void FUN_005d9d20(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005d9d20::FUN_005d9d20()
 {
     vt = &DAT_00e013fc;
@@ -430,6 +468,7 @@ void C_005d9d20::FUN_005d9d20()
 }
 
 struct C_005d9db0 { void* vt; int f4; void* f8; void FUN_005d9db0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005d9db0::FUN_005d9db0()
 {
     vt = &DAT_00e0141c;
@@ -438,6 +477,7 @@ void C_005d9db0::FUN_005d9db0()
 }
 
 struct C_005e4d90 { void* vt; int f4; void* f8; void FUN_005e4d90(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005e4d90::FUN_005e4d90()
 {
     vt = &DAT_00e01b84;
@@ -446,6 +486,7 @@ void C_005e4d90::FUN_005e4d90()
 }
 
 struct C_005e4e90 { void* vt; int f4; void* f8; void FUN_005e4e90(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005e4e90::FUN_005e4e90()
 {
     vt = &DAT_00e01ba4;
@@ -454,6 +495,7 @@ void C_005e4e90::FUN_005e4e90()
 }
 
 struct C_005e4f20 { void* vt; int f4; void* f8; void FUN_005e4f20(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005e4f20::FUN_005e4f20()
 {
     vt = &DAT_00e01bc4;
@@ -462,6 +504,7 @@ void C_005e4f20::FUN_005e4f20()
 }
 
 struct C_005fe2f0 { void* vt; int f4; void* f8; void FUN_005fe2f0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_005fe2f0::FUN_005fe2f0()
 {
     vt = &DAT_00e02264;
@@ -479,6 +522,7 @@ void C_005fff80::FUN_005fff80()
 }
 
 struct C_006a02e0 { void* vt; int f4; void* f8; void FUN_006a02e0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006a02e0::FUN_006a02e0()
 {
     vt = &DAT_00e09b78;
@@ -487,6 +531,7 @@ void C_006a02e0::FUN_006a02e0()
 }
 
 struct C_006c6460 { void* vt; int f4; void* f8; void FUN_006c6460(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006c6460::FUN_006c6460()
 {
     vt = &DAT_00e0d00c;
@@ -495,6 +540,7 @@ void C_006c6460::FUN_006c6460()
 }
 
 struct C_006ca4e0 { void* vt; int f4; void* f8; void FUN_006ca4e0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006ca4e0::FUN_006ca4e0()
 {
     vt = &DAT_00e0e018;
@@ -503,6 +549,7 @@ void C_006ca4e0::FUN_006ca4e0()
 }
 
 struct C_006ca570 { void* vt; int f4; void* f8; void FUN_006ca570(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006ca570::FUN_006ca570()
 {
     vt = &DAT_00e0e038;
@@ -511,6 +558,7 @@ void C_006ca570::FUN_006ca570()
 }
 
 struct C_006ca600 { void* vt; int f4; void* f8; void FUN_006ca600(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006ca600::FUN_006ca600()
 {
     vt = &DAT_00e0e058;
@@ -519,6 +567,7 @@ void C_006ca600::FUN_006ca600()
 }
 
 struct C_006ca690 { void* vt; int f4; void* f8; void FUN_006ca690(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006ca690::FUN_006ca690()
 {
     vt = &DAT_00e0e078;
@@ -527,6 +576,7 @@ void C_006ca690::FUN_006ca690()
 }
 
 struct C_006ca720 { void* vt; int f4; void* f8; void FUN_006ca720(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006ca720::FUN_006ca720()
 {
     vt = &DAT_00e0e098;
@@ -535,6 +585,7 @@ void C_006ca720::FUN_006ca720()
 }
 
 struct C_006ca7b0 { void* vt; int f4; void* f8; void FUN_006ca7b0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006ca7b0::FUN_006ca7b0()
 {
     vt = &DAT_00e0e0b8;
@@ -543,6 +594,7 @@ void C_006ca7b0::FUN_006ca7b0()
 }
 
 struct C_006cd3b0 { void* vt; int f4; void* f8; void FUN_006cd3b0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006cd3b0::FUN_006cd3b0()
 {
     vt = &DAT_00e0e454;
@@ -551,6 +603,7 @@ void C_006cd3b0::FUN_006cd3b0()
 }
 
 struct C_006cf0e0 { void* vt; int f4; void* f8; void FUN_006cf0e0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006cf0e0::FUN_006cf0e0()
 {
     vt = &DAT_00e0e5ac;
@@ -559,6 +612,7 @@ void C_006cf0e0::FUN_006cf0e0()
 }
 
 struct C_006cf170 { void* vt; int f4; void* f8; void FUN_006cf170(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006cf170::FUN_006cf170()
 {
     vt = &DAT_00e0e5cc;
@@ -567,6 +621,7 @@ void C_006cf170::FUN_006cf170()
 }
 
 struct C_006d64f0 { void* vt; int f4; void* f8; void FUN_006d64f0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006d64f0::FUN_006d64f0()
 {
     vt = &DAT_00e0f434;
@@ -575,6 +630,7 @@ void C_006d64f0::FUN_006d64f0()
 }
 
 struct C_006d6580 { void* vt; int f4; void* f8; void FUN_006d6580(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006d6580::FUN_006d6580()
 {
     vt = &DAT_00e0f454;
@@ -583,6 +639,7 @@ void C_006d6580::FUN_006d6580()
 }
 
 struct C_006d6610 { void* vt; int f4; void* f8; void FUN_006d6610(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006d6610::FUN_006d6610()
 {
     vt = &DAT_00e0f474;
@@ -591,6 +648,7 @@ void C_006d6610::FUN_006d6610()
 }
 
 struct C_006d6f40 { void* vt; int f4; void* f8; void FUN_006d6f40(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006d6f40::FUN_006d6f40()
 {
     vt = &DAT_00e0f678;
@@ -599,6 +657,7 @@ void C_006d6f40::FUN_006d6f40()
 }
 
 struct C_006dc040 { void* vt; int f4; void* f8; void FUN_006dc040(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006dc040::FUN_006dc040()
 {
     vt = &DAT_00e100b0;
@@ -607,6 +666,7 @@ void C_006dc040::FUN_006dc040()
 }
 
 struct C_006dc0d0 { void* vt; int f4; void* f8; void FUN_006dc0d0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006dc0d0::FUN_006dc0d0()
 {
     vt = &DAT_00e100d0;
@@ -615,6 +675,7 @@ void C_006dc0d0::FUN_006dc0d0()
 }
 
 struct C_006dc160 { void* vt; int f4; void* f8; void FUN_006dc160(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006dc160::FUN_006dc160()
 {
     vt = &DAT_00e100f0;
@@ -623,6 +684,7 @@ void C_006dc160::FUN_006dc160()
 }
 
 struct C_006dc1f0 { void* vt; int f4; void* f8; void FUN_006dc1f0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006dc1f0::FUN_006dc1f0()
 {
     vt = &DAT_00e10110;
@@ -631,6 +693,7 @@ void C_006dc1f0::FUN_006dc1f0()
 }
 
 struct C_006dc280 { void* vt; int f4; void* f8; void FUN_006dc280(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006dc280::FUN_006dc280()
 {
     vt = &DAT_00e10130;
@@ -639,6 +702,7 @@ void C_006dc280::FUN_006dc280()
 }
 
 struct C_006dc2a0 { void* vt; int f4; void* f8; void FUN_006dc2a0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006dc2a0::FUN_006dc2a0()
 {
     vt = &DAT_00e10150;
@@ -647,6 +711,7 @@ void C_006dc2a0::FUN_006dc2a0()
 }
 
 struct C_006e0e80 { void* vt; int f4; void* f8; void FUN_006e0e80(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_006e0e80::FUN_006e0e80()
 {
     vt = &DAT_00e108ac;
@@ -655,6 +720,7 @@ void C_006e0e80::FUN_006e0e80()
 }
 
 struct C_0074e340 { void* vt; int f4; void* f8; void FUN_0074e340(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_0074e340::FUN_0074e340()
 {
     vt = &DAT_00e15d54;
@@ -663,6 +729,7 @@ void C_0074e340::FUN_0074e340()
 }
 
 struct C_00774d70 { void* vt; int f4; void* f8; void FUN_00774d70(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_00774d70::FUN_00774d70()
 {
     vt = &DAT_00e17dd4;
@@ -671,6 +738,7 @@ void C_00774d70::FUN_00774d70()
 }
 
 struct C_0079c240 { void* vt; int f4; void* f8; void FUN_0079c240(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_0079c240::FUN_0079c240()
 {
     vt = &DAT_00e1a22c;
@@ -679,6 +747,7 @@ void C_0079c240::FUN_0079c240()
 }
 
 struct C_007a7be0 { void* vt; int f4; void* f8; void FUN_007a7be0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_007a7be0::FUN_007a7be0()
 {
     vt = &DAT_00e1a9f4;
@@ -687,6 +756,7 @@ void C_007a7be0::FUN_007a7be0()
 }
 
 struct C_007b5b60 { void* vt; int f4; void* f8; void FUN_007b5b60(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_007b5b60::FUN_007b5b60()
 {
     vt = &DAT_00e1afd8;
@@ -704,6 +774,7 @@ void C_007b69d0::FUN_007b69d0()
 }
 
 struct C_007f9e30 { void* vt; int f4; void* f8; void FUN_007f9e30(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_007f9e30::FUN_007f9e30()
 {
     vt = &DAT_00e200b8;
@@ -712,6 +783,7 @@ void C_007f9e30::FUN_007f9e30()
 }
 
 struct C_008dba80 { void* vt; int f4; void* f8; void FUN_008dba80(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_008dba80::FUN_008dba80()
 {
     vt = &DAT_00e32ac8;
@@ -720,6 +792,7 @@ void C_008dba80::FUN_008dba80()
 }
 
 struct C_008dbb10 { void* vt; int f4; void* f8; void FUN_008dbb10(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_008dbb10::FUN_008dbb10()
 {
     vt = &DAT_00e32b08;
@@ -728,6 +801,7 @@ void C_008dbb10::FUN_008dbb10()
 }
 
 struct C_008dcee0 { void* vt; int f4; void* f8; void FUN_008dcee0(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_008dcee0::FUN_008dcee0()
 {
     vt = &DAT_00e32bb0;
@@ -736,6 +810,7 @@ void C_008dcee0::FUN_008dcee0()
 }
 
 struct C_0092f520 { void* vt; int f4; void* f8; void FUN_0092f520(); };
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 void C_0092f520::FUN_0092f520()
 {
     vt = &DAT_00e374dc;
@@ -768,6 +843,7 @@ void C_00ae69b0::FUN_00ae69b0()
 }
 
 struct C_00bd0ac0 { void* vt; int f4; void* f8; void FUN_00bd0ac0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_00bd0ac0::FUN_00bd0ac0()
 {
     vt = &DAT_00ea85a8;
@@ -776,6 +852,7 @@ void C_00bd0ac0::FUN_00bd0ac0()
 }
 
 struct C_00bd0b50 { void* vt; int f4; void* f8; void FUN_00bd0b50(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_00bd0b50::FUN_00bd0b50()
 {
     vt = &DAT_00ea85e8;
@@ -784,6 +861,7 @@ void C_00bd0b50::FUN_00bd0b50()
 }
 
 struct C_00bd0be0 { void* vt; int f4; void* f8; void FUN_00bd0be0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_00bd0be0::FUN_00bd0be0()
 {
     vt = &DAT_00ea8628;
@@ -792,6 +870,7 @@ void C_00bd0be0::FUN_00bd0be0()
 }
 
 struct C_00beb480 { void* vt; int f4; void* f8; void FUN_00beb480(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_00beb480::FUN_00beb480()
 {
     vt = &DAT_00ea95b0;
@@ -800,6 +879,7 @@ void C_00beb480::FUN_00beb480()
 }
 
 struct C_00beb510 { void* vt; int f4; void* f8; void FUN_00beb510(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_00beb510::FUN_00beb510()
 {
     vt = &DAT_00ea95f0;
@@ -808,6 +888,7 @@ void C_00beb510::FUN_00beb510()
 }
 
 struct C_00beb630 { void* vt; int f4; void* f8; void FUN_00beb630(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_00beb630::FUN_00beb630()
 {
     vt = &DAT_00ea95d0;
@@ -816,6 +897,7 @@ void C_00beb630::FUN_00beb630()
 }
 
 struct C_00bfcc90 { void* vt; int f4; void* f8; void FUN_00bfcc90(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_00bfcc90::FUN_00bfcc90()
 {
     vt = &DAT_00eaa858;
@@ -824,6 +906,7 @@ void C_00bfcc90::FUN_00bfcc90()
 }
 
 struct C_00bfcdb0 { void* vt; int f4; void* f8; void FUN_00bfcdb0(); };
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 void C_00bfcdb0::FUN_00bfcdb0()
 {
     vt = &DAT_00eaa878;

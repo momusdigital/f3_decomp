@@ -128,6 +128,7 @@ struct FUN_00e7d490_Class
     void __thiscall FUN_00e7d490();
 };
 // @fnv 0x00e7d490
+// Proposed name (inferred, low confidence): NiDX9TextureBufferData::Shutdown
 void __thiscall FUN_00e7d490_Class::FUN_00e7d490()
 {
     if (_14)
@@ -475,6 +476,7 @@ struct FUN_00e7d560_Class
 
 // Releases the DX9BaseTexture objects at _14 and _58, deallocates the pointer at _0c, and nulls all three.
 // @fnv 0x00e7d560
+// Proposed name (inferred, low confidence): NiDX9ImplicitBufferData::Shutdown
 void __thiscall FUN_00e7d560_Class::FUN_00e7d560()
 {
     if (_14)
@@ -5647,6 +5649,7 @@ struct Node
     Item* m_item;
 };
 
+// Proposed name (inferred, low confidence): GetD3DFormatFlag
 int __cdecl FUN_00e7acb0(int key)
 {
     switch (key)

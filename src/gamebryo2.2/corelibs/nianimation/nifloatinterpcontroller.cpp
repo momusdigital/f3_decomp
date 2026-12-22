@@ -56,6 +56,7 @@ struct NiFloatInterpController
 };
 // Reads a float via the controller's vtable slot 59 and returns a newly allocated FUN_00a3c390 constructed from it.
 // @fnv 0x00a575e0
+// Proposed name (inferred, medium confidence): NiFloatInterpController::CreatePoseInterpolator
 FUN_00a3c390* NiFloatInterpController::CreateFadeNodeFromValue(unsigned short usIndex)
 {
     float fValue;

@@ -2911,6 +2911,7 @@ TESForm* TESForm_GetFormByEditorID(const char* editorID)
 }
 
 // @f3 0x00446e20
+// Proposed name (inferred, low confidence): ZlibAlloc
 namespace f3m_00446e20 {
 class MemoryHeap {
 public:
@@ -5306,6 +5307,7 @@ bool SmallIdentifier::FUN_004543f0() {
 }
 
 // @f3 0x00446e40
+// Proposed name (inferred, low confidence): ZlibFree
 namespace f3m_00446e40 {
 class SharedHeap {
 public:
@@ -7952,6 +7954,7 @@ bool FUN_00453a50_Obj::FUN_00453a50(int a)
 }
 
 // @f3 0x0044be10
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern "C" void FUN_00dbb4ac();
 extern "C" void (__stdcall *DAT_00dbb4b4)(int);
 
@@ -8497,6 +8500,7 @@ void Owner268::FUN_00449ac0(unsigned int a, unsigned int b) {
 }
 
 // @f3 0x0044a220
+// Proposed name (inferred, low confidence): BGSDestructibleObjectForm::GetStage
 struct InnerObj {
     char pad[4];
     unsigned char count;
@@ -8623,6 +8627,7 @@ int Cls_0045a840::FUN_0045a840() {
 }
 
 // @f3 0x00450e10
+// Proposed name (inferred, low confidence): TESAIForm::LoadAIData
 struct Context280 {
     unsigned int unk00;
     unsigned int unk04;
@@ -8693,6 +8698,7 @@ void Owner282::FUN_00451750(Context282* context) {
 }
 
 // @f3 0x0044f490
+// Proposed name (inferred, low confidence): TESActorBaseData::SaveBaseData
 struct Context287 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9019,6 +9025,7 @@ Item* Cls_0045cc10::FUN_0045cc10(int val) {
 }   // namespace f3m_0045cc10
 
 // @f3 0x00450de0
+// Proposed name (inferred, medium confidence): TESAIForm::SaveGame
 struct Context298 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10609,6 +10616,7 @@ void Owner703::FUN_0045d680(void* item)
 }   // namespace f3m_0045d680
 
 // @f3 0x0045f3e0
+// Proposed name (inferred, medium confidence): Animation::UpdateSceneGraphIfNeeded
 namespace f3m_0045f3e0 {
 struct Owner704 {
     unsigned char flags;
@@ -16046,6 +16054,7 @@ void __cdecl FUN_00450ba0(Owner1059* owner, int key, float a, float b) {
 }   // namespace f3m_00450ba0
 
 // @f3 0x00453050
+// Proposed name (inferred, low confidence): TESContainer::AddCalculatedList
 namespace f3m_00453050 {
 struct Record1060 { int first00, second04, third08; };
 struct Node1060 { Record1060* value00; Node1060* next04; };
@@ -22295,6 +22304,7 @@ TESAttributes::TESAttributes()
 }   // namespace f3m_00451770
 
 // @f3 0x004589c0
+// Proposed name (inferred, medium confidence): BSMapBase::~BSMapBase
 namespace f3m_004589c0 {
 struct MemoryManager {
     void Deallocate(void* p);
@@ -25476,6 +25486,7 @@ DAT_0106d984[i]=entry;}}
 }
 
 // @f3 0x004524a0
+// Proposed name (inferred, medium confidence): ContainerObject::Save
 #include <stdlib.h>
 extern unsigned char DAT_0106dd0e;
 namespace f3m_004524a0 {
@@ -45544,6 +45555,7 @@ void S_004599e0::FUN_004599e0()
 }   // namespace f3m_004599e0
 
 // @f3 0x00441f30
+// Proposed name (inferred, low confidence): TESDataHandler::AddDownloadedContentFiles
 #include <stdlib.h>
 #include <string.h>
 
@@ -52807,6 +52819,7 @@ int File::TESFile_LoadTESInfo() {
 }
 
 // @f3 0x0045f2c0
+// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
 namespace f3m_0045f2c0 {
 namespace fn_0045f2c0 {
 void __cdecl NiFree(void* ptr);
@@ -52825,6 +52838,7 @@ FUN_0045f2c0::~FUN_0045f2c0() {
 }   // namespace f3m_0045f2c0
 
 // @f3 0x00447ab0
+// Proposed name (inferred, medium confidence): NiTArray::~NiTArray
 namespace f3m_00447ab0 {
 namespace fn_00447ab0 {
 void __cdecl NiFree(void* ptr);

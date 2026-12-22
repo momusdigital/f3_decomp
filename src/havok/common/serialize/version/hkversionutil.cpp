@@ -28,6 +28,7 @@ void FUN_00db7a80_Class::EnsureInitialized()
 extern "C" char str_010cf830[];
 
 // @fnv 0x00dc0fb0
+// Proposed name (inferred, low confidence): getVtablehkpTriSampledHeightFieldBvTreeShape
 void* __cdecl FUN_00dc0fb0()
 {
     return &str_010cf830;

@@ -152,6 +152,7 @@ typedef char _sizecheck_BSResizableTriShape[sizeof(BSResizableTriShape) == 272 ?
 
 void __cdecl FUN_00a80470();
 // @fnv 0x00a89770
+// Only jumps to 0x00428100.
 void __cdecl FUN_00a89770()
 {
     FUN_00a80470();

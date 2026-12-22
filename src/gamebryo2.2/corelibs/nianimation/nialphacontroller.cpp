@@ -16,6 +16,7 @@ struct FUN_00a569f0_shell
 };
 
 // @fnv 0x00a569f0
+// Proposed name (inferred, low confidence): NiAlphaController::GetTargetFloatValue
 void __thiscall FUN_00a569f0_shell::FUN_00a569f0(float& fValue)
 {
     float* p = *reinterpret_cast<float**>(reinterpret_cast<char*>(this) + 0x2c);
@@ -176,6 +177,7 @@ struct FloatCtlr
     void FUN_00a56a00(UpdateData& kData);
 };
 // @fnv 0x00a56a00
+// Proposed name (inferred, medium confidence): NiAlphaController::Update
 void FloatCtlr::FUN_00a56a00(UpdateData& kData)
 {
     if (GetManagerControlled())

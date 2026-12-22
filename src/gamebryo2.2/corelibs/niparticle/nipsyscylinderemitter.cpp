@@ -21,6 +21,7 @@ struct BSFadeNode
 extern void* DAT_010bd8b4;
 
 // @fnv 0x00c1fbf0
+// Proposed name (inferred, medium confidence): NiPSysCylinderEmitter::CreateObject
 void* __cdecl FUN_00c1fbf0()
 {
     BSFadeNode* pFadeNode = (BSFadeNode*)BSFadeNode::operator new(0x60);

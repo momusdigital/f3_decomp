@@ -727,6 +727,7 @@ O970f60* O970f60::FUN_00970f60(float v) { f10 = v; w6 = 1; a8 = 0; ac = 2; vt = 
 }   // namespace f3m_00970f60
 
 // @f3 0x0097dc60
+// Proposed name (inferred, low confidence): hkpListShape::isChildEnabled
 namespace f3m_0097dc60 {
 struct O97dc60 { char pad[0x40]; unsigned int bits[8]; unsigned int FUN_0097dc60(unsigned int i); };
 unsigned int O97dc60::FUN_0097dc60(unsigned int i) { if (i >= 0x100) return 1; return (1u << (i & 31)) & bits[i >> 5]; }
@@ -741,6 +742,7 @@ void __stdcall FUN_00970e60(int a, int count, V970e60* p) { for (int i = count -
 }   // namespace f3m_00970e60
 
 // @f3 0x0097eef0
+// Proposed name (inferred, low confidence): hkStatisticsCollectorUtil::addClassContents
 namespace f3m_0097eef0 {
 int __cdecl FUN_0097e8e0(int a);
 void __cdecl FUN_0097eaf0(int a, int r, int b, int c);
@@ -847,6 +849,7 @@ O0096bc60* O0096bc60::FUN_0096bc60(unsigned int flags) { vt = &f3m_0096bc60::DAT
 }   // namespace f3m_0096bc60
 
 // @f3 0x0096a370
+// Proposed name (inferred, low confidence): hkArray::~hkArray
 extern unsigned long DAT_010f3170;
 namespace f3m_0096a370 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -1215,6 +1218,7 @@ void Action::FUN_00979df0(Entity* next) {
 }   // namespace f3m_00979df0
 
 // @f3 0x00971350
+// Proposed name (inferred, medium confidence): hkpMassProperties::hkpMassProperties
 namespace f3m_00971350 {
 struct Metrics{
 float m00;
@@ -1840,6 +1844,7 @@ int __cdecl FUN_00973640(const void* input,int stride,int count,float mass,Nativ
 }   // namespace f3m_00973640
 
 // @f3 0x00963a00
+// Proposed name (inferred, medium confidence): hkaSkeletonMapper::hkaSkeletonMapper
 namespace f3m_00963a00 {
 namespace skeleton_mapper_constructor {
 struct Skeleton;
@@ -1964,6 +1969,7 @@ FUN_00979010::~FUN_00979010() {
 }   // namespace f3m_00979010
 
 // @f3 0x0097e370
+// Proposed name (inferred, medium confidence): hkpSpatialRigidBodyDeactivator::hkpSpatialRigidBodyDeactivator
 extern const float DAT_0106089c;
 extern const float DAT_010608a0;
 extern const float DAT_010608a4;
@@ -2185,6 +2191,7 @@ FUN_009649f0::FUN_009649f0() : unk00(0), unk02(0), unk04(0), unk06(0)
 }   // namespace f3m_009649f0
 
 // @f3 0x0097ea60
+// Proposed name (inferred, low confidence): hkStatisticsCollectorUtil::_addArrayContents
 namespace f3m_0097ea60 {
 struct A97 {
     void* f0;
@@ -2225,6 +2232,7 @@ void FUN_0097ea60(A97* a, int* list, int count, B97* obj, int p5)
 }   // namespace f3m_0097ea60
 
 // @f3 0x009639c0
+// Proposed name (inferred, low confidence): hkaSkeletonMapper::mapPose
 namespace f3m_009639c0 {
 namespace f9639c0 {
 struct A {
@@ -2329,6 +2337,7 @@ Obj96* Obj96::FUN_00963a50(const Obj96* src)
 }   // namespace f3m_00963a50
 
 // @f3 0x00971520
+// Proposed name (inferred, low confidence): hkpMassProperties::operator=
 namespace f3m_00971520 {
 namespace Transfer395{struct Input{unsigned int unk00;float amount;unsigned int unk08,unk0c;float vector[4];float matrix[12];};struct Output{
 unsigned int unk00;
@@ -2529,6 +2538,7 @@ void Obj97::hkpBinaryAction_getEntities(Arr97* arr) const
 }   // namespace f3m_00979ed0
 
 // @f3 0x0097ea00
+// Proposed name (inferred, low confidence): hkStatisticsCollectorUtil::_addObjectArray
 namespace f3m_0097ea00 {
 class Desc97 {
 public:
@@ -2925,6 +2935,7 @@ void Mat12::FUN_0096cd10(float s)
 }   // namespace f3m_0096cd10
 
 // @f3 0x0096c510
+// Proposed name (inferred, low confidence): hkMatrix3::addMul
 namespace f3m_0096c510 {
 namespace f3m_96c510 {
 struct Vec {
@@ -3430,6 +3441,7 @@ int __cdecl FUN_00979ae0(n979ae0::Reader* r, n979ae0::Obj** out)
 }   // namespace f3m_00979ae0
 
 // @f3 0x0097e900
+// Proposed name (inferred, low confidence): hkStatisticsCollectorUtil::_addObject
 namespace f3m_0097e900 {
 namespace NativeReflectWrite
 {
@@ -4713,6 +4725,7 @@ QBool __stdcall FUN_00969f70(const Item* a,const Item* b) {
 }   // namespace f3m_00969f70
 
 // @f3 0x00971fc0
+// Proposed name (inferred, low confidence): computeVertexBounds
 extern const float DAT_00de6e60, DAT_00de731c;
 extern const double DAT_00db7de8;
 namespace f3m_00971fc0 {
@@ -4776,6 +4789,7 @@ void __cdecl FUN_00971fc0(const Vector* points, int count, Vector* center, Vecto
 }   // namespace f3m_00971fc0
 
 // @f3 0x0096c5a0
+// Proposed name (inferred, medium confidence): hkMatrix3::isApproximatelyEqual
 #include <math.h>
 namespace f3m_0096c5a0 {
 
@@ -6841,6 +6855,7 @@ void Interpolator::hkSweptTransform_approxTransformAt(float time, hkTransform* o
 }   // namespace f3m_009784b0
 
 // @f3 0x0097ee70
+// Proposed name (inferred, low confidence): hkStatisticsCollectorUtil::_beginObject
 namespace f3m_0097ee70 {
 namespace f3m_0097ee70 {
 class Collector {
@@ -16812,6 +16827,7 @@ void PoseMatcher::FUN_009608e0(const hkQsTransform* sourcePose, const hkQsTransf
 }   // namespace f3m_009608e0
 
 // @f3 0x0097eaf0
+// Proposed name (inferred, low confidence): hkStatisticsCollectorUtil::_addObjectContents
 namespace f3m_0097eaf0 {
 namespace f3m_0097eaf0 {
 
@@ -17027,6 +17043,7 @@ void __cdecl FUN_0097eaf0(void* object, const hkClass& klass, Collector* collect
 }   // namespace f3m_0097eaf0
 
 // @f3 0x00963fc0
+// Proposed name (inferred, low confidence): normalizeWeightedTransforms
 #include <math.h>
 namespace f3m_00963fc0 {
 namespace f3m_00963fc0 {

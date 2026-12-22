@@ -113,6 +113,7 @@ struct NiPSysBombModifier : NiPSysModifier
     void LinkObject(NiStream&);
 };
 
+// Proposed name (inferred, medium confidence): NiPSysGravityModifier::LinkObject
 void NiPSysBombModifier::LinkObject(NiStream& stream)
 {
     NiPSysModifier::LinkObject(stream);

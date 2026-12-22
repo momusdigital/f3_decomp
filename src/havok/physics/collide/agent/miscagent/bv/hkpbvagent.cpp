@@ -135,6 +135,7 @@ struct FUN_00d45310_owner
     void FUN_00d45310(int value);
 };
 // @fnv 0x00d45310
+// Proposed name (inferred, medium confidence): hkpBvAgent::commitPotential
 void FUN_00d45310_owner::FUN_00d45310(int value)
 {
     if (unk10)
@@ -616,6 +617,7 @@ union BeginRecordOrCollector
 };
 
 // @fnv 0x00d45af0
+// Proposed name (inferred, low confidence): hkpBvAgent::staticGetClosestPoints
 void __cdecl FUN_00d45af0(CdBody* bodyA, CdBody* bodyB, CollisionInput* input, void* collector)
 {
     CdBody child;
@@ -1633,6 +1635,7 @@ struct S_00d45dd0_Input
 
 // Checks BvShape containment for bodyA against bodyB, then queries penetrations on the contained shape if a hit is found.
 // @fnv 0x00d45dd0
+// Proposed name (inferred, low confidence): hkpBvAgent::staticGetPenetrations
 void __cdecl FUN_00d45dd0(const S_00d45dd0_CdBody& bodyA, const S_00d45dd0_CdBody& bodyB, const S_00d45dd0_Input& input,
                           S_00d45dd0_CollectorBase& result)
 {

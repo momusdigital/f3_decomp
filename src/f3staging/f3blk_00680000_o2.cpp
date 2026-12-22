@@ -5305,6 +5305,7 @@ void Owner685c::FUN_00685c60(Message685c* message) {
 }   // namespace f3m_00685c60
 
 // @f3 0x0068d5c0
+// Proposed name (inferred, low confidence): VATSTarget::VATSTarget
 namespace f3m_0068d5c0 {
 struct Target68d5c0 {
     unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
@@ -5961,6 +5962,7 @@ void FUN_00684740(int arg) {if(N684740::DAT_01077248){int key=static_cast<unsign
 }   // namespace f3m_00684740
 
 // @f3 0x00680cb0
+// Proposed name (inferred, low confidence): StartMenu::ConfirmContinue
 namespace N680CB0 {
 struct Item{void FUN_006cdbd0();};struct Node{Item* data;__forceinline bool Empty(){return data==0;}};
 struct Manager{Node* head;void FUN_006d5bf0();};extern Manager* DAT_010799fc;
@@ -6651,6 +6653,7 @@ void N69E1F0::Owner::FUN_0069e1f0(float time){float phase=DAT_01077a84*time;floa
 }   // namespace f3m_0069e1f0
 
 // @f3 0x00697660
+// Proposed name (inferred, low confidence): NiPointer::operator=
 namespace f3m_00697660 {
 namespace AssignOwnedReference {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
@@ -7456,6 +7459,7 @@ void Owner::FUN_0069ba10(unsigned int index){SetHidden(first,index!=0);SetHidden
 }   // namespace f3m_0069ba10
 
 // @f3 0x0068cbb0
+// Proposed name (inferred, medium confidence): TextEditMenu::UpdateDisplayText
 namespace f3m_0068cbb0 {
 namespace Refresh68cb {
 struct Member{int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; const char* FUN_00625900(int);const char* FUN_004237e0();};
@@ -7507,6 +7511,7 @@ void __cdecl FUN_006808d0(){if(DAT_010770ac && !(DAT_010770ac->flags&1)){DAT_010
 }   // namespace f3m_006808d0
 
 // @f3 0x0068e700
+// Proposed name (inferred, low confidence): VATSMenu::FindRequiredTile
 namespace f3m_0068e700 {
 namespace HandleEqualMenuEntries {
 int __cdecl FUN_00beb8c0(void*,void*);void __cdecl FUN_006194f0();void __cdecl FUN_0068db00();
@@ -7810,6 +7815,7 @@ void A6S::FUN_0069d440()
 }
 
 // @f3 0x00680960
+// Proposed name (inferred, low confidence): StartMenu::ChooseQuit
 extern const char* FUN_00f64a04;
 
 struct A6Tile {
@@ -9236,6 +9242,7 @@ int __cdecl FUN_00684d90(const Input261* first,const Input261* second){return FU
 }   // namespace f3m_00684d90
 
 // @f3 0x00685480
+// Proposed name (inferred, medium confidence): StatsMenu::StatusDataList::StatusDataList
 namespace f3m_00685480 {
 namespace N685480 {
 struct ListA685 { virtual void vfn00(); int head; int tail; ListA685() : head(0), tail(0) {} };
@@ -9996,6 +10003,7 @@ int __cdecl FUN_00684e00(Object684e* first, Object684e* second) {
 }   // namespace f3m_00684e00
 
 // @f3 0x0068d550
+// Proposed name (inferred, low confidence): NiPoint3::Length
 extern unsigned int* DAT_0108f4a8;
 namespace f3m_0068d550 {
 // @fnv 0x007eb7f0
@@ -12649,6 +12657,7 @@ void __cdecl FUN_0068db00()
 }   // namespace f3m_0068db00
 
 // @f3 0x0069b3a0
+// Proposed name (inferred, low confidence): NiPointer::operator=
 namespace f3m_0069b3a0 {
 
 namespace RefAssign0522 {
@@ -12782,6 +12791,7 @@ Owner::~Owner() {
 }   // namespace f3m_00697140
 
 // @f3 0x00680e90
+// Proposed name (inferred, low confidence): StartMenu::ConfirmLoadGame
 namespace f3m_00680e90 {
 extern Menu* DAT_010770ac;
 struct A11Obj1ac
@@ -12837,6 +12847,7 @@ void __cdecl FUN_0068b6a0(int kind)
 }   // namespace f3m_0068b6a0
 
 // @f3 0x006803b0
+// Deleting destructor of BSSimpleArray (its vtable's first entry).
 namespace N6803B0 {
 struct Heap680 { void Free(void* p); };
 extern Heap680 DAT_01090a78;
@@ -13525,6 +13536,7 @@ FUN_00694e70::~FUN_00694e70() {
 }   // namespace f3m_00694e70
 
 // @f3 0x006911a0
+// Proposed name (inferred, low confidence): VATSMenu::SelectBodyPart
 namespace f3m_006911a0 {
 struct Item911 { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C; void* value; };
 struct Node911 { Item911* data; Node911* next; };
@@ -14074,6 +14086,7 @@ void Menu::FUN_006843b0()
 }
 
 // @f3 0x0068f570
+// Proposed name (inferred, medium confidence): VATSMenu::CalculateTargetHitChance
 #include <math.h>
 namespace VATS1880 {
 struct Actor;struct Weapon;struct Element;
@@ -15453,6 +15466,7 @@ bool Owner699::FUN_00699c50()
 }
 
 // @f3 0x0069b810
+// Proposed name (inferred, medium confidence): FORenderedMenuRaceSex::Pick
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 struct Vector_69b810 {
@@ -21394,6 +21408,7 @@ void PipboyScreen::FUN_00699230()
 }
 
 // @f3 0x00680ee0
+// Proposed name (inferred, medium confidence): StartMenu::ConfirmDeleteSave
 namespace f3m_00680ee0 {
 
 struct FXTile { float FUN_00becf40(unsigned int id); };
@@ -32600,6 +32615,7 @@ bool Class696f50::FUN_00696f50(unsigned int c)
 }   // namespace f3m_00696f50
 
 // @f3 0x00683f70
+// Proposed name (inferred, low confidence): StartMenu::RefreshProfileData
 namespace Handler683f70 {
 struct Service {void StartMenu__UpdateProfileSpecificData();};
 extern Service* DAT_010770ac;

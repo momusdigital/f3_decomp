@@ -108,6 +108,7 @@ struct MyBV
     int FUN_00eab820(const NiBoundingVolume& kABV);
 };
 // @fnv 0x00eab820
+// Proposed name (inferred, medium confidence): NiSphereBV::operator==
 int MyBV::FUN_00eab820(const NiBoundingVolume& kABV)
 {
     return kABV.f3() == 0 && ((Q const*)((char const*)&kABV + 4))->FUN_00a92660(m_kBoundingSphere);

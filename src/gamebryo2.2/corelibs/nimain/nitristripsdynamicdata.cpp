@@ -13,6 +13,7 @@ struct NiTriStripsDynamicData
 };
 
 // @fnv 0x00a923c0
+// Proposed name (inferred, medium confidence): NiTriStripsDynamicData::GetStripData
 void NiTriStripsDynamicData::FUN_00a923c0(unsigned short& usStrips, const unsigned short*& pusStripLengths,
                                           const unsigned short*& pusTriList, unsigned int& uiStripLengthSum)
 {
@@ -542,6 +543,7 @@ struct TriStrips_A923B0
     unsigned short FUN_00a923b0() const;
 };
 // @fnv 0x00a923b0
+// Proposed name (inferred, low confidence): NiTriStripsDynamicData::GetActiveTriangleCount
 unsigned short TriStrips_A923B0::FUN_00a923b0() const
 {
     return m_usActiveTriangles;

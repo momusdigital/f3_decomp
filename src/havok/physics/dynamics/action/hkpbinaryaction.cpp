@@ -14,6 +14,7 @@ struct FUN_00cf4cc0_class
 };
 
 // @fnv 0x00cf4cc0
+// Proposed name (inferred, medium confidence): hkpBinaryAction::entityRemovedCallback
 void FUN_00cf4cc0_class::FUN_00cf4cc0(void* arg)
 {
     void* p = *(void**)((char*)this + 8);

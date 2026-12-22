@@ -1007,6 +1007,7 @@ void __cdecl FUN_00977e70(const Vec4& position, const S977e_Quat& rotation, S977
 }   // namespace f3m_00977e70
 
 // @f3 0x009792a0
+// Proposed name (inferred, low confidence): hkVector4::equals4
 namespace f3m_009792a0 {
 namespace c4_009792a0 {
 
@@ -8969,6 +8970,7 @@ void hkaSkeletonMapperUtils::hkaSkeletonMapperUtils_createMapping( const Params&
 }  // namespace f3m_00964cd0
 
 // @f3 0x0096d120
+// Proposed name (inferred, low confidence): hkCollideCapsuleUtil::capsuleCapsuleManifold
 namespace f3m_0096d120 {
 // 0x0096d120: hkCollideCapsuleUtilManifoldCapsVsCaps(const hkVector4* capsA, hkReal capsARadius, const hkVector4* capsB,
 // hkReal capsBRadius, hkContactPoint* pointsOut) of Havok 5.5.0 (hkpInternal, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -9774,6 +9776,7 @@ nextPoint:
 }   // namespace f3m_0096d120
 
 // @f3 0x0096e450
+// Proposed name (inferred, low confidence): hkCollideCapsuleUtil::capsuleTriangleManifold
 // 0x0096e450: hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARadius, const hkVector4*
 // triVertices, hkReal triBRadius, const hkpCollideTriangleUtil::PointTriangleDistanceCache& cache, hkReal
 // collisionTolerance, int searchManifold, hkContactPoint* points) of Havok 5.5.0 (hkpInternal,

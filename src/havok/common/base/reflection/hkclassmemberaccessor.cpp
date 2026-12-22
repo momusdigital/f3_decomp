@@ -28,6 +28,7 @@ struct FUN_00d87260_cls
 };
 
 // @fnv 0x00d87260
+// Proposed name (inferred, low confidence): hkClassMemberAccessor::asInt16
 char* __thiscall FUN_00d87260_cls::FUN_00d87260(int a)
 {
     return *reinterpret_cast<char**>(this) + a * 2;
@@ -177,6 +178,7 @@ struct TargetClass
 };
 
 // @fnv 0x00d871e0
+// Proposed name (inferred, low confidence): hkClassMemberAccessor::isOk
 bool* __thiscall TargetClass::FUN_00d871e0(bool* out)
 {
     *out = (this->ptr != 0);
@@ -210,6 +212,7 @@ struct D87250Array
 };
 
 // @fnv 0x00d87250
+// Proposed name (inferred, low confidence): hkClassMemberAccessor::asInt32
 int& D87250Array::FUN_00d87250(int i)
 {
     return m_data[i];
@@ -234,6 +237,7 @@ struct SearchObject
     int FUN_00d87320(unsigned int arg0);
 };
 // @fnv 0x00d87320
+// Proposed name (inferred, low confidence): hkClassMemberAccessor::asTransform
 int SearchObject::FUN_00d87320(unsigned int arg0)
 {
     return (int)((arg0 << (6u & 31u)) + field00);
@@ -299,6 +303,7 @@ struct StringMemberAccessor
 };
 
 // @fnv 0x00d87230
+// Proposed name (inferred, low confidence): hkClassMemberAccessor::asReal
 int* StringMemberAccessor::FUN_00d87230(int index)
 {
     return values + index;

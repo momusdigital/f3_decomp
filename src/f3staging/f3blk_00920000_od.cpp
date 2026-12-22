@@ -1984,6 +1984,7 @@ void hkpAabbUtil::hkAabbUtil_initOffsetAabbInput(const hkMotionState* motionStat
 }  // namespace f3m_00931eb0
 
 // @f3 0x0093a410
+// Proposed name (inferred, medium confidence): updatePrismaticConstraintData
 #include <math.h>
 namespace f3m_0093a410 {
 
@@ -3555,6 +3556,7 @@ void __cdecl FUN_0093acb0( hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateT
 }
 
 // @f3 0x00939390
+// Proposed name (inferred, medium confidence): updatePointToPlaneConstraintData
 namespace f3m_00939390 {
 
 namespace point_plane_compat {

@@ -322,6 +322,7 @@ struct BSBatchRenderer__PassList
 extern const void* const* vftable_BSBatchRenderer__PassList;
 
 // @fnv 0x00b656b0
+// Proposed name (inferred, medium confidence): BSBatchRenderer::PassList::~PassList
 void __fastcall FUN_00b656b0(BSBatchRenderer__PassList* pThis, int)
 {
     *(volatile unsigned int*)pThis = (unsigned int)&vftable_BSBatchRenderer__PassList;
@@ -1348,6 +1349,7 @@ class FUN_00b65ec0_cls
 
 // Calls Begin on each item's sub with 0x2f0 and 0x2f1, then Reset, then End on each item's sub.
 // @fnv 0x00b65ec0
+// Proposed name (inferred, medium confidence): BSShaderAccumulator::RenderScreenSplatter
 void FUN_00b65ec0_cls::FUN_00b65ec0()
 {
     unsigned int a;

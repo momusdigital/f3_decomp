@@ -5,6 +5,7 @@
 // src/havok/common/base/system/stopwatch/hksystemclock.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/stopwatch/hksystemclock.cpp)
 
 // @fnv 0x00dd8e00
+// Proposed name (inferred, medium confidence): hkWindowsSystemClock::getTickCounter
 unsigned __int64 __cdecl FUN_00dd8e00() {
     unsigned __int64 ticks;
     fnv_ReadTicks64(ticks);

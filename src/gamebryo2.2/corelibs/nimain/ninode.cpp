@@ -491,6 +491,7 @@ struct FUN_00a5dd40_shell : public NiNode
 };
 
 // @fnv 0x00a5dd40
+// Proposed name (inferred, medium confidence): NiNode::LoadBinary
 void FUN_00a5dd40_shell::FUN_00a5dd40(NiStream* kStream)
 {
     NiAVObject::LoadBinary(*kStream);
@@ -1822,6 +1823,7 @@ struct NiNodeEq : NiNode
     bool FUN_00a5e600(NiAVObject* pkObject);
 };
 // @fnv 0x00a5e600
+// Proposed name (inferred, medium confidence): NiNode::IsEqual
 bool NiNodeEq::FUN_00a5e600(NiAVObject* pkObject)
 {
     if (!NiAVObject_IsEqual(pkObject))

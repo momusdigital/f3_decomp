@@ -107,6 +107,7 @@ int __cdecl FUN_00d92810()
 }
 
 // @fnv 0x00d92800
+// Proposed name (inferred, low confidence): hkpGenericConstraintData::isValid
 void __stdcall FUN_00d92800(bool* p)
 {
     *p = true;
@@ -386,6 +387,7 @@ struct hkpSimpleContactConstraintData
 
 // Adds a contact point at index size, initializes its properties, updates constraint stats, and reallocates the atom if needed.
 // @fnv 0x00d92df0
+// Proposed name (inferred, medium confidence): hkpSimpleContactConstraintData::allocateContactPoint
 int hkpSimpleContactConstraintData::FUN_00d92df0(hkpConstraintOwner& constraintOwner, hkContactPoint** cpOut,
                                                  PhysicsMaterial** cpPropsOut)
 {

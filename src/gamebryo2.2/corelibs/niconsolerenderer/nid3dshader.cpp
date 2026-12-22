@@ -116,6 +116,7 @@ struct FUN_00e81420_shell : public NiD3DShader
 };
 
 // @fnv 0x00e81420
+// Proposed name (inferred, medium confidence): NiD3DShader::SetShaderDecl
 void FUN_00e81420_shell::FUN_00e81420(NiD3DShaderDeclaration* pkShaderDecl)
 {
     NiRefObject*& pObj = *reinterpret_cast<NiRefObject**>(reinterpret_cast<char*>(this) + 0x28);
@@ -924,6 +925,7 @@ struct ShaderE811d0
 };
 
 // @fnv 0x00e811d0
+// Proposed name (inferred, medium confidence): NiD3DShader::SetupShaderPrograms
 unsigned int ShaderE811d0::FUN_00e811d0(NiAVObjectStub* apObject, void* a2, void* a3, void* a4, void* a5, void* a6,
                                         void* a7, void* a8)
 {
@@ -1691,6 +1693,7 @@ extern unsigned int DAT_0126f0e4;
 
 // Sets beam texture state values, flags m_bFlag5e from DAT_0126f0e4, and builds pkState->m_kWorldView from the renderer view, rotation and translation.
 // @fnv 0x00e80a50
+// Proposed name (inferred, low confidence): NiD3DTextureStage::SetupProjectedTextureMatrix
 void __cdecl FUN_00e80a50(const ModelMatrix3* pkRot, const ModelPoint3* pkTrans, ModelXformState* pkState, bool bSave,
                           const ModelRendererView* pkRenderer)
 {

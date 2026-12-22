@@ -111,6 +111,7 @@ struct FUN_00b8d5b0 : ImageSpaceEffectShader
     FUN_00b8d5b0();
 };
 // @fnv 0x00b8d5b0
+// Proposed name (inferred, low confidence): ImageSpaceShaderAlphaMult::ImageSpaceShaderAlphaMult
 FUN_00b8d5b0::FUN_00b8d5b0()
 {
     *(int**)this = &DAT_010b06c0;
@@ -127,6 +128,7 @@ struct FUN_00b8d6c0_class
 };
 
 // @fnv 0x00b8d6c0
+// Proposed name (inferred, low confidence): ImageSpaceShaderAlphaMult::ScalarDeletingDestructor
 FUN_00b8d6c0_class* __thiscall FUN_00b8d6c0_class::FUN_00b8d6c0(int aiFlags)
 {
     *(int*)this = (int)&DAT_010b06c0;
@@ -173,6 +175,7 @@ struct FUN_00b8d950_class
     FUN_00b8d950_class* __thiscall FUN_00b8d950(bool flag);
 };
 // @fnv 0x00b8d950
+// Proposed name (inferred, low confidence): ImageSpaceShaderBlur::ScalarDeletingDestructor
 FUN_00b8d950_class* __thiscall FUN_00b8d950_class::FUN_00b8d950(bool abFree)
 {
     *(int*)this = (int)&DAT_010b0a00;
@@ -222,6 +225,7 @@ struct FUN_00b8daa0_class
 };
 
 // @fnv 0x00b8daa0
+// Proposed name (inferred, low confidence): ImageSpaceShaderBlur3::ScalarDeletingDestructor
 void* __thiscall FUN_00b8daa0_class::FUN_00b8daa0(bool abFree)
 {
     vtbl = (int*)&DAT_010b0b98;
@@ -240,6 +244,7 @@ struct FUN_00b8dbf0_Class
     FUN_00b8dbf0_Class* __thiscall FUN_00b8dbf0(bool);
 };
 // @fnv 0x00b8dbf0
+// Proposed name (inferred, low confidence): ImageSpaceShaderBlur5::ScalarDeletingDestructor
 FUN_00b8dbf0_Class* __thiscall FUN_00b8dbf0_Class::FUN_00b8dbf0(bool abFree)
 {
     *(void**)this = &DAT_010b0d40;
@@ -259,6 +264,7 @@ struct FUN_00b8dd40_class
     FUN_00b8dd40_class* __thiscall FUN_00b8dd40(bool flag);
 };
 // @fnv 0x00b8dd40
+// Proposed name (inferred, low confidence): ImageSpaceShaderBlur7::ScalarDeletingDestructor
 FUN_00b8dd40_class* __thiscall FUN_00b8dd40_class::FUN_00b8dd40(bool abFree)
 {
     *reinterpret_cast<int**>(this) = &DAT_010b0ec0;
@@ -278,6 +284,7 @@ struct FUN_00b8de90_Class
 };
 
 // @fnv 0x00b8de90
+// Proposed name (inferred, low confidence): ImageSpaceShaderBlur9::ScalarDeletingDestructor
 FUN_00b8de90_Class* __thiscall FUN_00b8de90_Class::FUN_00b8de90(bool abFree)
 {
     *(int*)this = (int)&DAT_010b1040;
@@ -299,6 +306,7 @@ struct FUN_00b8dfe0_class
 };
 
 // @fnv 0x00b8dfe0
+// Proposed name (inferred, low confidence): ImageSpaceShaderBlur11::ScalarDeletingDestructor
 int* __thiscall FUN_00b8dfe0_class::FUN_00b8dfe0(bool abFree)
 {
     *(int**)(this) = &DAT_010b11c0;
@@ -331,6 +339,7 @@ struct FUN_00b8e130_class
     FUN_00b8e130_class* __thiscall FUN_00b8e130(bool flag);
 };
 // @fnv 0x00b8e130
+// Proposed name (inferred, low confidence): ImageSpaceShaderBlur13::ScalarDeletingDestructor
 FUN_00b8e130_class* __thiscall FUN_00b8e130_class::FUN_00b8e130(bool abFree)
 {
     *(int*)this = (int)&DAT_010b1340;
@@ -362,6 +371,7 @@ struct FUN_00b8e2c0 : public ImageSpaceEffectShader
     FUN_00b8e2c0();
 };
 // @fnv 0x00b8e2c0
+// Proposed name (inferred, low confidence): ImageSpaceBlurShader::ImageSpaceBlurShader
 FUN_00b8e2c0::FUN_00b8e2c0()
 {
     *(unsigned int*)this = (unsigned int)&DAT_010b1640;
@@ -414,6 +424,7 @@ struct FUN_00b8ef60_class
     FUN_00b8ef60_class* __thiscall FUN_00b8ef60(bool del);
 };
 // @fnv 0x00b8ef60
+// Proposed name (inferred, low confidence): ImageSpaceShaderCinematic::ScalarDeletingDestructor
 FUN_00b8ef60_class* __thiscall FUN_00b8ef60_class::FUN_00b8ef60(bool abFree)
 {
     m_vtbl = (int)&DAT_010b2140;
@@ -459,6 +470,7 @@ struct FUN_00b8f620_class
 };
 // Sets the vtbl and the pointer at offset 0x6c, calls FUN_00c03a20, and deletes this with size 208 when flag bit 0 is set.
 // @fnv 0x00b8f620
+// Proposed name (inferred, low confidence): ImageSpaceShaderNull::ScalarDeletingDestructor
 void* __thiscall FUN_00b8f620_class::FUN_00b8f620(bool abDelete)
 {
     vtbl = &DAT_010b27a8;
@@ -526,6 +538,7 @@ struct FUN_00b8f8f0_class
     FUN_00b8f8f0_class* __thiscall FUN_00b8f8f0(bool flag);
 };
 // @fnv 0x00b8f8f0
+// Proposed name (inferred, low confidence): ImageSpaceShaderDepthOfField::ScalarDeletingDestructor
 FUN_00b8f8f0_class* __thiscall FUN_00b8f8f0_class::FUN_00b8f8f0(bool abFree)
 {
     *(int*)this = (int)&DAT_010b2c10;
@@ -578,6 +591,7 @@ struct FUN_00b8fa40_class
 };
 
 // @fnv 0x00b8fa40
+// Proposed name (inferred, low confidence): ImageSpaceShaderRadialBlur::ScalarDeletingDestructor
 FUN_00b8fa40_class::FUN_00b8fa40_class(bool abDelete)
 {
     vtbl = (int)&DAT_010b2db0;
@@ -621,6 +635,7 @@ struct FUN_00b8fba0_class
     void* __thiscall FUN_00b8fba0(int flag);
 };
 // @fnv 0x00b8fba0
+// Proposed name (inferred, low confidence): ImageSpaceShaderRadialBlurMedium::ScalarDeletingDestructor
 void* __thiscall FUN_00b8fba0_class::FUN_00b8fba0(int aiFlags)
 {
     *(int*)this = (int)&DAT_010b2f50;
@@ -662,6 +677,7 @@ struct FUN_00b8fd00_Class
     FUN_00b8fd00_Class* __thiscall FUN_00b8fd00(bool flag);
 };
 // @fnv 0x00b8fd00
+// Proposed name (inferred, low confidence): ImageSpaceShaderRadialBlurHigh::ScalarDeletingDestructor
 FUN_00b8fd00_Class* __thiscall FUN_00b8fd00_Class::FUN_00b8fd00(bool abFree)
 {
     *(int*)this = (int)&DAT_010b30e0;
@@ -705,6 +721,7 @@ struct FUN_00b8fe60_class
     FUN_00b8fe60_class* __thiscall FUN_00b8fe60(bool b);
 };
 // @fnv 0x00b8fe60
+// Proposed name (inferred, low confidence): ImageSpaceShaderDepthOfFieldMask::ScalarDeletingDestructor
 FUN_00b8fe60_class* __thiscall FUN_00b8fe60_class::FUN_00b8fe60(bool abFree)
 {
     *(int*)this = (int)&DAT_010b3268;
@@ -751,6 +768,7 @@ struct FUN_00b8ffb0_class
 };
 
 // @fnv 0x00b8ffb0
+// Proposed name (inferred, low confidence): ImageSpaceShaderDoubleVision::ScalarDeletingDestructor
 FUN_00b8ffb0_class* __thiscall FUN_00b8ffb0_class::FUN_00b8ffb0(bool abFree)
 {
     *(int*)this = (int)&DAT_010b33f0;
@@ -810,6 +828,7 @@ struct FUN_00b91780_shell
 };
 
 // @fnv 0x00b91780
+// Proposed name (inferred, low confidence): ImageSpaceShaderScanlinesBlend::ScalarDeletingDestructor
 FUN_00b91780_shell* __thiscall FUN_00b91780_shell::FUN_00b91780(bool abFree)
 {
     vtbl = &DAT_010b4c68;
@@ -858,6 +877,7 @@ struct FUN_00b918c0_Class
     int __thiscall FUN_00b918c0(bool flag);
 };
 // @fnv 0x00b918c0
+// Proposed name (inferred, low confidence): ImageSpaceShaderMap::ScalarDeletingDestructor
 int FUN_00b918c0_Class::FUN_00b918c0(bool abFree)
 {
     *(int*)this = (int)&DAT_010b4de8;
@@ -901,6 +921,7 @@ struct FUN_00b91a00_Class
     void* __thiscall FUN_00b91a00(bool flag);
 };
 // @fnv 0x00b91a00
+// Proposed name (inferred, low confidence): ImageSpaceShaderMenuBG::ScalarDeletingDestructor
 void* __thiscall FUN_00b91a00_Class::FUN_00b91a00(bool abFree)
 {
     *(void**)this = &DAT_010b4f80;
@@ -924,6 +945,7 @@ struct FUN_00b91cb0_class
 };
 // Resets the vtbl and m_6c pointers, calls FUN_00c03a20, and frees this with _delete when flag bit 0 is set, returning this.
 // @fnv 0x00b91cb0
+// Proposed name (inferred, low confidence): ImageSpaceShaderMotionBlur::ScalarDeletingDestructor
 FUN_00b91cb0_class* __thiscall FUN_00b91cb0_class::FUN_00b91cb0(unsigned char flag)
 {
     vtbl = &DAT_010b52c0;
@@ -1037,6 +1059,7 @@ struct FUN_00b91f50_class
     FUN_00b91f50_class* __thiscall FUN_00b91f50(bool flag);
 };
 // @fnv 0x00b91f50
+// Proposed name (inferred, low confidence): ImageSpaceShaderNoiseNormalMap::ScalarDeletingDestructor
 FUN_00b91f50_class* __thiscall FUN_00b91f50_class::FUN_00b91f50(bool abFree)
 {
     vtbl = &DAT_010b5640;
@@ -1064,6 +1087,7 @@ struct FUN_00b92180 : ImageSpaceEffectShader
     FUN_00b92180();
 };
 // @fnv 0x00b92180
+// Proposed name (inferred, low confidence): ImageSpaceShaderRefraction::ImageSpaceShaderRefraction
 FUN_00b92180::FUN_00b92180()
 {
     *(void**)((char*)this + 0) = (void*)&DAT_010b57d0;
@@ -1081,6 +1105,7 @@ struct FUN_00b92290_shell
     FUN_00b92290_shell* __thiscall FUN_00b92290(bool flag);
 };
 // @fnv 0x00b92290
+// Proposed name (inferred, low confidence): ImageSpaceShaderRefraction::ScalarDeletingDestructor
 FUN_00b92290_shell* __thiscall FUN_00b92290_shell::FUN_00b92290(bool abFree)
 {
     *(int*)this = (int)&DAT_010b57d0;
@@ -1112,6 +1137,7 @@ struct FUN_00b92690 : public ImageSpaceEffectShader
     FUN_00b92690();
 };
 // @fnv 0x00b92690
+// Proposed name (inferred, low confidence): ImageSpaceShaderNoiseNormalMap::ImageSpaceShaderNoiseNormalMap
 FUN_00b92690::FUN_00b92690()
 {
     m_vtbl = &DAT_010b5cb8;
@@ -1157,6 +1183,7 @@ struct FUN_00b927e0 : ImageSpaceEffectShader
     ImageSpaceTexture* mTextures;
 };
 // @fnv 0x00b927e0
+// Proposed name (inferred, low confidence): ImageSpaceShaderWaterClearSimulation::ImageSpaceShaderWaterClearSimulation
 FUN_00b927e0::FUN_00b927e0()
 {
     *(unsigned int*)this = (unsigned int)&DAT_010b5ea8;
@@ -1180,6 +1207,7 @@ struct FUN_00b928f0_shell
 
 // Sets the vtable and field_6c pointers, calls FUN_00c03a20, and deletes this with size 0xd0 when del is set.
 // @fnv 0x00b928f0
+// Proposed name (inferred, low confidence): ImageSpaceShaderWaterTexOffset::ScalarDeletingDestructor
 FUN_00b928f0_shell::FUN_00b928f0_shell(bool abDelete)
 {
     vtbl = &DAT_010b5ea8;
@@ -1228,6 +1256,7 @@ struct FUN_00b92a40_class
 
 // Sets the vtbl and unk6c pointers, calls FUN_00c03a20, and if b bit 0 is set deletes this with size 0xd0.
 // @fnv 0x00b92a40
+// Proposed name (inferred, low confidence): ImageSpaceShaderWaterWadingRipple::ScalarDeletingDestructor
 FUN_00b92a40_class* __thiscall FUN_00b92a40_class::FUN_00b92a40(bool abDelete)
 {
     vtbl = &DAT_010b6048;
@@ -1307,6 +1336,7 @@ struct FUN_00b92ff0_class
 
 // Sets the vtable and m_006c, calls FUN_00c03a20, and if flag bit 0 is set frees this with size 0xd0.
 // @fnv 0x00b92ff0
+// Proposed name (inferred, low confidence): ImageSpaceShaderWaterDisplacement::ScalarDeletingDestructor
 FUN_00b92ff0_class* __thiscall FUN_00b92ff0_class::FUN_00b92ff0(bool abFree)
 {
     *reinterpret_cast<void***>(this) = &DAT_010b66f0;
@@ -1369,6 +1399,7 @@ struct FUN_00b933e0_class
     FUN_00b933e0_class* __thiscall FUN_00b933e0(bool flag);
 };
 // @fnv 0x00b933e0
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTWaterSpectrum::ScalarDeletingDestructor
 FUN_00b933e0_class* __thiscall FUN_00b933e0_class::FUN_00b933e0(bool abFree)
 {
     *(int**)this = &DAT_010b6bd8;
@@ -1388,6 +1419,7 @@ struct FUN_00b93710_class
     int __thiscall FUN_00b93710(bool flag);
 };
 // @fnv 0x00b93710
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTHorizontalButterfly::ScalarDeletingDestructor
 int __thiscall FUN_00b93710_class::FUN_00b93710(bool abFree)
 {
     *(int*)this = (int)&DAT_010b6d90;
@@ -1407,6 +1439,7 @@ struct FUN_00b93a60_shell
     FUN_00b93a60_shell* __thiscall FUN_00b93a60(bool flag);
 };
 // @fnv 0x00b93a60
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTVerticalButterfly::ScalarDeletingDestructor
 FUN_00b93a60_shell* __thiscall FUN_00b93a60_shell::FUN_00b93a60(bool abFree)
 {
     *(int**)this = &DAT_010b6f38;
@@ -1426,6 +1459,7 @@ struct FUN_00b93bb0_class
     void* __thiscall FUN_00b93bb0(bool flag);
 };
 // @fnv 0x00b93bb0
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTHorizontalScramble::ScalarDeletingDestructor
 void* __thiscall FUN_00b93bb0_class::FUN_00b93bb0(bool abFree)
 {
     *(int*)this = (int)&DAT_010b70d8;
@@ -1455,6 +1489,7 @@ struct FUN_00b93bf0 : public ImageSpaceEffectShader
 };
 // Initializes two pointers at offsets 0x0 and 0x6c and sets the primitive array at offset 0x94 to size 4.
 // @fnv 0x00b93bf0
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTVerticalScramble::ImageSpaceShaderFFTVerticalScramble
 FUN_00b93bf0::FUN_00b93bf0()
 {
     m_ppVirtualMethodTable = (void*)&DAT_010b7278;
@@ -1474,6 +1509,7 @@ struct FUN_00b93d00_Class
     FUN_00b93d00_Class* __thiscall FUN_00b93d00(bool flag);
 };
 // @fnv 0x00b93d00
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTVerticalScramble::ScalarDeletingDestructor
 FUN_00b93d00_Class* __thiscall FUN_00b93d00_Class::FUN_00b93d00(bool abFree)
 {
     m_vtbl = &DAT_010b7278;
@@ -1518,6 +1554,7 @@ struct FUN_00b93e50_class
     FUN_00b93e50_class* __thiscall FUN_00b93e50(bool b);
 };
 // @fnv 0x00b93e50
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTNormals::ScalarDeletingDestructor
 FUN_00b93e50_class* __thiscall FUN_00b93e50_class::FUN_00b93e50(bool abFree)
 {
     *(int**)this = &DAT_010b7418;
@@ -1556,6 +1593,7 @@ struct FUN_00b94280_class : public ImageSpaceEffectShader
     FUN_00b94280_class();
 };
 // @fnv 0x00b94280
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTDisplayNormals::ImageSpaceShaderFFTDisplayNormals
 FUN_00b94280_class::FUN_00b94280_class()
 {
     *(int*)((char*)this + 0x00) = (int)&DAT_010b7a50;
@@ -1575,6 +1613,7 @@ struct FUN_00b94390_class
 };
 
 // @fnv 0x00b94390
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTDisplayAmplitude::ScalarDeletingDestructor
 FUN_00b94390_class* __thiscall FUN_00b94390_class::FUN_00b94390(bool abFree)
 {
     *reinterpret_cast<int**>(this) = &DAT_010b7a50;
@@ -1625,6 +1664,7 @@ extern unsigned int DAT_011ffd2c;
 extern unsigned int DAT_011ffd30;
 // Adds d to three counters indexed by DAT_011ffd28/2c/30, first issuing renderer calls 0xbe/0xbf/0xc0 with a, b, c when each counter is zero.
 // @fnv 0x00b983d0
+// Proposed name (inferred, low confidence): BSRenderState::SetMRTColorWriteMasks
 void __cdecl FUN_00b983d0(int a, int b, int c, int d)
 {
     unsigned int e = DAT_011ffd28;
@@ -1655,6 +1695,7 @@ struct FUN_00b8d330 : public ImageSpaceEffectShader
 };
 
 // @fnv 0x00b8d330
+// Proposed name (inferred, low confidence): ImageSpaceShaderVolumetricFogBlend::ImageSpaceShaderVolumetricFogBlend
 FUN_00b8d330::FUN_00b8d330()
 {
     *(int**)(char*)this = (int*)&DAT_010b0518;
@@ -1772,6 +1813,7 @@ struct FUN_00b8f7e0 : ImageSpaceEffectShader
 };
 // Initializes two vtable pointers and sets the embedded primitive array at offset 0x94 to size 4.
 // @fnv 0x00b8f7e0
+// Proposed name (inferred, low confidence): ImageSpaceShaderDepthOfField::ImageSpaceShaderDepthOfField
 FUN_00b8f7e0::FUN_00b8f7e0()
 {
     *reinterpret_cast<int**>(this) = &DAT_010b2c10;
@@ -1858,6 +1900,7 @@ struct FUN_00b8d810_class
 };
 // Sets the vtable and a pointer at offset 0x6c, calls FUN_00c03a20, and frees this with size 0xd0 when flag bit 0 is set.
 // @fnv 0x00b8d810
+// Proposed name (inferred, low confidence): ImageSpaceShaderBlend::ScalarDeletingDestructor
 FUN_00b8d810_class::FUN_00b8d810_class(unsigned char flag)
 {
     vtbl = &DAT_010b0860;
@@ -1921,6 +1964,7 @@ struct FUN_00b93600_class : ImageSpaceEffectShader
 };
 
 // @fnv 0x00b93600
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTHorizontalButterfly::ImageSpaceShaderFFTHorizontalButterfly
 FUN_00b93600_class::FUN_00b93600_class()
 {
     *(void**)this = (void*)&DAT_010b6d90;
@@ -1938,6 +1982,7 @@ struct FUN_00b93950_class : ImageSpaceEffectShader
 };
 
 // @fnv 0x00b93950
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTVerticalButterfly::ImageSpaceShaderFFTVerticalButterfly
 FUN_00b93950_class::FUN_00b93950_class()
 {
     *(int*)this = (int)&DAT_010b6f38;
@@ -1955,6 +2000,7 @@ struct FUN_00b93aa0_class : ImageSpaceEffectShader
 
 // Sets the two vtables and sizes the NiTPrimitiveArray_ImageSpaceTexture___ at offset 0x94 to 4.
 // @fnv 0x00b93aa0
+// Proposed name (inferred, low confidence): ImageSpaceShaderFFTHorizontalScramble::ImageSpaceShaderFFTHorizontalScramble
 FUN_00b93aa0_class::FUN_00b93aa0_class()
 {
     *(int*)this = (int)&DAT_010b70d8;
@@ -1976,6 +2022,7 @@ struct FUN_00b988c0
 };
 
 // @fnv 0x00b988c0
+// Proposed name (inferred, medium confidence): BSSimpleArray::BSSimpleArray
 FUN_00b988c0::FUN_00b988c0()
 {
     m_04 = 0;
@@ -9651,6 +9698,7 @@ extern int DAT_011ff9d8[];
 
 // Looks up the index for a, and if its counter is zero calls virtual method 26 on the object at DAT_011f9508+0x8b8, then adds c to the counter.
 // @fnv 0x00b97d90
+// Proposed name (inferred, low confidence): BSRenderState::SetRenderStateGuarded
 void __cdecl FUN_00b97d90(unsigned int uiIndex, unsigned int b, unsigned int uiDelta)
 {
     int idx = DAT_011ffa30[uiIndex];
@@ -9837,6 +9885,7 @@ struct FUN_00b9b3b0_class
 };
 
 // @fnv 0x00b9b3b0
+// Proposed name (inferred, low confidence): BSBatchRenderer::RegisterPassInGroup
 void __thiscall FUN_00b9b3b0_class::DispatchToSlot(unsigned int arg1, unsigned int uiIndex, unsigned int arg3)
 {
     reinterpret_cast<FUN_00b9abc0_class**>(&m_003c)[uiIndex]->DispatchPass(arg1, arg3);
@@ -12365,6 +12414,7 @@ struct FUN_00b98970_shell
 
 // Walks the m_list2c list and returns true if any item within [aMin, aMax] equals one of the hard-coded values.
 // @fnv 0x00b98970
+// Proposed name (inferred, low confidence): BSBatchRenderer::HasPassesInRange
 bool FUN_00b98970_shell::HasListedItemInRange(unsigned int aMin, unsigned int aMax)
 {
     for (UShortNode* p = &m_list2c; p; p = p->m_pkNext)
@@ -13212,6 +13262,7 @@ struct Owner
 };
 // Calls FUN_00be0870, clears all RPtr and TPtr members and global arrays, resets quad vectors to g_kQuad, and returns the result.
 // @fnv 0x00b861d0
+// Proposed name (inferred, low confidence): WaterShader::ReleaseResources
 bool Owner::FUN_00b861d0()
 {
     bool r = FUN_00be0870();
@@ -17483,6 +17534,7 @@ struct S_00b81760
 
 // Stores the value of a member field selected by arg into the global DAT_0126f74c.
 // @fnv 0x00b81760
+// Proposed name (inferred, medium confidence): WaterShader::SelectPass
 void S_00b81760::FUN_00b81760(int arg)
 {
     switch (arg)
@@ -18006,6 +18058,7 @@ struct ShadowLightStandIn
 
 // Returns 0 if excluded, else a fade (distance based when castsShadows) times the clamped direction dot product times the largest light range component.
 // @fnv 0x00b9bdf0
+// Proposed name (inferred, low confidence): ShadowSceneLight::GetDirectionalLuminanceAtPoint
 float ShadowLightStandIn::FUN_00b9bdf0(PointB9 pos, PointB9 target, LightStandIn* other)
 {
     LightStandIn* l = light;
@@ -18600,6 +18653,7 @@ int __cdecl UpdateInputFlags(int id, int flags);
 
 // Maps code (575, 648 to 718) to a small id with a switch, defaulting to 0, and returns UpdateInputFlags(id, 0).
 // @fnv 0x00b81d60
+// Proposed name (inferred, low confidence): WaterShader::SetupPassByIndex
 int __stdcall FUN_00b81d60(int code)
 {
     int id = 0;

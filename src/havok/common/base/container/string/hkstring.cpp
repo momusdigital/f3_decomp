@@ -80,6 +80,7 @@ void __cdecl FUN_00cb1090(char* pcDest, const char* pcSrc)
 
 // Compares two byte buffers over n bytes, four at a time, returning -1, 1 or 0 based on the first differing byte.
 // @f3 0x004b20a0
+// Proposed name (inferred, medium confidence): std::char_traits<char>::compare
 #include <string.h>
 int __cdecl FUN_00cb1290(const unsigned char* left,const unsigned char* right,unsigned int count) {
     return memcmp(left,right,count);
@@ -95,6 +96,7 @@ char* __cdecl BSBlendTreadTransfInterpolator_IsEqual(const char* s, int c);
 void __cdecl FUN_00ecddf1(int a, int b, int c, int d);
 
 // @fnv 0x00cb0f50
+// Proposed name (inferred, medium confidence): BSBlendTreadTransfInterpolator::LoadBinary
 void __cdecl FUN_00cb0f50(int a, int b, int c, int d)
 {
     FUN_00ecddf1(a, b, c, d);
@@ -125,6 +127,7 @@ const char* __cdecl BSTreadTransfInterpolator_IsEqual(const char* str, int c)
 void* __cdecl _memmove(void* dst, const void* src, unsigned int count);
 
 // @fnv 0x00cb1260
+// Proposed name (inferred, medium confidence): BSRotAccumTransfInterpolator::LoadBinary
 void* __cdecl FUN_00cb1260(void* dst, const void* src, unsigned int count)
 {
     return _memmove(dst, src, count);
@@ -132,6 +135,7 @@ void* __cdecl FUN_00cb1260(void* dst, const void* src, unsigned int count)
 
 void* __cdecl FUN_00ec7230(char* a, const char* b, int c);
 // @fnv 0x00cb1270
+// Proposed name (inferred, medium confidence): BSRotAccumTransfInterpolator::RegisterStreamables
 void* __cdecl FUN_00cb1270(char* a, const char* b, int c)
 {
     return FUN_00ec7230(a, b, c);
@@ -140,6 +144,7 @@ void* __cdecl FUN_00cb1270(char* a, const char* b, int c)
 extern void __cdecl FUN_00ec61c0(void* dest, int value, unsigned int count);
 
 // @fnv 0x00cb1280
+// Proposed name (inferred, medium confidence): BSRotAccumTransfInterpolator::SaveBinary
 void __cdecl FUN_00cb1280(void* dest, int value, unsigned int count)
 {
     FUN_00ec61c0(dest, value, count);

@@ -88,6 +88,7 @@ void* C_00ab8f40::FUN_00ab8f40(unsigned char f)
 }
 
 struct C_00c235e0 { void* FUN_00c235e0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiGPUProgramCache::ScalarDeletingDestructor
 void* C_00c235e0::FUN_00c235e0(unsigned char f)
 {
     FUN_00c22d70(this);
@@ -125,6 +126,7 @@ extern char DAT_00e8eb7c;
 extern char DAT_00e8f604;
 
 struct S_00acbe10 { void __thiscall FUN_00ad2610(void); };
+// Proposed name (inferred, medium confidence): NiPSysEmitterDeclinationCtlr::CreateObject
 void* FUN_00acbe10()
 {
     S_00acbe10* p = (S_00acbe10*)FUN_0089eb90(0x40);
@@ -137,6 +139,7 @@ void* FUN_00acbe10()
 }
 
 struct S_00ad0bd0 { void __thiscall FUN_00ad2610(void); };
+// Proposed name (inferred, medium confidence): NiPSysAirFieldAirFrictionCtlr::CreateObject
 void* FUN_00ad0bd0()
 {
     S_00ad0bd0* p = (S_00ad0bd0*)FUN_0089eb90(0x40);

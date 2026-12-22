@@ -36,6 +36,7 @@ struct BSFadeNode
 };
 // Allocates a 0x40-byte BSFadeNode, initialises it via InitTimeController, sets its vtable to DAT_010975fc and returns it, or returns 0 on allocation failure.
 // @fnv 0x00a411f0
+// Proposed name (inferred, low confidence): NiFloatExtraDataController::CreateObject
 int* __cdecl FUN_00a411f0()
 {
     int* p = static_cast<int*>(BSFadeNode::operator new(0x40));
@@ -243,6 +244,7 @@ void __fastcall _Call_a5d3a0(void*);
 extern int DAT_01099e54;
 
 // @fnv 0x00a51e10
+// Proposed name (inferred, low confidence): NiBSplineData::CreateObject
 void* __cdecl FUN_00a51e10()
 {
     void* p = BSFadeNode::operator new(0x18);
@@ -611,6 +613,7 @@ struct FUN_00a5d3a0_class
 };
 
 // @fnv 0x00a537f0
+// Proposed name (inferred, low confidence): NiBoolData::CreateObject
 void* FUN_00a537f0()
 {
     FUN_00a5d3a0_class* p = (FUN_00a5d3a0_class*)A51BF0Base::operator new(0x18);
@@ -639,6 +642,7 @@ struct FUN_00a57890_shell
 };
 
 // @fnv 0x00a57890
+// Proposed name (inferred, low confidence): NiTextKey::SetText
 void __thiscall FUN_00a57890_shell::AssignStringRef(const char** apsSource)
 {
     const char* t = *apsSource;
@@ -821,6 +825,7 @@ struct S_00a42290_Cls
     void FUN_00a42290(void* a, unsigned int b, int c);
 };
 // @fnv 0x00a42290
+// Proposed name (inferred, low confidence): NiFloatInterpolator::SetKeys
 void S_00a42290_Cls::FUN_00a42290(void* a, unsigned int b, int c)
 {
     if (b > 0)
@@ -1827,6 +1832,7 @@ struct ObjectState
     unsigned short enabled;
 };
 // @fnv 0x00a5f030
+// Proposed name (inferred, medium confidence): NiNode::CreateObject
 NiObjectBase* __cdecl FUN_00a5f030()
 {
     NiObjectBase* object = static_cast<NiObjectBase*>(FUN_00aa13e0(0xac));
@@ -2973,6 +2979,7 @@ struct FUN_00a5d430_Class
 };
 
 // @fnv 0x00a5d430
+// Proposed name (inferred, medium confidence): NiObject::ProcessClone
 void __thiscall FUN_00a5d430_Class::FUN_00a5d430(unsigned int param_1)
 {
 
@@ -4326,6 +4333,7 @@ class Owner
 
 // Returns false if there is no manager, true if m_iTarget is set (deleting m_pkTask in both), else false if CanAttach fails or true after clearing m_pkTask.
 // @fnv 0x00a5f8b0
+// Proposed name (inferred, low confidence): NiSourceTexture::CreateRendererData
 bool Owner::FUN_00a5f8b0()
 {
     Manager* pkManager = DAT_011f4748;
@@ -4816,6 +4824,7 @@ struct FUN_00a5fa50_Obj
 
 // If DAT_011a9594 is set, acquires DAT_011f4800, calls FUN_00a5f8b0, and releases the critical section.
 // @fnv 0x00a5fa50
+// Proposed name (inferred, medium confidence): NiSourceTexture::PostLinkObject
 void __thiscall FUN_00a5fa50_Obj::FUN_00a5fa50(int param)
 {
     if (DAT_011a9594)

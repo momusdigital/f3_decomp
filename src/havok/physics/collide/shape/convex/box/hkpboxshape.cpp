@@ -27,6 +27,7 @@ struct FUN_00c9db80_class
 };
 
 // @fnv 0x00c9db80
+// Proposed name (inferred, low confidence): LockFreeMapIterator::~LockFreeMapIterator
 void __thiscall FUN_00c9db80_class::FUN_00c9db80()
 {
     *reinterpret_cast<void**>(this) = &DAT_0102e388;

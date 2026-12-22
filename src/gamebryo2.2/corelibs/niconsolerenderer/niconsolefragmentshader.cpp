@@ -60,6 +60,7 @@ struct FUN_00e8d230_shell : NiD3DShader
 };
 
 // @fnv 0x00e8d230
+// Proposed name (inferred, low confidence): NiDX9FragmentShader::EnsureInitialized
 char FUN_00e8d230_shell::EnsureInitialized(int arg)
 {
     if (*(reinterpret_cast<unsigned char*>(this) + 0x10))
@@ -167,6 +168,7 @@ struct FUN_00e8d5f0_Param
 };
 // Rejects a1 >= 1 or a null DAT_0126f74c; for a2->m8 of 0 calls FUN_00b79950, for 2 calls FUN_00b80600, and returns true.
 // @fnv 0x00e8d5f0
+// Proposed name (inferred, medium confidence): NiDX9FragmentShader::SetProgram
 bool __stdcall ProcessShaderParam(unsigned int a1, FUN_00e8d5f0_Param* pParam, void* pUnused)
 {
     if (a1 >= 1)
@@ -336,6 +338,7 @@ void __cdecl FUN_00e8d300()
 __declspec(noreturn) void __cdecl FUN_00e805f0();
 
 // @fnv 0x00e8d310
+// Only jumps to 0x00c078cc.
 void __cdecl FUN_00e8d310()
 {
     FUN_00e805f0();
@@ -343,6 +346,7 @@ void __cdecl FUN_00e8d310()
 
 void __cdecl FUN_00e80580();
 // @fnv 0x00e8d320
+// Only jumps to 0x00c078b7.
 void __cdecl FUN_00e8d320()
 {
     FUN_00e80580();
@@ -351,6 +355,7 @@ void __cdecl FUN_00e8d320()
 void __cdecl FUN_00e80590();
 
 // @fnv 0x00e8d330
+// Only jumps to 0x009330f0.
 void __cdecl FUN_00e8d330()
 {
     FUN_00e80590();

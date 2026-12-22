@@ -117,6 +117,7 @@ struct FUN_00eae9e0_cls
 };
 
 // @fnv 0x00eae9e0
+// Proposed name (inferred, medium confidence): NiCapsuleSphereIntersector::NiCapsuleSphereIntersector
 FUN_00eae9e0_cls* FUN_00eae9e0_cls::InitFromParams(S_00eae9e0_P1* a1, S_00eae9e0_P2* a2, float a3, float a4, float a5,
                                                    int a6)
 {
@@ -402,6 +403,7 @@ class FUN_00eb8ab0
 
 // Destructor that deletes m_pkPrimary and, if it was non-null, also deletes m_pkSecondary.
 // @fnv 0x00eb8ab0
+// Proposed name (inferred, medium confidence): NiOBBNode::~NiOBBNode
 FUN_00eb8ab0::~FUN_00eb8ab0()
 {
     if (m_pkPrimary)
@@ -759,6 +761,7 @@ struct S_00eaedc0_Class
 
 // Sets m_38 and m_3c from a1/a2, computes m_40 as the inverse squared sum of their 0x38 fields, and initializes m_44/m_48 to FLT_MAX.
 // @fnv 0x00eaedc0
+// Proposed name (inferred, medium confidence): NiCapsuleCapsuleIntersector::NiCapsuleCapsuleIntersector
 S_00eaedc0_Class* S_00eaedc0_Class::Initialize(int a1, int a2, float a3, float a4, float a5, int a6)
 {
     FUN_00eae720(a3, a4, a5, a6);
@@ -827,6 +830,7 @@ float __cdecl FUN_00eaf310(const OriginDirectionPair& kSeg0, const OriginDirecti
                            float& fSeg1Param);
 float __cdecl FUN_00eb6150(const NiPoint3& kPnt, const TrianglePointSet& kPgm, float& fPgmParam0, float& fPgmParam1);
 // @fnv 0x00eaff20
+// Proposed name (inferred, low confidence): NiSqrDistance::Compute
 float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointSet& kPgm, float& fR, float& fS,
                            float& fT)
 {
@@ -1502,6 +1506,7 @@ float GetSquaredDistanceToTriangle(const NiPoint3& kPnt, const Triangle3D& kTri,
 
 // Returns the squared distance between segment kSeg and triangle kTri, writing segment parameter fR and triangle parameters fS and fT at the closest points.
 // @fnv 0x00eb1d20
+// Proposed name (inferred, low confidence): NiSqrDistance::Compute
 float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, float& fR, float& fS, float& fT)
 {
     NiPoint3 kDiff = kTri.m_kStartPoint - kSeg.m_kStartPoint;
@@ -2103,6 +2108,7 @@ struct S00eb4de0_Box
 
 // Clamps a point into a box along a direction, accumulating squared distance and computing the line parameter.
 // @fnv 0x00eb4de0
+// Proposed name (inferred, medium confidence): NiSqrDistance::Case0
 static void FUN_00eb4de0(const S00eb4de0_Box& rkBox, int aiAxis0, int aiAxis1, int aiAxis2,
                                               S00eb4de0_V& rkPnt, const S00eb4de0_V& rkDir, float* pfLParam,
                                               float& rfSqrDistance)
@@ -2660,6 +2666,7 @@ float __cdecl DistanceSquaredToSegment(const NiPoint3&, const OriginDirectionPai
 
 // Returns the squared distance from kPnt to the region spanned from m_kStartPoint by m_kPoint1 and m_kPoint2, writing the clamped parameters to fS and fT.
 // @fnv 0x00eb6150
+// Proposed name (inferred, low confidence): NiSqrDistance::Compute
 float __cdecl FUN_00eb6150(const NiPoint3& kPnt, const TrianglePointSet& kPgm, float& fS, float& fT)
 {
     NiPoint3 kDiff = kPgm.m_kStartPoint - kPnt;

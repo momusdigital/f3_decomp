@@ -129,6 +129,7 @@ void __fastcall ReleaseLodObjects(LodShaderBase* shader, int)
 extern "C" void* g_012023c8;
 
 // @fnv 0x00bd5460
+// Returns the NiRTTI object of NiBlendAccumTransformInterpolator.
 void* __cdecl FUN_00bd5460()
 {
     return &g_012023c8;
@@ -388,6 +389,7 @@ struct FUN_00bd5a40_shell
 };
 
 // @fnv 0x00bd5a40
+// Proposed name (inferred, low confidence): RSShader::LoadStagesAndPasses
 bool FUN_00bd5a40_shell::FUN_00bd5a40()
 {
     NiD3DPass::CreateD3DPass(*(NiD3DPass**)((char*)this + 0x6c));

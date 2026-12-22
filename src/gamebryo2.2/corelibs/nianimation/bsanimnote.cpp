@@ -141,6 +141,7 @@ struct BSAnimNotes : NiObject
     bool __thiscall FUN_00a448c0(NiStream&);
 };
 // @fnv 0x00a448c0
+// Proposed name (inferred, medium confidence): BSAnimNotes::RegisterStreamables
 bool __thiscall BSAnimNotes::FUN_00a448c0(NiStream& arStream)
 {
     bool bret = true;
@@ -570,6 +571,7 @@ void C4BF0AnimNote::FUN_00a44bf0(C4BF0StringArray* pkStrings)
 void __cdecl AppendCameraPathEntries();
 
 // @fnv 0x00a44910
+// Only jumps to 0x00922cf0.
 void __cdecl FUN_00a44910()
 {
     AppendCameraPathEntries();

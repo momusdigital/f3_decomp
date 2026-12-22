@@ -398,6 +398,7 @@ struct FUN_00a63a20_Class : NiTMapBaseStub
 };
 
 // @fnv 0x00a63a20
+// Proposed name (inferred, medium confidence): NiTFixedStringMap::ScalarDeletingDestructor
 void* __thiscall FUN_00a63a20_Class::FUN_00a63a20(int flags)
 {
     vtable = &DAT_0109bca4;
@@ -532,6 +533,7 @@ extern char DAT_0109bc64;
 void __cdecl _NiFree(void*);
 
 // @fnv 0x00a63ba0
+// Proposed name (inferred, medium confidence): NiTFixedStringMap::ScalarDeletingDestructor
 void* __thiscall FUN_00a63ba0_Class::FUN_00a63ba0(unsigned char flags)
 {
     vtable = &DAT_0109bd54;
@@ -1726,6 +1728,7 @@ struct FUN_00a693e0_cls
 };
 
 // @fnv 0x00a693e0
+// Proposed name (inferred, low confidence): SettingCollection::~SettingCollection
 void FUN_00a693e0_cls::FUN_00a693e0()
 {
     m_vptr00 = (int)&DAT_0109c28c;
@@ -1745,6 +1748,7 @@ struct FUN_00a69b00
 };
 // Constructor initializing origin bits from globals, unit extents, 0.5 scales, enabled=1 and mode=2.
 // @fnv 0x00a69b00
+// Proposed name (inferred, medium confidence): NiTextureTransform::NiTextureTransform
 FUN_00a69b00::FUN_00a69b00()
     : originXBits(DAT_011f4980), originYBits(DAT_011f4984), originZ(0.f), extentX(1.f), extentY(1.f), scaleX(0.5f),
       scaleY(0.5f), enabled(1), mode(2)
@@ -2470,6 +2474,7 @@ struct FUN_00a77110_info
 };
 
 // @fnv 0x00a77110
+// Proposed name (inferred, low confidence): NiDevImageConverter::ConvertRGBA32ToRGB24
 void __cdecl FUN_00a77110(unsigned int width, unsigned int rows, unsigned int unk0c, unsigned char* dst,
                           unsigned int unk14, FUN_00a77110_info* info, const unsigned char* src)
 {
@@ -4136,6 +4141,7 @@ void __cdecl FUN_00a75f00()
 }
 
 // @fnv 0x00a75f20
+// Proposed name (inferred, low confidence): NiTriBasedGeomData::GetActiveTriangleCount
 unsigned short __fastcall FUN_00a75f20(char* p, int)
 {
     return *reinterpret_cast<unsigned short*>(p + 0x40);

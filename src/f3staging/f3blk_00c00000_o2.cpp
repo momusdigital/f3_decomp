@@ -25,6 +25,7 @@ int __cdecl FUN_00c0afff(void* value)
 }   // namespace f3m_00c0afff
 
 // @f3 0x00c0468a
+// Proposed name (inferred, low confidence): atof
 namespace f3m_00c0468a {
 int __cdecl FUN_00c045e1(void* value, int mode);
 int __cdecl FUN_00c0468a(void* value)

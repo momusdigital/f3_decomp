@@ -300,6 +300,7 @@ struct Base840
 };
 
 // @fnv 0x00a44ce0
+// Only jumps to 0x00571010.
 void Base840::FUN_00a44ce0(NiStream& kStream)
 {
     FUN_00a57c00(kStream);
@@ -497,6 +498,7 @@ ObjA42E* ObjA42E::BSFrustumFOVController_CreateClone(CloningProcessObjA42E& clon
 extern void FUN_00a57c10();
 
 // @fnv 0x00a44cf0
+// Only jumps to bhkEntityListener::~bhkEntityListener (0x004ddfc0).
 void FUN_00a44cf0()
 {
     FUN_00a57c10();

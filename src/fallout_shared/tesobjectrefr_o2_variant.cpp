@@ -2456,6 +2456,7 @@ class NiControllerC9E : public NiObjectC9E
 };
 
 // @fnv 0x00c9ef30
+// Proposed name (inferred, low confidence): bhkSimpleShapePhantom::CreateObject
 NiObjectC9E* NiControllerC9E::FUN_00c9ef30()
 {
     return new NiControllerC9E;
@@ -3135,6 +3136,7 @@ struct ObjectCA06
     ObjectCA06();
 };
 // @fnv 0x00ca06d0
+// Proposed name (inferred, low confidence): bhkBoxShape::CreateObject
 ObjectCA06* __cdecl FUN_00ca06d0()
 {
     return new ObjectCA06;

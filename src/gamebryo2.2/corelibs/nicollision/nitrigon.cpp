@@ -31,6 +31,7 @@ struct EB3830Triangle
 
 // Computes the cross product of m_kEdgeA and m_kEdgeB, normalizes it, and returns the resulting vector.
 // @fnv 0x00eb3830
+// Proposed name (inferred, low confidence): NiTriangle::GetNormal
 EB3830Point3 EB3830Triangle::FUN_00eb3830() const
 {
     EB3830Point3 kNormal = m_kEdgeA.Cross(m_kEdgeB);

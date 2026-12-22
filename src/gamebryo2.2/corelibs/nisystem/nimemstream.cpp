@@ -11,6 +11,7 @@ struct NiMemStream : NiBinaryStream
 };
 
 // @fnv 0x00aa2d70
+// Proposed name (inferred, medium confidence): NiMemStream::Seek
 void __thiscall NiMemStream::FUN_00aa2d70(int iNumBytes)
 {
     int iValue = *(unsigned int*)((char*)this + 0x14) + iNumBytes;
@@ -88,6 +89,7 @@ unsigned int FUN_00aa2e60(NiMemStream* stream, void* dest, unsigned int count)
 int __cdecl SwapBufferBySizes(void*, unsigned int, void*, void*);
 // Copies up to uLen bytes from the stream's buffer at its current position into pData, advances the position, and calls SwapBufferBySizes on the data.
 // @fnv 0x00aa2ec0
+// Proposed name (inferred, low confidence): NiMemStream::MemReadAndSwap
 unsigned int __cdecl FUN_00aa2ec0(NiMemStream* pStream, void* apBuffer, unsigned int auiLength, void* apArgA,
                                   void* apArgB)
 {

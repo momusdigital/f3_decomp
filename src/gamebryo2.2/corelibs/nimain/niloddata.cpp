@@ -60,6 +60,7 @@ struct NiLODData_shell : public NiObject
     void* __thiscall FUN_00aa09f0(int flags);
 };
 // @fnv 0x00aa09f0
+// Proposed name (inferred, medium confidence): NiLODData::ScalarDeletingDestructor
 void* NiLODData_shell::FUN_00aa09f0(int flags)
 {
     *reinterpret_cast<void**>(this) = &DAT_010a2254;

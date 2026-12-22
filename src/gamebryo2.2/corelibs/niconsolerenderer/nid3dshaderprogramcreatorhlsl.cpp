@@ -41,6 +41,7 @@ struct NiD3DVertexShader
 };
 
 // @fnv 0x00be0bf0
+// Proposed name (inferred, low confidence): NiD3DVertexShader::SetSoftwareVertexProcessing
 void NiD3DVertexShader::FUN_00be0bf0(bool bSoftwareVP)
 {
     *(bool*)((char*)this + 0x2c) = bSoftwareVP;
@@ -64,6 +65,7 @@ struct NiD3DShaderProgram
 };
 
 // @fnv 0x00eea540
+// Proposed name (inferred, low confidence): NiD3DShaderProgram::SetCreator
 void __thiscall NiD3DShaderProgram::FUN_00eea540(NiD3DShaderProgramCreator* pkCreator)
 {
     *reinterpret_cast<unsigned int*>(this + 0x1c) = reinterpret_cast<unsigned int>(pkCreator);
@@ -116,6 +118,7 @@ struct NiD3DShaderProgram
 };
 
 // @fnv 0x00be0ab0
+// Proposed name (inferred, medium confidence): NiD3DShaderProgram::SetShaderCode
 void __thiscall NiD3DShaderProgram::SetShaderCode(unsigned int uiSize, void* pvCode)
 {
     m_uiProgramCodeSize = uiSize;
@@ -307,6 +310,7 @@ struct NiD3DHLSLVertexShader : NiD3DVertexShader
 };
 // Replaces the COM-style table pointer at offset 0x44, releasing the old one and AddRef-ing the new one when it differs.
 // @fnv 0x00e95ef0
+// Proposed name (inferred, medium confidence): NiD3DHLSLVertexShader::SetShaderTable
 void NiD3DHLSLVertexShader::SetShaderTable(ID3DXConstantTable* pkTable)
 {
     ID3DXConstantTable* pkOld = *(ID3DXConstantTable**)((char*)this + 0x44);
@@ -1678,6 +1682,7 @@ int F3Twin_00a48480::F3_FUN_00a48480()
 
 // @f3twin 0x00a484a0 of 0x00896dc0
 struct F3Twin_00a484a0 : public FnvCpu_FUN_00e95ee0_CpuObject { int F3_FUN_00a484a0() ; };
+// Proposed name (inferred, low confidence): hkXmlPackfileReader::getUpdateTracker
 int F3Twin_00a484a0::F3_FUN_00a484a0() 
 {
     return value;

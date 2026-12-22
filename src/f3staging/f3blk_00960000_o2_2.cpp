@@ -94,6 +94,7 @@ void FUN_00978100(float* a, S* s)
 }   // namespace f3m_00978100
 
 // @f3 0x0097e3f0
+// Proposed name (inferred, low confidence): calcDistanceSquared
 namespace f3m_0097e3f0 {
 struct Vector97e3 {
     __declspec(align(16)) float x; float y, z, w;
@@ -210,6 +211,7 @@ void __cdecl FUN_0096cd80(hkMatrix3* THIS, const hkMatrix3& aTb, const hkMatrix3
 }   // namespace f3m_0096cd80
 
 // @f3 0x0097b1f0
+// Proposed name (inferred, low confidence): hkpShapeCollection::getAabbWithChildShapes
 namespace f3m_0097b1f0 {
 namespace f3m_0097b1f0 {
 

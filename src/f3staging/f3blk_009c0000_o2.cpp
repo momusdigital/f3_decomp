@@ -71,6 +71,7 @@ FUN_009d5cb0::FUN_009d5cb0(const FUN_009d5cb0& s) : unkB1(s.unkb0, s.unk18)
 }   // namespace f3m_009d5cb0
 
 // @f3 0x009df310
+// Proposed name (inferred, low confidence): hkpConstraintConstructionKit::constrainLinearDof
 namespace f3m_009df310 {
 // FUN_009df310 (variant A)
 struct ListArr {
@@ -176,6 +177,7 @@ void Dispatcher::FUN_009d9510(Result* result, void* arg)
 }   // namespace f3m_009d9510
 
 // @f3 0x009df480
+// Proposed name (inferred, low confidence): hkpConstraintConstructionKit::constrainToAngularDof
 namespace f3m_009df480 {
 extern void __cdecl FUN_00901f10(void* apArray, int aiElemSize);
 
@@ -345,6 +347,7 @@ void caller_of_FUN_009cb0c0()
 }   // namespace f3m_009cb0c0
 
 // @f3 0x009d70e0
+// Proposed name (inferred, low confidence): hkLoader::load
 namespace n9d70e0 {
 struct Factory {
     virtual void v0();
@@ -1186,6 +1189,7 @@ int __cdecl FUN_009d6160(X_9d6160* x) { int r = 1; if (x) r = x->FUN_009d5050(r)
 }   // namespace f3m_009d6160
 
 // @f3 0x009d4ae0
+// Proposed name (inferred, low confidence): hkpStorageSampledHeightFieldShape::getHeightAtImpl
 namespace f3m_009d4ae0 {
 struct O_9d4ae0 { char pad[0x10]; int stride; char pad2[0x4c]; float* data; float FUN_009d4ae0(int x, int y); };
 float O_9d4ae0::FUN_009d4ae0(int x, int y) { return data[stride * y + x]; }
@@ -1460,6 +1464,7 @@ Object* Object::FUN_009d76f0(unsigned char flags){member.FUN_00922cf0();table=&D
 }   // namespace f3m_009d76f0
 
 // @f3 0x009d70c0
+// Proposed name (inferred, low confidence): hkLoader::load
 extern char DAT_01169784;
 namespace f3m_009d70c0 {
 struct O_9d70c0 { int FUN_009d7020(int a, void* tbl, int b, int c); int FUN_009d70c0(int a, int b, int c); };
@@ -1498,6 +1503,7 @@ void* Target::FUN_009df2a0(unsigned int flags)
 }   // namespace f3m_009df2a0
 
 // @f3 0x009d6fd0
+// Proposed name (inferred, low confidence): hkLoader::load
 extern char DAT_01169784;
 namespace f3m_009d6fd0 {
 struct O_9d6fd0 { int FUN_009d6dd0(int a, void* tbl, int b, int c); int FUN_009d6fd0(int a, int b, int c); };
@@ -1505,6 +1511,7 @@ int O_9d6fd0::FUN_009d6fd0(int a, int b, int c) { return FUN_009d6dd0(a, &DAT_01
 }   // namespace f3m_009d6fd0
 
 // @f3 0x009dc810
+// Proposed name (inferred, low confidence): hkpRagdollLimitsData::getRotationA
 namespace f3m_009dc810 {
 struct FUN_009dc810_Class {
     float unk20;
@@ -1850,6 +1857,7 @@ Obj_009c5bb0* __cdecl hkpSphereBoxAgent_createBoxSphereAgent(int, int, int, int 
 }   // namespace f3m_009c5bb0
 
 // @f3 0x009dd0e0
+// Proposed name (inferred, low confidence): hkpPrismaticConstraintData::setMotor
 namespace f3m_009dd0e0 {
 namespace f3m_009dd0e0 {
 
@@ -2932,6 +2940,7 @@ Based2df0* __cdecl hkpMultiSphereAgent_createListBAgent(int a, int b, int c, int
 }
 
 // @f3 0x009dc0f0
+// Proposed name (inferred, medium confidence): hkpWheelConstraintData::hkpWheelConstraintData
 namespace f3m_009dc0f0 {
 namespace wheel_constraint_constructor {
 struct __declspec(align(16)) Vector4 { float x,y,z,w;__forceinline void SetZero(){x=y=z=w=0.0f;} __forceinline void ClearForward(){x=0.0f;y=0.0f;z=0.0f;w=0.0f;} };
@@ -3470,6 +3479,7 @@ hkpGenericConstraintData::hkpGenericConstraintData(FinishLoaded flag):FUN_00d50c
 }   // namespace f3m_009ddec0
 
 // @f3 0x009d7150
+// Proposed name (inferred, low confidence): hkRootLevelContainer::NamedVariant::NamedVariant
 namespace f3m_009d7150 {
 struct FUN_00d46d40_s {const char* name;const char* FUN_00d46d40();};
 namespace named_variant_constructor {
@@ -3479,6 +3489,7 @@ NamedVariant::NamedVariant(const char* n,void* o,FUN_00d46d40_s* t){name=n;objec
 }   // namespace f3m_009d7150
 
 // @f3 0x009df400
+// Proposed name (inferred, low confidence): hkpConstraintConstructionKit::setAngularBasisABodyFrame
 namespace f3m_009df400 {
 namespace scheme_command_append {
 struct Array;void __cdecl FUN_00901f10(Array*,int);
@@ -3490,6 +3501,7 @@ void Owner::FUN_009df400(){scheme->commands.Append(10);linear=true;}
 }   // namespace f3m_009df400
 
 // @f3 0x009df440
+// Proposed name (inferred, low confidence): hkpConstraintConstructionKit::setAngularBasisBBodyFrame
 namespace f3m_009df440 {
 namespace scheme_command_append {
 struct Array;void __cdecl FUN_00901f10(Array*,int);
@@ -3739,6 +3751,7 @@ void* FUN_009cc850(int a, int b, int d, int flag)
 }   // namespace f3m_009cc850
 
 // @f3 0x009dc860
+// Proposed name (inferred, low confidence): hkpRagdollLimitsData::getRotationB
 namespace f3m_009dc860 {
 namespace f3m_009dc860 {
 
@@ -3978,6 +3991,7 @@ void __cdecl finishLoadedObjecthkpMeshShape(void* memory) {
 }   // namespace f3m_009d6d80
 
 // @f3 0x009d6dd0
+// Proposed name (inferred, low confidence): hkLoader::load
 namespace f3m_009d6dd0 {
 namespace slot29d6dd0 {
 struct Alloc {void* FUN_008f6d30(int,int);};extern unsigned DAT_010f3170;extern Alloc*(__stdcall*const DAT_00d9b080)(unsigned);
@@ -4084,6 +4098,7 @@ int __thiscall F3C50Object::FUN_009dfc50(float* values)
 }   // namespace f3m_009dfc50
 
 // @f3 0x009d7090
+// Proposed name (inferred, low confidence): hkLoader::load
 extern unsigned int DAT_011693ac;
 struct RuntimeService{virtual void slot0();virtual void slot4();virtual void slot8();virtual void* GetContext();};
 extern RuntimeService* DAT_010f3438;
@@ -4102,6 +4117,7 @@ int RuntimeOwner::FUN_009d7110(void* key){return FUN_009d70c0(key,DAT_010f3438->
 }   // namespace f3m_009d7110
 
 // @f3 0x009d6ff0
+// Proposed name (inferred, low confidence): hkLoader::load
 extern unsigned int DAT_011693ac;
 extern RuntimeService* DAT_010f3438;
 namespace f3m_009d6ff0 {
@@ -4500,6 +4516,7 @@ int Builder9df7f0::FUN_009df7f0(const Vec9df7f0& v, int type)
 }   // namespace f3m_009df7f0
 
 // @f3 0x009d5e80
+// Proposed name (inferred, low confidence): hkpExtendedMeshShape::ShapesSubpart::operator=
 namespace f3m_009d5e80 {
 namespace f3m_009d5e80 {
 struct Obj9d5e80 {
@@ -4678,6 +4695,7 @@ void Owner::FUN_009d98c0() {
 }   // namespace f3m_009d98c0
 
 // @f3 0x009d7750
+// Proposed name (inferred, medium confidence): PackfileNameFromAddress::nameFromAddress
 extern const char DAT_00dfa2f8[];
 void __cdecl FUN_009233d0(char* d, const char* s, int n);
 int __cdecl FUN_009233f0(const char* s);
@@ -5266,6 +5284,7 @@ else hkpMultiSphereAgent_staticLinearCast(b,a,&copy,&qa,0);
 }   // namespace f3m_009d2f50
 
 // @f3 0x009c0790
+// Proposed name (inferred, medium confidence): hkpSymmetricAgent<hkpMultiRayConvexAgent>::linearCast
 extern int DAT_00e7e9c8;extern float DAT_00de6e60;
 namespace f3m_009c0790 {
 namespace Native1791 {
@@ -5631,6 +5650,7 @@ void __cdecl hkpMultiSphereAgent_staticGetClosestPoints(Wrapper* source, Indirec
 }   // namespace f3m_009d23c0
 
 // @f3 0x009d7190
+// Proposed name (inferred, low confidence): hkRootLevelContainer::NamedVariant::NamedVariant
 namespace f3m_009d7190 {
 struct NodeObj
 {

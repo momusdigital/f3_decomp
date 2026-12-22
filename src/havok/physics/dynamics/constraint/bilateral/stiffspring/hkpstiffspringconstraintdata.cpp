@@ -27,6 +27,7 @@ struct FUN_00d4f070_t : public hkpStiffSpringConstraintData
 };
 
 // @fnv 0x00d4f070
+// Proposed name (inferred, medium confidence): hkpStiffSpringConstraintData::getConstraintInfo
 void* FUN_00d4f070_t::FUN_00d4f070(int aiIndex)
 {
     return FUN_00d21a60(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), aiIndex);

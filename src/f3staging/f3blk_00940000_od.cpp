@@ -879,6 +879,7 @@ S0095e7a0_Skeleton* __cdecl FUN_0095e7a0(S0095e7a0_BodyList* bodies, S0095e7a0_C
 }  // namespace f3m_0095e7a0
 
 // @f3 0x00942350
+// Proposed name (inferred, medium confidence): hkpMultithreadingUtil::workerThreadMain
 // FUN_00942350 = Havok 5.5.0 WorkerThreadFunc (hkpUtilities.lib, hkpMultithreadingUtil.obj; hkpMultithreadingUtil.cpp
 // lines 424-710), the worker thread entry of hkpMultithreadingUtil, with one game-side change: the local stack size
 // is the constant 2000000 instead of state.m_localStackSize. Written from the SDK headers and the library objects

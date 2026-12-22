@@ -441,6 +441,7 @@ S_00d85af0_Cls* S_00d85af0_Cls::AssignFrom(const S_00d85af0_Cls* o)
 struct CpuOpaque;
 extern CpuOpaque DAT_01269514;
 // @fnv 0x00d9f6c0
+// Proposed name (inferred, low confidence): getVtablehkpSpringAction
 CpuOpaque* __cdecl FUN_00d9f6c0()
 {
     return &DAT_01269514;
@@ -761,6 +762,7 @@ unsigned __int64 __cdecl FUN_00d87a40()
 void __cdecl FUN_00d87920();
 
 // @fnv 0x00d87a70
+// Only jumps to 0x00c076d5.
 void __cdecl FUN_00d87a70()
 {
     FUN_00d87920();
@@ -908,6 +910,7 @@ public:
 };
 
 // @fnv 0x00d922a0
+// Proposed name (inferred, low confidence): hkAgent3Bridge_removePoint
 void __cdecl FUN_00d922a0(void* pvContext, hkTargetD92A** ppkTarget, void* pvData)
 {
     (*ppkTarget)->process(pvData);
@@ -931,6 +934,7 @@ public:
 };
 
 // @fnv 0x00d922c0
+// Proposed name (inferred, low confidence): hkAgent3Bridge_commitPotential
 void __cdecl FUN_00d922c0(void* pvContext, hkTargetD922** ppkTarget, void* pvData)
 {
     (*ppkTarget)->process(pvData);
@@ -1658,6 +1662,7 @@ struct BoolResult {
 
 // Returns true if the shape's GetType() is one of 0, 1, 2, 6, 7, 8, 9, 12, 13, 14 or 15, otherwise false.
 // @f3 0x007bb030
+// Proposed name (inferred, medium confidence): CombatWorldStateArray::GetValueName
 extern const char* DAT_00f70708[];
 extern const char* DAT_00f4ebd4[];
 extern const char* DAT_00f70770[];
@@ -2622,6 +2627,7 @@ struct D87aa0Reporter {
 };
 
 // @fnv 0x00d87aa0
+// Proposed name (inferred, low confidence): hkTraceStream::trace
 void __cdecl FUN_00d87aa0(D87aa0Reporter* apReporter, const char* id, const char* fmt, ...)
 {
     for (int i = 0; i < apReporter->m_numFilters; i++) {

@@ -33,6 +33,7 @@ struct FUN_00d2ddd0_class : hkpBvTreeStreamAgentData
 };
 
 // @fnv 0x00d2ddd0
+// Proposed name (inferred, medium confidence): hkpBvTreeStreamAgent::invalidateTim
 void __thiscall FUN_00d2ddd0_class::FUN_00d2ddd0(int aiValue)
 {
     hkAgent1nMachine_InvalidateTim(&m_agentTrack, (void*)aiValue);
@@ -54,6 +55,7 @@ struct OperationAdapter
 };
 // Forwards all five arguments to hkpBvTreeAgent_staticLinearCast.
 // @fnv 0x00d2dd70
+// Proposed name (inferred, medium confidence): hkpBvTreeStreamAgent::linearCast
 void OperationAdapter::FUN_00d2dd70(void* a, void* b, void* c, void* d, void* e)
 {
     hkpBvTreeAgent_staticLinearCast(a, b, c, d, e);
@@ -79,6 +81,7 @@ struct FUN_00d2dda0_class
 extern void __cdecl hkAgent1nMachine_Destroy(void*, int, int, int);
 // Passes unk0c, unk08 and value to hkAgent1nMachine_Destroy with &unk30, then calls finish(1).
 // @fnv 0x00d2dda0
+// Proposed name (inferred, medium confidence): hkpBvTreeStreamAgent::cleanup
 void FUN_00d2dda0_class::FUN_00d2dda0(int value)
 {
     hkAgent1nMachine_Destroy(&unk30, unk0c, unk08, value);

@@ -223,6 +223,7 @@ class hkObjD60B : public hkBaseD60B
 };
 
 // @fnv 0x00d60bd0
+// Proposed name (inferred, medium confidence): hkDebugDisplayHandler::ScalarDeletingDestructor
 hkObjD60B* hkObjD60B::FUN_00d60bd0(unsigned int uiFlags) throw()
 {
     this->hkBaseD60B::~hkBaseD60B();

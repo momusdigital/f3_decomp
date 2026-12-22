@@ -745,6 +745,7 @@ struct Vec4Clamp
 
 // Clamps the vector in v to maxLen by scaling it down when its squared length exceeds maxLen squared.
 // @f3 0x00a02ab0
+// Proposed name (inferred, low confidence): clampVectorLength
 static void __cdecl FUN_00d6b330(Vec4Clamp* apVec, float maxLen)
 {
     float* c = (float*)&apVec->m_vComponents;

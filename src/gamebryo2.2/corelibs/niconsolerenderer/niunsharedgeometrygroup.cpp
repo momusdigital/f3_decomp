@@ -59,6 +59,7 @@ struct FakeVB
 };
 // Releases the vertex buffer chip for the given stream index, clears its slot and deletes the chip.
 // @fnv 0x00e94ee0
+// Proposed name (inferred, medium confidence): NiUnsharedGeometryGroup::ReleaseChip
 void __stdcall FUN_00e94ee0(NiGeometryBufferData* pkBuffData, unsigned int uiStreamIndex)
 {
     NiVBChip* pkChip;

@@ -177,6 +177,7 @@ void This::FUN_00a7e460(Owner* owner, Node* node, Out* out)
 }
 
 // @f3 0x00a7d850
+// Proposed name (inferred, low confidence): hkSimpleConstraintUtil_getPointVelocity
 namespace f3m_00a7d850 {
 namespace hk7d850 {
 struct hkQuadReal { float v[4]; };

@@ -21,6 +21,7 @@ struct FUN_00d1f1e0_class
     int FUN_00d1f1e0();
 };
 
+// Proposed name (inferred, medium confidence): hkpShapeContainer::getNumChildShapes
 int FUN_00d1f1e0_class::FUN_00d1f1e0()
 {
     int count = 0;
@@ -50,6 +51,7 @@ int FUN_00d1f210_cls::FUN_00d1f210(int a1, int a2)
 }
 
 // @fnv 0x00d1f1d0
+// Proposed name (inferred, low confidence): hkpShapeContainer::getCollisionFilterInfo
 int __stdcall FUN_00d1f1d0(int)
 {
     return 0;

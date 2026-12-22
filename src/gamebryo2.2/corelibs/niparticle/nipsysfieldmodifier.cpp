@@ -80,6 +80,7 @@ struct C32060EmitterModifier : C32060Modifier
 };
 
 // @fnv 0x00c32060
+// Proposed name (inferred, medium confidence): NiPSysFieldModifier::IsEqual
 bool C32060EmitterModifier::FUN_00c32060(C32060Object* pkObject)
 {
     if (!C32060Modifier::IsEqual(pkObject))

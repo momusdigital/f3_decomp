@@ -722,6 +722,7 @@ void* C_0042c300::FUN_0042c300(unsigned char f)
 }
 
 struct C_0042dbd0 { void* FUN_0042dbd0(unsigned char f); };
+// Proposed name (inferred, medium confidence): SettingCollectionList::ScalarDeletingDestructor
 void* C_0042dbd0::FUN_0042dbd0(unsigned char f)
 {
     FUN_0042a600(this);
@@ -838,6 +839,7 @@ void* C_004320d0::FUN_004320d0(unsigned char f)
 }
 
 struct C_00432420 { void* FUN_00432420(unsigned char f); };
+// Proposed name (inferred, medium confidence): LockFreeStringMap::ScalarDeletingDestructor
 void* C_00432420::FUN_00432420(unsigned char f)
 {
     FUN_00431f10(this);
@@ -846,6 +848,7 @@ void* C_00432420::FUN_00432420(unsigned char f)
 }
 
 struct C_00432440 { void* FUN_00432440(unsigned char f); };
+// Proposed name (inferred, medium confidence): LockFreeStringMap::ScalarDeletingDestructor
 void* C_00432440::FUN_00432440(unsigned char f)
 {
     FUN_00431f90(this);
@@ -854,6 +857,7 @@ void* C_00432440::FUN_00432440(unsigned char f)
 }
 
 struct C_0043bac0 { void* FUN_0043bac0(unsigned char f); };
+// Proposed name (inferred, medium confidence): SettingT::ScalarDeletingDestructor
 void* C_0043bac0::FUN_0043bac0(unsigned char f)
 {
     FUN_0043ba00(this);
@@ -2108,6 +2112,7 @@ void* C_00561510::FUN_00561510(unsigned char f)
 }
 
 struct C_00563aa0 { void* FUN_00563aa0(unsigned char f); };
+// Proposed name (inferred, medium confidence): TESSkill::ScalarDeletingDestructor
 void* C_00563aa0::FUN_00563aa0(unsigned char f)
 {
     FUN_005635c0(this);
@@ -2406,6 +2411,7 @@ void* C_005af1f0::FUN_005af1f0(unsigned char f)
 }
 
 struct C_005af850 { void* FUN_005af850(unsigned char f); };
+// Proposed name (inferred, medium confidence): BSPointerListBase::ScalarDeletingDestructor
 void* C_005af850::FUN_005af850(unsigned char f)
 {
     FUN_005af710(this);
@@ -2972,6 +2978,7 @@ void* C_0062dc80::FUN_0062dc80(unsigned char f)
 }
 
 struct C_0062ddb0 { void* FUN_0062ddb0(unsigned char f); };
+// Proposed name (inferred, medium confidence): TextEditMenu::ScalarDeletingDestructor
 void* C_0062ddb0::FUN_0062ddb0(unsigned char f)
 {
     FUN_0062dd40(this);
@@ -3313,6 +3320,7 @@ void* C_006987d0::FUN_006987d0(unsigned char f)
 }
 
 struct C_0069b1e0 { void* FUN_0069b1e0(unsigned char f); };
+// Proposed name (inferred, medium confidence): FORenderedMenu::ScalarDeletingDestructor
 void* C_0069b1e0::FUN_0069b1e0(unsigned char f)
 {
     FUN_0069af10(this);
@@ -3933,6 +3941,7 @@ void* C_00763770::FUN_00763770(unsigned char f)
 }
 
 struct C_007641a0 { void* FUN_007641a0(unsigned char f); };
+// Proposed name (inferred, medium confidence): MiddleLowProcess::ScalarDeletingDestructor
 void* C_007641a0::FUN_007641a0(unsigned char f)
 {
     FUN_007637f0(this);
@@ -4220,6 +4229,7 @@ void* C_007f0120::FUN_007f0120(unsigned char f)
 }
 
 struct C_007f1020 { void* FUN_007f1020(unsigned char f); };
+// Proposed name (inferred, medium confidence): SearchPackage::ScalarDeletingDestructor
 void* C_007f1020::FUN_007f1020(unsigned char f)
 {
     FUN_007f0fa0(this);
@@ -4292,6 +4302,7 @@ void* C_007fbbb0::FUN_007fbbb0(unsigned char f)
 }
 
 struct C_00816660 { void* FUN_00816660(unsigned char f); };
+// Deleting destructor shared by NiBoxCapsuleIntersector, NiBoxSphereIntersector, NiCapsuleCapsuleIntersector and others (their vtables' first entry).
 void* C_00816660::FUN_00816660(unsigned char f)
 {
     FUN_00811450(this);
@@ -4300,6 +4311,7 @@ void* C_00816660::FUN_00816660(unsigned char f)
 }
 
 struct C_0081a040 { void* FUN_0081a040(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiOBBNode::ScalarDeletingDestructor
 void* C_0081a040::FUN_0081a040(unsigned char f)
 {
     FUN_0081b860(this);
@@ -4343,6 +4355,7 @@ void* C_00845fc0::FUN_00845fc0(unsigned char f)
 }
 
 struct C_0086bc90 { void* FUN_0086bc90(unsigned char f); };
+// Proposed name (inferred, medium confidence): BSMap::ScalarDeletingDestructor
 void* C_0086bc90::FUN_0086bc90(unsigned char f)
 {
     FUN_0086bbe0(this);
@@ -4351,6 +4364,7 @@ void* C_0086bc90::FUN_0086bc90(unsigned char f)
 }
 
 struct C_0086d2b0 { void* FUN_0086d2b0(unsigned char f); };
+// Proposed name (inferred, medium confidence): ZeroOverheadHeap::ScalarDeletingDestructor
 void* C_0086d2b0::FUN_0086d2b0(unsigned char f)
 {
     FUN_0086d1e0(this);
@@ -4406,6 +4420,7 @@ void* C_008901b0::FUN_008901b0(unsigned char f)
 }
 
 struct C_00898250 { void* FUN_00898250(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTStringTemplateMap::ScalarDeletingDestructor
 void* C_00898250::FUN_00898250(unsigned char f)
 {
     FUN_00898080(this);
@@ -4414,6 +4429,7 @@ void* C_00898250::FUN_00898250(unsigned char f)
 }
 
 struct C_008982f0 { void* FUN_008982f0(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTStringTemplateMap::ScalarDeletingDestructor
 void* C_008982f0::FUN_008982f0(unsigned char f)
 {
     FUN_008980f0(this);
@@ -4422,6 +4438,7 @@ void* C_008982f0::FUN_008982f0(unsigned char f)
 }
 
 struct C_00898390 { void* FUN_00898390(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiTStringTemplateMap::ScalarDeletingDestructor
 void* C_00898390::FUN_00898390(unsigned char f)
 {
     FUN_00898160(this);
@@ -4505,6 +4522,7 @@ void* C_0092f5f0::FUN_0092f5f0(unsigned char f)
 }
 
 struct C_0094cc70 { void* FUN_0094cc70(unsigned char f); };
+// Proposed name (inferred, medium confidence): hkBallSocketChainCinfo::ScalarDeletingDestructor
 void* C_0094cc70::FUN_0094cc70(unsigned char f)
 {
     FUN_0094cbf0(this);
@@ -4875,6 +4893,7 @@ void* C_00bce570::FUN_00bce570(unsigned char f)
 }
 
 struct C_00bcf4e0 { void* FUN_00bcf4e0(unsigned char f); };
+// Proposed name (inferred, medium confidence): BSWin32TaskletGroupData::ScalarDeletingDestructor
 void* C_00bcf4e0::FUN_00bcf4e0(unsigned char f)
 {
     FUN_00bcf440(this);
@@ -4910,6 +4929,7 @@ void* C_00bd0e20::FUN_00bd0e20(unsigned char f)
 }
 
 struct C_00bd3c10 { void* FUN_00bd3c10(unsigned char f); };
+// Proposed name (inferred, medium confidence): BSAudioManager::ScalarDeletingDestructor
 void* C_00bd3c10::FUN_00bd3c10(unsigned char f)
 {
     FUN_00bd1ff0(this);
@@ -4918,6 +4938,7 @@ void* C_00bd3c10::FUN_00bd3c10(unsigned char f)
 }
 
 struct C_00bd8390 { void* FUN_00bd8390(unsigned char f); };
+// Proposed name (inferred, medium confidence): BSWin32AudioListener::ScalarDeletingDestructor
 void* C_00bd8390::FUN_00bd8390(unsigned char f)
 {
     FUN_00bd8270(this);
@@ -4980,6 +5001,7 @@ void* C_00bebb90::FUN_00bebb90(unsigned char f)
 }
 
 struct C_00bf1a90 { void* FUN_00bf1a90(unsigned char f); };
+// Proposed name (inferred, medium confidence): TileText::ScalarDeletingDestructor
 void* C_00bf1a90::FUN_00bf1a90(unsigned char f)
 {
     FUN_00bf1a20(this);

@@ -20,6 +20,7 @@ void* C_00854110::FUN_00854110(unsigned char f)
 }
 
 struct C_0086b240 { void* FUN_0086b240(unsigned char); };
+// Proposed name (inferred, medium confidence): NiAccumulator::ScalarDeletingDestructor
 void* C_0086b240::FUN_0086b240(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e27c14;

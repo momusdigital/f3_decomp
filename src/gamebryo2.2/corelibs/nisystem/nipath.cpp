@@ -1,6 +1,7 @@
 #include "f3_common.h"
 // src/gamebryo2.2/corelibs/nisystem/nipath.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nisystem/nipath.cpp)
 
+// Proposed name (inferred, low confidence): NiPath::RemoveDoubleBackslashes
 #include <string.h>
 // Converts forward slashes to backslashes, removes repeated backslashes after the first two characters, and returns whether either change occurred.
 // @fnv 0x00aa2a00

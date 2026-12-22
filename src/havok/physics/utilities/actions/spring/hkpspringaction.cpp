@@ -6,6 +6,7 @@
 extern int g_unk01269168;
 
 // @fnv 0x00cf4ef0
+// Returns the NiRTTI object of bhkConvexSweepShape.
 int* __cdecl FUN_00cf4ef0()
 {
     return &g_unk01269168;

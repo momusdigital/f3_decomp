@@ -69,6 +69,7 @@ void FUN_00e3b7d0(FUN_00e3b7d0_object* object, int index, int bit)
 
 
 // @fnv 0x00e3b670
+// Proposed name (inferred, low confidence): hkpPoweredChainData::getType
 int __cdecl FUN_00e3b670()
 {
     return 102;

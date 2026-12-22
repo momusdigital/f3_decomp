@@ -123,6 +123,7 @@ extern "C" void __cdecl FUN_00daf8e0();
 
 // Stores four function pointers (FUN_00d3f620, FUN_00d3f6a0, FUN_00d3fb20, FUN_00daf8e0) into the first four slots of the object at p.
 // @fnv 0x00d3fce0
+// Proposed name (inferred, low confidence): hkpSphereSphereAgent::initAgentFunc
 void __cdecl FUN_00d3fce0(void* apObject)
 {
     void** a = (void**)apObject;
@@ -250,6 +251,7 @@ struct FUN_00d27f50_Obj {
 };
 
 // @fnv 0x00d27f50
+// Proposed name (inferred, low confidence): hkArray::insertAt
 void __thiscall FUN_00d27f50_Obj::FUN_00d27f50(int aFirst, int aSecond) {
     this->Insert(aFirst, aSecond, 1);
 }
@@ -1412,6 +1414,7 @@ struct FUN_00d26210
     FUN_00d26210(char construct);
 };
 // @fnv 0x00d26210
+// Proposed name (inferred, medium confidence): ObjectListener::ScalarDeletingDestructor
 FUN_00d26210::FUN_00d26210(char construct)
 {
     m_ppVirtualMethodTable = &DAT_0101e594;
@@ -1552,6 +1555,7 @@ struct FnvCpu_FUN_00d2c7d0_CpuInterface {
     virtual void Invoke(int value);
 };
 // @fnv 0x00d2c7d0
+// Proposed name (inferred, low confidence): cleanupLoadedObjecthkpStorageSampledHeightFieldShape
 void __cdecl FUN_00d2c7d0(FnvCpu_FUN_00d2c7d0_CpuInterface* object)
 {
     object->Invoke(0);

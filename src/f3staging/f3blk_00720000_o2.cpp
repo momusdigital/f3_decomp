@@ -2768,6 +2768,7 @@ void FUN_00720f20_cls::Actor_UpdateAnimation(float a1)
 }
 
 // @f3 0x0073bb90
+// Proposed name (inferred, medium confidence): HighProcess::GetRadiationDelta
 namespace f3m_0073bb90 {
 
 struct Cls_0073bb90 {
@@ -22038,6 +22039,7 @@ void S_0073b310::FUN_0073b310(unsigned char a) {
 }   // namespace f3m_0073b310
 
 // @f3 0x0073b330
+// Proposed name (inferred, low confidence): MiddleHighProcess::SetIsSummonedCreature
 namespace f3m_0073b330 {
 struct Foo {
     void FUN_0073b330(unsigned char a);
@@ -22853,6 +22855,7 @@ int FUN_00728c30_This::NiGeomMorpherController_GetNumTargets() {
 }   // namespace f3m_00728c30
 
 // @f3 0x00730960
+// Proposed name (inferred, low confidence): HighProcess::GetHeadTrackTarget
 namespace f3m_00730960 {
 class StandIn_730960
 {
@@ -26334,6 +26337,7 @@ void* Owner::FUN_00730940() {
 }   // namespace f3m_00730940
 
 // @f3 0x0073b6f0
+// Proposed name (inferred, low confidence): HighProcess::GetActorSoundHandle
 namespace f3m_0073b6f0 {
 namespace SlotCopyA {
 struct Slot {unsigned int value;bool enabled;unsigned int extra;Slot(const Slot& s):value(s.value),enabled(s.enabled),extra(s.extra){} };
@@ -27895,6 +27899,7 @@ void Owner::FUN_00725550(int unused){value=0;EnterCriticalSection(&DAT_0107b118)
 }
 
 // @f3 0x0073b720
+// Proposed name (inferred, low confidence): HighProcess::SetActorSoundHandle
 namespace f3m_0073b720 {
 namespace SetSlotA {
 struct Slot {unsigned int value;unsigned char enabled;unsigned int extra;};
@@ -40354,6 +40359,7 @@ void A11Ref::FUN_0072e5f0(int a)
 }   // namespace f3m_0072e5f0
 
 // @f3 0x00726570
+// Proposed name (inferred, low confidence): AITaskManager::AITaskManager
 namespace f3m_00726570 {
 struct PoolEntry { int unk00; int unk04; int unk08; int unk0C; };
 struct PoolB {
@@ -41743,6 +41749,7 @@ void Owner::FUN_00731590(Actor* actor,Item* item,int id) { if(!((bool (__thiscal
 }   // namespace f3m_00731590
 
 // @f3 0x0073b580
+// Proposed name (inferred, low confidence): MiddleHighProcess::GetSitSleepState
 namespace f3m_0073b580 {
 class Owner218 {
 public:
@@ -45366,6 +45373,7 @@ void SetCameraShakeData(float x, float y) {
 }   // namespace f3m_00727db0
 
 // @f3 0x0072b070
+// Proposed name (inferred, medium confidence): DetectionState::DetectionState
 namespace f3m_0072b070 {
 namespace N72B070 {
 struct FUN_0072b070 {
@@ -54539,6 +54547,7 @@ void Q729::FUN_00729fe0(unsigned index)
 }   // namespace f3m_00729fe0
 
 // @f3 0x00725e10
+// Proposed name (inferred, medium confidence): BSTStaticFreeList::BSTStaticFreeList
 namespace f3m_00725e10 {
 struct FUN_00725110 { int unk00; int unk04; int unk08; int link; FUN_00725110(); ~FUN_00725110(); };
 struct FreeList725 {
@@ -72832,6 +72841,7 @@ keepController:
 }
 
 // @f3 0x007250b0
+// Proposed name (inferred, low confidence): BSTStaticFreeList::PushList
 namespace f3m_007250b0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 namespace workerB7250b0 {

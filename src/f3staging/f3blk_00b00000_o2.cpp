@@ -6458,6 +6458,7 @@ void FUN_00b0f5d0_List::FUN_00b0f5d0(void* const& value)
 }   // namespace f3m_00b0f5d0
 
 // @f3 0x00b09cb0
+// Proposed name (inferred, low confidence): BSSimpleArray::ScalarDeletingDestructor
 namespace f3m_00b09cb0 {
 class MemoryManager { public: void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern void (__stdcall *DAT_00e967b0)(void*);

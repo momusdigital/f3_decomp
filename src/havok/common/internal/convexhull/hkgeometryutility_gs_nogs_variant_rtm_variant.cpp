@@ -137,6 +137,7 @@ static __forceinline int S00d5a6e0_FindCol(const float* sub, int start)
 }
 
 // @f3 0x009e8c20
+// Proposed name (inferred, low confidence): hkpGeometryUtility::diagonalizeSymmetricMatrix
 extern "C" void _ReadWriteBarrier();
 
 hkBool __cdecl FUN_00d5a6e0(float m[3][4], int maxIterations)

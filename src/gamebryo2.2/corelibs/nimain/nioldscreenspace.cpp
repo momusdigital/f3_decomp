@@ -22,6 +22,7 @@ struct BSFadeNode
 extern void* DAT_0109f81c;
 
 // @fnv 0x00a8ff80
+// Proposed name (inferred, medium confidence): NiParticles::CreateObject
 void* __cdecl FUN_00a8ff80()
 {
     void* p = BSFadeNode::operator new(0xc4);
@@ -2077,6 +2078,7 @@ class CameraA91F : public NiCameraA91F
 
 // Calls the base stream routine, re-adds the original elements of both arrays, then calls FUN_00a2e620 on each.
 // @fnv 0x00a91f00
+// Proposed name (inferred, medium confidence): NiScreenSpaceCamera::LinkObject
 void CameraA91F::FUN_00a91f00(NiStream& kStream)
 {
     FUN_00a711d0(kStream);

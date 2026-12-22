@@ -53,6 +53,7 @@ struct CF6DE0PhantomBroadPhaseListener
 };
 
 // @fnv 0x00cf6de0
+// Proposed name (inferred, medium confidence): hkpPhantomBroadPhaseListener::addCollisionPair
 void CF6DE0PhantomBroadPhaseListener::FUN_00cf6de0(CF6DE0HandlePair& pair)
 {
     if (pair.m_kPointA->m_type == 2)

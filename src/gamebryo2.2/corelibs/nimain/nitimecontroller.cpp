@@ -182,6 +182,7 @@ struct TCReg : NiObject
 };
 // Registers the object's streamables with kStream, then registers the streamables of the stored NiObject if present; returns false if the base registration fails.
 // @fnv 0x00a6d0f0
+// Proposed name (inferred, medium confidence): NiTimeController::RegisterStreamables
 bool __fastcall FUN_00a6d0f0(TCReg* p, int edx, NiStream& kStream)
 {
     if (!p->NiObject::RegisterStreamables(kStream))
@@ -517,6 +518,7 @@ struct NiTimeController_Luna : NiTimeController
 };
 // Loads a time controller from a stream: base object, flags, frequency, phase, key times, and version-dependent flag fixups.
 // @fnv 0x00a6d5e0
+// Proposed name (inferred, medium confidence): NiTimeController::LoadBinary
 void NiTimeController_Luna::FUN_00a6d5e0(NiStream& kStream)
 {
     NiObject::LoadBinary(kStream);
@@ -783,6 +785,7 @@ struct FUN_00a6d730_shell : NiTimeController
     void FUN_00a6d730(Stream_a6d730&);
 };
 // @fnv 0x00a6d730
+// Proposed name (inferred, medium confidence): NiTimeController::SaveBinary
 void FUN_00a6d730_shell::FUN_00a6d730(Stream_a6d730& stream)
 {
     FUN_00a89af0(stream);
@@ -1010,6 +1013,7 @@ class FUN_00a362f0_cls
 
 // Initializes all fields of FUN_00a362f0_cls with global constants and returns this.
 // @fnv 0x00a362f0
+// Proposed name (inferred, low confidence): NiBlendAccumTransformInterpolator::AccumData::AccumData
 void* FUN_00a362f0_cls::FUN_00a362f0()
 {
     volatile float* __restrict p = (float*)this;
@@ -1156,6 +1160,7 @@ class NiTimeControllerCM : public NiTimeController
 };
 
 // @fnv 0x00a6cfe0
+// Proposed name (inferred, medium confidence): NiTimeController::CopyMembers
 void NiTimeControllerCM::FUN_00a6cfe0(NiTimeController* pkDest, CloningProcess& kCloning)
 {
     NiObject::CopyMemberData(pkDest, kCloning);

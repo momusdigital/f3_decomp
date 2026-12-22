@@ -4,12 +4,14 @@
 #include "havok/hkpDisableEntityCollisionFilter.h"
 
 // @fnv 0x00e467b0
+// Proposed name (inferred, low confidence): hkpPairwiseCollisionFilter::isCollisionEnabled
 void __stdcall FUN_00e467b0(char* flag, int a, int b)
 {
     *flag = 1;
 }
 
 // @fnv 0x00e46780
+// Proposed name (inferred, low confidence): hkpPairwiseCollisionFilter::isCollisionEnabled
 void __stdcall FUN_00e46780(unsigned char* flag, int p2, int p3, int p4, int p5, int p6)
 {
     *flag = 1;
@@ -24,6 +26,7 @@ void __stdcall FUN_00e46790(char* flag, int a, int b, int c, int d)
 }
 
 // @fnv 0x00e467a0
+// Proposed name (inferred, low confidence): hkpPairwiseCollisionFilter::isCollisionEnabled
 void __stdcall FUN_00e467a0(char* flag, int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     *flag = 1;

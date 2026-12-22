@@ -532,6 +532,7 @@ void FUN_00d865c0()
     DAT_0117a608.FUN_007bb010(&ARG_00eb9fb8, &ARG_0108f480);
 }
 
+// Start-up code: builds the NiRTTI object of NiD3DDefaultShader.
 void FUN_00d86620()
 {
     DAT_0117a620.FUN_007bb010(&ARG_00eba118, &ARG_01091988);

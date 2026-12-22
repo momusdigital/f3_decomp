@@ -182,6 +182,7 @@ struct FUN_00d2bb60_cls
 };
 
 // @fnv 0x00d2bb60
+// Proposed name (inferred, low confidence): hkBufferedStreamReader::seekTellSupported
 int __fastcall FUN_00d2bb60(FUN_00d2bb60_cls* self, int unused, int value)
 {
     self->m_pObject->v9(value);
@@ -397,6 +398,7 @@ class BufWriterMarkD2B9
     int Flush();
 };
 // @fnv 0x00d2b900
+// Proposed name (inferred, low confidence): hkBufferedStreamReader::prepareBufferForRefill
 void BufWriterMarkD2B9::FUN_00d2b900() throw()
 {
     if (m_iReadPos < 0)

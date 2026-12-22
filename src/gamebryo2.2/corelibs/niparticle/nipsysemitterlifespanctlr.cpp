@@ -12,6 +12,7 @@ struct NiPSysEmitterLifeSpanCtlr : NiPSysModifierFloatCtlr
 };
 
 // @fnv 0x00c2b660
+// Proposed name (inferred, low confidence): NiPSysEmitterLifeSpanCtlr::GetModValue
 void __thiscall NiPSysEmitterLifeSpanCtlr::FUN_00c2b660(float& fValue)
 {
     void* p = *(void**)((char*)this + 0x3c);
@@ -31,6 +32,7 @@ struct NiPSysEmitterLifeSpanCtlr : NiPSysModifierFloatCtlr
 };
 
 // @fnv 0x00c2b670
+// Proposed name (inferred, low confidence): NiPSysEmitterLifeSpanCtlr::SetModValue
 void NiPSysEmitterLifeSpanCtlr::FUN_00c2b670(float fValue)
 {
     void* p = *(void**)((char*)this + 0x3c);

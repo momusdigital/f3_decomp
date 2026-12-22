@@ -81,6 +81,7 @@ struct BSFadeNode : _Call_a5d3a0
 };
 extern int DAT_0109e574;
 // @fnv 0x00a84d30
+// Proposed name (inferred, medium confidence): NiSkinData::CreateObject
 void* __cdecl FUN_00a84d30()
 {
     void* p = BSFadeNode::operator new(0x48);

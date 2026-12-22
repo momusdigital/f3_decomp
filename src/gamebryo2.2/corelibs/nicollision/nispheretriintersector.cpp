@@ -30,6 +30,7 @@ struct CollisionGeometry
     float __thiscall FUN_00eb5bf0(const Vector3*, const Vector3*, float);
 };
 // @fnv 0x00eb5bf0
+// Proposed name (inferred, low confidence): NiSphereTriIntersector::Evaluate
 float __thiscall CollisionGeometry::FUN_00eb5bf0(const Vector3* motion, const Vector3* translation, float amount)
 {
     Vector3 scaledMotion(motion->x * amount, motion->y * amount, motion->z * amount);

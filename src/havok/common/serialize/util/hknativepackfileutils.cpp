@@ -7,6 +7,7 @@ struct FUN_00dc0ed0_class
 };
 
 // @f3 0x00594950
+// Proposed name (inferred, low confidence): std::vector::_Destroy
 void __cdecl FUN_00594470(int first, int second, FUN_00dc0ed0_class* object, int repeated);
 void FUN_00dc0ed0_class::FUN_00dc0ed0(int first, volatile int second) {
     FUN_00594470(first, second, this, second);
@@ -125,6 +126,7 @@ struct S_00dc0de0_Array
 extern char DAT_010d6ab4[];
 
 // @fnv 0x00dc0eb0
+// Proposed name (inferred, low confidence): getVtablehkpTriSampledHeightFieldCollection
 void* __cdecl FUN_00dc0eb0()
 {
     return DAT_010d6ab4;

@@ -464,6 +464,7 @@ struct FUN_00a4e410_shell
 };
 
 // @fnv 0x00a4e410
+// Proposed name (inferred, medium confidence): NiTransformData::GetSequenceData
 void FUN_00a4e410_shell::FUN_00a4e410(float fA, float fB, PSysPtr4e4<PSysData4e4>& spOut)
 {
     PSysData4e4* pkData = 0;

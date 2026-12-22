@@ -14,6 +14,7 @@ struct NiPSysEmitterDeclinationVarCtlr : NiPSysModifierFloatCtlr
 };
 
 // @fnv 0x00c2a0b0
+// Proposed name (inferred, low confidence): NiPSysInitialRotAngleVarCtlr::SetModValue
 void NiPSysEmitterDeclinationVarCtlr::FUN_00c2a0b0(float fValue)
 {
     m_pFloatCtlr->fTarget = fValue;
@@ -30,6 +31,7 @@ struct NiPSysEmitterDeclinationVarCtlr : NiPSysModifierFloatCtlr
 };
 
 // @fnv 0x00c2b8c0
+// Proposed name (inferred, low confidence): NiPSysInitialRotAngleVarCtlr::GetModValue
 void NiPSysEmitterDeclinationVarCtlr::FUN_00c2b8c0(float& fValue)
 {
     NiPSysModifierFloatCtlr* p = *(NiPSysModifierFloatCtlr**)((char*)this + 0x3c);

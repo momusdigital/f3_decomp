@@ -27,6 +27,7 @@ const hkVariant* hkClassMember_FUN_00d86960::FUN_00d86960(const char* name) cons
 extern char DAT_011b6ab0;
 
 // @fnv 0x00d868a0
+// Proposed name (inferred, low confidence): hkClassMember::getClassMemberTypeProperties
 char* __cdecl FUN_00d868a0(int index)
 {
     return &DAT_011b6ab0 + index * 12;
@@ -76,6 +77,7 @@ struct TestClass : public hkClassMember
 };
 
 // @fnv 0x00d86910
+// Proposed name (inferred, low confidence): hkClassMember::getClass
 const hkClass* TestClass::FUN_00d86910() const
 {
     return this->m_class;

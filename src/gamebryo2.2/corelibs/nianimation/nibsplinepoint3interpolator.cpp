@@ -47,6 +47,7 @@ struct FUN_00a506f0_shell
 };
 
 // @fnv 0x00a506f0
+// Proposed name (inferred, medium confidence): NiFogProperty::ScalarDeletingDestructor
 void* FUN_00a506f0_shell::FUN_00a506f0(unsigned char a2)
 {
     FUN_00a57f80(this);

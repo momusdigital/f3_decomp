@@ -2827,6 +2827,7 @@ struct SystemWorld : hkpWorld {
 };
 // Updates the physics system's entities, phantoms, actions and constraints, using bulk calls when no null entries are present and per-entry calls otherwise.
 // @fnv 0x00c97f80
+// Proposed name (inferred, medium confidence): hkpWorld::addPhysicsSystem
 void SystemWorld::FUN_00c97f80(PhysicsSystem* system) {
     if (system->entities.m_iElementCount > 0) {
         if (findNull(system->entities) == -1) {
@@ -2919,6 +2920,7 @@ public:
 };
 
 // @fnv 0x00c980d0
+// Proposed name (inferred, medium confidence): hkpWorld::removePhysicsSystem
 void hkpWorldC980::FUN_00c980d0(const hkpPhysicsSystemC980* pkSys) throw()
 {
     for (int c = 0; c < pkSys->getConstraints().GetLogicalSize(); ++c) {
@@ -3173,6 +3175,7 @@ public:
 };
 
 // @f3 0x00909410
+// Proposed name (inferred, medium confidence): hkDebugDisplay::displayLine
 // hkCriticalSection: m_section (a CRITICAL_SECTION) and two words the Fallout 3 build resets on leave.
 struct ListenerLockStand
 {
@@ -6876,6 +6879,7 @@ public:
 };
 
 // @fnv 0x00ce52e0
+// Proposed name (inferred, low confidence): hkQsTransform::setFromTransform
 void Ce52e0Helper::FUN_00ce52e0(int a)
 {
     SetFromInput(&a, a);
@@ -9561,6 +9565,7 @@ namespace fnv_00c982c0 {
 
 
 // @fnv 0x00c982c0
+// Proposed name (inferred, low confidence): hkpPairwiseCollisionFilter::isCollisionEnabled
 void __stdcall FUN_00c982c0(unsigned char* out, int a1, int a2, int a3, int a4)
 {
     *out = 1;

@@ -56,6 +56,7 @@ struct NiTextKeyExtraData : NiMemObject
 };
 
 // @fnv 0x00a46ed0
+// Proposed name (inferred, medium confidence): LoadedFile::ScalarDeletingDestructor
 void* __thiscall NiTextKeyExtraData::FUN_00a46ed0(unsigned int flags)
 {
     DestroyKeyList();

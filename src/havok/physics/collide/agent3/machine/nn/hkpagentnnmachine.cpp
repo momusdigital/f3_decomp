@@ -440,6 +440,7 @@ struct ItemStack
 void __cdecl FUN_00cfea30(ItemStack* s, int value, int a, int b);
 
 // @fnv 0x00cfed90
+// Proposed name (inferred, low confidence): hkAgentNnMachine_DestroyTrack
 void __cdecl FUN_00cfed90(ItemStack* s, int a, int b)
 {
     if (s->m_uiItemCount != 0)

@@ -2261,6 +2261,7 @@ struct Elem20
     }
 };
 // @fnv 0x00a2ab40
+// Proposed name (inferred, low confidence): NiLinRotKey::CreateArray
 void* FUN_00a2ab40(unsigned int count)
 {
     return new Elem20[count];
@@ -2289,6 +2290,7 @@ struct A2ABC0Key
     }
 };
 // @fnv 0x00a2abc0
+// Proposed name (inferred, low confidence): NiStepRotKey::CreateFromStream
 void* FUN_00a2abc0(A2ABC0Stream* s, unsigned int count)
 {
     A2ABC0Key* p = new A2ABC0Key[count];
@@ -2498,6 +2500,7 @@ void NiColorKey_GenInterpDefault(RotKeyQuat* pkResult, float fTime, TimedRotatio
                   unsigned int uiKeySize);
 
 // @fnv 0x00a2a390
+// Proposed name (inferred, low confidence): NiLinColorKey::Insert
 bool FUN_00a2a390(float fTime, TimedRotationKey*& pkKeys, unsigned int& uiNumKeys)
 {
     TimedRotationKey* pkOld = pkKeys;
@@ -2551,6 +2554,7 @@ ColorKeyValue* __cdecl SampleKeyedVec4(ColorKeyValue* pkOut, float fTime, ColorK
 void __cdecl FUN_00a28ab0(ColorKey* pkKeys, unsigned int ItemUpdateArray, unsigned int uiStride);
 
 // @fnv 0x00a2ac30
+// Proposed name (inferred, medium confidence): NiLinRotKey::Insert
 bool FUN_00a2ac30(float fTime, ColorKey** ppkKeys, unsigned int* puiNumKeys)
 {
     ColorKey* pkKeys = *ppkKeys;
@@ -2771,6 +2775,7 @@ struct QuatKey
 QuatR NiColorKey_GenInterpDefault(float t, QuatKey* keys, int type, unsigned int count, unsigned int stride);
 
 // @fnv 0x00a2d000
+// Proposed name (inferred, low confidence): NiStepColorKey::Insert
 bool FUN_00a2d000(float t, QuatKey** pKeys, unsigned int* pCount)
 {
     QuatKey* keys = *pKeys;
@@ -2829,6 +2834,7 @@ A2D6C0Quaternion __cdecl SampleKeyedVec4(float fTime, A2D6C0RotKey* pkKeys, int 
 void __cdecl FUN_00a28ab0(A2D6C0RotKey* pkKeys, unsigned int uiNumKeys, unsigned int uiKeySize);
 
 // @fnv 0x00a2d6c0
+// Proposed name (inferred, medium confidence): NiStepRotKey::Insert
 bool __cdecl FUN_00a2d6c0(float fTime, A2D6C0RotKey*& pkKeys, unsigned int& uiNumKeys)
 {
     A2D6C0RotKey* pkOld = pkKeys;

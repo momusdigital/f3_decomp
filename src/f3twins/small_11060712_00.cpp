@@ -58,6 +58,7 @@ struct Segment3 { Vec3 origin, direction; };
 extern float __cdecl FUN_00812c90(const Segment3*, const Triangle3*, float*, float*, float*);
 extern float __cdecl FUN_00814a90(const Segment3*, const Triangle3*, float*, float*, float*);
 // @fnv 0x00eb3230
+// Proposed name (inferred, low confidence): NiSqrDistance::Compute
 float __cdecl FUN_00815fa0(const Triangle3* aTriA, const Triangle3* aTriB,
                             float* aU, float* aV, float* bU, float* bV)
 {

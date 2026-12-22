@@ -216,6 +216,7 @@ struct FUN_00cc8920_shell : FUN_009ba5f0_shell {
 };
 // Sets m_p to DAT_0108ffb4, calls SetChildObject(0), and if bit 0 of a is set deallocates this via g_memoryManager, returning this.
 // @fnv 0x00cc8920
+// Proposed name (inferred, medium confidence): hkConstraintCinfo::ScalarDeletingDestructor
 FUN_00cc8920_shell* FUN_00cc8920_shell::FUN_00cc8920(int a)
 {
     m_p = &DAT_0108ffb4;
@@ -292,6 +293,7 @@ struct FUN_00ccc720_holder {
 
 // Calls FUN_00ccc720, then frees this with operator delete when arg has bit 0 set, and returns this.
 // @fnv 0x00cccfb0
+// Proposed name (inferred, medium confidence): bhkWheelConstraint::ScalarDeletingDestructor
 void* __thiscall FUN_00ccc720_holder::DestroyHolder(int aiFlags)
 {
     FUN_00ccc720();
@@ -937,6 +939,7 @@ struct Object_00cc7500 : S_00cb79d0_Base {
 
 // Allocates and constructs a new Object_00cc7500, returning the new instance.
 // @fnv 0x00cc7500
+// Proposed name (inferred, low confidence): bhkPrismaticConstraint::CreateObject
 Object_00cc7500* FUN_00cc7500()
 {
     return new Object_00cc7500;
@@ -1134,6 +1137,7 @@ struct BD70_Object : S_00cb79d0_Base {
 
 // Allocates and constructs a BD70_Object, returning it as an S_00cb79d0_Base pointer.
 // @fnv 0x00ccbd70
+// Proposed name (inferred, low confidence): bhkExtendedMeshShape::CreateObject
 S_00cb79d0_Base* __cdecl CreateBD70Object()
 {
     return new BD70_Object;
@@ -1549,6 +1553,7 @@ void ReferenceArray::Resize(unsigned uiCapacity) {
 extern int DAT_01268598;
 
 // @fnv 0x00cc1e30
+// Returns the NiRTTI object of bhkOrientHingedBodyAction.
 int __cdecl FUN_00cc1e30() {
     return reinterpret_cast<int>(&DAT_01268598);
 }
@@ -1770,6 +1775,7 @@ struct FUN_00cc1d80_object {
 };
 extern "C" char DAT_011f49e0;
 // @fnv 0x00cc1ef0
+// Proposed name (inferred, low confidence): bhkExtraData::CreateObject
 FUN_00cc1d80_object* __cdecl CreateObjectWithGlobal()
 {
     FUN_00cc1d80_object* value = new FUN_00cc1d80_object;
@@ -2437,6 +2443,7 @@ struct FUN_00cc3270 : FUN_00cc3270_base {
 };
 
 // @fnv 0x00cc3270
+// Proposed name (inferred, medium confidence): bhkMotorAction::~bhkMotorAction
 FUN_00cc3270::~FUN_00cc3270()
 {
     ((bhkConstraint*)this)->FUN_00c876a0();
@@ -2833,6 +2840,7 @@ public:
 
 // Calls unk08 on this object and decrements the global counter DAT_012685c4.
 // @fnv 0x00cc39b0
+// Proposed name (inferred, medium confidence): bhkDashpotAction::~bhkDashpotAction
 FUN_00cc39b0::~FUN_00cc39b0()
 {
     this->unk08();
@@ -3289,6 +3297,7 @@ struct SpawnedObject : public ChainA_cls {
 
 // Allocates and constructs a new SpawnedObject via its operator new and returns the pointer.
 // @fnv 0x00cc4900
+// Proposed name (inferred, low confidence): bhkBreakableConstraint::CreateObject
 SpawnedObject* FUN_00cc4900() {
     return new SpawnedObject();
 }
@@ -3822,6 +3831,7 @@ struct FUN_00cc5090 : SpawnedBase {
 };
 
 // @fnv 0x00cc5090
+// Proposed name (inferred, medium confidence): bhkWheelConstraint::~bhkWheelConstraint
 FUN_00cc5090::~FUN_00cc5090()
 {
     ((bhkConstraint*)this)->FUN_00c876a0();
@@ -4382,6 +4392,7 @@ public:
 };
 
 // @fnv 0x00cc7450
+// Proposed name (inferred, medium confidence): bhkRagdollConstraint::~bhkRagdollConstraint
 FUN_00cc7450::~FUN_00cc7450()
 {
     this->unk08();
@@ -4758,6 +4769,7 @@ struct FUN_00cc8ce0 : S_cc8ce0_Base {
     ~FUN_00cc8ce0();
 };
 // @fnv 0x00cc8ce0
+// Proposed name (inferred, medium confidence): bhkHingeLimitsConstraint::~bhkHingeLimitsConstraint
 FUN_00cc8ce0::~FUN_00cc8ce0() {
     FUN_00c876a0();
     DAT_0126863c--;
@@ -5406,6 +5418,7 @@ struct ChainB_cls : public ChainA_cls {
 extern int DAT_01268664;
 
 // @fnv 0x00cca940
+// Returns the NiRTTI object of bhkPrismaticConstraint.
 int __cdecl FUN_00cca940() {
     return reinterpret_cast<int>(&DAT_01268664);
 }
@@ -6323,6 +6336,7 @@ struct HC1Base
 };
 
 // @fnv 0x00ccba30
+// Proposed name (inferred, medium confidence): bhkExtendedMeshShape::RegisterStreamables
 void HC1Base::FUN_00ccba30(NiStream* stream)
 {
     m_pEntryObject->v15(stream);
@@ -10318,6 +10332,7 @@ struct CC63E0_Obj {
     void FUN_00cc63e0(CC63E0_Context* ctx);
 };
 // @fnv 0x00cc63e0
+// Proposed name (inferred, medium confidence): hkRagdollLimitsConstraintCinfo::SaveBinary
 void CC63E0_Obj::FUN_00cc63e0(CC63E0_Context* ctx)
 {
     SaveBase(ctx);
@@ -14423,6 +14438,7 @@ public:
 
 // Calls Shutdown and decrements the static instance counter ms_uiInstances.
 // @fnv 0x00cc4180
+// Proposed name (inferred, medium confidence): bhkAngularDashpotAction::~bhkAngularDashpotAction
 FUN_00cc4180::~FUN_00cc4180()
 {
     Shutdown();
@@ -14445,6 +14461,7 @@ public:
 
 // Destructor that calls Release and decrements the global g_iCC47F0Count.
 // @fnv 0x00cc47f0
+// Proposed name (inferred, medium confidence): bhkBreakableConstraint::~bhkBreakableConstraint
 FUN_00cc47f0::~FUN_00cc47f0() {
     Release();
     --g_iCC47F0Count;
@@ -15867,6 +15884,7 @@ struct FNV_TCtrlArray {
 
 // Releases every element in the array by decrementing ref counts and calling FNV_Release when the count reaches zero, then resets m_uiSize and m_uiESize.
 // @fnv 0x00cc1cf0
+// Proposed name (inferred, low confidence): NiTLargeArray::RemoveAll
 void FNV_TCtrlArray::FUN_00cc1cf0() {
     for (unsigned int i = 0; i < m_uiSize; i++) {
         FNV_TCtrlPtr ptr;
@@ -15935,6 +15953,7 @@ struct FUN_00cc2ac0 : FUN_00c8a720 {
 };
 // Destructor that calls FUN_00c876a0 and decrements the global DAT_012685ac.
 // @fnv 0x00cc2ac0
+// Proposed name (inferred, medium confidence): bhkSpringAction::~bhkSpringAction
 FUN_00cc2ac0::~FUN_00cc2ac0() {
   FUN_00c876a0();
   --DAT_012685ac;
@@ -16423,6 +16442,7 @@ void __stdcall F3_FUN_00a28310(unsigned char* flag, int unused) {
 
 // @f3twin 0x00a829e0 of 0x00943650
 struct F3Twin_00a829e0 : public hkObjCC01 { void* F3_FUN_00a829e0(void* pv) ; };
+// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::isOk
 void* F3Twin_00a829e0::F3_FUN_00a829e0(void* pv) 
 {
     m_target->handle(pv);

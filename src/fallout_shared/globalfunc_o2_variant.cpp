@@ -135,6 +135,7 @@ extern const char* const g_0126811c_arg1;
 char* __cdecl _FUN_00a7d330(const char*);
 void __stdcall FUN_00c878c0(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >*);
 // @fnv 0x00c87be0
+// Proposed name (inferred, medium confidence): NiPSysInitialRotAngleVarCtlr::GetViewerStrings
 void __stdcall FUN_00c87be0(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >* p)
 {
     FUN_00c878c0(p);

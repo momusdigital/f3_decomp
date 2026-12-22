@@ -217,6 +217,7 @@ unsigned int AA1F10BinaryStream::ReadLine(char* pcLineBuffer, unsigned int uiMax
     return uiBytesRead;
 }
 
+// Proposed name (inferred, low confidence): NiFile::CreateFileDirectory
 #include <windows.h>
 // @fnv 0x00aa1650
 // pdb: NiFile::DefaultCreateDirectoryFunc | NiFile_Win32.obj | tesv_win, objrun, medium

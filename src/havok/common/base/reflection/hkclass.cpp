@@ -9,6 +9,7 @@ struct FUN_00d46f80_class
 };
 
 // @fnv 0x00d46f80
+// Proposed name (inferred, medium confidence): hkClass::getDeclaredMember
 void* FUN_00d46f80_class::FUN_00d46f80(int aiIndex) const
 {
     return (void*)((const char*)*(const void**)(this + 0x18) + aiIndex * 24);
@@ -192,6 +193,7 @@ struct FnvClassNameNode
 };
 
 // @fnv 0x00d46d40
+// Proposed name (inferred, low confidence): hkClassMemberAccessor::getAddress
 char* FnvClassNameNode::FUN_00d46d40() const
 {
     return m_name;
@@ -204,6 +206,7 @@ struct ReflectObj
     void* FUN_00d46d50();
 };
 // @fnv 0x00d46d50
+// Proposed name (inferred, low confidence): hkClassMemberAccessor::getClassMember
 void* ReflectObj::FUN_00d46d50()
 {
     return unk04;
@@ -237,6 +240,7 @@ struct FUN_00d46f70_cls
 };
 
 // @fnv 0x00d46f70
+// Proposed name (inferred, low confidence): hkClass::getNumDeclaredMembers
 int FUN_00d46f70_cls::FUN_00d46f70(void)
 {
     return m_kDeclaredMembers.m_iElementCount;
@@ -840,6 +844,7 @@ S00d47350_Res __fastcall FUN_00d47350(Zt* self, int, void* data, S00d47350_Out* 
 namespace fnv_00cb0fa0 {
 // Returns the result of comparing two null-terminated strings using strcmp.
 // @fnv 0x00cb0fa0
+// Proposed name (inferred, low confidence): CompareStrings
 int __cdecl FUN_00cb0fa0(const char* pcA, const char* pcB)
 {
     return strcmp(pcA, pcB);
@@ -876,6 +881,7 @@ __declspec(noinline) int LookupNode::hkClass_getNumMembers()
 }
 // Walks the parent chain to locate the node containing the offset, then resolves the member pointer and value from m_pDefaultObject.
 // @fnv 0x00d47130
+// Proposed name (inferred, low confidence): hkClass::findDefaultValue
 int LookupNode::FUN_00d47130(int offset, char** value, HkMem** member)
 {
     LookupNode* node = this;

@@ -4,6 +4,7 @@
 extern unsigned char DAT_011f607c;
 
 // @fnv 0x00aa1d40
+// Proposed name (inferred, low confidence): Script::GetProcessScripts
 unsigned char __cdecl FUN_00aa1d40()
 {
     return DAT_011f607c;

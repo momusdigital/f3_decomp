@@ -201,6 +201,7 @@ struct PropHelper
 };
 // Retrieves property 2 and, if present, passes it to the renderer's v61 method.
 // @fnv 0x00a59e50
+// Proposed name (inferred, medium confidence): NiAVObject::PurgeRendererData
 void __thiscall PropHelper::FUN_00a59e50(NiRenderer* apkRenderer)
 {
     Prop* pkProperty = GetProperty(2);

@@ -26,6 +26,7 @@ struct NiD3DShaderProgramCreatorHLSL
 };
 
 // @fnv 0x00e91c10
+// Proposed name (inferred, medium confidence): NiD3DShaderProgramCreatorHLSL::ScalarDeletingDestructor
 void* __thiscall NiD3DShaderProgramCreatorHLSL::Destroy(unsigned int flags)
 {
     m_vftable = &DAT_010f0a68;
@@ -45,6 +46,7 @@ struct NiD3DShaderProgramCreator
     void* __thiscall FUN_00e91be0(unsigned int);
 };
 // @fnv 0x00e91be0
+// Proposed name (inferred, medium confidence): NiD3DShaderProgramCreator::ScalarDeletingDestructor
 void* __thiscall NiD3DShaderProgramCreator::FUN_00e91be0(unsigned int flags)
 {
     vtable = (void*)&DAT_010f0a68;
@@ -66,6 +68,7 @@ struct Holder00e91c40
     void* DestroyHolder(unsigned int);
 };
 // @fnv 0x00e91c40
+// Proposed name (inferred, medium confidence): NiD3DShaderProgramCreatorAsm::ScalarDeletingDestructor
 void* Holder00e91c40::DestroyHolder(unsigned int auiFlags)
 {
     void* p = m8;

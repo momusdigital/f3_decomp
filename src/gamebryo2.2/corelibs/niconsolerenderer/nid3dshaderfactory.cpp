@@ -26,6 +26,7 @@ class NiD3DShaderProgramFactory
 NiD3DShaderProgramFactory* __cdecl FUN_00e92eb0();
 
 // @fnv 0x00e91f40
+// Proposed name (inferred, low confidence): NiD3DShaderFactory::GetNextProgramDirectory
 char* FUN_00e91f40_shell::FUN_00e91f40(void** kIter)
 {
     NiD3DShaderProgramFactory* pkSPFactory = FUN_00e92eb0();
@@ -95,6 +96,7 @@ unsigned int __stdcall FUN_00e91ee0(unsigned int uiVersion)
 }
 
 // @fnv 0x00e91ef0
+// Proposed name (inferred, medium confidence): NiD3DShaderFactory::CreateVertexShaderVersion
 unsigned int __stdcall FUN_00e91ef0(unsigned int a, unsigned int b)
 {
     return ((0xFFFFFE00 | a) << 8) | b;
@@ -114,6 +116,7 @@ struct NiD3DShaderProgramFactory
 extern NiD3DShaderProgramFactory* __cdecl FUN_00e92eb0(void);
 
 // @fnv 0x00e91f20
+// Proposed name (inferred, low confidence): NiD3DShaderFactory::GetFirstProgramDirectory
 char* FUN_00e91f20_shell::FUN_00e91f20(void** kIter)
 {
     NiD3DShaderProgramFactory* pkSPFactory = FUN_00e92eb0();
@@ -131,6 +134,7 @@ struct NiD3DShaderProgramFactory
 NiD3DShaderProgramFactory* __cdecl FUN_00e92eb0(void);
 
 // @fnv 0x00e91f60
+// Proposed name (inferred, low confidence): NiD3DShaderFactory::AddProgramDirectory
 void __stdcall FUN_00e91f60(const char* pacDirectory)
 {
     NiD3DShaderProgramFactory* pkFactory = FUN_00e92eb0();
@@ -148,6 +152,7 @@ struct NiD3DShaderProgramFactory
 NiD3DShaderProgramFactory* __cdecl FUN_00e92eb0();
 
 // @fnv 0x00e91f80
+// Proposed name (inferred, low confidence): NiD3DShaderFactory::RemoveProgramDirectory
 void __stdcall FUN_00e91f80(char* pacDirectory)
 {
     NiD3DShaderProgramFactory* pkFactory = FUN_00e92eb0();
@@ -480,6 +485,7 @@ struct FUN_00e929c0_shell
 
 // Builds a name from the shader filename and implementation index, then stores the shader in the map at this+0x28 if both exist.
 // @fnv 0x00e929c0
+// Proposed name (inferred, low confidence): NiD3DShaderFactory::InsertShader
 void FUN_00e929c0_shell::RegisterShaderImplementation(NiShader* pkShader, unsigned int uiImplementation)
 {
     char acFullName[260];
@@ -1119,6 +1125,7 @@ struct ShaderFactory_e92a40 : NiD3DShaderFactory
     void FUN_00e92a40(FUN_00d47a30_class* p);
 };
 // @fnv 0x00e92a40
+// Proposed name (inferred, low confidence): NiD3DShaderFactory::InsertLibrary
 void ShaderFactory_e92a40::FUN_00e92a40(FUN_00d47a30_class* p)
 {
     if (p)

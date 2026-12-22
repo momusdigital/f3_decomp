@@ -2371,6 +2371,7 @@ void Owner_00571980::TESTrapListener_EmptyTriggerList()
 }   // namespace f3m_00571980
 
 // @f3 0x00563d20
+// Proposed name (inferred, low confidence): TESTopic::CompareQuestPriority
 namespace f3m_00563d20 {
 // FUN_00563d20 -- 0x00563d20
 
@@ -2821,6 +2822,7 @@ void Holder_69d10::FUN_00569d10(int index, Vec3_69d10* out1, Vec3_69d10* out2)
 }   // namespace f3m_00569d10
 
 // @f3 0x0056fb30
+// Proposed name (inferred, medium confidence): TESHavokUtilities::GetMaterialBuoyancy
 extern float DAT_00f61a40;
 extern float DAT_00f61a4c;
 extern float DAT_00f61a58;
@@ -2872,6 +2874,7 @@ PairAdf0* PairAdf0::FUN_0056adf0() { second=&DAT_00dcd094; first=&DAT_00de7160; 
 }   // namespace f3m_0056adf0
 
 // @f3 0x0056a330
+// Proposed name (inferred, low confidence): IsBipedCollisionLayer
 namespace f3m_0056a330 {
 struct TypeA330 { unsigned flags; int FUN_0056a330(); };
 int TypeA330::FUN_0056a330() { unsigned type=flags&127; if(type==8 || type==29) return 1; return 0; }
@@ -2928,6 +2931,7 @@ int Wrapper::TESTopic_GetMatchingInfo(int a,int b,int c) { return FUN_00564650(t
 }   // namespace f3m_00565540
 
 // @f3 0x005693a0
+// Proposed name (inferred, low confidence): bhkBvTreeShape::GetChildShape
 namespace f3m_005693a0 {
 namespace batch07_09 {
 struct Child { virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual char* m5(); };
@@ -3001,6 +3005,7 @@ void Owner::FUN_00563bd0(){FUN_004547d0();FUN_00455710(0x58444958,value);DAT_010
 }   // namespace f3m_00563bd0
 
 // @f3 0x00565970
+// Proposed name (inferred, low confidence): AppendListNode
 namespace f3m_00565970 {
 namespace batch07_16 {
 struct Node {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;Node* next;};
@@ -3022,6 +3027,7 @@ bool Owner::FUN_00563590(Input* input,int b,int c,int d,int e){if(input){Form* f
 }   // namespace f3m_00563590
 
 // @f3 0x00564bc0
+// Proposed name (inferred, low confidence): TESTopic::GetMatchingInfo
 namespace f3m_00564bc0 {
 namespace batch07_18 {
 int __cdecl FUN_00564650(void*,int,int,int,int,int,int);
@@ -3031,6 +3037,7 @@ int Wrapper::FUN_00564bc0(int a,int b,int c,int d,int e,int f){return FUN_005646
 }   // namespace f3m_00564bc0
 
 // @f3 0x00563f60
+// Proposed name (inferred, low confidence): NiTLargeArray::SetAtGrow
 namespace f3m_00563f60 {
 namespace batch07_20 {
 struct Owner {unsigned unk00,unk04,count,unk0c,unk10,growth;void FUN_006dc4b0(unsigned);void FUN_0043c1d0(unsigned,void*);unsigned FUN_00563f60(unsigned,void*);};
@@ -3435,6 +3442,7 @@ void FUN_00563cb0(){for(int type=0;type<8;type++)for(int i=0;i<DAT_00f5d0ec[type
 }   // namespace f3m_00563cb0
 
 // @f3 0x00568800
+// Proposed name (inferred, low confidence): hkArray::~hkArray
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace batch09_14 {
 extern unsigned DAT_010f3170;
@@ -3468,6 +3476,7 @@ int TrapTargetEntry::FUN_00570e20(int a2)
 }   // namespace f3m_00570e20
 
 // @f3 0x00564a00
+// Proposed name (inferred, low confidence): TESTopic::SortQuestsForTopics
 namespace f3m_00564a00 {
 struct Item564 { int value; }; struct Link564 { Item564* item; Link564* next; }; struct Object564 {
  int unk00;
@@ -3946,6 +3955,7 @@ void Owner565b20::FUN_00565b20(Value565b20* output,Value565b20* input) {
 }   // namespace f3m_00565b20
 
 // @f3 0x0056a3f0
+// Proposed name (inferred, medium confidence): FOCollisionListener::ObjectDamageImpactData::~ObjectDamageImpactData
 namespace f3m_0056a3f0 {
 struct Counted56a3f0 {
  void** unk00; long unk04;
@@ -4949,6 +4959,7 @@ float Owner57a5d0::FUN_0057a5d0() {
 }   // namespace f3m_0057a5d0
 
 // @f3 0x00571be0
+// Proposed name (inferred, low confidence): GetSign
 namespace f3m_00571be0 {
 float FUN_00571be0(float value) {
  return value>0.0f ? 1.0f : (value<0.0f ? -1.0f : 0.0f);
@@ -5947,6 +5958,7 @@ void FUN_0057aeb0_shell::FUN_0057aeb0(BGSSaveFormBuffer* buffer)
 }   // namespace f3m_0057aeb0
 
 // @f3 0x0056b560
+// Proposed name (inferred, low confidence): hkStreambufFactory::replaceInstance
 namespace CodexGlobalB56 {
 struct Object {
     virtual ~Object();
@@ -6357,6 +6369,7 @@ float Owner155::FUN_0057a450(){if((flags&0x100)&&actor){DAT_01073004=actor->valu
 }   // namespace f3m_0057a450
 
 // @f3 0x00574060
+// Proposed name (inferred, low confidence): TESWindListener::GetRandomInRange
 extern const double DAT_00dbb288=2.3283064365386963e-10;
 namespace f3m_00574060 {
 struct Random159{unsigned int FUN_0086c4b0(int);};
@@ -8705,6 +8718,7 @@ bool Owner::FUN_00570f80(unsigned key){for(Node* p=head;p;p=p->next)if(p->key==k
 }   // namespace f3m_00570f80
 
 // @f3 0x00575500
+// Proposed name (inferred, low confidence): NiColor::operator*
 namespace f3m_00575500 {
 namespace batch11_02 {
 struct Vector {float x,y,z;Vector FUN_00575500(float);};
@@ -8828,6 +8842,7 @@ void Owner::FUN_00567f20(){Node* node=head;while(node){char* link=node->next;Nod
 }   // namespace f3m_00567f20
 
 // @f3 0x00575e30
+// Proposed name (inferred, low confidence): SkyShaderProperty::SetSourceTexture
 namespace f3m_00575e30 {
 namespace batch11_15 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -8983,6 +8998,7 @@ ThreeByThreeMatrix_56ac90* FUN_0056ac90(ThreeByThreeMatrix_56ac90* dst, const Fo
 }   // namespace f3m_0056ac90
 
 // @f3 0x00569720
+// Proposed name (inferred, medium confidence): NiTArray::ScalarDeletingDestructor
 namespace Heap5697{struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
 class bhkRigidBody;
 template<>class NiPointer<bhkRigidBody>{public:bhkRigidBody*object;void FUN_00424aa0();~NiPointer(){FUN_00424aa0();}static void operator delete[](void*p){Heap5697::DAT_01090a78.FUN_0086ba60(p);}};
@@ -9071,6 +9087,7 @@ float Class_0057a510::FUN_0057a510()
 }   // namespace f3m_0057a510
 
 // @f3 0x0057b490
+// Proposed name (inferred, low confidence): Sky::HasWeatherSound
 namespace f3m_0057b490 {
 struct Item490 { int unk00, unk04, unk08, second; int unk10; int first; };
 struct Link490 { Item490* item; Link490* next; };
@@ -12640,6 +12657,7 @@ flags=0;FUN_00575df0();FUN_00576050();enabled=false;
 }   // namespace f3m_00576100
 
 // @f3 0x00574200
+// Proposed name (inferred, low confidence): ViewCaster::SetWorld
 namespace f3m_00574200 {
 __declspec(thread) int DAT_0117c298=59;struct Scope5742 {int old;Scope5742():old(DAT_0117c298){DAT_0117c298=16;}~Scope5742(){DAT_0117c298=old;}};
 struct Object5742;struct Target5742 {void FUN_008d5730(Object5742*,unsigned);};struct Vtable5742 {void* unk000;void* unk004;void* unk008;void* unk00C;void* unk010;void* unk014;void* unk018;void* unk01C;void* unk020;void* unk024;void* unk028;void* unk02C;void* unk030;void* unk034;void* unk038;void* unk03C;void* unk040;void* unk044;void* unk048;void* unk04C;void* unk050;void* unk054;void* unk058;void* unk05C;void* unk060;void* unk064;void* unk068;void* unk06C;void* unk070;void* unk074;void* unk078;void* unk07C;void* unk080;void* unk084;void* unk088;void* unk08C;void* unk090;void* unk094;void* unk098;void (__thiscall *Set)(Object5742*,Target5742*);};struct Object5742 {Vtable5742* vtable;};unsigned __cdecl FUN_00921850(int,int,int,int);struct Owner5742 {Object5742* object;void FUN_00574200(Target5742*);};void Owner5742::FUN_00574200(Target5742* target){Scope5742 scope;if(object){object->vtable->Set(object,target);if(target){Object5742* value=object;unsigned code=FUN_00921850(0x58,0xad,0x56,0x19);target->FUN_008d5730(value,code);}}}
@@ -23644,6 +23662,7 @@ void Object::FUN_00569c60(void* value,Output* output){if(resource){resource->FUN
 }   // namespace f3m_00569c60
 
 // @f3 0x0056cb00
+// Proposed name (inferred, medium confidence): NiTMapBase::GetNext
 namespace f3m_0056cb00 {
 namespace Next56cb00 {
 struct Node {Node* next;unsigned key;unsigned short value;};
@@ -24746,6 +24765,7 @@ bool Codex570::FUN_00570d50(Input* input) {
 }   // namespace f3m_00570d50
 
 // @f3 0x0056f6a0
+// Proposed name (inferred, medium confidence): hkpClosestRayHitCollector::hkpClosestRayHitCollector
 namespace f3m_0056f6a0 {
 struct hkpCdBody;
 class hkpCollidable;
@@ -29855,6 +29875,7 @@ ScriptCache* Owner::FUN_005669e0(int index) {
 }
 
 // @f3 0x00568be0
+// Proposed name (inferred, low confidence): CameraCaster::FindCameraCollision
 extern "C" void _ReadWriteBarrier(void);
 extern void (__stdcall* DAT_00fdf05c)(int*);
 extern void (__stdcall* DAT_00fdf100)(int*);
@@ -37899,6 +37920,7 @@ Item* Owner::FUN_00565120(unsigned id, int unused) {
 }
 
 // @f3 0x00565eb0
+// Only jumps to ResponseListWrapper::ClearResponseList (0x00565db0).
 namespace f3m_00565eb0 {
 namespace fn_00565eb0 {
 struct ListOwner {
@@ -37912,6 +37934,7 @@ void ListOwner::FUN_00565eb0() {
 }   // namespace f3m_00565eb0
 
 // @f3 0x0056d130
+// Proposed name (inferred, low confidence): NiTMapBase::~NiTMapBase
 extern int DAT_00de7324;
 namespace f3m_0056d130 {
 namespace f3m_0056d130 {
@@ -37932,6 +37955,7 @@ void Obj::FUN_0056d130() {
 }   // namespace f3m_0056d130
 
 // @f3 0x0056d770
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00de7374;
 namespace f3m_0056d770 {
 namespace f3m_0056d770 {
@@ -37956,6 +37980,7 @@ void SimpleArray::FUN_0056d770() {
 }   // namespace f3m_0056d770
 
 // @f3 0x00573000
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00de7594;
 namespace f3m_00573000 {
 namespace f3m_00573000 {

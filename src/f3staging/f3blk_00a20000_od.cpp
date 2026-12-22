@@ -2931,6 +2931,7 @@ returnTrue:
 }   // namespace f3m_00a30fb0
 
 // @f3 0x00a2ea30
+// Proposed name (inferred, low confidence): CalcPointTrianglePlaneDistance
 #include <math.h>
 extern const float DAT_00e7c758;
 namespace f3m_00a2ea30 {
@@ -2995,6 +2996,7 @@ void caller_of_FUN_00a2ea30() {
 }   // namespace f3m_00a2ea30
 
 // @f3 0x00a29960
+// Proposed name (inferred, low confidence): cloneClass
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 typedef unsigned long DWORD;
 extern "C" void* (__stdcall* DAT_00fdf044)(DWORD);
@@ -11093,6 +11095,7 @@ extern "C" void hkGskManifold_verifyAndGetPoints( hkpGskManifold& manifold, cons
 }   // namespace f3m_00a36e30
 
 // @f3 0x00a2c5b0
+// Proposed name (inferred, medium confidence): hkAgentNmMachine_Process
 // FUN_00a2c5b0 = Havok 5.5.0 hkAgentNmMachine_Process (hkpInternal.lib, hkpAgent1nMachineProcess.obj), with its two
 // file-static helpers hkAgent1nMachine_initInputAtTime and hkAgent1nMachine_flipInput. Written from the SDK headers
 // and the library objects' debug records (the .cpp is not shipped); reduced from sdk.cpp with hktrim.py. See note.txt.

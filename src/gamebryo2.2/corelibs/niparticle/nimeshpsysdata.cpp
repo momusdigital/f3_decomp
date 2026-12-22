@@ -104,6 +104,7 @@ struct This308
 };
 // Calls T on m7c for each slot from usActive up to m50, then sets m50 to the smaller of usActive and m08.
 // @fnv 0x00c308d0
+// Proposed name (inferred, low confidence): NiMeshPSysData::SetActiveVertexCount
 void __thiscall This308::FUN_00c308d0(unsigned short usStartIndex)
 {
     unsigned short us;

@@ -50,6 +50,7 @@ NiCollisionObject::NiCollisionObject(NiAVObject* pkSceneObject) : m_pkSceneObjec
 extern char const* const g_01267b70_arg1;
 
 // @fnv 0x00a810a0
+// Returns the NiRTTI object of NiTriStrips.
 char const* const* __cdecl FUN_00a810a0()
 {
     return &g_01267b70_arg1;

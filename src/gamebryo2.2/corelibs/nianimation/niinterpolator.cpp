@@ -102,6 +102,7 @@ class NiAnimTarget
 extern "C" void* __cdecl NiObject_Clone();
 
 // @fnv 0x00a57050
+// Proposed name (inferred, medium confidence): NiInterpolator::GetSequenceInterpolator
 NiAnimTarget* __stdcall FUN_00a57050(int a, int b)
 {
     NiAnimTarget* p = (NiAnimTarget*)NiObject_Clone();

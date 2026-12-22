@@ -1086,6 +1086,7 @@ struct Obj
     unsigned char f14;
 };
 // @fnv 0x00a48110
+// Proposed name (inferred, low confidence): NiRotData::CreateObject
 void* FUN_00a48110()
 {
     Obj* p = (Obj*)BSFadeNode::operator new(0x18);
@@ -4867,6 +4868,7 @@ struct NiObjectArrayRt
     {
         return m_uiSize;
     }
+    // Proposed name (inferred, medium confidence): NiTLargeArray<NiPointer<NiObject>>::SetAt
     __declspec(nothrow) void FUN_00cc1a10(unsigned int uiIndex,
                                                                const NiPointerRt<NiObjectRt>& spRetainedObject)
     {
@@ -5611,6 +5613,7 @@ struct FUN_00a66050_obj
 };
 // Calls FUN_00a63910 and deallocates self through g_memoryManager when flags bit 0 is set.
 // @fnv 0x00a66050
+// Proposed name (inferred, medium confidence): SettingCollectionMap::ScalarDeletingDestructor
 FUN_00a66050_obj* __fastcall FUN_00a66050(FUN_00a66050_obj* apObject, int, unsigned int flags)
 {
     apObject->FUN_00a63910();

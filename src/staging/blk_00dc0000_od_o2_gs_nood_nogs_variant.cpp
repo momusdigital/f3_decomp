@@ -78,6 +78,7 @@ template <class T> struct hkArray
 };
 
 // @f3 0x00a57480
+// Proposed name (inferred, low confidence): findNearestPlaneIntersections
 extern const float DAT_00de6e60;
 extern const double DAT_00db5748;
 

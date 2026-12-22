@@ -682,6 +682,7 @@ class ShaderLib
 };
 
 // @fnv 0x00ee9cc0
+// Proposed name (inferred, low confidence): NiGPUProgramCache::LoadProgram
 bool ShaderLib::FUN_00ee9cc0(S_00a8d8b0* s, bool& changed)
 {
     char buf[0x200];

@@ -288,6 +288,7 @@ void Cls_00a6b600::FUN_00a6b600(Obj_00a6b600* a1)
 
 
 // @f3 0x00a710b0
+// Proposed name (inferred, low confidence): hkpRotationalConstraintData::setInBodySpace
 namespace f3m_00a710b0 {
 struct Tail { void __thiscall hkRotation_set(int); };
 struct Object {
@@ -776,6 +777,7 @@ found:
 }   // namespace f3m_00a705e0
 
 // @f3 0x00a72710
+// Proposed name (inferred, low confidence): hkpSimpleMeshShape::computeWeldingInfo
 namespace f3m_00a72710 {
 struct EntryA727 { int unk00,unk04,unk08; unsigned short value; unsigned short unk0e; };
 unsigned short __cdecl FUN_00a560b0(int index, int value, bool enabled);
@@ -1514,6 +1516,7 @@ void FUN_00a6c100_cls::FUN_00a6c100(VecArr* out)
 }   // namespace f3m_00a6c100
 
 // @f3 0x00a74650
+// Proposed name (inferred, low confidence): hkpPointToPathConstraintData::setInBodySpace
 namespace f3m_00a74650 {
 namespace S00a74650_hk
 {
@@ -2834,6 +2837,7 @@ float CurveQ::FUN_00a75380(float t, const VecQ& nearPoint, VecQ& pointOnCurve)
 }   // namespace f3m_00a75380
 
 // @f3 0x00a7da50
+// Proposed name (inferred, medium confidence): hkSimpleConstraintUtil_Collide
 #include <math.h>
 namespace f3m_00a7da50 {
 
@@ -3197,6 +3201,7 @@ void Owner::FUN_00a7e0c0(const Vector& direction, Result& result)
 }   // namespace f3m_00a7e0c0
 
 // @f3 0x00a7d5c0
+// Proposed name (inferred, low confidence): hkSimpleConstraintUtil_applyImpulse
 namespace f3m_00a7d5c0 {
 // 0x00a7d5c0 (644 B): applies an impulse to two bodies. The impulse rotated by the base matrix changes both
 // linear velocities (scaled by each inverse mass); each inverse inertia matrix times the impulse changes the
@@ -3481,6 +3486,7 @@ void PlaneA724::FUN_00a72450(const TransformA724& a,const TransformA724& b,const
 }   // namespace f3m_00a72450
 
 // @f3 0x00a72c90
+// Proposed name (inferred, medium confidence): hkpMultiRayShape::hkpMultiRayShape
 #include <math.h>
 namespace f3m_00a72c90 {
 // 0x00a72c90: hkpMultiRayShape::hkpMultiRayShape(const Ray* rays, int nRays, hkReal rayPenetrationDistance) of

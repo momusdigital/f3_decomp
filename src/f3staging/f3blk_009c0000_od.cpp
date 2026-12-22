@@ -689,6 +689,7 @@ void __cdecl hkpSphereBoxAgent_staticGetClosestPoints(const N9c6780::hkpCdBody& 
 }   // namespace f3m_009c6780
 
 // @f3 0x009db1a0
+// Proposed name (inferred, low confidence): hkpWheelConstraintData::setSteeringAngle
 #include <math.h>
 extern double DAT_00db38b0;
 namespace f3m_009db1a0 {

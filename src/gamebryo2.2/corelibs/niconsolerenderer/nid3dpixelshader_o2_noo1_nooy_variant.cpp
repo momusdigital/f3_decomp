@@ -1308,6 +1308,7 @@ struct FakeShaderConstants
 };
 
 // @fnv 0x00e89940
+// Proposed name (inferred, low confidence): NiD3DHLSLPixelShader::SetIntConstant
 bool FakeShaderConstants::FUN_00e89940(unsigned int uiStartRegister, const int* piConstantData,
                                        unsigned int uiVector4iCount, int iUnused)
 {
@@ -2527,6 +2528,7 @@ class S00e898e0_Renderer
 };
 
 // @fnv 0x00e898e0
+// Proposed name (inferred, low confidence): NiD3DHLSLPixelShader::SetBoolConstant
 bool S00e898e0_Renderer::FUN_00e898e0(int a1, int a2, int a3, int iUnused)
 {
     return m_pkDevice->vf1C4(a1, a2, a3) >= 0;
@@ -3741,6 +3743,7 @@ class S00e89910_Renderer
 };
 
 // @fnv 0x00e89910
+// Proposed name (inferred, low confidence): NiD3DHLSLPixelShader::SetFloatConstant
 bool S00e89910_Renderer::FUN_00e89910(int a1, int a2, int a3, int iUnused)
 {
     return m_pkDevice->vf1B4(a1, a2, a3) >= 0;

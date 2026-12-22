@@ -134,6 +134,7 @@ float hk4dGskCallerStandIn(const hkMotionState* msA, const hkMotionState* msB, c
 }   // namespace f3m_00a411b0
 
 // @f3 0x00a5b150
+// Proposed name (inferred, low confidence): computeDirectionalBoundingPlanes
 #include <math.h>
 extern unsigned long DAT_010f3170;
 extern float DAT_00f7ad9c;

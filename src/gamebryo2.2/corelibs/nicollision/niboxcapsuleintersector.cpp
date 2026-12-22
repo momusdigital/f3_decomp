@@ -61,6 +61,7 @@ struct TestClass
 
 // Scales both points by a3, offsets copies of unk38->data and unk3c->bounds, calls sub_eb50f0 and returns its result times unk40 minus 1.0.
 // @fnv 0x00eb38f0
+// Proposed name (inferred, low confidence): NiBoxCapsuleIntersector::Evaluate
 float TestClass::FUN_00eb38f0(const Vector3& a1, const Vector3& a2, float afScale)
 {
     Vector3 vOffset = a1 * afScale;

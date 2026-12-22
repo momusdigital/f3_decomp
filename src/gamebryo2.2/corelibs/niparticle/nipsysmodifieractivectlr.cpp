@@ -14,6 +14,7 @@ void __fastcall FUN_00c31260(void*);
 extern int DAT_010c0d2c;
 
 // @fnv 0x00c32b60
+// Proposed name (inferred, medium confidence): NiLODData::NiLODData
 void* __fastcall FUN_00c32b60(void* pThis)
 {
     FUN_00c31260(pThis);
@@ -63,6 +64,7 @@ void* __fastcall FUN_00c32b80(void* pThis, int, unsigned short usUnused)
 }
 
 // @fnv 0x00c32bc0
+// Proposed name (inferred, low confidence): NiBoolInterpController::InterpolatorIsCorrectType
 bool __fastcall FUN_00c32bc0(const void* pThis, int, void* pkInterpolator, unsigned short usIndex)
 {
     return (*(bool(__thiscall**)(void*))(*(int*)pkInterpolator + 0xa4))(pkInterpolator);

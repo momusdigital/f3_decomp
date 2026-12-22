@@ -498,6 +498,7 @@ struct BoolInterpolator
     bool FUN_00a53220(BoolInterpolator* other);
 };
 // @fnv 0x00a53220
+// Proposed name (inferred, medium confidence): NiBoolInterpolator::IsEqual
 bool BoolInterpolator::FUN_00a53220(BoolInterpolator* other)
 {
     if (!FUN_00c85800(other))

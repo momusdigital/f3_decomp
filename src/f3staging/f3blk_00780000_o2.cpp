@@ -8627,6 +8627,7 @@ void __stdcall FUN_00796e20(Owner298*owner,int unused){State298*state=owner->sta
 }   // namespace f3m_00796e20
 
 // @f3 0x0078ec00
+// Proposed name (inferred, low confidence): ProcessLists::BuildAliveActorList
 namespace f3m_0078ec00 {
 namespace Collect300{struct Actor300{
 virtual void v0();
@@ -10729,6 +10730,7 @@ void RangeState::FUN_0078b9a0() {
 }   // namespace f3m_0078b9a0
 
 // @f3 0x0079cb80
+// Proposed name (inferred, medium confidence): CombatDialogueManager::Create
 extern void* DAT_0108c7a8;
 namespace f3m_0079cb80 {
 struct Heap_79cb80 { void* FUN_0086b930(unsigned int n); };
@@ -10770,6 +10772,7 @@ void __cdecl FUN_0079cba0() { ((Heap_79cba0*)&DAT_01090a78)->FUN_0086ba60(DAT_01
 }   // namespace f3m_0079cba0
 
 // @f3 0x0079df70
+// Proposed name (inferred, low confidence): CombatTimer::GetTimeRemaining
 extern float DAT_0108cba0;
 namespace f3m_0079df70 {
 struct O_79df70 { char pad[0x10]; float f10; char pad2[4]; float f18; float FUN_0079df70(); };
@@ -11363,6 +11366,7 @@ float Action::FUN_00796a60(Controller* controller, int value) {
 }   // namespace f3m_00796a60
 
 // @f3 0x00792aa0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace task1011 {
 struct Object;struct Table{void* slot0;void* slot4;void (__thiscall *Free)(Object*,void*);};
 extern Table DAT_00e194f4;
@@ -11651,6 +11655,7 @@ void Owner786::FUN_0078c6d0()
 }   // namespace f3m_0078c6d0
 
 // @f3 0x0079a370
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_0079a370 {
 extern void (__stdcall *DAT_00e19fec)(void*);
 struct FUN_0079a370 {
@@ -11771,6 +11776,7 @@ void* Group1035::FUN_0079f1f0(Actor1035* actor, float radius)
 }   // namespace f3m_0079f1f0
 
 // @f3 0x00792870
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace Task1010 {
 struct Array;
 struct Table {void* slot0;void* allocate;void (__thiscall *free)(Array*,void*);};
@@ -14133,6 +14139,7 @@ DodgeAction::DodgeAction(int actionType):Base(actionType) {
 }   // namespace f3m_00797940
 
 // @f3 0x00799aa0
+// Proposed name (inferred, low confidence): AStarSearch::~AStarSearch
 namespace f3m_00799aa0 {
 struct Sub799aa0 { void FUN_00a57a70(); };
 struct Cls799aa0 { void* vftable00; Sub799aa0 sub04; void FUN_00799aa0(); };
@@ -15145,6 +15152,7 @@ void FUN_0078d8c0_Type::FUN_0078d8c0() {
 }   // namespace f3m_0078d8c0
 
 // @f3 0x0079ee50
+// Proposed name (inferred, low confidence): CombatGroup::RemoveTargetByIndex
 namespace f3m_0079ee50 {
 template <class T> inline T MinV_ee50(T a, T b) { return a < b ? a : b; }
 struct Item_ee50 {
@@ -20348,6 +20356,7 @@ FUN_00792a10::~FUN_00792a10() {
 }   // namespace f3m_00792a10
 
 // @f3 0x00798350
+// Proposed name (inferred, low confidence): CombatTimeStamp::GetElapsedTime
 extern float DAT_0108cba0;
 namespace f3m_00798350 {
 struct Cls350 {
@@ -43034,6 +43043,7 @@ void HolderC78::FUN_007882f0(HeldC78* replacement) {
 }   // namespace f3m_007882f0
 
 // @f3 0x0079e5d0
+// Proposed name (inferred, medium confidence): BSSimpleArray<CombatTarget,1024>::_ConstructItems
 namespace f3m_0079e5d0 {
 namespace Init79e5d0 {
 struct Element {
@@ -59941,6 +59951,7 @@ Obj* Obj::FUN_0079c480(unsigned flags) {
 }
 
 // @f3 0x0079c4a0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e1a24c;
 namespace f3m_0079c4a0 {
 namespace f3m_0079c4a0 {

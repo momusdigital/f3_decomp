@@ -3,6 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009366b0
+// Proposed name (inferred, medium confidence): getAtomsSize
 namespace f3m_009366b0 {
 namespace n9366b0 {
 struct TypeInfo {

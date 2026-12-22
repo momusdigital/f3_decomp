@@ -25,6 +25,7 @@ int __cdecl FUN_00eb7dc0(void* a, void* b, S_00eb8250_Tri* tri, S_00eb8250_Pt* n
 
 // Computes the triangle's normal and plane offset, then tests it against all three edge pairs via FUN_00eb7dc0, OR-ing the results.
 // @fnv 0x00eb8250
+// Proposed name (inferred, low confidence): IntersectTriangleEdges
 int __cdecl FUN_00eb8250(S_00eb8250_Edges* e, S_00eb8250_Tri* tri, int p3, float p4, int p5, int p6)
 {
     S_00eb8250_Pt u, v, n;
@@ -1023,6 +1024,7 @@ int __cdecl IntersectPlane(float, S_00eb8250_Pt*, float, int, void*, void*, floa
                            S_00eb8250_Pt*);
 // Clips barycentric coordinates to the positive octant and updates the bound and point when a nearer candidate is found.
 // @fnv 0x00eb7dc0
+// Proposed name (inferred, low confidence): ClipEdgeAgainstTriangle
 int __cdecl FUN_00eb7dc0(void* a, void* b, S_00eb8250_Tri* apTriangle, S_00eb8250_Pt* apNormal, float d, int p3,
                          float p4, volatile int apNearestDistance, int apHitPoint)
 {

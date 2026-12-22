@@ -16,6 +16,7 @@ struct FUN_00b8e420_shell
 
 // Sets two vtable pointers, calls FUN_00c03a20, and if f has bit 1 set, deletes this with size 0xd0.
 // @fnv 0x00b8e420
+// Proposed name (inferred, low confidence): ImageSpaceBlurShader::ScalarDeletingDestructor
 FUN_00b8e420_shell* FUN_00b8e420_shell::FUN_00b8e420(int aiFlags)
 {
     m_vft = (int)&DAT_010b1640;

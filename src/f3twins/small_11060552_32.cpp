@@ -75,6 +75,7 @@ extern P_0086ba60 DAT_01090a78;
 extern char DAT_00e329f4;
 
 struct C_008db3f0 { void* FUN_008db3f0(unsigned char f); };
+// Proposed name (inferred, medium confidence): bhkCharacterListener::ScalarDeletingDestructor
 void* C_008db3f0::FUN_008db3f0(unsigned char f)
 {
     *(void**)this = &DAT_00e329f4;

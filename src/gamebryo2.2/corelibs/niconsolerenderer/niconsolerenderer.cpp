@@ -316,6 +316,7 @@ struct FUN_00e69900_shell {
 };
 
 // @fnv 0x00e69900
+// Proposed name (inferred, low confidence): NiDX9Renderer::Do_BeginBatch
 void FUN_00e69900_shell::SetTwoValues(unsigned int uiFirst, unsigned int uiSecond)
 {
     unk628 = uiFirst;
@@ -573,6 +574,7 @@ struct NiDX9Renderer : GraphicsRenderer {
 };
 
 // @fnv 0x00e75820
+// Proposed name (inferred, low confidence): NiDX9Renderer::SetDepthClear
 void NiDX9Renderer::FUN_00e75820(float fValue)
 {
     unk5E4 = fValue;
@@ -597,6 +599,7 @@ struct FUN_00e75840_shell {
 };
 
 // @fnv 0x00e75840
+// Proposed name (inferred, low confidence): NiDX9Renderer::SetBackgroundColor
 void __thiscall FUN_00e75840_shell::FUN_00e75840(float* afColor)
 {
     double f = (double)afColor[0];
@@ -621,6 +624,7 @@ struct NiDX9Renderer {
 };
 
 // @fnv 0x00e75a20
+// Proposed name (inferred, low confidence): NiDX9Renderer::SetStencilClear
 void NiDX9Renderer::FUN_00e75a20(unsigned int value)
 {
     *reinterpret_cast<unsigned int*>(this + 0x5e8) = value;
@@ -714,6 +718,7 @@ struct FUN_00e758f0_shell : GraphicsRenderer {
 
 // Converts four floats scaled by 255 into bytes and packs them into a single unsigned int stored at this+0x5e0.
 // @fnv 0x00e758f0
+// Proposed name (inferred, low confidence): NiDX9Renderer::SetBackgroundColor
 void FUN_00e758f0_shell::PackColorToUInt(float* afComponents)
 {
     unsigned int result = 0;
@@ -917,6 +922,7 @@ struct RendererHolder
 };
 // Forwards the four arguments to the Dev at offset 0x288, calling DrawIndexedPrimitive with primitive type 4 and returns its result.
 // @fnv 0x00e698a0
+// Proposed name (inferred, low confidence): NiDX9Renderer::DrawIndexedTriangles
 int __thiscall RendererHolder::FUN_00e698a0(int a1, int aiVertexCount, int a3, int aiPrimitiveCount)
 {
  Dev* dev = unk288;
@@ -925,6 +931,7 @@ int __thiscall RendererHolder::FUN_00e698a0(int a1, int aiVertexCount, int a3, i
 
 struct FUN_00e698d0_shell { char _pad[0x288]; void* m_pDirectInputDevice; void DispatchToVTableSlot82(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4); };
 // @fnv 0x00e698d0
+// Proposed name (inferred, low confidence): NiDX9Renderer::DrawIndexedTriangleStrip
 void FUN_00e698d0_shell::DispatchToVTableSlot82(unsigned int auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
 {
 	((int (__stdcall *)(void*, int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int))((void**)*(void**)m_pDirectInputDevice)[82])(m_pDirectInputDevice, 5, auiArg1, 0, auiArg2, auiArg3, auiArg4);
@@ -1082,6 +1089,7 @@ struct NiTMapBaseStub { void __thiscall RemoveAll(); };
 struct Owner { void* vptr; int unk4; void* unk8; void* __thiscall DestroyOwner(unsigned int); };
 // Resets two vtables, clears two maps, frees unk8, and frees the object when flags has bit 0 set; returns this.
 // @fnv 0x00e6e930
+// Proposed name (inferred, medium confidence): NiTPointerMap::ScalarDeletingDestructor
 void* __thiscall Owner::DestroyOwner(unsigned int flags)
 {
 	vptr = (void*)&DAT_010edafc;
@@ -1124,6 +1132,7 @@ struct FUN_00e6e9b0_shell {
     void* FUN_00e6e9b0(unsigned int);
 };
 // @fnv 0x00e6e9b0
+// Proposed name (inferred, medium confidence): NiTPointerMap::ScalarDeletingDestructor
 void* FUN_00e6e9b0_shell::FUN_00e6e9b0(unsigned int auiFlags)
 {
     p = &DAT_010edb1c;
@@ -1166,6 +1175,7 @@ struct FUN_00e6ea30_shell {
     void* FUN_00e6ea30(unsigned int);
 };
 // @fnv 0x00e6ea30
+// Proposed name (inferred, medium confidence): NiTMap::ScalarDeletingDestructor
 void* FUN_00e6ea30_shell::FUN_00e6ea30(unsigned int auiFlags)
 {
     a = &DAT_010edb3c;
@@ -1186,6 +1196,7 @@ extern int DAT_010edaa4;
 extern int DAT_010edb7c;
 struct FUN_00e6eb30_shell { void* unk00; unsigned int m_uiHashSize; void* m_ppkHashTable; void* __thiscall FUN_00e6eb30(unsigned int); };
 // @fnv 0x00e6eb30
+// Proposed name (inferred, medium confidence): NiTPointerMap::ScalarDeletingDestructor
 void* __thiscall FUN_00e6eb30_shell::FUN_00e6eb30(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_010edb7c;
@@ -1229,6 +1240,7 @@ extern int DAT_010edb9c;
 extern MemoryManager g_memoryManager;
 struct Unknown00e6ebe0 { void* vfptr; unsigned int unk4; void* ptr8; void* FUN_00e6ebe0(unsigned int); };
 // @fnv 0x00e6ebe0
+// Proposed name (inferred, medium confidence): NiTPointerMap::ScalarDeletingDestructor
 void* Unknown00e6ebe0::FUN_00e6ebe0(unsigned int auiFlags)
 {
     vfptr = (void*)&DAT_010edb9c;
@@ -1270,6 +1282,7 @@ extern MemoryManager g_memoryManager;
 struct S00e72e20 { void *vf; void *ptr; void *__thiscall FUN_00e72e20(unsigned int); };
 // Frees the stored pointer, sets the vtable to DAT_010edaf4, and deallocates this when f has bit 0 set.
 // @fnv 0x00e72e20
+// Proposed name (inferred, medium confidence): NiTArray::ScalarDeletingDestructor
 void *__thiscall S00e72e20::FUN_00e72e20(unsigned int auiFlags)
 {
     void *tmp = ptr;
@@ -1509,6 +1522,7 @@ struct FUN_00e6d710_target {
 
 // If a is non-null and its field at offset 0x1c is non-zero, calls m6 on m_8ac with a.
 // @fnv 0x00e6d710
+// Proposed name (inferred, low confidence): NiDX9Renderer::PurgeGeometryData
 void __thiscall FUN_00e6d710_shell::FUN_00e6d710(void* a) {
     if (a && ((Param_00e6d710*)a)->unk1C) {
         ((FUN_00e6d710_target*)m_8ac)->m6(a);
@@ -1998,6 +2012,7 @@ int __cdecl _NiSprintf(char*, unsigned int, const char*, int, const char*, ...);
 void* _fnv_zlib_memset(void*, int, unsigned int);
 
 // @fnv 0x00e6c690
+// Proposed name (inferred, medium confidence): NiDX9Renderer::GetDriverInfo
 char* __thiscall FUN_00e6c690_shell::GetDepthDeviceDescription()
 {
     char buffer[0x44c];
@@ -6000,6 +6015,7 @@ struct Renderer {
     void ApplyGeometryTransforms(void* frame, void* mapping, void* geometry);
 };
 // @fnv 0x00e6fda0
+// Proposed name (inferred, low confidence): NiDX9Renderer::SetSkinnedModelTransforms
 void Renderer::ApplyGeometryTransforms(void* frame, void* mapping, void* geometry) {
     GetDebrisManager()->UpdateGeometry(geometry);
     const float weight = static_cast<Geometry_00e6fda0*>(geometry)->unk30;
@@ -6093,6 +6109,7 @@ public:
 };
 
 // @fnv 0x00e72c20
+// Proposed name (inferred, low confidence): NiDX9Renderer::UsesHardwareSkinning
 bool FUN_00e72c20_cls::FUN_00e72c20(Arg1* a1, Ifc* pObj) {
     X* x = a1->pB8;
     if (x->f34 != 0) {
@@ -7422,6 +7439,7 @@ public:
 
 // While m_06FC is zero, pops each node from the m_0900 list, releases its m_08 object, returns the node to the pool, and processes the object.
 // @f3 0x00879ef0
+// Proposed name (inferred, low confidence): NiDX9Renderer::Do_DisplayFrame
 struct Queue1301{PoolNode_e75* head;PoolNode_e75* tail;unsigned int count;void FUN_00ad3d80(PoolNode_e75*);};
 bool FUN_00e75000_cls::ProcessPendingNodes(){if(!m_06FC&&m_0908){Queue1301& queue=*reinterpret_cast<Queue1301*>(&m_0900);do{PoolNode_e75* node=queue.head;PoolNode_e75* next=node->m_00;queue.head=next;if(next)next->m_04=0;else queue.tail=0;RefObj_e75* object=node->m_08;if(object)InterlockedIncrement(&object->m_04);queue.FUN_00ad3d80(node);--queue.count;object->Process();if(InterlockedDecrement(&object->m_04)==0)object->vDelete();}while(m_0908);}return true;}
 
@@ -14135,6 +14153,7 @@ struct PG_Renderer {
 };
 
 // @fnv 0x00e73f60
+// Proposed name (inferred, medium confidence): NiDX9Renderer::PrecacheGeometry
 bool PG_Renderer::FUN_00e73f60(PG_GeomFull* p, unsigned int a2, unsigned int a3, unsigned int auiTechnique)
 {
     if (!PG_IsKindOf(g_011f5b70, p))
@@ -17411,6 +17430,7 @@ struct FUN_00e759c0_cls {
     void FUN_00e759c0(float* out);
 };
 // @fnv 0x00e759c0
+// Proposed name (inferred, medium confidence): NiDX9Renderer::GetBackgroundColor
 void FUN_00e759c0_cls::FUN_00e759c0(float* out) {
     double k = 1.0f / 255.0f;
     out[3] = (float)(k * unk5e3);
@@ -19377,6 +19397,7 @@ public:
 };
 // Copies a source surface to a destination surface via StretchRect, validating device, renderer data, pixel formats, and surfaces.
 // @fnv 0x00e6f6e0
+// Proposed name (inferred, medium confidence): NiDX9Renderer::FastCopy
 bool RendX::FUN_00e6f6e0(const BufX* pkSrc, BufX* pkDest, const RectUX* pkSrcRect, unsigned int uiDestX, unsigned int uiDestY)
 {
     if (m_bDeviceLost)
@@ -23051,6 +23072,7 @@ struct XRenderer {
 
 // Converts kXform to m_kFirstShadowMatrix, optionally pushes it to the D3D device, applies it to the render state, and updates m_kCameraUp and m_kCameraRight.
 // @fnv 0x00e6fbb0
+// Proposed name (inferred, medium confidence): NiDX9Renderer::SetModelTransform
 void XRenderer::FUN_00e6fbb0(const XTransform& kXform, bool bPush)
 {
     ConvertNiToD3D(&m_kFirstShadowMatrix, &kXform.m_kOrientation, &kXform.m_kTranslation, kXform.m_fScale);
@@ -24994,6 +25016,7 @@ class Rend74 { public:
 };
 // If HandleDeviceLost is true, calls recovery methods and BeginScene; on success it empties m_kList, then returns true.
 // @f3 0x00879e30
+// Proposed name (inferred, medium confidence): NiDX9Renderer::Do_BeginFrame
 static __forceinline void FUN_00879e30_RemoveHead(List74* list)
 {
     Node74* node = list->head;
@@ -27048,6 +27071,7 @@ struct CameraRenderer18 {
     void FUN_00e6c780(const NiPoint3*, const NiPoint3*, const NiPoint3*, const NiPoint3*, const FrustumView*, const NiRect_Custom*);
 };
 // @fnv 0x00e6c780
+// Proposed name (inferred, medium confidence): NiDX9Renderer::Do_SetCameraData
 void CameraRenderer18::FUN_00e6c780(const NiPoint3* position, const NiPoint3* direction, const NiPoint3* up, const NiPoint3* right, const FrustumView* frustum, const NiRect_Custom* viewport)
 {
     if (disabled) return;const FrustumView* f=frustum;

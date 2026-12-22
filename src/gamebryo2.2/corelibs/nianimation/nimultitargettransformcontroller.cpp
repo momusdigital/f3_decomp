@@ -295,6 +295,7 @@ struct Blend34
     char* p;
 };
 // @fnv 0x00a2fa50
+// Proposed name (inferred, low confidence): NiMultiTargetTransformController::CreateBlendInterpolator
 char* __fastcall FUN_00a2fa50(Blend34* self, int, unsigned short ausIndex, bool a, bool b, float c, unsigned char d)
 {
     return self->p + ausIndex * 0x30;
@@ -363,6 +364,7 @@ struct Ctl
     unsigned short num;
 };
 // @fnv 0x00a2fa70
+// Proposed name (inferred, medium confidence): NiMultiTargetTransformController::GuaranteeTimeRange
 void __fastcall FUN_00a2fa70(Ctl* self, int, float afValueA, float afValueB)
 {
     for (unsigned short us = 0; us < self->num; us++)
@@ -1128,6 +1130,7 @@ class A30440MultiTarget : public A30440Controller
 // SaveBinary
 // Saves the base controller, the target count, then each target's link ID to the stream.
 // @fnv 0x00a30440
+// Proposed name (inferred, medium confidence): NiMultiTargetTransformController::SaveBinary
 void A30440MultiTarget::FUN_00a30440(A30440Stream& kStream)
 {
     A30440Controller::SaveBinary(kStream);

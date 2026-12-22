@@ -3,6 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009fccc0
+// Proposed name (inferred, medium confidence): hkSolverBuildJacobianFromAtoms
 extern "C" float hkTransformIdentity[];
 extern "C" const unsigned char _modulo3Table[];
 namespace f3m_009fccc0 {

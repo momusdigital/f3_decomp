@@ -140,6 +140,7 @@ struct FUN_00e7c5d0_shell2 : NiD3DShaderX
 };
 
 // @fnv 0x00e7c5d0
+// Proposed name (inferred, medium confidence): NiD3DDefaultShader::ScalarDeletingDestructor
 void* FUN_00e7c5d0_shell2::DestroyShader(unsigned int auiFlags)
 {
     void* p = *(void**)((char*)this + 0x50);

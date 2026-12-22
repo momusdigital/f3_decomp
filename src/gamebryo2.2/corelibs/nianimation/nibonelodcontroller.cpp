@@ -36,6 +36,7 @@ struct FUN_00a54370_shell : NiTMapBaseStub
 };
 // Resets the two map bases, frees m_ptr, and optionally deallocates the object via g_memoryManager, returning this.
 // @fnv 0x00a54370
+// Proposed name (inferred, medium confidence): NiTFixedStringMap::ScalarDeletingDestructor
 FUN_00a54370_shell* FUN_00a54370_shell::FUN_00a54370(bool abFree)
 {
     m_kPointA = &DAT_0109a284;

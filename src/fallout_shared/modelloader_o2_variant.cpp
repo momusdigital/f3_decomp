@@ -15,6 +15,7 @@ struct PlaceHolder
     void FUN_00e81c60(char*&);
 };
 // @fnv 0x00e81c60
+// Proposed name (inferred, medium confidence): NiFixedString::operator=
 void PlaceHolder::FUN_00e81c60(char*& kHandle)
 {
     char* pkSrc = kHandle;

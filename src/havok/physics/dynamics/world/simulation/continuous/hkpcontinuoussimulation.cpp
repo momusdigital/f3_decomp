@@ -9292,6 +9292,7 @@ struct AdvanceSimulation {
 
 // Under timers, calls FUN_00cf8820 if m_p28 is set, else hkpContinuousSimulation_handleAllToisTill when m_34 is set; returns the Res found, or clears m_p28 and returns null.
 // @fnv 0x00d0ed10
+// Proposed name (inferred, low confidence): hkpContinuousSimulation::advanceTimeInternal
 Res* AdvanceSimulation::FUN_00d0ed10()
 {
     HK_TIME_CODE_BLOCK("Simulate", HK_NULL);

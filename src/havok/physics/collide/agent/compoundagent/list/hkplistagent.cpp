@@ -24,6 +24,7 @@ void __thiscall hkpListAgent::FUN_00d36850(void* arg)
 extern "C" void __cdecl FUN_00d36990(int, int, int, int);
 
 // @fnv 0x00d36b00
+// Proposed name (inferred, medium confidence): hkpListAgent::getPenetrations
 void __stdcall FUN_00d36b00(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
     FUN_00d36990(aiArg1, aiArg2, aiArg3, aiArg4);
@@ -49,6 +50,7 @@ void Owner::FUN_00d36870(float afValue1, float afValue2, int aiValue)
 void __cdecl FUN_00d36920(void* a, void* b, void* c, void* d);
 
 // @fnv 0x00d36940
+// Proposed name (inferred, medium confidence): hkpListAgent::getClosestPoints
 void __stdcall FUN_00d36940(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     FUN_00d36920(apArg1, apArg2, apArg3, apArg4);

@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a4b2c0
+// Proposed name (inferred, low confidence): hkXmlObjectWriter::writeValue
 extern const char DAT_00e866bc[];
 extern const char DAT_00e866cc[];
 extern const char DAT_00e866d8[];

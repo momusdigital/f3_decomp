@@ -2109,6 +2109,7 @@ void* Cls_005491f0::FUN_005491f0(unsigned int uiFlags)
 }   // namespace f3m_005491f0
 
 // @f3 0x0054ba30
+// Proposed name (inferred, low confidence): TESAnimGroup::SetSoundTime
 namespace f3m_0054ba30 {
 struct Elem54ba30
 {
@@ -3764,6 +3765,7 @@ void Action551::FUN_00551320() { if (!IsSet()) { member.FUN_00459ea0(this); TESF
 }   // namespace f3m_00551320
 
 // @f3 0x00557de0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern void* DAT_00de4a48[];
 namespace f3m_00557de0 {
 extern void (__stdcall* DAT_00de4a50)(void*);
@@ -5325,6 +5327,7 @@ BSSimpleList<const char*>* IdleAnimationManager::TESIdleManager_GetRootFilenameL
 }   // namespace f3m_00553cc0
 
 // @f3 0x0054df30
+// Proposed name (inferred, low confidence): TESCreature::GetCreatureSounds
 namespace f3m_0054df30 {
 struct Owner1487
 {
@@ -5439,6 +5442,7 @@ void Flag5451e0::FUN_005451e0(unsigned char value) {
 }   // namespace f3m_005451e0
 
 // @f3 0x005515e0
+// Proposed name (inferred, low confidence): TESFaction::AddMajorCrime
 namespace f3m_005515e0 {
 struct Owner1498
 {
@@ -5894,6 +5898,7 @@ void FUN_00551390_owner::TESFaction_ModFactionReaction(int a, int b) {
 }   // namespace f3m_00551390
 
 // @f3 0x005480b0
+// Proposed name (inferred, medium confidence): BSSimpleArray::_ConstructItems
 namespace f3m_005480b0 {
 struct CodexShortTriple { short first,second,third; };
 void __stdcall FUN_005480b0(CodexShortTriple* element,unsigned count) {
@@ -9080,6 +9085,7 @@ void Owner::FUN_0054b320(bool flag)
 }
 
 // @f3 0x005498e0
+// Proposed name (inferred, low confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005498e0 {
 struct ArrayBase5498e0 {
     virtual void Unk00();
@@ -10339,6 +10345,7 @@ unsigned Owner5555a0::FUN_005555a0(unsigned flags) { unsigned result=FUN_0054b03
 }   // namespace f3m_005555a0
 
 // @f3 0x0055f430
+// Proposed name (inferred, low confidence): TESRace::GetPartData
 namespace f3m_0055f430 {
 struct Entry55f430 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;};
 struct Owner55f430 {
@@ -10788,6 +10795,7 @@ void* LinkOwner::FUN_00555900() { if(link && link->next) return link->next->resu
 }   // namespace f3m_00555900
 
 // @f3 0x005498a0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005498a0 {
 struct ArrayBase5498a0 { virtual void Unk00(); virtual void Unk01(); virtual void FreeData(void* data); };
 struct Array5498a0 : ArrayBase5498a0 {
@@ -11563,6 +11571,7 @@ extern Record125 DAT_00f5acac[];
 unsigned char __cdecl FUN_0054bf30(unsigned int index){if(static_cast<unsigned short>(index)==255)return false;return DAT_00f5acac[static_cast<unsigned char>(index)].type==9;}
 
 // @f3 0x00547180
+// Proposed name (inferred, low confidence): BGSPerk::RemovePerkEntries
 namespace f3m_00547180 {
 struct Item130{
 virtual void slot0();
@@ -11961,6 +11970,7 @@ void Owner::FUN_005438e0(){Flag flag;flag.value=vtable->get(this);FUN_004556a0(0
 }   // namespace f3m_005438e0
 
 // @f3 0x00559a00
+// Proposed name (inferred, low confidence): std::_Fill_n
 namespace f3m_00559a00 {
 
 float* __stdcall FUN_00559a00(float* dest, unsigned int count, const float* value)
@@ -12169,6 +12179,7 @@ Owner5491* Owner5491::FUN_005491a0(unsigned flags){unk00=DAT_00de2194;if(unk04){
 }   // namespace f3m_005491a0
 
 // @f3 0x0055e860
+// Proposed name (inferred, low confidence): TESQuest::InitStages
 namespace f3m_0055e860 {
 struct Owner55e860;
 struct Item55e860 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30; unsigned char active;void FUN_0055e560(void*,Owner55e860*);};
@@ -13073,6 +13084,7 @@ struct Node5446 {void* data;Node5446* next;int FUN_00544690(void**);};int Node54
 }   // namespace f3m_00544690
 
 // @f3 0x0055e8a0
+// Proposed name (inferred, medium confidence): TESQuestStage::SetDone
 namespace f3m_0055e8a0 {
 namespace VisitE8a0 {
 struct Input {
@@ -13248,6 +13260,7 @@ void Owner5420::FUN_00542070(int a,int b){if(unk30.Length())DAT_0106ca70->ModelL
 }   // namespace f3m_00542070
 
 // @f3 0x0054deb0
+// Proposed name (inferred, low confidence): TESCreature::GetSoundCreature
 namespace f3m_0054deb0 {
 // 0x0054deb0 - bit 8 of the flags word at [this+0x34] gates a pointer at [this+0x128]
 class C0054deb0
@@ -13811,6 +13824,7 @@ FUN_0054da20::~FUN_0054da20() { }
 }   // namespace f3m_0054da20
 
 // @f3 0x00557f10
+// Proposed name (inferred, low confidence): std::fill
 namespace f3m_00557f10 {
 
 void FUN_00557f10(float* first, float* last, const float* value)
@@ -14586,6 +14600,7 @@ unsigned short QuantityObject::FUN_0054dd90() { unsigned short n=quantity; if (s
 }   // namespace f3m_0054dd90
 
 // @f3 0x005542e0
+// Proposed name (inferred, low confidence): TESIdleManager::InitIdles
 namespace f3m_005542e0 {
 struct Object5542{void**table;int unk04;unsigned flags;__forceinline unsigned char GetFlags(){return (unsigned char)(flags>>3);}bool TESIdleForm_InitParents();};
 struct Array5542{void**table;Object5542**data;unsigned short capacity,size,effective,grow;__forceinline void ClearAt(unsigned index){if(index>=size)size=(unsigned short)(index+1);else if(data[index])--effective;data[index]=0;}void FUN_00553fe0();};
@@ -15621,6 +15636,7 @@ List* Owner::FUN_00557cd0(bool equipment, bool weapon)
 }
 
 // @f3 0x00559c90
+// Proposed name (inferred, medium confidence): std::vector<float>::_Insert_n
 namespace f3m_00559c90 {
 __declspec(noreturn) void __cdecl FUN_005943a0();
 float* __cdecl FUN_00424af0(unsigned int count, const void* hint);
@@ -20603,6 +20619,7 @@ struct FUN_00549150 : ArrayBase549150 {
 FUN_00549150::FUN_00549150() : data(0), capacity(0), count(0) {}
 
 // @f3 0x00548d60
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_00548d60 {
 extern const void* DAT_00de2158;
 extern void (__stdcall* DAT_00de2160)(void*);
@@ -22243,6 +22260,7 @@ void Owner::FUN_0054d510(Input* input){Input* in=*(Input* volatile*)&input;FUN_0
 }   // namespace f3m_0054d510
 
 // @f3 0x0055e8e0
+// Proposed name (inferred, low confidence): TESQuestStageItem::~TESQuestStageItem
 extern unsigned int DAT_01072318;
 extern void* DAT_01072344;
 extern unsigned short DAT_01072348;
@@ -22423,6 +22441,7 @@ bool Owner::FUN_00546920(File5463* file)
 }
 
 // @f3 0x00557e10
+// Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace f3m_00557e10 {
 namespace task1580 {
 struct Heap{void* FUN_0086bcb0();};extern Heap DAT_01090a78;
@@ -22723,6 +22742,7 @@ void Array::FUN_00548d90(unsigned length, bool trim)
 }   // namespace f3m_00548d90
 
 // @f3 0x00549970
+// Proposed name (inferred, low confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00de2194;
 extern int DAT_00de2158;
 namespace f3m_00549970 {
@@ -22833,6 +22853,7 @@ Quest::~Quest(){Reset();}
 }   // namespace f3m_0055e330
 
 // @f3 0x00554860
+// Proposed name (inferred, low confidence): TESIdleManager::GetIdleRoot
 #include <string.h>
 namespace f3m_00554860 {
 namespace q554860 {
@@ -22922,6 +22943,7 @@ FUN_00554530*Manager::FUN_00554680(const char*directory,Files*files,bool force){
 }   // namespace f3m_00554680
 
 // @f3 0x00551af0
+// Proposed name (inferred, medium confidence): RANK_DATA::~RANK_DATA
 namespace f3m_00551af0 {
 struct Heap551af0 { void FUN_0086ba60(void*); };
 struct Text551af0 { void* text; unsigned short length,capacity; ~Text551af0(); };
@@ -23204,6 +23226,7 @@ nextSlot:;
 }   // namespace f3m_00542f90
 
 // @f3 0x00541a00
+// Proposed name (inferred, low confidence): TESSound::GetRandomSoundFile
 #include <string.h>
 namespace Search54 {
 struct Heap { void FUN_0086ba60(void*); };
@@ -24086,6 +24109,7 @@ bool Owner::FUN_00541280(void* first,void* second,void* third) {
 }
 
 // @f3 0x005545f0
+// Proposed name (inferred, medium confidence): NiTLargeArray::~NiTLargeArray
 namespace f3m_005545f0 {
 extern int DAT_00db9634;extern void __cdecl FUN_0089e890(void*);namespace Heap5545 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}struct Core5545 {int* unk00;void* unk04;int unk08,unk0C,unk10,unk14;~Core5545(){unk00=&DAT_00db9634;FUN_0089e890(unk04);}};struct CoreOther5545 {int* unk00;void* unk04;int unk08,unk0C,unk10,unk14;~CoreOther5545(){unk00=&DAT_00db9634;void* p=unk04;FUN_0089e890(p);}};struct Text5545 {void* unk00;unsigned short unk04,unk06;~Text5545(){if(unk00)Heap5545::DAT_01090a78.FUN_0086ba60(unk00);unk00=0;unk06=0;unk04=0;}};struct Owner5545 {Core5545 unk00;CoreOther5545 unk18;Text5545 unk30;~Owner5545();};Owner5545::~Owner5545(){}
 
@@ -29532,6 +29556,7 @@ bool Form::FUN_00551d60(File* file)
 }
 
 // @f3 0x00549a00
+// Proposed name (inferred, low confidence): BSSimpleArray::~BSSimpleArray
 extern unsigned int DAT_00de21a8;
 extern int DAT_00de2158;
 namespace f3m_00549a00 {
@@ -30639,6 +30664,7 @@ void Form::FUN_0054d4d0(Stream* stream) {
 }   // namespace f3m_0054d4d0
 
 // @f3 0x00548070
+// Proposed name (inferred, medium confidence): BSSimpleArray::_ConstructItems
 #include <stddef.h>
 #include <new>
 namespace f3m_00548070 {
@@ -42705,6 +42731,7 @@ bool Loader::FUN_00547410(File* file)
 }   // namespace f3m_00547410
 
 // @f3 0x005544d0
+// Proposed name (inferred, low confidence): BSTCaseInsensitiveStringMap::~BSTCaseInsensitiveStringMap
 extern void* DAT_00de4820;
 namespace f3m_005544d0 {
 struct IdleStringMapCleanup {

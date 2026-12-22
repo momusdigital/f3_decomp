@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a83750
+// Proposed name (inferred, low confidence): hkXmlObjectReader::readClass
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace f3m_00a83310 {
 struct Text83310 { char* data; int length; int capacity; };

@@ -367,6 +367,7 @@ struct NiBinaryStreamWriteShell : public NiBinaryStream
     }
 };
 // @fnv 0x00a720f0
+// Proposed name (inferred, medium confidence): NiLight::SaveBinary
 void FUN_00a720f0_shell::FUN_00a720f0(NiStream& stream)
 {
     reinterpret_cast<FUN_00a68f80_shell*>(this)->SaveToStream(stream);

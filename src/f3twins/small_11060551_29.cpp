@@ -38,6 +38,7 @@ void __stdcall FUN_007527c0(C_007527c0* p)
 void __stdcall FUN_007f3a50(void*);
 extern "C" __declspec(dllimport) void __stdcall IMP_00d9b42c(void*);
 
+// Proposed name (inferred, low confidence): DeleteMediaType
 void __stdcall FUN_007f3ae0(void* p)
 {
     if (p) {

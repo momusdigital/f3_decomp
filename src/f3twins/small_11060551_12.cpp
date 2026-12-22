@@ -33,6 +33,7 @@ extern S_00888bd0* DAT_01091928;
 struct S_0088fdf0 { int a, b, c, d, e, f; };
 extern S_0088fdf0* DAT_01091a6c;
 
+// Proposed name (inferred, low confidence): NiD3DPass::InitializePool
 void FUN_00888bd0()
 {
     S_00888bd0* p = (S_00888bd0*)DAT_01090a78.FUN_0086b930(0x18);
@@ -49,6 +50,7 @@ void FUN_00888bd0()
     DAT_01091928 = r;
 }
 
+// Proposed name (inferred, low confidence): NiD3DTextureStage::InitializePool
 void FUN_0088fdf0()
 {
     S_0088fdf0* p = (S_0088fdf0*)DAT_01090a78.FUN_0086b930(0x18);
@@ -191,6 +193,7 @@ struct T_00922710 { int pad; int FUN_00922710(int, int); };
 struct T_00bd12d0 { int pad; int FUN_00bd12d0(); };
 
 struct S_00a49500 { int pad; int FUN_00a49500(int, int); };
+// Compiler-made: moves this by +0xc and jumps to hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::insert (0x00922710).
 int S_00a49500::FUN_00a49500(int a0, int a1)
 {
     return ((T_00922710*)((char*)this + 0xc))->FUN_00922710(a0, a1);

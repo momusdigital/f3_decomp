@@ -1186,6 +1186,7 @@ unsigned short __stdcall FUN_00ad3ab0(int a)
 }   // namespace f3m_00ad3ab0
 
 // @f3 0x00aca720
+// Proposed name (inferred, medium confidence): NiPSysGrowFadeModifier::CreateObject
 extern char FUN_00e8dfe4;
 namespace f3m_00aca720 {
 extern void* __cdecl FUN_0089eb90(unsigned int size);
@@ -1251,6 +1252,7 @@ void __cdecl FUN_00adaec0(Obj* arg)
 }
 
 // @f3 0x00acbea0
+// Proposed name (inferred, medium confidence): NiPSysEmitterDeclinationCtlr::GetViewerStrings
 extern const char* DAT_0116ee50;
 namespace f3m_00acbea0 {
 struct StrArr;
@@ -1295,6 +1297,7 @@ void __stdcall FUN_00ad0b80(f3m_00ad0800::ViewerStrings* strings)
 }   // namespace f3m_00ad0b80
 
 // @f3 0x00ad0ce0
+// Proposed name (inferred, medium confidence): NiPSysAirFieldAirFrictionCtlr::GetViewerStrings
 extern const char* DAT_0116eeb0;
 namespace f3m_00ad0ce0 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -1946,6 +1949,7 @@ void __stdcall FUN_00ac9190(ViewerStrings* strings)
 }   // namespace f3m_00ac9190
 
 // @f3 0x00aca370
+// Proposed name (inferred, medium confidence): NiPSysInitialRotSpeedVarCtlr::GetViewerStrings
 extern const char* DAT_0116edd0;
 namespace f3m_00aca370 {
 
@@ -1978,6 +1982,7 @@ void __stdcall FUN_00aca370(ViewerStrings* strings)
 }   // namespace f3m_00aca370
 
 // @f3 0x00acb580
+// Proposed name (inferred, medium confidence): NiPSysFieldMaxDistanceCtlr::GetViewerStrings
 extern const char* DAT_0116ee08;
 namespace f3m_00acb580 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -2039,6 +2044,7 @@ void __stdcall FUN_00acb7a0(ViewerStrings* strings)
 }   // namespace f3m_00acb7a0
 
 // @f3 0x00acb970
+// Proposed name (inferred, medium confidence): NiPSysEmitterPlanarAngleVarCtlr::GetViewerStrings
 extern const char* DAT_0116ee28;
 namespace f3m_00acb970 {
 class ViewerStrings
@@ -2068,6 +2074,7 @@ void __stdcall FUN_00acb970(ViewerStrings* strings)
 }   // namespace f3m_00acb970
 
 // @f3 0x00acbac0
+// Proposed name (inferred, medium confidence): NiPSysEmitterPlanarAngleCtlr::GetViewerStrings
 extern const char* DAT_0116ee30;
 namespace f3m_00acbac0 {
 void __stdcall FUN_00ad27f0(f3m_00ac21e0::ViewerStrings* strings);
@@ -2081,6 +2088,7 @@ void __stdcall FUN_00acbac0(f3m_00ac21e0::ViewerStrings* strings)
 }   // namespace f3m_00acbac0
 
 // @f3 0x00acbbc0
+// Proposed name (inferred, medium confidence): NiPSysEmitterLifeSpanCtlr::GetViewerStrings
 extern const char* DAT_0116ee38;
 namespace f3m_00acbbc0 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -2101,6 +2109,7 @@ void __stdcall FUN_00acbbc0(f3m_00ac21e0::ViewerStrings* strings)
 }   // namespace f3m_00acbbc0
 
 // @f3 0x00acbce0
+// Proposed name (inferred, medium confidence): NiPSysEmitterInitialRadiusCtlr::GetViewerStrings
 extern const char* DAT_0116ee40;
 namespace f3m_00acbce0 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -2134,6 +2143,7 @@ void ParticleModifier::FUN_00acbce0(ViewerStrings* strings) {
 }   // namespace f3m_00acbce0
 
 // @f3 0x00acbdc0
+// Proposed name (inferred, medium confidence): NiPSysEmitterDeclinationVarCtlr::GetViewerStrings
 extern const char* DAT_0116ee48;
 namespace f3m_00acbdc0 {
 extern void __stdcall FUN_00ad27f0(void* strings);
@@ -2165,6 +2175,7 @@ void __stdcall FUN_00acbdc0(ViewerStrings* strings)
 }   // namespace f3m_00acbdc0
 
 // @f3 0x00acf900
+// Proposed name (inferred, medium confidence): NiPSysAirFieldSpreadCtlr::GetViewerStrings
 extern const char* DAT_0116ee98;
 namespace f3m_00acf900 {
 char* __cdecl FUN_00847b50(const char* label);
@@ -2185,6 +2196,7 @@ void __stdcall FUN_00acf900(f3m_00ac21e0::ViewerStrings* strings)
 }   // namespace f3m_00acf900
 
 // @f3 0x00acb660
+// Proposed name (inferred, medium confidence): NiPSysFieldMagnitudeCtlr::GetViewerStrings
 extern const char* DAT_0116ee10;
 namespace f3m_00acb660 {
 
@@ -2217,6 +2229,7 @@ void __stdcall FUN_00acb660(ViewerStrings* strings)
 }   // namespace f3m_00acb660
 
 // @f3 0x00acb880
+// Proposed name (inferred, medium confidence): NiPSysEmitterSpeedCtlr::GetViewerStrings
 extern const char* DAT_0116ee20;
 namespace f3m_00acb880 {
 class ViewerStrings

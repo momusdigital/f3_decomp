@@ -263,6 +263,7 @@ struct S00cb7750
     void __thiscall FUN_00cb7750();
 };
 // @fnv 0x00cb7750
+// Proposed name (inferred, medium confidence): bhkSPCollisionObject::hktoNiTransform
 void __thiscall S00cb7750::FUN_00cb7750()
 {
     if (m_10 && m_10->m_08)

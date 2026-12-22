@@ -3,6 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x0098b810
+// Proposed name (inferred, medium confidence): hkMultiThreadCheck::staticInit
 namespace f3m_0098b810 {
 namespace w98b810
 {
@@ -88,6 +89,7 @@ void __cdecl FUN_0098b810(void)
 }   // namespace f3m_0098b810
 
 // @f3 0x0098b7d0
+// Proposed name (inferred, low confidence): hkMultiThreadCheck::unmarkForWrite
 extern void* g_lock_0098b7d0;
 namespace f3m_0098b7d0 {
 

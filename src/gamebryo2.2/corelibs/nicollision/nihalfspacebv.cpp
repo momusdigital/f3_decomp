@@ -14,6 +14,7 @@ struct NiHalfSpaceBV : NiBoundingVolume
 extern "C" void __cdecl SetFromPlane(const NiBoundingVolume* kABV);
 
 // @fnv 0x00e9cc10
+// Proposed name (inferred, medium confidence): NiHalfSpaceBV::Copy
 void __cdecl FUN_00e9cc10(const NiBoundingVolume* kABV)
 {
     SetFromPlane(kABV + 1);
@@ -71,6 +72,7 @@ struct Holder00e9cc20
 };
 // Returns 1 when kABV's proxy type is 5 and the Q at offset 4 matches the Q at offset 4 of this; otherwise 0.
 // @fnv 0x00e9cc20
+// Proposed name (inferred, medium confidence): NiHalfSpaceBV::operator==
 int Holder00e9cc20::MatchesBoundingVolume(const NiBoundingVolume& kABV) const
 {
     if (reinterpret_cast<const BVProxy&>(kABV)._f3() == 5)
@@ -255,6 +257,7 @@ static float Dot(const V3& l, const V3& r)
     return l.x * r.x + l.y * r.y + l.z * r.z;
 }
 // @fnv 0x00e9cf50
+// Proposed name (inferred, low confidence): NiHalfSpaceBV::HalfSpaceCapsuleTestIntersect
 bool __cdecl FUN_00e9cf50(float afScale, PA* apPlane, V3* apStart, PB* b, V3* apEnd)
 {
     float dist = Dot(b->u, apPlane->n);
@@ -463,6 +466,7 @@ struct HalfSpaceBV
 };
 
 // @fnv 0x00e9d070
+// Proposed name (inferred, low confidence): NiHalfSpaceBV::HalfSpaceHalfSpaceTestIntersect
 bool __cdecl FUN_00e9d070(float fT, HalfSpaceBV* a, Pt3* p0, HalfSpaceBV* b, Pt3* p1)
 {
     const Pt3& na = a->m_kPlaneNormal;
@@ -525,6 +529,7 @@ class SweepPlane
 };
 
 // @fnv 0x00e9e2c0
+// Proposed name (inferred, low confidence): NiHalfSpaceBV::HalfSpaceTriFindIntersect
 bool __cdecl FUN_00e9e2c0(float fRadius, const SweepPlane& akPlane, const SweepPoint& kStart, const SweepPoint& kP0,
                           const SweepPoint& kP1, const SweepPoint& kP2, const SweepPoint& kEnd, float& fTime,
                           SweepPoint& kIntersect, bool bCalcNormals, SweepPoint& akNormal, SweepPoint& akPlaneNormal)
@@ -708,6 +713,7 @@ struct BoxBV : BVBase
 
 // Tests whether an oriented box overlaps a half-space plane now or within fTime, using projected extents and relative velocity.
 // @fnv 0x00e9cde0
+// Proposed name (inferred, low confidence): NiHalfSpaceBV::HalfSpaceBoxTestIntersect
 bool IsIntersectingFogPlane(float fTime, const BVBase& kBV0, const Vec3& kV0, const BVBase& kBV1, const Vec3& kV1)
 {
     const HalfSpaceBV& kHS = (const HalfSpaceBV&)kBV0;
@@ -760,6 +766,7 @@ struct PA_e9d150
 
 // Tests the three vertex distances, then compares a scaled dot product with those distances.
 // @fnv 0x00e9d150
+// Proposed name (inferred, low confidence): IsTriangleIntersectingSweptHalfSpace
 bool __cdecl FUN_00e9d150(float afScale, PA_e9d150* apPlane, V3_e9d150* apOrigin, V3_e9d150* p0, V3_e9d150* p1,
                           V3_e9d150* p2, V3_e9d150* apPoint)
 {
@@ -1133,6 +1140,7 @@ class S9d540_BoxBV
 
 // Tests a moving box against a half-space plane and writes a contact time, point, and optional normals.
 // @fnv 0x00e9d540
+// Proposed name (inferred, low confidence): NiHalfSpaceBV::HalfSpaceBoxFindIntersect
 bool __cdecl FUN_00e9d540(float fTime, const S9d540_HalfSpaceBV& kBV0, const S9d540_Pt& kV0, const S9d540_BoxBV& kBV1,
                           const S9d540_Pt& kV1, float& fIntrTime, S9d540_Pt& kIntrPt, bool bCalcNormals,
                           S9d540_Pt& akNormal0, S9d540_Pt& akNormal1)

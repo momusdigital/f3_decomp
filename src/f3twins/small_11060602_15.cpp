@@ -81,6 +81,7 @@ struct RC { virtual void V0(); virtual void Release(); long refs; };
 struct R { char pad[0x64]; int refs; void FUN_00888c10(); };
 struct C_00b545f0 { char pad[0x8c]; R* rs[2]; RC* a[7]; RC* b[3]; RC* c[7]; RC* e[3]; void FUN_00b58540(); bool FUN_00b545f0(); };
 
+// Proposed name (inferred, medium confidence): HairShader::Initialize
 bool C_00b545f0::FUN_00b545f0()
 {
     FUN_00b58540();

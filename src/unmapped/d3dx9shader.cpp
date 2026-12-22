@@ -12,6 +12,7 @@ extern "C" __declspec(dllimport) long __stdcall D3DXCompileShader(const char* pS
                                                                   ID3DXConstantTable** ppConstantTable);
 
 // @fnv 0x00ee6e0a
+// Only jumps to d3dx9_38.dll's D3DXLoadSurfaceFromSurface.
 long __stdcall FUN_00ee6e0a(const char* pSrcData, unsigned int SrcDataLen, const D3DXMACRO* pDefines,
                             ID3DXInclude* pInclude, const char* pFunctionName, const char* pProfile,
                             unsigned long Flags, ID3DXBuffer** ppShader, ID3DXBuffer** ppErrorMsgs,
@@ -23,6 +24,7 @@ long __stdcall FUN_00ee6e0a(const char* pSrcData, unsigned int SrcDataLen, const
 
 extern "C" __declspec(dllimport) void __stdcall D3DXCreateVolumeTextureFromFileInMemory();
 // @fnv 0x00ee6e10
+// Only jumps to d3dx9_38.dll's D3DXVec3TransformNormal.
 void __cdecl FUN_00ee6e10()
 {
     D3DXCreateVolumeTextureFromFileInMemory();
@@ -30,6 +32,7 @@ void __cdecl FUN_00ee6e10()
 
 __declspec(dllimport) long __stdcall D3DXCreateCubeTextureFromFileInMemory(void*, const void*, unsigned int, void**);
 // @fnv 0x00ee6e16
+// Only jumps to d3dx9_38.dll's D3DXMatrixRotationYawPitchRoll.
 long __stdcall FUN_00ee6e16(void* device, const void* data, unsigned int size, void** texture)
 {
     return D3DXCreateCubeTextureFromFileInMemory(device, data, size, texture);
@@ -84,6 +87,7 @@ extern "C" __declspec(dllimport) int __stdcall D3DXCreateTextureFromFileInMemory
                                                                                  void** ppTexture);
 
 // @fnv 0x00ee6e1c
+// Only jumps to WSOCK32.dll's ordinal 3.
 int __stdcall FUN_00ee6e1c(void* pDevice, const void* pSrcData, unsigned int SrcDataSize, void** ppTexture)
 {
     return D3DXCreateTextureFromFileInMemory(pDevice, pSrcData, SrcDataSize, ppTexture);
@@ -106,6 +110,7 @@ extern "C" __declspec(dllimport) long __stdcall D3DXAssembleShaderFromFileA(cons
                                                                             void** ppShader, void** ppErrorMsgs);
 
 // @fnv 0x00ee6e4c
+// Only jumps to WSOCK32.dll's ordinal 10.
 long __stdcall FUN_00ee6e4c(const char* pSrcFile, const void* pDefines, void* pInclude, unsigned int Flags,
                             void** ppShader, void** ppErrorMsgs)
 {

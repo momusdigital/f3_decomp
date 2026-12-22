@@ -94,6 +94,7 @@ struct BSFadeNode
 };
 
 // @fnv 0x00a55470
+// Proposed name (inferred, low confidence): NiBlendQuaternionInterpolator::CreateObject
 void* __cdecl FUN_00a55470()
 {
     void* p = BSFadeNode::operator new(0x40);

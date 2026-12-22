@@ -57,6 +57,7 @@ extern const double DAT_01012070;
 
 // Scales a and b by s, adds them into the block and vector offsets, then evaluates GetSqrDistanceToOrientedBox and returns the result times m_40 minus DAT_01012070.
 // @fnv 0x00eb3ca0
+// Proposed name (inferred, low confidence): NiBoxSphereIntersector::Evaluate
 float FUN_00eb3ca0_cls::AccumulateAndEvaluate(const float* a, const float* b, float afScale)
 {
     float fScaledX = a[0] * afScale;

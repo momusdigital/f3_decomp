@@ -399,6 +399,7 @@ struct FUN_00a46660_shell : public NiTextureTransformController
     void GetTextureTransformValue(float& value);
 };
 // @fnv 0x00a46660
+// Proposed name (inferred, low confidence): NiTextureTransformController::GetTargetFloatValue
 void FUN_00a46660_shell::GetTextureTransformValue(float& value)
 {
     NiPoint2 kPoint;
@@ -450,6 +451,7 @@ class FUN_00a46270_cls
 };
 
 // @fnv 0x00a46270
+// Proposed name (inferred, low confidence): NiTextureTransform::SetRotate
 void FUN_00a46270_cls::SetValue(float afValue)
 {
     int r;
@@ -778,6 +780,7 @@ void S00a46970_Ctlr::FUN_00a46970(S00a46970_Stream& kStream)
 }
 
 // @fnv 0x00a46950
+// Proposed name (inferred, medium confidence): NiTextureTransformController::CreateObject
 NiTextureTransformController* __cdecl FUN_00a46950()
 {
     void* storage = BSFadeNode::operator new(sizeof(NiTextureTransformController));

@@ -231,6 +231,7 @@ struct FUN_00b4ed40_t
 void __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
 // Calls FUN_00b4e1e0, then if bit 0 of flags is set calls __Dummy_00b6fef0 on this with size 0xe4, and returns this.
 // @fnv 0x00b4ed40
+// Proposed name (inferred, low confidence): BSFadeNode::ScalarDeletingDestructor
 FUN_00b4ed40_t* FUN_00b4ed40_t::FUN_00b4ed40(unsigned char flags)
 {
     FUN_00b4e1e0();
@@ -534,6 +535,7 @@ void FUN_00b4ded0()
 
 void FUN_00a5dd40();
 // @fnv 0x00b4dee0
+// Only jumps to 0x007f3ab0.
 void FUN_00b4dee0()
 {
     FUN_00a5dd40();
@@ -950,6 +952,7 @@ struct FadeNodeObj
 
 // @fnv 0x00b4df10
 extern "C" void __cdecl FUN_00a5e880();
+// Only jumps to 0x007f7120.
 void __cdecl FUN_00b4df10()
 {
     FUN_00a5e880();

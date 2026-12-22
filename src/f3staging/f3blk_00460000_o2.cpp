@@ -7,6 +7,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004690a0
+// Proposed name (inferred, low confidence): bhkPickData::SetTo
 class Owner_004690a0 {
 public:
     int unk00;
@@ -572,6 +573,7 @@ void FUN_0047acf0(TraversalObject* object)
 }
 
 // @f3 0x0047d050
+// Proposed name (inferred, low confidence): ItemChange::GetItemUses
 class TESBoundObject {
 public:
     virtual ~TESBoundObject();
@@ -854,6 +856,7 @@ void __thiscall FUN_0047d200_Holder::FUN_0047d200(int value) {
 }
 
 // @f3 0x00475740
+// Proposed name (inferred, low confidence): RemapRange
 float __cdecl FUN_00475740(float param_1, float param_2, float param_3,
                            float param_4, float param_5)
 {
@@ -2086,6 +2089,7 @@ bool Container47e210::FUN_0047e210()
 }
 
 // @f3 0x0047cf00
+// Proposed name (inferred, low confidence): ItemChange::HasOwnershipOnlyExtraList
 struct Extra47cf00
 {
     bool FUN_0040bfc0();
@@ -2588,6 +2592,7 @@ void FUN_00478960(void *a1, void *a2)
 }
 
 // @f3 0x0047f880
+// Proposed name (inferred, low confidence): InventoryChanges::InitLoadGame
 struct FUN_0047deb0_owner;
 struct Node_47f880 {
     FUN_0047deb0_owner* unk00;
@@ -3469,6 +3474,7 @@ Obj_468dd0* Obj_468dd0::FUN_00468dd0()
 }   // namespace f3m_00468dd0
 
 // @f3 0x004756f0
+// Proposed name (inferred, low confidence): hkGetRigidBody
 namespace f3m_004756f0 {
 struct RelativeValue649 {
     int unk00;
@@ -3668,6 +3674,7 @@ int Owner789::FUN_004706e0()
 }   // namespace f3m_004706e0
 
 // @f3 0x0047cb20
+// Proposed name (inferred, medium confidence): AlchemyItem::IsFood
 namespace f3m_0047cb20 {
 struct Data798 { bool FUN_00403450(); };
 struct Owner798 {
@@ -3963,6 +3970,7 @@ Vec865* __cdecl FUN_00468cd0(Vec865* output, float scale, const Vec865* source) 
 }   // namespace f3m_00468cd0
 
 // @f3 0x00468f10
+// Proposed name (inferred, low confidence): ScaleToHavokUnits
 namespace f3m_00468f10 {
 struct Vec866 { float x,y,z; };
 Vec866* __cdecl FUN_00468f10(Vec866* output, const Vec866* source) {
@@ -4325,6 +4333,7 @@ bool __cdecl FUN_00478250(NiAVObject* object)
 }
 
 // @f3 0x0047cad0
+// Proposed name (inferred, low confidence): TESEnchantableForm::GetFormEnchantmentAmount
 extern const char DAT_00f46078[], DAT_00f46a4c[];
 namespace f3m_0047cad0 {
 struct Value903 { int unk00, unk04; unsigned short value08; };
@@ -4415,6 +4424,7 @@ void __thiscall FUN_0047af10_Obj::GridArray_DetachAll() {
 }   // namespace f3m_0047af10
 
 // @f3 0x0047b1c0
+// Proposed name (inferred, low confidence): NiLight::SetAmbientColor
 namespace f3m_0047b1c0 {
 struct Vec915 { float x, y, z; };
 struct Owner915 {
@@ -4478,6 +4488,7 @@ void Owner915::FUN_0047b1c0(const Vec915* value) {
 }   // namespace f3m_0047b1c0
 
 // @f3 0x0047b1f0
+// Proposed name (inferred, low confidence): NiLight::SetDiffuseColor
 namespace f3m_0047b1f0 {
 struct Vec916 { float x, y, z; };
 struct Owner916 {
@@ -4767,6 +4778,7 @@ int __cdecl FUN_00464e20(const f3m_00464e20::Entry464e20* a, const f3m_00464e20:
 }   // namespace f3m_00464e20
 
 // @f3 0x00470b70
+// Proposed name (inferred, low confidence): NiGeometry::SetSkinInstance
 namespace f3m_00470b70 {
 
 namespace f3m_00470b70 {
@@ -4856,6 +4868,7 @@ Mat33* __stdcall FUN_00475490(Mat33* m)
 }   // namespace f3m_00475490
 
 // @f3 0x00465120
+// Proposed name (inferred, low confidence): NiPoint3::operator==
 namespace f3m_00465120 {
 struct Vec3_465120 { float x, y, z; };
 int FUN_00465120(const Vec3_465120* a, const Vec3_465120* b)
@@ -5096,6 +5109,7 @@ Obj* Obj::FUN_00470fd0(int a, int b)
 }   // namespace f3m_00470fd0
 
 // @f3 0x004652c0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern char DAT_00dbe764;
 typedef void (__stdcall *Free972)(void* memory);
 extern Free972 DAT_00dbe76c;
@@ -6723,6 +6737,7 @@ Owner1106* Owner1106::FUN_0046c5e0(const Vector1106* first, const Vector1106* se
 }   // namespace f3m_0046c5e0
 
 // @f3 0x0047fe70
+// Proposed name (inferred, low confidence): ItemChange::GetAmountDefaultExtra
 namespace f3m_0047fe70 {
 struct FUN_0047fe70_Elem {
     virtual void unk00(int flags);
@@ -15658,6 +15673,7 @@ bool Owner::FUN_0047e9d0(unsigned refID) {
 }   // namespace f3m_0047e9d0
 
 // @f3 0x0047db40
+// Proposed name (inferred, medium confidence): ItemChange::GetHealthPercent
 namespace f3m_0047db40 {
 class TESHealthForm {
 public:
@@ -17000,6 +17016,7 @@ void AFHavokBody::FUN_00469bd0(const AFPoint3& point)
 }   // namespace f3m_00469bd0
 
 // @f3 0x00469050
+// Proposed name (inferred, low confidence): bhkPickData::SetFrom
 namespace f3m_00469050 {
 struct Input1186 { float x,y,z; };
 struct __declspec(align(16)) Vector1186 {
@@ -19835,6 +19852,7 @@ bool __thiscall Mat33_This::NiMatrix3_Inverse(Mat33* d)
 }   // namespace f3m_00475380
 
 // @f3 0x0047d610
+// Proposed name (inferred, low confidence): ItemChange::GetItemValue
 namespace f3m_0047d610 {
 class TESForm {
 public:
@@ -22522,6 +22540,7 @@ T7e00* __cdecl FUN_00477e00(T7e00* obj)
 }
 
 // @f3 0x0047d970
+// Proposed name (inferred, low confidence): ItemChange::GetDamageOrArmorRating
 extern float DAT_00db38b8;
 extern double DAT_00dba730;
 extern const char DAT_00f460fc[], DAT_00f49edc[];
@@ -23386,6 +23405,7 @@ void Owner::FUN_0047def0(Stream* stream)
 }   // namespace f3m_0047def0
 
 // @f3 0x00468f40
+// Proposed name (inferred, low confidence): bhkPickData::bhkPickData
 extern float DAT_01092a50;
 extern float DAT_01092a54;
 extern float DAT_01092a58;
@@ -27973,6 +27993,7 @@ bool Animation::FUN_00461a70(KFModel* model, bool queue)
 }
 
 // @f3 0x0047ff70
+// Proposed name (inferred, low confidence): ItemChange::RemoveLeveledItemExtra
 namespace f3m_0047ff70 {
 struct ExtraLev;
 struct ExtraList {

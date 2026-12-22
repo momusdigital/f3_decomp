@@ -38,6 +38,7 @@ extern int DAT_0109947c;
 
 // Allocates a 0x40-byte BSFadeNode, initialises it via InitTimeController, sets its vtable to DAT_0109947c, and returns it (or null on allocation failure).
 // @fnv 0x00a4fac0
+// Proposed name (inferred, low confidence): NiColorExtraDataController::CreateObject
 void* __cdecl FUN_00a4fac0()
 {
     void* mem = BSFadeNode::operator new(0x40);
@@ -85,6 +86,7 @@ struct Ctrl9
     void* __thiscall FUN_00a4fb30(unsigned short);
 };
 // @fnv 0x00a4fb30
+// Proposed name (inferred, medium confidence): NiColorExtraDataController::CreatePoseInterpolator
 void* __thiscall Ctrl9::FUN_00a4fb30(unsigned short usIndex)
 {
     void* mem = BSFadeNode::operator new(0x24);

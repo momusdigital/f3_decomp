@@ -3388,6 +3388,7 @@ bool GuardedMode::FUN_00600970(void* target) {
 }   // namespace f3m_00600970
 
 // @f3 0x00601fa0
+// Proposed name (inferred, low confidence): PathingCoverLocation::operator=
 namespace f3m_00601fa0 {
 struct Point3_0200 { float x, y, z; };
 struct FUN_005fc480
@@ -5330,6 +5331,7 @@ void __cdecl FUN_00619ba0(bool show)
 }
 
 // @f3 0x0060ee60
+// Proposed name (inferred, low confidence): AStarOpenList::PopBest
 namespace f3m_0060ee60 {
 namespace f3_0060ee60 {
 struct SlotNodeItem {
@@ -5441,6 +5443,7 @@ void ArrayView::FUN_00604c50(int address,unsigned int count) {
 }   // namespace f3m_00604c50
 
 // @f3 0x00610040
+// Proposed name (inferred, low confidence): VirtualPathingNode::VirtualPathingNode
 namespace f3m_00610040 {
 namespace f3_00610040 {
 struct FUN_005fc3f0 {
@@ -6323,6 +6326,7 @@ unsigned int __cdecl FUN_00619ef0() {
 }   // namespace f3m_00619ef0
 
 // @f3 0x0061e7b0
+// Proposed name (inferred, low confidence): EditableTextField::UpdateCursorBlink
 extern unsigned int DAT_01090bb0;
 namespace f3m_0061e7b0 {
 namespace BlinkA {
@@ -7667,6 +7671,7 @@ int Owner61e1f0::FUN_0061e1f0(int a)
 }   // namespace f3m_0061e1f0
 
 // @f3 0x0060ef20
+// Proposed name (inferred, low confidence): AStarSearch::~AStarSearch
 namespace f3m_0060ef20 {
 struct SubObj { void FUN_00a57a70(); };
 
@@ -8020,6 +8025,7 @@ void Owner::FUN_00613cf0() {
 }   // namespace f3m_00613cf0
 
 // @f3 0x0060ef60
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 struct ParentSpaceNode;
 struct TeleportLink;
 template<class N,class L>class AStarNode;
@@ -8329,6 +8335,7 @@ void __cdecl FUN_0061a7c0(void* value){DAT_01075b24->FUN_00623d70(value,0xfc3,tr
 }
 
 // @f3 0x00619330
+// Proposed name (inferred, medium confidence): Interface::SetCursorPos
 namespace f3m_00619330 {
 namespace N619330 { struct State { unsigned char enabled; void FUN_00620590(float,float); }; extern State* DAT_01075b24; }
 void FUN_00619330(float a,float b) { if(N619330::DAT_01075b24 && N619330::DAT_01075b24->enabled) N619330::DAT_01075b24->FUN_00620590(a,b); }
@@ -8569,6 +8576,7 @@ bool Owner::FUN_00608080(Node* value) {
 }   // namespace f3m_00608080
 
 // @f3 0x0060fe60
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_0060fe60 {
 namespace SmallBufferCleanup {
 extern int DAT_00e029f4;extern void (__stdcall *DAT_00e029fc)(void*);
@@ -9958,6 +9966,7 @@ void __cdecl Interface_ResetPipboy() { State* state=DAT_01075b24; if(state && st
 }   // namespace f3m_00619eb0
 
 // @f3 0x0061b9e0
+// Proposed name (inferred, medium confidence): FORenderedTerminal::~FORenderedTerminal
 namespace f3m_0061b9e0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -10717,6 +10726,7 @@ void BGSDistantTreeBlock_DeallocateStaticData(){for(unsigned i=0;i<DAT_00f69fa4;
 }
 
 // @f3 0x0060b010
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 struct PathSmoother {struct AvoidNode;};
 template<> class BSSimpleArray<PathSmoother::AvoidNode,1024> {
 public:
@@ -11396,6 +11406,7 @@ void FUN_006194f0(){if(UpdateUI::DAT_01075b24 && UpdateUI::DAT_01075b24->active)
 }   // namespace f3m_006194f0
 
 // @f3 0x0061dd00
+// Proposed name (inferred, low confidence): InterfaceManager::TutorialManager::SetTutorialShown
 namespace f3m_0061dd00 {
 namespace Entries {struct Owner{unsigned entries[29];bool FUN_0061dd00(unsigned);};bool Owner::FUN_0061dd00(unsigned index){if(index<=28){entries[index]=(entries[index]&~1u)|2u;return true;}return false;}}
 }   // namespace f3m_0061dd00
@@ -11976,6 +11987,7 @@ unsigned int __cdecl FUN_00619a20(){if(DAT_01075b24&&DAT_01075b24->enabled)retur
 }   // namespace f3m_00619a20
 
 // @f3 0x0060f050
+// Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace current60f {
 struct Heap { void* FUN_0086bcb0(); };
 extern Heap DAT_01090a78;
@@ -12115,6 +12127,7 @@ void Object603850::FUN_00603850(Array603850* a) {
 }   // namespace f3m_00603850
 
 // @f3 0x00610480
+// Proposed name (inferred, low confidence): BGSDistantObjectBlockLoadTask::GetLoadedNode
 namespace f3m_00610480 {
 namespace Assign{struct Ref;struct Table{void*unk00;void(__thiscall*Destroy)(Ref*);};struct Ref{Table*table;long count;};struct Owner{
 unsigned unk00;
@@ -12158,6 +12171,7 @@ Object* Object::FUN_00611f00(unsigned int flags) {
 }
 
 // @f3 0x00611940
+// Proposed name (inferred, low confidence): BSMapBase::~BSMapBase
 namespace f3m_00611940 {
 namespace Cleanup6119 {extern void* DAT_00e02c98;struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct Object{void* table;int unk04;void* storage;void FUN_00611940();};void Object::FUN_00611940(){table=&DAT_00e02c98;if(storage)DAT_01090a78.FUN_0086ba60(storage);}}
 }   // namespace f3m_00611940
@@ -12172,6 +12186,7 @@ void* __stdcall FUN_00605cc0(void* data,unsigned count) { return DAT_01090a78.FU
 }
 
 // @f3 0x00607890
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern void* DAT_00e027d4[];
 namespace f3m_00607890 {
 namespace BufferCleanup {
@@ -12775,6 +12790,7 @@ void FUN_00619e30()
 }
 
 // @f3 0x00611960
+// Proposed name (inferred, low confidence): BSMapBase::~BSMapBase
 namespace f3m_00611960 {
 struct FUN_00611960_Class
 {
@@ -13270,6 +13286,7 @@ bool Gate::FaderManager_IsFaderVisible(int index)
 }
 
 // @f3 0x00619b60
+// Proposed name (inferred, medium confidence): Interface::CreateDialogMenu
 namespace f3m_00619b60 {
 namespace f3m_00619b60 {
 
@@ -13615,12 +13632,14 @@ void Obj::FUN_0061e580(int v){start=DAT_01090bb0; elapsed=0; value=v;}
 }   // namespace f3m_0061e580
 
 // @f3 0x0061dce0
+// Proposed name (inferred, low confidence): InterfaceManager::TutorialManager::IsTutorialShown
 namespace f3m_0061dce0 {
 struct Flags224 {unsigned int flags[29];int FUN_0061dce0(unsigned int index);};
 int Flags224::FUN_0061dce0(unsigned int index){return index<=28 && (flags[index]&2) ? 1:0;}
 }   // namespace f3m_0061dce0
 
 // @f3 0x0060b860
+// Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace f3m_0060b860 {
 namespace F3_60b860 {
 struct Heap { void* FUN_0086bcb0(); }; extern Heap DAT_01090a78;
@@ -13812,6 +13831,7 @@ float __cdecl FUN_0061f480() {
 }   // namespace f3m_0061f480
 
 // @f3 0x00604aa0
+// Proposed name (inferred, medium confidence): PathingSpline::CalculateBlendCoefficients
 extern const double DAT_0106d4c8;
 extern double DAT_01021928;
 namespace f3m_00604aa0 {
@@ -13922,6 +13942,7 @@ bool __cdecl FUN_0061ba60(int id)
 }
 
 // @f3 0x0060ad90
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_0060ad90 {
 class FUN_0060ad90;
 static __forceinline void QFree0060(FUN_0060ad90* a, void* p);
@@ -14120,6 +14141,7 @@ void Cfg::FUN_0061eb80(Obj* object)
 }   // namespace f3m_0061eb80
 
 // @f3 0x006178b0
+// Proposed name (inferred, low confidence): BSStringT<char>::operator!=
 namespace f3m_006178b0 {
 int __cdecl FUN_00c009eb(const char*,const char*);
 struct String229{const char*text;int Compare(const char*other)const{if(other){if(text)return FUN_00c009eb(text,other);}else if(!text)return 0;return (other==0)*2-1;}bool FUN_006178b0(const char*);};
@@ -14224,6 +14246,7 @@ void __cdecl FUN_006194b0()
 }   // namespace f3m_006194b0
 
 // @f3 0x0061de90
+// Proposed name (inferred, low confidence): BSRenderState::RestoreAlphaTestEnable
 extern unsigned int DAT_01175a70;
 namespace f3m_0061de90 {
 namespace f3m_0061de90 {
@@ -14737,6 +14760,7 @@ bool FUN_006199a0() {
 }
 
 // @f3 0x0060aab0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern unsigned DAT_00e028bc;
 namespace f3m_0060aab0 {
 namespace f3m_0060aab0 {
@@ -16945,6 +16969,7 @@ void Owner::FUN_0060bbf0(void* a, void* b) {
 }
 
 // @f3 0x00610140
+// Proposed name (inferred, low confidence): VirtualPathingNode::VirtualPathingNode
 namespace f3m_00610140 {
 namespace f3m_00610140 {
 struct Vector { float x, y, z; };
@@ -18677,6 +18702,7 @@ PathingRequestCoveredMove::PathingRequestCoveredMove(const PathingRequestCovered
 }   // namespace f3m_00602bb0
 
 // @f3 0x0060ac30
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_0060ac30 {
 class Array60a{
 public:
@@ -18834,6 +18860,7 @@ struct NavigationArraysA {
 NavigationArraysA::~NavigationArraysA(){}
 
 // @f3 0x00619110
+// Proposed name (inferred, low confidence): Interface::UpdateContainerMenuLists
 namespace f3m_00619110 {
 struct Standin63b190 { void FUN_0063b190(int); };
 extern Standin63b190* DAT_010760a4;
@@ -19496,6 +19523,7 @@ FUN_00612f10::~FUN_00612f10() { Clear(); }
 }
 
 // @f3 0x006129d0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_006129d0 {
 namespace F3_6129d0 {
 struct Ref { virtual void first(); virtual void destroy(); long count; };
@@ -20198,6 +20226,7 @@ void FUN_00619360(int a, int b)
 }   // namespace f3m_00619360
 
 // @f3 0x0060b370
+// Proposed name (inferred, low confidence): PathSmoother::AllocateVert
 #include <new>
 extern unsigned DAT_00e27ed4;
 namespace f3m_0060b370 {
@@ -20240,6 +20269,7 @@ Packet* Builder::FUN_0060b370() { void* memory=arena.ScrapHeap_Allocate(sizeof(P
 }   // namespace f3m_0060b370
 
 // @f3 0x00609190
+// Proposed name (inferred, medium confidence): PathManagerImpl::~PathManagerImpl
 namespace f3m_00609190 {
 namespace task1704 {
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
@@ -22086,6 +22116,7 @@ bool __stdcall FUN_0060f590(Node* head, Vec3Array* positions, QuatArray* rotatio
 }   // namespace f3m_0060f590
 
 // @f3 0x00612980
+// Proposed name (inferred, medium confidence): BSSimpleArray::BSSimpleArray
 extern void* DAT_00e02d18[];
 namespace f3m_00612980 {
 namespace TreeEntry2152 {
@@ -30927,6 +30958,7 @@ FUN_00614f90::~FUN_00614f90(){
 }
 
 // @f3 0x00604cd0
+// Proposed name (inferred, medium confidence): PathingSpline::EvaluatePoint
 namespace f3m_00604cd0 {
 namespace w604cd0 {
 struct Vector { float x,y,z; };
@@ -31060,6 +31092,7 @@ void Owner::FUN_00614650(){a.Assign(parent->a);b.Assign(parent->b);c.Assign(pare
 }   // namespace f3m_00614650
 
 // @f3 0x00611470
+// Proposed name (inferred, low confidence): BGSDistantObjectBlock::InitLoadedNode
 extern char FUN_00db7534;
 void* __cdecl FUN_00adb960(int value);
 void __cdecl FUN_008790c0();
@@ -32336,6 +32369,7 @@ int FUN_00619ab0(class Target619* object, int mode) {
 }   // namespace f3m_00619ab0
 
 // @f3 0x0061dd20
+// Proposed name (inferred, low confidence): NiParallelUpdateTaskManager::SignalRenderSema
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void*,long,long*);
 namespace Signal61dd20 {
 struct State {long count;int unk04;void* semaphore;};
@@ -42112,6 +42146,7 @@ void SMPPath::FUN_00609b20()
 }   // namespace f3m_00609b20
 
 // @f3 0x00606e60
+// Proposed name (inferred, medium confidence): BSTFreeList::~BSTFreeList
 namespace f3m_00606e60 {
 namespace fn_00606e60 {
 struct FUN_00606e60 {
@@ -42203,6 +42238,7 @@ void Object602df0::FUN_006015c0(Stream602df0* stream)
 }
 
 // @f3 0x006017c0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_006017c0 {
 extern int DAT_00e024e0;
 extern void (__stdcall* DAT_00e024e8)(void*);
@@ -42225,6 +42261,7 @@ void SimpleArray::FUN_006017c0() {
 }
 
 // @f3 0x00607860
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e027c0;
 namespace f3m_00607860 {
 namespace f3m_00607860 {

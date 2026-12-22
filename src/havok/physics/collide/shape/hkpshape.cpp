@@ -163,6 +163,7 @@ class hkpShape : public hkReferencedObject
 }
 
 // @f3twin 0x009a5e40 of 0x0090e7b0
+// Proposed name (inferred, low confidence): hkpSampledHeightFieldShape::calcSizeForSpu
 int __stdcall F3_FUN_009a5e40(void* p, int size)
 {
     return -1;

@@ -9,6 +9,7 @@ struct FUN_00d503a0_class : public hkpGenericConstraintData
 };
 
 // @fnv 0x00d503a0
+// Proposed name (inferred, medium confidence): hkpGenericConstraintData::getRuntimeInfo
 void FUN_00d503a0_class::FUN_00d503a0(int, int* paiOut)
 {
     int v = m_kConstraintDataScheme.m_info.m_iSolverResultCount;

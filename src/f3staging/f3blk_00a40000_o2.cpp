@@ -92,6 +92,7 @@ FUN_00a530e0::FUN_00a530e0(const FUN_00a530e0& other) {
 }
 
 // @f3 0x00a46010
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::getSectionIndex
 struct Record399 {
     unsigned int unk00;
     unsigned int unk04;
@@ -805,6 +806,7 @@ struct PackfileSectionHeader
     int getLocalSize() const { return m_globalFixupsOffset - m_localFixupsOffset; }
 };
 
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::getContentsVersion
 __declspec(noinline) const char* __cdecl FUN_00a45ef0(const PackfileHeader* header)
 {
     const char* version = (const char*)header->m_contentsVersion;
@@ -1357,6 +1359,7 @@ Elem48* Owner_00a46000::FUN_00a46000(int index)
 }   // namespace f3m_00a46000
 
 // @f3 0x00a494d0
+// Proposed name (inferred, medium confidence): hkPatchClassInstanceXmlParser::ParseTree
 namespace f3m_00a494d0 {
 struct A494d0 {
     int unk00;
@@ -1393,6 +1396,7 @@ void __cdecl FUN_00a4b860() {
 }   // namespace f3m_00a4b860
 
 // @f3 0x00a48530
+// Proposed name (inferred, low confidence): hkXmlPackfileReader::loadEntireFile
 namespace f3m_00a48530 {
 struct FUN_00a48530_owner {
     virtual int vfn00();
@@ -1603,6 +1607,7 @@ Obj* Obj::FUN_00a559a0(unsigned int flags)
 }
 
 // @f3 0x00a460a0
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::getOriginalContentsClassName
 namespace f3m_00a460a0 {
 namespace f3m_00a460a0 {
 
@@ -1632,6 +1637,7 @@ void* Grid::FUN_00a460a0()
 }   // namespace f3m_00a460a0
 
 // @f3 0x00a484b0
+// Proposed name (inferred, low confidence): hkXmlPackfileReader::getFileAndContentsVersion
 namespace f3m_00a484b0 {
 
 int __cdecl hkString_atoi(const char* text);
@@ -1699,6 +1705,7 @@ Obj* Obj::FUN_00a4cb40(unsigned int flags)
 }
 
 // @f3 0x00a47f80
+// Proposed name (inferred, low confidence): hkPackfileObjectUpdateTracker::addAllocation
 namespace f3m_00a47f80 {
 namespace f3m_00a47f80 {
 extern void __cdecl FUN_00901f10(void*, int);
@@ -1729,6 +1736,7 @@ void Owner::FUN_00a47f80(void* item)
 }   // namespace f3m_00a47f80
 
 // @f3 0x00a4ba40
+// Proposed name (inferred, medium confidence): hkXmlObjectWriter::endElement
 namespace f3m_00a4ba40 {
 namespace f3m_00a4ba40 {
 struct Bool { char value; };
@@ -1763,6 +1771,7 @@ void Writer::FUN_00a4ba40(Stream* stream, const char* name, Bool newline) throw(
 }   // namespace f3m_00a4ba40
 
 // @f3 0x00a4b920
+// Proposed name (inferred, medium confidence): hkXmlObjectWriter::hkXmlObjectWriter
 extern void* const DAT_00e86754[];
 namespace f3m_00a4b920 {
 namespace f3m_00a4b920 {
@@ -1971,6 +1980,7 @@ D00a54ad0* D00a54ad0::FUN_00a54ad0(unsigned int flags)
 }
 
 // @f3 0x00a486b0
+// Proposed name (inferred, low confidence): hkXmlPackfileReader::getContentsClassName
 namespace f3m_00a486b0 {
 namespace f3m_00a486b0 {
 struct Inner { void FUN_009227d0(int value, int flag); };
@@ -2060,6 +2070,7 @@ Action::Action(float s, void* e)
 }   // namespace f3m_00a45d00
 
 // @f3 0x00a461c0
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::getContentsClassName
 namespace f3m_00a461c0 {
 struct HashTable461 {
     int FUN_009227d0(int key, int hint);
@@ -2136,6 +2147,7 @@ int Cls461::FUN_00a461c0() {
 }   // namespace f3m_00a461c0
 
 // @f3 0x00a48200
+// Proposed name (inferred, low confidence): ClassUpdateTracker::addChunk
 namespace f3m_00a48200 {
 namespace f3m_00a48200 {
 extern void __cdecl FUN_00901f10(void*, int);
@@ -2207,6 +2219,7 @@ void FUN_00a483b0(A483Obj** holder)
 }   // namespace f3m_00a483b0
 
 // @f3 0x00a48890
+// Proposed name (inferred, medium confidence): hkXmlPackfileReader::hkXmlPackfileReader
 namespace f3m_00a48890 {
 extern unsigned long DAT_010f3170;
 extern char DAT_00e86280;   // the class entry appended first
@@ -2390,6 +2403,7 @@ int FUN_00a4a570(char* buf, int size)
 }   // namespace f3m_00a4a570
 
 // @f3 0x00a49920
+// Proposed name (inferred, low confidence): hkPackfileReader::getContents
 namespace f3m_00a49920 {
 struct A4992Svc {
     virtual void V00(); virtual void V01(); virtual void V02();
@@ -2770,6 +2784,7 @@ void A558Obj::FUN_00a558b0()
 }
 
 // @f3 0x00a47170
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::seekAndLoadSection
 namespace f3m_00a47170 {
 namespace f3m_00a47170 {
 struct A4717Src {
@@ -2804,6 +2819,7 @@ int A4717Obj::FUN_00a47170(A4717Src* src, int index, int c)
 }   // namespace f3m_00a47170
 
 // @f3 0x00a45f70
+// Proposed name (inferred, low confidence): isNotMetaClass
 namespace f3m_00a45f70 {
 namespace f3m_00a45f70 {
 int hkString_strCmp(const char* a, const char* b);
@@ -3016,6 +3032,7 @@ void A4815Obj::FUN_00a48150()
 }
 
 // @f3 0x00a47c20
+// Proposed name (inferred, medium confidence): hkBinaryPackfileReader::loadEntireFile
 namespace f3m_00a47c20 {
 namespace f3m_00a47c20 {
 struct A47c2Info { int unk00[5]; int count; };
@@ -3093,6 +3110,7 @@ void A4e24Obj::FUN_00a4e240()
 }
 
 // @f3 0x00a47330
+// Proposed name (inferred, medium confidence): hkBinaryPackfileReader::hkBinaryPackfileReader
 namespace f3m_00a47330 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3261,6 +3279,7 @@ void FUN_00a50a80(Vector* v, Scale* s, Dest* dest, Cursor* cursor) {
 }   // namespace f3m_00a50a80
 
 // @f3 0x00a47e30
+// Proposed name (inferred, medium confidence): PackfileObjectsCollector::ScalarDeletingDestructor
 namespace f3m_00a47e30 {
 namespace task2396 {
 extern void* DAT_00e86224;void __cdecl FUN_00401010(void*);
@@ -3271,6 +3290,7 @@ Object* Object::FUN_00a47e30(unsigned char flags){member.FUN_00922cf0();table=&D
 }   // namespace f3m_00a47e30
 
 // @f3 0x00a461a0
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::getSectionDataByIndex
 namespace f3m_00a461a0 {
 struct A461a0 {
     int unk00;
@@ -3347,6 +3367,7 @@ void caller_of_FUN_00a45ec0() { g_o45ec0 = FUN_00a45ec0(g_a45ec0, g_b45ec0, (int
 }   // namespace f3m_00a45ec0
 
 // @f3 0x00a46670
+// Proposed name (inferred, low confidence): hkPackfileData::untrackObject
 namespace f3m_00a46670 {
 struct Elem46670 {
     int unk00;
@@ -3428,6 +3449,7 @@ void __thiscall Obj4e1b0::FUN_00a4e1b0(int index)
 }   // namespace f3m_00a4e1b0
 
 // @f3 0x00a48260
+// Proposed name (inferred, medium confidence): ClassUpdateTracker::replaceObject
 namespace f3m_00a48260 {
 struct Item00a48260 { void* value; };
 struct Node00a48260 { Item00a48260* item; int next; };
@@ -3458,6 +3480,7 @@ void State00a48260::FUN_00a48260(void* first, void* second, void* unused) {
 }   // namespace f3m_00a48260
 
 // @f3 0x00a49480
+// Proposed name (inferred, low confidence): hkPatchClassInstanceXmlParser::putBack
 namespace f3m_00a49480 {
 struct InputA494 { int unk00, unk04; int kind; };
 struct OwnerA494 {
@@ -3481,6 +3504,7 @@ void OwnerA494::FUN_00a49480(InputA494* input) {
 }   // namespace f3m_00a49480
 
 // @f3 0x00a45f20
+// Proposed name (inferred, low confidence): IsMetaClassName
 extern const char* DAT_01064f80[];
 namespace f3m_00a45f20 {
 
@@ -3547,6 +3571,7 @@ int Outer::FUN_00a45ff0()
 }   // namespace f3m_00a45ff0
 
 // @f3 0x00a45950
+// Proposed name (inferred, low confidence): hkpMeshShape::computeWeldingInfo
 namespace f3m_00a45950 {
 namespace f3m_00a45950 {
 void __cdecl FUN_00901e90(void* arr, int numElements, int elementSize);
@@ -3617,6 +3642,7 @@ void Owner::FUN_00a45950(int a1, int a2)
 }   // namespace f3m_00a45950
 
 // @f3 0x00a466b0
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::finishLoadedObjects
 namespace f3m_00a466b0 {
 namespace na466b0 {
 struct Visitor {
@@ -3793,6 +3819,7 @@ void __cdecl FUN_00a5dfc0(Params* params, void* arg2, void* arg3, unsigned short
 }
 
 // @f3 0x00a461e0
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::getClassEntries
 extern const char DAT_00e862a8[];
 extern const char DAT_00e86298[];
 extern const char DAT_00e44a74[];
@@ -3884,6 +3911,7 @@ void Reader::FUN_00a461e0(Array<Item>& output)
 }   // namespace f3m_00a461e0
 
 // @f3 0x00a46f50
+// Proposed name (inferred, medium confidence): hkBinaryPackfileReader::loadSection
 namespace f3m_00a46f50 {
 struct Memory {
     void* FUN_008f6f60(int bytes,int memoryClass) throw();
@@ -3991,6 +4019,7 @@ int Reader::FUN_00a46f50(Stream* stream,int index,char* data)
 }
 
 // @f3 0x00a47f60
+// Compiler-made: moves this by +0x28 and jumps to hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::insert (0x00922710).
 namespace f3m_00a47f60 {
 struct Other {
     int FUN_00922710();
@@ -4005,6 +4034,7 @@ int This::FUN_00a47f60()
 }   // namespace f3m_00a47f60
 
 // @f3 0x00a47f70
+// Compiler-made: moves this by +0x28 and jumps to 0x00922d30.
 namespace f3m_00a47f70 {
 struct Other {
     int FUN_00922d30();
@@ -4107,6 +4137,7 @@ void __thiscall Own::FUN_00a568d0(float* a, V4* b)
 }   // namespace f3m_00a568d0
 
 // @f3 0x00a483d0
+// Proposed name (inferred, low confidence): IsMetaClassName
 extern const char* DAT_01065098[];
 namespace f3m_00a483d0 {
 static bool __cdecl FUN_00a483d0(const char* input) {
@@ -4123,6 +4154,7 @@ bool HasKnownPrefix35(const char* input) { return FUN_00a483d0(input); }
 }   // namespace f3m_00a483d0
 
 // @f3 0x00a46060
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::getContentsData
 struct ErrorTag_a46060 { unsigned char unused[8]; };
 extern ErrorTag_a46060 DAT_00e86280;
 
@@ -4172,6 +4204,7 @@ void Class_a46060::FUN_00a46060() {
 }
 
 // @f3 0x00a4b800
+// Proposed name (inferred, low confidence): hkXmlObjectWriter::adjustIndent
 namespace f3m_00a4b800 {
 struct Buf_a4b8 {
     char* m_data;
@@ -4209,6 +4242,7 @@ void __cdecl f3drv_a4b8(Buf_a4b8* buf, int count) {
 }   // namespace f3m_00a4b800
 
 // @f3 0x00a4b900
+// Proposed name (inferred, low confidence): hkXmlObjectWriter::adjustIndentation
 namespace f3m_00a4b900 {
 struct Buf_a4b8 {
     char* m_data;
@@ -4253,6 +4287,7 @@ void Cls_a4b900::FUN_00a4b900(int count) {
 }   // namespace f3m_00a4b900
 
 // @f3 0x00a482b0
+// Proposed name (inferred, medium confidence): ClassUpdateTracker::objectPointedBy
 namespace f3m_00a482b0 {
 struct A482Entry {
     int* value;
@@ -4304,6 +4339,7 @@ add:
 }   // namespace f3m_00a482b0
 
 // @f3 0x00a46b50
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::getLoadedObjects
 #include <new>
 extern unsigned int DAT_010f3170;
 extern const char DAT_00e86290;
@@ -4617,6 +4653,7 @@ FUN_00a56ba0::FUN_00a56ba0(SrcA56* input, const VecA56& position) {
 }   // namespace f3m_00a56ba0
 
 // @f3 0x00a4b160
+// Proposed name (inferred, low confidence): hkXmlObjectWriter::writeCStringArray
 namespace f3m_00a4b160 {
 // XML-escaping writer: appends each name to the buffer (passed in ebx: static private convention).
 struct XmlBuffer {
@@ -4756,6 +4793,7 @@ int __cdecl FUN_00a4aeb0(Context* context,const void* rawSource,int count)
 }   // namespace f3m_00a4aeb0
 
 // @f3 0x00a47fc0
+// Proposed name (inferred, low confidence): hkPackfileObjectUpdateTracker::addChunk
 namespace f3m_00a47fc0 {
 struct Triple12 { const char* name; void* object; int type; };
 struct Array12 { Triple12* data; int size; unsigned int capacity; };
@@ -4830,6 +4868,7 @@ void Owner::FUN_00a46620(void* value) {
 }
 
 // @f3 0x00a486d0
+// Proposed name (inferred, medium confidence): hkXmlPackfileReader::~hkXmlPackfileReader
 namespace f3m_00a486d0 {
 extern unsigned long DAT_010f3170;
 struct Heap { void FUN_008f6d90(void* p, unsigned int size, int tag) throw(); };
@@ -4887,6 +4926,7 @@ Derived::~Derived() throw()
 }
 
 // @f3 0x00a48010
+// Proposed name (inferred, medium confidence): hkPackfileObjectUpdateTracker::replaceObject
 namespace f3m_00a48010 {
 
 struct F3Arg { unsigned int FUN_009b0490(); };
@@ -4936,6 +4976,7 @@ void F3Cls::FUN_00a48010(int a1, int a2, F3Arg* a3) {
 }   // namespace f3m_00a48010
 
 // @f3 0x00a4b7a0
+// Proposed name (inferred, low confidence): nameFromAddress
 extern const char DAT_00e7ff98[];
 namespace f3m_00a4b7a0 {
 namespace f3m_00a4b7a0 {
@@ -5133,6 +5174,7 @@ void Obj_a473b0::FUN_00a473b0()
 }   // namespace f3m_00a473b0
 
 // @f3 0x00a49670
+// Proposed name (inferred, low confidence): hkXmlParser::nextNode
 namespace f3m_00a49730 {
 
 extern void FUN_00a483b0();
@@ -5186,6 +5228,7 @@ int XmlReader_9730::FUN_00a49670(XmlElement_9730* element, XmlNode_9730** node, 
 }
 
 // @f3 0x00a48550
+// Proposed name (inferred, low confidence): findOrLoadClass
 namespace f3m_00a48550 {
 namespace f3m_00a48550 {
 
@@ -5256,6 +5299,7 @@ int Owner48550::FUN_00a48550(int data, Target48550* target, Context48550* contex
 }   // namespace f3m_00a48550
 
 // @f3 0x00a56fa0
+// Proposed name (inferred, low confidence): computeOutwardTrianglePlane
 extern float FUN_00e7c758;
 namespace f3m_00a56fa0 {
 
@@ -5317,6 +5361,7 @@ float Translated45::FUN_00a567d0(Vector45* direction) const {
 }   // namespace f3m_00a567d0
 
 // @f3 0x00a5d870
+// Proposed name (inferred, low confidence): extractHullTriangles
 namespace f3m_00a5d870 {
 // 0x00a5d870 - 200 bytes, __cdecl, two stack arguments.
 struct ElemA5 {
@@ -5479,6 +5524,7 @@ void __cdecl FUN_00a5e720(Face* left, Face* right, VertexList* verts, PointList*
 }   // namespace f3m_00a5e720
 
 // @f3 0x00a471c0
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::unloadSection
 namespace f3m_00a471c0 {
 namespace f3m_00a471c0 {
 extern "C" __declspec(dllimport) ::Allocator* __stdcall FUN_00d9b080(unsigned long index);
@@ -5571,6 +5617,7 @@ int S00a471c0_Owner::FUN_00a471c0(int index)
 }   // namespace f3m_00a471c0
 
 // @f3 0x00a4b730
+// Proposed name (inferred, low confidence): hkXmlObjectWriter::writeObjectWithElement
 namespace f3m_00a4b730 {
 
 namespace f3m_00a4b730 {
@@ -5618,6 +5665,7 @@ void* OwnerB7::FUN_00a4b730(void* first, void* source, int third) {
 }   // namespace f3m_00a4b730
 
 // @f3 0x00a46420
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::loadFileHeader
 namespace f3m_00a46420 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -5741,6 +5789,7 @@ int ReaderA46420::FUN_00a46420(StreamA46420* stream, HeaderA46420* header) {
 }
 
 // @f3 0x00a49aa0
+// Proposed name (inferred, medium confidence): hkPackfileReader::warnIfNotUpToDate
 namespace f3m_00a49aa0 {
 namespace Warn311 {
 struct Stream {int unk00,unk04,unk08;void FUN_00923070(char*,int) throw();Stream* FUN_00943710(const char*) throw();void FUN_00943a60() throw();};
@@ -5777,6 +5826,7 @@ void OwnerA49::FUN_00a49610(void* value, int index) {
 }   // namespace f3m_00a49610
 
 // @f3 0x00a460c0
+// Proposed name (inferred, low confidence): PackfilePointersMapListener::remapLoadedObjects
 namespace f3m_00a460c0 {
 namespace ns_00a460c0 {
 
@@ -5956,6 +6006,7 @@ FUN_00a4aa20::FUN_00a4aa20() throw()
 }
 
 // @f3 0x00a4b980
+// Proposed name (inferred, low confidence): hkXmlObjectWriter::beginElement
 namespace f3m_00a4b980 {
 extern char DAT_00de1ee4,DAT_00e86778,DAT_00e8676c,DAT_00dff2d4;
 struct Stream {
@@ -5992,6 +6043,7 @@ void Writer::FUN_00a4b980(Stream* stream,const char* name,const char** attribute
 }
 
 // @f3 0x00a4b880
+// Proposed name (inferred, low confidence): hkXmlObjectWriter::writeStruct
 extern const char DAT_00e86740[];
 extern const char DAT_00e86730[];
 namespace f3m_00a4b880 {
@@ -6057,6 +6109,7 @@ void caller_of_FUN_00a4b880()
 }   // namespace f3m_00a4b880
 
 // @f3 0x00a4c650
+// Proposed name (inferred, low confidence): hkXmlObjectWriter::writeObject
 namespace f3m_00a4c650 {
 namespace match649 {
 struct Bag {int FUN_009b0630();void* FUN_009b0650(int);};
@@ -6077,6 +6130,7 @@ int Owner::FUN_00a4c650(void* argument,void* context,Bag* bag,unsigned unused){
 }   // namespace f3m_00a4c650
 
 // @f3 0x00a48780
+// Proposed name (inferred, low confidence): hkXmlPackfileReader::applyObjectFixups
 namespace f3m_00a48780 {
 struct Slot7Bool {
     bool value;
@@ -6170,6 +6224,7 @@ void Slot7Loader::FUN_00a48780(int key, char* base, Slot7Section* section, Slot7
 }   // namespace f3m_00a48780
 
 // @f3 0x00a46950
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::createClassNameRegistry
 namespace f3m_00a46950 {
 
 void __cdecl FUN_00901e90(void* array, int numElements, int elementSize);
@@ -6330,6 +6385,7 @@ RefObject* Builder::FUN_00a46950()
 }
 
 // @f3 0x00a47470
+// Proposed name (inferred, medium confidence): hkBinaryPackfileReader::getUpdateTracker
 namespace f3m_00a47470 {
 
 extern unsigned long DAT_010f3170;
@@ -6914,6 +6970,7 @@ TokIstream& TokIstream::FUN_00a4a360(TokString& str)
 }   // namespace f3m_00a4a360
 
 // @f3 0x00a4bac0
+// Proposed name (inferred, low confidence): hkXmlObjectWriter::writeArray
 extern const char DAT_00e867a4[];
 extern const char DAT_00e8678c[];
 extern const char DAT_00e86780[];
@@ -7144,6 +7201,7 @@ void __cdecl FUN_00a5a1f0(const float& threshold,PairInfo* pair,Array<Candidate>
 }   // namespace f3m_00a5a1f0
 
 // @f3 0x00a46850
+// Proposed name (inferred, low confidence): PackfileObjectsCollector::addObjectCallback
 namespace f3m_00a46850 {
 namespace f3m_00a46850 {
 
@@ -7490,6 +7548,7 @@ Flag __cdecl FUN_00a5e290(f3m_00a5e290::Context* ctx, int otherCount, Flag forwa
 }   // namespace f3m_00a5e290
 
 // @f3 0x00a476e0
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::fixupGlobalReferences
 // Resolves the global fixups of every loaded section, then, for files older than version 5, converts the
 // loaded class descriptions into a new "__types__" section and repoints the fixups that referred to them.
 struct Allocator;
@@ -7734,6 +7793,7 @@ int Reader::FUN_00a476e0()
 }
 
 // @f3 0x00a5d780
+// Proposed name (inferred, low confidence): hkGeomConvexHullBuilder::copyMarkedEdges
 namespace f3m_00a5d780 {
 namespace f3m_00a5d780 {
 
@@ -7863,6 +7923,7 @@ void ConvexTranslateShape::FUN_00a56910(const unsigned short* ids, int numIds, v
 }   // namespace f3m_00a56910
 
 // @f3 0x00a48490
+// Proposed name (inferred, low confidence): hkXmlPackfileReader::getLoadedObjects
 namespace f3m_00a48490 {
 struct S_00a48490 {
     char pad[56];
@@ -7954,6 +8015,7 @@ hkBool __cdecl FUN_00a58840(const Edge* edges, const Edge* a, const Edge* b, con
 }   // namespace f3m_00a58840
 
 // @f3 0x00a485f0
+// Proposed name (inferred, medium confidence): hkXmlPackfileReader::getContentsWithRegistry
 namespace f3m_00a485f0 {
 namespace xpr55 {
 
@@ -8084,6 +8146,7 @@ void* XmlPackfileReader::FUN_00a485f0(const char* expectedClassName, const TypeI
 }   // namespace f3m_00a485f0
 
 // @f3 0x00a5d9c0
+// Proposed name (inferred, low confidence): hkGeomConvexHullBuilder::stitchHulls
 namespace f3m_00a5d9c0 {
 namespace f3m_00a5d9c0 {
 extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long) throw();
@@ -8306,6 +8369,7 @@ void __cdecl FUN_00a5d9c0(Mesh_a5d9* meshA, Mesh_a5d9* meshB, Recs_a5d9* recs, O
 }   // namespace f3m_00a5d9c0
 
 // @f3 0x00a4bd40
+// Proposed name (inferred, low confidence): hkXmlObjectWriter::writeMember
 namespace S00a4bd40_xml {
 
 struct Writer;
@@ -8716,6 +8780,7 @@ void __cdecl FUN_00a4bd40(Array<char>* indent, const Member* member, const void*
 }
 
 // @f3 0x00a48970
+// Proposed name (inferred, low confidence): hkXmlPackfileReader::loadEntireFile
 namespace Parse8970 {
 
 extern __declspec(nothrow) void __cdecl FUN_00901f10(void*, int) throw();

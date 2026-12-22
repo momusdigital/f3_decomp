@@ -6,6 +6,7 @@
 extern "C" void* g_011f3fb4;
 
 // @fnv 0x00a4da80
+// Proposed name (inferred, low confidence): TileRect::GetRTTI
 void* __cdecl FUN_00a4da80()
 {
     return &g_011f3fb4;
@@ -40,6 +41,7 @@ struct AllocatedAnimationController
     void* __thiscall FUN_00a4da20();
 };
 // @fnv 0x00a4db60
+// Proposed name (inferred, low confidence): NiSourceTexture::CreateObject
 void* __cdecl FUN_00a4db60()
 {
     void* storage = FUN_00aa13e0(0x48);
@@ -299,6 +301,7 @@ class FUN_00a4d780
 };
 
 // @fnv 0x00a4d780
+// Proposed name (inferred, low confidence): NiTPrimitiveArray::NiTPrimitiveArray
 FUN_00a4d780::FUN_00a4d780() throw()
 {}
 

@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00935d10
+// Proposed name (inferred, low confidence): appendByteArrayToBuffer
 struct DataSpan { const void* data; int length; };
 class SpanSource { public: DataSpan* FUN_0093d650(); };
 struct ByteBuffer { char* data; int size; unsigned int capacityAndFlags; };
@@ -33,6 +34,7 @@ int FUN_00935d10(SpanSource* source, ByteBuffer* buffer, int offset, OffsetList*
 }
 
 // @f3 0x009342e0
+// Proposed name (inferred, low confidence): updateBitFieldNumBits
 struct FieldElemM {
     int unk00;
     int count04;
@@ -464,6 +466,7 @@ void Obj::FUN_009262f0(Arr* a)
 }   // namespace f3m_009262f0
 
 // @f3 0x00936750
+// Proposed name (inferred, medium confidence): initBridgeAtom
 extern short DAT_0105f548;
 namespace f3m_00936750 {
 namespace f3m_00936750 {
@@ -970,6 +973,7 @@ void __cdecl FUN_00926830(Owner* owner, Table* table, PtrArray* out)
 }   // namespace f3m_00926830
 
 // @f3 0x00933d90
+// Proposed name (inferred, low confidence): updateBoneToRigidBodyMap
 namespace f3m_00933d90 {
 struct RagdollFieldRef {
     void* unk00;
@@ -1344,6 +1348,7 @@ int keep_alive_b10293(int count, B10293_List* list, int** out, B10293_Chain* cha
 }   // namespace f3m_009269a0
 
 // @f3 0x00932f00
+// Proposed name (inferred, low confidence): assertVersionUpdateNotCalled
 class hkOstreamD734
 {
 public:
@@ -1379,6 +1384,7 @@ void __cdecl FUN_00932f00()
 }
 
 // @f3 0x00936bd0
+// Proposed name (inferred, medium confidence): initLinLimitAtom
 extern short DAT_0105f568;
 namespace f3m_00936bd0 {
 namespace n936bd0 {
@@ -1415,6 +1421,7 @@ void caller_of_FUN_00936bd0() { FUN_00936bd0(g_obj, g_c, g_a, g_b); }
 }   // namespace f3m_00936bd0
 
 // @f3 0x00936940
+// Proposed name (inferred, medium confidence): initSetLocalRotationsAtom
 extern short DAT_0105f554;
 namespace f3m_00936940 {
 namespace n936940 {
@@ -1448,6 +1455,7 @@ void FUN_00936940(void* obj, const Rotation* a, const Rotation* b)
 }   // namespace f3m_00936940
 
 // @f3 0x00923980
+// Proposed name (inferred, medium confidence): hkStringBuf::startsWith
 namespace f3m_00923980 {
 namespace n923980 {
 struct Buffer {
@@ -1520,6 +1528,7 @@ Node926250* Owner926250::FUN_00926250(void* arg)
 }
 
 // @f3 0x009331e0
+// Proposed name (inferred, low confidence): updateMotionState
 namespace f3m_009331e0 {
 namespace n9331e0 {
 struct FUN_0093d600 {
@@ -1564,6 +1573,7 @@ void* volatile g9331e0a; void* volatile g9331e0b;
 }   // namespace f3m_009331e0
 
 // @f3 0x00935d90
+// Proposed name (inferred, low confidence): appendIntArrayToBuffer
 namespace f3m_00935d90 {
 int __cdecl FUN_00935d90(SpanSource* source, ByteBuffer* buffer, int offset, OffsetList* offsets)
 {
@@ -1629,6 +1639,7 @@ int __cdecl FUN_00923510(const char* left, const char* right, unsigned int count
 }   // namespace f3m_00923510
 
 // @f3 0x0093cb30
+// Only jumps to hkDataObjectNative::hasMember (0x0093cb20).
 namespace f3m_0093cb30 {
 struct Obj_93cb30 { int FUN_0093cb20(); };
 int __cdecl FUN_0093cb30(int a, Obj_93cb30* b) { return b->FUN_0093cb20(); }
@@ -1663,6 +1674,7 @@ CloneObject* CloneObject::FUN_00929ce0(CloningProcess& process) {
 }   // namespace f3m_00929ce0
 
 // @f3 0x00936b20
+// Proposed name (inferred, medium confidence): initLinSoftAtom
 extern short DAT_0105f564;
 namespace f3m_00936b20 {
 namespace n936b20 {
@@ -1694,6 +1706,7 @@ void caller_936b20() { FUN_00936b20(g_obj, g_c, g_a, g_b); }
 }   // namespace f3m_00936b20
 
 // @f3 0x00932fc0
+// Proposed name (inferred, low confidence): copyFlagsMember
 extern const char DAT_00e3ee04[];
 namespace f3m_00932fc0 {
 
@@ -1752,6 +1765,7 @@ FUN_0092c7c0::FUN_0092c7c0(void* context):MiddleObject() {
 }   // namespace f3m_0092c7c0
 
 // @f3 0x0092b330
+// Proposed name (inferred, low confidence): hkpLimitedHingeConstraintData::getConstraintInfo
 namespace f3m_0092b330 {
 namespace n92b330 {
 void __cdecl FUN_009a1770(void* sub, int id, void* arg);
@@ -1768,6 +1782,7 @@ void Obj92b330::FUN_0092b330(void* arg)
 }   // namespace f3m_0092b330
 
 // @f3 0x00934d80
+// Proposed name (inferred, low confidence): updateNumChildShapes
 extern char DAT_00e3b020;
 extern char DAT_00e67038;
 namespace f3m_00934d80 {
@@ -1818,6 +1833,7 @@ Obj* Obj::FUN_0092f430(unsigned int flags) {
 }
 
 // @f3 0x009349f0
+// Proposed name (inferred, low confidence): updateKeyframedBonesBitField
 namespace f3m_009349f0 {
 namespace f3m_009349f0 {
 struct IntArray { int* data; int size; };
@@ -1850,6 +1866,7 @@ void FUN_009349f0(void* a, void* b) {
 }   // namespace f3m_009349f0
 
 // @f3 0x00932b00
+// Proposed name (inferred, low confidence): updateHandIkTrackIndex
 namespace f3m_00932b00 {
 namespace f3m_00932b00 {
 
@@ -1874,6 +1891,7 @@ void caller_of_FUN_00932b00() { FUN_00932b00((void*)g_a, (void*)g_b); }
 }   // namespace f3m_00932b00
 
 // @f3 0x00933930
+// Proposed name (inferred, low confidence): buildClassRenameMap
 namespace f3m_00933930 {
 namespace f3m_00933930 {
 struct Tag { char c; };
@@ -1901,6 +1919,7 @@ Registry* Registry::FUN_00933930(Node* node) {
 }   // namespace f3m_00933930
 
 // @f3 0x00934a90
+// Proposed name (inferred, low confidence): updateAttributeAssignments
 inline void* operator new(unsigned int, void* p) { return p; }
 namespace f3m_00934a90 {
 extern const char DAT_00e3c0b8[];
@@ -1995,6 +2014,7 @@ unsigned int Entry316::FUN_0093e540(){unsigned int count=0;Entry316*entry=this;w
 }   // namespace f3m_0093e540
 
 // @f3 0x0093ca20
+// Proposed name (inferred, low confidence): updateMotorForceLimits
 namespace f3m_0093ca20 {
 namespace Rename317{
 void __cdecl FUN_0093e480(void*,const char*,void*,const char*);
@@ -2003,6 +2023,7 @@ void __cdecl FUN_0093ca20(void*first,void*second){FUN_0093e480(first,"maxNegForc
 }   // namespace f3m_0093ca20
 
 // @f3 0x0093bee0
+// Proposed name (inferred, low confidence): updateRigidBodyMotion
 namespace f3m_0093bee0 {
 namespace Motion321{
 struct Pair321{void*data;void*type;};struct FUN_0093d600{unsigned int unk00,unk04;FUN_0093d600(void*,const char*);void** FUN_0093d670(int);Pair321 FUN_0093d810();};
@@ -2014,6 +2035,7 @@ void __cdecl FUN_0093bee0(void*first,void*second,Visitor321*visitor){FUN_0093d60
 }   // namespace f3m_0093bee0
 
 // @f3 0x00936410
+// Proposed name (inferred, low confidence): updateAutoComputeSecondGeneratorWeight
 namespace f3m_00936410 {
 namespace n936410 {
 struct Field {
@@ -2168,11 +2190,13 @@ void Array335::FUN_00922e40(){if(!(flags&0x80000000)){unsigned int entries=size+
 }   // namespace f3m_00922e40
 
 // @f3 0x0092e870
+// Proposed name (inferred, low confidence): hkMemory::getAllocatedSize
 namespace f3m_0092e870 {
 int __stdcall FUN_0092e870(int size){if(size>16)return ((size+15)&~15)+16;return size+8;}
 }   // namespace f3m_0092e870
 
 // @f3 0x00935f00
+// Proposed name (inferred, low confidence): copyTransitionsStridedInt
 namespace f3m_00935f00 {
 namespace n935f00 {
 struct Member { int FUN_0093dac0(); };
@@ -2215,6 +2239,7 @@ int __cdecl hkString_atoi(int a) { return FUN_00c03188(a, 0, 0); }
 }   // namespace f3m_00923410
 
 // @f3 0x009330f0
+// Proposed name (inferred, low confidence): copyUserDataMember
 namespace f3m_00936750 {
 struct FUN_009330f0_Wrapper : FUN_0093d600 {
     FUN_009330f0_Wrapper(void* object, const char* name) : FUN_0093d600(object, name) {}
@@ -2233,6 +2258,7 @@ void __cdecl FUN_009330f0(void* source, void* destination)
 }
 
 // @f3 0x0093c920
+// Proposed name (inferred, low confidence): updateMotorForceLimits
 extern char DAT_00e399e8,DAT_00e3e3bc;
 namespace f3m_0093c920 {
 namespace Transfer351{
@@ -2325,6 +2351,7 @@ void* FUN_0092e780_c::FUN_0092e780(unsigned int flags) throw()
 }
 
 // @f3 0x00938d80
+// Proposed name (inferred, medium confidence): getMotionTypeFromClassName
 namespace f3m_00938d80 {
 namespace n938d80 {
 int __cdecl hkString_strCmp(const char* a, const char* b);
@@ -2538,6 +2565,7 @@ FUN_0093f150::FUN_0093f150(int a, int b, int c) throw() : m4(a), m20(b), m24(c)
 }
 
 // @f3 0x00933a70
+// Proposed name (inferred, low confidence): updateMultiThreadCheck
 namespace f3m_00933a70 {
 extern void __cdecl FUN_0093e480(void* object, const char* field1, void* value, const char* field2);
 
@@ -2679,6 +2707,7 @@ FUN_0092d5b0::FUN_0092d5b0() {}
 }   // namespace f3m_0092d5b0
 
 // @f3 0x0092c8a0
+// Proposed name (inferred, low confidence): BSSimpleArray::~BSSimpleArray
 namespace task1018 {
 struct Object;struct Table{void* slot0;void* slot4;void (__thiscall *Free)(Object*,void*);};
 extern Table DAT_00e370a8;
@@ -2687,6 +2716,7 @@ void Object::FUN_0092c8a0(){void* old=data;table=&DAT_00e370a8;if(old){DAT_00e37
 }
 
 // @f3 0x00932760
+// Proposed name (inferred, low confidence): updateChildContainerMember
 extern char DAT_00e14950; extern char DAT_00e3abc4;
 namespace f3m_00932760 {
 int __cdecl FUN_0093e480(int a, void* p1, int b, void* p2);
@@ -2694,6 +2724,7 @@ int __cdecl FUN_00932760(int a, int b) { return FUN_0093e480(a, &DAT_00e14950, b
 }   // namespace f3m_00932760
 
 // @f3 0x0093d010
+// Proposed name (inferred, low confidence): updateKeyFramesMember
 extern char DAT_00e73dc0; extern char DAT_00e3bb6c;
 namespace f3m_0093d010 {
 int __cdecl FUN_0093e480(int a, void* p1, int b, void* p2);
@@ -2707,12 +2738,14 @@ FUN_0092e8a0::FUN_0092e8a0() { a10 = 1; ac = 0; a4 = 0; a8 = 0x7fffffff; }
 }   // namespace f3m_0092e8a0
 
 // @f3 0x00922f70
+// Proposed name (inferred, low confidence): hkMapBase::reserve
 namespace f3m_00922f70 {
 struct O_922f70 { int FUN_00922d60(int n); int FUN_00922f70(int n); };
 int O_922f70::FUN_00922f70(int n) { int t = n * 3; int p = 4; while (p < t) p += p; return FUN_00922d60(p); }
 }   // namespace f3m_00922f70
 
 // @f3 0x0093cdd0
+// Proposed name (inferred, low confidence): updateSkeletalAnimation
 extern const char DAT_00e3f9fc[], DAT_00e73e18[], DAT_00e430b8[], DAT_00e73df4[], DAT_00e73e04[], DAT_00e4c974[];
 namespace f3m_0093cdd0 {
 namespace task93cdd0 {
@@ -2728,6 +2761,7 @@ void __cdecl FUN_0093cdd0(void* a,void* b) {
 }   // namespace f3m_0093cdd0
 
 // @f3 0x00932c50
+// Proposed name (inferred, low confidence): updateBoneElongationLimits
 namespace f3m_00932c50 {
 namespace n932c50 {
 struct Variant;
@@ -2754,6 +2788,7 @@ void __cdecl FUN_00932c50(n932c50::Variant& oldObj, n932c50::Variant& newObj)
 }   // namespace f3m_00932c50
 
 // @f3 0x00933700
+// Proposed name (inferred, low confidence): assertVersionUpdateNotCalled
 namespace n933700 {
 struct hkError {
     virtual void v00(); virtual void v04(); virtual void v08();
@@ -2778,6 +2813,7 @@ void __cdecl FUN_00933700()
 }
 
 // @f3 0x00936390
+// Proposed name (inferred, low confidence): updateUserDataMember
 namespace f3m_00936390 {
 namespace n936390 {
 struct Variant;
@@ -2805,6 +2841,7 @@ void __cdecl FUN_00936390(n936390::Variant& oldObj, n936390::Variant& newObj)
 }   // namespace f3m_00936390
 
 // @f3 0x00923c20
+// Proposed name (inferred, low confidence): hkString::operator+
 namespace n923c20 {
 extern unsigned long DAT_010f3170;
 struct Alloc { void* FUN_008f6d30(int size, int tag); };
@@ -2849,6 +2886,7 @@ void __cdecl FUN_00921920() {
 }   // namespace f3m_00921920
 
 // @f3 0x00934740
+// Proposed name (inferred, low confidence): updateTriangleRadius
 extern const char DAT_00e3d120[],DAT_00e450cc[];
 namespace f3m_00934740 {
 namespace task934740 {
@@ -3026,6 +3064,7 @@ O0092b8a0* O0092b8a0::FUN_0092b8a0(unsigned int flags) { FUN_0092b3f0(); if (fla
 }   // namespace f3m_0092b8a0
 
 // @f3 0x009333c0
+// Proposed name (inferred, low confidence): updateUserDataMember
 namespace f3m_009333c0 {
 struct FUN_0093d600 {
     void* unk00;
@@ -3060,6 +3099,7 @@ void __cdecl FUN_009333c0(void* sourceObject, void* destinationObject)
 }   // namespace f3m_009333c0
 
 // @f3 0x00933c30
+// Proposed name (inferred, low confidence): updateFrictionMember
 extern const char DAT_00e3bd18[]; extern double DAT_00dd6570;
 namespace f3m_00933c30 {
 namespace task933c30 {
@@ -3074,6 +3114,7 @@ void __cdecl FUN_00933c30(void* source,void* dest) {
 }   // namespace f3m_00933c30
 
 // @f3 0x0093c0a0
+// Proposed name (inferred, low confidence): isClassDerivedFromName
 namespace f3m_0093c0a0 {
 struct Node_0093c0a0 {
     const char* FUN_009b0490();
@@ -3097,6 +3138,7 @@ unsigned char* __cdecl FUN_0093c0a0(unsigned char* out, Node_0093c0a0* node, con
 }   // namespace f3m_0093c0a0
 
 // @f3 0x00936480
+// Proposed name (inferred, low confidence): updateFlagsMember
 namespace f3m_00936480 {
 struct FieldElem16 {
     unsigned short unk00;
@@ -3118,6 +3160,7 @@ void FUN_00936480(void* sourceOwner, void* destinationOwner)
 }   // namespace f3m_00936480
 
 // @f3 0x0093cd80
+// Proposed name (inferred, low confidence): setContactRestingVelocity
 extern float DAT_0104da48;
 namespace f3m_0093cd80 {
 struct Ref93cd80 {
@@ -3144,6 +3187,7 @@ void __cdecl FUN_0093cd80(int unused, Pair93cd80* pair)
 }   // namespace f3m_0093cd80
 
 // @f3 0x00934f50
+// Proposed name (inferred, low confidence): updateMeshSubpartShapeCounts
 namespace f3m_00934f50 {
 void FUN_00934e00(void* obj, int* a, int* b);
 void FUN_00934d80(void* obj, int* a, int* b);
@@ -3601,6 +3645,7 @@ Map::Map(void* buffer, unsigned int sizeInBytes) {
 }   // namespace f3m_009226b0
 
 // @f3 0x0092e8c0
+// Deleting destructor of hkMemory (its vtable's first entry).
 namespace f3m_0092e8c0 {
 namespace f3m_0092e8c0 {
 extern void (__cdecl* DAT_00f7b4d0)(void* p);
@@ -4005,6 +4050,7 @@ Obj* __cdecl FUN_00932670() { if (DAT_011693a8 && DAT_011693a0 && DAT_011693a4) 
 }
 
 // @f3 0x00936300
+// Proposed name (inferred, low confidence): updateMultiThreadLockMember
 namespace f3m_00936300 {
 namespace f3m_00936300 {
 struct Pair_00936300 {
@@ -4036,6 +4082,7 @@ void __cdecl FUN_00936300(void* objA, void* objB, int arg)
 }   // namespace f3m_00936300
 
 // @f3 0x00933150
+// Proposed name (inferred, low confidence): updateSavedMotionMembers
 namespace f3m_00933150 {
 namespace f3m_00933150 {
 struct FUN_0093d600 {
@@ -4065,6 +4112,7 @@ void __cdecl FUN_00933150(void* src, void* dst)
 }   // namespace f3m_00933150
 
 // @f3 0x00935e10
+// Proposed name (inferred, low confidence): appendBytesOrFillToBuffer
 namespace f3m_00935e10 {
 void __cdecl FUN_00923500(void* destination, int fill, int bytes);
 
@@ -4098,6 +4146,7 @@ void Matrix924::FUN_00924ed0(float* out) { for(int i=0;i<4;++i) { out[0]=row[i][
 }   // namespace f3m_00924ed0
 
 // @f3 0x00936e40
+// Proposed name (inferred, medium confidence): init2dAngAtom
 extern short DAT_0105f574;
 namespace f3m_00936e40 {
 namespace f3m_00936e40 {
@@ -4393,6 +4442,7 @@ void Owner_acf0::FUN_0092acf0(void* arg)
 }   // namespace f3m_0092acf0
 
 // @f3 0x00923ae0
+// Proposed name (inferred, low confidence): hkString::ReplaceAtOffsets
 namespace f3m_00923ae0 {
 namespace f3m_00923ae0 {
 struct Str_3ae0 {
@@ -4430,6 +4480,7 @@ void __cdecl FUN_00923ae0(char* dst, const char* src, int srcLen, Str_3ae0* from
 }   // namespace f3m_00923ae0
 
 // @f3 0x009348e0
+// Proposed name (inferred, low confidence): updateBackHandNormal
 extern unsigned DAT_00e3e5a4;
 namespace f3m_009348e0 {
 struct C934Vector {float x,y,z,w;};
@@ -4447,6 +4498,7 @@ void __cdecl FUN_009348e0(void* a,void* b) {
 }   // namespace f3m_009348e0
 
 // @f3 0x009377f0
+// Proposed name (inferred, low confidence): updateBridgeConstraintData
 extern short DAT_0105f548;
 extern short DAT_0105f5a0;
 namespace f3m_009377f0 {
@@ -4521,6 +4573,7 @@ Owner* Owner::FUN_009319e0(int setOwner) {
 }   // namespace f3m_009319e0
 
 // @f3 0x00934440
+// Proposed name (inferred, low confidence): updateFootIkGainNames
 extern const char DAT_00e63c90[],DAT_00e3e8b0[],DAT_00e63c6c[],DAT_00e3e898[];
 namespace f3m_00934440 {
 struct FieldReference {void* object;int index;void FUN_0093d600(void*,const char*);float* FUN_0093d6a0(int);};
@@ -4528,6 +4581,7 @@ void FUN_00934440(void* a,void* b){{FieldReference source,dest;source.FUN_0093d6
 }   // namespace f3m_00934440
 
 // @f3 0x0093cee0
+// Proposed name (inferred, low confidence): updateAnimatedReferenceFrame
 namespace f3m_0093cee0 {
 extern const char DAT_00e3f9fc[];extern const char DAT_00e73e18[];extern const char DAT_00e3f9e4[];extern const char DAT_00e73dd4[];void __cdecl FUN_0093e480(void*,const char*,void*,const char*);void __cdecl FUN_0093cee0(void* first,void* second){FUN_0093e480(first,DAT_00e73e18,second,DAT_00e3f9fc);FUN_0093e480(first,DAT_00e73dd4,second,DAT_00e3f9e4);}
 }   // namespace f3m_0093cee0
@@ -4574,6 +4628,7 @@ int __cdecl hkBaseSystem_quit() { int result=0; bool ready=DAT_010f3408==1; if(r
 }   // namespace f3m_0092ecb0
 
 // @f3 0x00934270
+// Proposed name (inferred, low confidence): assertObjectNotVersioned
 namespace task1335 {
 struct Stream {
     int unk00, unk04, unk08;
@@ -4600,6 +4655,7 @@ void __cdecl FUN_00934270()
 }
 
 // @f3 0x0092c060
+// Proposed name (inferred, medium confidence): bhkOrientHingedBodyAction::CopyCinfo
 namespace f3m_0092c060 {
 struct ConstraintSource {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; float unk20; float unk24; float unk28; float unk2C; float unk30; float unk34; float unk38; float unk3C; int unk40,unk44,unk48,unk4C;float unk50,unk54;};
 struct ConstraintOutput {int unk00,unk04,unk08,unk0C;float unk10; float unk14; float unk18; float unk1C; float unk20; float unk24; float unk28; float unk2C; float unk30; float unk34; };
@@ -4608,6 +4664,7 @@ void ConstraintOwner::FUN_0092c060(ConstraintOutput* out){FUN_008f8840(out);Cons
 }   // namespace f3m_0092c060
 
 // @f3 0x00935fc0
+// Proposed name (inferred, low confidence): updateToHavok403r1
 extern char DAT_00e786f4[];
 extern char DAT_00e67090[];
 extern char DAT_0105ef50[];
@@ -4622,6 +4679,7 @@ void __cdecl FUN_00935fc0(void* a,void* b) {
 }
 
 // @f3 0x009237b0
+// Proposed name (inferred, medium confidence): hkStringBuf::indexOf
 namespace f3m_009237b0 {
 struct Buffer37b0 {char* data;int length;int FUN_009237b0(char,int,int);};
 int Buffer37b0::FUN_009237b0(char value,int start,int end){int limit=length-1;for(int i=start;i<limit;++i){if(i>=end)break;if(data[i]==value)return i;}return -1;}
@@ -4810,6 +4868,7 @@ FUN_008e8c10* Owner1352::FUN_0092a9f0(void* arg){
 }   // namespace f3m_0092a9f0
 
 // @f3 0x00922c50
+// Proposed name (inferred, low confidence): hkMapBase::hkMapBase
 namespace f3m_00922c50 {
 namespace create922 {
 extern unsigned long DAT_010f3170;extern void* (__stdcall *DAT_00d9b080)(unsigned long);struct Memory {void* FUN_008f6d30(int,int);};
@@ -5046,6 +5105,7 @@ S_00cb79d0_C* S_00cb79d0::FUN_00921c10(int arg)
 }   // namespace f3m_00921c10
 
 // @f3 0x0093ec30
+// Proposed name (inferred, medium confidence): writeEnumItems
 extern int DAT_010f3170;
 namespace f3m_0093ec30 {
 namespace f3m_0093ec30 {
@@ -5108,6 +5168,7 @@ void caller_of_FUN_0093ec30() { FUN_0093ec30(g_n_ec30, g_w_ec30, g_e_ec30); }
 }   // namespace f3m_0093ec30
 
 // @f3 0x00936000
+// Proposed name (inferred, low confidence): copyFlagsMember
 namespace f3m_00936000 {
 namespace f3m_00936000 {
 struct FUN_0093d600 {
@@ -5178,6 +5239,7 @@ void Cls_57b0::FUN_009257b0(Body_57b0* body)
 }   // namespace f3m_009257b0
 
 // @f3 0x00936f40
+// Proposed name (inferred, medium confidence): initAngLimitAtom
 extern short DAT_0105f57c;
 namespace f3m_00936f40 {
 namespace f3m_00936f40 {
@@ -5249,6 +5311,7 @@ hkDefaultError::hkDefaultError(Report fn,void* context)throw():report(fn),userDa
 }   // namespace f3m_0092efd0
 
 // @f3 0x00936c80
+// Proposed name (inferred, medium confidence): initLinFrictionAtom
 extern short DAT_0105f56c;
 namespace f3m_00936c80 {
 namespace f3m_00936c80 {
@@ -5295,6 +5358,7 @@ void caller_of_FUN_00936c80() { FUN_00936c80(g_obj_936c80, g_c_936c80, g_c_936c8
 }   // namespace f3m_00936c80
 
 // @f3 0x00923bb0
+// Proposed name (inferred, low confidence): hkString::operator+
 namespace f3m_00923bb0 {
 extern "C" __declspec(dllimport) void* __stdcall MyTlsGetValue(unsigned long);
 
@@ -5343,6 +5407,7 @@ void FUN_00923bb0_Object::FUN_00923bb0(FUN_00923bb0_Output* output, FUN_00923bb0
 }   // namespace f3m_00923bb0
 
 // @f3 0x0093c9e0
+// Proposed name (inferred, low confidence): updateMotorForceLimits
 namespace f3m_0093c9e0 {
 namespace force_field_aliases {
 void __cdecl FUN_0093e480(void*,const char*,void*,const char*);
@@ -5422,6 +5487,7 @@ void FUN_00934590(void* owner, void* source, int value)
 }   // namespace f3m_00934590
 
 // @f3 0x00934330
+// Proposed name (inferred, low confidence): updateBlenderGeneratorFlags
 namespace f3m_00934330 {
 struct SyncFieldRef {
     void* unk00;
@@ -5443,6 +5509,7 @@ void FUN_00934330(void* syncOwner, void* flagsOwner)
 }   // namespace f3m_00934330
 
 // @f3 0x0093c240
+// Proposed name (inferred, low confidence): updateQFormatBitWidth
 namespace f3m_0093c240 {
 struct PropElemB {
     void* unk00;
@@ -5487,6 +5554,7 @@ void FUN_0093c240(PropSrcB* src, PropSrcB* dst)
 }   // namespace f3m_0093c240
 
 // @f3 0x0093cf20
+// Proposed name (inferred, low confidence): updateCompressedAnimation
 namespace f3m_0093cf20 {
 struct FieldSrc { void* data; void* cls; };
 
@@ -5523,6 +5591,7 @@ void FUN_0093cf20(FieldSrc* a, FieldSrc* b, void* c)
 }   // namespace f3m_0093cf20
 
 // @f3 0x00933fd0
+// Proposed name (inferred, low confidence): copyTransitionsArray
 namespace f3m_00933fd0 {
 struct FieldTypeDesc;
 
@@ -5550,6 +5619,7 @@ void FUN_00933fd0(void* sourceObject, void* targetObject)
 }   // namespace f3m_00933fd0
 
 // @f3 0x0093c6d0
+// Proposed name (inferred, low confidence): copyPointerMember
 namespace f3m_0093c6d0 {
 namespace f3m_0093c6d0 {
 struct FldRefC {
@@ -5796,6 +5866,7 @@ void Owner::FUN_0092a960()
 }   // namespace f3m_0092a960
 
 // @f3 0x00937270
+// Proposed name (inferred, medium confidence): initAngFrictionAtom
 extern short DAT_0105f588;
 namespace f3m_00937270 {
 
@@ -5852,6 +5923,7 @@ void caller_of_FUN_00937270() { FUN_00937270(g_obj_937270, g_a_937270, g_b_93727
 }   // namespace f3m_00937270
 
 // @f3 0x00923a20
+// Proposed name (inferred, medium confidence): hkStringBuf::endsWith
 namespace f3m_00923a20 {
 int FUN_009233f0(const char* s);
 
@@ -5885,6 +5957,7 @@ unsigned char* Str::FUN_00923a20(unsigned char* out, const char* needle) const
 }   // namespace f3m_00923a20
 
 // @f3 0x00923d80
+// Proposed name (inferred, low confidence): hkString::replace
 namespace f3m_00923d80 {
 extern void* (__stdcall* FUN_00d9b080)(unsigned long index);   // the TlsGetValue import slot
 
@@ -5931,11 +6004,13 @@ D80Result FUN_00923d80_Str::FUN_00923d80(char from, char to, int all)
 }   // namespace f3m_00923d80
 
 // @f3 0x00933a90
+// Proposed name (inferred, low confidence): updateMaterialIndexStriding
 namespace f3m_00933a90 {
 namespace Copy396{extern char DAT_00e44fe0;struct FUN_0093d600{void*object;unsigned int index;FUN_0093d600(void*,const char*);unsigned short*FUN_0093d6b0(int);unsigned short*FUN_0093d6e0(int);};void __cdecl FUN_00933a90(void*source,void*destination){FUN_0093d600 from(source,&DAT_00e44fe0);FUN_0093d600 to(destination,&DAT_00e44fe0);unsigned short*value=from.FUN_0093d6b0(0);unsigned short*out=to.FUN_0093d6e0(0);*out=*value;}}
 }   // namespace f3m_00933a90
 
 // @f3 0x0093ca60
+// Proposed name (inferred, low confidence): copyTauToStrength
 namespace f3m_0093ca60 {
 struct FUN_0093d600
 {
@@ -5961,12 +6036,14 @@ void __cdecl FUN_0093ca60(void* tauOwner, void* strengthOwner)
 }   // namespace f3m_0093ca60
 
 // @f3 0x00932f60
+// Proposed name (inferred, low confidence): copyModeMember
 namespace f3m_00932f60 {
 namespace Copy401{extern char DAT_00e3ec24;struct FUN_0093d600{void*object;unsigned int index;FUN_0093d600(void*,const char*);unsigned char*FUN_0093d700(int);};void __cdecl FUN_00932f60(void*source,void*destination){FUN_0093d600 from(source,&DAT_00e3ec24);FUN_0093d600 to(destination,&DAT_00e3ec24);unsigned char*value=from.FUN_0093d700(0);unsigned char*out=to.FUN_0093d700(0);*out=*value;}}
 
 }   // namespace f3m_00932f60
 
 // @f3 0x00933760
+// Proposed name (inferred, low confidence): updateClassNameMember
 extern int DAT_0105edf0;
 namespace f3m_00933760 {
 struct FUN_0093d600
@@ -6024,6 +6101,7 @@ void __cdecl FUN_00933760(void* from, void* to, E3760Sink* sink)
 }   // namespace f3m_00933760
 
 // @f3 0x00934680
+// Proposed name (inferred, low confidence): updateReachModifierHands
 namespace f3m_00934680 {
 struct BoneElem {
     unsigned short boneIndex;
@@ -6061,16 +6139,19 @@ void FUN_00934680(void* srcOwner, void* dstOwner)
 }   // namespace f3m_00934680
 
 // @f3 0x00934e00
+// Proposed name (inferred, low confidence): updateNumTriangleShapes
 namespace f3m_00934e00 {
 namespace Clear416{extern char DAT_00e3b150,DAT_00e67038;struct FUN_0093d600{void*object;int index;FUN_0093d600(void*,const char*);bool*FUN_0093d640(bool*);unsigned int*FUN_0093d6b0(int);};void __cdecl FUN_00934e00(void*source,void*destination){FUN_0093d600 first(destination,&DAT_00e3b150);FUN_0093d600 second(source,&DAT_00e67038);bool valid;if(*first.FUN_0093d640(&valid)&&*second.FUN_0093d640(&valid)){*second.FUN_0093d6b0(0)=0;*first.FUN_0093d6b0(0)=0;}}}
 }   // namespace f3m_00934e00
 
 // @f3 0x00935c10
+// Proposed name (inferred, low confidence): appendToDataBuffer
 namespace f3m_00935c10 {
 namespace Copy420{struct DataSpan{const void*data;int length;};struct Source{DataSpan*FUN_0093d650();};struct Buffer{char*data;int size;unsigned int capacityFlags;};struct Offsets{int*FUN_0093d6b0(int);};void __cdecl FUN_00901e90(Buffer*,int,int);void __cdecl FUN_009234e0(void*,const void*,int);int __cdecl FUN_00935c10(Source*source,int length,Buffer*buffer,int offset,Offsets*offsets){DataSpan*span=source->FUN_0093d650();int required=buffer->size;int aligned=(length+3)&~3;required+=aligned;int capacity=buffer->capacityFlags&0x3fffffff;if(capacity<required){int desired=capacity*2;if(required>=desired)desired=required;FUN_00901e90(buffer,desired,1);}buffer->size=required;FUN_009234e0(buffer->data+offset,span->data,length);*offsets->FUN_0093d6b0(0)=offset;return aligned;}}
 }   // namespace f3m_00935c10
 
 // @f3 0x0093cc80
+// Proposed name (inferred, low confidence): copyPhysicsSystemArrays
 namespace f3m_0093cc80 {
 struct Value8 {
     int x;
@@ -6116,6 +6197,7 @@ void FUN_0093cc80(PhysOwner* owner, void* target)
 }   // namespace f3m_0093cc80
 
 // @f3 0x00936630
+// Proposed name (inferred, low confidence): updateContactAngleSensitivity
 namespace f3m_00936630 {
 struct FieldRef936630 {
     void* unk00;
@@ -6136,6 +6218,7 @@ void FUN_00936630(void* a, void* b)
 }   // namespace f3m_00936630
 
 // @f3 0x0093d190
+// Proposed name (inferred, low confidence): copyLockTranslationMember
 namespace f3m_0093d190 {
 
 using namespace f3m_00936750;
@@ -6171,6 +6254,7 @@ void FUN_0093d190(void* a, void* b)
 }   // namespace f3m_0093d190
 
 // @f3 0x00936210
+// Proposed name (inferred, low confidence): updateToHavok402r1
 extern const unsigned char DAT_00e7896c[],DAT_0105ef70[];
 namespace f3m_00936210 {
 namespace compatibility_step {
@@ -6182,6 +6266,7 @@ void __cdecl FUN_00936210(void* a,void* b){FUN_00943250(a,DAT_00e7896c,b);void* 
 }   // namespace f3m_00936210
 
 // @f3 0x00923890
+// Proposed name (inferred, low confidence): hkStringBuf::append
 namespace f3m_00923890 {
 struct FUN_00923890_Obj {
     char* data;
@@ -6215,6 +6300,7 @@ int* FUN_00923890_Obj::FUN_00923890(int* source)
 }   // namespace f3m_00923890
 
 // @f3 0x00933ca0
+// Proposed name (inferred, low confidence): updateEnabledChildren
 namespace f3m_00933ca0 {
 namespace enabled_children_reset {
 struct FUN_0093d600 {void* source;void* member;FUN_0093d600(void*,const char*);void* FUN_0093d6b0(int);};
@@ -6236,6 +6322,7 @@ FUN_0092ac70::~FUN_0092ac70(){if(other)other->FUN_0091ddd0();FUN_008f7ef0();--DA
 }   // namespace f3m_0092ac70
 
 // @f3 0x00933460
+// Proposed name (inferred, low confidence): copyEndModeMember
 namespace f3m_00933460 {
 struct FUN_00d871a0 {void* data;int count;FUN_00d871a0(void*,const char*);unsigned char* FUN_0093d700(int);};
 void __cdecl FUN_00933460(void* first,void* second) {
@@ -6292,6 +6379,7 @@ void Object::FUN_0092aa80(NiStream* stream){stream->FUN_0082b560();FUN_008f7ea0(
 }   // namespace f3m_0092aa80
 
 // @f3 0x00937780
+// Proposed name (inferred, low confidence): updateBridgeConstraintData
 extern short DAT_0105f59c;
 extern const char STR_00e39ef4[];
 extern const char STR_00e3a750[];
@@ -6334,6 +6422,7 @@ class A{public:void FUN_0092a960();};class BaseVtbl{public:virtual void FUN_0092
 }   // namespace f3m_0092ac50
 
 // @f3 0x00935c90
+// Proposed name (inferred, low confidence): appendShortArrayToBuffer
 namespace f3m_00935c90 {
 int FUN_00935c90(SpanSource* source, ByteBuffer* buffer, int offset, OffsetList* offsets)
 {
@@ -6358,6 +6447,7 @@ int FUN_00935c90(SpanSource* source, ByteBuffer* buffer, int offset, OffsetList*
 }   // namespace f3m_00935c90
 
 // @f3 0x009343b0
+// Proposed name (inferred, low confidence): updateClipGenerator
 namespace f3m_009343b0 {
 struct FUN_0093d600 {
     void* unk00;
@@ -6424,6 +6514,7 @@ void hkCaller_93c880(HKVariantList_93c880* list)
 }   // namespace f3m_0093c880
 
 // @f3 0x00934950
+// Proposed name (inferred, low confidence): updateKeyframedBonesFromLowerBody
 namespace f3m_00934950 {
 namespace Bones307{
 struct FUN_0093d600{unsigned int unk00,unk04;FUN_0093d600(void*,const char*);void* FUN_0093d660();};
@@ -6434,6 +6525,7 @@ void __cdecl FUN_00934950(void*first,void*second){FUN_0093d600 lower(first,"lowe
 }   // namespace f3m_00934950
 
 // @f3 0x00933610
+// Proposed name (inferred, low confidence): updateGlobalTransitionFlags
 extern int DAT_00e43f14;
 extern int G;
 namespace f3m_00933610 {
@@ -6450,6 +6542,7 @@ void FUN_00933610(int a, int b)
 }   // namespace f3m_00933610
 
 // @f3 0x00923830
+// Proposed name (inferred, low confidence): hkStringBuf::append
 namespace f3m_00923830 {
 
 class SpanBuffer923830 {
@@ -6484,6 +6577,7 @@ SpanBuffer923830* SpanBuffer923830::FUN_00923830(DataSpan* span)
 }   // namespace f3m_00923830
 
 // @f3 0x00936ab0
+// Proposed name (inferred, medium confidence): initLinAtom
 namespace f3m_00936ab0 {
 struct Src { int a; int b; };
 struct Rec {
@@ -6596,6 +6690,7 @@ void FUN_009303a0_Obj::FUN_009303a0(int param)
 }   // namespace f3m_009303a0
 
 // @f3 0x0093c770
+// Proposed name (inferred, low confidence): copyChildToShapeCollection
 namespace task1734 {
 struct Writer {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void Write(void*,unsigned);};
 struct View {void* data;void* info;void FUN_0093d600(void*,const char*);void** FUN_0093d670(int);unsigned FUN_0093d650();};
@@ -6690,6 +6785,7 @@ void emit_0093cb20(int x, int c) { FUN_0093cb20(x, c); }
 }   // namespace f3m_0093cb20
 
 // @f3 0x009327e0
+// Proposed name (inferred, low confidence): updateNumberOfTransformTracks
 extern const char DAT_00e4c974[];
 extern const char DAT_00e430f0[];
 namespace f3m_009327e0 {
@@ -6759,6 +6855,7 @@ void Map922::FUN_00922d60(int newSize)
 }
 
 // @f3 0x00937c10
+// Proposed name (inferred, low confidence): updateBridgeConstraintData
 extern short DAT_0105f548;
 extern short DAT_0105f5b4;
 namespace f3m_00937c10 {
@@ -6873,6 +6970,7 @@ FUN_0093c1e0::FUN_0093c1e0(Source* source) {
 }   // namespace f3m_0093c1e0
 
 // @f3 0x00933360
+// Proposed name (inferred, low confidence): updateMotionStateMember
 namespace n933360 {
 struct Pair { void* data; void* type; };
 struct Acc {
@@ -6903,6 +7001,7 @@ void __cdecl FUN_00933360(void* src, void* dst, int arg)
 }
 
 // @f3 0x00934c90
+// Proposed name (inferred, low confidence): updateLimbBoneIndicesMember
 namespace f3m_00934c90 {
 namespace f3m_00934c90 {
 struct QPair { int x; int y; };
@@ -6929,6 +7028,7 @@ void caller_of_FUN_00934c90()
 }   // namespace f3m_00934c90
 
 // @f3 0x00937860
+// Proposed name (inferred, low confidence): updateBridgeConstraintData
 extern short DAT_0105f5a4;
 extern short DAT_0105f548;
 namespace f3m_00937860 {
@@ -6982,6 +7082,7 @@ void __cdecl FUN_00937860(int a1, int* obj, Target* target)
 }   // namespace f3m_00937860
 
 // @f3 0x0092e830
+// Proposed name (inferred, medium confidence): hkMemory::replaceInstance
 namespace n92e830 {
 struct RefObj {
     virtual void DeleteThis(int flags);
@@ -7005,6 +7106,7 @@ void __cdecl FUN_0092e830(RefObj* obj)
 }
 
 // @f3 0x00923940
+// Proposed name (inferred, low confidence): hkStringBuf::upperCase
 namespace f3m_00923940 {
 namespace Str923 {
 __declspec(noinline) char __cdecl FUN_00923250(char c)
@@ -7081,6 +7183,7 @@ FUN_00921790_Obj& FUN_00921790_Obj::FUN_00921790(const FUN_00921790_Obj& source)
 }   // namespace f3m_00921790
 
 // @f3 0x00936890
+// Proposed name (inferred, medium confidence): initSetLocalTranslationsAtom
 extern short DAT_0105f550;
 namespace f3m_00936890 {
 namespace f3m_00936890 {
@@ -7263,6 +7366,7 @@ void FUN_00932780(void* firstObject, void* secondObject) {
 }   // namespace f3m_00932780
 
 // @f3 0x00933a20
+// Proposed name (inferred, low confidence): updateToHavok461r1
 namespace Version2068 {
 struct ClassInfo {const char* FUN_009b0490()const;};
 struct Variant {void* object;ClassInfo* type;};
@@ -7270,6 +7374,7 @@ struct VariantArray {Variant* data;int size;};
 extern ClassInfo DAT_01117274,DAT_01117694,DAT_01117de4;
 extern const char DAT_00e54f38[],DAT_00e55124[],DAT_00e55574[];
 extern int __cdecl hkString_strCmp(const char*,const char*);
+// Proposed name (inferred, low confidence): fixupVariantClasses
 static void FUN_009339a0(VariantArray* objects) {
     for(int i=0;i<objects->size;++i) {
         const char* name=objects->data[i].type->FUN_009b0490();
@@ -7292,6 +7397,7 @@ int __cdecl FUN_00933a20(VariantArray* objects,void* tracker) {
 }
 
 // @f3 0x009367e0
+// Proposed name (inferred, medium confidence): initSetLocalTransformsAtom
 extern short DAT_0105f54c;
 namespace f3m_009367e0 {
 namespace f3m_009367e0 {
@@ -7327,6 +7433,7 @@ void FUN_009367e0(void* obj, const Transform* a, const Transform* b)
 }   // namespace f3m_009367e0
 
 // @f3 0x0093d260
+// Proposed name (inferred, low confidence): updateSkeletonMapperMappings
 extern const char DAT_00e3fb6c[];
 extern const char DAT_00e3fb4c[];
 extern int DAT_010f3170;
@@ -7375,6 +7482,7 @@ void __cdecl FUN_0093d260(void* object, void* secondObject, Target* target)
 }   // namespace f3m_0093d260
 
 // @f3 0x009318b0
+// Proposed name (inferred, medium confidence): hkpWorldObject::addReference
 namespace f3m_009318b0 {
 namespace RefQueue2070 {
 struct Object;
@@ -7568,6 +7676,7 @@ Obj92adb0* Owner92adb0::FUN_0092adb0(bool* created)
 }   // namespace f3m_0092adb0
 
 // @f3 0x009369f0
+// Proposed name (inferred, medium confidence): initBallSocketAtom
 extern short DAT_0105f558;
 namespace f3m_009369f0 {
 namespace f3m_009369f0 {
@@ -7597,6 +7706,7 @@ void caller_of_FUN_009369f0() { FUN_009369f0(g_obj_9369f0); }
 }   // namespace f3m_009369f0
 
 // @f3 0x00936a40
+// Proposed name (inferred, medium confidence): initStiffSpringAtom
 extern short DAT_0105f55c;
 namespace f3m_00936a40 {
 namespace f3m_00936a40 {
@@ -7637,6 +7747,7 @@ void caller_of_FUN_00936a40() { FUN_00936a40(g_obj_00936a40, g_length_00936a40);
 }   // namespace f3m_00936a40
 
 // @f3 0x00936d30
+// Proposed name (inferred, medium confidence): initLinMotorAtom
 extern short DAT_0105f570;
 namespace f3m_00936d30 {
 namespace f3m_00936d30 {
@@ -7705,6 +7816,7 @@ void caller_of_FUN_00936d30() { FUN_00936d30(g_obj_00936d30, g_enabled_00936d30,
 }   // namespace f3m_00936d30
 
 // @f3 0x00937030
+// Proposed name (inferred, medium confidence): initTwistLimitAtom
 extern short DAT_0105f580;
 namespace f3m_00937030 {
 namespace f3m_00937030 {
@@ -7893,6 +8005,7 @@ CloneItem* CloneOwner::FUN_0092f680(int arg) {
 }
 
 // @f3 0x0093d310
+// Proposed name (inferred, low confidence): updateSkeleton
 namespace n93d310 {
 extern unsigned long DAT_010f3170;
 struct Alloc { float* FUN_008f6f60(unsigned int size, int tag); };
@@ -8014,6 +8127,7 @@ void Hinge_931450::FUN_00931450(Stream_931450* s)
 }   // namespace f3m_00931450
 
 // @f3 0x00923ca0
+// Proposed name (inferred, low confidence): hkString::asLowerCase
 namespace f3m_00923ca0 {
 extern void* (__stdcall* const FUN_00d9b080)(unsigned long index);
 
@@ -8053,6 +8167,7 @@ Str923ca0 Str923ca0::FUN_00923ca0() const
 }   // namespace f3m_00923ca0
 
 // @f3 0x0093c520
+// Proposed name (inferred, low confidence): updateNamedVariantClassName
 namespace f3m_0093c520 {
 namespace f3m_0093c520 {
 
@@ -8105,6 +8220,7 @@ void __cdecl FUN_0093c520(void* variantSource, void* classSource, Sink* sink)
 }   // namespace f3m_0093c520
 
 // @f3 0x009341d0
+// Proposed name (inferred, low confidence): swizzleMotionMember
 namespace f3m_009341d0 {
 namespace f3m_009341d0 {
 struct Pair { void* data; void* type; };
@@ -8162,6 +8278,7 @@ Array* Owner::FUN_00931610(bool* created)
 }   // namespace f3m_00931610
 
 // @f3 0x00923d10
+// Proposed name (inferred, low confidence): hkString::asUpperCase
 namespace Lower2303 {
 struct Pool { void* FUN_008f6d30(unsigned,int); };
 extern unsigned DAT_010f3170;
@@ -8191,6 +8308,7 @@ String String::FUN_00923d10() const
 }
 
 // @f3 0x00937b10
+// Proposed name (inferred, low confidence): updateBridgeConstraintData
 extern short DAT_0105f5ac;
 extern short DAT_0105f548;
 namespace f3m_00937b10 {
@@ -8400,6 +8518,7 @@ int __cdecl hkClassMember_getTypeOf(const char* typeName)
 }
 
 // @f3 0x00933e20
+// Proposed name (inferred, low confidence): updateHandIkHands
 namespace f3m_00933e20 {
 namespace n933e20 {
 struct V4 {
@@ -8465,6 +8584,7 @@ void __cdecl FUN_00933e20(void* obj, void* out)
 }   // namespace f3m_00933e20
 
 // @f3 0x009345e0
+// Proposed name (inferred, low confidence): updateControlDataMember
 namespace f3m_009345e0 {
 
 namespace f3m_009345e0 {
@@ -8493,6 +8613,7 @@ void __cdecl FUN_009345e0(void* first, void* second, void* visitor)
 }   // namespace f3m_009345e0
 
 // @f3 0x00935ab0
+// Proposed name (inferred, low confidence): updateConvexListShape
 namespace n935ab0 {
 struct hkClass;
 struct hkVariant {
@@ -8606,6 +8727,7 @@ void Caller(int t, int c, Buf* b) { FUN_0093db80(t, c, b); }
 }
 
 // @f3 0x0093e650
+// Proposed name (inferred, low confidence): formatMemberValue
 namespace f3m_0093e650 {
 namespace f3m_0093e650 {
 
@@ -8884,6 +9006,7 @@ void Owner::FUN_0092a320(Src* s)
 }
 
 // @f3 0x0093d460
+// Proposed name (inferred, low confidence): updateAnimationBinding
 namespace f3m_0093d460 {
 namespace f3m_0093d460 {
 struct Alloc { void FUN_008f6d90(void* p, unsigned int size, int tag) throw(); };
@@ -9131,6 +9254,7 @@ Initialize(); static_cast<volatile char&>(unkA2)=0; return this;}
 }   // namespace f3m_00930c40
 
 // @f3 0x009347c0
+// Proposed name (inferred, low confidence): removeObsoleteSchemeCommands
 namespace f3m_009347c0 {
 namespace n9347c0 {
 struct Arr { int* data; int count; };
@@ -9175,6 +9299,7 @@ void __cdecl FUN_009347c0(void* unused, void* obj)
 }   // namespace f3m_009347c0
 
 // @f3 0x00934b70
+// Proposed name (inferred, low confidence): convertShortPairMember
 namespace f3m_00934b70 {
 namespace f3m_00934b70
 {
@@ -9271,6 +9396,7 @@ void __cdecl hkpWorldOperationUtil_removeEntityBP(n9282b0::World* w, n9282b0::Ke
 }   // namespace f3m_009282b0
 
 // @f3 0x0093ba60
+// Proposed name (inferred, low confidence): copyMatchingMembers
 namespace f3m_0093ba60 {
 struct CopyClass;
 
@@ -9369,6 +9495,7 @@ void FUN_0093ba60(CopyObject* dst, CopyObject* src)
 }   // namespace f3m_0093ba60
 
 // @f3 0x00933ae0
+// Proposed name (inferred, low confidence): convertStructArrayMember
 namespace f3m_00933ae0 {
 struct Desc { int FUN_009b0760(); };
 struct Pair { void* data; Desc* type; };
@@ -9411,6 +9538,7 @@ void __cdecl Caller_00933ae0()
 }
 
 // @f3 0x00937340
+// Proposed name (inferred, medium confidence): initAngMotorAtom
 extern short DAT_0105f58c;
 namespace f3m_00937340 {
 namespace f3m_00937340 {
@@ -9484,6 +9612,7 @@ void caller_of_FUN_00937340() { FUN_00937340(g_obj_00937340, g_enabled_00937340,
 }   // namespace f3m_00937340
 
 // @f3 0x00937470
+// Proposed name (inferred, medium confidence): initRagdollMotorAtom
 extern short DAT_0105f590;
 namespace f3m_00937470 {
 namespace f3m_00937470 {
@@ -9545,6 +9674,7 @@ void __cdecl FUN_00937470(void* obj, bool enabled, short initOffset, short prevO
 }   // namespace f3m_00937470
 
 // @f3 0x0093ead0
+// Proposed name (inferred, low confidence): updateVariantClassesInObject
 namespace f3m_0093ead0 {
 struct Item {
     int unk00;
@@ -9634,6 +9764,7 @@ static __declspec(noinline) void FUN_0093e500(void* ptr, int count, int arg) {
 }   // namespace f3m_0093ead0
 
 // @f3 0x00938610
+// Proposed name (inferred, medium confidence): updateLimitedHingeConstraintData
 typedef float hkReal;
 typedef short hkInt16;
 typedef unsigned short hkUint16;
@@ -9910,6 +10041,7 @@ void FUN_00938610(hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateTracker& t
 }
 
 // @f3 0x00937b90
+// Proposed name (inferred, low confidence): updateBridgeConstraintData
 extern short DAT_0105f5b0;
 extern short DAT_0105f548;
 namespace f3m_00937b90 {
@@ -10007,6 +10139,7 @@ void __cdecl FUN_00937b90(FUN_0093d600* src, Pair* desc, Target_936750* target)
 }   // namespace f3m_00937b90
 
 // @f3 0x009383e0
+// Proposed name (inferred, low confidence): updateBridgeConstraintData
 extern short DAT_0105f5c0;
 extern short DAT_0105f548;
 namespace f3m_009383e0 {
@@ -10191,6 +10324,7 @@ hkpHingeConstraintData::hkpHingeConstraintData() throw()
 }   // namespace f3m_0092b710
 
 // @f3 0x00934c20
+// Proposed name (inferred, low confidence): updateLimbBoneIndices
 namespace f3m_00934c20 {
 void FUN_00934c20(void* source, void* destination)
 {
@@ -10206,6 +10340,7 @@ void FUN_00934c20(void* source, void* destination)
 }   // namespace f3m_00934c20
 
 // @f3 0x009334b0
+// Proposed name (inferred, low confidence): updateTransitionFlags
 namespace f3m_009334b0 {
 namespace f3m_009334b0 {
 struct Member {
@@ -10228,6 +10363,7 @@ void caller_of_FUN_009334b0() { FUN_009334b0(g_source, g_destination, g_hidden);
 }   // namespace f3m_009334b0
 
 // @f3 0x009346f0
+// Proposed name (inferred, low confidence): updateStateNotifyEvents
 namespace f3m_009346f0 {
 namespace f3m_009346f0 {
 struct Member {
@@ -10249,6 +10385,7 @@ void __cdecl FUN_009346f0(void* oldObject, void* newObject)
 }   // namespace f3m_009346f0
 
 // @f3 0x00933390
+// Proposed name (inferred, low confidence): updateMotionMember
 namespace f3m_00933390 {
 void __cdecl FUN_00933390(void* src, void* dst, int arg)
 {
@@ -10257,6 +10394,7 @@ void __cdecl FUN_00933390(void* src, void* dst, int arg)
 }   // namespace f3m_00933390
 
 // @f3 0x00933630
+// Proposed name (inferred, low confidence): updateLocalTransitionFlags
 extern int G;
 namespace f3m_00933630 {
 namespace f3m_00933630 {
@@ -10273,6 +10411,7 @@ void __cdecl FUN_00933630(int a, int b)
 }   // namespace f3m_00933630
 
 // @f3 0x00933410
+// Proposed name (inferred, low confidence): updateUserDataAndMotionState
 namespace f3m_00933410 {
 namespace f3m_00933410 {
 void __cdecl FUN_009333c0(void* src, void* dst, int arg);
@@ -10286,6 +10425,7 @@ void __cdecl FUN_00933410(void* src, void* dst, int arg)
 }   // namespace f3m_00933410
 
 // @f3 0x00933bb0
+// Proposed name (inferred, low confidence): updateMeshSubparts
 extern int G;
 namespace f3m_00933bb0 {
 namespace f3m_00933bb0 {
@@ -10310,6 +10450,7 @@ void __cdecl FUN_00933bb0(void* source, void* destination, void* context)
 }   // namespace f3m_00933bb0
 
 // @f3 0x009375b0
+// Proposed name (inferred, medium confidence): initPulleyAtom
 extern short DAT_0105f594;
 namespace f3m_009375b0 {
 namespace f3m_009375b0 {
@@ -10339,6 +10480,7 @@ void caller_of_FUN_009375b0() { FUN_009375b0(g_obj, g_a, g_b, g_len, g_lev); }
 }   // namespace f3m_009375b0
 
 // @f3 0x0093bf90
+// Proposed name (inferred, low confidence): updateViaHavok400b2
 namespace f3m_0093bf90 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -10422,6 +10564,7 @@ void __cdecl FUN_00930d80(float param_1, float* param_2)
 }   // namespace f3m_00930d80
 
 // @f3 0x009317a0
+// Proposed name (inferred, medium confidence): hkpWorldObject::removeProperty
 namespace f3m_009317a0 {
 struct LookupEntry9317a0;
 struct Arr9317a0;
@@ -10490,6 +10633,7 @@ Value9317a0 LookupOwner9317a0::FUN_009317a0(int key)
 }   // namespace f3m_009317a0
 
 // @f3 0x00938460
+// Proposed name (inferred, medium confidence): updateStiffSpringConstraintData
 extern short DAT_0105f5c4;
 extern short DAT_0105f550;
 extern short DAT_0105f55c;
@@ -10578,6 +10722,7 @@ void __cdecl FUN_00938460(void* oldObject, void* newObject)
 }   // namespace f3m_00938460
 
 // @f3 0x00937c90
+// Proposed name (inferred, medium confidence): updatePulleyConstraintData
 extern short DAT_0105f5b8;
 extern short DAT_0105f550;
 extern short DAT_0105f594;
@@ -10666,6 +10811,7 @@ void __cdecl FUN_00937c90(void* oldObject, void* newObject)
 }   // namespace f3m_00937c90
 
 // @f3 0x00932b50
+// Proposed name (inferred, low confidence): updateHandIkTrackIndices
 namespace f3m_00932b50 {
 namespace f3m_00932b50 {
 struct Klass { int FUN_009b0760() const; };
@@ -10864,6 +11010,7 @@ FUN_00930c40* Cloner_1000::FUN_00931000(FUN_00930c40* dst, Cinfo_1000* cinfo)
 }   // namespace f3m_00931000
 
 // @f3 0x009356e0
+// Proposed name (inferred, low confidence): updateWaveletCompressedAnimation
 namespace f3m_009356e0 {
 namespace f3m_009356e0 {
 
@@ -11074,6 +11221,7 @@ void __cdecl FUN_0093b940(void* oldObject, void* newObject, f3m_0093b940::Visito
 }
 
 // @f3 0x00938a70
+// Proposed name (inferred, low confidence): updatePoweredHingeConstraintData
 extern short DAT_0105f588;
 extern short DAT_0105f58c;
 extern short DAT_0105f57c;
@@ -11217,6 +11365,7 @@ void __cdecl FUN_00938a70(void* oldObject, void* newObject, f3m_00938a70::HgTrac
 }   // namespace f3m_00938a70
 
 // @f3 0x00935240
+// Proposed name (inferred, low confidence): updateToHavok410b1
 namespace f3m_00935240 {
 // Model of FUN_00935240 (91 bytes; cdecl with two arguments - plain retn). Their flow is one straight line:
 //   sub esp,0Ch ; push esi ; mov esi,[arg_0] ; lea ecx,[var_C] ; push esi ; call sub_935BD0        - initialise a 4-byte local handle
@@ -11312,6 +11461,7 @@ Object* Object::FUN_0092b8d0() {
 }
 
 // @f3 0x009318f0
+// Proposed name (inferred, medium confidence): hkpWorldObject::removeReference
 namespace f3m_009318f0 {
 namespace Release9318f0 {
 struct Object;
@@ -11367,6 +11517,7 @@ else if(managed && --refs==0)destroy(1);
 }   // namespace f3m_009318f0
 
 // @f3 0x00936250
+// Proposed name (inferred, low confidence): resetMultiThreadCheck
 namespace f3m_00936250 {
 
 namespace f3m_00936250 {
@@ -11483,6 +11634,7 @@ void Object::FUN_00929bf0(Node* a,Node* b){Array* v=&array;if(v->size==(v->capac
 }   // namespace f3m_00929bf0
 
 // @f3 0x00936eb0
+// Proposed name (inferred, medium confidence): initAngAtom
 extern short DAT_0105f578;extern char DAT_00e3a950[],DAT_00e3ff58[],DAT_00e3a5fc[],DAT_00e3a5e8[];
 namespace f3m_00936eb0 {
 namespace Assign279 {
@@ -11495,6 +11647,7 @@ void* volatile object;volatile char a,b;void caller(){FUN_00936eb0(object,a,b);}
 }   // namespace f3m_00936eb0
 
 // @f3 0x00938560
+// Proposed name (inferred, medium confidence): updateConstraintMotorType
 namespace f3m_00938560 {
 namespace ns_00938560 {
 
@@ -11558,6 +11711,7 @@ void __cdecl FUN_00938560(ns_00938560::Src938560* src, void* dst) {
 }   // namespace f3m_00938560
 
 // @f3 0x00935160
+// Proposed name (inferred, low confidence): updateRigidBodyDeactivator
 namespace Convert462 {
 struct Value {void* object;void* type;void FUN_0093d7f0(void*);void FUN_0093d7d0(void*,void*);};
 struct Member {void* FUN_0093d890();};
@@ -11608,6 +11762,7 @@ int __cdecl FUN_0092e920(){Getter getter=DAT_00d9b080;FUN_00944860(getter(DAT_01
 }
 
 // @f3 0x00936050
+// Proposed name (inferred, low confidence): updateRootGenerator
 extern char DAT_00e434c8;                             
 extern char DAT_00e3ef38;                             
 namespace f3m_00936050 {
@@ -11682,6 +11837,7 @@ Node* Owner::FUN_0092c3b0(bool* created){if(!node){unsigned char* raw=(unsigned 
 }   // namespace f3m_0092c3b0
 
 // @f3 0x0093c130
+// Proposed name (inferred, low confidence): removeMotionObjects
 extern const char DAT_00e55c94[];
 namespace f3m_0093c130 {
 namespace c93c130 {
@@ -11723,6 +11879,7 @@ void World::FUN_0093c130(EntryArray* arr)
 }   // namespace f3m_0093c130
 
 // @f3 0x00933650
+// Proposed name (inferred, low confidence): updateControlDataPalette
 extern const char DAT_00e3e1c4[];
 namespace f3m_00933650 {
 namespace f3m_00933650 {
@@ -11760,6 +11917,7 @@ void __cdecl FUN_00933650(void* oldObj, void* newObj)
 }   // namespace f3m_00933650
 
 // @f3 0x009376a0
+// Proposed name (inferred, low confidence): updateBallAndSocketConstraintData
 extern short DAT_0105f598;
 extern short DAT_0105f550;
 extern short DAT_0105f558;
@@ -11837,6 +11995,7 @@ void __cdecl FUN_009376a0(QSrc* oldObj, void* newObj)
 }   // namespace f3m_009376a0
 
 // @f3 0x00923e10
+// Proposed name (inferred, low confidence): hkString::replace
 namespace f3m_00923e10 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
@@ -11896,6 +12055,7 @@ Str Text::FUN_00923e10(const Pos* a, const Pos* b, int n)
 }
 
 // @f3 0x0093c7d0
+// Proposed name (inferred, low confidence): fillVariantClassNames
 namespace f3m_0093c7d0 {
 namespace Resolve360 {
 struct Resolver{void* FUN_009b0490();};
@@ -12217,6 +12377,7 @@ void Obj::FUN_0092dd70() {
 }   // namespace f3m_0092dd70
 
 // @f3 0x00932840
+// Proposed name (inferred, low confidence): updateCatchFallModifier
 extern const char str_00e49da8[],str_00e3cbfc[],str_00e3f18c[],str_00e49d88[],str_00e46d58[],str_00e3cbe0[],str_00e3e0f8[],str_00e3e570[],str_00e3cd00[],str_00e3e55c[],str_00e3cd90[],str_00e3cd78[],str_00e3cd64[],str_00e3ccf4[];
 namespace f3m_00932840 {
 namespace character_hand_event_versioning {
@@ -12280,6 +12441,7 @@ void FUN_00932840(const hkVariant& source,const hkVariant& destination)
 }   // namespace f3m_00932840
 
 // @f3 0x0093e980
+// Proposed name (inferred, low confidence): getCppTypeName
 namespace f3m_0093e980 {
 namespace f3m_0093e980 {
 
@@ -12984,6 +13146,7 @@ void __cdecl hkpFixedBufferCdPointCollector::FUN_00930430(const hkpCdPoint& even
 }   // namespace f3m_00930430
 
 // @f3 0x00933810
+// Proposed name (inferred, low confidence): updateNamedVariantClassNames
 namespace f3m_00933810 {
 namespace HavokNamedVariantCopy {
 
@@ -13051,6 +13214,7 @@ void __cdecl FUN_00933810(void* oldObject, void* newObject, void* context)
 }   // namespace f3m_00933810
 
 // @f3 0x00937140
+// Proposed name (inferred, medium confidence): initConeLimitAtom
 extern short g_typeIdx_105f584;
 namespace f3m_00937140 {
 // candidate for FUN_00937140 (Havok XML: hkConeLimitData member block builder)
@@ -13099,6 +13263,7 @@ void caller_of_FUN_00937140(void) {
 }   // namespace f3m_00937140
 
 // @f3 0x009378d0
+// Proposed name (inferred, low confidence): updateLimitedAngularConstraintData
 extern short DAT_0105f5a8;
 extern short DAT_0105f554;
 extern short DAT_0105f574;
@@ -13316,6 +13481,7 @@ void FUN_009378d0(hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateTracker& t
 }   // namespace f3m_009378d0
 
 // @f3 0x0093bbc0
+// Proposed name (inferred, low confidence): updateMotion
 namespace f3m_0093bbc0 {
 namespace f3m_0093bbc0 {
 
@@ -13429,6 +13595,7 @@ void __cdecl FUN_0093bbc0(QHkVariant& oldObj, QHkVariant& newObj)
 }   // namespace f3m_0093bbc0
 
 // @f3 0x0093c5b0
+// Proposed name (inferred, low confidence): updateNamedVariants
 namespace f3m_0093c5b0
 {
 extern const char DAT_00e3b510[];
@@ -14292,6 +14459,7 @@ Obj* Obj::FUN_0092c850(unsigned flags) {
 }   // namespace f3m_0092c850
 
 // @f3 0x0092c870
+// Proposed name (inferred, low confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e37094;
 namespace f3m_0092c870 {
 namespace f3m_0092c870 {

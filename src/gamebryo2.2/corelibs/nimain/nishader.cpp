@@ -37,6 +37,7 @@ struct FUN_00a8f4d0_shell
 };
 
 // @fnv 0x00a8f4d0
+// Proposed name (inferred, medium confidence): NiShader::ScalarDeletingDestructor
 FUN_00a8f4d0_shell* FUN_00a8f4d0_shell::FUN_00a8f4d0(unsigned char flags)
 {
     vtable = &DAT_0109f584;

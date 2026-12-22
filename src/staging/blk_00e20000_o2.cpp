@@ -38,6 +38,7 @@ struct FUN_00e3f900_class
 };
 
 // @fnv 0x00e3f900
+// Proposed name (inferred, low confidence): CMediaType::operator=
 int __thiscall FUN_00e3f900_class::FUN_00e3f900(int a)
 {
     FUN_00cb0a70(a);
@@ -66,6 +67,7 @@ struct FUN_00e3f8d0_class
     void FUN_00e3f8d0(void* a, const void* b);
 };
 // @fnv 0x00e3f8d0
+// Compiler-made: moves this by +4 and jumps to 0x006c8220.
 void FUN_00e3f8d0_class::FUN_00e3f8d0(void* a, const void* b)
 {
     ((D481D0RefVariant*)((char*)this + 4))->set(a, b);

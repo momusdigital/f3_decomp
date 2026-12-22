@@ -2060,6 +2060,7 @@ int Class_a61590::FUN_00a61590(unsigned char flag) {
 }   // namespace f3m_00a61590
 
 // @f3 0x00a76280
+// Proposed name (inferred, low confidence): hkpFakeRigidBodyDeactivator::shouldDeactivateHighFrequency
 namespace f3m_00a76280 {
 void __stdcall FUN_00a76280(unsigned char* data, int unused)
 {
@@ -2233,6 +2234,7 @@ void* __cdecl FUN_00a63eb0(int arg1) {
 }   // namespace f3m_00a63eb0
 
 // @f3 0x00a77800
+// Proposed name (inferred, medium confidence): hkpCollisionFilterList::addCollisionFilter
 namespace f3m_00a77800 {
 namespace f3m_00a77800 {
 extern void __cdecl FUN_00901f10(void*, int);
@@ -2427,6 +2429,7 @@ f3m_00a65510::Object* f3m_00a65510::Object::FUN_00a65510(unsigned int flags)
 }
 
 // @f3 0x00a70830
+// Proposed name (inferred, medium confidence): hkpPairwiseCollisionFilter::disableCollisionPair
 namespace f3m_00a70830 {
 extern "C" void __cdecl FUN_00901f10(void* apArray, int aiElemSize);
 
@@ -2565,6 +2568,7 @@ FUN_00a622e0::~FUN_00a622e0()
 }   // namespace f3m_00a622e0
 
 // @f3 0x00a7df30
+// Proposed name (inferred, low confidence): hkChainedClassNameRegistry::setNextRegistry
 namespace f3m_00a7df30 {
 struct RefObj00a7df30 {
     virtual ~RefObj00a7df30();
@@ -3307,6 +3311,7 @@ FUN_00a66fa0::FUN_00a66fa0(const Vector4* a, const Vector4* b) : FUN_009a4660(3)
 }   // namespace f3m_00a66fa0
 
 // @f3 0x00a601b0
+// Proposed name (inferred, low confidence): hkArray::operator=
 namespace f3m_00a601b0 {
 struct hkThreadMemory {
     void FUN_008f6d90(void* p, int size, int cls) throw();
@@ -4346,6 +4351,7 @@ void Shape7de0::FUN_00a67de0(const float* a_pValues, int a_iId) {
 }   // namespace f3m_00a67de0
 
 // @f3 0x00a76290
+// Proposed name (inferred, low confidence): hkpFakeRigidBodyDeactivator::shouldDeactivateLowFrequency
 namespace f3m_00a76290 {
 void __stdcall FUN_00a76290(void* p, int x)
 {
@@ -4747,6 +4753,7 @@ void Owner::hkpPoweredChainData_addConstraintInfoInBodySpace(const Vector4& a,co
 }
 
 // @f3 0x00a691f0
+// Proposed name (inferred, low confidence): GetOrCreateDisplayGeometry
 #include <new>
 namespace f3m_00a691f0 {
 struct Block { Block* next; };

@@ -312,6 +312,7 @@ void C_0085ecc0::FUN_0085ecc0_(int a)
 }
 
 struct C_008650b0 { void FUN_00833110(int); void FUN_00864fd0(); void FUN_008650b0_(int); };
+// Proposed name (inferred, medium confidence): NiBSPNode::UpdateWorldData
 void C_008650b0::FUN_008650b0_(int a)
 {
     FUN_00833110(a);

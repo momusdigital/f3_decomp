@@ -84,6 +84,7 @@ extern "C" void __cdecl FUN_00d1d530()
 
 extern int __cdecl FUN_00d1bfa0();
 // @fnv 0x00d1d490
+// Only jumps to hkBaseSystem::quitThread (0x0092e920).
 int __cdecl FUN_00d1d490()
 {
     return FUN_00d1bfa0();

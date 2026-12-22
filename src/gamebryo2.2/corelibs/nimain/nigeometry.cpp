@@ -96,6 +96,7 @@ void NiGeometry::UpdatePropertiesDownwardPass(NiPropertyState* state)
 
 
 // @fnv 0x00a5ac90
+// Proposed name (inferred, medium confidence): NiAVObject::CopyMembers
 void NiAVObject::FUN_00a5ac90(NiAVObject* dest, CloningProcess& process)
 {
     ((NiObjectNET*)this)->CopyMemberData((NiObjectNET*)dest, process);
@@ -339,6 +340,7 @@ struct FUN_00a80650_shell : public NiGeometry
 
 // Stores a pointer to this+0x9C in the renderer and calls the virtual at offset 0xA8 on each node in the linked list at this+0x0C.
 // @fnv 0x00a80650
+// Proposed name (inferred, medium confidence): NiGeometry::OnlyRenderImmediate
 void FUN_00a80650_shell::FUN_00a80650(NiRenderer* pkRenderer)
 {
     pkRenderer->m_pkCurrProp = &m_PropertyState;
@@ -764,6 +766,7 @@ struct FUN_00a7ff60_data
 };
 
 // @fnv 0x00a7ff60
+// Proposed name (inferred, medium confidence): NiGeometry::CalculateNormals
 void FUN_00a7ff60_shell::FUN_00a7ff60()
 {
     ((FUN_00a7ff60_data*)m_spModelData.m_pObject)->CalculateNormals();
@@ -859,6 +862,7 @@ struct S_00a80470_Owner : public S_00a80470_Data
 };
 
 // @fnv 0x00a80470
+// Proposed name (inferred, medium confidence): NiGeometry::IsEqual
 bool S_00a80470_Owner::FUN_00a80470(S_00a80470_Data* apData)
 {
     if (!NiAVObject_IsEqual(apData))
@@ -1466,6 +1470,7 @@ class NiObjectNET_stub
 };
 
 // @fnv 0x00a7fdc0
+// Only jumps to 0x006e1480.
 void NiObjectNET_stub::FUN_00a7fdc0(int a1)
 {
     FUN_00a5c6a0(a1);

@@ -1369,6 +1369,7 @@ void Header4a62e0::FUN_004a62e0()
 }
 
 // @f3 0x004bfe50
+// Proposed name (inferred, low confidence): INTERIOR_DATA::Endian
 #include <stdlib.h>
 class EndianRecord
 {
@@ -8868,6 +8869,7 @@ void ChangedValue236::FUN_004bfaa0(unsigned int value) {
 }
 
 // @f3 0x004b80e0
+// Proposed name (inferred, low confidence): bhkRigidBody::GetMotionType
 struct Sub_004b80e0 {
     char pad[0xd8];
     unsigned char val;
@@ -8925,6 +8927,7 @@ void Cls_004b7c40::TESObjectDOOR_SetMinimalUse(bool enable) {
 }
 
 // @f3 0x004a0620
+// Proposed name (inferred, low confidence): TESRegionSound::TESRegionSound
 struct FUN_004a0620 {
     unsigned int unk00;
     unsigned int unk04;
@@ -11388,6 +11391,7 @@ void FUN_004b0360_Obj::FUN_004b0360()
 }
 
 // @f3 0x004a2670
+// Proposed name (inferred, medium confidence): TESRegionPoint::GetDistance
 #include <math.h>
 namespace f3m_004a2670 {
 struct FUN_004a2670_Point {
@@ -13942,6 +13946,7 @@ FUN_004a0e90::~FUN_004a0e90()
 }   // namespace f3m_004a0e90
 
 // @f3 0x004b2130
+// Proposed name (inferred, medium confidence): BOUND_DATA::Endian
 #include <stdlib.h>
 namespace f3m_004b2130 {
 namespace f3m_004b2130 {
@@ -16700,6 +16705,7 @@ void Owner1091::FUN_004ae5d0() {
 }   // namespace f3m_004ae5d0
 
 // @f3 0x004a8e40
+// Proposed name (inferred, low confidence): BSStringT::operator==
 namespace f3m_004a8e40 {
 int __cdecl FUN_00c009eb(int a, int b);
 
@@ -23024,6 +23030,7 @@ FUN_004a6f10::~FUN_004a6f10()
 }   // namespace f3m_004a6f10
 
 // @f3 0x004a9540
+// Proposed name (inferred, medium confidence): TERMINAL_MENU_ITEM::~TERMINAL_MENU_ITEM
 namespace f3m_004a9540 {
 class CloneHeap_4a9540
 {

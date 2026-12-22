@@ -75,6 +75,7 @@ void caller_of_FUN_00a2ec80()
 }   // namespace f3m_00a2ec80
 
 // @f3 0x00a292e0
+// Proposed name (inferred, low confidence): computeClassMemberOffsets
 namespace f3m_00a292e0 {
 // Havok 5.5.0, hkBindingClassNameRegistry.cpp
 namespace binding_class_offsets {

@@ -69,6 +69,7 @@ struct NiPSysAgeDeathModifier
 };
 // Calls FUN_00c31750, then frees this with _delete when flag has bit 0 set, and returns this.
 // @fnv 0x00c2eff0
+// Proposed name (inferred, medium confidence): bhkRagdollShareData::ScalarDeletingDestructor
 void* __thiscall NiPSysAgeDeathModifier::Destroy(unsigned int flag)
 {
     FUN_00c31750();

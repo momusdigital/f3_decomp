@@ -4070,6 +4070,7 @@ namespace Query652d { struct State { int unk00; int unk04; int unk08; int unk0c;
 }   // namespace f3m_00652de0
 
 // @f3 0x006557c0
+// Proposed name (inferred, medium confidence): LevelUpMenu::CountSelectedPerks
 namespace f3m_006557c0 {
 namespace CountAcceptedEntries {
 struct Node {void** data;Node* next;};
@@ -5010,6 +5011,7 @@ float FUN_0065d260_Obj::FUN_0065d260() {
 }   // namespace f3m_0065d260
 
 // @f3 0x006578a0
+// Proposed name (inferred, low confidence): LoadingMenu::SetFlag
 namespace f3m_006578a0 {
 struct Candidate6578a0 {
     unsigned int unk000;
@@ -5619,6 +5621,7 @@ void __cdecl FUN_00657f40(){if(!DAT_010769ac)return;State231* state=DAT_010769b0
 }   // namespace f3m_00657f40
 
 // @f3 0x00654d10
+// Proposed name (inferred, low confidence): BGSPerk::AreConditionsMet
 namespace f3m_00654d10 {
 struct Map238{void FUN_005ade90(unsigned int,int,unsigned int*,int);};struct Owner238{
 unsigned int unk00;
@@ -5709,6 +5712,7 @@ int BarterList::FUN_0065f9f0()
 }   // namespace f3m_0065f9f0
 
 // @f3 0x006582e0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern char DAT_00e061f4;
 namespace f3m_006582e0 {
 extern void (__stdcall* const DAT_00e061fc)(void*);
@@ -30054,6 +30058,7 @@ void __cdecl FUN_0065d360(void* p) {
 }
 
 // @f3 0x006499d0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e05658;
 namespace f3m_006499d0 {
 namespace f3m_006499d0 {

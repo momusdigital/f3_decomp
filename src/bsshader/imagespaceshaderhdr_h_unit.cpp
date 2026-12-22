@@ -36,6 +36,7 @@ struct StandIn00b904e0
     void* DestroyImageSpaceShader(unsigned int);
 };
 // @fnv 0x00b904e0
+// Proposed name (inferred, low confidence): ImageSpaceShaderHDRBlendInShaderCinematicAlphamask::ScalarDeletingDestructor
 void* StandIn00b904e0::DestroyImageSpaceShader(unsigned int auiFlags)
 {
     *(void**)this = (void*)&vftable_ImageSpaceShaderHDRBlendInShaderCinematicAlphamask;
@@ -58,6 +59,7 @@ struct StandIn
     void* FUN_00b907f0(unsigned int);
 };
 // @fnv 0x00b907f0
+// Proposed name (inferred, low confidence): ImageSpaceShaderHDRBrightPassFilter::ScalarDeletingDestructor
 void* StandIn::FUN_00b907f0(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_010b3c58;
@@ -81,6 +83,7 @@ struct S00b90e30
 };
 // Sets the vtable and a field, calls FUN_00c03a20, and if flags bit 0 is set frees this with size 0xd0; returns this.
 // @fnv 0x00b90e30
+// Proposed name (inferred, low confidence): ImageSpaceShaderHDRLightAdapt::ScalarDeletingDestructor
 void* S00b90e30::DestroyImageSpaceShaderHDRLightAdapt(unsigned int flags)
 {
     *(void**)this = (void*)&vftable_ImageSpaceShaderHDRLightAdapt;
@@ -100,6 +103,7 @@ struct FUN_00b90980_shell
     void* DestroyImageSpaceShaderHDRDownSample16(unsigned int);
 };
 // @fnv 0x00b90980
+// Proposed name (inferred, low confidence): ImageSpaceShaderHDRDownSample16::ScalarDeletingDestructor
 void* FUN_00b90980_shell::DestroyImageSpaceShaderHDRDownSample16(unsigned int auiFlags)
 {
     *(void**)this = &vftable_ImageSpaceShaderHDRDownSample16;
@@ -120,6 +124,7 @@ struct Unk914
 };
 // Sets the vtable and a member pointer, calls FUN_00c03a20, and if flags bit 0 is set deletes this with size 0xd0, returning this.
 // @fnv 0x00b914a0
+// Proposed name (inferred, low confidence): ImageSpaceShaderHDRDownSample16LightAdapt::ScalarDeletingDestructor
 void* Unk914::FUN_00b914a0(unsigned int flags)
 {
     *(void**)this = &vftable_ImageSpaceShaderHDRDownSample16LightAdapt;
@@ -140,6 +145,7 @@ struct FUN_00b90b10_shell
 };
 
 // @fnv 0x00b90b10
+// Proposed name (inferred, low confidence): ImageSpaceShaderHDRDownSample9::ScalarDeletingDestructor
 void* FUN_00b90b10_shell::DestroyImageSpaceShaderHDRDownSample9(unsigned int flags)
 {
     *(int*)this = (int)&vftable_ImageSpaceShaderHDRDownSample9;

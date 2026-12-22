@@ -77,6 +77,7 @@ struct UnkBA38F0
     void FUN_00ba38f0(BeamStage*);
 };
 // @fnv 0x00ba38f0
+// Proposed name (inferred, low confidence): ImageSpaceTexture::ApplyToStage
 void UnkBA38F0::FUN_00ba38f0(BeamStage* pkStage)
 {
     UnkBA38F0* pThis = this;

@@ -44,6 +44,7 @@ struct S_d2f5a0
 };
 // Iterates the entry array and calls v9(a) on each entry whose m_obj is non-null.
 // @fnv 0x00d2f5a0
+// Proposed name (inferred, medium confidence): hkpBvTreeAgent::invalidateTim
 void S_d2f5a0::FUN_00d2f5a0(int a)
 {
     for (S_d2f5a0_Entry *it = m_aiIndexedValues.begin(), *pEnd = m_aiIndexedValues.end(); it != pEnd; ++it)
@@ -126,6 +127,7 @@ extern "C" void __stdcall FUN_00d315d0(void* arg0, void* arg1, void* arg2, void*
 void __cdecl hkpBvTreeAgent_staticGetPenetrations(void* apA, void* apB, void* apC, void* apD);
 
 // @fnv 0x00d315f0
+// Proposed name (inferred, medium confidence): hkpBvTreeAgent::getPenetrations
 void __stdcall FUN_00d315f0(void* apA, void* apB, void* apC, void* apD)
 {
     hkpBvTreeAgent_staticGetPenetrations(apA, apB, apC, apD);

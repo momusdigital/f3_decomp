@@ -20,6 +20,7 @@ struct S00c27140
 };
 // Calls FUN_00a6d290, then deletes this with size 0x34 when bit 0 of a1 is set, and returns this.
 // @fnv 0x00c27140
+// Deleting destructor shared by NiPSysDragModifier, NiPSysRadialFieldModifier, NiPSysSpawnModifier (their vtables' first entry).
 void* S00c27140::DestroyIfFlagged(unsigned int auiFlags)
 {
     FUN_00a6d290();

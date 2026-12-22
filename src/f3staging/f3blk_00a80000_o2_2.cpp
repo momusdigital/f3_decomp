@@ -275,6 +275,7 @@ hkBool FUN_00a8a830(const void* a, const HullEdges* edges, const HullVertexArray
 }   // namespace f3m_00a8a830
 
 // @f3 0x00a808b0
+// Proposed name (inferred, low confidence): hkObjectInspector::walkPointers
 extern unsigned long DAT_010f3170;
 namespace f3m_00a808b0 {
 namespace f3m_00a808b0 {

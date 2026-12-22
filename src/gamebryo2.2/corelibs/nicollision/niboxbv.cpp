@@ -223,6 +223,7 @@ struct Ea07Owner
 };
 
 // @fnv 0x00ea07e0
+// Proposed name (inferred, medium confidence): NiSphereBV::LoadBinary
 void Ea07Owner::FUN_00ea07e0(int a)
 {
     this->FUN_00a89af0(a);

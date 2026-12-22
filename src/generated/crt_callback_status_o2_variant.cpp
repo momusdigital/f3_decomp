@@ -7269,6 +7269,7 @@ extern A2AD80Callback g_A2AD80Callback11;
 extern unsigned char g_A2AD80Flags;
 
 // @fnv 0x00a2ad80
+// Proposed name (inferred, low confidence): NiLinRotKey::_SDMInit
 int __cdecl FUN_00a2ad80()
 {
     if (g_A2AD80Initialized)
@@ -7415,6 +7416,7 @@ void __cdecl FUN_00a29680();
 void __cdecl FUN_00a2ccd0();
 
 // @fnv 0x00a2ce20
+// Proposed name (inferred, low confidence): NiStepBoolKey::_SDMInit
 int __cdecl FUN_00a2ce20()
 {
     if (DAT_011f3698 != 0)
@@ -7465,6 +7467,7 @@ void __cdecl FUN_00a2a1a0();
 void __cdecl FUN_00a2d000();
 
 // @fnv 0x00a2d140
+// Proposed name (inferred, low confidence): NiStepColorKey::_SDMInit
 int FUN_00a2d140()
 {
     if (DAT_011f3699 != 0)
@@ -7511,6 +7514,7 @@ void __cdecl FUN_00a2d670();
 void __cdecl FUN_00a2d6c0();
 
 // @fnv 0x00a2d810
+// Proposed name (inferred, low confidence): NiStepRotKey::_SDMInit
 int __cdecl FUN_00a2d810()
 {
     if (DAT_011f369c != 0)
@@ -7562,6 +7566,7 @@ void __cdecl FUN_00a29680();
 void __cdecl InsertKeyPair();
 
 // @fnv 0x00a2d360
+// Proposed name (inferred, low confidence): NiStepFloatKey::_SDMInit
 int __cdecl FUN_00a2d360()
 {
     if (DAT_011f369a)
@@ -7702,6 +7707,7 @@ void InterpolateQuaternion();
 void FUN_00a2a1a0();
 void FUN_00a2a390();
 // @fnv 0x00a2a4d0
+// Proposed name (inferred, low confidence): NiLinColorKey::_SDMInit
 int __cdecl FUN_00a2a4d0()
 {
     if (DAT_011f3691 != 0)
@@ -7744,6 +7750,7 @@ extern void (*DAT_011f3ae4)();
 extern void (*DAT_011f3784)();
 extern void (*DAT_011f3814)();
 // @fnv 0x00a2a720
+// Proposed name (inferred, low confidence): NiLinFloatKey::_SDMInit
 int FUN_00a2a720()
 {
     if (DAT_011f3692)

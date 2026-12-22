@@ -467,6 +467,7 @@ struct FUN_00b4e1e0 : S_00b4e1e0_Base
 };
 // Destructor that releases the two embedded items by calling their cleanup routine.
 // @fnv 0x00b4e1e0
+// Proposed name (inferred, low confidence): BSFadeNode::~BSFadeNode
 FUN_00b4e1e0::~FUN_00b4e1e0()
 {
     unk212.FUN_00b4df30();

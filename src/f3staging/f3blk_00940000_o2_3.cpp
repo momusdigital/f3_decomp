@@ -2,6 +2,7 @@
 // in a translation unit with no 16-byte-aligned locals, which f3blk_00940000_o2.cpp and _od.cpp both have.
 
 // @f3 0x00943250
+// Proposed name (inferred, medium confidence): updateRootLevelContainerClassNames
 namespace f3m_00943250 {
 namespace compat55 {
 
@@ -193,6 +194,7 @@ void caller_of_FUN_00943200() { FUN_00943200(g_array, g_tracker, g_klass, g_tabl
 }   // namespace f3m_00943200
 
 // @f3 0x00940060
+// Proposed name (inferred, medium confidence): hkVersionUtil::updateSingleVersion
 namespace f3m_00940060 {
 // FUN_00940060 = Havok 5.5.0 hkVersionUtil::updateSingleVersion (hkSerialize.lib, hkVersionUtil.obj;
 // Source\Common\Serialize\Version\hkVersionUtil.cpp lines 740-894), with the file-static copyObjects it calls

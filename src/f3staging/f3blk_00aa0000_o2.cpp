@@ -9260,6 +9260,7 @@ unsigned int* FUN_00aa5c40_Class::FUN_00aa5c40(unsigned char param_2) {
 }   // namespace f3m_00aa5c40
 
 // @f3 0x00aa81b0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 struct Dispatch
 {
     void (__thiscall* destroy)(void*, unsigned int);
@@ -9426,6 +9427,7 @@ void __stdcall FUN_00aaa030(unsigned int param_1) {
 }   // namespace f3m_00aaa030
 
 // @f3 0x00ab0320
+// Proposed name (inferred, low confidence): FurnitureMark::FurnitureMark
 namespace f3m_00ab0320 {
 struct FUN_00ab0320_Obj {
     int unk00;
@@ -12200,6 +12202,7 @@ f3m_00ab8ff0::FUN_00ab8ed0* __cdecl FUN_00ab8ff0()
 }   // namespace f3m_00ab8ff0
 
 // @f3 0x00ab9e50
+// Proposed name (inferred, low confidence): BSNodeReferences::CreateObject
 namespace f3m_00ab9e50 {
 namespace f3m_00ab9e50 {
 void* __cdecl FUN_0089eb90(unsigned int bytes);   // NiMemObject operator new
@@ -17617,6 +17620,7 @@ PerpPoint2555 PerpPoint2555::FUN_00ab1020() const
 }   // namespace f3m_00ab1020
 
 // @f3 0x00aa8030
+// Proposed name (inferred, low confidence): BSSimpleArray<NiFrustumPlanes,1024>::ConstructElements
 namespace f3m_00aa8030 {
 struct FUN_00832f20 { float x,y,z,constant; FUN_00832f20(); };
 struct FrustumPlaneSet
@@ -18161,6 +18165,7 @@ Object* Factory::FUN_00aab1c0(int argument)
 }   // namespace f3m_00aab1c0
 
 // @f3 0x00ab0440
+// Proposed name (inferred, low confidence): NiTNewInterface<FurnitureMark>::Allocate
 namespace task2615 {
 struct Heap2615 {void* FUN_0086b930(unsigned int);};
 extern Heap2615 DAT_01090a78;
@@ -18526,6 +18531,7 @@ Modifier* Modifier::FUN_00ab9250(CloningProcess& process){Modifier*p=new FUN_00a
 }   // namespace f3m_00ab9250
 
 // @f3 0x00ab7ca0
+// Proposed name (inferred, low confidence): BSWArray::Create
 namespace task2637 {
 void* __cdecl FUN_0089eb90(unsigned int);
 struct Fixed {const char* value;};
@@ -18965,6 +18971,7 @@ FUN_00ab8500::~FUN_00ab8500() {}
 }   // namespace f3m_00ab8500
 
 // @f3 0x00aaa860
+// Proposed name (inferred, low confidence): BSWindModifier::CreateObject
 namespace f3m_00aaa860 {
 void* __cdecl FUN_0089eb90(unsigned int);
 struct ModifierBase {
@@ -19711,6 +19718,7 @@ void UpdateOwner::BSMasterParticleSystem_UpdateSelectedDownwardPass(float* pfVal
 }   // namespace f3m_00ab7870
 
 // @f3 0x00aa0c00
+// Proposed name (inferred, low confidence): BSMultiBoundAABB::CreateObject
 namespace f3m_00aa0c00 {
 namespace task2676 {
 void* __cdecl FUN_0089eb90(unsigned int);
@@ -25407,6 +25415,7 @@ char __stdcall FUN_00aa7b30(FUN_00aa7b30_Manager* manager, FUN_00aa7b30_Containe
 }   // namespace f3m_00aa7b30
 
 // @f3 0x00aa23b0
+// Proposed name (inferred, low confidence): NiTPointerList::AddTail
 namespace f3m_00aa23b0 {
 namespace f3m_00aa23b0 {
 struct Node { Node* next; Node* prev; void* data; };
@@ -28048,6 +28057,7 @@ void __thiscall FUN_00aa41a0_Obj::FUN_00aa41a0(Args20 s)
 }   // namespace f3m_00aa41a0
 
 // @f3 0x00aa2f50
+// Proposed name (inferred, low confidence): LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::Item::Item
 namespace f3m_00aa2f50 {
 namespace f3m_00aa2f50 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -28094,6 +28104,7 @@ FUN_00aa2f50::FUN_00aa2f50(unsigned int a, unsigned int b, const NiPtr<RefObj>& 
 }   // namespace f3m_00aa2f50
 
 // @f3 0x00ab4040
+// Proposed name (inferred, low confidence): BSSimpleArray::Remove
 namespace f3m_00ab4040 {
 class Ab4040StandIn
 {
@@ -28498,6 +28509,7 @@ ListClear_ab9920::ListClear_ab9920(Obj_ab9920* p)
 }   // namespace f3m_00ab9920
 
 // @f3 0x00ab9ab0
+// Proposed name (inferred, low confidence): BSDecalPlacementVectorExtraData::Create
 void* __cdecl FUN_0089eb90(unsigned int);
 void __cdecl FUN_0089ec00(void*);
 
@@ -28678,6 +28690,7 @@ bool TreeEvaluator::FUN_00aa7d80(TreeQuery* pkQuery)
 }   // namespace f3m_00aa7d80
 
 // @f3 0x00aa1e20
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace qaa1e20 {
 struct Dispatch
 {
@@ -31896,6 +31909,7 @@ void NiBoneLODController::FUN_00aafb10(NiStream& stream)
 }   // namespace f3m_00aafb10
 
 // @f3 0x00aafeb0
+// Proposed name (inferred, low confidence): NiBSBoneLODController::DeleteBoneGroups
 namespace f3m_00aafeb0 {
 
 void __cdecl FUN_0089e890(void*);
@@ -35241,6 +35255,7 @@ void QueuedFile::FUN_00aa5870(void* owner)
 }
 
 // @f3 0x00aa8140
+// Proposed name (inferred, low confidence): BSSimpleArray<NiFrustumPlanes,1024>::~BSSimpleArray<NiFrustumPlanes,1024>
 extern int DAT_00e89ed0;
 namespace f3m_00aa8140 {
 namespace f3m_00aa8140 {
@@ -35265,6 +35280,7 @@ void SimpleArray::FUN_00aa8140() {
 }   // namespace f3m_00aa8140
 
 // @f3 0x00aa80d0
+// Proposed name (inferred, low confidence): BSSimpleArray<NiFrustumPlanes,1024>::SetAllocSize
 namespace f3m_00aa80d0 {
 namespace f3m_00aa80d0 {
 struct Arr {

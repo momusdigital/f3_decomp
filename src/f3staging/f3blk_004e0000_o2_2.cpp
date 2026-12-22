@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x004fecc0
+// Proposed name (inferred, low confidence): TESWaterForm::GetNoiseTexture
 namespace f3m_004fecc0 {
 
 namespace f3m_004fecc0 {

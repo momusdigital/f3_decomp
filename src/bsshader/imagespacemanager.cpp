@@ -670,6 +670,7 @@ struct FUN_00b8bce0 : ImageSpaceEffectShader
 };
 
 // @fnv 0x00b8bce0
+// Proposed name (inferred, low confidence): ImageSpaceShaderVATSScanBlend::ImageSpaceShaderVATSScanBlend
 FUN_00b8bce0::FUN_00b8bce0()
 {
     m_vtbl = &DAT_010affc0;
@@ -709,6 +710,7 @@ struct FUN_00b8bea0 : ImageSpaceEffectShader
 };
 // Initializes the object's two pointers to DAT_010b0198 and DAT_010b0174 and sets the texture array size to 2.
 // @fnv 0x00b8bea0
+// Proposed name (inferred, low confidence): ImageSpaceShaderSunbeams::ImageSpaceShaderSunbeams
 FUN_00b8bea0::FUN_00b8bea0()
 {
     v0 = &DAT_010b0198;
@@ -792,6 +794,7 @@ struct S_00b8bd50
     void* __thiscall FUN_00b8bd50(unsigned int);
 };
 // @fnv 0x00b8bd50
+// Proposed name (inferred, low confidence): ImageSpaceShaderVATSScanBlend::ScalarDeletingDestructor
 void* __thiscall S_00b8bd50::FUN_00b8bd50(unsigned int flags)
 {
     *(int*)this = (int)&DAT_010affc0;
@@ -1747,6 +1750,7 @@ class DerivedImageSpaceManager : public ImageSpaceManager
 
 // Blends weather values into image-space settings and raises blur, radial blur, depth-of-field and motion-blur strengths to their maxima.
 // @fnv 0x00b8ccb0
+// Proposed name (inferred, low confidence): ImageSpaceManager::ApplyAccumulatedModifiers
 void DerivedImageSpaceManager::FUN_00b8ccb0()
 {
     for (int i = 0; i < 15; i++)

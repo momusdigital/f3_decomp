@@ -24,6 +24,7 @@ struct FUN_00cfd3f0_class {
 };
 
 // @fnv 0x00cfd3f0
+// Proposed name (inferred, low confidence): hkpSimpleConstraintContactMgr::getContactPoint
 char* FUN_00cfd3f0_class::FUN_00cfd3f0(unsigned short index)
 {
     return (char*)m_3c + 0x30 + (unsigned char)*(unsigned char*)((char*)m_20 + index) * 32;
@@ -99,6 +100,7 @@ struct FUN_00cfd410_class {
 };
 
 // @fnv 0x00cfd410
+// Proposed name (inferred, low confidence): hkpSimpleConstraintContactMgr::getContactPointProperties
 unsigned char* FUN_00cfd410_class::FUN_00cfd410(unsigned short index) {
     unsigned char* pIndices = m_20;
     unsigned int value = pIndices[index];

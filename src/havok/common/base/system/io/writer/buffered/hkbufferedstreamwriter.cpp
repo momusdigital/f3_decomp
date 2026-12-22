@@ -19,6 +19,7 @@ struct FUN_00d27260_standin
 void _FUN_00cb1260(void* destination, const void* source, unsigned int size);
 
 // @fnv 0x00d27260
+// Proposed name (inferred, medium confidence): hkBufferedStreamWriter::write
 int __thiscall FUN_00d27260_standin::FUN_00d27260(const void* data, int size)
 {
     int remaining = size;
@@ -228,6 +229,7 @@ class hkBufferedStreamD273
 };
 
 // @fnv 0x00d27380
+// Proposed name (inferred, medium confidence): hkBufferedStreamWriter::seek
 hkResultD273 hkBufferedStreamD273::FUN_00d27380(int offset, int whence)
 {
     if (m_pChildAtom)

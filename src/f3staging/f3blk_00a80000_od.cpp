@@ -442,6 +442,7 @@ void FUN_00a92560(C925* context,In925* input,void* output,void* work) {
 }   // namespace f3m_00a92560
 
 // @f3 0x00a93090
+// Proposed name (inferred, low confidence): hkpMoppUsingFloatAabbVirtualMachine::queryMoppTree
 extern "C" void __cdecl FUN_00901f10(void* arr, int elemSize);
 
 class hkOstreamD734
@@ -3342,6 +3343,7 @@ extern "C" void hkCvxCvxDistByHeuristicSampling( const hkpConvexShape* shapeA, c
 }   // namespace f3m_00a99b30
 
 // @f3 0x00a942b0
+// Proposed name (inferred, low confidence): hkpMoppUsingFloatAabbVirtualMachine::queryMoppTreeOptimized
 extern const char DAT_00e85ef0[];
 extern const char DAT_00e88d78[];
 namespace f3m_00a942b0 {

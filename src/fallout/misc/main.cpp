@@ -488,6 +488,7 @@ void __cdecl FUN_00706320(int);
 
 // If the byte at offset 0x4cc is set, calls FUN_00706320(0) and clears that byte.
 // @f3 0x00bb6d80
+// Proposed name (inferred, low confidence): std::_Destroy
 void operator delete(void* p);
 
 struct Obj

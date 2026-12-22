@@ -58,6 +58,7 @@ void __cdecl BuildCachePath(char* apCachePath, const char* apFileName, const cha
 }
 
 // @fnv 0x00be0e30
+// Proposed name (inferred, low confidence): ShaderIncludes::Close
 int __stdcall FUN_00be0e30(void* apUnused, void* apBlock)
 {
     g_memoryManager.Deallocate(apBlock);
@@ -344,6 +345,7 @@ int __cdecl FUN_00b97f20(unsigned int, unsigned int, int);
 
 // Reads a byte array from param, extracts a 3-bit value from offset 0x18 and a byte at 0x1a, and passes them to FUN_00b97f20.
 // @fnv 0x00be20b0
+// Proposed name (inferred, low confidence): SetupAlphaTestFunc
 int __stdcall FUN_00be20b0(unsigned char** apData)
 {
     unsigned char* p = *apData;

@@ -868,6 +868,7 @@ void Class_005ce510::FUN_005ce510() {
 }   // namespace f3m_005ce510
 
 // @f3 0x005d2dd0
+// Proposed name (inferred, low confidence): AStarSearch::~AStarSearch
 namespace f3m_005d2dd0 {
 class FUN_00a57a70_Callee {
 public:
@@ -886,6 +887,7 @@ void FUN_005d2dd0_Owner::FUN_005d2dd0() {
 }   // namespace f3m_005d2dd0
 
 // @f3 0x005dbb00
+// Proposed name (inferred, low confidence): AStarSearch::~AStarSearch
 #include <stdlib.h>
 namespace f3m_005dbb00 {
 
@@ -908,6 +910,7 @@ void C::FUN_005dbb00() {
 }   // namespace f3m_005dbb00
 
 // @f3 0x005c4e90
+// Proposed name (inferred, low confidence): AStarSearch::~AStarSearch
 namespace f3m_005c4e90 {
 class B {
 public:
@@ -926,6 +929,7 @@ void C::FUN_005c4e90() {
 }   // namespace f3m_005c4e90
 
 // @f3 0x005c37e0
+// Proposed name (inferred, low confidence): BSSimpleArray::Contains
 namespace f3m_005c37e0 {
 struct Foo5c {
     int unk0;
@@ -972,6 +976,7 @@ void __stdcall FUN_005c4490(Link5c4490* node) {
 }   // namespace f3m_005c4490
 
 // @f3 0x005dc150
+// Proposed name (inferred, medium confidence): AStarSearch<NavMeshInfo const *,TESObjectREFR *>::GetPathToNode
 namespace f3m_005dc150 {
 struct Node5DC150
 {
@@ -1037,6 +1042,7 @@ void FUN_005cc010()
 }
 
 // @f3 0x005dfe70
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005dfe70 {
 // FUN_005dfe70 -- destructor of a small dynamic-array class:
 // stores its vtable at [this], frees the buffer at [this+4] through the
@@ -1963,6 +1969,7 @@ CodexBucketNode* CodexBucketSet::FUN_005c45e0() {
 }   // namespace f3m_005c45e0
 
 // @f3 0x005cc6a0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005cc6a0 {
 extern void (__stdcall *DAT_00e01098)(void*);
 
@@ -2105,6 +2112,7 @@ bool __cdecl FUN_005dcac0(const float* apVertexA, const float* apVertexB, const 
 }   // namespace f3m_005dcac0
 
 // @f3 0x005dfe40
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e01a9c;
 namespace f3m_005dfe40 {
 extern void (__stdcall *DAT_00e01aa4)(void*);
@@ -2164,6 +2172,7 @@ int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int
 }   // namespace f3m_005dba40
 
 // @f3 0x005d39d0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern void* DAT_00e012d0[];
 namespace f3m_005d39d0 {
 extern void (__stdcall *DAT_00e012d8)(void*);
@@ -2615,6 +2624,7 @@ Cleanup5d3b60* Cleanup5d3b60::FUN_005d3b60(unsigned flags) {
 }   // namespace f3m_005d3b60
 
 // @f3 0x005c56a0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005c56a0 {
 extern int DAT_00e00e44;extern void (__stdcall *DAT_00e00e4c)(void*);
 struct Buffer5c56 {int* unk00;void* unk04;int unk08,unk0C;void FUN_005c56a0();};
@@ -2798,6 +2808,7 @@ void Array::FUN_005c4fa0(unsigned newCapacity,unsigned copyCount) { if(data) { i
 }   // namespace f3m_005c4fa0
 
 // @f3 0x005c42b0
+// Proposed name (inferred, low confidence): AngleSinCos::operator<=
 namespace f3m_005c42b0 {
 namespace match5c42b0 {
 struct Point5c42b0 {
@@ -2838,6 +2849,7 @@ void Owner5c3620::FUN_005c3620() {
 }   // namespace f3m_005c3620
 
 // @f3 0x005d3a00
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace match5d3a00 {
 struct Owner5d3a00;
 extern void* DAT_00e012e4;
@@ -3054,12 +3066,14 @@ void Owner5D::FUN_005d4bb0() {
 }   // namespace f3m_005d4bb0
 
 // @f3 0x005dbd30
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005dbd30 {
 extern int DAT_00e01a0c;extern void (__stdcall *DAT_00e01a14)(void*);struct Buffer5dbd {int* unk00;void* unk04;int unk08,unk0C;void FUN_005dbd30();};
 void Buffer5dbd::FUN_005dbd30(){unk00=&DAT_00e01a0c;if(unk04){DAT_00e01a14(unk04);unk04=0;unk0C=0;unk08=0;}}
 }   // namespace f3m_005dbd30
 
 // @f3 0x005d8770
+// Proposed name (inferred, medium confidence): NavMeshInfo::FillInfoChunk
 #include <intrin.h>
 extern bool DAT_0106dd0e;
 namespace f3m_005d8770 {
@@ -4550,6 +4564,7 @@ Base::~Base() {
 }   // namespace f3m_005d0e10
 
 // @f3 0x005c9130
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005c9130 {
 struct ArrayBase5c9130 {
     virtual void Unk00();
@@ -4654,6 +4669,7 @@ CopyItem5C* CopyItem5C::FUN_005cec00(unsigned int flags)
 }   // namespace f3m_005cec00
 
 // @f3 0x005d0230
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005d0230 {
 struct ArrayBase5d0230 {
     virtual void Unk00();
@@ -5113,6 +5129,7 @@ unsigned int FUN_005d3d10_Array::FUN_005d3d10() {
 }   // namespace f3m_005d3d10
 
 // @f3 0x005d3a90
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005d3a90 {
 struct Array5D3A;extern void* DAT_00e01320[];extern void (__thiscall *DAT_00e01328)(Array5D3A*,void*);
 struct Array5D3A {void** table;void* data;unsigned size;unsigned capacity;void FUN_005d3a90();};
@@ -5529,6 +5546,7 @@ Owner136& Owner136::FUN_005c4280(const Owner136& other){first=other.first;second
 }   // namespace f3m_005c4280
 
 // @f3 0x005d3a30
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e012f8;
 namespace f3m_005d3a30 {
 extern void (__stdcall *DAT_00e01300)(void*);
@@ -5661,6 +5679,7 @@ void Owner176::FUN_005c5860() {
 }
 
 // @f3 0x005d0200
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005d0200 {
 struct ArrayBase5d0200 {
     virtual void Unk00();
@@ -5838,6 +5857,7 @@ int Owner::FUN_005d8750()
 }   // namespace f3m_005d8750
 
 // @f3 0x005c3070
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005c3070 {
 // 0x005c3070 -- destructor of a small owning buffer class (vtable 0x00e00ddc).
 // Resets the vtable, frees the owned block at +4 through the global free hook
@@ -5893,6 +5913,7 @@ void __stdcall FUN_005c44c0(Item44c0* items,unsigned count){for(unsigned i=0;i<c
 }   // namespace f3m_005c44c0
 
 // @f3 0x005cc670
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005cc670 {
 struct ArrayBase5cc670 {
     virtual void Unk00();
@@ -5920,6 +5941,7 @@ FUN_005cc670::~FUN_005cc670() {
 }   // namespace f3m_005cc670
 
 // @f3 0x005c26e0
+// Proposed name (inferred, low confidence): NavMeshArray::ReleaseMeshArray
 namespace f3m_005c26e0 {
 void __cdecl FUN_006e35e0(void*);
 struct Owner5c26e0 {void** table;unsigned* data;unsigned count;unsigned capacity;void FUN_00415f50(void*,unsigned);void FUN_005c26e0();};
@@ -6061,6 +6083,7 @@ void ResizeArray::FUN_005c9070(unsigned requested,bool release) {
 }   // namespace f3m_005c9070
 
 // @f3 0x005dfea0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern void* DAT_00e01ac4[];
 namespace f3m_005dfea0 {
 extern void (__stdcall* DAT_00e01acc)(void*);
@@ -6080,6 +6103,7 @@ void ReleasableArray::FUN_005dfea0() {
 }   // namespace f3m_005dfea0
 
 // @f3 0x005d3a60
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 class NavMesh;
 template<>class BSSimpleArray<NavMesh*,1024>;typedef BSSimpleArray<NavMesh*,1024> Array5d3a;
 extern void(__thiscall*DAT_00e01314)(Array5d3a*,void*);
@@ -6156,11 +6180,13 @@ void Owner5dff70::FUN_005dff70() {Cleanup5dff70 cleanup(this);if(data){DAT_00e01
 }   // namespace f3m_005dff70
 
 // @f3 0x005c58e0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005c58e0 {
 namespace N5C58{extern int DAT_00e00e68;extern void (__stdcall *DAT_00e00e70)(void*);struct Owner{void* vtable;void* data;unsigned size,capacity;void FUN_005c58e0();};void Owner::FUN_005c58e0(){vtable=&DAT_00e00e68;if(data){DAT_00e00e70(data);data=0;capacity=0;size=0;}}}
 }   // namespace f3m_005c58e0
 
 // @f3 0x005c2800
+// Proposed name (inferred, medium confidence): BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::_MoveItems
 namespace f3m_005c2800 {
 namespace Match5c28 {
 struct Element5c28 {short unk00,unk02,unk04;};extern void* __cdecl FUN_00c01530(void*,const void*,unsigned);
@@ -6378,6 +6404,7 @@ FUN_005d0260::~FUN_005d0260()
 }   // namespace f3m_005d0260
 
 // @f3 0x005cc0e0
+// Proposed name (inferred, low confidence): AStarOpenList::PopBest
 namespace f3m_005cc0e0 {
 struct FUN_5cc0e0_Node
 {
@@ -6660,6 +6687,7 @@ void ArrayInitializer::FUN_005c86f0(ZeroVector4* first,unsigned count) {
 }   // namespace f3m_005c86f0
 
 // @f3 0x005c57d0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005c57d0 {
 namespace Match5c57 {
 extern const char DAT_00e00ec0[];extern void (__stdcall *DAT_00e00ec8)(void*);
@@ -6669,6 +6697,7 @@ void Owner5c57::FUN_005c57d0(){unk00=DAT_00e00ec0;if(unk04){DAT_00e00ec8(unk04);
 }   // namespace f3m_005c57d0
 
 // @f3 0x005c1100
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 struct FastNavMeshEdgeHandle;
 
 template <>
@@ -7183,6 +7212,7 @@ FUN_005d3de0::~FUN_005d3de0()
 }   // namespace f3m_005d3de0
 
 // @f3 0x005cc770
+// Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace n5cc770 {
 struct Heap { void* FUN_0086bcb0(); };
 extern Heap DAT_01090a78;
@@ -7235,6 +7265,7 @@ int This36::FUN_005d4830(int arg) {
 }   // namespace f3m_005d4830
 
 // @f3 0x005c5b60
+// Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace f3m_005c5b60 {
 namespace f3m_005c5b60 {
 struct Heap5C5B { void* FUN_0086bcb0(); };
@@ -7922,6 +7953,7 @@ void* __stdcall FUN_005c2f40(void* memory, unsigned int count)
 }   // namespace f3m_005c2f40
 
 // @f3 0x005d1c70
+// Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace f3m_005d1c70 {
 // 0x005d1c70 - three-argument constructor of a polymorphic array class.
 // Layout: vptr, m_pBase (+4), m_uiSize (+8), m_uiMaxSize (+0xc) come from the base
@@ -8636,6 +8668,7 @@ FUN_005d0440::~FUN_005d0440()
 }
 
 // @f3 0x005c91b0
+// Deleting destructor of BSSimpleArray (its vtable's first entry).
 struct FUN_005c91b0;
 extern void (FUN_005c91b0::*DAT_00e01010)(void*);
 
@@ -8682,6 +8715,7 @@ void FUN_005cc090()
 }   // namespace f3m_005cc090
 
 // @f3 0x005d39a0
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 namespace f3m_005d39a0 {
 
 // Small 16-byte array-like element: manual vtable pointer at 0, data at 4,
@@ -8815,6 +8849,7 @@ FUN_005d3f30::FUN_005d3f30() {
 }   // namespace f3m_005d3f30
 
 // @f3 0x005d20a0
+// Proposed name (inferred, low confidence): PathingSolution::GetLastVirtualPathingNode
 namespace f3m_005d20a0 {
 struct Owner5d20a0 { int unk00[9]; int unk24; int unk28; void* __thiscall FUN_005d20a0(); };
 void* Owner5d20a0::FUN_005d20a0()
@@ -9061,6 +9096,7 @@ void Array5d3e70::FUN_005d3e70(unsigned size,bool exact) {
 }   // namespace f3m_005d3e70
 
 // @f3 0x005cc870
+// Proposed name (inferred, medium confidence): BSSimpleArray::SetSize
 namespace f3m_005cc870 {
 namespace MatchCC8 {
 struct Owner;struct Table {void* unk00;void* (__thiscall* Allocate)(Owner*,unsigned);void (__thiscall* Free)(Owner*,void*);};
@@ -9098,6 +9134,7 @@ bool FUN_005ddc30(const Vec3x* a, const Vec3x* b, const Vec3x* c, const Vec3x* d
 }   // namespace f3m_005ddc30
 
 // @f3 0x005dbdb0
+// Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace task1582 {
 struct Heap { void* FUN_0086bcb0(); };
 extern Heap DAT_01090a78;
@@ -9117,6 +9154,7 @@ FUN_005dbdb0::FUN_005dbdb0():allocator(DAT_01090a78.FUN_0086bcb0()) {
 }
 
 // @f3 0x005d0540
+// Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace Native1581 {
 struct Heap {void* FUN_0086bcb0();};
 extern Heap DAT_01090a78;
@@ -12261,6 +12299,7 @@ FUN_005da1d0::FUN_005da1d0() : unk18(0), unk3C(0) {
 }   // namespace f3m_005da1d0
 
 // @f3 0x005df350
+// Proposed name (inferred, low confidence): NavMeshObstacleEdge::NavMeshObstacleEdge
 namespace f3m_005df350 {
 struct Ptr5df350 { void* p; Ptr5df350() : p(0) {} };
 
@@ -13760,6 +13799,7 @@ bool Planner::FUN_005ce9e0(Mover* m, Key* k, Path* path, int arg)
 }
 
 // @f3 0x005d4b00
+// Proposed name (inferred, low confidence): PathSmootherPOVSearch::AddPOVLink
 namespace f3m_005d4b00 {
 namespace NativeSearchAppend {
 struct SearchKey {
@@ -13920,6 +13960,7 @@ bool Owner::FUN_005dfc00(Vertex* a,Vertex* b) {
 }   // namespace f3m_005dfc00
 
 // @f3 0x005c5f90
+// Proposed name (inferred, medium confidence): AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::ComputePath
 namespace f3m_005c5f90 {
 namespace NativePathSearch5c5f90 {
 namespace PathSearch {
@@ -25213,6 +25254,7 @@ blocked:
 }   // namespace f3m_005c4a10
 
 // @f3 0x005cfe10
+// Proposed name (inferred, low confidence): NavMeshSearchLOS::FindPath
 #include <math.h>
 #include <string.h>
 namespace f3m_005cfe10 {
@@ -29091,6 +29133,7 @@ Obj* Obj::FUN_005c9020(unsigned flags) {
 }
 
 // @f3 0x005c9040
+// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
 extern int DAT_00e00ff4;
 namespace f3m_005c9040 {
 namespace f3m_005c9040 {

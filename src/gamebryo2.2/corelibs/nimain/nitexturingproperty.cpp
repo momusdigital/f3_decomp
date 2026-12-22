@@ -2114,6 +2114,7 @@ struct BSDismemberSkinInstance : NiSkinInstance
     virtual void FUN_00a6c670(NiStream&);
 };
 // @fnv 0x00a6c670
+// Only jumps to 0x0062b120.
 void BSDismemberSkinInstance::FUN_00a6c670(NiStream& stream)
 {
     NiSkinInstance::FUN_00a6c670(stream);

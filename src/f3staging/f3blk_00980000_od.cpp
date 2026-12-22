@@ -84,6 +84,7 @@ void Motion::FUN_0099ddd0(const Vec4& imp, const Vec4& point)
 }   // namespace f3m_0099ddd0
 
 // @f3 0x00990f00
+// Proposed name (inferred, low confidence): hkp3AxisSweep::shiftBroadPhase
 namespace f3m_00990f00 {
 struct __declspec(align(16)) Vec990 {
     float x,y,z,w;

@@ -4334,24 +4334,28 @@ void FUN_00d85860()
     atexit(FUN_00d9a220);
 }
 
+// Start-up code: registers the setting "fFilterDistortionGain:Audio".
 void FUN_00d859e0()
 {
     DAT_011793fc.FUN_00430ff0(&DAT_00ea8fec, DAT_00ea9008);
     atexit(FUN_00d9a340);
 }
 
+// Start-up code: registers the setting "fFilterPEQGain:Audio".
 void FUN_00d85a10()
 {
     DAT_01179408.FUN_00430ff0(&DAT_00ea900c, DAT_00dcb2c8);
     atexit(FUN_00d9a350);
 }
 
+// Start-up code: registers the setting "fForegroundMouseMult:Controls".
 void FUN_00d85d10()
 {
     DAT_011795ec.FUN_00430ff0(&DAT_00ea94e8, DAT_00dbe7bc);
     atexit(FUN_00d9a3c0);
 }
 
+// Start-up code: registers the setting "fForegroundMouseBase:Controls".
 void FUN_00d85d40()
 {
     DAT_011795f8.FUN_00430ff0(&DAT_00ea9508, DAT_00dbe620);
@@ -4365,6 +4369,7 @@ void FUN_00d85d70()
     atexit(FUN_00d9a3e0);
 }
 
+// Start-up code: registers the setting "fForegroundMouseAccelBase:Controls".
 void FUN_00d85da0()
 {
     DAT_01179610.FUN_00430ff0(&DAT_00ea954c, DAT_00dbe620);

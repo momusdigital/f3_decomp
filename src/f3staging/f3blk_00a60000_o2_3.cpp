@@ -5,6 +5,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00a6b1f0
+// Proposed name (inferred, low confidence): hkDisplayPlane::computeVertices
 namespace f3m_00a6b1f0 {
 // 0x00a6b1f0 (633 B): display plane, write the four corner points of the plane
 // quad: centre plus or minus the extent along the in-plane axis and along the

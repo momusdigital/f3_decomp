@@ -1285,6 +1285,7 @@ void hkpMovingSurfaceModifier_9a1cc0::FUN_009a1cc0(const hkContactPoint_9a1cc0& 
 }   // namespace f3m_009a1cc0
 
 // @f3 0x009a1f90
+// Proposed name (inferred, medium confidence): hkpCapsuleShape::getSupportingVertex
 namespace f3m_009a1f90 {
 namespace f3m_009a1f90 {
 
@@ -12626,6 +12627,7 @@ void Owner1da0::FUN_009a1da0(const Input1da0& input, int a2, int a3, int a4, int
 }   // namespace f3m_009a1da0
 
 // @f3 0x009a4660
+// Proposed name (inferred, medium confidence): hkDisplayGeometry::hkDisplayGeometry
 namespace f3m_009a4660 {
 namespace c_009a4660 {
 struct __declspec(align(16)) Vec4 {

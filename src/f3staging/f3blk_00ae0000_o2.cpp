@@ -2951,6 +2951,7 @@ void __cdecl FUN_00af3aa0(unsigned int id, Water* water, float scale)
 }
 
 // @f3 0x00aff4b0
+// Proposed name (inferred, low confidence): BSShader::SetPointLightConstants
 namespace light26 {
 struct Vec { float x,y,z; Vec operator*(float s) const {Vec r=*this; r.x*=s;r.y*=s;r.z*=s;return r;} };
 struct V4 {float x,y,z,w; V4(){} V4(float a,float b,float c,float d):x(a),y(b),z(c),w(d){} };
@@ -4630,6 +4631,7 @@ void FUN_00ae9b70_Cls::FUN_00ae9b70(FUN_00ae9b70_Arg* arg)
 }   // namespace f3m_00ae9b70
 
 // @f3 0x00af1470
+// Proposed name (inferred, medium confidence): BSTextureManager::BorrowRenderedTexture
 namespace f3m_00af1470 {
 struct W06_RenderManager {
     void FUN_00aef570(unsigned int renderer, unsigned int kind, unsigned int* width, unsigned int* height, unsigned int* format, unsigned int* extra, unsigned int* flags, unsigned int* samples);

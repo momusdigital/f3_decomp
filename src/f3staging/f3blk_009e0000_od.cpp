@@ -615,6 +615,7 @@ void hkpCylinderShape::FUN_009e5870(const unsigned short* ids, int numIds, hkVec
 }   // namespace f3m_009e5870
 
 // @f3 0x009ed620
+// Proposed name (inferred, medium confidence): hkpConvexTransformShape::convertVertexIdsToVertices
 namespace f3m_009ed620 {
 namespace f3m_009ed620 {
 

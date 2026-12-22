@@ -218,6 +218,7 @@ struct FUN_00bae780_Class
     char __thiscall FUN_00bae780(NiAVObject* obj);
 };
 // @fnv 0x00bae780
+// Proposed name (inferred, low confidence): SkyShaderProperty::SetupGeometry
 char __thiscall FUN_00bae780_Class::FUN_00bae780(NiAVObject* apObject)
 {
     if (DAT_011F941E && !((char*)apObject + 0x9c))
@@ -496,6 +497,7 @@ struct BeamStage
     void __thiscall ApplyPairToState(unsigned int);
 };
 // @fnv 0x00bb9640
+// Proposed name (inferred, low confidence): Lighting30Shader::SetStageClampMode
 void __stdcall FUN_00bb9640(unsigned int pTarget, unsigned int pSource)
 {
     unsigned int r = ((unsigned int(__thiscall*)(void*))(*(void***)pSource)[0xe0 / 4])((void*)pSource);
@@ -781,6 +783,7 @@ struct FUN_00bae930_Class
 };
 // Releases the previous texture reference, stores apTexture in m_0x80 and increments its reference count if non-null.
 // @fnv 0x00bae930
+// Proposed name (inferred, low confidence): SkyShaderProperty::SetBlendTexture
 void __thiscall FUN_00bae930_Class::FUN_00bae930(RefCounted* apTexture)
 {
     RefCounted* pOld = m_0x80;
@@ -1446,6 +1449,7 @@ extern BBA13D0CurvePoint g_akBA13D0Curve[];
 
 // Draws a uniform random value, maps it through the cumulative curve table, and returns the scaled and offset result.
 // @fnv 0x00ba13d0
+// Proposed name (inferred, low confidence): GaussianRandom
 float __cdecl FUN_00ba13d0(float fMean, float fDeviation)
 {
     int i = 0;
@@ -2980,6 +2984,7 @@ class FUN_00ba8f60_cls
 
 // Copies selected fields into dst, zeroes dst->m_38, and if m_0c is set copies it and calls v98 on the copy.
 // @fnv 0x00ba8f60
+// Proposed name (inferred, low confidence): BSShaderProperty::CopyTo
 void FUN_00ba8f60_cls::CopyStateTo(FUN_00ba8f60_cls* dst)
 {
     dst->m_20 = m_20;
@@ -3281,6 +3286,7 @@ class FUN_00baa0e0 : public BAA0E0Base
 
 // Resets m_iFirst and m_iSecond to zero, then calls Shutdown.
 // @fnv 0x00baa0e0
+// Proposed name (inferred, low confidence): BSShaderProperty::~BSShaderProperty
 FUN_00baa0e0::~FUN_00baa0e0()
 {
     m_iFirst = 0;
@@ -3851,6 +3857,7 @@ class FUN_00bae980_cls
 
 // Copies ref-counted pointers m_080 and m_070, m_084, m_08c and m_07c from this object into arg1 after calling FUN_00ba8b10.
 // @fnv 0x00bae980
+// Proposed name (inferred, low confidence): SkyShaderProperty::CopyMembers
 void FUN_00bae980_cls::FUN_00bae980(FUN_00bae980_cls* apTarget, unsigned int arg2)
 {
     FUN_00ba8b10(apTarget, arg2);
@@ -6413,6 +6420,7 @@ S_00bb2fc0_Mat* __stdcall FUN_00ee6e04(S_00bb2fc0_Mat* m, float x, float y, floa
 S_00bb2fc0_Mat* __stdcall FUN_00ee6dd4(S_00bb2fc0_Mat* out, const S_00bb2fc0_Mat* in);
 
 // @fnv 0x00bb2fc0
+// Proposed name (inferred, medium confidence): SpeedTreeLeafShader::SetWindMatrix
 bool __cdecl FUN_00bb2fc0(unsigned int index, float x, float y)
 {
     if (index >= 4)
@@ -7278,6 +7286,7 @@ FUN_00bb3660::FUN_00bb3660(BB3660RefObject* pkTexture) : m_iFadeIndex(0), m_iMod
 extern int DAT_01200798;
 
 // @fnv 0x00bb36a0
+// Returns the NiRTTI object of NiGPUProgramCache.
 int* __cdecl FUN_00bb36a0()
 {
     return &DAT_01200798;
@@ -9776,6 +9785,7 @@ extern FogVector4 DAT_011a9bd0;
 extern const float DAT_0108cb00;
 FogInfo* FUN_00b55520(unsigned int);
 // @fnv 0x00baa430
+// Proposed name (inferred, low confidence): TallGrassShader::UpdateFogConstants
 void __stdcall FUN_00baa430(int unused)
 {
     FogInfo* fog = FUN_00b55520(DAT_011f91c4);
@@ -11982,6 +11992,7 @@ class FUN_00bb3d80_cls
     void __thiscall FUN_00bb3d80(FUN_00bb3d80_cls* arg1, unsigned int arg2);
 };
 // @fnv 0x00bb3d80
+// Proposed name (inferred, low confidence): SpeedTreeLeafShaderProperty::CopyMembers
 void FUN_00bb3d80_cls::FUN_00bb3d80(FUN_00bb3d80_cls* arg1, unsigned int arg2)
 {
     this->FUN_00b702b0(arg1, arg2);
@@ -13126,6 +13137,7 @@ union FogSlots_00bb1b50
 };
 // Reads the current FogInfo and stores its far/near distance, color and density into the two global FogVector4 values.
 // @fnv 0x00bb1b50
+// Proposed name (inferred, low confidence): SpeedTreeLeafShader::UpdateFogConstants
 void __stdcall FUN_00bb1b50(int unused)
 {
     FogInfo* src = FUN_00b55520(DAT_011f91c4);
@@ -15925,6 +15937,7 @@ struct AAF40Updater
 
 // Copies particle data into m_pCacheEntry, sets the active vertex count on the geometry, and updates m_pkCounter->m_iActive.
 // @fnv 0x00baaf40
+// Proposed name (inferred, low confidence): BSParticleShader::CopyInstanceData
 void AAF40Updater::FUN_00baaf40(void* pUnused, AAF40Object* pkObject)
 {
     AAF40Data* pkData = pkObject->m_pUserData;

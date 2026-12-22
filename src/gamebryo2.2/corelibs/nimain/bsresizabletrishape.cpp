@@ -412,6 +412,7 @@ void FUN_00a86e00_cls::FUN_00a86e00()
 
 void __cdecl FUN_00a98eb0();
 // @fnv 0x00a86d40
+// Only jumps to 0x008337f0.
 void __cdecl FUN_00a86d40()
 {
     FUN_00a98eb0();
@@ -432,6 +433,7 @@ struct FUN_00a87190_shell : BSResizableTriShape
 };
 
 // @fnv 0x00a87190
+// Only jumps to MobileObject::Jump (0x007668b0).
 void __thiscall FUN_00a87190_shell::FUN_00a87190(unsigned int value)
 {
     FUN_00a74500(value);

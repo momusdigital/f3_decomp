@@ -6850,6 +6850,7 @@ int Selector896::FUN_006f8960(void* owner,int index,AnimView896* state) { if(sta
 }   // namespace f3m_006f8960
 
 // @f3 0x006f0bd0
+// Proposed name (inferred, low confidence): BSPackedTask::DecRefCount
 namespace f3m_006f0bd0 {
 struct Heap6f0b { void FUN_0086ba60(void*); };
 namespace Global6f0b { extern Heap6f0b DAT_01090a78; }
@@ -7330,6 +7331,7 @@ int Reader6E0670::FUN_006e0670() {
 }   // namespace f3m_006e0670
 
 // @f3 0x006f6460
+// Proposed name (inferred, medium confidence): Actor::GetBestFood
 namespace f3m_006f6460 {
 namespace query64 {
 struct Entry { int FUN_0047e570(); };
@@ -11963,6 +11965,7 @@ void Owner::FUN_006f8b80(){child->FUN_007de300();}
 }   // namespace f3m_006f8b80
 
 // @f3 0x006ecb50
+// Proposed name (inferred, medium confidence): RegSettingCollection::GetSingleton
 namespace singletoncb {
 struct Heap { void* FUN_0086b930(unsigned int); }; extern Heap DAT_01090a78;
 extern void* DAT_00e11338[];
@@ -12787,6 +12790,7 @@ int Owner::FUN_006f6ee0() { if(!DAT_01079ca4->FUN_008257f0()) { Process* receive
 }   // namespace f3m_006f6ee0
 
 // @f3 0x006f4440
+// Proposed name (inferred, low confidence): CachedValues::GetWidth
 namespace f3m_006f4440 {
 namespace N6F4440 {struct Receiver;struct Table {void* unk00;double(__thiscall* read)(Receiver*);};struct Receiver {Table* table;__forceinline double Read(){return table->read(this);}};struct Data {int unk00;float value;
 int unk08;
@@ -13540,6 +13544,7 @@ bool Owner::Actor_GetIronSights(){if(child)return child->table->get(child);retur
 }   // namespace f3m_006f9660
 
 // @f3 0x006f45d0
+// Proposed name (inferred, low confidence): CachedValues::GetParalysis
 namespace f3m_006f45d0 {
 namespace Value45d0 { struct Bound {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;float unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;}; struct Input; struct Table {void* unk00;void* unk04;void* unk08;void* unk0c;void* unk10;void* unk14; float (__thiscall* value)(Input*); }; struct Input { Table* table; }; struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28; Bound* bound; float FUN_006f45d0(Input*); };
 float Owner::FUN_006f45d0(Input* input) { float result; if(!bound) result=0.0f; else if(!(((unsigned char)~(bound->unk40>>5))&1)) result=bound->unk18; else result=input->table->value(input); return result; } }
@@ -14174,6 +14179,7 @@ void Owner::FUN_006e17e0(Argument arg,int unused){unsigned value=arg.input?arg.i
 }   // namespace f3m_006e17e0
 
 // @f3 0x006f44e0
+// Proposed name (inferred, low confidence): CachedValues::GetForwardLength
 namespace f3m_006f44e0 {
 namespace Float6f44 {
 struct Data {
@@ -19483,6 +19489,7 @@ unsigned char* Record::FUN_006e1ad0() {
 }   // namespace f3m_006e1ad0
 
 // @f3 0x006f4760
+// Proposed name (inferred, low confidence): CachedValues::GetWalkSpeed
 namespace f3m_006f4760 {
 namespace QueryFormValue {
 struct Form {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;float value;int unk38;int unk3c; unsigned int flags;};
@@ -19722,6 +19729,7 @@ void N6F7670::Owner::FUN_006f7670(Point*out){out->x=0;out->y=0;out->z=value;}
 }   // namespace f3m_006f7670
 
 // @f3 0x006e4a30
+// Proposed name (inferred, low confidence): Main::UpdateCursorFromMouse
 namespace f3m_006e4a30 {
 extern "C" __declspec(dllimport) void* __stdcall GetActiveWindow();
 namespace N6E4A30 {bool FUN_00619160();bool FUN_0061c490(unsigned);void FUN_00619330(float,float);void FUN_0061a060(int,int);extern int DAT_00f4cc4c,DAT_00f4cc50;struct State{int unknown00;unsigned char flags;};extern State* DAT_011795c4;struct Owner{int unknown00,unknown04;void*window;bool FUN_006e4a30(int,int);};}
@@ -19846,6 +19854,7 @@ Member member;void FUN_006f4f80(void*,float);};void Owner::FUN_006f4f80(void*val
 }   // namespace f3m_006f4f80
 
 // @f3 0x006e12b0
+// Proposed name (inferred, medium confidence): NiTMap::NiTMap
 #include <string.h>
 namespace f3m_006e12b0 {
 namespace InitMap{extern void*DAT_00e108ac[];extern void*DAT_00e10a68[];void*__cdecl FUN_0089e810(unsigned);struct Map{void**table;unsigned bucketCount;void**buckets;unsigned size;void BaseInit(){table=DAT_00e108ac;bucketCount=37;size=0;buckets=(void**)FUN_0089e810(bucketCount*sizeof(void*));memset(buckets,0,bucketCount*sizeof(void*));}void FUN_006e12b0();};void Map::FUN_006e12b0(){BaseInit();table=DAT_00e10a68;}}
@@ -22738,6 +22747,7 @@ int n6f8f30::Actor::Actor_GetAnimation()
 }   // namespace f3m_006f8f30
 
 // @f3 0x006f3800
+// Proposed name (inferred, low confidence): Main::ReturnToMainMenu
 namespace f3m_006f3800 {
 void FUN_0061d130(int);void FUN_0061a000(int);
 namespace N6F3800 {struct Flags{unsigned char unknown00,unknown01;bool second;unsigned char unknown03,unknown04;bool fifth;};extern Flags*DAT_0107a0d4;}
@@ -24159,6 +24169,7 @@ bool Actor::FUN_006f9c70()
 }   // namespace f3m_006f9c70
 
 // @f3 0x006f46c0
+// Proposed name (inferred, low confidence): CachedValues::GetPerceptionCondition
 namespace f3m_006f46c0 {
 struct QArg { virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual float v24(); };
 struct QData { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20; float m_f24; int unk28, unk2c, unk30, unk34, unk38, unk3c; unsigned int m_flags; };
@@ -24816,6 +24827,7 @@ void Actor::FUN_006f5220(int av,float delta,Actor* attacker){
 }
 
 // @f3 0x006f47b0
+// Proposed name (inferred, low confidence): CachedValues::GetRunSpeed
 namespace f3m_006f47b0 {
 struct Q3A { virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual float v38(); };
 struct Q3P { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; float unk38; int unk3C; unsigned int unk40; bool Off13() { return !((unk40 >> 13) & 1); } };
@@ -25677,6 +25689,7 @@ void* Actor6f7::FUN_006f7610(void* arg){
 }   // namespace f3m_006f7610
 
 // @f3 0x006f0c50
+// Proposed name (inferred, low confidence): AILinearTaskThreadManager::SignalSemaphore
 namespace f3m_006f0c50 {
 extern "C" __declspec(dllimport) long __stdcall ReleaseSemaphore(void* semaphore,
                                                                long count,
@@ -26304,6 +26317,7 @@ void Obj6f0::FUN_006f05c0(Stream6f0* stream) {
 }   // namespace f3m_006f05c0
 
 // @f3 0x006f4490
+// Proposed name (inferred, low confidence): CachedValues::GetLength
 namespace f3m_006f4490 {
 struct Getter179 {virtual void v0();virtual void v1();virtual float Get();};
 struct Data179 {
@@ -29087,6 +29101,7 @@ int FUN_006e4060() {
 }   // namespace f3m_006e4060
 
 // @f3 0x006f4400
+// Proposed name (inferred, low confidence): CachedValues::GetRadius
 namespace f3m_006f4400 {
 struct Data6f4400 {
     float value;
@@ -31401,6 +31416,7 @@ Info6f5* Obj6f5::Actor_GetPackageSetAsPcurrent() {
 }   // namespace f3m_006f5580
 
 // @f3 0x006f3960
+// Proposed name (inferred, medium confidence): NiDynamicCast
 namespace f3m_006f3960 {
 struct Node6f39;
 struct Owner6f39 {
@@ -33205,6 +33221,7 @@ void Owner::BGSLoadGameSubBuffer_LoadHavokData(FormObj* form) {
 }   // namespace f3m_006e0bf0
 
 // @f3 0x006f5100
+// Proposed name (inferred, medium confidence): Actor::IsWearingVoiceModulator
 namespace f3m_006f5100 {
 struct Value265{bool FUN_0047e210();};struct Holder265{Value265* FUN_0040ab00();};struct Owner265{
 unsigned int unk00;
@@ -38788,6 +38805,7 @@ Setting6ED270::Setting6ED270(const char* name,unsigned value):N6ED270::SettingBa
 }   // namespace f3m_006ed270
 
 // @f3 0x006f3bc0
+// Proposed name (inferred, low confidence): XUserInterface::BringUpSigninUI
 namespace f3m_006f3bc0 {
 __declspec(thread) int Context6f3b=59;
 struct Scope6f3b { int previous; Scope6f3b(){previous=Context6f3b;Context6f3b=13;} ~Scope6f3b(){Context6f3b=previous;} };
@@ -39187,6 +39205,7 @@ void Owner6f2::FUN_006f2a20(void* target, float x, float y, float z, float w) {
 }   // namespace f3m_006f2a20
 
 // @f3 0x006f0c10
+// Proposed name (inferred, low confidence): AILinearTaskThreadManager::SignalSemaphore
 #include <windows.h>
 namespace f3m_006f0c10 {
 namespace Signal253{
@@ -40053,6 +40072,7 @@ void Owner::Actor_ApplyCriticalStage(){Object* object=table->get(this);if(object
 }   // namespace f3m_006f6d20
 
 // @f3 0x006f3820
+// Proposed name (inferred, low confidence): XUserInterface::InstallTitleUpdate
 #include <string.h>
 #include <wchar.h>
 #include <stdlib.h>
@@ -41279,6 +41299,7 @@ void __stdcall FUN_006e0f50(Form* form)
 }
 
 // @f3 0x006f0c30
+// Proposed name (inferred, low confidence): AILinearTaskThreadManager::WaitSemaphore
 namespace f3m_006f0c30 {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*,unsigned long);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -42240,6 +42261,7 @@ if(adjusted<0.0){adjusted=-adjusted;actor->FUN_006f6120(16,(float)(adjusted+1.0)
 }   // namespace f3m_006f9320
 
 // @f3 0x006f90c0
+// Proposed name (inferred, low confidence): Actor::HealthFatigueModifiedCallback
 namespace f3m_006f90c0 {
 namespace task1852 {
 struct FlagData {unsigned int unk000;
@@ -42653,6 +42675,7 @@ unsigned char Owner6f58::FUN_006f58d0()
 }   // namespace f3m_006f58d0
 
 // @f3 0x006ed140
+// Proposed name (inferred, low confidence): Main::LoadPrefSettings
 #include <stddef.h>
 #include <string.h>
 namespace PrefMemory2026 {struct Heap{void* FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;}
@@ -49881,6 +49904,7 @@ void FUN_006e5910(){
 }
 
 // @f3 0x006e5130
+// Proposed name (inferred, medium confidence): WndProc
 #include <windows.h>
 
 namespace N6E5130 {
@@ -70596,6 +70620,7 @@ void Actor::FUN_006fd620()
 }
 
 // @f3 0x006e96c0
+// Proposed name (inferred, medium confidence): BSTCommonScrapHeapMessageQueue::BSTCommonScrapHeapMessageQueue
 #include <windows.h>
 extern void* const DAT_00e11294[];
 namespace f3m_006e96c0 {
@@ -72767,6 +72792,7 @@ void Actor6fce90::FUN_006fce90(void* target, bool resume, bool a3, bool a4, void
 }   // namespace f3m_006fce90
 
 // @f3 0x006f3f70
+// Proposed name (inferred, low confidence): XUserInterface::Update
 namespace f3m_006f3f70 {
 
 extern __declspec(thread) char g_tls6f3f70[];
@@ -74537,6 +74563,7 @@ void Startup3_6ec680::Main_DrawWorldStandard(void* argument, bool skip)
 }
 
 // @f3 0x006e5520
+// Proposed name (inferred, low confidence): ShowSystemMessageBox
 extern unsigned char DAT_0107a1e8;
 extern bool FUN_00f6deab;
 extern bool DAT_0106fcc4;
@@ -83532,6 +83559,7 @@ void Target::FUN_006fa6d0(){
 }   // namespace f3m_006fa6d0
 
 // @f3 0x006f3cc0
+// Proposed name (inferred, low confidence): XUserInterface::ProcessNotifications
 extern bool DAT_0107a820;
 extern bool DAT_0107a821;
 namespace f3m_006f3cc0 {
@@ -88879,6 +88907,7 @@ void FUN_006f1300(const PackedTask* task)
 }  // namespace f3m_006f1300
 
 // @f3 0x006e84e0
+// Proposed name (inferred, medium confidence): BSTMessageQueue::~BSTMessageQueue
 namespace f3m_006e84e0 {
 namespace fn_006e84e0 {
 struct FUN_006e84e0 {

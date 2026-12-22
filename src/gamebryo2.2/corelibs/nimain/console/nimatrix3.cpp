@@ -528,6 +528,7 @@ struct S_00a58990 {
 
 // Writes diagonal and subdiagonal values from the matrix fields and updates those fields in place.
 // @fnv 0x00a58990
+// Proposed name (inferred, medium confidence): NiMatrix3::Tridiagonal
 bool S_00a58990::FUN_00a58990(float* diag, float* subd)
 {
     float m01 = unk04;
@@ -757,6 +758,7 @@ static __forceinline void EigenRotate(float& left, float& right, float cosine, f
 
 // Iteratively updates the matrix and diagonal and subdiagonal arrays, returning true when both subdiagonal entries are zero.
 // @fnv 0x00a58b00
+// Proposed name (inferred, medium confidence): NiMatrix3::QLAlgorithm
 bool EigenMatrix::FUN_00a58b00(float* diagonal, float* subdiagonal)
 {
     EigenMatrix* matrix = this;

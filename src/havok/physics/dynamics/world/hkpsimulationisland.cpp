@@ -21,6 +21,7 @@ struct S_00d070c0
 void __cdecl FUN_00cb3c80(void* a, S_00d070c0* obj);
 
 // @fnv 0x00d070c0
+// Proposed name (inferred, low confidence): hkpSimulationIsland::addConstraintToCriticalLockedIsland
 void __stdcall FUN_00d070c0(S_00d070c0* obj)
 {
     FUN_00cb3c80(obj->unk14->unk08, obj);

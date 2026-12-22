@@ -17,6 +17,7 @@ struct FUN_00a80610_shell
     void __thiscall FUN_00c25730(NiRenderer*);
 };
 // @fnv 0x00c25730
+// Proposed name (inferred, medium confidence): BSStripParticleSystem::RenderImmediate
 void __thiscall FUN_00a80610_shell::FUN_00c25730(NiRenderer* apkRenderer)
 {
     this->FUN_00a80610(apkRenderer);
@@ -78,6 +79,7 @@ struct FUN_00c256f0_cls : NiGeometry
     void __thiscall FUN_00c256f0(NiCullingProcess&);
 };
 // @fnv 0x00c256f0
+// Only jumps to 0x00824ed0.
 void __thiscall FUN_00c256f0_cls::FUN_00c256f0(NiCullingProcess& a)
 {
     NiGeometry::OnVisible(a);

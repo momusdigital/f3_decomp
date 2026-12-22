@@ -231,6 +231,7 @@ void __cdecl _initp_heap_handler(int v)
 }   // namespace f3m_00c17151
 
 // @f3 0x00c05dae
+// Proposed name (inferred, medium confidence): check_managed_app
 #include <windows.h>
 extern "C" IMAGE_DOS_HEADER __ImageBase;
 namespace f3m_00c05dae {

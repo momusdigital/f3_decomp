@@ -269,6 +269,7 @@ struct D2B3D0Map
 };
 
 // @fnv 0x00ddf040
+// Compiler-made: moves this by +0x20 and jumps to 0x005f4240.
 void __fastcall FUN_00ddf040(char* ecx, int edx)
 {
     ((D2B3D0Map*)(ecx + 0x20))->clear();
@@ -573,6 +574,7 @@ int* __cdecl FUN_00dccb00()
 extern int DAT_01269be4;
 
 // @fnv 0x00dccb30
+// Proposed name (inferred, low confidence): getVtablehkpSphereShape
 int* __cdecl FUN_00dccb30()
 {
     return &DAT_01269be4;

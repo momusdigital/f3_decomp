@@ -1225,6 +1225,7 @@ void Obj::FUN_009e33b0(Stats* s) {
 }   // namespace f3m_009e33b0
 
 // @f3 0x009e1ae0
+// Proposed name (inferred, medium confidence): hkpBallAndSocketConstraintData::getConstraintInfo
 namespace f3m_009e1ae0 {
 class FUN_009e1ae0_Class
 {
@@ -1528,6 +1529,7 @@ int Inner_9e3520::FUN_009e3520(int k) { int* p = ((Outer_9e3520*)((char*)this - 
 }   // namespace f3m_009e3520
 
 // @f3 0x009e1aa0
+// Proposed name (inferred, low confidence): hkpBallAndSocketConstraintData::setInBodySpace
 namespace f3m_009e1aa0 {
 class FUN_009e1aa0_Obj {
 public:
@@ -1650,6 +1652,7 @@ void* __cdecl FUN_009f3b20(void* arg) {
 }   // namespace f3m_009f3b20
 
 // @f3 0x009e3370
+// Proposed name (inferred, low confidence): hkpExtendedMeshShape::setScaling
 namespace f3m_009e3370 {
 struct V4_009e3370 { float x, y, z, w; };
 struct O_009e3370 { char pad[0x20]; V4_009e3370 v; void FUN_009e3370(const V4_009e3370* s); };
@@ -1923,6 +1926,7 @@ Second_9ef440* __cdecl FUN_009ef440(int a) {
 }   // namespace f3m_009ef440
 
 // @f3 0x009e45a0
+// Proposed name (inferred, low confidence): hkpExtendedMeshShape::ShapesSubpart::~ShapesSubpart
 extern unsigned int DAT_010f3170;
 namespace f3m_009e45a0 {
 
@@ -1976,6 +1980,7 @@ void FUN_009e45a0_Class::FUN_009e45a0() {
 }   // namespace f3m_009e45a0
 
 // @f3 0x009e2360
+// Proposed name (inferred, low confidence): hkArray::insertAt
 namespace f3m_009e2360 {
 namespace f3m_009e2360 {
 
@@ -2853,6 +2858,7 @@ FUN_009ef0e0::~FUN_009ef0e0() throw()
 }   // namespace f3m_009ef0e0
 
 // @f3 0x009eceb0
+// Proposed name (inferred, low confidence): hkSphere::hkSphere
 namespace f3m_009eceb0 {
 struct V4_9eceb0 { float x, y, z, w; void Set(const V4_9eceb0& o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
 struct O_9eceb0 { V4_9eceb0 v; O_9eceb0* FUN_009eceb0(const V4_9eceb0* p, float f); };
@@ -4388,6 +4394,7 @@ int Self::FUN_009e0240(unsigned char a1, Arg2* a2)
 }   // namespace f3m_009e0240
 
 // @f3 0x009edfc0
+// Proposed name (inferred, medium confidence): hkpConvexListShape::getAabb
 namespace f3m_009edfc0 {
 struct hkTransform { float m_rows[4][4]; };
 
@@ -4475,6 +4482,7 @@ void hkpConvexListShape::FUN_009edfc0(const hkTransform& localToWorld, float tol
 }   // namespace f3m_009edfc0
 
 // @f3 0x009f2150
+// Proposed name (inferred, medium confidence): hkDisplayGeometry::hkDisplayGeometry
 namespace f3m_009f2150 {
 namespace display_geometry_copy {
 struct __declspec(align(16)) Vector4 {
@@ -5823,6 +5831,7 @@ Obj6380* Obj6380::FUN_009f6380(int flags)
 }   // namespace f3m_009f6380
 
 // @f3 0x009f7ba0
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpConstraintInstance
 namespace f3m_009f7ba0 {
 namespace f3m_009f7ba0 {
 extern int DAT_01268b54;   // vtable at 0x00e7ce98
@@ -7512,6 +7521,7 @@ void TransformedShape::FUN_009ed4f0(const Vector4& direction,Vector4& vertex) co
 }   // namespace f3m_009ed4f0
 
 // @f3 0x009e4c80
+// Proposed name (inferred, medium confidence): hkpExtendedMeshShape::addTrianglesSubpart
 extern float g_009e3540_init;
 extern int g_009e3540_tbl;
 namespace f3m_009e4c80 {
@@ -7914,6 +7924,7 @@ void Owner::FUN_009f33f0(Arg* o) {
 }
 
 // @f3 0x009f7bd0
+// Proposed name (inferred, low confidence): hkStiffSpringConstraintBuildJacobian
 #include <math.h>
 extern int DAT_01268798;
 namespace f3m_009f7bd0 {
@@ -8618,6 +8629,7 @@ void zCaller_009fbbc0() { FUN_009fbbc0(*zAtom, *zA, *zB, *zIn, zCursor); }
 }
 
 // @f3 0x009e4220
+// Proposed name (inferred, low confidence): hkpExtendedMeshShape::ShapesSubpart::ShapesSubpart
 #include <math.h>
 namespace Init9E4220 {
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
@@ -8710,6 +8722,7 @@ FUN_009e4220::FUN_009e4220(f3m_009e4220::hkReferencedObject** children, int numC
 }
 
 // @f3 0x009e93b0
+// Proposed name (inferred, low confidence): hkpGeometryUtility::calcObbExtents
 extern const float DAT_00e80798;
 extern const float DAT_00e80794;
 namespace f3m_009e93b0 {
@@ -9153,6 +9166,7 @@ FUN_009eef30::FUN_009eef30(const b17_Arr* src, int a2, int a3)
 }
 
 // @f3 0x009e91d0
+// Proposed name (inferred, low confidence): hkpGeometryUtility::calcPrincipalAxes
 namespace f3m_009e91d0 {
 namespace Matrix9E91D0 {
 struct Result {
@@ -9205,6 +9219,7 @@ Result __cdecl FUN_009e91d0(Vector4* matrix,Vector4* first,Vector4* second,Vecto
 }   // namespace f3m_009e91d0
 
 // @f3 0x009e43d0
+// Proposed name (inferred, low confidence): hkpExtendedMeshShape::ShapesSubpart::ShapesSubpart
 namespace f3m_009e43d0 {
 
 
@@ -16576,6 +16591,7 @@ returnFalse:
 }
 
 // @f3 0x009f7d40
+// Proposed name (inferred, low confidence): hkLinConstraintBuildJacobian
 namespace f3m_009f7d40 {
 namespace f3m_009f7d40 {
 namespace n9f7d40 {
@@ -17071,6 +17087,7 @@ O009f22a0* O009f22a0::FUN_009f22a0(unsigned int flags) {
 }
 
 // @f3 0x009fc620
+// Proposed name (inferred, medium confidence): buildJacobianFromMassChangerModifier
 namespace f3m_009fc620 {
 // Earlier contributor's draft, unchanged (best_attempts of 2026-11-17). Not measurable in this claim: f3check
 // stops with "Function entry absent from index: 0x009fc620". Their notes report an exact match under
@@ -17294,6 +17311,7 @@ void S009fc620_caller(const S009fc620_QueryIn& in, S009fc620_QueryOut& out)
 }   // namespace f3m_009fc620
 
 // @f3 0x009fc3e0
+// Proposed name (inferred, low confidence): buildJacobianFromSoftContactModifier
 namespace f3m_009fc3e0 {
 namespace f3m_009fc3e0 {
 namespace n9fc3e0 {
@@ -17609,6 +17627,7 @@ void __cdecl standInCallerOfStabilizedRhs( const hkpVelocityAccumulator* bodyA, 
 }   // namespace f3m_009f7dc0
 
 // @f3 0x009fa7a0
+// Proposed name (inferred, medium confidence): buildJacobianFromAngMotorAtom
 // buildJacobianFromAngMotorAtom — Havok 5.5.0 hkpConstraintSolver.lib / hkpBuildJacobianFromAtoms.obj
 // Wrapped in namespace f3m_009fa7a0; the static function carries the pack symbol FUN_009fa7a0.
 namespace f3m_009fa7a0 {

@@ -158,6 +158,7 @@ struct MemoryManager
 };
 extern MemoryManager g_memoryManager;
 // @fnv 0x00c8cd00
+// Proposed name (inferred, low confidence): bhkMemoryAllocator::AlignedDeallocate
 void FUN_00c8cd00(void* apBlock)
 {
     if (apBlock)
@@ -193,6 +194,7 @@ struct FUN_00c9af20_class
     void* FUN_00c9af20(int flag);
 };
 // @fnv 0x00c9af20
+// Proposed name (inferred, medium confidence): bhkBlendController::ScalarDeletingDestructor
 void* FUN_00c9af20_class::FUN_00c9af20(int aiFlags)
 {
     FUN_00c9ad60();
@@ -257,6 +259,7 @@ struct NiPoint3
 extern NiPoint3 DAT_011a9490;
 // Checks whether the NiPoint3 at offset 0x10 of p equals DAT_011a9490 and returns 1 if so, otherwise 0.
 // @fnv 0x00c84ec0
+// Proposed name (inferred, medium confidence): bhkShape::CanShare
 int __stdcall FUN_00c84ec0(void* apObject)
 {
     NiPoint3* v = (NiPoint3*)((char*)apObject + 0x10);
@@ -467,6 +470,7 @@ struct FUN_00c9aeb0_t
 };
 // Allocates and constructs a new FUN_00c9aeb0_t object, returning its pointer.
 // @fnv 0x00c9b020
+// Proposed name (inferred, low confidence): bhkBlendController::CreateObject
 FUN_00c9aeb0_t* FUN_00c9b020()
 {
     return new FUN_00c9aeb0_t;
@@ -1930,6 +1934,7 @@ struct FUN_00c84dc0_cls
 
 // Calls FUN_00ba87d0 on p and, if true, checks that the low 5 bits of p->m_10 XOR this->m_10 are zero.
 // @fnv 0x00c84dc0
+// Proposed name (inferred, medium confidence): bhkShape::IsEqual
 bool FUN_00c84dc0_cls::FUN_00c84dc0(FUN_00c84dc0_param* pParam)
 {
     bool b = this->FUN_00ba87d0(pParam);
@@ -3464,6 +3469,7 @@ FUN_00c88380::FUN_00c88380(C88380HavokObject* pkObject)
 extern int DAT_0126831c;
 
 // @fnv 0x00c88400
+// Returns the NiRTTI object of bhkAvoidBox.
 int* __cdecl FUN_00c88400()
 {
     return &DAT_0126831c;
@@ -5497,6 +5503,7 @@ class FUN_00c8adf0_cls : public FUN_00c8adf0_base
 };
 
 // @fnv 0x00c8adf0
+// Proposed name (inferred, medium confidence): bhkListShape::~bhkListShape
 FUN_00c8adf0_cls::~FUN_00c8adf0_cls()
 {
     FUN_00c876a0();
@@ -6755,6 +6762,7 @@ AllocHolder* __cdecl FUN_00c85750() throw();
 extern int DAT_012681e8;
 
 // @fnv 0x00c99fe0
+// Returns the NiRTTI object of bhkStiffSpringConstraint.
 void* __cdecl FUN_00c99fe0()
 {
     return &DAT_012681e8;
@@ -7032,6 +7040,7 @@ SubObject_c9ad60::~SubObject_c9ad60()
 
 // Destructor of the class; the empty body relies on the implicit destruction of the m_38 sub-object, which releases its m_00 via FUN_00aa10f0.
 // @fnv 0x00c9ad60
+// Proposed name (inferred, medium confidence): bhkBlendController::~bhkBlendController
 FUN_00c9ad60_cls::~FUN_00c9ad60_cls()
 {}
 
@@ -9080,6 +9089,7 @@ struct Object_00c8ae60 : Base_00c8ae60
 };
 // Allocates and constructs a new Object_00c8ae60, returning the pointer.
 // @fnv 0x00c8ae60
+// Proposed name (inferred, low confidence): bhkListShape::CreateObject
 Object_00c8ae60* __cdecl FUN_00c8ae60()
 {
     return new Object_00c8ae60;
@@ -9665,6 +9675,7 @@ struct FUN_00c9abc0_cls
 
 // If the flag bit in unk09 is set and unk50 is non-negative, writes unk50 and unk54 into param2 at offsets 0x18/0x1c and resets both to -1.0f.
 // @fnv 0x00c9abc0
+// Proposed name (inferred, low confidence): bhkBlendController::ApplyPendingTimes
 void __thiscall FUN_00c9abc0_cls::FUN_00c9abc0(int param2)
 {
     if ((unk09 & 1) != 0 && unk50 >= 0.0f)
@@ -11354,6 +11365,7 @@ void __cdecl FUN_00c87fa0()
 void FUN_00c6b760();
 
 // @fnv 0x00c87fb0
+// Only jumps to 0x008a3650.
 void FUN_00c87fb0()
 {
     FUN_00c6b760();
@@ -12129,6 +12141,7 @@ int C8B540Group::GetSelectedResult(int iArg)
 extern int DAT_012681cc;
 
 // @fnv 0x00c8ff70
+// Returns the NiRTTI object of bhkShapeCollection.
 int __cdecl FUN_00c8ff70()
 {
     return reinterpret_cast<int>(&DAT_012681cc);
@@ -12180,6 +12193,7 @@ void __cdecl FUN_00c8ffb0()
 bool __cdecl FUN_00c815b0(C815B0Constraint* pkOther);
 
 // @fnv 0x00c8ffc0
+// Proposed name (inferred, medium confidence): BSMultiTargetTreadTransfController::SaveBinary
 bool __cdecl FUN_00c8ffc0(C815B0Constraint* pkOther)
 {
     return FUN_00c815b0(pkOther);
@@ -12978,6 +12992,7 @@ struct FUN_00c8ffd0
 
 // Initializes the base class, sets the vtable pointer, and copies a 9-element array from a global data location.
 // @fnv 0x00c8ffd0
+// Proposed name (inferred, medium confidence): bhkBlendCollisionObjectAddRotation::bhkBlendCollisionObjectAddRotation
 FUN_00c8ffd0::FUN_00c8ffd0()
 {
     ((Ffd0base*)this)->Initialize();

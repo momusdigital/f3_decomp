@@ -30,6 +30,7 @@ void __stdcall InitHingeLimitsData(const char* a, hkHingeLimitsData* pHingeLimit
 }
 
 // @fnv 0x00d52fb0
+// Proposed name (inferred, low confidence): hkpHingeLimitsData::getType
 int __cdecl FUN_00d52fb0()
 {
     return 18;
@@ -77,6 +78,7 @@ class hkpConstraintFramesD52F
 };
 
 // @fnv 0x00d52f50
+// Proposed name (inferred, medium confidence): hkpHingeLimitsData::isValid
 hkBoolD52F hkpConstraintFramesD52F::FUN_00d52f50() const
 {
     return m_kRotationA.IsOrthonormal(0.001f) && m_kRotationB.IsOrthonormal(0.001f);

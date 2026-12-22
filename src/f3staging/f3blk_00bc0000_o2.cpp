@@ -315,6 +315,7 @@ bool Sortable_bd7c70::FUN_00bd7c70(const Sortable_bd7c70* other) const
 }
 
 // @f3 0x00bc2130
+// Proposed name (inferred, medium confidence): std::fill
 struct Elem24AP
 {
     int unk00;
@@ -701,6 +702,7 @@ int SomeOwner::FUN_00bcd540()
 }   // namespace f3m_00bcd540
 
 // @f3 0x00bc5dd0
+// Proposed name (inferred, low confidence): std::vector<bool>::_Tidy
 namespace f3m_00bc5dd0 {
 void __cdecl FUN_00401010(void* memory);
 
@@ -830,6 +832,7 @@ bool Handle_bd0410::FUN_00bd0410(int param)
 }   // namespace f3m_00bd0410
 
 // @f3 0x00bcf4b0
+// Proposed name (inferred, low confidence): BSWin32TaskletGroupData::Wait
 typedef unsigned long (__stdcall *Wait988)(void* handle, unsigned long milliseconds);
 typedef long (__stdcall *Decrement988)(volatile long* count);
 extern Wait988 DAT_00d9b08c;
@@ -1026,6 +1029,7 @@ void Queue_00bd1ed0::FUN_00bd1ed0()
 }
 
 // @f3 0x00bc2da0
+// Proposed name (inferred, low confidence): std::_Tree::_Node::_Node
 namespace f3m_00bc2da0 {
 struct Clm2daSrc
 {
@@ -1081,6 +1085,7 @@ Clm2daOuter* Clm2daOuter::FUN_00bc2da0(int a, int b, int c, Clm2daSrc* p4, unsig
 }   // namespace f3m_00bc2da0
 
 // @f3 0x00bc20a0
+// Proposed name (inferred, medium confidence): std::_Tree::const_iterator::_Dec
 namespace f3m_00bc20a0 {
 namespace f3_tree_decrement {
 void __cdecl FUN_00c01e8b();
@@ -1254,6 +1259,7 @@ void FUN_00b3b440_Iterator::FUN_00bc20a0()
 }   // namespace f3m_00bc20a0
 
 // @f3 0x00bc0dc0
+// Proposed name (inferred, medium confidence): std::_Copy_backward_opt
 namespace f3m_00bc0dc0 {
 struct CopyEntryFO3 {
     int unk00;
@@ -3947,6 +3953,7 @@ for(k=0;k<9;k++){DAT_01178708[0][k]=0;DAT_01178708[1][k]=0;}
 }
 
 // @f3 0x00bd9640
+// Proposed name (inferred, medium confidence): BSWin32GameSound::SetPosition
 #include <math.h>
 namespace task1236 {
 struct P010Audio; extern P010Audio* DAT_011790c8;
@@ -7017,6 +7024,7 @@ void Leaf_bc5700::FUN_00bc5700(const Vec3_bc5700& cTreeCenter, const Vec3_bc5700
 }   // namespace f3m_00bc5700
 
 // @f3 0x00bdb390
+// Proposed name (inferred, low confidence): BSWin32GameSound::Update
 namespace Audio1910 {
 extern "C" void* __cdecl memset(void*,int,unsigned int);
 struct S_00af1c00_cls { bool FUN_00bda9b0(int,unsigned int,unsigned int,char*); };
@@ -8023,6 +8031,7 @@ void __cdecl FUN_00bcae90(const char* path) {
 }
 
 // @f3 0x00bc3b80
+// Proposed name (inferred, low confidence): CIdvBezierSpline::AddControlPoint
 namespace f3m_00bc3b80 {
 extern "C" void _ReadWriteBarrier();
 
@@ -9239,6 +9248,7 @@ void SplinePath::FUN_00bc3e00(unsigned int count)
 }
 
 // @f3 0x00bc68c0
+// Proposed name (inferred, low confidence): CLeafLodEngine::FindLeafPairs
 #include <algorithm>
 #include <vector>
 namespace f3m_00bc68c0 {
@@ -9390,6 +9400,7 @@ void QSpline::FUN_00bc45a0(const std::string& s)
 }   // namespace f3m_00bc45a0
 
 // @f3 0x00bc1e80
+// Proposed name (inferred, low confidence): CIdvBezierSpline::EvaluateCubicSegment
 namespace f3m_00bc1e80 {
 namespace bezier_bc1e80 {
 
@@ -9787,6 +9798,7 @@ bool FUN_00bdc530(const std::string& path, int* a, int* b, int* box, f3m_00bdc53
 }   // namespace f3m_00bdc530
 
 // @f3 0x00bd7dd0
+// Proposed name (inferred, medium confidence): BSWin32Audio::Init
 #include <string.h>
 extern "C" __declspec(dllimport) long __stdcall CoInitialize(void* reserved);
 namespace w3_bd7dd0 {
@@ -10685,6 +10697,7 @@ void __stdcall FUN_00bc7020(FUN_00bc7020_Out* out) {
 }   // namespace f3m_00bc7020
 
 // @f3 0x00bc2030
+// Proposed name (inferred, low confidence): std::_Tree::const_iterator::operator==
 namespace f3m_00bc2030 {
 struct FUN_00bc2030_Obj
 {
@@ -10950,6 +10963,7 @@ void Owner_bc2980::FUN_00bc2980()
 }   // namespace f3m_00bc2980
 
 // @f3 0x00bde280
+// Proposed name (inferred, low confidence): std::fill
 namespace f3m_00bde280 {
 struct Elem280 {
     unsigned int unk00;
@@ -11223,6 +11237,7 @@ bool __fastcall FUN_00bd7890(void* self, int)
 }   // namespace f3m_00bd7890
 
 // @f3 0x00bd8190
+// Proposed name (inferred, medium confidence): BSWin32AudioListener::SetPosition
 namespace f3m_00bd8190 {
 namespace f3m_00bd8190 {
 struct Vec3 { float x, y, z; };
@@ -11643,6 +11658,7 @@ char* CharVec::FUN_00bddfd0(char* from, char* to, char* dest)
 }   // namespace f3m_00bddfd0
 
 // @f3 0x00bdc710
+// Proposed name (inferred, low confidence): std::_Copy_opt
 #include <string>
 namespace f3m_00bdc710 {
 namespace f3m_00bdc710 {
@@ -11766,6 +11782,7 @@ void Obj::FUN_00bcf6e0(Vec3 a, Vec3 b)
 }   // namespace f3m_00bcf6e0
 
 // @f3 0x00bc2930
+// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
 #include <new>
 namespace f3m_00bc2930 {
 
@@ -11868,6 +11885,7 @@ bool Handler::FUN_00bce350(Item* const& item)
 }   // namespace f3m_00bce350
 
 // @f3 0x00bce450
+// Proposed name (inferred, low confidence): BSSpinLock::Lock
 namespace f3m_00bce450 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* destination, long exchange, long comparand);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
@@ -12113,6 +12131,7 @@ Stream* __cdecl FUN_00bc8120(const char* path, int mode, unsigned int bufferSize
 }   // namespace f3m_00bc8120
 
 // @f3 0x00bd7da0
+// Proposed name (inferred, medium confidence): BSWin32Audio::ScalarDeletingDestructor
 namespace f3m_00bd7da0 {
 struct MemoryManager { void FUN_0086ba60(void* memory); };
 extern MemoryManager DAT_01090a78;
@@ -12133,6 +12152,7 @@ Obj* Obj::FUN_00bd7da0(unsigned int flags)
 }
 
 // @f3 0x00bda9b0
+// Proposed name (inferred, medium confidence): BSWin32GameSound::FillBuffer
 #include <string.h>
 namespace f3m_00bda9b0 {
 namespace f3m_00bda9b0 {
@@ -12254,6 +12274,7 @@ void CallbackObj::Call(int value) {}
 }   // namespace f3m_00bd7d20
 
 // @f3 0x00bc0e50
+// Proposed name (inferred, low confidence): std::copy_backward
 #include <algorithm>
 namespace f3m_00bc0e50 {
 
@@ -12268,6 +12289,7 @@ f3m_00bc0e50::Elem* __cdecl FUN_00bc0e50(f3m_00bc0e50::Elem* first, f3m_00bc0e50
 }   // namespace f3m_00bc0e50
 
 // @f3 0x00bc2900
+// Proposed name (inferred, low confidence): std::copy_backward
 #include <algorithm>
 namespace f3m_00bc2900 {
 
@@ -12282,6 +12304,7 @@ f3m_00bc2900::Elem* __cdecl FUN_00bc2900(f3m_00bc2900::Elem* first, f3m_00bc2900
 }   // namespace f3m_00bc2900
 
 // @f3 0x00bdffe0
+// Proposed name (inferred, low confidence): std::copy
 #include <algorithm>
 namespace f3m_00bdffe0 {
 
@@ -13629,6 +13652,7 @@ void SoundBD81F0::FUN_00bd81f0(float next) {
 }   // namespace f3m_00bd81f0
 
 // @f3 0x00bd8210
+// Proposed name (inferred, low confidence): BSAudioListener::SetRolloff
 namespace f3m_00bd8210 {
 struct StateBD8210 {
     unsigned int unk00;
@@ -14206,6 +14230,7 @@ void __cdecl FUN_00bc72b0(double seed)
 }   // namespace f3m_00bc72b0
 
 // @f3 0x00bdc7b0
+// Proposed name (inferred, low confidence): FanLinCtlS::FanLinCtlS
 #include <string>
 namespace f3m_00bdc7b0 {
 namespace task2420 {
@@ -14251,6 +14276,7 @@ float __cdecl FUN_00bc7180() {
 }   // namespace f3m_00bc7180
 
 // @f3 0x00bc5cd0
+// Proposed name (inferred, medium confidence): std::allocator::allocate
 #include <new>
 namespace f3m_00bc5cd0 {
 namespace Task2453 {
@@ -14387,6 +14413,7 @@ Element* Vector::FUN_00bc29d0(Element* first,unsigned count,const Element& value
 }   // namespace f3m_00bc29d0
 
 // @f3 0x00bc27c0
+// Proposed name (inferred, medium confidence): std::_Tree::_Buynode
 #include <new>
 namespace f3m_00bc27c0 {
 namespace Task2473 {
@@ -14556,6 +14583,7 @@ bool Owner::FUN_00bd2ee0(int a,bool b){return FUN_00bd24f0(0x40,a,b,0,RefPtr(0),
 }
 
 // @f3 0x00bdf290
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 namespace f3m_00bdf290 {
 namespace worker2469 {
 struct Element { int a,b,c,d,e; };
@@ -14580,6 +14608,7 @@ Element* Vector::FUN_00bdf290(Element* p,unsigned n,const Element& val) {
 }   // namespace f3m_00bdf290
 
 // @f3 0x00bde340
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 namespace f3m_00bde340 {
 namespace task2465 {
 struct Element {
@@ -14617,6 +14646,7 @@ Element* Vector::FUN_00bde340(Element* first,unsigned int count,const Element& v
 }   // namespace f3m_00bde340
 
 // @f3 0x00bdee20
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 namespace f3m_00bdee20 {
 namespace task2468 {
 struct Element { unsigned short x,y,z; };
@@ -14637,6 +14667,7 @@ Element* Vector::FUN_00bdee20(Element* first,unsigned int count,const Element& v
 }   // namespace f3m_00bdee20
 
 // @f3 0x00bdc920
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00bdc920 {
 namespace task2485 {
 struct Base {unsigned unk00,unk04,unk08,unk0c,unk10,unk14;Base& FUN_0058daa0(const Base&);Base& operator=(const Base& v){return FUN_0058daa0(v);}};
@@ -14891,6 +14922,7 @@ Obj& Obj::FUN_00bd0910(const Obj& src)
 }   // namespace f3m_00bd0910
 
 // @f3 0x00bdfdd0
+// Proposed name (inferred, medium confidence): std::vector<FR2Vect3TC<float> >::operator[]
 namespace f3m_00bdfdd0 {
 namespace f3m_00bdfdd0 {
 void __cdecl FUN_00c01e8b();
@@ -15027,6 +15059,7 @@ void Stream::FUN_00bcdcd0(const BSString& str, bool withNull)
 }   // namespace f3m_00bcdcd0
 
 // @f3 0x00bd0570
+// Proposed name (inferred, low confidence): BSAudioManager::ApplyCategoryVolume
 namespace f3m_00bd0570 {
 struct CSub {
     char pad[0x11c];
@@ -15338,6 +15371,7 @@ void Worker::FUN_00bd0e80()
 }   // namespace f3m_00bd0e80
 
 // @f3 0x00bc5d90
+// Proposed name (inferred, low confidence): std::vector::_Ufill
 namespace f3m_00bc5d90 {
 namespace Task2470 {
 struct Element { unsigned unk00,unk04; };
@@ -15358,6 +15392,7 @@ Element* Vector::FUN_00bc5d90(Element* first,unsigned count,const Element& value
 }   // namespace f3m_00bc5d90
 
 // @f3 0x00bdc760
+// Proposed name (inferred, medium confidence): std::_Copy_backward_opt
 namespace f3m_00bdc760 {
 namespace worker2478 {
 struct FirstMember {
@@ -15857,6 +15892,7 @@ bool AudioBuffer::FUN_00bd8a50()
 }
 
 // @f3 0x00bd8140
+// Proposed name (inferred, medium confidence): BSWin32AudioListener::SetOrientation
 namespace f3m_00bd8140 {
 class FUN_00bd8140_Obj
 {
@@ -16561,6 +16597,7 @@ void Controls::FUN_00bdcab0(int group,int kind,const float* input,OutputMatrix* 
 }   // namespace f3m_00bdcab0
 
 // @f3 0x00bce7d0
+// Proposed name (inferred, low confidence): FileFinder::IsNotHiddenFile
 namespace f3m_00bce7d0 {
 bool __fastcall FUN_00bce7d0(void* self, int, unsigned int flags, unsigned int)
 {
@@ -16570,6 +16607,7 @@ bool __fastcall FUN_00bce7d0(void* self, int, unsigned int flags, unsigned int)
 }   // namespace f3m_00bce7d0
 
 // @f3 0x00bce7e0
+// Proposed name (inferred, low confidence): FileFinder::IsNotSystemFile
 namespace f3m_00bce7e0 {
 bool __fastcall FUN_00bce7e0(void* self, int, unsigned int flags, unsigned int)
 {
@@ -16614,6 +16652,7 @@ FileFinder::FILE_LOCATION FileFinder::FUN_00bc7d50(char* fileName,char* filePath
 }   // namespace f3m_00bc7d50
 
 // @f3 0x00bcd8d0
+// Proposed name (inferred, medium confidence): BSStringT<wchar_t>::operator+=
 #include <wchar.h>
 #include <string.h>
 namespace f3m_00bcd8d0 {
@@ -17891,6 +17930,7 @@ void AudioManagerD570::FUN_00bd40e0(const char* pcName, unsigned int uiFlags)
 }
 
 // @f3 0x00bc2870
+// Proposed name (inferred, medium confidence): std::_Tree::_Lbound
 #include <map>
 #include <string>
 namespace f3m_00bc2870 {
@@ -18155,6 +18195,7 @@ void FUN_00bcf8e0_cls::FUN_00bcf8e0()
 }
 
 // @f3 0x00bcedb0
+// Proposed name (inferred, low confidence): BSWin32TaskletManager::StopThreads
 #include <windows.h>
 namespace f3m_00bcedb0 {
 namespace task2601 {
@@ -18574,6 +18615,7 @@ void Audio::FUN_00bcfe20(bool flag){Guard guard(11); FUN_00bd6800().FUN_00bd71f0
 }   // namespace f3m_00bcfe20
 
 // @f3 0x00bd7f80
+// Proposed name (inferred, medium confidence): BSWin32Audio::CreateGameSound
 namespace task2621 {
 struct Heap {void* FUN_0086b930(unsigned int);};
 extern Heap DAT_01090a78;
@@ -18725,6 +18767,7 @@ FUN_00bd88d0* __stdcall FUN_00bd7f80(unsigned int value) {return new FUN_00bd88d
 }
 
 // @f3 0x00bdc160
+// Proposed name (inferred, medium confidence): VorbisSeekCallback
 namespace f3m_00bdc160 {
 namespace f3m_00bdc220 {
 namespace MatchBdc220 {
@@ -19421,6 +19464,7 @@ return found;
 }   // namespace f3m_00bce6e0
 
 // @f3 0x00bcf440
+// Proposed name (inferred, medium confidence): BSWin32TaskletGroupData::~BSWin32TaskletGroupData
 #include <windows.h>
 namespace f3m_00bcf440 {
 struct ThreadBaseE8
@@ -19596,6 +19640,7 @@ FUN_00bd1420::~FUN_00bd1420() { if(object) FUN_00aaace0(object); }
 }   // namespace f3m_00bd1420
 
 // @f3 0x00bceea0
+// Proposed name (inferred, low confidence): BSWin32TaskletManager::OpenTaskGroup
 #include <windows.h>
 namespace f3m_00bceea0 {
 namespace task2662 {
@@ -21022,6 +21067,7 @@ bool Cache::FUN_00bd1d30(unsigned int uiKey)
 }   // namespace f3m_00bd1d30
 
 // @f3 0x00bdff20
+// Proposed name (inferred, low confidence): std::_Copy_opt
 #include <iterator>
 namespace f3m_00bdff20 {
 namespace f3_2763 {
@@ -21372,6 +21418,7 @@ void FUN_00bd3150_cls::FUN_00bd3150(int a, int b, int c)
 }
 
 // @f3 0x00bd83d0
+// Proposed name (inferred, low confidence): BSWin32GameSound::Pause
 namespace f3m_00bd83d0 {
 class Subsys2717
 {
@@ -21571,6 +21618,7 @@ void Audio::FUN_00bd2fd0(int id,bool a,bool b){FUN_00bd24f0(0x3e,id,a,b,0,DAT_01
 }
 
 // @f3 0x00bdc110
+// Proposed name (inferred, low confidence): ReadOggData
 namespace f3m_00bdc110 {
 namespace read2754 {
 struct Reader;
@@ -21639,6 +21687,7 @@ void Audio2762::FUN_00bd3290(int a,int b) {FUN_00bd24f0(0x2a,0,a,b,AFRefHandle(0
 }   // namespace f3m_00bd3290
 
 // @f3 0x00bdfed0
+// Proposed name (inferred, low confidence): std::_Copy_opt
 #include <iterator>
 namespace f3m_00bdfed0 {
 namespace f3_2729 {
@@ -21827,6 +21876,7 @@ FUN_00bd0960::~FUN_00bd0960() {
 }   // namespace f3m_00bd0960
 
 // @f3 0x00bc2800
+// Proposed name (inferred, medium confidence): std::basic_string::_Tidy
 namespace f3m_00bc2800 {
 extern void __cdecl FUN_00401010(void* memory);
 
@@ -22046,6 +22096,7 @@ bool FUN_00bd2d90_cls::FUN_00bd2d90(int a, int b, int c)
 }
 
 // @f3 0x00bc2a50
+// Proposed name (inferred, medium confidence): out_of_range::ScalarDeletingDestructor
 #include <exception>
 #include <string>
 #include <new>
@@ -22147,6 +22198,7 @@ Element& Vector::FUN_00bdfe60(unsigned index){ return (*this)[index]; }
 }   // namespace f3m_00bdfe60
 
 // @f3 0x00bdc1e0
+// Proposed name (inferred, medium confidence): VorbisReadCallback
 namespace f3m_00bdc1e0 {
 namespace task2798 {
 struct FUN_00af2180_cls; typedef int (__cdecl *FUN_00af2180_ProcFn)(FUN_00af2180_cls*,void*,int,int*,int);
@@ -22189,6 +22241,7 @@ int __cdecl FUN_00bdc1e0(void* arg0, int iLeft, int iRight, FUN_00af2180_cls* p)
 }   // namespace f3m_00bdc1e0
 
 // @f3 0x00bc0040
+// Proposed name (inferred, low confidence): std::vector<SIdvLeafTexture>::clear
 namespace f3m_00bc0040 {
 namespace VectorClear2797 {
 void __cdecl FUN_00c01e8b();
@@ -22218,6 +22271,7 @@ void Vector::FUN_00bc0040() { FUN_00bbffa0(begin(),end()); }
 }   // namespace f3m_00bc0040
 
 // @f3 0x00bdd880
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 #include <memory>
 #include <iterator>
 namespace f3m_00bdd880 {
@@ -22237,6 +22291,7 @@ return destination+count;
 }   // namespace f3m_00bdd880
 
 // @f3 0x00bc0e10
+// Proposed name (inferred, medium confidence): std::vector<SIdvLeafTexture>::_Ufill
 #include <string>
 namespace f3m_00bc0e10 {
 namespace task2806 {
@@ -22255,6 +22310,7 @@ Leaf* Vector::FUN_00bc0e10(Leaf* ptr,unsigned int count,const Leaf& value) {
 }   // namespace f3m_00bc0e10
 
 // @f3 0x00bc19e0
+// Proposed name (inferred, low confidence): CTransform::LoadIdentity
 namespace f3m_00bc19e0 {
 namespace matrix2817 {
 struct Matrix4f { float m_fComponents[4][4]; void FUN_00bc19e0(); };
@@ -22415,6 +22471,7 @@ bool File::FUN_00bc8df0(bool,bool) {
 }   // namespace f3m_00bc8df0
 
 // @f3 0x00bc8db0
+// Proposed name (inferred, low confidence): Archive::IsEntryValid
 namespace f3m_00bc8db0 {
 namespace archive2823 {
 struct ArchiveFileEntryStand { unsigned int unk00,unk04,unk08,uiSize; };
@@ -22582,6 +22639,7 @@ bool FUN_00b00b40_cls::FUN_00bce310(void** apFirst, void** b, bool abFlag)
 }   // namespace f3m_00bce310
 
 // @f3 0x00bcf050
+// Proposed name (inferred, low confidence): BSWin32TaskletManager::CloseTaskGroup
 #include <windows.h>
 namespace f3m_00bcf050 {
 
@@ -24367,6 +24425,7 @@ void* Derived::FUN_00bc7120(unsigned flags){this->Derived::~Derived();if(flags&1
 }   // namespace f3m_00bc7120
 
 // @f3 0x00bc1ff0
+// Proposed name (inferred, medium confidence): std::vector::operator[]
 namespace f3m_00bc1ff0 {
 struct ElementBc1ff0 { float x, y, z, w, u, v; };
 void __cdecl FUN_00c01e8b();
@@ -24734,6 +24793,7 @@ unsigned int ReleaseView_bce0c0::FUN_00bce0c0()
 }   // namespace f3m_00bce0c0
 
 // @f3 0x00bdc180
+// Proposed name (inferred, low confidence): VorbisTellCallback
 namespace f3m_00bdc180 {
 struct State00bdc180 {
     unsigned int unk000;
@@ -25386,6 +25446,7 @@ Holder00bc8fb0* Holder00bc8fb0::FUN_00bc8fb0(Archive00bc8fb0* value) {
 }   // namespace f3m_00bc8fb0
 
 // @f3 0x00bdfe40
+// Proposed name (inferred, low confidence): std::vector::size
 namespace f3m_00bdfe40 {
 struct Record_bdfe40 { int a00,a04,a08,a0c,a10,a14,a18,a1c,a20,a24,a28; };
 struct Range_bdfe40 {
@@ -25420,6 +25481,7 @@ bool Target00bce2f0::FUN_00bce2f0(void** input) {
 }   // namespace f3m_00bce2f0
 
 // @f3 0x00bd83b0
+// Proposed name (inferred, low confidence): BSWin32GameSound::OggSeek
 #include <stdio.h>
 namespace f3m_00bd83b0 {
 int __cdecl FUN_00bd83b0(FILE* stream, __int64 offset, int origin)
@@ -25431,6 +25493,7 @@ int __cdecl FUN_00bd83b0(FILE* stream, __int64 offset, int origin)
 }   // namespace f3m_00bd83b0
 
 // @f3 0x00bdba20
+// Proposed name (inferred, medium confidence): BSWin32GameSound::ScalarDeletingDestructor
 namespace HeapNamespace00bdba20 {
 struct Heap { void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -25466,6 +25529,7 @@ void State00bdc6e0::FUN_00bdc6e0(unsigned int target) {
 }   // namespace f3m_00bdc6e0
 
 // @f3 0x00bc0ce0
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00bc0ce0 {
 void __cdecl FUN_00bc0ce0(f3m_00bc0dc0::CopyEntryFO3* first,
                           f3m_00bc0dc0::CopyEntryFO3* last,
@@ -25960,6 +26024,7 @@ Object_bd8220* Object_bd8220::FUN_00bd8220(unsigned int flags)
 }   // namespace f3m_00bd8220
 
 // @f3 0x00bc0010
+// Proposed name (inferred, medium confidence): std::vector<SIdvLeafTexture>::_Ucopy
 #include <memory>
 namespace f3m_00bc0080 { namespace f3m_00bc0080 {
 Elem* __cdecl FUN_00bbefe0(Elem*, Elem*, Elem*, Alloc&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
@@ -26021,6 +26086,7 @@ Object_bcf6b0* Object_bcf6b0::FUN_00bcf6b0(unsigned int flags)
 }   // namespace f3m_00bcf6b0
 
 // @f3 0x00bdd8c0
+// Proposed name (inferred, medium confidence): std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bdd8c0 {
 struct Elem00bdd8c0 {
@@ -26049,6 +26115,7 @@ Elem00bdd8c0* Alloc00bdd8c0::FUN_00bdd8c0(Elem00bdd8c0* first, Elem00bdd8c0* las
 }   // namespace f3m_00bdd8c0
 
 // @f3 0x00bdffb0
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 namespace f3m_00bdffb0 {
 struct Pair_bdffb0 { float first; float second; };
 Pair_bdffb0* __cdecl FUN_00bdffb0(Pair_bdffb0* first, Pair_bdffb0* last, Pair_bdffb0* dest) {
@@ -26065,6 +26132,7 @@ Pair_bdffb0* __cdecl FUN_00bdffb0(Pair_bdffb0* first, Pair_bdffb0* last, Pair_bd
 }   // namespace f3m_00bdffb0
 
 // @f3 0x00bc39b0
+// Proposed name (inferred, low confidence): std::vector::push_back
 #include <vector>
 namespace f3m_00bc39b0 {
 
@@ -26330,6 +26398,7 @@ void Owner::BSAudioManager_StartAudioThread()
 }   // namespace f3m_00bd0ef0
 
 // @f3 0x00bded90
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00bded90 {
 namespace f3m_00bded90 {
 struct Elem6 { short a0, a1; short b; };
@@ -26365,6 +26434,7 @@ Obj* Obj::FUN_00bced40(unsigned int flags)
 }
 
 // @f3 0x00bdff70
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 #include <new>
 namespace f3m_00bdff70 {
 namespace f3m_00bdff70 {
@@ -26432,6 +26502,7 @@ State00bc6580* State00bc6580::FUN_00bc6580(void* input, float a, float b, float 
 }   // namespace f3m_00bc6580
 
 // @f3 0x00bd7ce0
+// Proposed name (inferred, medium confidence): BSGameSound::ScalarDeletingDestructor
 namespace f3m_00bd7ce0 {
 struct Member_bd7ce0 { void FUN_00bd12d0(); };
 struct Object_bd7ce0 {
@@ -26549,6 +26620,7 @@ Object_bd7ce0* Object_bd7ce0::FUN_00bd7ce0(unsigned int flags)
 }   // namespace f3m_00bd7ce0
 
 // @f3 0x00bcd510
+// Proposed name (inferred, medium confidence): BSFile::Read
 namespace f3m_00bcd510 {
 struct Object_bcd510 {
     virtual void slot00();
@@ -26672,6 +26744,7 @@ void State00bce290::FUN_00bce290() {
 }
 
 // @f3 0x00bdce60
+// Proposed name (inferred, medium confidence): FR2MatrixVTC<float>::operator/
 #include <vector>
 namespace f3m_00bdce60 {
 struct Matrix_bdce60 {
@@ -26735,6 +26808,7 @@ bool State00bd1020::FUN_00bd1020(unsigned int key) {
 }   // namespace f3m_00bd1020
 
 // @f3 0x00bc2830
+// Proposed name (inferred, medium confidence): std::less<std::string>::operator()
 namespace f3m_00bc2830 {
 struct String_bc2830 {
     unsigned int allocator;
@@ -26970,6 +27044,7 @@ bool Mapper_bce6a0::FUN_00bce6a0(const char* path)
 }   // namespace f3m_00bce6a0
 
 // @f3 0x00bc33e0
+// Proposed name (inferred, medium confidence): std::vector::insert
 namespace f3m_00bc33e0 {
 namespace f3_2939 {
 void __cdecl FUN_00c01e8b();
@@ -27078,6 +27153,7 @@ FUN_00bc7960::~FUN_00bc7960(){unsigned i=array.count;while(i--){const char* item
 }
 
 // @f3 0x00bc6320
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00bc6320 {
 extern void __cdecl FUN_00c01e8b();
 
@@ -27356,6 +27432,7 @@ int __cdecl FUN_00bc8900(const char* path, char* destination, unsigned int size)
 }   // namespace f3m_00bc8900
 
 // @f3 0x00bcde40
+// Proposed name (inferred, low confidence): BSFile::OpenByFilePointer
 namespace f3m_00bcde40 {
 struct Owner_bcde40
 {
@@ -27491,6 +27568,7 @@ int Key8::FUN_00bc8690(Key8* o)
 }   // namespace f3m_00bc8690
 
 // @f3 0x00bc87b0
+// Proposed name (inferred, low confidence): Archive::ShouldRetainTables
 extern bool DAT_01069081;
 extern bool DAT_011786e4;
 extern int DAT_01069084;
@@ -27851,6 +27929,7 @@ void Signal_bce3b0::FUN_00bce3b0() { completion.Signal(); signaled=1; f9(); }
 }   // namespace f3m_00bce3b0
 
 // @f3 0x00bdedf0
+// Proposed name (inferred, low confidence): std::copy
 #include <iterator>
 #include <algorithm>
 namespace f3m_00bdedf0 {
@@ -27864,6 +27943,7 @@ Record_00bdedf0* __cdecl FUN_00bdedf0(Record_00bdedf0* first, Record_00bdedf0* l
 }   // namespace f3m_00bdedf0
 
 // @f3 0x00bdd7b0
+// Proposed name (inferred, low confidence): std::copy
 #include <iterator>
 #include <algorithm>
 namespace f3m_00bdd7b0 {
@@ -28002,6 +28082,7 @@ void f3m_00bd27f0_Obj::FUN_00bd27f0(f3m_00bd27f0::RefObject* obj, float seconds,
 }   // namespace f3m_00bd27f0
 
 // @f3 0x00bd80a0
+// Proposed name (inferred, low confidence): BSWin32AudioListener::Update
 namespace f3m_00bd80a0 {
 struct f3m_00bd80a0_IListener
 {
@@ -28140,6 +28221,7 @@ bool f3m_00bcde70_File::FUN_00bcde70(int unused, bool text)
 }   // namespace f3m_00bcde70
 
 // @f3 0x00bca010
+// Proposed name (inferred, low confidence): ArchiveFile::ReadString
 namespace f3m_00bca010 {
 struct f3m_00bca010_Stream
 {
@@ -28209,6 +28291,7 @@ f3m_00bc5ed0::Elem* f3m_00bc5ed0_Vector::FUN_00bc5ed0(f3m_00bc5ed0::Elem* first,
 }   // namespace f3m_00bc5ed0
 
 // @f3 0x00bc2080
+// Proposed name (inferred, medium confidence): std::_Tree::_Max
 namespace f3m_00bc2080 {
 struct Node2080 {
     int unk00;
@@ -28404,6 +28487,7 @@ FUN_00bcd680::FUN_00bcd680() {
 }   // namespace f3m_00bcd680
 
 // @f3 0x00bc5d30
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 namespace f3m_00bc5d30 {
 namespace f3m_00bc5d30 {
 struct Pair5d30 {
@@ -29773,6 +29857,7 @@ void SoundSystem::FUN_00bd1690()
 }
 
 // @f3 0x00bc43a0
+// Proposed name (inferred, medium confidence): std::_Tree::insert
 namespace f3m_00bc43a0 {
 namespace hint_insert {
 struct Value { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; };
@@ -29950,6 +30035,7 @@ void FUN_00bc65b0_Obj::FUN_00bc65b0(int value)
 }   // namespace f3m_00bc65b0
 
 // @f3 0x00bd9dc0
+// Proposed name (inferred, low confidence): BSWin32GameSound::SetCurrentTime
 #include <string.h>
 namespace f3m_00bd9dc0 {
 struct Buf { unsigned int a,b,c,d; unsigned short e; };
@@ -30613,6 +30699,7 @@ char* QArc::FUN_00bc9390(unsigned int uiFolder, unsigned int uiFile)
 }
 
 // @f3 0x00bcf080
+// Proposed name (inferred, low confidence): BSWin32TaskletManager::ResumeThreadsProc
 namespace f3m_00bcf080 {
 namespace f3m_00bcf080 {
 struct Counter {
@@ -30663,6 +30750,7 @@ void f3m_00bde1d0::List::FUN_00bde1d0(size_type newSize, Elem value)
 }   // namespace f3m_00bde1d0
 
 // @f3 0x00bc2060
+// Proposed name (inferred, medium confidence): std::_Tree::_Min
 namespace f3m_00bc2060 {
 namespace f3m_00bc2060 {
 struct Node {
@@ -30908,6 +30996,7 @@ f3m_00bc2ab0::Registry::iterator f3m_00bc2ab0::Registry::FUN_00bc2ab0(iterator _
 }   // namespace f3m_00bc2ab0
 
 // @f3 0x00bc0c80
+// Proposed name (inferred, low confidence): SIdvLeafTexture::SIdvLeafTexture
 namespace f3m_00bc0c80 {
 namespace f3m_00bc0c80 {
 struct Str {
@@ -31086,6 +31175,7 @@ float __stdcall FUN_00bc4b40(float lo, float hi)
 }   // namespace f3m_00bc4b40
 
 // @f3 0x00bd8170
+// Proposed name (inferred, low confidence): BSWin32AudioListener::SetRolloff
 namespace f3m_00bd8170 {
 namespace f3m_00bd8170 {
 struct Target
@@ -31490,6 +31580,7 @@ void Array::FUN_00bc7cc0(const char* path){
 }   // namespace f3m_00bc7cc0
 
 // @f3 0x00bc6000
+// Proposed name (inferred, medium confidence): std::vector<bool>::_Trim
 #include <vector>
 namespace f3m_00bc6000 {
 void __cdecl FUN_00c01e8b();
@@ -32500,6 +32591,7 @@ using namespace NSbd3090;
 }   // namespace f3m_00bd3090
 
 // @f3 0x00bd2330
+// Proposed name (inferred, low confidence): BSAudioManager::FreeMessage
 namespace ns_bd2330 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
@@ -32594,6 +32686,7 @@ void SndOwner::FUN_00bd2330(Msg* msg)
 }
 
 // @f3 0x00bc5e00
+// Proposed name (inferred, low confidence): std::_Vb_iterator::operator+=
 namespace f3m_00bc5e00 {
 namespace ns_00bc5e00 {
 
@@ -32676,6 +32769,7 @@ VbIter& VbIter::FUN_00bc5e00(int _Off)
 }   // namespace f3m_00bc5e00
 
 // @f3 0x00bc3490
+// Proposed name (inferred, medium confidence): std::_Tree::erase
 #include <map>
 #include <string>
 namespace f3m_00bc3490 {
@@ -32928,6 +33022,7 @@ void FUN_00bc4e60_cls::FUN_00bc4e60()
 }   // namespace f3m_00bc4e60
 
 // @f3 0x00bc04d0
+// Proposed name (inferred, low confidence): CProjectedShadow::ClosestPointOnLine
 namespace f3m_00bc04d0 {
 namespace Projection2235 {
 struct Point {
@@ -32971,6 +33066,7 @@ Point __stdcall FUN_00bc04d0(const Point& start,const Point& end,const Point& po
 }   // namespace f3m_00bc04d0
 
 // @f3 0x00bd01f0
+// Proposed name (inferred, medium confidence): BSSoundHandle::GetVolume
 namespace f3m_00bd01f0 {
 class Q00bd1cd0 {
 public:
@@ -33732,6 +33828,7 @@ int Win32FileWrite::FUN_00bcd010(void* buf, DWORD len, int unused, unsigned __in
 }   // namespace f3m_00bcd010
 
 // @f3 0x00bd9e60
+// Proposed name (inferred, medium confidence): BSWin32GameSound::Copy
 #include <windows.h>
 
 #include <stdio.h>
@@ -34212,6 +34309,7 @@ void __thiscall AudioBuffer::FUN_00bd9e60(AudioBuffer* apSource, bool notify)
 }
 
 // @f3 0x00bddd20
+// Proposed name (inferred, low confidence): fanReadLinearControls
 namespace ns_00bddd20 {
 
 void __cdecl FUN_00c01e8b();
@@ -34756,6 +34854,7 @@ void VorbisStream_bdc0d0::FUN_00bdc0d0() {
 }   // namespace f3m_00bdc0d0
 
 // @f3 0x00bd8580
+// Proposed name (inferred, medium confidence): BSWin32GameSound::SetAttenuationCurve
 #include <math.h>
 namespace f3m_00bd8580 {
 
@@ -35202,6 +35301,7 @@ CachedSound* AudioCache::FUN_00bd3f00(unsigned int soundHash, unsigned int direc
 }
 
 // @f3 0x00bc6640
+// Proposed name (inferred, low confidence): CLeafLodEngine::CreateMergedLeaves
 #include <vector>
 namespace f3m_00bc6640 {
 
@@ -35713,6 +35813,7 @@ bool FUN_00bca900(const char* path, char* output, unsigned mask) {
 }
 
 // @f3 0x00bd8f90
+// Proposed name (inferred, low confidence): BSWin32GameSound::UpdateAttenuation
 #include <math.h>
 extern double DAT_00dc8088;
 extern double DAT_00dc2f10;
@@ -37472,6 +37573,7 @@ typedef char IteratorSize[(sizeof(VectorRecords::iterator)==8)?1:-1];
 }   // namespace f3m_00bdf2d0
 
 // @f3 0x00bc0d10
+// Proposed name (inferred, low confidence): std::_Uninit_fill_n
 #include <memory>
 namespace f3m_00bc0d10 {
 // std::_Uninit_fill_n<Elem*, unsigned, Elem, Alloc> (84-byte Elem, copy ctor 0x00bbdf60; Alloc::destroy instance at 0x00bbe990).
@@ -37508,6 +37610,7 @@ void __cdecl FUN_00bc0d10(Elem* first, unsigned n, const Elem& value, Alloc& al)
 }   // namespace f3m_00bc0d10
 
 // @f3 0x00bdd7e0
+// Proposed name (inferred, low confidence): std::_Uninit_fill_n
 #include <memory>
 namespace f3m_00bdd7e0 {
 // std::_Uninit_fill_n<Elem*, unsigned, Elem, std::allocator<Elem>> from the VS2005 <xmemory> (52-byte Elem, copy ctor 0x00bdc7b0, dtor 0x0058d760 called directly by the inlined allocator destroy).
@@ -37540,6 +37643,7 @@ void __cdecl FUN_00bdd7e0(Elem* first, unsigned n, const Elem& value, std::alloc
 }   // namespace f3m_00bdd7e0
 
 // @f3 0x00bde2b0
+// Proposed name (inferred, low confidence): std::_Uninit_fill_n
 // std::_Uninit_fill_n<Elem*, unsigned, Elem, Alloc>(first, count, val, al, _Nonscalar_ptr_iterator_tag) from the VS2005 <xmemory>
 // (64-byte Elem; std::_Construct<Elem, Elem> is the out-of-line instance 0x00594a50; Alloc::destroy is the out-of-line instance 0x00594510).
 #include <memory>
@@ -39450,6 +39554,7 @@ void __cdecl FUN_00bdf1e0(Elem* _First, unsigned _Count, const Elem& _Val, Alloc
 }   // namespace f3m_00bdf1e0
 
 // @f3 0x00bdcef0
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 #include <memory>
 namespace f3m_00bdcef0 {
 
@@ -40471,6 +40576,7 @@ void AudioUpdate::FUN_00bd69e0()
 }
 
 // @f3 0x00bdabf0
+// Proposed name (inferred, medium confidence): BSWin32GameSound::Prepare
 #include <string.h>
 namespace w32snd_00bdabf0 {
 

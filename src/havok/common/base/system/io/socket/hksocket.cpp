@@ -42,6 +42,7 @@ struct Owner
 };
 
 // @fnv 0x00d2b7b0
+// Proposed name (inferred, medium confidence): hkSocket::WriterAdapter::write
 int Owner::FUN_00d2b7b0(int start, int length)
 {
     int done = 0;

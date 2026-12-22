@@ -166,6 +166,7 @@ extern "C"
 }
 
 // @fnv 0x00ee6da4
+// Only jumps to d3dx9_38.dll's D3DXMatrixTranspose.
 char* __stdcall FUN_00ee6da4(unsigned int addr)
 {
     return inet_ntoa(addr);
@@ -276,6 +277,7 @@ extern "C" __declspec(dllimport) int __stdcall D3DXLoadSurfaceFromSurface(void* 
                                                                           unsigned int Filter, unsigned int ColorKey);
 
 // @fnv 0x00ee6de6
+// Only jumps to d3dx9_38.dll's D3DXMatrixMultiplyTranspose.
 int __stdcall FUN_00ee6de6(void* pDestSurface, const void* pDestPalette, const void* pDestRect, void* pSrcSurface,
                            const void* pSrcPalette, const void* pSrcRect, unsigned int Filter, unsigned int ColorKey)
 {
@@ -302,6 +304,7 @@ typedef void(__cdecl* FNVImportEntry)(void);
 extern FNVImportEntry g_D3DXVec3TransformNormal;
 
 // @fnv 0x00ee6df2
+// Only jumps to d3dx9_38.dll's D3DXCompileShaderFromFileA.
 void FUN_00ee6df2(void)
 {
     g_D3DXVec3TransformNormal();
@@ -311,6 +314,7 @@ void FUN_00ee6df2(void)
 extern "C" __declspec(dllimport) void* __stdcall D3DXVec3TransformCoord(void* pOut, const void* pV, const void* pM);
 
 // @fnv 0x00ee6df8
+// Only jumps to d3dx9_38.dll's D3DXCompileShader.
 void* __stdcall FUN_00ee6df8(void* pOut, const void* pV, const void* pM)
 {
     return D3DXVec3TransformCoord(pOut, pV, pM);
@@ -335,6 +339,7 @@ extern "C" __declspec(dllimport) void* __stdcall D3DXMatrixRotationYawPitchRoll(
                                                                                 unsigned int Pitch, unsigned int Roll);
 
 // @fnv 0x00ee6e04
+// Only jumps to d3dx9_38.dll's D3DXAssembleShader.
 void* __stdcall FUN_00ee6e04(void* pOut, unsigned int Yaw, unsigned int Pitch, unsigned int Roll)
 {
     return D3DXMatrixRotationYawPitchRoll(pOut, Yaw, Pitch, Roll);

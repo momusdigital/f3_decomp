@@ -58,6 +58,7 @@ void FUN_00baab70(SortedEntry_aab70** first, SortedEntry_aab70** mid, SortedEntr
 }
 
 // @f3 0x00ba1ad0
+// Proposed name (inferred, low confidence): CWindEngine::SetNumWindMatrices
 class HeapAL_ba1 {
 public:
     void* FUN_0086b930(unsigned int size);
@@ -168,11 +169,13 @@ void PointWriterOwner::FUN_00bb0ce0(const StoredPoint3* source) {
 }
 
 // @f3 0x00bbdcb0
+// Proposed name (inferred, medium confidence): std::fill
 void __cdecl FUN_00bbdcb0(unsigned int* first, unsigned int* last, const unsigned int& value) {
     for (; first != last; ++first) *first = value;
 }
 
 // @f3 0x00baa390
+// Proposed name (inferred, low confidence): std::_Copy_backward_opt
 namespace f3m_00baa390 {
 struct Element00baa390 {
     int unk00[6];
@@ -327,6 +330,7 @@ void __stdcall FUN_00bbad10(Holder_bbad10* self)
 }   // namespace f3m_00bbad10
 
 // @f3 0x00bb5830
+// Proposed name (inferred, medium confidence): std::vector::_Buy
 namespace f3m_00bb5830 {
 
 unsigned int __cdecl FUN_00bc5f00();
@@ -3192,6 +3196,7 @@ void Obj4820::FUN_00ba4820(Out4820* out,short index) {
 }
 
 // @f3 0x00bb6850
+// Proposed name (inferred, medium confidence): std::_Rotate
 #include <vector>
 namespace f3m_00bb6850 {
 namespace f3m_00bb6850 {
@@ -3571,6 +3576,7 @@ struct QObjectList {
     QCollisionObject& FUN_00ba1990(unsigned index);
 };
 
+// Proposed name (inferred, medium confidence): IdvFormatString
 static QText FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
@@ -3711,6 +3717,7 @@ void __cdecl FUN_00ba14c0(float start, unsigned short count, float x, float z, f
 }   // namespace f3m_00ba14c0
 
 // @f3 0x00bb70c0
+// Proposed name (inferred, medium confidence): std::_Pop_heap
 #include <vector>
 namespace f3m_00bb70c0 {
 namespace task1272 {
@@ -5803,6 +5810,7 @@ Vec48& (Vec48::*keep)(const Vec48&) = &Vec48::FUN_00bba9f0;
 }   // namespace f3m_00bba9f0
 
 // @f3 0x00bb8740
+// Proposed name (inferred, low confidence): CFrondEngine::BuildExtrusionProfile
 #include <vector>
 #include <math.h>
 extern float DAT_01068e28;
@@ -6440,6 +6448,7 @@ void Target::FUN_00bbed60(float step) {
 }   // namespace f3m_00bbed60
 
 // @f3 0x00baa550
+// Proposed name (inferred, low confidence): CIdvBranch::RoomForLeaf
 namespace w3_baa550 {
 void __cdecl FUN_00c01e8b();
 struct Pt3 { float x, y, z; };
@@ -6660,6 +6669,7 @@ FUN_00bb1c50::~FUN_00bb1c50()
 }   // namespace f3m_00bb1c50
 
 // @f3 0x00bb4670
+// Proposed name (inferred, low confidence): std::vector::size
 namespace f3m_00bb5fe0 {
 namespace Slot1VectorBB {
 unsigned Vector::FUN_00bb4670() const
@@ -7380,6 +7390,7 @@ void __thiscall FUN_00ba34f0_Owner::FUN_00ba34f0()
 }   // namespace f3m_00ba34f0
 
 // @f3 0x00baf660
+// Proposed name (inferred, low confidence): std::vector<unsigned short>::clear
 namespace f3m_00baf660 {
 extern "C" int __cdecl memmove_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
 void __cdecl FUN_00c01e8b();
@@ -7446,6 +7457,7 @@ FUN_00bb2c70::FUN_00bb2c70(int value)
 }   // namespace f3m_00bb2c70
 
 // @f3 0x00bb52b0
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00bb52b0 {
 void FUN_00bb52b0(f3m_00bbe9c0::f3m_00bbe9c0::Triple* first, f3m_00bbe9c0::f3m_00bbe9c0::Triple* last, const f3m_00bbe9c0::f3m_00bbe9c0::Triple& value)
 {
@@ -7488,6 +7500,7 @@ int FNV_Bb2ce0_Obj::FUN_00bb2ce0(int* out)
 }   // namespace f3m_00bb2ce0
 
 // @f3 0x00bb6be0
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00bb6be0 {
 struct FUN_00bb6160_Obj {
     int unk00;
@@ -7648,6 +7661,7 @@ float FUN_00ba1440_Obj::CSpeedTreeRT_GetLodLevel()
 }   // namespace f3m_00ba1440
 
 // @f3 0x00ba7470
+// Proposed name (inferred, medium confidence): std::vector<SShape>::insert
 namespace f3m_00ba7470 {
 void __cdecl FUN_00c01e8b();
 
@@ -7747,6 +7761,7 @@ void Owner::FUN_00ba16a0(int value)
 }
 
 // @f3 0x00baf5d0
+// Proposed name (inferred, medium confidence): std::_Copy_backward_opt
 #include <string.h>
 namespace f3m_00baf5d0 {
 
@@ -7761,6 +7776,7 @@ unsigned short* __cdecl FUN_00baf5d0(unsigned short* first, unsigned short* last
 }   // namespace f3m_00baf5d0
 
 // @f3 0x00ba32c0
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 namespace f3m_00ba32c0 {
 namespace f3m_00ba32c0 {
 
@@ -7792,6 +7808,7 @@ Elem28* Vec::FUN_00ba32c0(Elem28* ptr, unsigned int count, const Elem28& value)
 }   // namespace f3m_00ba32c0
 
 // @f3 0x00bb4600
+// Proposed name (inferred, low confidence): std::vector::size
 namespace f3m_00bb4600 {
 namespace f3m_00bb4600 {
 
@@ -7814,6 +7831,7 @@ unsigned int Vec56::FUN_00bb4600()
 }   // namespace f3m_00bb4600
 
 // @f3 0x00ba7350
+// Proposed name (inferred, medium confidence): std::vector<unsigned char>::insert
 namespace f3m_00ba7350 {
 void __cdecl FUN_00c01e8b();
 
@@ -8026,6 +8044,7 @@ Elem44* __cdecl FUN_00bb64a0(Elem44* first, Elem44* last, Elem44* dest)
 }   // namespace f3m_00bb64a0
 
 // @f3 0x00bb6b60
+// Proposed name (inferred, medium confidence): std::vector::_Destroy
 namespace f3m_00bb6b60 {
 namespace f3m_00bb6b60 {
 struct Elem { int a, b; };
@@ -8081,6 +8100,7 @@ void Handle::FUN_00ba1380(float value)
 }   // namespace f3m_00ba1380
 
 // @f3 0x00bbdd00
+// Proposed name (inferred, medium confidence): std::basic_string::_Tidy
 namespace f3m_00bbdd00 {
 class StringSlot00bbdd00
 {
@@ -8106,6 +8126,7 @@ void StringSlot00bbdd00::FUN_00bbdd00()
 }   // namespace f3m_00bbdd00
 
 // @f3 0x00ba33f0
+// Proposed name (inferred, medium confidence): std::vector::_Ucopy
 namespace f3m_00ba33f0 {
 namespace f3m_00ba33f0 {
 struct Elem { int a, b; };
@@ -8226,6 +8247,7 @@ void Obj::FUN_00bb0d30(const Vec3& v)
 }   // namespace f3m_00bb0d30
 
 // @f3 0x00bb8e50
+// Proposed name (inferred, low confidence): std::copy_backward
 #include <algorithm>
 namespace f3m_00bb8e50 {
 
@@ -8240,6 +8262,7 @@ f3m_00bb8e50::Elem* __cdecl FUN_00bb8e50(f3m_00bb8e50::Elem* first, f3m_00bb8e50
 }   // namespace f3m_00bb8e50
 
 // @f3 0x00ba2f70
+// Proposed name (inferred, low confidence): std::copy_backward
 #include <algorithm>
 namespace f3m_00ba2f70 {
 
@@ -8254,6 +8277,7 @@ f3m_00ba2f70::Elem* __cdecl FUN_00ba2f70(f3m_00ba2f70::Elem* first, f3m_00ba2f70
 }   // namespace f3m_00ba2f70
 
 // @f3 0x00bb53e0
+// Proposed name (inferred, low confidence): std::copy_backward
 #include <algorithm>
 namespace f3m_00bb53e0 {
 
@@ -8268,6 +8292,7 @@ f3m_00bb53e0::Elem* __cdecl FUN_00bb53e0(f3m_00bb53e0::Elem* first, f3m_00bb53e0
 }   // namespace f3m_00bb53e0
 
 // @f3 0x00bb9580
+// Proposed name (inferred, low confidence): std::copy_backward
 #include <algorithm>
 namespace f3m_00bb9580 {
 
@@ -8282,6 +8307,7 @@ f3m_00bb9580::Elem* __cdecl FUN_00bb9580(f3m_00bb9580::Elem* first, f3m_00bb9580
 }   // namespace f3m_00bb9580
 
 // @f3 0x00bab390
+// Proposed name (inferred, medium confidence): std::vector::_Ucopy
 namespace f3m_00bab390 {
 namespace f3m_00bab390 {
 struct Elem { int a, b; };
@@ -8301,6 +8327,7 @@ Elem* Vec::FUN_00bab390(Elem* first, Elem* last, Elem* dest)
 }   // namespace f3m_00bab390
 
 // @f3 0x00bb8df0
+// Proposed name (inferred, low confidence): std::copy
 #include <algorithm>
 namespace f3m_00bb8df0 {
 
@@ -8315,6 +8342,7 @@ f3m_00bb8df0::Elem* __cdecl FUN_00bb8df0(f3m_00bb8df0::Elem* first, f3m_00bb8df0
 }   // namespace f3m_00bb8df0
 
 // @f3 0x00bb5350
+// Proposed name (inferred, low confidence): std::copy
 #include <algorithm>
 namespace f3m_00bb5350 {
 
@@ -8329,6 +8357,7 @@ f3m_00bb5350::Elem* __cdecl FUN_00bb5350(f3m_00bb5350::Elem* first, f3m_00bb5350
 }   // namespace f3m_00bb5350
 
 // @f3 0x00bbf9e0
+// Proposed name (inferred, low confidence): std::copy
 #include <algorithm>
 namespace f3m_00bbf9e0 {
 
@@ -8393,6 +8422,7 @@ Str& Str::FUN_00ba3300(const char* ptr, size_type count)
 }   // namespace f3m_00ba3300
 
 // @f3 0x00baa2e0
+// Proposed name (inferred, medium confidence): std::vector<unsigned int>::operator[]
 #include <vector>
 namespace f3m_00baa2e0 {
 
@@ -8403,6 +8433,7 @@ unsigned int& __fastcall FUN_00baa2e0(std::vector<unsigned int>* self, int, unsi
 }   // namespace f3m_00baa2e0
 
 // @f3 0x00ba1960
+// Proposed name (inferred, low confidence): std::vector::size
 namespace f3m_00ba1960 {
 
 struct FUN_00ba1960_Elem
@@ -8479,6 +8510,7 @@ void FUN_00bb3320_cls::FUN_00bb3320()
 }   // namespace f3m_00bb3320
 
 // @f3 0x00baf9b0
+// Proposed name (inferred, medium confidence): std::vector<unsigned short>::_Buy
 namespace f3m_00baf9b0 {
 struct Baf9b0Obj {
     int unk00;
@@ -8515,6 +8547,7 @@ unsigned char __thiscall Baf9b0Obj::FUN_00baf9b0(unsigned int count)
 }   // namespace f3m_00baf9b0
 
 // @f3 0x00bab240
+// Proposed name (inferred, low confidence): std::vector::clear
 namespace f3m_00bab240 {
 void __cdecl FUN_00c01e8b();
 struct FUN_00bab240_Pair { unsigned int a; unsigned int b; };
@@ -8717,6 +8750,7 @@ void TreeEngine::FUN_00bb3010(TreeGeometry* out, unsigned short index, float, fl
 }   // namespace f3m_00bb3010
 
 // @f3 0x00bb5cd0
+// Proposed name (inferred, medium confidence): std::_Destroy_range
 namespace f3m_00bb5cd0 {
 void __cdecl FUN_00401010(void* memory);
 
@@ -8751,6 +8785,7 @@ void __cdecl FUN_00bb5cd0(Elem44* first, Elem44* last) {
 }   // namespace f3m_00bb5cd0
 
 // @f3 0x00baf6b0
+// Proposed name (inferred, low confidence): std::_Copy_opt
 #include <string.h>
 namespace f3m_00baf6b0 {
 namespace f3m_00baf6b0 {
@@ -8783,6 +8818,7 @@ void __cdecl FUN_00ba2d60(char* first, char* last, const char* value) {
 }   // namespace f3m_00ba2d60
 
 // @f3 0x00bb47c0
+// Proposed name (inferred, medium confidence): std::allocator::allocate
 #include <new>
 namespace f3m_00bb47c0 {
 
@@ -8823,6 +8859,7 @@ int f3m_00bbd670::Owner::FUN_00bbd670()
 }   // namespace f3m_00bbd670
 
 // @f3 0x00baecf0
+// Proposed name (inferred, low confidence): CIndexedGeometry::GetStripsPointer
 #include <vector>
 namespace f3m_00baecf0 {
 
@@ -8844,6 +8881,7 @@ int* f3m_00baecf0::Owner::FUN_00baecf0(unsigned short index)
 }   // namespace f3m_00baecf0
 
 // @f3 0x00baf7a0
+// Proposed name (inferred, medium confidence): std::vector<unsigned int>::_Buy
 #include <vector>
 namespace f3m_00baf7a0 {
 
@@ -8873,6 +8911,7 @@ bool f3m_00baf7a0::List::FUN_00baf7a0(size_type capacity)
 }   // namespace f3m_00baf7a0
 
 // @f3 0x00ba2940
+// Proposed name (inferred, low confidence): std::_Copy_backward_opt
 #include <string.h>
 namespace f3m_00ba2940 {
 
@@ -8900,6 +8939,7 @@ int __cdecl FUN_00ba2940(char* first, char* last, char* dest)
 }   // namespace f3m_00ba2940
 
 // @f3 0x00bb5120
+// Proposed name (inferred, low confidence): std::_Copy_backward_opt
 #include <string.h>
 namespace f3m_00bb5120 {
 
@@ -8927,6 +8967,7 @@ int __cdecl FUN_00bb5120(char* first, char* last, char* dest)
 }   // namespace f3m_00bb5120
 
 // @f3 0x00ba10b0
+// Proposed name (inferred, low confidence): CVec3::CVec3
 namespace f3m_00ba10b0 {
 namespace f3m_00ba10b0 {
 struct Vec3 {
@@ -9234,6 +9275,7 @@ void f3m_00ba14b0::Owner::FUN_00ba14b0()
 }   // namespace f3m_00ba14b0
 
 // @f3 0x00ba1940
+// Proposed name (inferred, low confidence): std::vector::size
 #include <vector>
 namespace f3m_00ba1940 {
 
@@ -9251,6 +9293,7 @@ f3m_00ba1940::List::size_type f3m_00ba1940::List::FUN_00ba1940() const
 }   // namespace f3m_00ba1940
 
 // @f3 0x00ba1a50
+// Proposed name (inferred, low confidence): CIndexedGeometry::GetVertexCount
 #include <vector>
 namespace f3m_00ba1a50 {
 
@@ -9404,6 +9447,7 @@ f3m_00ba28e0::Elem& f3m_00ba28e0::List::FUN_00ba28e0(size_type index)
 }   // namespace f3m_00ba28e0
 
 // @f3 0x00ba2910
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 #include <memory>
 namespace f3m_00ba2910 {
 
@@ -9455,6 +9499,7 @@ void __cdecl FUN_00ba2de0(f3m_00ba2de0::Elem* first, unsigned int count, const f
 }   // namespace f3m_00ba2de0
 
 // @f3 0x00ba10c0
+// Proposed name (inferred, medium confidence): CVec3::Distance
 namespace f3m_00ba10c0 {
 namespace f3m_00ba10c0 {
 struct Vec3 {
@@ -9590,6 +9635,7 @@ void f3m_00ba3420::Buffers::FUN_00ba3420()
 }   // namespace f3m_00ba3420
 
 // @f3 0x00bbdcd0
+// Proposed name (inferred, medium confidence): std::vector::_Tidy
 namespace f3m_00bbdcd0 {
 void __cdecl FUN_00401010(void* p);
 
@@ -9958,6 +10004,7 @@ FUN_00ba3b70::~FUN_00ba3b70()
 }
 
 // @f3 0x00ba3610
+// Proposed name (inferred, low confidence): std::vector<char>::_Ufill
 namespace f3m_00ba3610 {
 // fill count chars with *ch, return the end
 char* __stdcall FUN_00ba3610(char* first, unsigned int count, const char* ch)
@@ -10130,6 +10177,7 @@ void __cdecl FUN_00ba60e0(f3m_00ba60e0::Vec3* position, f3m_00ba60e0::Vec3* dire
 }
 
 // @f3 0x00bb0060
+// Proposed name (inferred, medium confidence): std::vector<unsigned short>::resize
 #include <vector>
 namespace f3m_00bb0060 {
 
@@ -10579,6 +10627,7 @@ unsigned short Tree::FUN_00ba1f80(float lod)
 }   // namespace f3m_00ba1f80
 
 // @f3 0x00ba3640
+// Proposed name (inferred, medium confidence): std::operator+
 namespace f3m_00ba3640 {
 namespace task2438 {
 struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -10600,6 +10649,7 @@ String __cdecl FUN_00ba3640(const String&left,const String&right){return String(
 }   // namespace f3m_00ba3640
 
 // @f3 0x00ba19e0
+// Proposed name (inferred, medium confidence): std::allocator::allocate
 #include <new>
 namespace Task2449 {
 struct Heap {void* FUN_0086b930(unsigned int);};
@@ -10612,6 +10662,7 @@ void* FUN_00ba19e0(unsigned int count){
 }
 
 // @f3 0x00ba99a0
+// Proposed name (inferred, low confidence): CRotTransform::SetRotationAxis
 #include <math.h>
 namespace Worker2440 {
 extern double DAT_00e31f80;
@@ -10639,6 +10690,7 @@ void Matrix::FUN_00ba99a0(float angle, Point axis)
 }
 
 // @f3 0x00bb46f0
+// Proposed name (inferred, medium confidence): std::allocator::allocate
 #include <new>
 namespace f3m_00bb46f0 {
 namespace task2448 {
@@ -10652,6 +10704,7 @@ Element* __cdecl FUN_00bb46f0(unsigned count,Element*){
 }   // namespace f3m_00bb46f0
 
 // @f3 0x00bb4760
+// Proposed name (inferred, medium confidence): std::allocator::allocate
 #include <new>
 namespace f3m_00bb4760 {
 namespace task2451 {
@@ -10666,6 +10719,7 @@ Element* __cdecl FUN_00bb4760(unsigned count,Element*){
 }   // namespace f3m_00bb4760
 
 // @f3 0x00bbdb80
+// Proposed name (inferred, medium confidence): std::allocator::allocate
 #include <new>
 namespace f3m_00bbdb80 {
 namespace task2455 {
@@ -10681,6 +10735,7 @@ Element* __cdecl FUN_00bbdb80(unsigned count,Element*){
 }   // namespace f3m_00bbdb80
 
 // @f3 0x00bb1020
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 namespace f3m_00bb1020 {
 namespace Task2461 {
 struct Element { unsigned a,b,c,d; };
@@ -10701,6 +10756,7 @@ Element* Vector::FUN_00bb1020(Element* first,unsigned count,const Element& value
 }   // namespace f3m_00bb1020
 
 // @f3 0x00bbdbe0
+// Proposed name (inferred, medium confidence): std::allocator<unsigned int>::allocate
 #include <new>
 namespace f3m_00bbdbe0 {
 void* __cdecl FUN_00401000(unsigned int size);
@@ -10715,6 +10771,7 @@ unsigned int* __cdecl FUN_00bbdbe0(unsigned int count, unsigned int*)
 }   // namespace f3m_00bbdbe0
 
 // @f3 0x00baa330
+// Proposed name (inferred, medium confidence): std::allocator::allocate
 #include <new>
 namespace f3m_00baa330 {
 struct Element2450 { int x,y,z; };
@@ -10726,6 +10783,7 @@ Element2450* FUN_00baa330(unsigned int count,Element2450*) {
 }   // namespace f3m_00baa330
 
 // @f3 0x00bb5410
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 namespace f3m_00bb5410 {
 namespace task2460 {
 struct Element {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34;};
@@ -10741,6 +10799,7 @@ Element* Vector::FUN_00bb5410(Element* first,unsigned count,const Element& value
 }   // namespace f3m_00bb5410
 
 // @f3 0x00bb1060
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 namespace f3m_00bb1060 {
 namespace worker2462 {
 struct Element { int a,b,c,d; };
@@ -10765,6 +10824,7 @@ Element* Vector::FUN_00bb1060(Element* p,unsigned n,const Element& val) {
 }   // namespace f3m_00bb1060
 
 // @f3 0x00baec90
+// Proposed name (inferred, medium confidence): std::allocator<unsigned short>::allocate
 #include <new>
 namespace f3m_00baec90 {
 typedef short Element2454;
@@ -10776,6 +10836,7 @@ Element2454* FUN_00baec90(unsigned int count,Element2454*) {
 }   // namespace f3m_00baec90
 
 // @f3 0x00bb5450
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 namespace f3m_00bb5450 {
 namespace task2466 {
 struct Element {unsigned unk00,unk04,unk08;};
@@ -10792,6 +10853,7 @@ Element* Vector::FUN_00bb5450(Element* first,unsigned count,const Element& value
 }   // namespace f3m_00bb5450
 
 // @f3 0x00bbacc0
+// Proposed name (inferred, medium confidence): std::sort
 namespace f3m_00bbacc0 {
 extern "C" void __cdecl _invalid_parameter_noinfo();
 namespace task2457 {
@@ -10839,6 +10901,7 @@ Block* Vector::FUN_00bbbec0(Block* pointer,unsigned int count,const Block& value
 }   // namespace f3m_00bbbec0
 
 // @f3 0x00bb9220
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 namespace f3m_00bb9220 {
 namespace task2463 {
 struct Entry { unsigned field0,field4,field8,fieldc; };
@@ -10888,6 +10951,7 @@ Elem* FUN_00bb9030(Elem* first, Elem* last, Elem* dest)
 }   // namespace f3m_00bb9030
 
 // @f3 0x00bb4820
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00bb4820 {
 namespace f3m_00bb4820 {
 struct Elem { int unk00, unk04, unk08, unk0c, unk10, unk14; };
@@ -10977,6 +11041,7 @@ void Obj::FUN_00bbdaf0(float a, float b)
 }   // namespace f3m_00bbdaf0
 
 // @f3 0x00bb57d0
+// Proposed name (inferred, medium confidence): std::vector::_Buy
 namespace f3m_00bb57d0 {
 namespace f3m_00bb57d0 {
 struct Elem56 { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34; };
@@ -11091,6 +11156,7 @@ bool Vector::FUN_00baf750(unsigned int capacity)
 }   // namespace f3m_00baf750
 
 // @f3 0x00baf600
+// Proposed name (inferred, low confidence): std::vector<unsigned short>::erase
 #include <string.h>
 #include <stdlib.h>
 namespace f3m_00baf600 {
@@ -11117,6 +11183,7 @@ Iterator Vector::FUN_00baf600(Iterator begin,Iterator end) {
 }   // namespace f3m_00baf600
 
 // @f3 0x00ba95b0
+// Proposed name (inferred, low confidence): CVec3::Normalize
 #include <math.h>
 namespace f3m_00ba95b0 {
 namespace task2488 {
@@ -11243,6 +11310,7 @@ BranchMatrix BranchMatrix::FUN_00ba9610(const BranchMatrix& a)
 }   // namespace f3m_00ba9610
 
 // @f3 0x00baff10
+// Proposed name (inferred, medium confidence): std::vector<float>::resize
 #include <vector>
 namespace f3m_00baff10 {
 
@@ -11263,6 +11331,7 @@ void FloatVector::FUN_00baff10(size_type newSize, float value) {
 }   // namespace f3m_00baff10
 
 // @f3 0x00bbd690
+// Proposed name (inferred, low confidence): std::_Locinfo::~_Locinfo
 #include <string>
 namespace f3m_00bbd690 {
 namespace Task2510 {
@@ -11337,6 +11406,7 @@ void BufferOwner2543::FUN_00bb2bc0()
 }   // namespace f3m_00bb2bc0
 
 // @f3 0x00ba93b0
+// Proposed name (inferred, medium confidence): std::basic_string::append
 namespace f3m_00ba93b0 {
 namespace task2538 {
 struct BasicText {
@@ -11403,6 +11473,7 @@ void __cdecl FUN_00baac90(EP* first,EP* mid,EP* last,PriorityGreater_aad80 pred)
 }   // namespace f3m_00baac90
 
 // @f3 0x00baeba0
+// Proposed name (inferred, low confidence): PackColorRGBA
 namespace f3m_00baeba0 {
 struct Color2566 {float r,g,b,a;};
 unsigned int __stdcall FUN_00baeba0(const Color2566& color)
@@ -11413,6 +11484,7 @@ unsigned int __stdcall FUN_00baeba0(const Color2566& color)
 }   // namespace f3m_00baeba0
 
 // @f3 0x00bb5c30
+// Proposed name (inferred, medium confidence): std::vector<unsigned int>::vector
 #include <vector>
 namespace f3m_00bb5c30 {
 namespace task2558 {
@@ -11422,6 +11494,7 @@ UIntVector* UIntVector::FUN_00bb5c30(const std::vector<unsigned>& other){if(_Buy
 }   // namespace f3m_00bb5c30
 
 // @f3 0x00bb6500
+// Proposed name (inferred, low confidence): std::_Construct
 #include <new>
 namespace f3m_00bb6500 {
 namespace Worker2574 {
@@ -11449,6 +11522,7 @@ void __cdecl FUN_00bb6500(Element* destination,const Element& source)
 }   // namespace f3m_00bb6500
 
 // @f3 0x00bbdf60
+// Proposed name (inferred, low confidence): SIdvLeafTexture::SIdvLeafTexture
 #include <string>
 namespace f3m_00bbdf60 {
 namespace task2583 {
@@ -11752,6 +11826,7 @@ RuntimeError::RuntimeError(const std::string& text) : message(text) {}
 }   // namespace f3m_00ba3730
 
 // @f3 0x00bb6590
+// Proposed name (inferred, medium confidence): std::_Copy_backward_opt
 namespace f3m_00bb6590 {
 namespace task2657 {
 struct Vector {int allocator;void* first;void* last;void* end; Vector& FUN_00bb5d10(const Vector&);Vector& operator=(const Vector& r){return FUN_00bb5d10(r);} };
@@ -11762,6 +11837,7 @@ Elem* FUN_00bb6590(Elem* first,Elem* last,Elem* dest,ForwardTag,NonScalarTag,Ran
 }   // namespace f3m_00bb6590
 
 // @f3 0x00bb6430
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00bb6430 {
 namespace task2656 {
 struct List {unsigned unk00;void*first;void*last;void*end;List& FUN_00bb5d10(const List&);List&operator=(const List&r){return FUN_00bb5d10(r);}};
@@ -11831,6 +11907,7 @@ FUN_00ba1290::~FUN_00ba1290() {}
 }   // namespace f3m_00ba1290
 
 // @f3 0x00ba9240
+// Proposed name (inferred, low confidence): std::basic_string<char>::_Chassign
 namespace f3m_00ba9240 {
 namespace Task2691 {
 void __cdecl FUN_00c00610(char* dst, int value, int size);
@@ -11867,6 +11944,7 @@ void FUN_00ba9240_cls::FUN_00ba9240(int offset, int aiSize, char value)
 }   // namespace f3m_00ba9240
 
 // @f3 0x00bb6b80
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00bb6b80 {
 namespace task2702 {
 struct Input{};struct Forward:Input{};struct Bidirectional:Forward{};struct Random:Bidirectional{};struct Nonscalar{};struct Checked{};
@@ -11877,6 +11955,7 @@ Element* __cdecl FUN_00bb6b80(Element*first,Element*last,Element*dest,Random,Non
 }   // namespace f3m_00bb6b80
 
 // @f3 0x00bb5220
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00bb5220 {
 namespace Task2700 {
 struct InputTag {}; struct ForwardTag : InputTag {}; struct BidiTag : ForwardTag {}; struct RandomTag : BidiTag {};
@@ -11994,6 +12073,7 @@ bool Vector::FUN_00bb5780(unsigned int capacity) {
 }   // namespace f3m_00bb5780
 
 // @f3 0x00bbef90
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00bbef90 {
 namespace copy2742 {
 struct Element {
@@ -12055,6 +12135,7 @@ Elem48_bb4630* Owner_bb4630::FUN_00bb4630(unsigned int index) {
 }   // namespace f3m_00bb4630
 
 // @f3 0x00baac40
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 #include <new>
 namespace f3m_00baac40 {
 namespace f3_2767 {
@@ -12191,6 +12272,7 @@ void Owner::FUN_00bb0c40(const float& afValue)
 }   // namespace f3m_00bb0c40
 
 // @f3 0x00bbd3c0
+// Proposed name (inferred, low confidence): CIdvBezierSpline::Normalize
 namespace f3m_00bbd3c0 {
 namespace f3_2785 {
 struct VectorData {
@@ -12208,6 +12290,7 @@ for(int i=0;i<count;++i) data[i]=data[i]/divisor;
 }   // namespace f3m_00bbd3c0
 
 // @f3 0x00bb0980
+// Proposed name (inferred, low confidence): CIndexedGeometry::AddVertexColor
 namespace f3m_00bb0980 {
 struct Fn00bb0980Sub
 {
@@ -12344,6 +12427,7 @@ CB770Facet* CB770Facet::FUN_00bbd190()
 }   // namespace f3m_00bbd190
 
 // @f3 0x00baa280
+// Proposed name (inferred, low confidence): std::vector::operator[]
 namespace f3m_00baa280 {
 namespace Task2784 {
 void __cdecl FUN_00c01e8b();
@@ -12381,6 +12465,7 @@ for(;first!=last;++first) first->~Row();
 }   // namespace f3m_00bbead0
 
 // @f3 0x00bbbb40
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00bbbb40 {
 struct Elem16_bbbb40 {
     f3m_00bba9f0::vec48_bba9f0::Vec48 vec;
@@ -12451,6 +12536,7 @@ void Vector::FUN_00bb0fa0() { FUN_00bb0e80(begin(),end()); }
 }   // namespace f3m_00bb0fa0
 
 // @f3 0x00bb5600
+// Proposed name (inferred, low confidence): std::vector<CVec>::clear
 namespace f3m_00bb5600 {
 namespace VectorClear2794 {
 void __cdecl FUN_00c01e8b();
@@ -12480,6 +12566,7 @@ void Vector::FUN_00bb5600() { FUN_00bb5520(begin(),end()); }
 }   // namespace f3m_00bb5600
 
 // @f3 0x00bba4a0
+// Proposed name (inferred, low confidence): std::vector::clear
 namespace f3m_00bba4a0 {
 namespace VectorClear0342 {
 void __cdecl FUN_00c01e8b();
@@ -12509,6 +12596,7 @@ void Vector::FUN_00bba4a0() { FUN_00bb9d60(begin(),end()); }
 }   // namespace f3m_00bba4a0
 
 // @f3 0x00bb8db0
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 #include <memory>
 namespace f3m_00bb8db0 {
 namespace fill2805 {
@@ -12570,6 +12658,7 @@ void Vector::FUN_00bb91e0() { FUN_00bb8d50(begin(),end()); }
 }   // namespace f3m_00bb91e0
 
 // @f3 0x00bb9940
+// Proposed name (inferred, medium confidence): std::vector::_Ufill
 #include <iterator>
 namespace f3m_00bb9940 {
 struct Element2801 { unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; };
@@ -12680,6 +12769,7 @@ void Object::FUN_00bae370(const float* p){f18=p[0];f1c=p[1];f20=8.0*p[6]*f1c;f24
 }   // namespace f3m_00bae370
 
 // @f3 0x00bb51e0
+// Proposed name (inferred, low confidence): std::_Vector_iterator::operator+
 #include <vector>
 namespace f3m_00bb51e0 {
 namespace task2920 {
@@ -12737,6 +12827,7 @@ return index;
 }
 
 // @f3 0x00bb5ea0
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00bb5ea0 {
 namespace f3bb5ea0 {
 struct String {
@@ -12801,6 +12892,7 @@ Object* Reader::CTreeFileAccess_ParseBranchParameter()
 }   // namespace f3m_00bab1a0
 
 // @f3 0x00ba9700
+// Proposed name (inferred, low confidence): CRotTransform::RotateY
 #include <math.h>
 extern const double DAT_00e31f80;
 namespace f3m_00ba9700 {
@@ -12859,6 +12951,7 @@ void State00bae3b0::FUN_00bae3b0(unsigned int a, unsigned int b) {
 }   // namespace f3m_00bae3b0
 
 // @f3 0x00baa310
+// Proposed name (inferred, low confidence): std::vector::size
 namespace f3m_00baa310 {
 struct State00baa310 {
     unsigned int unk00;
@@ -12925,12 +13018,14 @@ State00ba9530* State00ba9530::FUN_00ba9530() {
 }   // namespace f3m_00ba9530
 
 // @f3 0x00bafeb0
+// Proposed name (inferred, medium confidence): std::vector::_Destroy
 void f3m_00bb1460::vec16_bb1460::Vec16::FUN_00bafeb0(Elem16* from, Elem16* to)
 {
     FUN_00baf710(from, to, *this, PtrCategory(from, to));
 }
 
 // @f3 0x00bbf9c0
+// Proposed name (inferred, medium confidence): std::vector<SIdvLeafTexture>::_Destroy
 namespace f3m_00bbf9c0 {
 struct Element00bbf9c0 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -12969,6 +13064,7 @@ State00ba9560* State00ba9560::FUN_00ba9560(const State00ba9560* other) {
 }   // namespace f3m_00ba9560
 
 // @f3 0x00bb54f0
+// Proposed name (inferred, low confidence): std::_Destroy_range
 namespace f3m_00bb54f0 {
 struct Element_bb54f0 {
     int unk00, unk04, unk08, unk0c, unk10, unk14;
@@ -12987,6 +13083,7 @@ void RangeOwner_bb54f0::FUN_00bb54f0(Element_bb54f0* first, Element_bb54f0* last
 }   // namespace f3m_00bb54f0
 
 // @f3 0x00bb03b0
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00bb03b0 {
 typedef f3m_00bafd80::fo3_bafd80::UIntVector Vector_bb03b0;
 void __cdecl FUN_00bb03b0(Vector_bb03b0* first, Vector_bb03b0* last, const Vector_bb03b0& value)
@@ -13039,6 +13136,7 @@ Element& Vector::FUN_00ba1990(unsigned int index) {
 }   // namespace f3m_00ba1990
 
 // @f3 0x00bb9080
+// Proposed name (inferred, medium confidence): std::_Median
 namespace f3m_00bb9080 {
 struct MedianEntry2923 { unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20; float priority; unsigned unk28,unk2c; };
 struct MedianPred2923 {};
@@ -13055,6 +13153,7 @@ void __cdecl FUN_00bb9080(MedianEntry2923* first, MedianEntry2923* middle, Media
 }   // namespace f3m_00bb9080
 
 // @f3 0x00bbbf50
+// Proposed name (inferred, low confidence): std::_Move_backward
 #include <iterator>
 namespace f3m_00bbbf50 {
 namespace task2936 {
@@ -13065,6 +13164,7 @@ Element* FUN_00bbbf50(Element* first,Element* last,Element* dest,std::random_acc
 }   // namespace f3m_00bbbf50
 
 // @f3 0x00bb9b60
+// Proposed name (inferred, low confidence): std::_Move_backward
 namespace f3m_00bb9b60 {
 struct Record2935 { void* proxy; void* first; void* last; void* end; };
 struct InputTag2935 {};
@@ -13098,6 +13198,7 @@ unsigned int Reader00ba9300::FUN_00ba9300() {
 }   // namespace f3m_00ba9300
 
 // @f3 0x00bab3c0
+// Proposed name (inferred, medium confidence): std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bb5fe0 {
 namespace Slot1VectorBB {
@@ -13110,6 +13211,7 @@ Element* Vector::FUN_00bab3c0(Element* first, Element* last, Element* dest)
 }
 
 // @f3 0x00bb10d0
+// Proposed name (inferred, medium confidence): std::vector::_Umove
 #include <memory>
 namespace f3m_00bb10d0 {
 struct Elem00bb10d0 {
@@ -13175,6 +13277,7 @@ void List_bb2cb0::FUN_00bb2cb0()
 }   // namespace f3m_00bb2cb0
 
 // @f3 0x00bb5280
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00bb5280 {
 struct Element00bb5280 {
     unsigned int unk0;
@@ -13214,6 +13317,7 @@ std::vector<Element_bb53b0>::iterator Vector_bb53b0::FUN_00bb53b0()
 }   // namespace f3m_00bb53b0
 
 // @f3 0x00bbbf20
+// Proposed name (inferred, medium confidence): std::vector::_Umove
 #include <memory>
 namespace f3m_00bbbf20 {
 struct Elem00bbbf20 {
@@ -13233,6 +13337,7 @@ Elem00bbbf20* Alloc00bbbf20::FUN_00bbbf20(Elem00bbbf20* first, Elem00bbbf20* las
 }   // namespace f3m_00bbbf20
 
 // @f3 0x00bb5640
+// Proposed name (inferred, low confidence): std::_Destroy
 #include <string>
 namespace f3m_00bb5640 {
 void __stdcall FUN_00bb5640(std::string* value) {
@@ -13241,6 +13346,7 @@ void __stdcall FUN_00bb5640(std::string* value) {
 }   // namespace f3m_00bb5640
 
 // @f3 0x00bbe990
+// Proposed name (inferred, low confidence): std::_Destroy
 #include <string>
 namespace f3m_00bbe990 {
 struct Item_bbe990 {
@@ -13352,6 +13458,7 @@ void Obj::FUN_00bbda20(float& a, float& b) const
 }   // namespace f3m_00bbda20
 
 // @f3 0x00baed70
+// Proposed name (inferred, low confidence): CIndexedGeometry::DeleteStripsForLod
 namespace f3m_00baed70 {
 namespace f3m_00baed70 {
 void __cdecl FUN_00c01e8b();
@@ -13418,6 +13525,7 @@ void Obj::FUN_00baed70(short idx)
 }   // namespace f3m_00baed70
 
 // @f3 0x00baf580
+// Proposed name (inferred, low confidence): std::_Copy_opt
 #include <string.h>
 namespace f3m_00baf580 {
 namespace f3m_00baf580 {
@@ -13433,6 +13541,7 @@ short* __cdecl FUN_00baf580(const short* first, const short* last, short* dest)
 }   // namespace f3m_00baf580
 
 // @f3 0x00bbab80
+// Proposed name (inferred, medium confidence): std::vector::insert
 namespace f3m_00bbab80 {
 namespace f3m_00bbab80 {
 struct Elem48 { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c; };
@@ -13534,6 +13643,7 @@ void Obj::FUN_00bbea40(const Str& s)
 }   // namespace f3m_00bbea40
 
 // @f3 0x00bb5380
+// Proposed name (inferred, low confidence): std::vector::begin
 namespace f3m_00bb5380 {
 namespace f3m_00bb5380 {
 void __cdecl FUN_00c01e8b();
@@ -13609,6 +13719,7 @@ Iter Vec::FUN_00bbc270(Iter where, const Elem16& val)
 }   // namespace f3m_00bbc270
 
 // @f3 0x00bb98e0
+// Proposed name (inferred, medium confidence): std::vector::_Destroy
 namespace f3m_00bbad10 {
 
 struct Obj_bb98e0 {
@@ -13675,6 +13786,7 @@ C00bbd290* C00bbd290::FUN_00bbd290(int n)
 }   // namespace f3m_00bbd290
 
 // @f3 0x00bbd2f0
+// Proposed name (inferred, low confidence): CVec::CVec
 namespace f3m_00bbd2f0 {
 struct Values_bbd2f0 {
     float first, second, third, fourth, fifth;
@@ -13694,6 +13806,7 @@ Values_bbd2f0* Values_bbd2f0::FUN_00bbd2f0(float a, float b, float c, float d, f
 }   // namespace f3m_00bbd2f0
 
 // @f3 0x00bb50f0
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 namespace f3m_00bb50f0 {
 struct Element00bb50f0 {
     unsigned int unk0;
@@ -13724,6 +13837,7 @@ Element00bb50f0* __cdecl FUN_00bb50f0(Element00bb50f0* first, Element00bb50f0* l
 }   // namespace f3m_00bb50f0
 
 // @f3 0x00bb52e0
+// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
 namespace f3m_00bb52e0 {
 struct Record_bb52e0 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
@@ -13744,6 +13858,7 @@ void __cdecl FUN_00bb52e0(Record_bb52e0* dest, unsigned int count, const Record_
 }   // namespace f3m_00bb52e0
 
 // @f3 0x00bb6290
+// Proposed name (inferred, medium confidence): std::vector<SFrondVertex>::insert
 namespace f3m_00bb6290 {
 namespace f3_2945 {
 void __cdecl FUN_00c01e8b();
@@ -13779,6 +13894,7 @@ Iterator Vector::FUN_00bb6290(Iterator where,const Element& value){
 }   // namespace f3m_00bb6290
 
 // @f3 0x00babca0
+// Proposed name (inferred, medium confidence): std::vector<SIdvBranchFlare>::insert
 #include <vector>
 namespace f3m_00babca0 {
 namespace Task2940 {
@@ -13792,6 +13908,7 @@ Vector::iterator Vector::FUN_00babca0(const_iterator where,const Element& value)
 }   // namespace f3m_00babca0
 
 // @f3 0x00babbf0
+// Proposed name (inferred, medium confidence): std::vector<SIdvBranch>::insert
 #include <vector>
 namespace f3m_00babbf0 {
 struct Rec2941 { int x,y,z; };
@@ -13807,6 +13924,7 @@ Vec2941::iterator Vec2941::FUN_00babbf0(const_iterator where,const Rec2941& valu
 }   // namespace f3m_00babbf0
 
 // @f3 0x00bafed0
+// Proposed name (inferred, medium confidence): std::vector::_Tidy
 #include <memory>
 namespace f3m_00bafed0 {
 namespace task2950 {
@@ -13819,6 +13937,7 @@ void Vector::FUN_00bafed0(){if(first){FUN_00baf710(first,last,allocator,std::_Pt
 }   // namespace f3m_00bafed0
 
 // @f3 0x00bb8d10
+// Proposed name (inferred, medium confidence): std::vector::_Tidy
 #include <memory>
 #include <iterator>
 namespace f3m_00bb8d10 {
@@ -13839,6 +13958,7 @@ void Vector::FUN_00bb8d10(){
 }   // namespace f3m_00bb8d10
 
 // @f3 0x00bb9900
+// Proposed name (inferred, medium confidence): std::vector::_Tidy
 namespace f3m_00bb9900 {
 namespace Task2952 {
 struct Element {int values[12];};
@@ -13854,6 +13974,7 @@ void Vector::FUN_00bb9900(){if(first){destroy(first,last,alloc);FUN_00401010(fir
 }   // namespace f3m_00bb9900
 
 // @f3 0x00ba97a0
+// Proposed name (inferred, low confidence): CRotTransform::RotateYZ
 #include <math.h>
 extern const double DAT_00e31f80;
 namespace f3m_00ba97a0 {
@@ -13864,6 +13985,7 @@ void Matrix::FUN_00ba97a0(float first,float second){Matrix rotation;float c1=(fl
 }   // namespace f3m_00ba97a0
 
 // @f3 0x00bbc230
+// Proposed name (inferred, medium confidence): std::vector::_Tidy
 #include <new>
 namespace f3m_00bbc230 {
 struct Element2953;
@@ -13950,6 +14072,7 @@ float ParticleFalloff::FUN_00ba9b00(float a, float b)
 }   // namespace f3m_00ba9b00
 
 // @f3 0x00bb0340
+// Proposed name (inferred, medium confidence): std::_Copy_opt
 namespace f3m_00bb0340 {
 typedef f3m_00bafd80::fo3_bafd80::UIntVector VectBB;
 VectBB* __cdecl FUN_00bb0340(VectBB* first, VectBB* last, VectBB* dest) {
@@ -14042,6 +14165,7 @@ int* FNV_00baeea0_Obj::FUN_00baeea0(unsigned int index)
 }   // namespace f3m_00baeea0
 
 // @f3 0x00bbbc20
+// Proposed name (inferred, medium confidence): std::_Destroy_range
 namespace f3m_00bbbc20 {
 extern "C" void __cdecl FUN_00401010(void*);
 struct ElementBBBC { int allocator; void* first; void* last; void* end; int unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; };
@@ -14162,6 +14286,7 @@ void State1200::FUN_00ba1200() {
 }   // namespace f3m_00ba1200
 
 // @f3 0x00bb0f70
+// Proposed name (inferred, medium confidence): std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bb1460 { namespace vec16_bb1460 {
 Elem16* __cdecl FUN_00bb0250(Elem16*, Elem16*, Elem16*, Vec16&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
@@ -14171,6 +14296,7 @@ Elem16* Vec16::FUN_00bb0f70(Elem16* first, Elem16* last, Elem16* dest) {
 } }
 
 // @f3 0x00bb5590
+// Proposed name (inferred, medium confidence): std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bb5590 {
 struct Entry5590 { unsigned int words[14]; };
@@ -14183,6 +14309,7 @@ Entry5590* Alloc5590::FUN_00bb5590(Entry5590* first, Entry5590* last, Entry5590*
 }   // namespace f3m_00bb5590
 
 // @f3 0x00bb98b0
+// Proposed name (inferred, medium confidence): std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bb98b0 {
 struct ElemBB98 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; ~ElemBB98(); };
@@ -14195,6 +14322,7 @@ ElemBB98* VecBB98::FUN_00bb98b0(ElemBB98* first, ElemBB98* last, ElemBB98* dest)
 }   // namespace f3m_00bb98b0
 
 // @f3 0x00bb9b30
+// Proposed name (inferred, medium confidence): std::vector::_Umove
 #include <memory>
 namespace f3m_00bb9b30 {
 struct Entry9b30 { unsigned int words[4]; };
@@ -14207,6 +14335,7 @@ Entry9b30* Alloc9b30::FUN_00bb9b30(Entry9b30* first, Entry9b30* last, Entry9b30*
 }   // namespace f3m_00bb9b30
 
 // @f3 0x00bb8e20
+// Proposed name (inferred, medium confidence): std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bb8e20 {
 struct ElemBB8 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28; ~ElemBB8(); };
@@ -14219,6 +14348,7 @@ ElemBB8* VecBB8::FUN_00bb8e20(ElemBB8* first, ElemBB8* last, ElemBB8* dest) {
 }   // namespace f3m_00bb8e20
 
 // @f3 0x00baf6e0
+// Proposed name (inferred, medium confidence): std::vector<unsigned short>::_Ufill
 namespace f3m_00baf6e0 {
 unsigned short* __stdcall FUN_00baf6e0(unsigned short* dst, unsigned int count, const unsigned short* src)
 {
@@ -14236,6 +14366,7 @@ unsigned short* __stdcall FUN_00baf6e0(unsigned short* dst, unsigned int count, 
 }   // namespace f3m_00baf6e0
 
 // @f3 0x00baf540
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00baf540 {
 void __cdecl FUN_00c01c9b(void* dest, unsigned int size, void* source, unsigned int copySize);
 
@@ -14253,6 +14384,7 @@ unsigned int* __cdecl FUN_00baf540(unsigned int* first, unsigned int* last, unsi
 }   // namespace f3m_00baf540
 
 // @f3 0x00ba2d80
+// Proposed name (inferred, low confidence): std::_Copy_backward_opt
 namespace f3m_00ba2d80 {
 void __cdecl FUN_00c01c9b(void* dest, unsigned int size, void* source, unsigned int copySize);
 
@@ -14356,6 +14488,7 @@ short Outer::FUN_00ba1490()
 }   // namespace f3m_00ba1490
 
 // @f3 0x00bbbf00
+// Proposed name (inferred, medium confidence): std::vector::_Destroy
 namespace f3m_00bbbf00 {
 namespace f3m_00bbbf00 {
 class Object_bf00;
@@ -14373,6 +14506,7 @@ void* Object_bf00::FUN_00bbbf00(void* a_pFirst, volatile unsigned int a_uiCount)
 }   // namespace f3m_00bbbf00
 
 // @f3 0x00bb1fd0
+// Proposed name (inferred, medium confidence): std::vector::resize
 #include <vector>
 namespace f3m_00bb1fd0 {
 namespace Resize3076 {
@@ -14752,6 +14886,7 @@ void __thiscall FUN_00bb8d50_Obj::FUN_00bb8d50(int* volatile output, int key, in
 }   // namespace f3m_00bb8d50
 
 // @f3 0x00ba9a90
+// Proposed name (inferred, low confidence): LerpVector
 namespace f3m_00ba9a90 {
 float* __cdecl FUN_00ba9a90(float* result, float* from, float* to, float t)
 {
@@ -14903,6 +15038,7 @@ IterA VecA::FUN_00bba810(IterA where, const Elem16& value)
 }   // namespace f3m_00bba810
 
 // @f3 0x00ba73e0
+// Proposed name (inferred, low confidence): std::vector<unsigned int>::insert
 namespace f3m_00ba73e0 {
 void __cdecl FUN_00c01e8b();
 struct UIntVector;
@@ -15030,6 +15166,7 @@ void Owner_bb0850::FUN_00bb0850(unsigned short usIdx, unsigned int uiVal, unsign
 }   // namespace f3m_00bb0850
 
 // @f3 0x00bae170
+// Proposed name (inferred, medium confidence): CRotTransform::RotateX
 #include <math.h>
 namespace f3m_00bae170 {
 struct Mat33x {
@@ -15286,6 +15423,7 @@ void Scene::FUN_00bae4f0(int output, Record* records, int count)
 }
 
 // @f3 0x00baa440
+// Proposed name (inferred, medium confidence): std::_Rotate
 namespace f3m_00baa440 {
 void __cdecl FUN_00baa440(int* _First, int* _Mid, int* _Last)
 {
@@ -15315,6 +15453,7 @@ void __cdecl FUN_00baa440(int* _First, int* _Mid, int* _Last)
 }   // namespace f3m_00baa440
 
 // @f3 0x00bb5670
+// Proposed name (inferred, low confidence): std::_Construct
 namespace f3m_00bb5670 {
 void __cdecl FUN_00401010(void* p) throw();
 namespace f3m_00bb5670 {
@@ -15617,6 +15756,7 @@ ItemVector00bbffa0::iterator ItemVector00bbffa0::FUN_00bbffa0(iterator _First, i
 }   // namespace f3m_00bbffa0
 
 // @f3 0x00bac160
+// Proposed name (inferred, low confidence): CIdvBranch::AddLeaf
 #include <math.h>
 namespace f3w_bac160 {
 
@@ -15862,6 +16002,7 @@ void Emitter::FUN_00bac160(const Vec3& a0, float a1, Node* a2, Vec3* a3, Vec3* a
 }
 
 // @f3 0x00babd50
+// Proposed name (inferred, low confidence): SIdvBranch::SIdvBranch
 #include <vector>
 namespace f3m_00babd50 {
 
@@ -15887,6 +16028,7 @@ FUN_00babd50::FUN_00babd50(void* owner)
 }   // namespace f3m_00babd50
 
 // @f3 0x00bb1f50
+// Proposed name (inferred, low confidence): std::vector::vector
 #include <vector>
 namespace f3m_00bb1f50 {
 
@@ -15930,6 +16072,7 @@ f3m_00bb5490::List::iterator f3m_00bb5490::List::FUN_00bb5490(iterator first, it
 }   // namespace f3m_00bb5490
 
 // @f3 0x00babf00
+// Proposed name (inferred, low confidence): std::vector<CIdvBranch*>::push_back
 #include <vector>
 namespace f3m_00babf00 {
 
@@ -16051,6 +16194,7 @@ void f3m_00babe60::List::FUN_00babe60(const Elem& value)
 }   // namespace f3m_00babe60
 
 // @f3 0x00bb63e0
+// Proposed name (inferred, medium confidence): std::fill
 #include <string>
 
 namespace f3m_00bb63e0 {
@@ -16099,6 +16243,7 @@ void __cdecl FUN_00bb63e0(f3m_00bb63e0::Elem* first, f3m_00bb63e0::Elem* last, c
 }
 
 // @f3 0x00bb0300
+// Proposed name (inferred, low confidence): std::copy
 #include <algorithm>
 namespace f3m_00bb0300 {
 
@@ -16144,6 +16289,7 @@ void f3m_00babdc0::List::FUN_00babdc0(const Elem& value)
 }   // namespace f3m_00babdc0
 
 // @f3 0x00bbbaa0
+// Proposed name (inferred, medium confidence): std::vector::push_back
 #include <vector>
 namespace f3m_00bbbaa0 {
 
@@ -16187,6 +16333,7 @@ f3m_00bb9980::List::iterator f3m_00bb9980::List::FUN_00bb9980(iterator where, co
 }   // namespace f3m_00bb9980
 
 // @f3 0x00bb20c0
+// Proposed name (inferred, medium confidence): std::vector::resize
 #include <vector>
 namespace f3m_00bb20c0 {
 
@@ -16208,6 +16355,7 @@ void f3m_00bb20c0::List::FUN_00bb20c0(size_type newSize, Elem value)
 }   // namespace f3m_00bb20c0
 
 // @f3 0x00bb1ed0
+// Proposed name (inferred, low confidence): std::vector::vector
 #include <vector>
 namespace f3m_00bb1ed0 {
 
@@ -16227,6 +16375,7 @@ f3m_00bb1ed0::Loader* f3m_00bb1ed0::Loader::FUN_00bb1ed0(int source)
 }   // namespace f3m_00bb1ed0
 
 // @f3 0x00bb0f40
+// Proposed name (inferred, medium confidence): std::vector::_Ucopy
 #include <vector>
 namespace f3m_00bb0f40 {
 
@@ -16244,6 +16393,7 @@ f3m_00bb0f40::List::pointer f3m_00bb0f40::List::FUN_00bb0f40(const Elem* first, 
 }   // namespace f3m_00bb0f40
 
 // @f3 0x00bb5310
+// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
 #include <vector>
 namespace f3m_00bb5310 {
 
@@ -16296,6 +16446,7 @@ void f3m_00bb1100::Owner::FUN_00bb1100()
 }   // namespace f3m_00bb1100
 
 // @f3 0x00bb9140
+// Proposed name (inferred, medium confidence): std::_Make_heap
 namespace f3m_00bb9140 {
 namespace f3m_00bb9140 {
 struct FUN_00bb5880 {
@@ -16456,6 +16607,7 @@ void Obj::FUN_00bbbe30()
 }   // namespace f3m_00bbbe30
 
 // @f3 0x00bbbdb0
+// Proposed name (inferred, low confidence): std::_Move_backward
 namespace f3m_00bbbdb0 {
 namespace f3m_00bbbdb0 {
 void may_throw();
@@ -16479,6 +16631,7 @@ Elem* __cdecl FUN_00bbbdb0(Elem* first, Elem* last, Elem* dest, Guard)
 }   // namespace f3m_00bbbdb0
 
 // @f3 0x00bb10a0
+// Proposed name (inferred, low confidence): std::vector::_Ucopy
 namespace f3m_00bb10a0 {
 namespace f3m_00bb10a0 {
 struct Elem { int a; };
@@ -16793,6 +16946,7 @@ PtrVec::iterator PtrVec::FUN_00baffd0(iterator _Where, unsigned int* const& _Val
 }   // namespace f3m_00baffd0
 
 // @f3 0x00bb9830
+// Proposed name (inferred, medium confidence): std::_Insertion_sort
 // TARGET: 0x00bb9830
 namespace f3m_00bba8a0 {
 namespace SortBBA {
@@ -16836,6 +16990,7 @@ void __cdecl FUN_00bb9830(Element* first, Element* last, Compare compare)
 }
 
 // @f3 0x00bb9ba0
+// Proposed name (inferred, medium confidence): std::_Sort_heap
 namespace f3m_00bb9ba0 {
 namespace work_bb9ba0 {
 
@@ -16961,6 +17116,7 @@ void Mat33z::FUN_00bae210(float angle)
 }   // namespace f3m_00bae210
 
 // @f3 0x00bbd400
+// Proposed name (inferred, low confidence): CVec::operator+
 namespace f3m_00bbd400 {
 struct VectorData {
     float data[5];
@@ -16993,6 +17149,7 @@ VectorData VectorData::FUN_00bbd400(const VectorData& rhs) const
 }   // namespace f3m_00bbd400
 
 // @f3 0x00bb0d80
+// Proposed name (inferred, low confidence): CFrondEngine::AddTextureCoord
 #include <vector>
 namespace f3m_00bb0d80 {
 
@@ -17032,6 +17189,7 @@ void Object00bb0d80::FUN_00bb0d80(char key, float* values) {
 }   // namespace f3m_00bb0d80
 
 // @f3 0x00bbd5c0
+// Proposed name (inferred, low confidence): CVec::operator*
 namespace f3m_00bbd5c0 {
 struct Vec5 {
     float v[5];
@@ -17235,6 +17393,7 @@ bool S00baf220_Leaves::FUN_00baf220(short group)
 }
 
 // @f3 0x00baf5b0
+// Proposed name (inferred, medium confidence): std::fill
 namespace f3m_00baf5b0 {
 // Fills a range with one 16-bit value read once per element.
 
@@ -17297,6 +17456,7 @@ void __cdecl FUN_00bab2b0(SortedEntry_aab70** first, SortedEntry_aab70** last, P
 }   // namespace f3m_00bab2b0
 
 // @f3 0x00bb5180
+// Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00bb5180 {
 namespace Copybb5180 {
 struct Record {int unk00;
@@ -17352,6 +17512,7 @@ Iterator* Object::FUN_00bb5520(Iterator* output,void* firstOwner,Entry* first,vo
 }   // namespace f3m_00bb5520
 
 // @f3 0x00babf70
+// Proposed name (inferred, low confidence): CIdvBranch::BuildBranchVector
 #include <vector>
 namespace f3m_00babf70 {
 namespace Walkbabf70 {
@@ -17460,6 +17621,7 @@ void caller_of_FUN_00ba07d0()
 }   // namespace f3m_00ba07d0
 
 // @f3 0x00baa3e0
+// Proposed name (inferred, medium confidence): std::_Push_heap
 namespace f3m_00baa3e0 {
 namespace ns_baa3e0 {
 struct Node {
@@ -17624,6 +17786,7 @@ void Engine::FUN_00bb4bf0(unsigned level,int start,Guide& guide){
 }   // namespace f3m_00bb4bf0
 
 // @f3 0x00bafbd0
+// Proposed name (inferred, medium confidence): std::vector::vector
 #include <vector>
 namespace f3m_00bafbd0 {
 namespace match637 {
@@ -17638,6 +17801,7 @@ Vector* Vector::FUN_00bafbd0(const Vector& other){
 }   // namespace f3m_00bafbd0
 
 // @f3 0x00bbd4e0
+// Proposed name (inferred, low confidence): CVec::operator-
 namespace f3m_00bbd4e0 {
 namespace match638b {
 struct VectorData {
@@ -18363,6 +18527,7 @@ void FrondEngine::FUN_00bb7280(FrondGuide& guide)
 }   // namespace f3m_00bb7280
 
 // @f3 0x00bab280
+// Proposed name (inferred, low confidence): std::_Copy_opt
 unsigned int* f3m_00bafd80::fo3_bafd80::UIntVector::FUN_00bab280(unsigned int* first, unsigned int* last, unsigned int* dest)
 {
  unsigned int count=(unsigned int)(last-first);
@@ -18373,6 +18538,7 @@ unsigned int* f3m_00bafd80::fo3_bafd80::UIntVector::FUN_00bab280(unsigned int* f
 }
 
 // @f3 0x00bab360
+// Proposed name (inferred, medium confidence): std::vector<unsigned int>::_Ufill
 inline void FillBab360(unsigned* dest,unsigned count,const unsigned& value) { for(;count>0;--count,++dest)*dest=value; }
 unsigned* __stdcall FUN_00bab360(unsigned* dest,unsigned count,const unsigned& value) { FillBab360(dest,count,value);return dest+count; }
 
@@ -19713,6 +19879,7 @@ void FUN_00ba6f70(int event)
 }
 
 // @f3 0x00ba8300
+// Proposed name (inferred, medium confidence): CSpeedTreeRT::CSpeedTreeRT
 #include <vector>
 #include <string>
 #include <exception>
@@ -20606,6 +20773,7 @@ void FrondEngine::FUN_00bbad60(FrondSpine& spine)
 }   // namespace f3m_00bbad60
 
 // @f3 0x00bbbb70
+// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
 #include <memory>
 namespace f3m_00bbbb70 {
 // std::_Uninit_fill_n<Elem*, unsigned, Elem, Alloc>(first, count, val, alloc, _Nonscalar_ptr_iterator_tag) from the VS2005 <xmemory>
@@ -20644,6 +20812,7 @@ void __cdecl FUN_00bbbb70(Elem* first, unsigned n, const Elem& value, Alloc& al)
 }   // namespace f3m_00bbbb70
 
 // @f3 0x00bb0490
+// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
 #include <memory>
 namespace f3m_00bb0490 {
 // std::_Uninit_fill_n<Elem*, unsigned, Elem, Alloc> from the VS2005 <xmemory> (16-byte Elem, copy ctor 0x00be0df0; Alloc::destroy instance 0x00bb6d80).
@@ -20678,6 +20847,7 @@ void __cdecl FUN_00bb0490(Elem* first, unsigned n, const Elem& value, Alloc& al)
 }   // namespace f3m_00bb0490
 
 // @f3 0x00bb6cd0
+// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
 #include <memory>
 namespace f3m_00bb6cd0 {
 // std::_Uninit_fill_n<Elem*, unsigned, Elem, Alloc> from the VS2005 <xmemory> (16-byte Elem, copy ctor 0x00bb5c30; Alloc::destroy instance 0x00bb6d80).
@@ -20714,6 +20884,7 @@ void __cdecl FUN_00bb6cd0(Elem* first, unsigned n, const Elem& value, Alloc& al)
 }   // namespace f3m_00bb6cd0
 
 // @f3 0x00bb5ef0
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 #include <memory>
 namespace f3m_00bb5ef0 {
 // std::_Uninit_copy<Elem*, Elem*, Alloc> from the VS2005 <xmemory> (44-byte Elem). Alloc::construct is the header's
@@ -20752,6 +20923,7 @@ Elem* __cdecl FUN_00bb5ef0(Elem* first, Elem* last, Elem* dest, Alloc& al)
 }   // namespace f3m_00bb5ef0
 
 // @f3 0x00bb0540
+// Proposed name (inferred, medium confidence): std::_Uninit_move
 namespace f3m_00bb0540 {
 // FUN_00bb0540 (223B, __cdecl, unit_423cda705058) — range move/copy over 16-byte vector elements
 namespace f3m_00bb0540 {
@@ -21224,6 +21396,7 @@ void Vec::FUN_00bba4e0(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00bba4e0
 
 // @f3 0x00bb01a0
+// Proposed name (inferred, low confidence): std::_Uninit_copy
 #include <vector>
 #include <string>
 #include <memory>
@@ -21252,6 +21425,7 @@ Elem* __cdecl FUN_00bb01a0(Elem* _First, Elem* _Last, Elem* _Dest, std::allocato
 }   // namespace f3m_00bb01a0
 
 // @f3 0x00bb03e0
+// Proposed name (inferred, low confidence): std::_Uninit_fill_n
 #include <vector>
 #include <string>
 #include <memory>
@@ -21279,6 +21453,7 @@ void __cdecl FUN_00bb03e0(Elem* _First, unsigned int _Count, const Elem& _Val, s
 }   // namespace f3m_00bb03e0
 
 // @f3 0x00bb0620
+// Proposed name (inferred, medium confidence): std::_Uninit_move
 #include <vector>
 #include <string>
 #include <memory>
@@ -21309,6 +21484,7 @@ Elem* __cdecl FUN_00bb0620(Elem* _First, Elem* _Last, Elem* _Dest, std::allocato
 }   // namespace f3m_00bb0620
 
 // @f3 0x00bb6350
+// Proposed name (inferred, medium confidence): std::_Uninit_fill_n
 #include <vector>
 #include <string>
 #include <memory>
@@ -21338,6 +21514,7 @@ void __cdecl FUN_00bb6350(Elem* _First, unsigned int _Count, const Elem& _Val, s
 }   // namespace f3m_00bb6350
 
 // @f3 0x00bb7020
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 #include <vector>
 #include <string>
 #include <memory>
@@ -21372,6 +21549,7 @@ Elem* __cdecl FUN_00bb7020(Elem* _First, Elem* _Last, Elem* _Dest, std::allocato
 }   // namespace f3m_00bb7020
 
 // @f3 0x00bb8ec0
+// Proposed name (inferred, low confidence): std::_Uninit_fill_n
 #include <vector>
 #include <string>
 #include <memory>
@@ -21405,6 +21583,7 @@ void __cdecl FUN_00bb8ec0(Elem* _First, unsigned int _Count, const Elem& _Val, s
 }   // namespace f3m_00bb8ec0
 
 // @f3 0x00bbefe0
+// Proposed name (inferred, medium confidence): std::_Uninit_copy
 #include <vector>
 #include <string>
 #include <memory>
@@ -21552,6 +21731,7 @@ void CSpeedTreeRT::FUN_00ba5fb0(int method)
 }
 
 // @f3 0x00bb15b0
+// Proposed name (inferred, medium confidence): std::vector::_Construct_n
 #include <vector>
 #include <stdexcept>
 namespace f3m_00bb15b0 {
@@ -22773,6 +22953,7 @@ void Vec::FUN_00bb9260(Iter _Where, unsigned int _Count, const Elem& _Val)
 }   // namespace f3m_00bb9260
 
 // @f3 0x00bb1670
+// Proposed name (inferred, medium confidence): std::vector::_Construct_n
 #include <vector>
 #include <stdexcept>
 namespace f3m_00bb1670 {

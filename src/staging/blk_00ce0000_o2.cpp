@@ -33,6 +33,7 @@ struct FUN_00cf4ca0_class
 };
 
 // @fnv 0x00cf4ca0
+// Proposed name (inferred, low confidence): hkpBinaryAction::addEntityReferences
 void FUN_00cf4ca0_class::FUN_00cf4ca0()
 {
     if (m_kPointA)
@@ -518,6 +519,7 @@ void __cdecl FUN_00cf6980(FUN_00cf6980_class* object)
 
 extern int DAT_01268748;
 // @fnv 0x00cf6990
+// Returns the NiRTTI object of bhkConvexListShape.
 int* __cdecl FUN_00cf6990()
 {
     return &DAT_01268748;
@@ -1241,6 +1243,7 @@ void FUN_00cf7490_class::FUN_00cf7490()
 
 void __cdecl FUN_00c905b0(void);
 // @fnv 0x00cf74a0
+// Only jumps to hkOstream::~hkOstream (0x00943a60).
 void __cdecl FUN_00cf74a0(void)
 {
     FUN_00c905b0();
